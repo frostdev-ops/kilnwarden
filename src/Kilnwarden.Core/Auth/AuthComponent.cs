@@ -37,6 +37,7 @@ public sealed class AuthComponent : IWebAdminComponent
     private Func<Relay.RelaySettings?> _relay = () => null;
     private string? _setupToken;
     private int _linkLogged;
+    private GameSetupLimit? _gameLimit;
 
     public AuthComponent() : this(null)
     {
@@ -76,6 +77,7 @@ public sealed class AuthComponent : IWebAdminComponent
         _serverSettings = b.Settings;
         _relay = () => b.Services.TryGet<SettingsStore<Relay.RelaySettings>>()?.Current;
         _auth.RemoteSetupOn = () => b.Settings.Current.RemoteSetup;
+        _gameLimit = new GameSetupLimit(time);
         b.Services.Add(new FirstRunSetup(this));
 
         var authMod = b.Modules.Register(new ModuleSpec
@@ -224,11 +226,13 @@ public sealed class AuthComponent : IWebAdminComponent
     /// <summary>The console's link for the hosted setup (0.1.2): a one-use token that works over hosted access too, for
     /// 30 minutes, at https://<paramref name="host"/>/setup. Only made once the name has its trusted certificate (the
     /// setup component asks), and only shown in the console's answer, never in kiln.log.</summary>
-    internal string? NewHostedSetupLink(string host)
+    internal string? NewHostedSetupLink(string host, GameCaller? caller = null)
     {
         if (_auth is null || _auth.OwnerExists) return null;
-        var token = _auth.NewSetupToken(Setup.SetupComponent.HostedLinkLife, AuthService.SetupScope.Hosted);
-        _auth.Audit.Record(AuditLog.Entry("auth.setup_link", null, null, true, args: new JsonObject { ["via"] = "console-hosted", ["host"] = host }));
+        var token = _auth.NewSetupToken(caller is null ? Setup.SetupComponent.HostedLinkLife : ConsoleCommands.GameLinkLife, AuthService.SetupScope.Hosted);
+        var args = new JsonObject { ["via"] = caller is null ? "console-hosted" : "game-hosted", ["host"] = host };
+        _auth.Audit.Record(AuditLog.Entry("auth.setup_link", null, null, true, args: Caller(args, caller), userName: caller?.Name));
+        if (caller is not null) LogGameLink(caller);
         return $"https://{host}/setup#token={token}";
     }
 
@@ -240,6 +244,41 @@ public sealed class AuthComponent : IWebAdminComponent
         _auth.Audit.Record(AuditLog.Entry("auth.setup_link", null, null, true, args: new JsonObject { ["via"] = "console" }));
         return FirstStartBlock(token);
     }
+
+    /// <summary>The game's answer (<c>/kilnwarden setup</c>, 0.1.5) with a new one-use token of kiln.log's kind (this
+    /// machine only, unless settings.json remoteSetup is on), good for <see cref="ConsoleCommands.GameLinkLife"/>.</summary>
+    internal IReadOnlyList<string>? NewGameBlock(GameCaller caller)
+    {
+        if (_auth is null || _auth.OwnerExists || _server is null) return null;
+        var token = _auth.NewSetupToken(ConsoleCommands.GameLinkLife);
+        _auth.Audit.Record(AuditLog.Entry("auth.setup_link", null, null, true, args: Caller(new JsonObject { ["via"] = "game" }, caller), userName: caller.Name));
+        LogGameLink(caller);
+        var (links, _) = SetupLinks(token);
+        return Setup.SetupTexts.GameFirstStart(links[0], (int)ConsoleCommands.GameLinkLife.TotalMinutes, _serverSettings?.Current.RemoteSetup == true);
+    }
+
+    /// <summary>Null when <paramref name="caller"/> may ask in the game now (the ask counts), else how long to wait.</summary>
+    internal TimeSpan? GameWait(GameCaller caller) => _gameLimit?.Take(caller.Key);
+
+    /// <summary>A refused ask in the game, in the audit log.</summary>
+    internal void AuditGame(GameCaller caller, string why) =>
+        _auth?.Audit.Record(AuditLog.Entry("auth.setup_link", null, null, false, why, Caller(new JsonObject { ["via"] = "game" }, caller), userName: caller.Name));
+
+    /// <summary>Who asked in the game, for the audit entry (the Steam id as text: JSON numbers lose its last digits).</summary>
+    private static JsonObject Caller(JsonObject args, GameCaller? caller)
+    {
+        if (caller is null) return args;
+        args["player"] = caller.Name;
+        if (caller.SteamId != 0) args["steamId"] = caller.SteamId.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        return args;
+    }
+
+    /// <summary>kiln.log says who got a setup link in the game, never the link (logs get shared for support); the player's
+    /// name without control characters, so it can't forge a log line.</summary>
+    private void LogGameLink(GameCaller caller) =>
+        _log?.Info($"{Product.Name}: a setup link (one use, {(int)ConsoleCommands.GameLinkLife.TotalMinutes} minutes) went to " +
+                   $"{string.Concat(caller.Name.Select(c => char.IsControl(c) ? '?' : c))}{(caller.SteamId != 0 ? $" (Steam {caller.SteamId})" : "")} " +
+                   "in the game, in a chat line to that player alone");
 
     internal bool OwnerExists => _auth?.OwnerExists == true;
 

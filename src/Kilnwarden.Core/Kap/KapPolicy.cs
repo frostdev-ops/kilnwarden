@@ -69,6 +69,9 @@ public static class KapPolicy
         Add("server", R.Admin, false, "repl_stats", "repl_watch", "repl_component");
         Add("server", R.Admin, true, "repl_capture");
         Add("server", R.Admin, true, true, "server_restart", "server_restart_cancel");
+        // (0.1.5, Kiln 0.2.0-dev.31.31) what brings the server back: read by admins, changed by admins with a recent proof
+        Add("server", R.Admin, false, "supervisor_get");
+        Add("server", R.Admin, true, true, "supervisor_set");
         // players
         Add("players", R.Viewer, false, "players");
         Add("players", R.Moderator, false, "inventory", "world_status_player");
@@ -122,6 +125,8 @@ public static class KapPolicy
         Add("saves", R.Moderator, true, "save_now");
         Add("saves", R.Admin, true, "backup_create");
         Add("saves", R.Owner, true, true, "backup_restore", "backup_cancel_restore");
+        // (0.1.5, Kiln 0.2.0-dev.31.31) a backup schedule's keep-K deletes its own old backups through it
+        Add("saves", R.Admin, true, true, "backup_delete");
         // configs (mod configs include Kiln.Admin's own: KAP port, bridge folder) and in-game permissions
         Add("configs", R.Admin, false, "config_list", "config_get");
         Add("configs", R.Owner, true, true, "config_set", "config_reload");
@@ -135,6 +140,8 @@ public static class KapPolicy
         Add("mods", R.Viewer, false, "mods");
         Add("mods", R.Admin, false, "crash_reports", "update_list");
         Add("mods", R.Owner, true, true, "mod_load", "mod_reload", "mod_unload", "mod_test", "update_stage", "update_cancel", "update_rollback");
+        // (0.1.5, Kiln 0.2.0-dev.31.31) a mod folder's removal at the next start, kept for one rollback
+        Add("mods", R.Owner, true, true, "update_remove");
         ByOp = Table.ToDictionary(r => r.Op, StringComparer.Ordinal);
         if (ByOp.Keys.Any(op => KapOps.Never.Contains(op) || KapOps.PanelOnly.Contains(op)))
             throw new InvalidOperationException("a blocked op is in the KAP policy table");

@@ -25,6 +25,7 @@ import { ModsPage } from "./pages/Mods";
 import { MapArtNotice, useNoMapArt } from "./pages/MapArt";
 import { SavedCommandsPage } from "./pages/SavedCommands";
 import { SchedulesPage } from "./pages/Schedules";
+import { SupervisionPage } from "./pages/Supervision";
 import { UsersPage } from "./pages/Users";
 import { AdminArea, RequireSignIn } from "./shell/Gate";
 import { useSession } from "./app/context";
@@ -71,6 +72,7 @@ export function App() {
             <Route path="account" element={<AccountPage />} />
             <Route path="mods" element={<ModsPage />} />
             <Route path="schedules" element={<SchedulesPage />} />
+            <Route path="supervision" element={<SupervisionPage />} />
             <Route path="saved-commands" element={<SavedCommandsPage />} />
             <Route path="metrics" element={<MetricsPage />} />
             <Route path="webhooks" element={<WebhooksPage />} />

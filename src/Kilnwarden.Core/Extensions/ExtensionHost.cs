@@ -32,6 +32,8 @@ public sealed partial class ExtensionHost : IWebAdmin
         // complete: player activity, and every first-party event prefix (an extension topic is "<module>.<topic>", so a
         // module named like these would publish events that look like the panel's own to webhooks: review I5)
         "activity", "player", "mod", "crash", "save", "schedule", "admin", "webhook", "panel", "kiln",
+        // 0.1.5: what brings the server back (Kiln.Admin's supervisor ops)
+        "supervision", "supervisor",
         .. Kap.KapPolicy.Modules.Select(m => m.Id),
     ], StringComparer.Ordinal);
 

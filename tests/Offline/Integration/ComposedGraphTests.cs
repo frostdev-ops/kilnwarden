@@ -42,7 +42,7 @@ public sealed class ComposedGraphTests
         Assert.DoesNotContain(h.Log.Lines, l => l.StartsWith("E ", StringComparison.Ordinal));
         var reg = h.Host.Services.Get<ModuleRegistry>();
         var mods = reg.Modules;
-        foreach (var id in new[] { "identity", "acme", "updates", "schedules", "saved-commands", "extensions", "metrics", "webhooks", "public" })
+        foreach (var id in new[] { "identity", "acme", "updates", "schedules", "saved-commands", "supervision", "extensions", "metrics", "webhooks", "public" })
             Assert.Contains(mods, m => m.Spec.Id == id);
         // extensions can never take a first-party id (the registry would refuse a duplicate only while that module is up)
         Assert.All(mods, m => Assert.Contains(m.Spec.Id, ExtensionHost.ReservedIds));

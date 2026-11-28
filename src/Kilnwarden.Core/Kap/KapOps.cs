@@ -36,7 +36,7 @@ public static partial class KapOps
     /// <summary>Ops that record who asked in <c>by</c>: the client sets it to the caller ("web:&lt;user&gt;").</summary>
     public static readonly IReadOnlySet<string> ByOps = new HashSet<string>(StringComparer.Ordinal)
     {
-        "server_restart", "server_restart_cancel", "update_stage", "update_cancel", "update_rollback",
+        "server_restart", "server_restart_cancel", "update_stage", "update_remove", "update_cancel", "update_rollback", "backup_delete", "supervisor_set",
     };
 
     /// <summary>An op's budget in seconds (admin-protocol.md §4).</summary>

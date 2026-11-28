@@ -1,5 +1,91 @@
 # Changelog
 
+## 0.1.5 (2026-11-28)
+
+Server operations, asked for by Genshi on Nexus Mods: backup schedules keep only their newest backups, restart schedules
+can update the game first, and a new **Supervision** page shows what brings your server back after a restart or a crash.
+The first setup on rented servers that have no console and refuse `.cmd` uploads, asked for by JaceTheGrayOne on
+Nexus Mods: a `.txt` file over FTP, or an admin in the game. And mods by drag and drop: drop a mod's zip on the Mods
+page to install it at the next start, or remove one.
+
+Kilnwarden 0.1.5 needs Kiln 0.2.0-dev.31.31 or later on the server (an older Kiln doesn't load it): the
+server-operations parts and removing a mod use what that Kiln adds.
+
+### Setup on a rented server without a console
+- **A `.txt` file works where `.cmd` files are refused.** Hosts such as G-Portal, HostHavok, Apex Hosting and
+  BisectHosting give no console and refuse uploads of anything that counts as a program, `.cmd` files included. Upload
+  a text file `kiln/control/console/setup.txt` holding `kilnwarden setup hosted <name>` (or any Kilnwarden command)
+  over FTP and download the answer, `setup.result.json`, a few seconds later. Any name ending in `.txt` works and the
+  answer is the one a `.cmd` file gets. A file still uploading is never read (it must stay unchanged for 2 seconds),
+  and only Kilnwarden's commands run from it: for any other line the answer says so and nothing runs.
+- **`/kilnwarden setup` in the game.** A player with the server's admin rights (a user group with the kick/ban right,
+  or Kiln's permissions.json) can ask in the chat until the owner exists. The answer goes to that player alone: the
+  hosted checklist, then the link to create your account, which works once, for 15 minutes. Once the owner exists it
+  makes no link and says to ask the owner (**Users and roles**). Asking again waits 30 seconds per player (10 asks
+  every 10 minutes in all), and every ask is in the audit log. The name's claim link still comes from the console or a
+  `.txt` file: it is far too long to type from the chat.
+- No setup link that works over the internet appears by itself (the one in `kiln.log` still works on the server's own
+  computer only): one written at start-up could be taken first by anyone who can read the server folder (a read-only
+  FTP account, the host's support, a backup). The new links are never written to `kiln.log`; the log says who got one
+  in the game.
+- For permissions.json: `kilnwarden setup` is now an admin-level command (node `kilnwarden.command.kilnwarden.setup`;
+  deny it to keep it off in the game). `kilnwarden setup hosted`, `status` and `claim` stay console-only
+  (`kilnwarden.command.kilnwarden.setup.hosted`, `.status`, `.claim`), and so does the old name, `webadmin`.
+
+### Schedules
+- **Keep the newest K.** A backup schedule can keep only its newest 1 to 100 backups. It deletes only backups it made
+  itself: never one you made by hand, one an update made, or another schedule's, even when their names look alike. Before
+  it is switched on with a number, **Show what it would delete** lists what goes at its next run and after that, and you
+  confirm it for that number (changing the number asks again). Deleting backups needs the permission to delete them
+  (admins and owners); the run's history says what was kept and deleted.
+- A backup schedule without a name prefix now names its backups `scheduled-<date>` (Kiln needs a name).
+- **Update the game first.** A restart schedule can ask for a SteamCMD update before the server starts again. The
+  supervisor does the update (the Kiln Launcher, kilnctl's systemd unit or kilnctl supervise); a failed update is logged
+  and the server starts with the build it has.
+- A restart schedule asks the server at the moment it runs whether something will bring it back (before, it went by
+  what the server said when the panel connected). A server the Kiln Launcher started counts as "supported" while that
+  launcher is open.
+
+### Supervision (new page)
+- **Who brings the server back**, in plain words: kilnctl's systemd unit, the Kiln Launcher while it is open, kilnctl
+  supervise on a plain Windows server, a host that says it restarts any exit, or nothing.
+- **Crash restarts**: on or off, at most so many restarts in so many minutes (3 in 10 by default), and the waits before
+  each one (10, 30, then 60 seconds). Requested restarts count toward the limit, so nothing loops; a stop never restarts
+  the server. Past the limit the server stays down until someone starts it, and the page says why.
+- **Update the game before every restart** (requested ones and those after a crash).
+- The last exit (with a link to its crash report), the last restart, the last update and the supervisor's log.
+- The SteamCMD the supervisor runs is shown but can't be changed here: it is set where the supervisor runs (the
+  launcher's Settings, kilnctl's instance file, `kilnctl supervise --steamcmd`), so nobody with access to the panel can
+  make the server's PC run another program. Changing the rest needs a recent sign-in (password or code).
+
+### Mods: drag and drop
+The owner asked for drag and drop in the web panel as well as in the launcher; it helps most on rented hosts and VPSs,
+where there is no launcher and FTP won't take DLLs.
+- **Add mods.** Drop zips anywhere on the Mods page, or press **Add mods** and pick files. Each is read and uploaded in
+  pieces with progress (never held whole in memory, in the browser or the server), one at a time; Cancel stops it.
+- **What it is, before anything changes.** The panel tells mods apart the way the Kiln Launcher does: a Kiln mod, Kiln
+  itself, a native mod, a Kiln plugin, EMF, EML, ShroudForge, an XHL companion, other engines' mods, modpacks, DLLs by
+  their exports. A Kiln mod for the server shows where it goes (`kiln/mods/<id>`), whether it installs or updates (and
+  what it replaces), and whether players need it too (`"clients": "mod"`). A client-only mod is refused with the reason;
+  every other kind with what it is and where it would go (the panel stages Kiln mods only). A zip may be the mod's own
+  folder, a folder with the mod and a readme (the readme is left out), or laid out from the server folder.
+- **Staged, never live.** A checked mod is staged through Kiln.Admin and put in place at the next start, keeping the old
+  version for one rollback; the restart is offered right there where the panel can restart the server.
+- **Remove.** A mod folder's Remove takes it off at the next start, kept for one rollback (Kiln.Admin's new
+  `update_remove`, Kiln 0.2.0-dev.31.31; on an older Kiln the button stays hidden and the page says so). Cancel under Next
+  start keeps it. The panel's own folder and Kiln.Admin's can't be removed from here.
+- **Who.** Installing, updating and removing mods is the new permission `updates.install`: owner accounts, or a role
+  the owner names it in (a wildcard doesn't count). It replaces `updates.prepare` and `updates.stage`, which were owner
+  accounts' only. A Kiln update, the sources and the switches stay owner accounts'. Starting an upload now asks for a
+  recent sign-in (password or code), before any bytes go, and staging asks again once that is over ten minutes old; an
+  upload's pieces belong to the account that started it.
+- **Written down.** Every staged change (install, update, removal, rollback) is in the audit log (who, the file, its
+  SHA-256, what goes where) and is the new webhook event `mod.staged`, for Discord.
+- Uploads keep their cap (256 MiB by default, `updates.json` `maxUploadBytes`), the archive checks (no absolute paths,
+  `..`, links or device names; limits on the unpacked size, the number of files and the compression ratio) and the
+  per-address limits. Through the relay, an upload is limited by the relay's own budget (4 MiB/s and 8 GiB a day per
+  server, docs/hosting-routes.md), not by a per-upload cap.
+
 ## 0.1.4 (2026-11-26)
 
 The Kiln Launcher's **Open web panel** opens your hosted address once it works, and dialogs over the Map page take your

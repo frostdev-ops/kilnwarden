@@ -42,8 +42,8 @@ server's loopback address.
 2. **In the server console**, type `kilnwarden setup hosted myserver` (your name: 3 to 40 of `a-z`, `0-9` and `-`, not
    starting or ending with `-`; a few are kept for Kiln itself, such as `www`, `api`, `admin`, `kiln` or `claim`). It
    writes every setting itself (relay.json, settings.json's TLS mode, acme.json's DNS-01) and answers with a claim link.
-   No web console? Upload a text file holding the command as `kiln/control/console/setup.txt`, rename it to
-   `setup.cmd`, and download `setup.result.json` a few seconds later.
+   No web console? Upload a text file holding the command as `kiln/control/console/setup.txt` and download
+   `setup.result.json` a few seconds later (Kilnwarden 0.1.5; the next section has the steps).
 3. **Claim the name.** Open the claim link yourself (it works once, for 15 minutes), sign in with your Discord account
    (a member of the Kiln Discord; one name per account), check the name and press **Claim**.
 4. **About two minutes later, type `kilnwarden setup`.** Until the name is ready it shows a checklist (connected,
@@ -60,6 +60,57 @@ opens it through the relay, for an hour at a time. The account link of step 4 is
 trusted Let's Encrypt certificate, so the browser checks the panel's identity before the password is typed. The link in
 `kiln.log` only works on the server's own machine: it never creates the owner through the relay, so a log shared for
 help opens nothing. Neither the claim link nor the account link is written to `kiln.log`.
+
+### No console, and the host refuses `.cmd` files (Kilnwarden 0.1.5)
+
+Some hosts (G-Portal, HostHavok, Apex Hosting, BisectHosting and others) give no console and refuse uploads of
+anything that counts as a program, and a `.cmd` file counts as one there. Kilnwarden 0.1.5 reads plain `.txt` files
+in Kiln's console folder itself, and an admin can also ask for the account link in the game. Thanks to JaceTheGrayOne
+on Nexus Mods for the report and both ideas.
+
+**By FTP** (upload a text file, download the answer):
+
+1. **Install** as in step 1 above, and start the server.
+2. On your PC, make a text file named `setup.txt` holding one line: `kilnwarden setup hosted myserver` (your name, as
+   in step 2 above). Upload it into `kiln/control/console/`, and keep its name as it is.
+3. A few seconds later, download `kiln/control/console/setup.result.json` and open it in a text editor. Its `output`
+   lines hold the claim link. Open it yourself (it works once, for 15 minutes) and claim the name with Discord.
+4. About two minutes later, upload `setup.txt` again, now holding `kilnwarden setup`, and download
+   `setup.result.json` again. Until the name is ready it holds the checklist; then the link to create your account at
+   `https://myserver.kiln.nexus/setup#token=...` (it works once, for 30 minutes).
+5. Open it, choose your name and password, and you are in.
+
+`kilnwarden status` works the same way (any name works, such as `status.txt`, answered in `status.result.json`).
+Kilnwarden reads a `.txt` file once it has stopped changing for 2 seconds, so a file still uploading is never read,
+then removes it, as Kiln does with a `.cmd` file. Only Kilnwarden's commands (`kilnwarden setup`, `kilnwarden setup
+hosted <name>`, `kilnwarden status`, `kilnwarden claim`) run from a `.txt` file; for any other line the answer says so
+and nothing runs (Kiln's own commands still need a `.cmd` file). A file saved by Notepad works, whichever encoding.
+
+**In the game** (an admin types a command):
+
+Join your server as a player with its admin rights: a user group with the kick/ban right in
+`enshrouded_server.json`, such as the admin group's password, or a grant in Kiln's `permissions.json`.
+
+1. Once the name is claimed (steps 2 and 3 above), type `/kilnwarden setup` in the chat. The answer is a chat line
+   only you see: until the name is ready, the checklist; then the link to create your account. It works once, for 15
+   minutes; type it into your browser.
+2. On a server that runs on the PC you play on, `/kilnwarden setup` works without hosted access: the link then works
+   in a browser on that PC.
+3. Once the owner exists, `/kilnwarden setup` says so and makes no link. Your helpers get an account from the owner
+   in the panel (**Users and roles > New account**), or sign in with Discord if the owner switched that on.
+
+Asking again waits 30 seconds per player (10 asks every 10 minutes in all), and every ask is in the panel's audit log.
+`kilnwarden setup hosted` and the claim link stay in the console and in console files: the claim link is far too long
+to type from the game's chat. Players without the admin rights get Kiln's "You may not use /kilnwarden".
+
+**Why this is safe.** Apart from the link in `kiln.log`, which works only on the server's own computer, no setup link
+appears by itself: each one needs an action from someone who runs the server (a file uploaded into the server folder,
+the console, or an admin in the game). A link that works over the internet, written at start-up without one, could be
+taken first by anyone who can read the server folder: a sub-user with read-only file access, the host's support, a
+backup or a shared support zip, and whoever opens it first becomes the owner. Uploading a file proves write access to
+the server folder, the same proof as a `.cmd` file. In the game, only players with the server's admin rights can ask,
+only until the owner exists, and the answer goes to that player alone, never to the other players. These links are
+never written to `kiln.log` or any other log; the log only says who got one in the game.
 
 ### By hand (Kilnwarden 0.1.1, or to see what the console writes)
 
@@ -106,6 +157,11 @@ open `https://myserver.kiln.nexus` in your browser and sign in with your panel a
 | The browser: "connection closed" / "can't be reached" at `https://myserver.kiln.nexus` | The server is offline, the name is not registered, or not connected yet: the relay closes the connection without answering. |
 | The browser warns about the certificate | The Let's Encrypt certificate is not there yet (the panel serves its self-signed one meanwhile). Wait for `ACME: new certificate`; check `acme.json`. |
 | `the setup link is wrong or was used` | Each link works once; get a new one with `kilnwarden setup` (or restart for a new one in the log). |
+| `Kilnwarden: answered the console file setup.txt (1 line) in setup.result.json` | Your `.txt` file was read (0.1.5): download the answer next to it. |
+| `Kilnwarden: cannot read and remove the console file setup.txt (...)` | The file is read-only or still open on the server; nothing ran. Upload it again (or ask the host about file permissions). |
+| `Kilnwarden: a setup link (one use, 15 minutes) went to <player> (Steam <id>) in the game, in a chat line to that player alone` | An admin asked with `/kilnwarden setup` (0.1.5). Not you, and no owner yet? Check who knows your admin group's password. |
+| The game's chat: `You may not use /kilnwarden.` | You don't have the server's admin rights (step "In the game" above). |
+| The game's chat: `Wait 25 seconds, then type /kilnwarden setup again.` | Asked again too soon: one ask every 30 seconds per player, 10 every 10 minutes in all. |
 
 ### Who can reach what
 
@@ -123,6 +179,27 @@ open `https://myserver.kiln.nexus` in your browser and sign in with your panel a
   certificates, so no single certificate can cover every panel's name. You can't add a CAA record of your own: the
   zone is the operator's.
 - Limits per server: 20 browser connections at once (10 per visitor address), 4 MiB/s, 8 GiB a day.
+
+### Adding mods on a rented host (0.1.5)
+
+Hosts that block uploading programs by FTP don't stop you adding mods: drop the mod's zip on the panel's **Mods** page
+(README, "Adding mods from the panel"). The panel checks it, says what it is and where it goes, and stages it for the
+next start through Kiln's staged updates; **Restart now** applies it where the panel can restart the server. Only an
+owner account (or a role given `updates.install`) can, after a second password or code check.
+
+- **It is your action, under your host's terms.** The panel installs a mod as the server owner's own action, from inside
+  the server's process. Some hosts forbid uploading programs, by any route: their terms still apply, and the panel can't
+  tell you what they allow.
+- **Through hosted access**, an upload is one more encrypted connection through the relay (SNI passthrough: TLS ends in
+  the mod, frostdev.io never sees the file). The relay has no cap per upload or per connection; what limits an upload is
+  the panel's own cap (`updates.json` `maxUploadBytes`, 256 MiB by default, at most 1 GiB) and the relay's per-server
+  budget above: 4 MiB/s (both directions together, shared with everyone using the panel then), so 256 MiB takes a minute
+  or more, and 8 GiB a day, after which new connections are refused until the next UTC day. A connection idle for 15
+  minutes is closed; the upload's pieces each go in a request of their own (512 KiB), so a slow upload is not cut off by
+  that. Each piece has to arrive within the panel's request timeout (10 s by default, `settings.json` `limits.bodyTimeoutMs`).
+- **What can't go this way:** a client-only mod (players install it), and the kinds Kiln's staged updates don't place yet
+  (native mods, Kiln plugins, EMF, EML, ShroudForge, XHL companions, other engines' mods, modpacks). The panel says so
+  with where each would go; those need the Kiln Launcher or a copy made while the server is stopped.
 - The claim: frostdev.io keeps your Discord user ID with the name (for the one-name rule and bans), nothing else. Your
   name is yours to release or to move to a new key on [Your panel name](https://claim.kiln.nexus/);
   names nobody connects with for 90 days are released.
@@ -254,6 +331,8 @@ Direct IPv6 (`bind` `::` and a firewall rule) works too, but then IPv4-only visi
 | IPv6 only | the same, IPv6 |
 | Docker | the same, in a container |
 | The console folder over FTP (`kilnwarden setup`, `kilnwarden status`) | `tests/Offline/Mod/ModLoadTests.cs` (Kiln's test harness) |
+| `.txt` console files (0.1.5): the same answer as a `.cmd` file, uploads in progress, other lines, encodings, limits | `tests/Offline/Hosting/ConsoleFolderTests.cs`; `tests/Offline/Mod/ModLoadTests.cs` (the real mod in Kiln's test harness) |
+| `/kilnwarden setup` in the game (0.1.5): admins only, the answer to that player alone, one use, 15 minutes, the limits, no link in any log | `tests/Offline/Setup/GameSetupTests.cs`; `tests/Offline/Mod/ModLoadTests.cs` (Kiln's permission check and chat) |
 | remoteSetup, setup links, relay errors | `tests/Offline/Hosting/RemoteSetupTests.cs` |
 | Claim links (Settings, `kilnwarden claim`) | `tests/Offline/Relay/ClaimLinkTests.cs`; the web tour (`web/e2e/tour.spec.ts`) |
 | The claim through Discord, then the panel through the relay | our end-to-end tests (the real mod, the claim pages, a fake Discord) |

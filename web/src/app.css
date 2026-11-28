@@ -229,6 +229,16 @@ body { overflow: hidden; }
 .wa-folder-row { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--k-line); }
 .wa-folder-row:last-child { border-bottom: 0; }
 .wa-folder-name { min-width: 0; flex: 1 1 220px; overflow-wrap: anywhere; }
+/* Mods: Add mods (0.1.5): the drop zone and its queue */
+.wa-drop { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: center; min-height: 104px; padding: 18px;
+  border: 1px dashed var(--k-line-strong); border-radius: var(--k-radius-m); background: var(--k-well); cursor: pointer; text-align: center; }
+.wa-drop:hover, .wa-drop:focus-visible { border-color: var(--k-ember-400); }
+.wa-drop:focus-visible { outline: 2px solid var(--k-gold-400); outline-offset: 2px; }
+.wa-drop-over { border-style: solid; border-color: var(--k-ember-400); box-shadow: inset 0 0 0 1px var(--k-ember-400); background: var(--k-bg-3); }
+.wa-drop-list { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.wa-drop-item { display: flex; flex-direction: column; gap: 6px; padding: 8px 0; border-bottom: 1px solid var(--k-line); }
+.wa-drop-item:last-child { border-bottom: 0; }
+.wa-drop-item progress { width: 100%; accent-color: var(--k-ember-500); }
 .wa-group-title { margin: 8px 0 2px; font-family: var(--k-font-label); color: var(--k-text-2); font-size: 14px; }
 .wa-template-help { margin: 0; padding-left: 18px; font-size: 15px; color: var(--k-text-2); }
 .wa-template-help code { color: var(--k-text-1); }

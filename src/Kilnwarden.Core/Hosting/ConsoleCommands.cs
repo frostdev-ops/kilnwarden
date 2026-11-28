@@ -5,12 +5,30 @@ using Kilnwarden.Setup;
 
 namespace Kilnwarden.Hosting;
 
-/// <summary>The server console's <c>kilnwarden</c> command (the mod declares it for the console only; <c>webadmin</c> is its old name). On a rented game
-/// server it works with file access alone: a text file <c>kiln/control/console/&lt;name&gt;.cmd</c> holding
-/// <c>kilnwarden setup</c>, uploaded over FTP, and its answer in <c>&lt;name&gt;.result.json</c> next to it (Kiln's
-/// console folder); also the host's web console and <c>kilnctl cmd</c>. These build the answer's text.</summary>
+/// <summary>A player who typed <c>/kilnwarden setup</c> in the game's chat (0.1.5): their name and SteamID64 (0 when
+/// Kiln does not know it), for the rate limit and the audit log.</summary>
+public sealed record GameCaller(string Name, ulong SteamId)
+{
+    /// <summary>The rate limit's key: the Steam id, else the name.</summary>
+    internal string Key => SteamId != 0 ? $"steam:{SteamId}" : $"name:{Name}";
+}
+
+/// <summary>One console line's answer, as an entry of Kiln's &lt;name&gt;.result.json: whether it ran to its end, the
+/// lines it sent back, and why not (<c>ParseError</c>: the line did not match the command).</summary>
+public sealed record ConsoleAnswer(bool Ok, IReadOnlyList<string> Output, string? Error = null, bool ParseError = false);
+
+/// <summary>The server console's <c>kilnwarden</c> command (<c>webadmin</c> is its old name). On a rented game server it
+/// works with file access alone: a text file <c>kiln/control/console/&lt;name&gt;.cmd</c> (Kiln's console folder) or,
+/// since 0.1.5, <c>&lt;name&gt;.txt</c> (<see cref="ConsoleFolder"/>, for hosts that refuse <c>.cmd</c> uploads) holding
+/// <c>kilnwarden setup</c>, uploaded over FTP, and its answer in <c>&lt;name&gt;.result.json</c> next to it; also the
+/// host's web console and <c>kilnctl cmd</c>. Since 0.1.5 a player with the server's admin rights may type
+/// <c>/kilnwarden setup</c> in the game while no owner exists (<see cref="GameSetup"/>). These build the answers' text.</summary>
 public static class ConsoleCommands
 {
+    /// <summary>How long the game's setup link works (0.1.5): shorter than the console's, as it is shown on a game screen
+    /// (which may be streamed or captured) and reaches the player over the game's own connection.</summary>
+    public static readonly TimeSpan GameLinkLife = TimeSpan.FromMinutes(15);
+
     /// <summary>Why the panel is off when the mod did not start it (0.1.2: the old name's copy is still installed), so
     /// the console says exactly what to do instead of "not running".</summary>
     public static string? Off { get; set; }
@@ -49,6 +67,42 @@ public static class ConsoleCommands
         if (setup?.ConsoleHostedProgress(h => first.NewHostedLink(h) ?? "") is { } hosted) return hosted;
         return first.NewBlock() is { } block ? string.Join("\n", block) : $"{Product.Name} cannot make a setup link now (see kiln.log).";
     }
+
+    /// <summary><c>/kilnwarden setup</c> typed in the game by <paramref name="caller"/>, whom Kiln has checked for the
+    /// server's admin rights (CommandPermission.Admin: the user group's kick/ban right, or permissions.json). The mod sends
+    /// the answer to that player alone, in a private chat line. While no owner exists: the link to create the owner (one
+    /// use, <see cref="GameLinkLife"/>), or during the hosted setup its checklist and, once the name is secure, the link
+    /// there. Once the owner exists it makes no link and points to the panel's own way in (Users and roles). Rate limited
+    /// (one ask every 30 seconds per player, 10 every 10 minutes in all) and audited; the link is never written to
+    /// kiln.log or any other log.</summary>
+    public static string GameSetup(WebAdminHost? host, GameCaller caller)
+    {
+        try { return GameSetupText(host, caller); }
+        catch (InvalidOperationException) { return $"{Product.Name} is still starting; try again in a few seconds."; }
+    }
+
+    private static string GameSetupText(WebAdminHost? host, GameCaller caller)
+    {
+        if (host?.Services.TryGet<Auth.FirstRunSetup>() is not { } first) return NotRunning;
+        if (first.OwnerExists)
+        {
+            first.AuditGame(caller, "owner_exists");
+            return SetupTexts.GameOwnerExists(PublicAddress(host));
+        }
+        if (host.Endpoints.Count == 0) return $"{Product.Name} is not listening yet; try again in a few seconds.";
+        if (first.GameWait(caller) is { } wait)
+        {
+            first.AuditGame(caller, "rate_limited");
+            return SetupTexts.GameWait(wait);
+        }
+        var setup = host.Services.TryGet<SetupComponent>();
+        if (setup?.ConsoleHostedProgress(h => first.NewHostedLink(h, caller) ?? "", game: true) is { } hosted) return hosted;
+        return first.NewGameBlock(caller) is { } block ? string.Join("\n", block) : $"{Product.Name} cannot make a setup link now (see kiln.log).";
+    }
+
+    /// <summary>The panel's hosted address (relay.json's host while hosted access is on), or null.</summary>
+    private static string? PublicAddress(WebAdminHost host) =>
+        host.Services.TryGet<Relay.RelayStatus>()?.Describe() is { Enabled: true, Host.Length: > 0 } r ? $"https://{r.Host}/" : null;
 
     /// <summary><c>kilnwarden claim</c>: a claim link for relay.json's host, for the relay's Discord claim pages (a rented
     /// game server's owner, who can't reach the panel before the name is registered, gets it from the answer file over
@@ -108,6 +162,60 @@ public static class ConsoleCommands
             "claim" => Claim(host),
             _ => null,
         };
+    }
+
+    /// <summary>One line of a console file (<see cref="ConsoleFolder"/>'s <c>&lt;name&gt;.txt</c>, 0.1.5) if it is one of
+    /// Kilnwarden's commands, read as Kiln reads it in a <c>.cmd</c> file: an optional leading <c>/</c>, the words in any
+    /// case, <c>kilnwarden</c> or <c>webadmin</c> then <c>setup [hosted &lt;name&gt;]</c>, <c>status</c> or
+    /// <c>claim</c>; the answer's lines as Kiln splits a reply. Null for any other line (Kiln's own commands, other mods').</summary>
+    public static ConsoleAnswer? RunLine(WebAdminHost? host, string line)
+    {
+        var words = Words(line);
+        if (words.Count == 0 || !(words[0].Equals("kilnwarden", StringComparison.OrdinalIgnoreCase) || words[0].Equals("webadmin", StringComparison.OrdinalIgnoreCase)))
+            return null;
+        const string expected = "setup | status | claim";
+        if (words.Count == 1) return new ConsoleAnswer(false, [], $"incomplete command, expected {expected}", ParseError: true);
+        var sub = words[1].ToLowerInvariant();
+        var most = sub == "setup" ? 4 : 2;  // setup [what] [name]; status and claim take nothing
+        if (sub is not ("setup" or "status" or "claim")) return new ConsoleAnswer(false, [], $"unknown '{words[1]}', expected {expected}", ParseError: true);
+        if (words.Count > most) return new ConsoleAnswer(false, [], $"too many arguments: '{string.Join(' ', words.Skip(most))}'", ParseError: true);
+        var text = sub switch
+        {
+            "setup" => Setup(host, words.ElementAtOrDefault(2) ?? "", words.ElementAtOrDefault(3) ?? ""),
+            "status" => Status(host),
+            _ => Claim(host),
+        };
+        return new ConsoleAnswer(true, [.. text.Replace("\r\n", "\n").Split('\n').Select(l => l.TrimEnd()).Where(l => l.Length > 0)]);
+    }
+
+    /// <summary>The words of a command line: an optional leading <c>/</c> (Kiln's prefix), split at white space, a
+    /// "quoted word" as one.</summary>
+    private static List<string> Words(string line)
+    {
+        var s = line.Trim();
+        if (s.StartsWith('/')) s = s[1..];
+        var words = new List<string>();
+        var i = 0;
+        while (i < s.Length)
+        {
+            if (char.IsWhiteSpace(s[i]))
+            {
+                i++;
+                continue;
+            }
+            if (s[i] == '"')
+            {
+                var end = s.IndexOf('"', i + 1);
+                if (end < 0) end = s.Length;
+                words.Add(s[(i + 1)..end]);
+                i = end + 1;
+                continue;
+            }
+            var start = i;
+            while (i < s.Length && !char.IsWhiteSpace(s[i])) i++;
+            words.Add(s[start..i]);
+        }
+        return words;
     }
 
     private static string Addresses(WebAdminHost host)

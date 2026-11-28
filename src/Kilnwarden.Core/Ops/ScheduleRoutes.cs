@@ -31,8 +31,41 @@ internal static class ScheduleRoutes
     public static bool IsSensitive(string kind) => kind is "restart" or "command";
 
     public static void Map(ModuleRegistration m, ScheduleStore store, SavedCommandStore saved, Scheduler scheduler, AuthService auth, KapClient kap,
-        CommandRunner runner, TimeProvider time)
+        CommandRunner runner, TimeProvider time, OwnedBackupStore owned)
     {
+        // (0.1.5) keep-K's "would delete": GET /retention?keep=K[&schedule=<id>] -> what a backup schedule keeps and deletes
+        // now and after its next backup (only its own backups that Kiln.Saves still lists); required before keep-K is
+        // switched on (the schedule is saved with keepConfirmed = K)
+        m.MapGet("/retention", RouteAccess.Requires(View), async ctx =>
+        {
+            var p = OpsHttp.User(ctx);
+            var q = ctx.Request.QueryValues;
+            if (!q.TryGetValue("keep", out var ks) || !int.TryParse(ks, out var keep) || keep is < 1 or > ScheduleInput.KeepMax)
+                return OpsHttp.Fail(422, "invalid", $"keep: 1 to {ScheduleInput.KeepMax}");
+            var id = q.TryGetValue("schedule", out var sid) && sid.Length > 0 ? sid : null;
+            if (id is not null && store.Find(id) is not { Kind: "backup" }) return HttpResponse.NotFound();
+            var d = KapGate.CheckOp(p, "backup_list", null, auth.Registry, auth.Now, requireRecent: false);
+            if (!d.Allowed) return OpsHttp.Refused(d);
+            var mine = id is null ? [] : owned.Of(id);
+            IReadOnlyList<ListedBackup> listed = [];
+            string? note = null;
+            if (mine.Count > 0)
+            {
+                var r = await kap.CallAsync(p.Caller(), "backup_list", null, ctx.Aborted).ConfigureAwait(false);
+                if (!r.Ok) return OpsHttp.KapFailed(r);
+                listed = OwnedBackupStore.Listed(r.Data);
+            }
+            else note = id is null ? "a new schedule has made no backups yet" : "this schedule has made no backups yet";
+            var plan = OwnedBackupStore.Plan(mine, listed, keep);
+            JsonArray Arr(IEnumerable<ListedBackup> xs) => new([.. xs.Select(b => (JsonNode)new JsonObject { ["folder"] = b.Folder, ["name"] = b.Name, ["created"] = b.Created.ToString("O") })]);
+            return HttpResponse.Json(new JsonObject
+            {
+                ["keep"] = keep, ["own"] = mine.Count, ["keeps"] = Arr(plan.Keeps), ["deletesNow"] = Arr(plan.DeletesNow),
+                ["deletesAfterNext"] = Arr(plan.DeletesAfterNext), ["note"] = note,
+                ["canDelete"] = kap.Session?.Ops.Contains("backup_delete") == true,
+                ["rule"] = "Only backups this schedule made are ever deleted: never one made by hand, by an update, or by another schedule.",
+            });
+        });
         m.MapGet("", RouteAccess.Requires(View), ctx =>
         {
             var now = time.GetUtcNow();
@@ -104,6 +137,7 @@ internal static class ScheduleRoutes
             {
                 // enabling is a new approval: the enabler becomes the actor and must be allowed to run it now
                 if (IsSensitive(cur.Kind) && !auth.RecentlyAuthenticated(p)) return Denied(auth, ctx, p, "schedules.enable", cur);
+                if (KeepUnconfirmed(cur) is { } k) return k;
                 if (await CheckActionAsync(p, cur, saved, auth, runner).ConfigureAwait(false) is { } no) return no;
             }
             var now = time.GetUtcNow();
@@ -196,6 +230,7 @@ internal static class ScheduleRoutes
     {
         var s = ScheduleInput.Parse(OpsHttp.Body(ctx), time, out var problems);
         if (s is null) return (null, OpsHttp.Fail(422, "invalid", string.Join("; ", problems)));
+        if (s.Enabled && KeepUnconfirmed(s) is { } k) return (null, k);
         if (IsSensitive(s.Kind) && !auth.RecentlyAuthenticated(p))
         {
             OpsHttp.Audit(auth.Audit, "schedules.save", p, ctx.ClientAddress, false, "reauth_required", new JsonObject { ["kind"] = s.Kind });
@@ -229,8 +264,18 @@ internal static class ScheduleRoutes
         }
         var op = s.Kind switch { "restart" => "server_restart", "backup" => "backup_create", _ => "broadcast" };
         var d = KapGate.CheckOp(p, op, null, auth.Registry, auth.Now, requireRecent: false);
-        return d.Allowed ? null : OpsHttp.Refused(d);
+        if (!d.Allowed) return OpsHttp.Refused(d);
+        // keep-K deletes through backup_delete: whoever saves it must be allowed to
+        if (ScheduleInput.Keep(s) is not null && KapGate.CheckOp(p, "backup_delete", null, auth.Registry, auth.Now, requireRecent: false) is { Allowed: false } del)
+            return OpsHttp.Refused(del);
+        return null;
     }
+
+    /// <summary>A backup schedule with keep-K may only be on once its "would delete" preview was confirmed for that K.</summary>
+    private static HttpResponse? KeepUnconfirmed(Schedule s) =>
+        ScheduleInput.Keep(s) is { } k && !ScheduleInput.KeepConfirmed(s)
+            ? OpsHttp.Fail(409, "retention_unconfirmed", $"keep {k}: look at what it would delete first (GET /api/schedules/retention?keep={k}) and save it with keepConfirmed {k}")
+            : null;
 
     internal static DateTimeOffset? NextSlot(Schedule s, TimeProvider time, DateTimeOffset now)
     {

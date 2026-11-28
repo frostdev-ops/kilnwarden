@@ -10,7 +10,9 @@ namespace Kilnwarden.Auth;
 /// <summary>Who may hand out what: nobody gives more than they have. The owner may do anything (but never leave the
 /// panel without an enabled owner). Anyone else may only manage accounts whose roles they cover, and only assign or edit
 /// roles they cover: every declared permission of the role is theirs, its command level is not above theirs, and it is
-/// not the owner role. Nobody changes their own roles or state through the users API.</summary>
+/// not the owner role, nor (0.1.5) a role that names updates.install (installing mods is code in the server: only an owner
+/// hands it out, so it never spreads past the owner's choice). Nobody changes their own roles or state through the users
+/// API.</summary>
 public static class Delegation
 {
     public static bool Covers(WebPrincipal actor, IEnumerable<RoleDef> roles, ModuleRegistry registry)
@@ -20,6 +22,7 @@ public static class Delegation
         foreach (var r in roles)
         {
             if (r.Id == BuiltinRoles.Owner) return false;
+            if (r.Grants.Contains(Ops.UpdateRoutes.Install, StringComparer.Ordinal)) return false;
             if (r.CommandLevel > actor.CommandLevel) return false;
             if (!WebPrincipal.Effective(r, registry).IsSubsetOf(mine)) return false;
         }

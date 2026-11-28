@@ -12,6 +12,7 @@ public sealed class WebAdminMod : Mod
     private WebAdminHost? _host;
     private GameThreadQueue? _game;
     private LegacyNotice? _notice;
+    private ConsoleFolder? _consoleFiles;
 #if LAB
     private Lab.LabProbe? _lab;
     private PacingHandler? _pacing;
@@ -23,6 +24,11 @@ public sealed class WebAdminMod : Mod
     public override void OnLoad()
     {
         var sw = Stopwatch.StartNew();
+        // 0.1.5: kiln/control/console/<name>.txt for hosts that refuse .cmd uploads (ConsoleFolder; JaceTheGrayOne on Nexus
+        // Mods), first of all, so it also says what to delete while the old name's copy keeps the panel off
+        _consoleFiles = new ConsoleFolder(WebAdminEnvironment.ConsoleDirectoryOf(Context.DataDirectory),
+            line => ConsoleCommands.RunLine(Volatile.Read(ref _host), line), new KilnLog(Log));
+        _consoleFiles.Start(TimeSpan.FromSeconds(1));
         // after the rename from Kiln Web Admin (kiln-webadmin): never two copies, and the old data folder moves over once.
         // Kiln's mod list knows a copy loaded from any folder (or the profile), loaded before this one or waiting for its turn.
         var kilnHasIt = Context.Info.Id != LegacyInstall.OldModId &&
@@ -81,14 +87,38 @@ public sealed class WebAdminMod : Mod
 
     // Each command also answers to its old first word, webadmin (Kiln Web Admin's name; the claim page and older notes
     // say "webadmin claim").
-    // The server console only (the console folder kiln/control/console/<name>.cmd, which works over FTP, and kilnctl
-    // cmd): on a rented game server without a browser on the machine, this is how the owner gets the first setup link.
-    // 0.1.2: "kilnwarden setup hosted <name>" sets up hosted access from the console alone (a rented server).
-    [Command("kilnwarden setup", Description = "what to do next to set up the panel; \"kilnwarden setup hosted <name>\" for a server without a browser",
-        Permission = CommandPermission.Console)]
+    // The server console (the console folder kiln/control/console/<name>.cmd, or <name>.txt since 0.1.5, which work over
+    // FTP, and kilnctl cmd): on a rented game server without a browser on the machine, this is how the owner gets the
+    // first setup link. 0.1.2: "kilnwarden setup hosted <name>" sets up hosted access from the console alone.
+    // 0.1.5 (JaceTheGrayOne on Nexus Mods): "/kilnwarden setup" in the game too, for a player with the server's admin
+    // rights (Kiln's admin check: the user group's kick/ban right, or permissions.json's node): the link to create the
+    // owner comes back in a chat line to that player alone, while no owner exists (ConsoleCommands.GameSetup). Every
+    // other kilnwarden command, "setup hosted" included, and the old name stay console-only: Kiln refuses them to
+    // anyone below the console's level, and "setup hosted" from a source Kiln let past "setup" only (the game, a web
+    // panel's admin capped at Admin) falls through to the words of "setup" here, where it is refused.
+    [Command("kilnwarden setup", Description = "what to do next to set up the panel (in the game: admins, until the owner exists); " +
+                                               "\"kilnwarden setup hosted <name>\" for a server without a browser",
+        Permission = CommandPermission.Admin, Node = "kilnwarden.command.kilnwarden.setup")]
     [Command("webadmin setup", Description = "the old name of kilnwarden setup",
         Permission = CommandPermission.Console)]
-    private string SetupCommand(string what = "", string name = "") => ConsoleCommands.Setup(_host, what, name);
+    private string SetupCommand(CommandContext c, string what = "", string name = "")
+    {
+        if (what.Equals("hosted", StringComparison.OrdinalIgnoreCase)) return Setup.SetupTexts.HostedConsoleOnly;
+        if (InGame(c.Source))
+            return what.Length > 0 ? Setup.SetupTexts.GameUsage : ConsoleCommands.GameSetup(Volatile.Read(ref _host), new GameCaller(c.Source.Name, c.Source.SteamId));
+        return ConsoleCommands.Setup(_host, what, name);
+    }
+
+    [Command("kilnwarden setup hosted", Description = "hosted access for <name> (https://<name>.kiln.nexus) and the link to claim it",
+        Permission = CommandPermission.Console)]
+    [Command("webadmin setup hosted", Description = "the old name of kilnwarden setup hosted",
+        Permission = CommandPermission.Console)]
+    private string SetupHostedCommand(CommandContext c, string name = "") =>
+        InGame(c.Source) ? Setup.SetupTexts.HostedConsoleOnly : ConsoleCommands.Setup(_host, "hosted", name);
+
+    /// <summary>A player typing in the game (the console of a game that hosts its own world acts as its player but has
+    /// the console's rights).</summary>
+    private static bool InGame(CommandSource s) => s.Kind == CommandSourceKind.Player && !s.IsHostConsole;
 
     [Command("kilnwarden status", Description = "a checklist of the panel's setup: what is done, what is left, what to do next",
         Permission = CommandPermission.Console)]
@@ -111,6 +141,8 @@ public sealed class WebAdminMod : Mod
     public override void OnUnload()
     {
         var sw = Stopwatch.StartNew();
+        _consoleFiles?.Dispose();  // first: it waits for a look still running, which may ask the host
+        _consoleFiles = null;
         Context.Tick.Pre -= OnPre;
 #if LAB
         Context.Tick.Pre -= OnLabPre;

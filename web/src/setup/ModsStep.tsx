@@ -43,7 +43,7 @@ export function ModsStep({ route, back, next }: { route: Route | ""; back: () =>
   const check = useMutation({
     mutationFn: async () => {
       if (tab === "url") return ops.fetchUrl(url.trim(), sha.trim().toLowerCase());
-      return ops.upload({ name: file!.name, bytes: new Uint8Array(await file!.arrayBuffer()) });
+      return ops.upload({ name: file!.name, blob: file! });
     },
     onSuccess: (p) => { setPlan(p); setTrust(false); },
   });

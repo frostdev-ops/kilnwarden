@@ -5,7 +5,7 @@ your server from any browser, on a phone or a desktop. Players join with an unmo
 
 ## Quick start
 
-You need [Kiln](https://github.com/frostdev-ops/kiln) 0.2.0-dev.31.10 or later on the server.
+You need [Kiln](https://github.com/frostdev-ops/kiln) 0.2.0-dev.31.31 or later on the server.
 
 1. Stop the server.
 2. Unzip `kilnwarden-<version>.zip` into the server's `kiln/mods/` folder.
@@ -34,9 +34,11 @@ updates, player activity, metrics, webhooks, an audit log and an optional public
 - **Player activity:** who is on and for how long, joins, leaves and deaths, and playtime per player over 7 and 30 days.
 - **Schedules:** restarts with an in-game countdown, backups, announcements and saved commands. Every day at set times,
   every few hours, or once, and skipped when nobody is on if you like.
-- **Mods:** switch a mod off or on for the next start, load and reload mods, and install or update them from a zip or
-  a release URL. Every package is checked (SHA-256, and minisign signatures from publishers you trust), applied at the
-  next start, and can be rolled back once.
+- **Mods:** drop a mod's zip on the Mods page (or press **Add mods**) to install or update it, remove a mod, switch one
+  off or on, load and reload mods, or install from a release URL. The panel tells you what each package is and where it
+  goes before anything changes, and refuses the ones that can't run on a server (client-only mods, with the reason).
+  Every change is checked (SHA-256, and minisign signatures from publishers you trust), applied at the next start (the
+  panel offers the restart), and can be rolled back once. This helps most on rented hosts, where FTP won't take DLLs.
 - **Metrics:** players, tick and frame time, memory, CPU, GC pauses, mod faults and the time since the last save. Live,
   for 24 hours and for 30 days, with alert rules.
 - **Webhooks** to Discord or any HTTPS endpoint: joins, leaves, deaths, restarts, crashes, mod faults, failed saves,
@@ -67,7 +69,7 @@ The screenshots use demo data: a test server with made-up players.
 
 ## Requirements
 
-- An Enshrouded **dedicated server** with **Kiln 0.2.0-dev.31.10 or later**, including Kiln's admin part (Kiln.Admin,
+- An Enshrouded **dedicated server** with **Kiln 0.2.0-dev.31.31 or later**, including Kiln's admin part (Kiln.Admin,
   installed by default on a server). An older Kiln refuses to load the mod.
 - Windows, or Linux with Wine or Proton. The panel works the same on both.
 - Players need nothing: Kilnwarden runs only on the server.
@@ -117,13 +119,55 @@ signed in, after checking the address itself; otherwise it opens the panel on yo
 2. About two minutes later, `kilnwarden setup` answers with a link to create your account at
    `https://myserver.kiln.nexus`. Open it and you are in.
 
-`kilnwarden status` shows the checklist at any time. Without a web console, put the command in a text file and upload it
-as `kiln/control/console/<anything>.cmd` over FTP; the answer appears next to it as `<anything>.result.json`.
+`kilnwarden status` shows the checklist at any time.
+
+**No console at all** (0.1.5): put the command in a text file named `setup.txt` and upload it into
+`kiln/control/console/` over FTP; a few seconds later the answer appears next to it as `setup.result.json`. Any name
+ending in `.txt` works. This is the way on hosts that refuse `.cmd` uploads (they count as programs there) and give no
+console, such as G-Portal, HostHavok, Apex Hosting and BisectHosting; Kiln's own `<anything>.cmd` files still work
+where the host allows them. Only Kilnwarden's commands run from a `.txt` file.
+
+**In the game** (0.1.5): a player with the server's admin rights (a user group with the kick/ban right) can type
+`/kilnwarden setup` in the chat until the owner exists. The answer is a chat line only that player sees: the hosted
+checklist, then the link to create the account, which works once, for 15 minutes. The claim link for the name still
+comes from the console or a `.txt` file (it is far too long to type from the chat). Once the owner exists, the command
+makes no link: the owner adds people in **Users and roles**. Thanks to JaceTheGrayOne on Nexus Mods for both ideas.
+[docs/hosting-routes.md](docs/hosting-routes.md) has the steps for both.
 
 How the console-only setup stays safe: until the owner exists, only the server console can open the panel to the
 internet, for an hour at a time, through the relay only (no port opens). The account link it gives works once, for 30
 minutes, and only once the name has its trusted certificate. The link in `kiln.log` never creates the account over the
-internet, so a log you share for help opens nothing. Neither link is written to `kiln.log`.
+internet, so a log you share for help opens nothing. Every other setup link needs the console, a file you upload into
+the server folder, or an admin in the game, so someone who can only read the server folder (a read-only FTP account,
+a backup, a shared support zip) can't take your panel first; and none of them is written to `kiln.log`.
+
+## Adding mods from the panel
+
+Open **Mods** and drop a mod's zip anywhere on the page, or press **Add mods** and pick one or more files. For each, the
+panel reads it, uploads it in pieces (with progress; Cancel stops it), and says what it is:
+
+- **A Kiln mod for the server** (`kiln.mod.json`, `"side"` server or both): it shows where it goes (`kiln/mods/<id>`),
+  whether it installs or updates (and replaces which version), and whether players need it too (`"clients": "mod"`:
+  everyone who joins needs the same mod in their own game). Tick that you trust where it comes from, then **Stage the
+  install**. It is put in place at the next start of the server, before any mod loads; **Restart now** appears where the
+  panel can restart the server (Supervision says who brings it back).
+- **A client-only mod** (`"side": "client"`) is refused with the reason: players add it to their own game.
+- **Another kind** (a native mod, a Kiln plugin, EMF, EML, ShroudForge, an XHL companion, a DLL, a modpack) is refused
+  with what it is and where it would go on a server: the panel stages Kiln mods only. Use the Kiln Launcher's Servers page
+  for those, or copy them there yourself while the server is stopped.
+
+**Remove** on a mod folder takes the mod off at the next start (it needs Kiln 0.2.0-dev.31.31 or later on the server);
+until then, **Cancel** under Next start keeps it, and after it, one rollback brings it back. A zip is fine as the mod's
+own folder zipped, a folder with the mod in it (a readme next to it is left out), or laid out from the server folder
+(`kiln/mods/<id>/...`). Several mods in one zip are refused: add each mod's zip.
+
+Only an owner account adds, updates and removes mods, or a role you name the permission `updates.install` in (Users &
+Roles, with `updates.view` to see the page; a wildcard like `updates.*` doesn't count, and only an owner can hand it
+out). The panel asks for your password or code again when an upload starts
+and when you stage it. **On a rented host,** the panel installs mods as your own action as the server's owner; your
+host's terms still apply (some forbid uploading programs). Through hosted access (`<name>.kiln.nexus`) uploads go
+through the relay like every page, encrypted end to end; see [docs/hosting-routes.md](docs/hosting-routes.md) for its
+limits.
 
 ## Pick your route
 
@@ -142,13 +186,15 @@ may see.
 The Kiln Launcher routes need Kiln 0.2.0-dev.31.14 or newer (see Install). You can also put the panel behind your own
 reverse proxy: turn its TLS off and mark the proxy as trusted.
 
-For a server you can only reach over FTP, `kilnwarden setup hosted <name>` does the whole setup from the console
-(above). The older switch `"remoteSetup": true` in `kiln/data/kilnwarden/settings.json` still opens the setup page to
-other machines before the owner exists; it stays off unless you turn it on.
+For a server you can only reach over FTP, `kilnwarden setup hosted <name>` does the whole setup from the console, or
+from a `.txt` file uploaded over FTP (above). The older switch `"remoteSetup": true` in
+`kiln/data/kilnwarden/settings.json` still opens the setup page to other machines before the owner exists; it stays off
+unless you turn it on.
 
 ## Security in plain words
 
-- **No default password.** The owner account is made with a one-time setup link from the server's log or console.
+- **No default password.** The owner account is made with a one-time setup link from the server's log or console, or
+  (0.1.5) one an admin asks for in the game, which only that player sees.
 - **It starts closed.** The panel listens only on the server's own machine until there is an owner and you open it up.
   Before that, only the server console's `kilnwarden setup hosted` makes it reachable, through hosted access, for an
   hour at a time, and only with the console's one-time link. A public address makes the log warn loudly.
@@ -160,7 +206,11 @@ other machines before the owner exists; it stays off unless you turn it on.
   checks, rate limits and lockouts, request size and time limits, and an optional IP allowlist.
 - **Everything is written down.** The audit log records every change and who made it.
 - **Checked packages.** Mod packages are checked by SHA-256, and by minisign signature against keys you trust. You
-  can require signatures.
+  can require signatures. A mod is code that runs in your server, so only an owner account can add, update or remove
+  one (or a role you give the "updates.install" permission by name), each time after a second password or code check.
+  Uploads are capped (256 MiB by default), read in pieces, and every archive is checked for paths that escape their
+  folder, links, Windows device names and zip bombs. Nothing is written over a running server: the change waits for the
+  next start, and the audit log (and your webhooks, event "mod.staged") say who added what, with its SHA-256.
 - **Your data stays on your server.** Accounts, logs, metrics and settings are in `kiln/data/kilnwarden/`. Secret
   files there (accounts, sessions, keys) are written owner-only. The panel only calls out to what you turn on: Let's Encrypt,
   Steam, the Discord sign-in broker, the relay, your webhooks, and the URLs you install mods from.
@@ -223,10 +273,10 @@ Read [docs/extension-api.md](docs/extension-api.md) and see the sample in `sampl
 ## Building from source
 
 You need .NET 10, [Bun](https://bun.sh), Rust with `cargo-xwin` and LLVM (for the Windows TLS library), and the
-`sdk/` folder of the Kiln release that `global.json` names (0.2.0-dev.31.10).
+`sdk/` folder of the Kiln release that `global.json` names (0.2.0-dev.31.31).
 
 ```sh
-bash tools/link-sdk.sh /path/to/kiln-0.2.0-dev.31.10/sdk
+bash tools/link-sdk.sh /path/to/kiln-0.2.0-dev.31.31/sdk
 bash native/kwtls/build.sh all              # the TLS library: dist/kwtls-1.0.0.dll and a host build for the tests
 (cd web && bun install --frozen-lockfile && bun run build && bun run test)
 dotnet test tests/Offline -c Release
@@ -270,3 +320,9 @@ hand. Players, markers and zones show without it.
 
 Made by Frostdev. Kilnwarden is unofficial and not affiliated with or endorsed by Keen Games. kiln.nexus is frostdev's
 own domain and has no affiliation with Nexus Mods (nexusmods.com).
+
+## Support
+
+[![Support Kiln and our mods on Ko-fi](https://frostdev.io/kiln/support/ko-fi-banner.png)](https://ko-fi.com/frostdev_ops)
+
+Kiln and our mods are free. If they make your Enshrouded better, you can support us on Ko-fi.

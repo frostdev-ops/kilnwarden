@@ -65,9 +65,10 @@ public sealed class ModLoadTests
         Directory.CreateDirectory(dir);
         var result = Path.Combine(dir, name + ".result.json");
         File.Delete(result);
-        // as over FTP: upload under another name, then rename (Kiln never reads a half-uploaded file)
-        File.WriteAllText(Path.Combine(dir, name + ".txt"), line + "\n");
-        File.Move(Path.Combine(dir, name + ".txt"), Path.Combine(dir, name + ".cmd"));
+        // as over FTP: upload under another name, then rename (Kiln never reads a half-uploaded file); not .txt, which
+        // Kilnwarden reads itself since 0.1.5
+        File.WriteAllText(Path.Combine(dir, name + ".part"), line + "\n");
+        File.Move(Path.Combine(dir, name + ".part"), Path.Combine(dir, name + ".cmd"));
         for (var i = 0; i < 200 && !File.Exists(result); i++)
         {
             kiln.Step(1);
@@ -125,7 +126,7 @@ public sealed class ModLoadTests
         // the old first word (Kiln Web Admin's) still answers
         Assert.Contains("[x] Owner account", Console(kiln, "status3", "webadmin status").ToJsonString());
         Assert.Contains("Your owner account exists. Finish the setup in the panel", Console(kiln, "setup2", "kilnwarden setup").ToJsonString());
-        // only the console may: a player in chat is refused (CommandPermission.Console)
+        // a player without the server's admin rights is refused (0.1.5: admins may ask in the game, GameSetupTests)
         var asPlayer = Console(kiln, "player", "#as steam 76561190000000002 Gus\nkilnwarden setup");
         Assert.True(asPlayer["results"]![0]!["denied"]!.GetValue<bool>(), asPlayer.ToJsonString());
         kiln.Unload(mod);
@@ -169,6 +170,161 @@ public sealed class ModLoadTests
         Assert.Contains("Connected to hosted access", status); // trying (nobody answers at the test relay)
         Assert.Contains("[x] Running: https://my-panel.kiln.nexus/", status);
         Assert.Contains("[ ] Owner account", status);
+        kiln.Unload(mod);
+    }
+
+    /// <summary>Kilnwarden's own console files (0.1.5): kiln/control/console/&lt;name&gt;.txt, as uploaded to a rented
+    /// server that refuses .cmd files; the answer is &lt;name&gt;.result.json beside it, as for a .cmd file.</summary>
+    private static JsonNode TextFile(KilnHarness kiln, string name, string text)
+    {
+        var dir = Path.Combine(kiln.ControlDirectory, "console");
+        Directory.CreateDirectory(dir);
+        var result = Path.Combine(dir, name + ".result.json");
+        File.Delete(result);
+        File.WriteAllText(Path.Combine(dir, name + ".txt"), text + "\n");
+        // read once it has not changed for 2 seconds, looked at every second; no game step needed
+        for (var i = 0; i < 300 && !File.Exists(result); i++) Thread.Sleep(50);
+        Assert.True(File.Exists(result), "no answer to the .txt file\n" + kiln.DumpLogs());
+        for (var i = 0; ; i++)
+        {
+            try { return JsonNode.Parse(File.ReadAllText(result))!; }
+            catch (System.Text.Json.JsonException) when (i < 20) { Thread.Sleep(50); }
+            catch (IOException) when (i < 20) { Thread.Sleep(50); }
+        }
+    }
+
+    private static string Output(JsonNode r) => string.Join("\n", r["results"]![0]!["output"]!.AsArray().Select(o => o!.GetValue<string>()));
+
+    private static string Token(string text) => System.Text.RegularExpressions.Regex.Match(text, @"/setup#token=([A-Za-z0-9_-]{43})").Groups[1].Value;
+
+    private static async Task<int> CreateOwnerAsync(int port, string token)
+    {
+        var body = $"{{\"token\":\"{token}\",\"name\":\"owner\",\"password\":\"correct horse battery staple 42\"}}";
+        using var tcp = new TcpClient();
+        await tcp.ConnectAsync(IPAddress.Loopback, port);
+        using var ssl = new SslStream(tcp.GetStream(), false, (_, _, _, _) => true);
+        await ssl.AuthenticateAsClientAsync("localhost");
+        var r = await ServerFixture.SendAsync(ssl, $"POST /api/auth/setup HTTP/1.1\r\nHost: localhost:{port}\r\nOrigin: https://localhost:{port}\r\n" +
+            $"Content-Type: application/json\r\nContent-Length: {body.Length}\r\n\r\n{body}");
+        return r.Status;
+    }
+
+    /// <summary>0.1.5 (JaceTheGrayOne on Nexus Mods): a rented server that refuses .cmd uploads gets the setup with a .txt
+    /// file: the answer a .cmd file gets through Kiln's console folder, with a link of its own; never in kiln.log.</summary>
+    [Fact]
+    public async Task A_txt_file_gets_the_answer_a_cmd_file_gets_on_hosts_that_refuse_cmd_uploads()
+    {
+        using var server = new TempDir();
+        using var mods = new TempDir();
+        var folder = ModFolder(mods);
+        var port = FreePort();
+        using var kiln = new KilnHarness(new KilnHarnessOptions { ServerDirectory = server.Path });
+        kiln.WriteServerConfig($"{{\"queryPort\": {port - 100}}}");
+        var mod = kiln.LoadFolder(folder);
+        kiln.Step(2);
+        Assert.True(mod.IsLoaded, mod.Error ?? kiln.DumpLogs());
+        WaitForLog(kiln, "panel at ", 1);
+
+        var viaCmd = Console(kiln, "setup", "kilnwarden setup");
+        var viaTxt = TextFile(kiln, "setup", "kilnwarden setup");
+        Assert.Equal("setup.txt", viaTxt["file"]!.GetValue<string>());
+        Assert.False(File.Exists(Path.Combine(kiln.ControlDirectory, "console", "setup.txt")));
+        foreach (var key in new[] { "line", "ok", "found", "denied", "canceled", "parseError" })
+            Assert.Equal(viaCmd["results"]![0]![key]!.ToJsonString(), viaTxt["results"]![0]![key]!.ToJsonString());
+        var (cmdAnswer, txtAnswer) = (Output(viaCmd), Output(viaTxt));
+        var (cmdToken, txtToken) = (Token(cmdAnswer), Token(txtAnswer));
+        Assert.Equal((43, 43), (cmdToken.Length, txtToken.Length));
+        Assert.NotEqual(cmdToken, txtToken);
+        Assert.Equal(cmdAnswer.Replace(cmdToken, "TOKEN"), txtAnswer.Replace(txtToken, "TOKEN"));
+        Assert.True(kiln.FindLogs("answered the console file setup.txt (1 line) in setup.result.json").Any(), kiln.DumpLogs());
+        Assert.DoesNotContain(txtToken, kiln.DumpLogs());
+        Assert.DoesNotContain(cmdToken, kiln.DumpLogs());
+        // Kiln's own commands still need a .cmd file: answered, not run
+        var other = TextFile(kiln, "other", "help");
+        Assert.Equal((false, false), (other["results"]![0]!["found"]!.GetValue<bool>(), other["results"]![0]!["ok"]!.GetValue<bool>()));
+        Assert.Equal(Kilnwarden.Hosting.ConsoleFolder.NotOurs, other["results"]![0]!["error"]!.GetValue<string>());
+        // the .txt file's link creates the owner, once; status says so through a .txt file too
+        Assert.Equal(200, await CreateOwnerAsync(port, txtToken));
+        Assert.NotEqual(200, await CreateOwnerAsync(port, cmdToken));
+        Assert.Contains("[x] Owner account", Output(TextFile(kiln, "status", "kilnwarden status")));
+        kiln.Unload(mod);
+    }
+
+    /// <summary>0.1.5 (JaceTheGrayOne on Nexus Mods): "/kilnwarden setup" in the game. Kiln's permission check lets only
+    /// a player with the server's admin rights (the user group's kick/ban right) run it; the link comes back in a chat line
+    /// to that player alone, never broadcast and never in kiln.log; asking again at once waits; "setup hosted" and the
+    /// console's other commands stay refused in the game; once the owner exists there is no link.</summary>
+    [Fact]
+    public async Task In_the_game_only_an_admin_gets_the_setup_link_and_only_in_their_own_chat()
+    {
+        using var server = new TempDir();
+        using var mods = new TempDir();
+        var folder = ModFolder(mods);
+        var port = FreePort();
+        using var kiln = new KilnHarness(new KilnHarnessOptions { ServerDirectory = server.Path });
+        kiln.WriteServerConfig($"{{\"queryPort\": {port - 100}}}");
+        var mod = kiln.LoadFolder(folder);
+        kiln.Step(2);
+        Assert.True(mod.IsLoaded, mod.Error ?? kiln.DumpLogs());
+        WaitForLog(kiln, "panel at ", 1);
+        var alice = kiln.Players.Join("Alice", 76561190000000011, PlayerPermissions.KickBan);
+        var bob = kiln.Players.Join("Bob", 76561190000000012);
+        var carol = kiln.Players.Join("Carol", 76561190000000013, PlayerPermissions.KickBan);
+        kiln.Step(2);
+        string Said(FakePlayer p) => string.Join("\n", p.Chat.Select(l => l.Text));
+        void Type(FakePlayer p, string line)
+        {
+            p.Say(line);
+            kiln.Step(2);
+        }
+
+        // not an admin: Kiln refuses before Kilnwarden hears of it
+        Type(bob, "/kilnwarden setup");
+        Assert.Contains("You may not use /kilnwarden", Said(bob));
+        Assert.DoesNotContain("token=", Said(bob));
+        Assert.False(kiln.FindLogs("went to Bob").Any());
+
+        // an admin: the link, in a chat line to them alone
+        Type(alice, "/kilnwarden setup");
+        var token = Token(Said(alice));
+        Assert.True(token.Length == 43, Said(alice) + "\n" + kiln.DumpLogs());
+        Assert.Contains($"https://127.0.0.1:{port}/setup#token={token}", Said(alice));
+        Assert.Contains("It works once, for 15 minutes", Said(alice));
+        var sent = kiln.Chat.Sent.Where(l => l.Text.Contains(token, StringComparison.Ordinal)).ToList();
+        Assert.NotEmpty(sent);
+        Assert.All(sent, l => Assert.Same(alice, l.To));
+        Assert.DoesNotContain(kiln.Chat.Sent, l => l.To is null && l.Text.Contains("token=", StringComparison.Ordinal));   // never broadcast
+        Assert.DoesNotContain(token, Said(bob));
+        Assert.DoesNotContain(token, Said(carol));
+        Assert.Contains(kiln.Chat.Typed, m => m.Text == "/kilnwarden setup" && m.Consumed);   // the typed line is shown to nobody
+        Assert.DoesNotContain(token, kiln.DumpLogs());
+        Assert.True(kiln.FindLogs("went to Alice (Steam 76561190000000011) in the game").Any(), kiln.DumpLogs());
+
+        // asked again at once: wait
+        Type(alice, "/kilnwarden setup");
+        Assert.Contains("seconds, then type /kilnwarden setup again.", Said(alice));
+        Assert.Single(alice.Chat, l => l.Text.Contains("token=", StringComparison.Ordinal));
+
+        // hosted access and the console's other commands stay console-only
+        Type(alice, "/kilnwarden setup hosted alpha");
+        Assert.Contains("kilnwarden setup hosted <name> runs from the server console only", Said(alice));
+        var relayFile = Path.Combine(kiln.DataDirectory, "kilnwarden", "relay.json");
+        Assert.False(File.Exists(relayFile) && File.ReadAllText(relayFile).Contains("alpha", StringComparison.Ordinal));   // nothing was set
+        Type(alice, "/kilnwarden status");
+        Assert.Contains("You may not use /kilnwarden status", Said(alice));
+        Type(alice, "/kilnwarden claim");
+        Assert.Contains("You may not use /kilnwarden claim", Said(alice));
+        Type(alice, "/webadmin setup");
+        Assert.Contains("You may not use /webadmin", Said(alice));
+
+        // the link creates the owner once; then the game says so and points to the panel's own way in
+        Assert.Equal(200, await CreateOwnerAsync(port, token));
+        Assert.NotEqual(200, await CreateOwnerAsync(port, token));
+        Type(carol, "/kilnwarden setup");
+        Assert.Contains("it has an owner account, so it makes no more setup links", Said(carol));
+        Assert.Contains("Users and roles > New account", Said(carol));
+        Assert.DoesNotContain("token=", Said(carol));
+        Assert.Contains("Your owner account exists.", Output(Console(kiln, "after", "kilnwarden setup")));   // the console as before
         kiln.Unload(mod);
     }
 

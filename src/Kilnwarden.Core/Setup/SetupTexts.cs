@@ -37,21 +37,60 @@ public static class SetupTexts
         return s.ToString();
     }
 
-    /// <summary><c>kilnwarden setup</c> during the console's hosted setup: where it is, and the account link once ready.</summary>
-    public static string HostedProgress(string host, IReadOnlyList<SetupStep> steps, string? link)
+    /// <summary><c>kilnwarden setup</c> during the console's hosted setup: where it is, and the account link once ready.
+    /// <paramref name="game"/>: the game's <c>/kilnwarden setup</c> (0.1.5), its link on a line of its own, working for
+    /// <paramref name="minutes"/>.</summary>
+    public static string HostedProgress(string host, IReadOnlyList<SetupStep> steps, string? link, bool game = false, int minutes = 30)
     {
         var s = new StringBuilder();
         if (link is not null)
         {
-            s.Append($"Ready. Open this link to create your owner account (it works once, for 30 minutes): {link}").Append('\n');
+            s.Append(game
+                ? $"Ready. Open this link to create your owner account (it works once, for {minutes} minutes):\n{link}"
+                : $"Ready. Open this link to create your owner account (it works once, for {minutes} minutes): {link}").Append('\n');
             s.Append($"Then bookmark https://{host}/");
             return s.ToString();
         }
         s.Append($"Setting up https://{host}/ :").Append('\n');
         foreach (var step in steps) s.Append("  " + Line(step, host)).Append('\n');
-        s.Append("Next: " + Next(steps, host, ownerExists: false));
+        s.Append("Next: " + Next(steps, host, ownerExists: false, game));
         return s.ToString();
     }
+
+    // ------------------------------------------------------------------------ the game's /kilnwarden setup (0.1.5)
+
+    /// <summary>The game's <c>/kilnwarden setup</c> while no owner exists and hosted access is not set up: the link (on a
+    /// line of its own, to type into a browser), where it works, and the way for a rented server.</summary>
+    public static IReadOnlyList<string> GameFirstStart(string link, int minutes, bool anyMachine)
+    {
+        if (anyMachine) return [$"{Product.Name}: open this link in any browser to create your owner account. It works once, for {minutes} minutes:", link];
+        return
+        [
+            $"{Product.Name}: open this link in a browser on the server's own computer to create your owner account. It works once, for {minutes} minutes:",
+            link,
+            "A rented server? Set up hosted access first: upload a text file kiln/control/console/setup.txt holding " +
+            "kilnwarden setup hosted <a name for your panel>, read setup.result.json, then type /kilnwarden setup again.",
+        ];
+    }
+
+    /// <summary>The game's <c>/kilnwarden setup</c> once the owner exists: no link, the panel's own way in instead.</summary>
+    public static string GameOwnerExists(string? address) =>
+        $"{Product.Name} is set up: it has an owner account, so it makes no more setup links. For an account of your own, ask the owner " +
+        "to add you in the panel (Users and roles > New account), or to switch on Discord sign-in for helpers." +
+        (address is null ? "" : $" The panel: {address}");
+
+    /// <summary>The game's <c>/kilnwarden setup</c> asked again too soon.</summary>
+    public static string GameWait(TimeSpan wait) =>
+        $"Wait {Math.Max(1, (int)Math.Ceiling(wait.TotalSeconds))} seconds, then type /kilnwarden setup again.";
+
+    /// <summary>The game's <c>/kilnwarden setup</c> with words after it.</summary>
+    public const string GameUsage = "In the game, type just /kilnwarden setup.";
+
+    /// <summary><c>kilnwarden setup hosted</c> from where it may not run: the game (its claim link is far too long to type
+    /// from the chat), or a remote tool without the console's rights.</summary>
+    public const string HostedConsoleOnly =
+        "kilnwarden setup hosted <name> runs from the server console only, or from a console file: upload a text file " +
+        "kiln/control/console/setup.txt holding that line, then read setup.result.json next to it.";
 
     /// <summary><c>kilnwarden status</c>: the checklist and the next step's exact action.</summary>
     public static string Status(string running, IReadOnlyList<SetupStep>? steps, string route, string host, bool ownerExists, bool done, string? extra)
@@ -98,10 +137,20 @@ public static class SetupTexts
         };
     }
 
-    private static string Next(IReadOnlyList<SetupStep> steps, string host, bool ownerExists)
+    private static string Next(IReadOnlyList<SetupStep> steps, string host, bool ownerExists, bool game = false)
     {
         var first = steps.First(x => x.State != "done");
         if (first.State == "failed") return first.Problem?.Fix ?? "see above.";
+        if (game)
+            return first.Id switch
+            {
+                "claimed" when first.Note == "claim" =>
+                    $"open the claim link and sign in with Discord. No link, or it expired? Run kilnwarden setup hosted {PanelNames.LabelOf(host)} in the server console " +
+                    "(or upload it as kiln/control/console/setup.txt).",
+                "claimed" when first.Note == "moving" => "wait: the name switches to this server by itself.",
+                "secure" or "ready" => "wait about a minute, then type /kilnwarden setup again.",
+                _ => "wait a few seconds, then type /kilnwarden setup again.",
+            };
         return first.Id switch
         {
             "claimed" when first.Note == "claim" => $"open the claim link and sign in with Discord. No link, or it expired? Type kilnwarden setup hosted {PanelNames.LabelOf(host)}",

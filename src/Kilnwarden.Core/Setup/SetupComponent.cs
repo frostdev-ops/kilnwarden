@@ -762,8 +762,10 @@ public sealed class SetupComponent : IWebAdminComponent, IPublicAddress
     }
 
     /// <summary><c>kilnwarden setup</c> while hosted access is on and no owner exists: the checklist, and once the name has
-    /// its trusted certificate, the one-time link to create the owner there (30 minutes; never in kiln.log).</summary>
-    internal string? ConsoleHostedProgress(Func<string, string> hostedLink)
+    /// its trusted certificate, the one-time link to create the owner there (30 minutes; never in kiln.log).
+    /// <paramref name="game"/>: the game's <c>/kilnwarden setup</c> (0.1.5), whose link works for
+    /// <see cref="ConsoleCommands.GameLinkLife"/>.</summary>
+    internal string? ConsoleHostedProgress(Func<string, string> hostedLink, bool game = false)
     {
         // settings.json remoteSetup (before 0.1.2): kiln.log's kind of link works from anywhere, so that block stays
         if (Auth.OwnerExists || _b.Settings.Current.RemoteSetup || HostedSteps(out var host) is not { } steps) return null;
@@ -771,7 +773,8 @@ public sealed class SetupComponent : IWebAdminComponent, IPublicAddress
         MaybeProbe();
         // The last step validates both the served certificate and trust, just as the owner's browser will.
         var ready = steps.All(s => s.State == "done");
-        return SetupTexts.HostedProgress(host, steps, ready ? hostedLink(host) : null);
+        var life = game ? ConsoleCommands.GameLinkLife : HostedLinkLife;
+        return SetupTexts.HostedProgress(host, steps, ready ? hostedLink(host) : null, game, (int)life.TotalMinutes);
     }
 
     /// <summary>The checklist lines for <c>kilnwarden status</c>.</summary>

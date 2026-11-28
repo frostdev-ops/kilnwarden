@@ -37,6 +37,7 @@ export const ENTRIES: Record<string, { path: string; group: NavItem["group"]; or
   mods: { path: "/mods", group: "server", order: 80 },
   updates: { path: "/mods", group: "server", order: 80 },
   schedules: { path: "/schedules", group: "server", order: 85 },
+  supervision: { path: "/supervision", group: "server", order: 87 },
   "saved-commands": { path: "/saved-commands", group: "server", order: 71 },
   metrics: { path: "/metrics", group: "server", order: 86 },
   webhooks: { path: "/webhooks", group: "panel", order: 930 },

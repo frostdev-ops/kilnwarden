@@ -3,7 +3,7 @@
 
 [size=3][b][url=https://www.nexusmods.com/enshrouded/mods/301][color=#FF6A1A]Kiln[/color][/url]  [color=#71717A]◆[/color]  [url=https://github.com/frostdev-ops/kilnwarden][color=#FF6A1A]Source on GitHub[/color][/url]  [color=#71717A]◆[/color]  [url=https://discord.gg/7pjr8SMTfU][color=#FF6A1A]Discord[/color][/url][/b][/size]
 
-[size=2][b][color=#F9C74F]NEEDS KILN 0.2.0-dev.31.10+[/color]  [color=#71717A]◆[/color]  [color=#F9C74F]DEDICATED SERVER ONLY[/color]  [color=#71717A]◆[/color]  [color=#F9C74F]PLAYERS NEED NOTHING[/color]  [color=#71717A]◆[/color]  [color=#F9C74F]MIT[/color][/b][/size][/center]
+[size=2][b][color=#F9C74F]NEEDS KILN 0.2.0-dev.31.31+[/color]  [color=#71717A]◆[/color]  [color=#F9C74F]DEDICATED SERVER ONLY[/color]  [color=#71717A]◆[/color]  [color=#F9C74F]PLAYERS NEED NOTHING[/color]  [color=#71717A]◆[/color]  [color=#F9C74F]MIT[/color][/b][/size][/center]
 
 [center][img]https://raw.githubusercontent.com/frostdev-ops/kilnwarden/main/art/nexus_main_1280x720.png[/img][/center]
 
@@ -11,12 +11,12 @@
 [size=2][color=#A1A1AA]Questions, bug reports and ideas: the Kiln Discord.[/color][/size][/center]
 
 [size=5][b][color=#FF6A1A]Quick start[/color][/b][/size]
-[size=3][color=#D4D4D8]Your server needs [url=https://www.nexusmods.com/enshrouded/mods/301][color=#F9C74F]Kiln[/color][/url] [b]0.2.0-dev.31.10 or later[/b].[/color][/size]
+[size=3][color=#D4D4D8]Your server needs [url=https://www.nexusmods.com/enshrouded/mods/301][color=#F9C74F]Kiln[/color][/url] [b]0.2.0-dev.31.31 or later[/b].[/color][/size]
 [list=1]
 [*][size=3][color=#D4D4D8]Stop the server.[/color][/size][/*]
 [*][size=3][color=#D4D4D8]Unzip the file from the Files tab into the server's [b]kiln/mods/[/b] folder.[/color][/size][/*]
 [*][size=3][color=#D4D4D8]Start the server.[/color][/size][/*]
-[*][size=3][color=#D4D4D8]Open the setup link from [b]kiln/logs/kiln.log[/b] (it ends in [b]/setup#token=…[/b]). No browser on the server, such as a rented one? Type [b]kilnwarden setup hosted yourname[/b] in its console instead.[/color][/size][/*]
+[*][size=3][color=#D4D4D8]Open the setup link from [b]kiln/logs/kiln.log[/b] (it ends in [b]/setup#token=…[/b]). No browser on the server, such as a rented one? Type [b]kilnwarden setup hosted yourname[/b] in its console instead (no console either? A text file does it, below).[/color][/size][/*]
 [*][size=3][color=#D4D4D8]Answer the setup's few questions. Your panel opens at [b]https://yourname.kiln.nexus[/b].[/color][/size][/*]
 [/list][size=3][color=#D4D4D8]Stuck? Type [b]kilnwarden status[/b] in the server console: it says what is done and what to do next.[/color][/size]
 
@@ -30,21 +30,22 @@
 [list=1]
 [*][size=3][color=#D4D4D8][b]kilnwarden setup hosted myserver[/b] answers with a claim link. Open it and claim the name with Discord.[/color][/size][/*]
 [*][size=3][color=#D4D4D8]About two minutes later, [b]kilnwarden setup[/b] answers with a link to create your account at [b]https://myserver.kiln.nexus[/b].[/color][/size][/*]
-[/list][size=2][color=#A1A1AA]No web console? Upload the command as a text file named [b]kiln/control/console/setup.cmd[/b] over FTP; the answer appears next to it as [b]setup.result.json[/b]. The link in kiln.log only works on the server's own computer, so a log you share for help opens nothing; the console's account link works once, for 30 minutes.[/color][/size]
+[/list][size=2][color=#A1A1AA]No web console, or a host that refuses [b].cmd[/b] files (G-Portal, HostHavok, Apex, Bisect)? Upload the command as a text file named [b]kiln/control/console/setup.txt[/b] over FTP; a few seconds later the answer appears next to it as [b]setup.result.json[/b]. Once the name is claimed, an admin can also type [b]/kilnwarden setup[/b] in the game's chat: the account link comes back to that player alone and works once, for 15 minutes (both ideas from JaceTheGrayOne, thank you). The link in kiln.log only works on the server's own computer, so a log you share for help opens nothing; the console's account link works once, for 30 minutes, and every other link appears only when you ask for it.[/color][/size]
 
 [size=2][color=#A1A1AA]Every route in detail (home PC, VPS, Docker, your own reverse proxy): [url=https://github.com/frostdev-ops/kilnwarden/blob/main/docs/hosting-routes.md][color=#F9C74F]docs/hosting-routes.md[/color][/url].[/color][/size]
 
-[size=3][color=#D4D4D8][b]New in 0.1.4:[/b] the Kiln Launcher's [b]Open web panel[/b] opens your hosted address once it works (with Kiln 0.2.0-dev.31.19 or later), and a per-server switch keeps it on this computer from Kiln 0.2.0-dev.31.20.[/color][/size]
+[size=3][color=#D4D4D8][b]New in 0.1.5:[/b] drop a mod's zip on the Mods page to install or update it, and remove mods, from any browser (handy on rented hosts where FTP won't take DLLs). Backup schedules can keep only their newest backups, restart schedules can update the game first, and the new [b]Supervision[/b] page shows what brings your server back after a restart or a crash (thank you, Genshi). The first setup works on rented servers without a console, with a [b].txt[/b] file over FTP or [b]/kilnwarden setup[/b] in the game (thank you, JaceTheGrayOne).[/color][/size]
 
 [quote][size=3][b][color=#F9C74F]First release: tell us how it goes[/color][/b]
-[color=#D4D4D8]0.1.4 passed our offline tests on Linux, browser tests that walk every page of the setup wizard, end-to-end tests against stand-in services and a reproducible build check, the same suites as 0.1.3, plus an end-to-end test of the launcher's sign-in through a stand-in relay. Its changes had their own security reviews, with fixes. 0.1.3 ran a real panel end to end through the live relay with a real Let's Encrypt certificate. Not seen on a real server yet: the hosted [b]Open web panel[/b] through the live relay, linking a real Discord account through frostdev.io, Let's Encrypt on your own address (HTTP-01, TLS-ALPN-01) and Steam sign-in; and nothing ran on Windows this time. Back up [b]kiln/data/kilnwarden/[/b] with your save, and tell us what you find on [url=https://discord.gg/7pjr8SMTfU][color=#F9C74F]Discord[/color][/url] (#bug-reports), in the Bugs tab here, or on [url=https://github.com/frostdev-ops/kilnwarden/issues][color=#F9C74F]GitHub[/color][/url], with [b]kiln/logs/kiln.log[/b].[/color][/size][/quote][line]
+[color=#D4D4D8]0.1.5 passed our offline tests and the web panel's unit tests on Linux, and a reproducible build check. Not seen on a real server yet: mods by drag and drop, the Supervision page, keep-the-newest backups, the [b].txt[/b] console file and [b]/kilnwarden setup[/b] in the game; and nothing ran on Windows this time. Back up [b]kiln/data/kilnwarden/[/b] with your save, and tell us what you find on [url=https://discord.gg/7pjr8SMTfU][color=#F9C74F]Discord[/color][/url] (#bug-reports), in the Bugs tab here, or on [url=https://github.com/frostdev-ops/kilnwarden/issues][color=#F9C74F]GitHub[/color][/url], with [b]kiln/logs/kiln.log[/b].[/color][/size][/quote][line]
 [size=5][b][color=#FF6A1A]What you get[/color][/b][/size]
 [list]
 [*][size=3][color=#D4D4D8][b]The Kiln Launcher's admin pages, in any browser:[/b] players, the live map, zones, items, spawning, world and weather, combat, creatures, content, game data, saves and backups, configs, permissions and crash reports.[/color][/size][/*]
 [*][size=3][color=#D4D4D8][b]Every command as a form:[/b] the commands of Kiln and of every mod on your server, with pickers for players and items, sliders for numbers, switches and dropdowns, checked before they run. A console with completion and history for the rest. Save the ones you use often and pin them to the overview.[/color][/size][/*]
 [*][size=3][color=#D4D4D8][b]Player activity:[/b] who is on and for how long, joins, leaves and deaths, playtime per player over 7 and 30 days.[/color][/size][/*]
-[*][size=3][color=#D4D4D8][b]Schedules:[/b] restarts with in-game countdowns, backups, announcements and saved commands, every day at set times, every few hours, or once. Skip them when nobody is on.[/color][/size][/*]
-[*][size=3][color=#D4D4D8][b]Mods:[/b] switch a mod off or on for the next start, load and reload, and install or update from a release URL or an allowed URL. Every package is checked (SHA-256, and minisign signatures from publishers you trust), applied at the next start, and can be rolled back once.[/color][/size][/*]
+[*][size=3][color=#D4D4D8][b]Schedules:[/b] restarts with in-game countdowns (and a game update first, if you like), backups that keep only their newest few, announcements and saved commands, every day at set times, every few hours, or once. Skip them when nobody is on.[/color][/size][/*]
+[*][size=3][color=#D4D4D8][b]Supervision:[/b] who brings your server back after a restart or a crash, its last crashes and restarts, how many crash restarts in how many minutes, and a game update before every restart.[/color][/size][/*]
+[*][size=3][color=#D4D4D8][b]Mods:[/b] drop a mod's zip on the Mods page to install or update it, remove a mod, switch one off or on for the next start, load and reload, or install from a release URL or an allowed URL. The panel says what each package is and where it goes before anything changes. Only owners (or a role they name) add mods. Every package is checked (SHA-256, and minisign signatures from publishers you trust), applied at the next start, and can be rolled back once.[/color][/size][/*]
 [*][size=3][color=#D4D4D8][b]Metrics:[/b] players, tick and frame time, memory, CPU, GC pauses, mod faults and the time since the last save, live and for the last 30 days, with alerts.[/color][/size][/*]
 [*][size=3][color=#D4D4D8][b]Webhooks:[/b] Discord or any HTTPS endpoint for joins, leaves, deaths, restarts, crashes, failed saves, schedules, alerts and admin actions, with your own message text.[/color][/size][/*]
 [*][size=3][color=#D4D4D8][b]Accounts and roles:[/b] owner, admin, moderator, viewer and your own roles, what each may do down to single commands, two-factor sign-in, an audit log of every change. Sign in with Steam or Discord once you link your account.[/color][/size][/*]
@@ -55,7 +56,7 @@
 [line]
 [size=5][b][color=#FF6A1A]Installation[/color][/b][/size]
 [list=1]
-[*][size=3][color=#D4D4D8]Your server needs [url=https://www.nexusmods.com/enshrouded/mods/301][color=#F9C74F]Kiln[/color][/url] [b]0.2.0-dev.31.10 or later[/b] with its admin part (installed by default on a server).[/color][/size][/*]
+[*][size=3][color=#D4D4D8]Your server needs [url=https://www.nexusmods.com/enshrouded/mods/301][color=#F9C74F]Kiln[/color][/url] [b]0.2.0-dev.31.31 or later[/b] with its admin part (installed by default on a server).[/color][/size][/*]
 [*][size=3][color=#D4D4D8]Stop the server and unzip the file from the Files tab into its [b]kiln/mods/[/b] folder, so that [b]kiln/mods/kilnwarden/kiln.mod.json[/b] exists.[/color][/size][/*]
 [*][size=3][color=#D4D4D8]Start the server. [b]kiln/logs/kiln.log[/b] shows the panel's address ([b]https://127.0.0.1:15737/[/b] with the default ports: the query port + 100) and a one-time [b]setup link[/b].[/color][/size][/*]
 [*][size=3][color=#D4D4D8]On the server's machine, open the setup link and create your owner account. The first certificate is self-signed: check that the fingerprint your browser shows is the one in kiln.log.[/color][/size][/*]
@@ -66,7 +67,7 @@
 [list]
 [*][size=3][color=#D4D4D8][b]Home PC or LAN:[/b] open it on the server's machine, or with the Kiln Launcher (needs Kiln 0.2.0-dev.31.14 or newer). For other devices at home, set the bind address in Panel settings and add an IP allowlist for your network.[/color][/size][/*]
 [*][size=3][color=#D4D4D8][b]VPS or cloud machine:[/b] the Kiln Launcher over SSH (nothing open but SSH; needs Kiln 0.2.0-dev.31.14 or newer), or your own address: open the port and get a free Let's Encrypt certificate from the panel (HTTP-01 on port 80 or TLS-ALPN-01 on port 443), or use your own certificate files. A free dynamic DNS name works.[/color][/size][/*]
-[*][size=3][color=#D4D4D8][b]Rented game server[/b] (FTP and a web console only): the setup link is in kiln.log, or comes from the console command [b]kilnwarden setup[/b] through Kiln's console folder over FTP. With one extra port from your host, use direct HTTPS (self-signed). Otherwise, hosted access (below).[/color][/size][/*]
+[*][size=3][color=#D4D4D8][b]Rented game server[/b] (FTP and a web console only): the setup link is in kiln.log, or comes from the console command [b]kilnwarden setup[/b] through Kiln's console folder over FTP (a [b].txt[/b] file where the host refuses .cmd files), or from [b]/kilnwarden setup[/b] typed in the game by an admin. With one extra port from your host, use direct HTTPS (self-signed). Otherwise, hosted access (below).[/color][/size][/*]
 [*][size=3][color=#D4D4D8][b]Docker or Pterodactyl:[/b] a published port (an allocation) with [b]bind[/b] set to 0.0.0.0 in settings.json, and the data folder on the persistent volume. Or hosted access (below).[/color][/size][/*]
 [*][size=3][color=#D4D4D8][b]Behind CGNAT, or IPv6 only:[/b] hosted access (below). With IPv6 only, a direct IPv6 address works too, but IPv4-only visitors can't reach it.[/color][/size][/*]
 [*][size=3][color=#D4D4D8][b]Your own reverse proxy:[/b] point it at the panel, turn the panel's TLS off and mark the proxy as trusted.[/color][/size][/*]
@@ -109,7 +110,7 @@
 [color=#D4D4D8]The map's terrain is the game's own art, so it isn't in the zip. Copy the Kiln Launcher's game art into [b]kiln/data/kilnwarden/map-assets/[/b] to see it. Players, markers and zones show without it.[/color]
 
 [color=#F9C74F][b]"Restart" stops the server but it doesn't come back.[/b][/color]
-[color=#D4D4D8]The panel saves, warns players and stops the server; something has to start it again. kilnctl's service does that; on other hosts the panel says "restart: unknown" and offers a plain stop. Start it again from your host's panel.[/color]
+[color=#D4D4D8]The panel saves, warns players and stops the server; something has to start it again. kilnctl's service, kilnctl supervise or an open Kiln Launcher does that; the [b]Supervision[/b] page says which one your server has. Without one, the panel says "restart: unknown" and offers a plain stop. Start it again from your host's panel.[/color]
 
 [color=#F9C74F][b]Discord sign-in?[/b][/color]
 [color=#D4D4D8]Yes, in 0.1.1 or newer, through frostdev.io's Discord sign-in (the same one hosted access uses), next to local accounts and Steam sign-in.[/color][/size]
@@ -120,3 +121,5 @@
 [*][size=3][color=#D4D4D8][b]Includes:[/b] the Kiln Launcher's admin pages (MIT), whose map builds on the [url=https://github.com/nicolasferreiraxn/Enshrouded-Interactive-Map][color=#F9C74F]Enshrouded Interactive Map[/color][/url] by Nicolas Ferreira (MIT) and Leaflet (BSD-2); rustls for TLS (Apache-2.0/MIT/ISC); React, TanStack, React Router, Zustand, Lucide and qrcode-generator (MIT); the Alegreya Sans, Grenze Gotisch and Inconsolata fonts (SIL OFL). Full texts in THIRD-PARTY-NOTICES.txt in the zip.[/color][/size][/*]
 [*][size=3][color=#D4D4D8][b]Security reports:[/b] privately, please: GitHub's "Report a vulnerability" on the repository, or a direct message to a moderator on the Kiln Discord.[/color][/size][/*]
 [/list][size=2][color=#A1A1AA]Unofficial, and not affiliated with or endorsed by Keen Games. kiln.nexus is not affiliated with Nexus Mods. MIT licence. Made by Frostdev.[/color][/size]
+[center][url=https://ko-fi.com/frostdev_ops][img]https://frostdev.io/kiln/support/ko-fi-banner.png[/img][/url]
+[size=2][url=https://ko-fi.com/frostdev_ops]Support Kiln and our mods on Ko-fi[/url][/size][/center]

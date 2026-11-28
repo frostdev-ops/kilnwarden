@@ -7,7 +7,7 @@ import { useSession } from "../app/context";
 import { ops } from "../app/ops";
 import { isApiError } from "../api/http";
 import {
-  WEEKDAYS, describeWhen, parseTimes, type Schedule, type ScheduleInput, type ScheduleKind, type ScheduleRun, type Weekday,
+  WEEKDAYS, describeWhen, parseTimes, retentionLines, type RetentionPreview, type Schedule, type ScheduleInput, type ScheduleKind, type ScheduleRun, type Weekday,
 } from "../api/ops";
 import { can } from "../state/session";
 import { Banner, Button, Card, Check, Empty, Field, LoadError, Loading, Modal, Page, Pill, TextField, explain, when, type Tone } from "../ui/kit";
@@ -101,8 +101,8 @@ export function SchedulesPage() {
 function what(s: Schedule): string {
   const p = s.params as Record<string, unknown>;
   switch (s.kind) {
-    case "restart": return `Restart (${Math.round(Number(p.countdownSeconds ?? 0) / 60)} min countdown)`;
-    case "backup": return p.name ? `Backup "${p.name}-…"` : "Backup";
+    case "restart": return `Restart (${Math.round(Number(p.countdownSeconds ?? 0) / 60)} min countdown${p.update ? ", game update first" : ""})`;
+    case "backup": return `${p.name ? `Backup "${p.name}-…"` : "Backup"}${p.keep ? `, keeping its newest ${p.keep}${p.keepConfirmed === p.keep ? "" : " (not confirmed)"}` : ""}`;
     case "announce": return `Announce: ${p.text}`;
     case "command": return s.savedCommand ? `/${s.savedCommand.command} (${s.savedCommand.name})${s.savedCommand.changed ? " - changed, save again" : ""}` : "a removed saved command";
   }
@@ -155,6 +155,15 @@ function ScheduleEditor({ initial, onClose, onSaved }: { initial: Schedule | nul
   const [text, setText] = useState(String(p.text ?? ""));
   const [prefix, setPrefix] = useState(String(p.name ?? ""));
   const [saved, setSaved] = useState(String(p.savedCommandId ?? ""));
+  const [update, setUpdate] = useState(Boolean(p.update));
+  const [keep, setKeep] = useState(p.keep ? String(p.keep) : "");
+  // keep-K's "would delete": shown for this K, then confirmed (required before a backup schedule with keep-K is on)
+  const [preview, setPreview] = useState<RetentionPreview | null>(null);
+  const [confirmed, setConfirmed] = useState<number | null>(typeof p.keepConfirmed === "number" ? p.keepConfirmed : null);
+  const keepN = keep.trim() ? Number(keep) : null;
+  const keepOk = keepN === null || (Number.isInteger(keepN) && keepN >= 1 && keepN <= 100);
+  const needsConfirm = kind === "backup" && keepN !== null && confirmed !== keepN;
+  const look = useMutation({ mutationFn: () => ops.retention(keepN!, initial?.id), onSuccess: (r) => setPreview(r) });
   const commands = useQuery({ queryKey: ["saved-commands"], queryFn: ops.savedCommands, enabled: kind === "command" });
   const body = (): ScheduleInput => ({
     name, enabled: initial?.enabled ?? true, kind, timeZone: zone, skipWhenEmpty: skipEmpty, missed: kind === "restart" ? "skip" : missed,
@@ -162,8 +171,8 @@ function ScheduleEditor({ initial, onClose, onSaved }: { initial: Schedule | nul
     when: type === "daily" ? { type, times: parseTimes(times), days: days.length ? days : null }
       : type === "interval" ? { type, everyMinutes: Number(every) || 0, anchor: initial?.when.type === "interval" ? initial.when.anchor : null }
       : { type: "once", at: new Date(at).toISOString() },
-    params: kind === "restart" ? { countdownSeconds: (Number(countdown) || 0) * 60, message: message || undefined, allowStopOnly: stopOnly }
-      : kind === "backup" ? { name: prefix || undefined }
+    params: kind === "restart" ? { countdownSeconds: (Number(countdown) || 0) * 60, message: message || undefined, allowStopOnly: stopOnly, update }
+      : kind === "backup" ? { name: prefix || undefined, ...(keepN !== null ? { keep: keepN, keepConfirmed: confirmed ?? undefined } : {}) }
       : kind === "announce" ? { text }
       : { savedCommandId: saved },
   });
@@ -171,7 +180,7 @@ function ScheduleEditor({ initial, onClose, onSaved }: { initial: Schedule | nul
   const sensitive = kind === "restart" || kind === "command";
   return (
     <Modal title={initial ? "Change schedule" : "New schedule"} onClose={onClose} wide footer={<div className="wa-row">
-      <Button kind="primary" busy={save.isPending} disabled={!name.trim()} onClick={() => save.mutate()}>Save</Button>
+      <Button kind="primary" busy={save.isPending} disabled={!name.trim() || !keepOk || needsConfirm} onClick={() => save.mutate()}>Save</Button>
       <Button kind="ghost" onClick={onClose}>Cancel</Button>
     </div>}>
       <div className="wa-form">
@@ -182,11 +191,26 @@ function ScheduleEditor({ initial, onClose, onSaved }: { initial: Schedule | nul
           </select>
         </Field>
         {kind === "announce" && <TextField label="Message (one line, shown in chat)" value={text} onChange={setText} maxLength={200} />}
-        {kind === "backup" && <TextField label="Name prefix (optional)" value={prefix} onChange={setPrefix} maxLength={40} hint="A-Z a-z 0-9 . _ -; the date is added." />}
+        {kind === "backup" && <>
+          <TextField label="Name prefix (optional)" value={prefix} onChange={setPrefix} maxLength={40} hint="A-Z a-z 0-9 . _ -; the date is added (default: scheduled)." />
+          <TextField label="Keep the newest (optional)" value={keep} onChange={(v) => { setKeep(v); setPreview(null); }} inputMode="numeric"
+            hint={keepOk ? "1 to 100 of this schedule's own backups; empty keeps every backup. Backups made by hand, by an update or by another schedule are never deleted." : "a whole number, 1 to 100"} />
+          {keepN !== null && keepOk && <div className="wa-form">
+            <div className="wa-row"><Button size="s" kind="ghost" busy={look.isPending} onClick={() => look.mutate()}>Show what it would delete</Button>
+              {confirmed === keepN && <Pill tone="ok">keep {keepN} confirmed</Pill>}</div>
+            {look.isError && <Banner tone="err" title={problem(look.error)} />}
+            {preview && preview.keep === keepN && <>
+              <ul className="wa-plain">{retentionLines(preview).map((l, i) => <li key={i}>{l}</li>)}</ul>
+              {confirmed !== keepN && <Button size="s" kind="primary" onClick={() => setConfirmed(keepN)}>Keep the newest {keepN}: that's right</Button>}
+            </>}
+            {needsConfirm && !preview && <p className="k-muted">Look at what it would delete before you save: keep-K is switched on only after that.</p>}
+          </div>}
+        </>}
         {kind === "restart" && <>
           <TextField label="Countdown (minutes before the time below)" value={countdown} onChange={setCountdown} inputMode="numeric" hint="0 to 60. Chat is told at the start, then at 10, 5, 2, 1 min, 30 and 10 s." />
           <TextField label="Message added to the notices (optional)" value={message} onChange={setMessage} maxLength={200} />
           <Check label="Run even when restart support is unknown" hint="(the server only stops)" checked={stopOnly} onChange={setStopOnly} />
+          <Check label="Update the game with SteamCMD before it starts again" hint="(the supervisor does it: the Kiln Launcher, kilnctl's unit or kilnctl supervise; see Supervision)" checked={update} onChange={setUpdate} />
         </>}
         {kind === "command" && (
           <Field label="Saved command" htmlFor="wa-s-cmd" hint="The schedule keeps this version of it; if the command is changed later, save the schedule again.">

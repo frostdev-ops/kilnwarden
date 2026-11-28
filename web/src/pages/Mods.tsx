@@ -1,19 +1,23 @@
-// Mods (DESIGN §5, §7): every mod folder with its on/off switch for the next start, what is loaded now, what waits for
-// the next start (staged updates, rollbacks, the verdict on the last one), and installing or updating from a zip upload
-// or an allowed URL, with an optional minisign signature. Nothing is replaced while the server runs: a checked package
-// is staged through Kiln.Admin and applied at the next start, keeping the old version for a rollback. Staging, switches
-// and sources are the owner's and ask for a recent proof; the SHA-256 is checked before anything is staged.
+// Mods (DESIGN §5, §7): every mod folder with its on/off switch for the next start (and, 0.1.5, Remove), what is loaded
+// now, what waits for the next start (staged installs, updates and removals, rollbacks, the verdict on the last one), and
+// adding mods: drop zips anywhere on the page or choose them with "Add mods" (0.1.5), or check one from an allowed URL
+// with an optional SHA-256 and minisign signature. Each package is checked by the server first: what it is (a Kiln mod,
+// another engine's, client-only) and where it goes, before anything is staged. Nothing is replaced while the server
+// runs: a checked package is staged through Kiln.Admin and applied at the next start, keeping the old version for a
+// rollback; the restart is offered right there. Installing is an owner account's (or a role's the owner gave
+// updates.install) and asks for a recent proof; switches and sources stay the owner's.
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useId, useState } from "react";
+import { Fragment, useEffect, useId, useRef, useState, type DragEvent } from "react";
 import { useSession } from "../app/context";
 import { ops } from "../app/ops";
 import { isApiError } from "../api/http";
-import { isPartError, size, type ModFolder, type ModInfo, type PackagePlan, type TrustedKey, type UpdateSources, type UpdateUnit } from "../api/ops";
-import { can } from "../state/session";
+import { isPartError, size, type Detected, type ModFolder, type ModInfo, type PackagePlan, type TrustedKey, type UpdateSources, type UpdateUnit } from "../api/ops";
+import { busy, dropped, outcome, precheck, statusText, type DropItem } from "../state/modQueue";
 import { sentence } from "../ui/format";
 import {
-  Banner, Button, Card, Check, Copyable, Empty, ListField, LoadError, Loading, Page, Pill, Tabs, TextField, Toggle, explain, when, type Tone,
+  Banner, Button, Card, Check, Copyable, Empty, ListField, LoadError, Loading, Modal, Page, Pill, Tabs, TextField, Toggle, explain, when, type Tone,
 } from "../ui/kit";
+import { RestartControls } from "./OverviewCards";
 
 const KEY = ["updates"];
 
@@ -22,7 +26,8 @@ export function problem(e: unknown): string {
   if (isApiError(e) && e.code === "reauth_required") return "Confirm your identity in the dialog, then try again. Nothing was changed.";
   if (isApiError(e) && e.code === "signature_required") return "Not staged: this server stages only packages a trusted key signed (Sources below). Get the package's .minisig from its publisher and check it again with the signature.";
   if (isApiError(e) && e.code === "bad_signature") return `Refused: ${sentence(e.message)} The package may have been altered, or the signature is for another file.`;
-  if (isApiError(e) && e.code === "owner_only") return "Only an owner account may install, stage or switch mods.";
+  if (isApiError(e) && e.code === "owner_only") return "Only an owner account, or a role the owner gave updates.install, may install, update or remove mods. Switches and sources are an owner account's.";
+  if (isApiError(e) && e.code === "kiln_too_old") return `${sentence(e.message)}`;
   return explain(e);
 }
 
@@ -40,21 +45,25 @@ export function ModsPage() {
   });
   const owner = me.owner;
   const data = q.data;
+  const installer = !!data?.install;
   const mods: ModInfo[] = !data || isPartError(data.mods) ? [] : Array.isArray(data.mods) ? data.mods : data.mods.mods ?? [];
   const units: UpdateUnit[] = !data || isPartError(data.updates) ? [] : data.updates.units ?? [];
   const waiting = units.filter((u) => u.staged || u.rollback || u.open || (u.probation && u.probation.state !== "ok"));
   const shown = units.filter((u) => u.staged || u.rollback || u.open || u.probation || u.previous);
   return (
-    <Page title="Mods" wide sub="Switch mods on or off, update them and roll them back. Changes apply at the next start; the old version is kept for a rollback.">
+    <Page title="Mods" wide sub="Add mods, switch them on or off, update, remove and roll them back. Changes apply at the next start; the old version is kept for a rollback.">
       {q.isError && <LoadError what="The mod list" error={q.error} retry={() => void q.refetch()} />}
       {q.isLoading && <Loading />}
       <div aria-live="polite">{msg && <Banner tone={msg.tone} title={msg.text} actions={<Button size="s" kind="ghost" onClick={() => setMsg(null)}>Close</Button>} />}</div>
       {waiting.length > 0 && (
-        <Banner tone="warn" title={`${waiting.length} change${waiting.length > 1 ? "s" : ""} wait for the next start`}>
-          {data?.restart?.supported === "supported" ? "Restart the server (Overview or Schedules) to apply them." : "Stop and start the server to apply them (restart support is unknown here)."}
+        <Banner tone="warn" title={`${waiting.length} change${waiting.length > 1 ? "s" : ""} wait for the next start`}
+          actions={data?.restart?.supported === "supported" ? <RestartControls supported compact /> : undefined}>
+          {data?.restart?.supported === "supported" ? "Restart the server to apply them: the world is saved first, and players see a countdown." : "Stop and start the server to apply them (nothing known brings this server back after a stop)."}
         </Banner>
       )}
-      {data && <Folders folders={data.folders} owner={owner} onDone={(m) => { setMsg(m); void refresh(); }} />}
+      {installer && data && <AddMods maxBytes={data.limits.maxUploadBytes} onChanged={() => void refresh()} />}
+      {(data?.plans ?? []).map((p) => <PlanCard key={p.id} plan={p} owner={owner} installer={installer} onDone={(t) => { setMsg(t); void refresh(); }} />)}
+      {data && <Folders folders={data.folders} owner={owner} installer={installer} canRemove={!!data.canRemove} units={units} onDone={(m) => { setMsg(m); void refresh(); }} />}
       {data && (
         <Card title="Loaded now" sub="This session only: unloading or reloading lasts until the server stops.">
           {isPartError(data.mods) ? <Banner tone="err" title="The loaded mods did not load">{sentence(data.mods.error.message)}</Banner>
@@ -93,7 +102,9 @@ export function ModsPage() {
                       <td data-label="Unit" className="k-mono">{u.unit}</td>
                       <td data-label="Installed">{u.current?.version ?? <span className="k-muted">not installed</span>}</td>
                       <td data-label="At the next start">
-                        {u.staged && <div><Pill tone="info">update to {u.staged.version}</Pill> <span className="k-muted">by {u.staged.by}, {when(u.staged.staged)}</span></div>}
+                        {u.staged && (u.staged.removal
+                          ? <div><Pill tone="warn">remove{u.staged.from ? ` ${u.staged.from}` : ""}</Pill> <span className="k-muted">by {u.staged.by}, {when(u.staged.staged)}</span></div>
+                          : <div><Pill tone="info">{u.current ? "update" : "install"} {u.staged.version}</Pill> <span className="k-muted">by {u.staged.by}, {when(u.staged.staged)}</span></div>)}
                         {u.rollback && <div><Pill tone="warn">rollback{u.previous ? ` to ${u.previous.version || "not installed"}` : ""}</Pill> <span className="k-muted">by {u.rollback.by}</span></div>}
                         {u.open && <div><Pill tone="warn">a change is still open</Pill></div>}
                         {!u.staged && !u.rollback && !u.open && <span className="k-muted">nothing</span>}
@@ -103,7 +114,7 @@ export function ModsPage() {
                         {u.probation?.error && <div className="k-muted wa-break">{u.probation.error}</div>}
                         {u.previous && <div className="k-muted">kept {u.previous.version || "(none)"} ({u.previous.reason})</div>}
                       </td>
-                      <td className="wa-actions">{owner && <>
+                      <td className="wa-actions">{(installer && (u.unit !== "kiln" || owner)) && <>
                         {(u.staged || u.rollback) && <Button size="s" kind="ghost" aria-label={`Cancel ${u.unit}`} onClick={() => act.mutate({ f: () => ops.cancelUnit(u.unit), done: `${u.unit}: canceled.` })}>Cancel</Button>}
                         {u.previous && !u.staged && !u.rollback && <Button size="s" kind="danger" aria-label={`Roll ${u.unit} back`} onClick={() => window.confirm(`Roll ${u.unit} back to ${u.previous!.version || "not installed"} at the next start?`) && act.mutate({ f: () => ops.rollbackUnit(u.unit), done: `${u.unit}: rollback requested for the next start.` })}>Roll back</Button>}
                       </>}</td>
@@ -114,15 +125,25 @@ export function ModsPage() {
             )}
         </Card>
       )}
-      {can(me, "updates.prepare") && owner && data && <Install limits={data.limits} origins={data.allowedOrigins} onPlan={refresh} />}
-      {(data?.plans ?? []).map((p) => <PlanCard key={p.id} plan={p} owner={owner} onDone={(t) => { setMsg(t); void refresh(); }} />)}
+      {installer && data && <Install limits={data.limits} origins={data.allowedOrigins} onPlan={refresh} />}
       {owner && <Sources />}
     </Page>
   );
 }
 
-function Folders({ folders, owner, onDone }: { folders: ModFolder[] | undefined; owner: boolean; onDone: (m: { tone: Tone; text: string }) => void }) {
+function Folders({ folders, owner, installer, canRemove, units, onDone }: {
+  folders: ModFolder[] | undefined; owner: boolean; installer: boolean; canRemove: boolean; units: UpdateUnit[]; onDone: (m: { tone: Tone; text: string }) => void;
+}) {
   const [now, setNow] = useState(false);
+  const [removing, setRemoving] = useState<ModFolder | null>(null);
+  const remove = useMutation({
+    mutationFn: (f: ModFolder) => ops.removeMod(f.folder, f.id),
+    onSuccess: (_, f) => {
+      setRemoving(null);
+      onDone({ tone: "ok", text: `${f.name ?? f.id ?? f.folder} is removed at the next start of the server. Until then, Cancel under Next start keeps it; afterwards, one rollback brings it back.` });
+    },
+  });
+  const waiting = (f: ModFolder) => units.some((u) => u.unit === `mod.${f.folder}` && (u.staged || u.rollback || u.open));
   const flip = useMutation({
     mutationFn: ({ f, on }: { f: ModFolder; on: boolean }) => ops.switchMod(f.folder, on, now),
     onSuccess: (r, { f, on }) => {
@@ -135,7 +156,7 @@ function Folders({ folders, owner, onDone }: { folders: ModFolder[] | undefined;
   });
   if (!folders) return null;
   return (
-    <Card title="Mod folders" sub="Off: skipped at the next start (a .disabled file in its folder). Nothing is deleted.">
+    <Card title="Mod folders" sub="Off: skipped at the next start (a .disabled file in its folder). Remove: the folder goes at the next start, kept for one rollback.">
       {!folders.length ? <Empty title="No mod folders">Mods go in kiln/mods on the server, one folder each. Install one below.</Empty> : (
         <div className="wa-form wa-form-wide">
           {owner && <Check label="Also load or unload it now, in this session" checked={now} onChange={setNow} hint="(otherwise only at the next start)" />}
@@ -148,14 +169,41 @@ function Folders({ folders, owner, onDone }: { folders: ModFolder[] | undefined;
                 </div>
                 {f.locked ? (
                   <span className="wa-row"><Pill tone="ok">on</Pill><span className="k-muted">Always on: {f.locked}.</span></span>
-                ) : owner ? (
-                  <Toggle label={f.disabled ? "Off" : "On"} checked={!f.disabled} disabled={flip.isPending} ariaLabel={`${f.name ?? f.id ?? f.folder} at the next start`}
-                    onChange={(on) => flip.mutate({ f, on })} />
-                ) : <Pill tone={f.disabled ? "idle" : "ok"}>{f.disabled ? "off" : "on"}</Pill>}
+                ) : (
+                  <span className="wa-row">
+                    {owner ? (
+                      <Toggle label={f.disabled ? "Off" : "On"} checked={!f.disabled} disabled={flip.isPending} ariaLabel={`${f.name ?? f.id ?? f.folder} at the next start`}
+                        onChange={(on) => flip.mutate({ f, on })} />
+                    ) : <Pill tone={f.disabled ? "idle" : "ok"}>{f.disabled ? "off" : "on"}</Pill>}
+                    {installer && canRemove && (
+                      <Button size="s" kind="ghost" aria-label={`Remove ${f.name ?? f.id ?? f.folder}`} disabled={waiting(f)}
+                        title={waiting(f) ? "A change of this mod waits for the next start: cancel it first (Next start)" : undefined}
+                        onClick={() => { remove.reset(); setRemoving(f); }}>Remove</Button>
+                    )}
+                  </span>
+                )}
               </div>
             ))}
           </div>
+          {installer && !canRemove && <p className="k-hint wa-p">Removing a mod from here needs Kiln 0.2.0-dev.31.31 or later on this server; until then, switch it off.</p>}
         </div>
+      )}
+      {removing && (
+        <Modal title={`Remove ${removing.name ?? removing.id ?? removing.folder}?`} onClose={() => setRemoving(null)} footer={
+          <>
+            <Button kind="ghost" onClick={() => setRemoving(null)}>Keep it</Button>
+            <Button kind="danger" busy={remove.isPending} onClick={() => remove.mutate(removing)}>Remove at the next start</Button>
+          </>
+        }>
+          <div className="wa-form">
+            <p className="wa-p">
+              kiln/mods/{removing.folder} is removed at the next start of the server, before any mod loads; nothing is deleted while it runs.
+              Until the restart, Cancel under Next start keeps it. After it, one rollback brings it back as it was.
+            </p>
+            <p className="k-hint wa-p">Its settings and data (kiln/config, kiln/data) stay. Players who join need nothing new.</p>
+            <div aria-live="polite">{remove.isError && <Banner tone="err" title={problem(remove.error)} />}</div>
+          </div>
+        </Modal>
       )}
     </Card>
   );
@@ -169,6 +217,148 @@ function LoadFolder({ onLoad }: { onLoad: (folder: string) => void }) {
       <TextField label="Load a mod folder now (kiln/mods/…)" value={folder} onChange={setFolder} mono />
       <Button type="submit" disabled={!ok}>Load</Button>
     </form>
+  );
+}
+
+/** What a refused package is, in rows (what, where it would go). */
+function DetectedRows({ d }: { d: Detected }) {
+  return (
+    <dl className="wa-kv">
+      <dt>What it is</dt><dd>{sentence(d.what)}</dd>
+      {d.target && <><dt>Goes to</dt><dd className="k-mono wa-break">{d.target}</dd></>}
+      {d.side && <><dt>Runs on</dt><dd>{d.side === "both" ? "the server and every player's game" : d.side === "client" ? "each player's game only" : "the server"}</dd></>}
+    </dl>
+  );
+}
+
+/** "Add mods" (0.1.5): drop zips anywhere on the page, or choose them. One at a time, each is read and hashed in slices,
+ * uploaded in chunks with progress, then checked by the server; a checked one shows below as a plan to stage. */
+function AddMods({ maxBytes, onChanged }: { maxBytes: number; onChanged: () => void }) {
+  const [items, setItems] = useState<DropItem[]>([]);
+  const [over, setOver] = useState(false);
+  const files = useRef(new Map<string, File>());
+  const running = useRef<string | null>(null);
+  const abort = useRef<AbortController | null>(null);
+  const seq = useRef(0);
+  const inputId = useId();
+  const input = useRef<HTMLInputElement>(null);
+  const patch = (key: string, p: Partial<DropItem>) => setItems((xs) => xs.map((x) => (x.key === key ? { ...x, ...p } : x)));
+  const add = (list: { file: File | null; name: string; size: number; folder: boolean }[]) => {
+    const next: DropItem[] = [];
+    for (const f of list) {
+      const key = `d${++seq.current}`;
+      const why = precheck(f.name, f.size, maxBytes, f.folder);
+      if (f.file && !why) files.current.set(key, f.file);
+      next.push({ key, name: f.name, size: f.size, state: why ? "refused" : "waiting", progress: 0, message: why ?? undefined });
+    }
+    setItems((xs) => [...xs, ...next]);
+  };
+  const addRef = useRef(add);
+  addRef.current = add;
+
+  // one at a time: the next waiting file when nothing runs
+  useEffect(() => {
+    if (running.current) return;
+    const next = items.find((x) => x.state === "waiting");
+    const file = next && files.current.get(next.key);
+    if (!next || !file) return;
+    running.current = next.key;
+    const ctl = new AbortController();
+    abort.current = ctl;
+    patch(next.key, { state: "hashing", progress: 0, message: undefined, detected: null });
+    void ops.upload({ name: file.name, blob: file }, {
+      signal: ctl.signal,
+      onHash: (f) => patch(next.key, { state: "hashing", progress: f }),
+      onProgress: (f) => patch(next.key, f >= 1 ? { state: "checking", progress: 1 } : { state: "uploading", progress: f }),
+    }).then((plan) => {
+      files.current.delete(next.key);
+      patch(next.key, { state: "checked", plan, progress: 1 });
+      onChanged();
+    }).catch((e) => {
+      const o = outcome(e);
+      if (o.state !== "proof" && o.state !== "failed") files.current.delete(next.key);
+      patch(next.key, o);
+    }).finally(() => {
+      running.current = null;
+      abort.current = null;
+      setItems((xs) => [...xs]);  // look for the next one
+    });
+  }, [items]);
+
+  // a file dropped anywhere on the page is added (and never opened by the browser instead)
+  useEffect(() => {
+    const onOver = (e: globalThis.DragEvent) => {
+      if (!e.dataTransfer?.types.includes("Files")) return;
+      e.preventDefault();
+      setOver(true);
+    };
+    const onLeave = (e: globalThis.DragEvent) => { if (!e.relatedTarget) setOver(false); };
+    const onDrop = (e: globalThis.DragEvent) => {
+      if (!e.dataTransfer?.types.includes("Files")) return;
+      e.preventDefault();
+      setOver(false);
+      addRef.current(dropped(e.dataTransfer));
+    };
+    window.addEventListener("dragover", onOver);
+    window.addEventListener("dragleave", onLeave);
+    window.addEventListener("drop", onDrop);
+    return () => {
+      window.removeEventListener("dragover", onOver);
+      window.removeEventListener("dragleave", onLeave);
+      window.removeEventListener("drop", onDrop);
+    };
+  }, []);
+
+  const remove = (key: string) => {
+    if (running.current === key) abort.current?.abort();
+    files.current.delete(key);
+    setItems((xs) => xs.filter((x) => x.key !== key));
+  };
+  const onZoneDrop = (e: DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setOver(false);
+    add(dropped(e.dataTransfer));
+  };
+  return (
+    <Card title="Add mods" sub="Drop a mod's zip anywhere on this page, or choose files. Each is checked first: you see what it is and where it goes before anything is staged.">
+      <div className={`wa-drop${over ? " wa-drop-over" : ""}`} role="button" tabIndex={0} aria-describedby={`${inputId}-hint`}
+        onClick={(e) => { if (!(e.target as HTMLElement).closest("button")) input.current?.click(); }}
+        onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); input.current?.click(); } }}
+        onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={onZoneDrop}>
+        <strong>{over ? "Drop to add" : "Drop mods here"}</strong>
+        <span className="k-muted">or</span>
+        <Button kind="primary" onClick={() => input.current?.click()}>Add mods…</Button>
+        <input ref={input} id={inputId} type="file" multiple accept=".zip,.dll,application/zip" className="k-sr-only" tabIndex={-1}
+          onChange={(e) => { add([...(e.target.files ?? [])].map((f) => ({ file: f, name: f.name, size: f.size, folder: false }))); e.target.value = ""; }} />
+      </div>
+      <p className="k-hint wa-p" id={`${inputId}-hint`}>
+        A mod's zip (its folder with kiln.mod.json), up to {size(maxBytes)} each. Mods run as code in the server: add only mods from publishers you trust.
+        On a rented host, the panel installs them as your own action as the server's owner, and your host's terms still apply.
+      </p>
+      {items.length > 0 && (
+        <ul className="wa-drop-list" aria-live="polite">
+          {items.map((i) => (
+            <li key={i.key} className="wa-drop-item">
+              <div className="wa-row wa-gap">
+                <span className="wa-break"><strong>{i.name}</strong> <span className="k-muted">{size(i.size)}</span></span>
+                <Pill tone={i.state === "checked" ? "ok" : i.state === "refused" || i.state === "failed" ? "err" : i.state === "proof" ? "warn" : "info"}>{statusText(i)}</Pill>
+                <span className="wa-actions">
+                  {(i.state === "proof" || i.state === "failed") && files.current.has(i.key) &&
+                    <Button size="s" onClick={() => patch(i.key, { state: "waiting", progress: 0, message: undefined })}>Retry</Button>}
+                  <Button size="s" kind="ghost" onClick={() => remove(i.key)}>{busy(i.state) ? "Cancel" : "Dismiss"}</Button>
+                </span>
+              </div>
+              {(i.state === "hashing" || i.state === "uploading") && <progress max={1} value={i.progress} aria-label={`${i.name}: ${statusText(i)}`} />}
+              {i.state === "refused" && (
+                <Banner tone="warn" title={sentence(i.message ?? "Not added.")}>{i.detected && <DetectedRows d={i.detected} />}</Banner>
+              )}
+              {(i.state === "failed" || i.state === "proof") && i.message && <Banner tone={i.state === "proof" ? "info" : "err"} title={sentence(i.message)} />}
+            </li>
+          ))}
+        </ul>
+      )}
+    </Card>
   );
 }
 
@@ -194,15 +384,14 @@ function Install({ limits, origins, onPlan }: { limits: { maxUploadBytes: number
     mutationFn: async () => {
       const signature = await readSignature(sig);
       if (tab === "url") return ops.fetchUrl(url.trim(), sha.trim().toLowerCase(), expectId.trim(), { signature, signatureUrl: signature ? undefined : sigUrl.trim() || undefined });
-      const bytes = new Uint8Array(await file!.arrayBuffer());
-      return ops.upload({ name: file!.name, bytes }, { sha256: sha.trim().toLowerCase() || undefined, expectId: expectId.trim(), signature, onProgress: setProgress });
+      return ops.upload({ name: file!.name, blob: file! }, { sha256: sha.trim().toLowerCase() || undefined, expectId: expectId.trim(), signature, onProgress: setProgress });
     },
     onSettled: () => { setProgress(null); onPlan(); },
   });
   const shaOk = /^[0-9a-f]{64}$/i.test(sha.trim());
   const tooBig = !!file && file.size > limits.maxUploadBytes;
   return (
-    <Card title="Install or update" sub="A zip of a mod (kiln.mod.json at its top or in one folder) or a Kiln runtime bundle. It is checked first; nothing is staged yet.">
+    <Card title="From a link, or with a checksum or signature" sub="A zip of a mod (kiln.mod.json at its top or in one folder) or a Kiln runtime bundle, with the publisher's SHA-256 or minisign signature, or from an allowed URL. It is checked first; nothing is staged yet.">
       <Tabs label="Source" value={tab} onChange={setTab} tabs={[{ id: "upload", label: "Upload a zip" }, { id: "url", label: "From a URL" }]} />
       <form className="wa-form" noValidate onSubmit={(e) => { e.preventDefault(); go.mutate(); }}>
         {tab === "upload" ? (
@@ -247,21 +436,32 @@ function SignatureLine({ plan }: { plan: PackagePlan }) {
   }
 }
 
-function PlanCard({ plan, owner, onDone }: { plan: PackagePlan; owner: boolean; onDone: (m: { tone: Tone; text: string }) => void }) {
+function PlanCard({ plan, owner, installer, onDone }: { plan: PackagePlan; owner: boolean; installer: boolean; onDone: (m: { tone: Tone; text: string }) => void }) {
   const [label, setLabel] = useState("");
   const [checked, setChecked] = useState(false);
   const sources = useQuery({ queryKey: [...KEY, "sources"], queryFn: ops.sources, enabled: owner });
   const needsSig = !!sources.data?.settings.requireSignature && plan.signature?.state !== "verified";
+  const mayStage = installer && (plan.kind !== "kiln" || owner);
   const stage = useMutation({
     mutationFn: () => ops.stage(plan.id, plan.sha256, label || undefined),
-    onSuccess: (r) => onDone({ tone: "ok", text: `${r.unit}: staged for the next start.` }),
+    onSuccess: (r) => onDone({ tone: "ok", text: `${plan.name ?? plan.modId ?? r.unit} ${plan.version}: staged. It is applied at the next start of the server; restart the server to apply it now.` }),
   });
   const remove = useMutation({ mutationFn: () => ops.removePlan(plan.id), onSuccess: () => onDone({ tone: "ok", text: "The checked package was removed." }) });
+  const verb = plan.change === "kiln" || plan.kind === "kiln" ? "Kiln update" : plan.change === "update" ? "Update" : "Install";
   const title = plan.kind === "kiln" ? `Kiln ${plan.version}` : `${plan.name ?? plan.modId} ${plan.version}`;
   const warnings = plan.warnings.filter((w) => !/^(not signed|signed by key)/.test(w));
+  const d = plan.detected;
   return (
-    <Card title={<>Checked: {title}</>} sub={`${plan.current ? `Installed: ${plan.current}` : "Not installed yet"} · ${plan.files} files, ${size(plan.bytes)} · the check expires ${when(plan.expiresAt)}`}>
+    <Card title={<>{verb}: {title}</>} sub={`${plan.current ? `Installed now: ${plan.current}` : "Not on this server yet"} · ${plan.files} files, ${size(plan.bytes)} · the check expires ${when(plan.expiresAt)}`}>
       <div className="wa-form">
+        {d && (
+          <dl className="wa-kv">
+            <dt>What it is</dt><dd>{sentence(d.what)}</dd>
+            {d.target && <><dt>Goes to</dt><dd className="k-mono wa-break">{d.target}{plan.current ? ` (replacing ${plan.current}, kept for one rollback)` : ""}</dd></>}
+            <dt>When</dt><dd>At the next start of the server, before any mod loads. Nothing changes while it runs.</dd>
+            {d.notes.map((n) => <Fragment key={n}><dt>Players</dt><dd>{sentence(n)}</dd></Fragment>)}
+          </dl>
+        )}
         <SignatureLine plan={plan} />
         <div className="wa-stack">
           <span className="k-label">SHA-256</span><Copyable text={plan.sha256} name="the SHA-256" />
@@ -269,11 +469,11 @@ function PlanCard({ plan, owner, onDone }: { plan: PackagePlan; owner: boolean; 
         </div>
         {warnings.map((w) => <Banner key={w} tone="warn" title={sentence(w)} />)}
         {needsSig && <Banner tone="warn" title="This server stages signed packages only">A trusted key must sign this package (Sources below). Check it again with its .minisig file.</Banner>}
-        {owner && <>
+        {mayStage && <>
           <TextField label="Label (optional, kept in Kiln's records)" value={label} onChange={setLabel} maxLength={120} />
-          <Check label="I compared the SHA-256 with the publisher's" checked={checked} onChange={setChecked} />
+          <Check label="I trust where this file comes from: it runs as code in the server (and its SHA-256 matches the publisher's, if they publish one)" checked={checked} onChange={setChecked} />
           <div className="wa-row">
-            <Button kind="danger" busy={stage.isPending} disabled={!checked || needsSig} onClick={() => stage.mutate()}>Stage for the next start</Button>
+            <Button kind="danger" busy={stage.isPending} disabled={!checked || needsSig} onClick={() => stage.mutate()}>{plan.change === "update" ? "Stage the update" : plan.kind === "kiln" ? "Stage the Kiln update" : "Stage the install"}</Button>
             <Button kind="ghost" busy={remove.isPending} onClick={() => remove.mutate()}>Remove</Button>
           </div>
         </>}

@@ -30,12 +30,17 @@ General rules (all three modules):
 | `saved-commands.manage` | moderator | no | save, edit and delete your own saved commands, share them |
 | `saved-commands.manage_all` | admin | no | edit and delete other users' shared saved commands |
 | `updates.view` | admin | no | mod list, staged/rollback/probation status, plans |
-| `updates.prepare` | owner | no | upload a package, fetch one from an allowlisted URL, make a plan (writes only to the panel's scratch folder). Owner accounts only |
-| `updates.stage` | owner | yes | stage a plan for the next start, cancel a staged change, request a rollback. Owner accounts only |
-| `updates.sources` | owner | yes | change the URL allowlist and size limits (updates.json) |
+| `updates.install` | owner | yes | (0.1.5; replaces `updates.prepare` and `updates.stage`) upload a package, fetch one from an allowlisted URL, make a plan; stage it for the next start, stage a removal, cancel a staged change, request a rollback. Owner accounts, or a role that names it exactly |
+| `updates.sources` | owner | yes | change the URL allowlist and size limits (updates.json). Owner accounts only |
+| `updates.switch` | owner | yes | switch a mod folder on or off for the next start. Owner accounts only |
 
-"Owner accounts only": the handler also requires `account.isOwner` (403 `owner_only`), so a custom role granted the
-permission still cannot stage code. Mod lifecycle (load, unload, reload) is gated by the KAP ops' own permissions
+Installing is code that runs in the server. The handlers decide, not the route table (every route below needs only
+`updates.view`): an owner account, or a role whose grants name `updates.install` itself (a wildcard such as `updates.*`
+does not count; a revoke does; only an owner may assign or edit such a role, Delegation.Covers), else 403 `owner_only`; then the `mods` module must be on; then a recent proof
+(403 `reauth_required`) at `POST /uploads`, `POST /fetch`, `POST /plans/{id}/stage`, the units' cancel and rollback, and
+`POST /mods/remove`. The chunks, the finish and `DELETE /plans/{id}` need no proof: an upload belongs to the account that
+opened it (404 for anyone else). A Kiln runtime bundle's staging and the `kiln` unit's cancel and rollback stay owner
+accounts' (403 `owner_only`). Mod lifecycle (load, unload, reload) is gated by the KAP ops' own permissions
 (`mods.mod_load`, `mods.mod_unload`, `mods.mod_reload`: owner, sensitive) through `KapGate`.
 
 ## Schedules (`/api/schedules`)
@@ -163,22 +168,34 @@ extract to `incoming/kilnwarden-<plan>`, call `update_stage`, remove the folder)
 
 | Method and path | Permission | Body / answer |
 |---|---|---|
-| GET `/api/updates` | updates.view | `{mods: <mods data>, updates: <update_list data>, plans: [...], restart, limits: {maxUploadBytes, chunkBytes, maxDownloadBytes}, allowedOrigins}` (a KAP failure is reported per part) |
-| POST `/api/updates/uploads` | updates.prepare | `{name, size, sha256?}` -> 201 `{id, chunkBytes, expiresAt}` |
-| PUT `/api/updates/uploads/{id}?offset=N` | updates.prepare | raw bytes -> `{received}` |
-| POST `/api/updates/uploads/{id}/finish` | updates.prepare | `{expectId?}` -> 201 the plan |
-| POST `/api/updates/fetch` | updates.prepare | `{url, sha256, expectId?}` -> 201 the plan |
+| GET `/api/updates` | updates.view | `{mods: <mods data>, updates: <update_list data>, plans: [...], restart, limits: {maxUploadBytes, chunkBytes, maxDownloadBytes}, allowedOrigins, owner, install, canRemove}` (a KAP failure is reported per part; `install`: this user may install; `canRemove`: Kiln.Admin has `update_remove`) |
+| POST `/api/updates/uploads` | installer + proof | `{name, size, sha256?, signature?}` -> 201 `{id, chunkBytes, expiresAt}` |
+| PUT `/api/updates/uploads/{id}?offset=N` | installer, the opener | raw bytes -> `{received}` |
+| POST `/api/updates/uploads/{id}/finish` | installer, the opener | `{expectId?}` -> 201 the plan; 422 with `error.detected` for a package the panel does not stage |
+| POST `/api/updates/fetch` | installer + proof | `{url, sha256, expectId?}` -> 201 the plan (refusals as for finish) |
 | GET `/api/updates/plans/{id}` | updates.view | the plan |
-| DELETE `/api/updates/plans/{id}` | updates.prepare | 204 (scratch removed) |
-| POST `/api/updates/plans/{id}/stage` | updates.stage | `{sha256, label?}` -> `{unit, staged, note}` (the `update_stage` answer) |
-| POST `/api/updates/units/{unit}/cancel` | updates.stage | `update_cancel` answer |
-| POST `/api/updates/units/{unit}/rollback` | updates.stage | `update_rollback` answer |
+| DELETE `/api/updates/plans/{id}` | installer | 204 (scratch removed; also an upload still receiving) |
+| POST `/api/updates/plans/{id}/stage` | installer + proof (a Kiln bundle: owner) | `{sha256, label?}` -> `{unit, staged, note}` (the `update_stage` answer) |
+| POST `/api/updates/mods/remove` | installer + proof | `{folder, id?}` -> the `update_remove` answer (Kiln 0.2.0-dev.31.31; 409 `kiln_too_old` before, 409 `needed_by_the_panel` for the panel's own folder and Kiln.Admin's, 404 for a folder that is not there) |
+| POST `/api/updates/units/{unit}/cancel` | installer + proof (`kiln`: owner) | `update_cancel` answer |
+| POST `/api/updates/units/{unit}/rollback` | installer + proof (`kiln`: owner) | `update_rollback` answer |
 | POST `/api/updates/mods/load` \| `unload` \| `reload` | updates.view (+ the op's own permission and proof via KapGate) | `{folder}` / `{id}` -> the op's answer |
 | GET `/api/updates/sources` | updates.view | updates.json |
 | PUT `/api/updates/sources` | updates.sources | updates.json -> saved |
 
 A plan: `{id, kind: "mod"|"kiln", id (mod), name, version, current (the installed version or null), folder, files,
-bytes, sha256, source: {type: "upload"|"url", name | url (origin + path)}, warnings, created, expiresAt}`.
+bytes, sha256, source: {type: "upload"|"url", name | url (origin + path)}, warnings, signature, detected, change, created,
+expiresAt}`. `change`: install, update or kiln. `detected` (0.1.5, `ModKinds`): `{kind, what, id, name, version, target
+(from the server folder: kiln/mods/<folder>), side, clients, installable, refusal, message, notes}`; a plan is always
+installable (kind `kiln-mod` or `kiln`). A refusal (422) has `error: {code, message, detected}` with `code` one of
+`client_only` (a Kiln or native mod whose side is client), `not_stageable` (native, plugin, emf, eml, shroudforge, xhl,
+engine, asi, data, save, loader), `modpack`, `several` (more than one mod in the zip), `kiln_loader` (Kiln's own
+dinput8.dll); a package with nothing recognisable in it stays 422 `archive`. A single .dll is read for its exports and
+refused with what it is; other single files by their names.
+
+Every staged change (install, update, removal, rollback) is audited (`updates.stage`, `updates.remove`,
+`updates.rollback`: who, the file, its SHA-256, the target and the unit) and published as the panel event `mod.staged`
+`{by, change (install|update|kiln|remove|rollback), mod, version, from, sha256, file}` for webhooks.
 
 ## Files (under kiln/data/kilnwarden)
 - `schedules/schedules.json` (atomic), `schedules/runs.jsonl` (rotated at 1 MiB, 3 kept)

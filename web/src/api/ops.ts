@@ -1,7 +1,9 @@
 // The operations routes (docs/step2-lane-b-ops.md): schedules, saved commands, mod updates. Typed, through the same
 // request helper as every other route (same-origin JSON, ApiError, the reauth signal). Package uploads go in raw chunks
-// below the panel's request-body cap; the SHA-256 is computed in the browser so the server can check it.
+// below the panel's request-body cap, read from the file slice by slice (a dropped mod is never held whole in memory);
+// the SHA-256 is computed in the browser, also slice by slice, so the server can check it.
 import { seg, type Api } from "./http";
+import { Sha256 } from "./sha256";
 
 export type ScheduleKind = "restart" | "backup" | "announce" | "command";
 export type Weekday = "sun" | "mon" | "tue" | "wed" | "thu" | "fri" | "sat";
@@ -85,6 +87,25 @@ export interface SavedCommand extends Required<Omit<SavedCommandInput, "form">> 
   runnable: boolean;
 }
 
+/** What a package is and where it goes on the server (the server's kind detection, as the Kiln Launcher tells mods apart). */
+export interface Detected {
+  /** kiln-mod, kiln, native, plugin, emf, eml, shroudforge, xhl, engine, loader, modpack, asi, data, save, several, unknown */
+  kind: string;
+  what: string;
+  id: string | null;
+  name: string | null;
+  version: string | null;
+  /** from the server folder, e.g. "kiln/mods/cool-mod" */
+  target: string | null;
+  side: "server" | "client" | "both" | null;
+  clients: "none" | "kiln" | "mod" | null;
+  installable: boolean;
+  /** client_only, not_stageable, modpack, kiln_loader, several, unknown */
+  refusal: string | null;
+  message: string | null;
+  notes: string[];
+}
+
 export interface PackagePlan {
   id: string;
   kind: "mod" | "kiln";
@@ -100,6 +121,10 @@ export interface PackagePlan {
   warnings: string[];
   /** minisign: verified (a trusted key, `key` its name), unsigned, unknown_key (`keyId`), invalid (never a plan: 422 bad_signature) */
   signature?: { state: "verified" | "unsigned" | "unknown_key" | "invalid"; key: string | null; keyId: string | null; trustedComment: string | null };
+  /** what it is and where it goes (0.1.5) */
+  detected?: Detected | null;
+  /** install (not on the server yet), update, or kiln */
+  change?: "install" | "update" | "kiln";
   created: string;
   expiresAt: string;
 }
@@ -111,7 +136,8 @@ export interface UpdateUnit {
   folder: string | null;
   id: string | null;
   current: { version: string } | null;
-  staged: { version: string; from: string | null; staged: string; by: string; label: string | null; files: number; bytes: number } | null;
+  /** removal: a staged removal of the folder (update_remove, Kiln 0.2.0-dev.31.31; version "") */
+  staged: { version: string; from: string | null; staged: string; by: string; label: string | null; files: number; bytes: number; removal?: boolean } | null;
   previous: { version: string; replacedBy: string; kept: string; reason: string } | null;
   rollback: { requested: string; by: string } | null;
   probation: { state: string; version: string; error: string | null } | null;
@@ -143,6 +169,10 @@ export interface UpdatesStatus {
   limits: { maxUploadBytes: number; maxDownloadBytes: number; chunkBytes: number };
   allowedOrigins: string[];
   owner: boolean;
+  /** may install, update and remove mods (owner accounts, or a role the owner gave updates.install) */
+  install?: boolean;
+  /** Kiln.Admin has update_remove (Kiln 0.2.0-dev.31.31) */
+  canRemove?: boolean;
 }
 
 export interface TrustedKey { name: string; publicKey: string }
@@ -182,6 +212,44 @@ export async function sha256Hex(bytes: ArrayBuffer | Uint8Array): Promise<string
   return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+/** A file to upload: bytes in memory, or a Blob (a dropped File), which is read slice by slice. */
+export type UploadFile = { name: string; bytes: Uint8Array } | { name: string; blob: Blob };
+
+export const uploadSize = (f: UploadFile) => ("bytes" in f ? f.bytes.length : f.blob.size);
+
+/** The bytes [start, end) of the file. */
+export async function uploadSlice(f: UploadFile, start: number, end: number): Promise<Uint8Array> {
+  if ("bytes" in f) return f.bytes.subarray(start, end);
+  return new Uint8Array(await f.blob.slice(start, end).arrayBuffer());
+}
+
+export const HASH_SLICE = 4 << 20;
+
+/** Lower-case hex SHA-256 of the file, read in slices (progress 0..1). */
+export async function sha256OfFile(f: UploadFile, onProgress?: (f: number) => void, signal?: AbortSignal): Promise<string> {
+  const h = new Sha256();
+  const n = uploadSize(f);
+  for (let off = 0; off < n; off += HASH_SLICE) {
+    if (signal?.aborted) throw new DOMException("The upload was cancelled.", "AbortError");
+    const end = Math.min(n, off + HASH_SLICE);
+    h.update(await uploadSlice(f, off, end));
+    onProgress?.(end / n);
+  }
+  return h.hex();
+}
+
+export interface UploadOptions {
+  sha256?: string;
+  expectId?: string;
+  signature?: string;
+  /** upload progress 0..1 */
+  onProgress?: (f: number) => void;
+  /** hashing progress 0..1 (before the upload) */
+  onHash?: (f: number) => void;
+  /** stops between chunks; the server's upload is removed */
+  signal?: AbortSignal;
+}
+
 export function opsEndpoints(api: Api, put: ChunkPut = chunkPut()) {
   return {
     // schedules
@@ -194,6 +262,11 @@ export function opsEndpoints(api: Api, put: ChunkPut = chunkPut()) {
     skipNext: (id: string, skip: boolean) => api.post<Schedule>(`/api/schedules/${seg(id)}/skip-next`, { skip }),
     runSchedule: (id: string) => api.post<{ run: ScheduleRun }>(`/api/schedules/${seg(id)}/run`),
     cancelRestart: () => api.post<{ ok: true }>("/api/schedules/restart/cancel"),
+    retention: (keep: number, schedule?: string | null) =>
+      api.get<RetentionPreview>(`/api/schedules/retention?keep=${keep}${schedule ? `&schedule=${encodeURIComponent(schedule)}` : ""}`),
+    // server supervision (0.1.5, Kiln 0.2.0-dev.31.31)
+    supervision: () => api.get<Supervision>("/api/supervision"),
+    setSupervision: (s: SupervisionInput) => api.put<{ config: SupervisorConfig }>("/api/supervision", s),
     // saved commands
     savedCommands: () => api.get<SavedCommand[]>("/api/saved-commands"),
     pinnedCommands: () => api.get<SavedCommand[]>("/api/saved-commands/pinned"),
@@ -217,14 +290,23 @@ export function opsEndpoints(api: Api, put: ChunkPut = chunkPut()) {
     switchMod: (folder: string, enabled: boolean, now = false) => api.post<SwitchAnswer>("/api/updates/mods/switch", { folder, enabled, now }),
     sources: () => api.get<{ settings: UpdateSources; problems: string[] }>("/api/updates/sources"),
     saveSources: (s: UpdateSources) => api.put<{ ok: true }>("/api/updates/sources", s),
-    /** Opens an upload, sends the bytes in chunks (progress 0..1), finishes it: the plan. */
-    async upload(file: { name: string; bytes: Uint8Array }, opts: { sha256?: string; expectId?: string; signature?: string; onProgress?: (f: number) => void } = {}) {
-      const sha256 = opts.sha256 ?? (await sha256Hex(file.bytes));
-      const open = await api.post<{ id: string; chunkBytes: number }>("/api/updates/uploads", { name: file.name, size: file.bytes.length, sha256, signature: opts.signature || undefined });
-      for (let off = 0; off < file.bytes.length; off += open.chunkBytes) {
-        const end = Math.min(file.bytes.length, off + open.chunkBytes);
-        await put(`/api/updates/uploads/${seg(open.id)}?offset=${off}`, file.bytes.subarray(off, end));
-        opts.onProgress?.(end / file.bytes.length);
+    /** Stages a mod folder's removal for the next start (Kiln.Admin's update_remove, Kiln 0.2.0-dev.31.31). */
+    removeMod: (folder: string, id?: string | null) =>
+      api.post<{ unit: string; staged: { version: string; from: string | null; removal?: boolean }; note?: string }>("/api/updates/mods/remove", { folder, id: id || undefined }),
+    /** Hashes the file (slice by slice), opens an upload (the server asks for a recent proof here), sends the bytes in
+     * chunks read from the file (progress 0..1), finishes it: the plan. An abort between chunks removes the upload. */
+    async upload(file: UploadFile, opts: UploadOptions = {}) {
+      const total = uploadSize(file);
+      const sha256 = opts.sha256 ?? (await sha256OfFile(file, opts.onHash, opts.signal));
+      const open = await api.post<{ id: string; chunkBytes: number }>("/api/updates/uploads", { name: file.name, size: total, sha256, signature: opts.signature || undefined });
+      for (let off = 0; off < total; off += open.chunkBytes) {
+        if (opts.signal?.aborted) {
+          await api.del<void>(`/api/updates/plans/${seg(open.id)}`).catch(() => undefined);
+          throw new DOMException("The upload was cancelled.", "AbortError");
+        }
+        const end = Math.min(total, off + open.chunkBytes);
+        await put(`/api/updates/uploads/${seg(open.id)}?offset=${off}`, await uploadSlice(file, off, end));
+        opts.onProgress?.(end / total);
       }
       return api.post<PackagePlan>(`/api/updates/uploads/${seg(open.id)}/finish`, { expectId: opts.expectId || undefined });
     },
@@ -264,4 +346,124 @@ export function size(n: number): string {
   if (n < 1024) return `${n} B`;
   if (n < 1 << 20) return `${(n / 1024).toFixed(1)} KiB`;
   return `${(n / (1 << 20)).toFixed(1)} MiB`;
+}
+
+// ---- keep-K and server supervision (0.1.5; Genshi on Nexus 301) ----
+
+export interface RetainedBackup {
+  folder: string;
+  name: string;
+  created: string;
+}
+
+/** GET /api/schedules/retention: what keep-K keeps and deletes (only the schedule's own backups). */
+export interface RetentionPreview {
+  keep: number;
+  /** backups this schedule made that are still there */
+  own: number;
+  keeps: RetainedBackup[];
+  deletesNow: RetainedBackup[];
+  deletesAfterNext: RetainedBackup[];
+  note: string | null;
+  /** this Kiln has backup_delete (0.2.0-dev.31.31) */
+  canDelete: boolean;
+  rule: string;
+}
+
+/** The "would delete" lines of a preview, in plain words. */
+export function retentionLines(p: RetentionPreview): string[] {
+  const out: string[] = [];
+  if (!p.canDelete) out.push("This server's Kiln can't delete backups yet (Kiln 0.2.0-dev.31.31 or later): nothing will be deleted until it is updated.");
+  if (p.note) out.push(`Nothing to delete now: ${p.note}. After ${p.keep} backups, each new one replaces this schedule's oldest.`);
+  else if (p.deletesNow.length) out.push(`Deleted at its next run: ${p.deletesNow.map((b) => b.folder).join(", ")}.`);
+  else out.push(`Nothing is deleted now (${p.own} of ${p.keep} kept).`);
+  if (!p.note && p.deletesAfterNext.length) out.push(`Then, after the next backup: ${p.deletesAfterNext.map((b) => b.folder).join(", ")}.`);
+  out.push(p.rule);
+  return out;
+}
+
+export interface CrashRestart {
+  enabled: boolean;
+  limit: number;
+  windowMinutes: number;
+  backoffSeconds: number[];
+}
+
+export interface SupervisorConfig {
+  format: number;
+  crashRestart: CrashRestart;
+  updateOnRestart: boolean;
+}
+
+export interface SupervisorOutcome {
+  at: string;
+  ok: boolean;
+  message: string;
+}
+
+/** supervisor-state.json as the supervisor writes it (kiln_manage::server::supervise::SupervisorState). */
+export interface SupervisorState {
+  via: string;
+  runId: string | null;
+  pid: number | null;
+  heartbeat: string;
+  phase: "running" | "waiting" | "restarting" | "stopped" | "gaveUp" | string;
+  nextRestart: string | null;
+  gaveUp: string | null;
+  restartsInWindow: number;
+  steamcmd: string;
+  configError?: string | null;
+  lastExit: { at: string; kind: "stopped" | "restart" | "crash" | "failedStart" | "elsewhere"; why: string; report?: string | null } | null;
+  lastRestart: SupervisorOutcome | null;
+  lastUpdate: SupervisorOutcome | null;
+  log: { at: string; text: string }[];
+}
+
+export interface Supervision {
+  config: SupervisorConfig;
+  configError: string | null;
+  state: SupervisorState | null;
+  /** the supervisor's heartbeat is recent */
+  fresh: boolean;
+  restart: { supported: "supported" | "unknown"; via: string | null; code: number | null };
+  /** who brings the server back, in words */
+  who: string;
+}
+
+export interface SupervisionInput {
+  crashRestart?: Partial<CrashRestart>;
+  updateOnRestart?: boolean;
+}
+
+/** "10 s, then 30 s, then 60 s" */
+export function backoffText(seconds: number[]): string {
+  return seconds.map((s) => (s >= 60 && s % 60 === 0 ? `${s / 60} min` : `${s} s`)).join(", then ");
+}
+
+/** "10, 30, 60" -> [10, 30, 60]; null when a part is not a whole number of seconds (0 to 3600) or there are none or more than 8. */
+export function parseBackoff(text: string): number[] | null {
+  const parts = text.split(/[\s,]+/).filter(Boolean);
+  if (parts.length < 1 || parts.length > 8) return null;
+  const n = parts.map((p) => (/^\d+$/.test(p) ? Number(p) : NaN));
+  return n.every((x) => Number.isInteger(x) && x >= 0 && x <= 3600) ? n : null;
+}
+
+/** The crash-restart rule in one sentence. */
+export function crashRule(c: CrashRestart): string {
+  if (!c.enabled) return "Crash restarts are off: after a crash the server stays down. A restart someone asked for still comes back.";
+  return `After a crash the server is started again, waiting ${backoffText(c.backoffSeconds)}; after ${c.limit} restart${c.limit === 1 ? "" : "s"} in ${c.windowMinutes} minutes it stays down until it is started by hand. Requested restarts count too. A stop never restarts it.`;
+}
+
+/** What the supervisor is doing, in one line. */
+export function phaseLine(s: SupervisorState | null, fresh: boolean): string {
+  if (!s) return "No supervisor has written its state for this server yet.";
+  if (!fresh && (s.via === "launcher" || s.via === "supervise")) return `Its ${s.via === "launcher" ? "Kiln Launcher" : "kilnctl supervise"} is not running (last heard ${s.heartbeat}).`;
+  switch (s.phase) {
+    case "running": return "Running and watched.";
+    case "waiting": return `Restarting at ${s.nextRestart ?? "?"} (${s.restartsInWindow} restart${s.restartsInWindow === 1 ? "" : "s"} in the window so far).`;
+    case "restarting": return "Restarting now.";
+    case "gaveUp": return `Gave up: ${s.gaveUp ?? "too many restarts"}.`;
+    case "stopped": return "Stopped on purpose.";
+    default: return s.phase;
+  }
 }

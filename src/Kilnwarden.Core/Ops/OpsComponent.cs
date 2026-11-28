@@ -77,16 +77,23 @@ public sealed class OpsComponent : IWebAdminComponent
                     ["message"] = run.Message is { Length: > 200 } m ? m[..200] : run.Message,
                 }, run.At);
         };
-        _scheduler = new Scheduler(_schedules, saved, auth, kap, runner, b.Modules, time, b.Log);
+        var owned = new OwnedBackupStore(b.Data, b.Log);
+        _scheduler = new Scheduler(_schedules, saved, auth, kap, runner, b.Modules, time, b.Log, owned);
         var schedMod = b.Modules.Register(ScheduleRoutes.Spec(), Product.ModId);
-        ScheduleRoutes.Map(schedMod, _schedules, saved, _scheduler, auth, kap, runner, time);
+        ScheduleRoutes.Map(schedMod, _schedules, saved, _scheduler, auth, kap, runner, time, owned);
+        // (0.1.5) what brings the server back: Kiln.Admin's supervisor_get/supervisor_set (Kiln 0.2.0-dev.31.31)
+        var supMod = b.Modules.Register(SupervisionRoutes.Spec(), Product.ModId);
+        SupervisionRoutes.Map(supMod, auth, kap);
 
         var settings = b.SettingsFile<UpdateSettings>("updates/updates.json", UpdateSettings.Validate);
         _plans = new PlanStore(b.Data, time);
         var downloader = _o.Downloader ?? (_ownDownloader = new HttpPackageDownloader());
         _incoming = _o.Incoming?.Invoke() ?? Path.Combine(Path.GetFullPath(b.Environment.ServerDirectory), "kiln", "staged", "incoming");
+        // a change staged for the next start (install, update, removal, rollback), for webhooks (Discord); the audit has it too
+        events.Declare(new Events.EventKind(UpdateRoutes.StagedTopic, "A mod install, update, removal or rollback was staged for the next start",
+            ["by", "change", "mod", "version", "from", "sha256", "file"], UpdateRoutes.ModuleId));
         var updMod = b.Modules.Register(UpdateRoutes.Spec(), Product.ModId);
-        UpdateRoutes.Map(updMod, new UpdateRoutes.Deps(_plans, settings, b.Settings, auth, kap, downloader, b.Environment, time, b.Log, _o.Incoming));
+        UpdateRoutes.Map(updMod, new UpdateRoutes.Deps(_plans, settings, b.Settings, auth, kap, downloader, b.Environment, time, b.Log, _o.Incoming, events));
 
         b.Services.Add(_schedules);
         b.Services.Add(saved);

@@ -70,11 +70,16 @@ public class UpdatesTests
         using var owner = await h.UserAsync("olivia", BuiltinRoles.Owner);
         var zip = ModZip();
         var sha = Convert.ToHexStringLower(SHA256.HashData(zip));
+        // the start of an upload asks for a recent proof, before any bytes
+        Assert.Equal("reauth_required", await OpsHarness.Client.CodeAsync(await owner.PostAsync("/api/updates/uploads", new { name = "cool-mod.zip", size = zip.Length })));
+        await owner.ReauthAsync();
         var plan = await UploadAsync(owner, zip, sha);
         Assert.Equal(("mod", "cool-mod", "1.2.0", "1.1.0", sha), (plan["kind"]!.GetValue<string>(), plan["modId"]!.GetValue<string>(),
             plan["version"]!.GetValue<string>(), plan["current"]!.GetValue<string>(), plan["sha256"]!.GetValue<string>()));
+        Assert.Equal(("update", "kiln/mods/cool-mod"), (plan["change"]!.GetValue<string>(), plan["detected"]!["target"]!.GetValue<string>()));
         var planId = plan["id"]!.GetValue<string>();
-        // staging is sensitive: proof first, and the digest echoed back
+        // staging asks again once the proof is over (ten minutes), and the digest is echoed back
+        h.Time.Advance(TimeSpan.FromMinutes(11));
         var r = await owner.PostAsync($"/api/updates/plans/{planId}/stage", new { sha256 = sha });
         Assert.Equal("reauth_required", await OpsHarness.Client.CodeAsync(r));
         await owner.ReauthAsync();
@@ -107,6 +112,7 @@ public class UpdatesTests
         Assert.Equal(HttpStatusCode.Forbidden, (await admin.PostAsync("/api/updates/uploads", new { name = "x.zip", size = 10 })).StatusCode);
         Assert.Equal(HttpStatusCode.OK, (await admin.GetAsync("/api/updates")).StatusCode);
         using var owner = await h.UserAsync("olivia", BuiltinRoles.Owner);
+        await owner.ReauthAsync();
         var zip = ModZip();
         var open = await OpsHarness.Client.JsonAsync(await owner.PostAsync("/api/updates/uploads", new { name = "m.zip", size = zip.Length, sha256 = new string('a', 64) }));
         var id = open!["id"]!.GetValue<string>();
@@ -135,6 +141,9 @@ public class UpdatesTests
         var zip = ModZip();
         var sha = Convert.ToHexStringLower(SHA256.HashData(zip));
         h.Downloader.Files["https://github.com/me/cool/releases/download/v1/cool.zip"] = zip;
+        Assert.Equal("reauth_required", await OpsHarness.Client.CodeAsync(await owner.PostAsync("/api/updates/fetch", new { url = "https://github.com/me/cool/releases/download/v1/cool.zip", sha256 = sha })));
+        Assert.Empty(h.Downloader.Asked);
+        await owner.ReauthAsync();
         Assert.Equal("source_refused", await OpsHarness.Client.CodeAsync(await owner.PostAsync("/api/updates/fetch", new { url = "https://evil.example/cool.zip", sha256 = sha })));
         Assert.Equal("source_refused", await OpsHarness.Client.CodeAsync(await owner.PostAsync("/api/updates/fetch", new { url = "http://github.com/me/cool.zip", sha256 = sha })));
         Assert.Empty(h.Downloader.Asked);
@@ -147,6 +156,7 @@ public class UpdatesTests
         var good = await owner.PostAsync("/api/updates/fetch", new { url = "https://github.com/me/cool/releases/download/v1/cool.zip", sha256 = sha });
         Assert.Equal(HttpStatusCode.Created, good.StatusCode);
         // the allowlist is the owner's, with proof
+        h.Time.Advance(TimeSpan.FromMinutes(11));
         var put = await owner.PutAsync("/api/updates/sources", new { allowedOrigins = new[] { "https://example.org" } });
         Assert.Equal("reauth_required", await OpsHarness.Client.CodeAsync(put));
         await owner.ReauthAsync();

@@ -10,6 +10,8 @@ export class ApiError extends Error {
     message: string,
     /** seconds, from Retry-After (rate limits, lockouts) */
     readonly retryAfter: number | null = null,
+    /** the answer's whole error object (extra fields some routes add, such as an upload's `detected`) */
+    readonly detail: Record<string, unknown> | null = null,
   ) {
     super(message);
     this.name = "ApiError";
@@ -81,7 +83,7 @@ export function createApi(fetchImpl: FetchLike = (i, init) => fetch(i, init)): A
     const code = typeof err?.code === "string" ? err.code : `http_${res.status}`;
     const message = typeof err?.message === "string" ? err.message : `${res.status} ${res.statusText}`.trim();
     const ra = Number(res.headers.get("Retry-After"));
-    const e = new ApiError(res.status, code, message, Number.isFinite(ra) && ra > 0 ? ra : null);
+    const e = new ApiError(res.status, code, message, Number.isFinite(ra) && ra > 0 ? ra : null, err && typeof err === "object" ? (err as Record<string, unknown>) : null);
     if (!SIGN_IN_ROUTES.includes(path)) {
       if (res.status === 401) signal("unauthenticated");
       else if (res.status === 403 && RESTRICTED.has(code)) signal("restricted");

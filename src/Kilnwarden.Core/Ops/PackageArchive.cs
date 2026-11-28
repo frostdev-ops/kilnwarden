@@ -20,16 +20,21 @@ public sealed class ArchiveRefusedException(string message) : Exception(message)
 
 /// <summary>What a checked package is.</summary>
 /// <param name="Kind">mod (kiln.mod.json at its top) or kiln (kiln-runtime.json at its top: a Kiln runtime bundle).</param>
-/// <param name="Prefix">The one wrapping folder that is removed ("" when none).</param>
+/// <param name="Prefix">The folders that are removed ("" when none): one wrapping folder, and kiln/mods/&lt;folder&gt;/ in a
+/// package laid out from the server folder.</param>
 /// <param name="Files">Each file's path after the prefix and its declared size.</param>
-public sealed record ArchiveInfo(string Kind, string? Id, string? Name, string Version, string Prefix, IReadOnlyList<(string Path, long Size)> Files)
+/// <param name="Detected">What it is and where it goes (<see cref="ModKinds"/>).</param>
+/// <param name="LeftOut">Loose files next to the mod's folder (a readme, a picture) that are not part of it.</param>
+public sealed record ArchiveInfo(string Kind, string? Id, string? Name, string Version, string Prefix, IReadOnlyList<(string Path, long Size)> Files,
+    ModDetection? Detected = null, IReadOnlyList<string>? LeftOut = null)
 {
     public long Bytes => Files.Sum(f => f.Size);
 }
 
 /// <summary>Reads and unpacks mod and Kiln packages (zip) without trusting them (docs/step2-lane-b-ops.md "Archive rules";
 /// the path rules are Kiln's staged-updates rules, so a package this accepts is one update_stage can take). Sizes are
-/// counted on the bytes actually inflated, never on the headers.</summary>
+/// counted on the bytes actually inflated, never on the headers. What a package is (a Kiln mod, Kiln itself, or a kind
+/// the panel does not stage) is <see cref="ModKinds"/>'s.</summary>
 public static partial class PackageArchive
 {
     public const string ModManifest = "kiln.mod.json", KilnManifest = "kiln-runtime.json";
@@ -127,7 +132,9 @@ public static partial class PackageArchive
         }
     }
 
-    /// <summary>Checks the archive's directory and reads its manifest. Throws <see cref="ArchiveRefusedException"/>.</summary>
+    /// <summary>Checks the archive's directory, reads its manifest and tells what it is (<see cref="ModKinds"/>). Throws
+    /// <see cref="ArchiveRefusedException"/> for a bad archive and <see cref="PackageRefusedException"/> for a good one the
+    /// panel will not stage (a client-only mod, another engine's mod, a modpack), with what it is.</summary>
     public static ArchiveInfo Inspect(string zipPath, ArchiveLimits limits)
     {
         try
@@ -136,31 +143,52 @@ public static partial class PackageArchive
             using var zip = ZipFile.OpenRead(zipPath);
             var entries = Checked(zip, limits);
             var prefix = Prefix(entries.Select(e => e.Path).ToList());
-            var files = entries.Where(e => !e.IsDir).Select(e => (Path: e.Path[prefix.Length..], e.Entry)).ToList();
+            var files = entries.Where(e => !e.IsDir && e.Path.StartsWith(prefix, StringComparison.Ordinal)).Select(e => (Path: e.Path[prefix.Length..], e.Entry)).ToList();
+            var leftOut = entries.Where(e => !e.IsDir && !e.Path.StartsWith(prefix, StringComparison.Ordinal)).Select(e => e.Path).Order(StringComparer.Ordinal).ToList();
             if (files.Count == 0) throw new ArchiveRefusedException("the archive has no files");
-            var kiln = files.FirstOrDefault(f => f.Path.Equals(KilnManifest, StringComparison.OrdinalIgnoreCase));
-            var mod = files.FirstOrDefault(f => f.Path.Equals(ModManifest, StringComparison.OrdinalIgnoreCase));
+            var byPath = files.ToDictionary(f => f.Path, f => f.Entry, StringComparer.OrdinalIgnoreCase);
             var list = files.Select(f => (f.Path, f.Entry.Length)).OrderBy(f => f.Path, StringComparer.Ordinal).ToList();
-            if (kiln.Entry is not null)
-            {
-                var m = Manifest(kiln.Entry);
-                var version = Text(m, "version", 64) ?? throw new ArchiveRefusedException($"{KilnManifest} has no version");
-                return new ArchiveInfo("kiln", null, "Kiln", version, prefix, list);
-            }
-            if (mod.Entry is not null)
-            {
-                var m = Manifest(mod.Entry);
-                var id = Text(m, "id", 64);
-                if (id is null || !IdRe().IsMatch(id)) throw new ArchiveRefusedException($"{ModManifest}: id is missing or not a mod id");
-                var version = Text(m, "version", 64) ?? throw new ArchiveRefusedException($"{ModManifest} has no version");
-                return new ArchiveInfo("mod", id, Text(m, "name", 128) ?? id, version, prefix, list);
-            }
-            throw new ArchiveRefusedException($"no {ModManifest} or {KilnManifest} at the top of the archive (or in its one top folder)");
+            var detected = ModKinds.Detect([.. files.Select(f => f.Path)],
+                path =>
+                {
+                    if (!byPath.TryGetValue(path, out var e)) return null;
+                    // Kiln's own manifests must be readable; another engine's that is not just says "not recognised"
+                    if (path.Equals(ModManifest, StringComparison.OrdinalIgnoreCase) || path.Equals(KilnManifest, StringComparison.OrdinalIgnoreCase)) return Manifest(e);
+                    try
+                    {
+                        return Manifest(e);
+                    }
+                    catch (ArchiveRefusedException)
+                    {
+                        return null;
+                    }
+                },
+                path => byPath.TryGetValue(path, out var e) ? Head(e, ModKinds.MaxPeBytes) : null);
+            // nothing it could be (no manifest, not a DLL mod): a package problem, as before; a kind it is but the panel does
+            // not stage: refused with what it is
+            if (detected.Refusal == "unknown") throw new ArchiveRefusedException(detected.Message ?? "no mod the panel recognises");
+            if (detected.Refusal is not null) throw new PackageRefusedException(detected);
+            if (detected.Kind == "kiln")
+                return new ArchiveInfo("kiln", null, "Kiln", detected.Version ?? throw new ArchiveRefusedException($"{KilnManifest} has no version"), prefix, list, detected, leftOut);
+            return new ArchiveInfo("mod", detected.Id, detected.Name, detected.Version!, prefix, list, detected, leftOut);
         }
         catch (InvalidDataException e)
         {
             throw new ArchiveRefusedException($"not a readable zip archive ({e.Message})");
         }
+    }
+
+    /// <summary>An entry's bytes when it is at most <paramref name="max"/> bytes (null when larger), counted on what is
+    /// inflated.</summary>
+    private static byte[]? Head(ZipArchiveEntry e, int max)
+    {
+        if (e.Length > max) return null;
+        using var s = e.Open();
+        var buf = new byte[e.Length];
+        var len = 0;
+        int n;
+        while (len < buf.Length && (n = s.Read(buf, len, buf.Length - len)) > 0) len += n;
+        return len == buf.Length ? buf : buf[..len];
     }
 
     /// <summary>Unpacks the archive's files (after the prefix) into <paramref name="target"/>, which must not exist yet,
@@ -182,7 +210,7 @@ public static partial class PackageArchive
             var buf = new byte[81920];
             foreach (var e in entries)
             {
-                if (e.IsDir) continue;
+                if (e.IsDir || !e.Path.StartsWith(prefix, StringComparison.Ordinal)) continue;  // loose files next to the mod's folder stay out
                 var rel = e.Path[prefix.Length..];
                 var dest = Path.GetFullPath(Path.Combine(root, rel.Replace('/', Path.DirectorySeparatorChar)));
                 if (!dest.StartsWith(root + Path.DirectorySeparatorChar, StringComparison.Ordinal))
@@ -271,14 +299,40 @@ public static partial class PackageArchive
         return items;
     }
 
-    /// <summary>The one top folder every entry is in ("name/"), when no manifest sits at the top; else "".</summary>
-    private static string Prefix(List<string> paths)
+    /// <summary>The folders every entry is in that are removed: the one top folder ("name/"), when no file sits at the top;
+    /// then, in a package laid out from the server folder, kiln/mods/&lt;folder&gt;/ (at its top or in that one folder).
+    /// "" when none.</summary>
+    internal static string Prefix(List<string> paths)
     {
-        if (paths.Any(p => p.Equals(ModManifest, StringComparison.OrdinalIgnoreCase) || p.Equals(KilnManifest, StringComparison.OrdinalIgnoreCase))) return "";
-        var tops = paths.Select(p => p.Split('/')[0]).Distinct(StringComparer.Ordinal).ToList();
-        if (tops.Count != 1) return "";
-        var top = tops[0] + "/";
-        return paths.All(p => p.StartsWith(top, StringComparison.Ordinal) || p == tops[0]) && paths.Any(p => p.StartsWith(top, StringComparison.Ordinal)) ? top : "";
+        var at = Single(paths, "") ?? "";
+        foreach (var start in at.Length > 0 ? new[] { at, "" } : [""])
+            if (Single(paths, start) is { } k && k[start.Length..^1].Equals("kiln", StringComparison.OrdinalIgnoreCase) &&
+                Single(paths, k) is { } m && m[k.Length..^1].Equals("mods", StringComparison.OrdinalIgnoreCase) && Single(paths, m) is { } f)
+                return f;
+        // one mod folder next to loose files (a readme, a picture), and no manifest at the top: that folder
+        var rest = paths.Where(p => p.StartsWith(at, StringComparison.Ordinal) && p.Length > at.Length).Select(p => p[at.Length..]).ToList();
+        if (rest.Any(r => !r.Contains('/') && ModKinds.IsMarker(r))) return at;
+        var folders = rest.Where(r => r.Contains('/')).Select(r => r[..r.IndexOf('/')]).Distinct(StringComparer.Ordinal).ToList();
+        if (folders.Count == 1 && rest.Any(r => r.StartsWith(folders[0] + "/", StringComparison.Ordinal) && r[(folders[0].Length + 1)..] is var inner &&
+                                               !inner.Contains('/') && ModKinds.IsMarker(inner)))
+            return at + folders[0] + "/";
+        return at;
+    }
+
+    /// <summary>The one folder under <paramref name="at"/> that every entry is in ("at/name/"), or null: entries outside
+    /// <paramref name="at"/>, more than one name under it, or a file of that name.</summary>
+    private static string? Single(List<string> paths, string at)
+    {
+        var rest = new List<string>();
+        foreach (var p in paths)
+        {
+            if (at.Length > 0 && (at.StartsWith(p + "/", StringComparison.Ordinal) || p.Length == 0)) continue;  // the entries of the folders on the way
+            if (!p.StartsWith(at, StringComparison.Ordinal)) return null;
+            rest.Add(p[at.Length..]);
+        }
+        var tops = rest.Select(r => r.Split('/')[0]).Distinct(StringComparer.Ordinal).ToList();
+        if (tops.Count != 1 || !rest.Any(r => r.StartsWith(tops[0] + "/", StringComparison.Ordinal))) return null;
+        return at + tops[0] + "/";
     }
 
     private static JsonObject Manifest(ZipArchiveEntry e)

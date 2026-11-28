@@ -15,7 +15,7 @@ panel over HTTPS from inside the dedicated server process.
 | Public page | Yes, optional |
 | Delivery | Standalone mod (own repo, own releases) |
 | Relay | Encrypted traffic only: SNI passthrough, frostdev.io never decrypts |
-| Kiln-side changes | In Kiln itself (section 9); the mod needs Kiln 0.2.0-dev.31.10 or later |
+| Kiln-side changes | In Kiln itself (section 9); the mod needs Kiln 0.2.0-dev.31.31 or later (0.1.5) |
 | TLS engine | Native rustls DLL (`kwtls`, versioned file name, static CRT) behind a `TlsServer` seam; SslStream only as a fallback (Wine's SChannel does RSA + TLS 1.2 only and sends no chains) |
 
 ## 1. Shape
@@ -31,7 +31,7 @@ frostdev.io relay ◄─outbound WSS─ (optional)      launcher ─SSH/KAP tunn
 - **It reuses Kiln.Admin and does not duplicate it.** Every live tool (players, map, zones, items, spawn, world, saves, configs,
   crashes, permissions, console) is already a Kiln.Admin op. The web mod speaks **KAP/1 to it over loopback**. It reads
   `kiln/data/kiln-admin/admin-token`, which sits in the same server folder. KAP/1 is documented and versioned, so the mod
-  never links Kiln.Admin's internals. The manifest has `dependencies: {kiln: ">=0.2.0-dev.31.10", "kiln-admin": "*"}` and
+  never links Kiln.Admin's internals. The manifest has `dependencies: {kiln: ">=0.2.0-dev.31.31", "kiln-admin": "*"}` and
   `side: "server"`.
 - **The panel lives and dies with the server**. While the server is down there is no panel. "Restart" means
   a clean save and exit that the host brings back (section 7).
@@ -66,7 +66,15 @@ frostdev.io relay ◄─outbound WSS─ (optional)      launcher ─SSH/KAP tunn
 
 ## 3. Accounts, sign-in, roles
 - **First run:** a one-time setup link (a random token) goes to `kiln.log` and the launcher. Whoever opens it creates the
-  owner account. There is no default password, ever.
+  owner account. There is no default password, ever. The server console's `kilnwarden setup` makes a new one, also from
+  a `kiln/control/console/<name>.txt` file since 0.1.5 (Hosting/ConsoleFolder: rented hosts that refuse `.cmd` uploads;
+  uploading it proves write access to the server folder, as a `.cmd` file does). Since 0.1.5 a player with the server's
+  admin rights (Kiln's admin check, `kilnwarden.command.kilnwarden.setup`) may type `/kilnwarden setup` in the game
+  until the owner exists: the answer goes to that player alone, its link works once for 15 minutes, asks are limited (30
+  seconds per player, 10 every 10 minutes) and audited, and that link is never logged. Beyond kiln.log's (this machine
+  only) no link is ever made without such an action (decided with JaceTheGrayOne's report, Nexus Mods): one that works
+  over the internet, written by itself at start-up, could be claimed first by anyone who can read the server folder (a
+  read-only sub-user, host support, a backup or a shared zip).
 - **Local accounts:** PBKDF2-SHA256 (600k iterations, built into .NET), optional TOTP 2FA (the owner can require it per
   role), recovery codes, session list with revoke.
 - **Steam:** OpenID 2.0 straight to steamcommunity.com, with the panel's own URL as the realm, so no broker is needed. A
@@ -120,8 +128,8 @@ code from that owner's enrolled TOTP. The launcher secret is neither an account 
 submitting `{ "secret": "..." }` to `/reauth` does not satisfy the contract, and reusing the redeemed launcher link
 fails. If the owner cannot supply an account credential, sensitive actions stay blocked: there is no launcher-secret
 fallback. Before an owner exists, the launcher grants a setup token instead of bypassing owner creation; like
-kiln.log's setup link it works on the server's own computer only (only the server console's hosted link is made for
-the relay), so through the relay the launcher's login is refused until the owner exists. With the owner, it works at the panel's hosted or own address too (0.1.4: launcher-endpoint.json
+kiln.log's setup link it works on the server's own computer only (only the server console's hosted link, and since
+0.1.5 the game's, is made for the relay), so through the relay the launcher's login is refused until the owner exists. With the owner, it works at the panel's hosted or own address too (0.1.4: launcher-endpoint.json
 `public`, written only while that address really works; the threat model is docs/protocol-relay-broker.md §7.1).
 The panel's check of that address runs again 5 minutes after it passes, then after 10, 20 and at most 30 minutes
 while it keeps passing; a failure or a change of the certificate, the relay link, the name or the listener starts it
@@ -152,8 +160,9 @@ the same registry that extensions use.
 | Dashboard | new | widget grid, per-user layout |
 | Players, Map, Zones, Items, Spawn, World, Combat, Creatures, Content, Game data, Saves, Configs, Crashes, Permissions, Console | launcher pages over KAP | parity, the same ops |
 | **Commands** | Kiln commands over KAP + new | every Kiln command from every mod, grouped by mod, each as a **ready-made form** built from its typed arguments (section 5a) |
-| **Schedules** | new | restarts with in-game countdown broadcasts (30/10/5/1 min), timed backups (backup_create), recurring announcements, cron-like or "every N h", skip when the world is empty |
-| **Mods** | Kiln.Admin ops + new | list, enable/disable, load/unload/reload, crash reports (existing ops). Install/update from a zip upload or an allowed URL (GitHub releases by default), checksum-verified, **staged for the next start**; Kiln self-update is also staged (see 7) |
+| **Schedules** | new | restarts with in-game countdown broadcasts (30/10/5/1 min), timed backups (backup_create), recurring announcements, cron-like or "every N h", skip when the world is empty; (0.1.5) backups keep their newest K (only the schedule's own, recorded in schedules/owned-backups.json; Kiln.Admin's backup_delete; the would-delete preview confirmed first), a restart can ask for a SteamCMD update first |
+| **Supervision** | new (0.1.5) | what brings the server back (Kiln.Admin's supervisor_get/supervisor_set over kiln/data/kiln-admin/supervisor.json and the supervisor's supervisor-state.json): crash restarts with a limit and backoff, the update before a restart, the last exit and crash report; the SteamCMD location is shown, never set |
+| **Mods** | Kiln.Admin ops + new | list, enable/disable, load/unload/reload, crash reports (existing ops). Install/update from a zip upload or an allowed URL (GitHub releases by default), checksum-verified, **staged for the next start**; Kiln self-update is also staged (see 7). (0.1.5) Drag and drop (section 5b), and Remove at the next start (Kiln.Admin's update_remove) |
 | **Audit log** | new | every write op: who, when, op, args (redacted), result; append-only JSONL with rotation, filter and export |
 | **Webhooks** | new | Discord (and generic JSON) webhooks per event: join/leave, deaths if Kiln exposes them, crash, restart, schedule warnings, admin actions; templates, per-event toggles, a test button |
 | **Metrics** | new + ops | players, server frame/tick time, memory, CPU, save time, mod faults; 1 s live, downsampled history (24 h at 10 s, 30 d at 5 min) in ring files; charts; threshold alerts sent to webhooks |
@@ -183,6 +192,39 @@ panel turns every command on the server, Kiln's and every mod's, into a form wit
 - **Free-text console:** stays for power users, with completion and history (the launcher's console page).
 - **For modders:** a mod whose admin features are commands gets a full web UI for free, with no dependency on
   Kilnwarden. The extension API (section 6) is only for richer pages.
+
+## 5b. Mods by drag and drop (0.1.5)
+The owner asked for the launcher's drop install in the web panel too; on a rented host or a VPS there is no launcher and
+FTP refuses DLLs. A mod is code that runs in the server, so:
+- **Who.** `updates.install`: owner accounts, or a role the owner names it in (an exact grant: a wildcard such as
+  `updates.*` never counts, so no broad grant hands it out by accident; delegation's "nobody gives more than they have"
+  keeps it from spreading past the owner's choice). A Kiln update, the sources and the switches stay owner accounts'.
+- **Proof.** The upload's start (`POST /api/updates/uploads`, before any bytes) and the staging each need recent proof
+  (section 3, ten minutes). The chunks and the finish belong to the account that opened the upload (its id), so a slow
+  upload through the relay is not cut off when the proof runs out; staging then asks again.
+- **Streaming.** The browser reads the file in slices (hashing it with an incremental SHA-256, then sending chunks of at
+  most 512 KiB below the request cap); the server appends each chunk to its scratch file. Neither holds the whole file.
+  The cap is `updates.json` `maxUploadBytes` (256 MiB by default, at most 1 GiB), the per-address request limits apply,
+  and at most four uploads and plans exist at a time (30 minutes each).
+- **Archive rules** (unchanged, Kiln's staged-update rules): zip only (a single .dll is told apart and refused with what it
+  is); no absolute paths, `..`, backslashes, drive letters, device names or 8.3 short names; no links or special files;
+  limits on entries (counted from the central directory before it is parsed), unpacked bytes and the compression ratio,
+  counted on the inflated bytes.
+- **What it is.** `ModKinds` tells packages apart by the Kiln Launcher's rules (kiln-manage `library::detect`): a Kiln
+  mod, a Kiln runtime bundle, a native mod, a Kiln plugin, EMF (DLL or Lua), EML, ShroudForge, an XHL companion, other
+  engines' formats, a modpack, an `.asi`, DLLs by their exports (a small PE export reader). Only a Kiln mod whose `side` is
+  server or both, and a Kiln runtime bundle, become plans: Kiln.Admin's staged updates place `kiln/mods` folders and
+  Kiln itself (docs/kiln/staged-updates.md, "Limits"). A client-only mod is refused with the reason (`client_only`); every
+  other kind with what it is and where it would go (`not_stageable`, `error.detected`). A plan says where it goes
+  (`kiln/mods/<folder>`), install or update, and what players need (`clients`).
+- **Install, update, remove.** All through Kiln's staged path: `update_stage` (new and existing folders) and, from Kiln
+  0.2.0-dev.31.31, `update_remove` (the folder goes into the kept version at the next start, so one rollback puts it
+  back). Never a live write under the running server; the panel's own folder and Kiln.Admin's are never removed from
+  here. The restart is offered where Kiln.Admin says it is supported (the Supervision page's supervisor).
+- **Written down.** Every staged change is audited (who, the file, its SHA-256, the target, the unit) and published as
+  the panel event `mod.staged` {by, change, mod, version, from, sha256, file} for webhooks.
+- **Rented hosts.** Some hosts forbid uploading programs. The panel installs a mod as the server owner's own action,
+  through the server's own process; the host's terms still apply (README, docs/hosting-routes.md).
 
 ## 6. Extension API (public, standalone, no Kiln mod-API bump)
 - Ships as the mod's export `Kilnwarden.Api.dll` (manifest `exports`). Mods that want it depend on `kilnwarden`,
@@ -238,4 +280,7 @@ The pieces Kilnwarden relies on live in Kiln (0.2.0-dev.31.10 and later), not in
 3. Kiln.Admin's ops: a `metrics` topic (frame/tick time, memory, CPU), a "restart requested" exit, one-time logins
    (`login_mint` / `login_redeem`) and, for commands as forms (section 5a), `commands_describe` with structured
    argument metadata and `command_run` with a named remote source (`web:<user>`) and a level cap.
+4. (0.2.0-dev.31.31, for 0.1.5) `backup_delete`, `supervisor_get` / `supervisor_set`, `server_restart`'s `update`, and
+   restart support for servers the Kiln Launcher or `kilnctl supervise` started (their heartbeat in supervisor-state.json);
+   `update_remove`, a `kiln/mods` folder's removal at the next start, kept for one rollback (section 5b).
 None of these is Kiln mod API: they are KAP ops and Kiln internals, and existing launcher callers keep working.

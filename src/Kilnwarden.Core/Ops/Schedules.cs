@@ -209,6 +209,18 @@ public static partial class ScheduleInput
 {
     public const int GraceSeconds = 120;
 
+    /// <summary>The most backups keep-K keeps.</summary>
+    public const int KeepMax = 100;
+
+    /// <summary>A backup schedule's prefix when it has none (backup_create needs a name).</summary>
+    public const string DefaultBackupPrefix = "scheduled";
+
+    /// <summary>A backup schedule's keep-K, or null (keeps every backup).</summary>
+    public static int? Keep(Schedule s) => s.Kind == "backup" && OpsHttp.Long(s.Params, "keep") is { } k ? (int)k : null;
+
+    /// <summary>Keep-K is set and its preview was confirmed for that K (only then does a run delete anything).</summary>
+    public static bool KeepConfirmed(Schedule s) => Keep(s) is { } k && OpsHttp.Long(s.Params, "keepConfirmed") == k;
+
     public static Schedule? Parse(JsonObject body, TimeProvider time, out List<string> problems)
     {
         problems = [];
@@ -248,6 +260,8 @@ public static partial class ScheduleInput
                 if (msg is not null && !OpsHttp.IsOneLine(msg, 200)) problems.Add("params.message: at most 200 characters, one line");
                 if (!string.IsNullOrWhiteSpace(msg)) o["message"] = msg.Trim();
                 o["allowStopOnly"] = OpsHttp.Bool(p, "allowStopOnly") ?? false;
+                // (0.1.5) the supervisor updates the game with SteamCMD before it starts the server again
+                o["update"] = OpsHttp.Bool(p, "update") ?? false;
                 break;
             }
             case "backup":
@@ -255,6 +269,15 @@ public static partial class ScheduleInput
                 var n = OpsHttp.Str(p, "name");
                 if (n is not null && n.Length > 0 && !BackupName().IsMatch(n)) problems.Add("params.name: 1 to 40 of A-Z a-z 0-9 . _ -");
                 if (!string.IsNullOrEmpty(n)) o["name"] = n;
+                // (0.1.5) keep the newest K of this schedule's own backups; the "would delete" preview is confirmed by sending
+                // keepConfirmed = keep before the schedule may run with it switched on
+                if (p["keep"] is not null)
+                {
+                    var keep = OpsHttp.Long(p, "keep");
+                    if (keep is not { } k || k < 1 || k > KeepMax) problems.Add($"params.keep: 1 to {KeepMax} (or leave it out to keep every backup)");
+                    else o["keep"] = k;
+                    if (OpsHttp.Long(p, "keepConfirmed") is { } c) o["keepConfirmed"] = c;
+                }
                 break;
             }
             case "announce":

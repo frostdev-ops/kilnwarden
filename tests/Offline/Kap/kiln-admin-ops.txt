@@ -1,11 +1,14 @@
 # Kiln.Admin's ops in Kiln 0.2.0-dev.31.10 (kiln e4dda114, mods/Kiln.Admin/*.cs Register/RegisterAsync and admin-protocol.md §8).
 # KapOpsTests checks that the panel's policy names each one (or blocks it on purpose). Refresh with a new Kiln.
+# 0.1.5: backup_delete, supervisor_get, supervisor_set (Kiln 0.2.0-dev.31.31, Kiln.Admin Ops.Saves.cs / Ops.Supervisor.cs).
+# 0.1.5: update_remove (Kiln 0.2.0-dev.31.31, Kiln.Admin Ops.Updates.cs: a mod folder's removal at the next start).
 admin_info
 arsenal_get
 arsenal_reset
 arsenal_set
 backup_cancel_restore
 backup_create
+backup_delete
 backup_list
 backup_restore
 broadcast
@@ -93,16 +96,16 @@ knowledge_set
 knowledge_status
 log_tail
 mod_load
+mod_reload
+mod_test
+mod_unload
 modquest_set
 modquest_signal
+modquest_state
 modquests_list
 modquests_reload
 modquests_status
-modquest_state
-mod_reload
 mods
-mod_test
-mod_unload
 native_status
 network_reload
 network_status
@@ -120,8 +123,8 @@ players_progression
 players_progression_get
 players_progression_set
 progression_status
-quests_list
 quest_state
+quests_list
 repl_capture
 repl_component
 repl_stats
@@ -145,6 +148,8 @@ skill_unlock
 spawn
 spawn_item
 status
+supervisor_get
+supervisor_set
 sync_status
 teleport
 teleport_to_player
@@ -157,6 +162,7 @@ time_get
 time_set
 update_cancel
 update_list
+update_remove
 update_rollback
 update_stage
 weather_reset

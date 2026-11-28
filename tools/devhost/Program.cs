@@ -11,7 +11,8 @@
 // --acme-directory and --acme-wait seed acme.json with a test CA, as a harness does before the owner touches anything
 // (the wizard keeps both); --probe-via sends the wizard's address check to a test relay's browser side. The dev host
 // also runs the server console's kilnwarden commands from <dir>/kiln/control/console/*.cmd, answering in
-// <name>.result.json as Kiln's console folder does, so the console-only setup runs here too.
+// <name>.result.json as Kiln's console folder does, so the console-only setup runs here too; and from *.txt, as the mod
+// itself does (0.1.5, Hosting/ConsoleFolder).
 // 0.1.3: --launcher-assets names the folder that stands in for the Kiln Launcher's admin-assets (the Map page's "copy
 // the launcher's map art"); without it the dev host finds none, whatever is on this PC. --broker-origin seeds identity.json
 // (Discord sign-in off) with a test broker, as --relay-origin does for the relay: the wizard's "Sign in with Discord"
@@ -168,6 +169,9 @@ using var consoleTimer = new Timer(_ =>
         }
     }
 }, null, 500, 500);
+// and Kilnwarden's own console files (0.1.5), <name>.txt, as the mod reads them
+using var consoleTxt = new ConsoleFolder(consoleDir, line => ConsoleCommands.RunLine(host, line), log);
+consoleTxt.Start(TimeSpan.FromSeconds(1));
 
 var done = new TaskCompletionSource();
 using var term = PosixSignalRegistration.Create(PosixSignal.SIGTERM, c =>

@@ -44,4 +44,12 @@ public sealed class WebAdminEnvironment
 
     /// <summary>kiln/data/kiln-admin: Kiln.Admin's folder (admin-token, endpoint.json) for the KAP client.</summary>
     public string KilnAdminDataDirectory => Path.Combine(Path.GetDirectoryName(Path.TrimEndingDirectorySeparator(DataDirectory))!, "kiln-admin");
+
+    /// <summary>kiln/control/console: Kiln's console folder (<c>&lt;name&gt;.cmd</c>, and Kilnwarden's own
+    /// <c>&lt;name&gt;.txt</c>, <see cref="ConsoleFolder"/>), next to kiln/data.</summary>
+    public string ConsoleDirectory => ConsoleDirectoryOf(DataDirectory);
+
+    /// <summary>The console folder of the Kiln whose kiln/data/&lt;mod&gt; is <paramref name="dataDirectory"/>.</summary>
+    public static string ConsoleDirectoryOf(string dataDirectory) =>
+        Path.GetFullPath(Path.Combine(Path.TrimEndingDirectorySeparator(dataDirectory), "..", "..", "control", "console"));
 }

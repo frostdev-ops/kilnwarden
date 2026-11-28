@@ -13,7 +13,7 @@ namespace Kilnwarden.Ops;
 /// anything is sent, so reloads, restarts and clock steps never run a moment twice. A run is checked as the schedule's
 /// actor as that account is at run time (<see cref="Actors"/>); nothing of a sign-in is stored.</summary>
 internal sealed class Scheduler(ScheduleStore store, SavedCommandStore saved, AuthService auth, KapClient kap, CommandRunner runner,
-    ModuleRegistry registry, TimeProvider time, IWebAdminLog log) : IDisposable
+    ModuleRegistry registry, TimeProvider time, IWebAdminLog log, OwnedBackupStore owned) : IDisposable
 {
     public static readonly TimeSpan Grace = TimeSpan.FromSeconds(ScheduleInput.GraceSeconds);
 
@@ -131,18 +131,23 @@ internal sealed class Scheduler(ScheduleStore store, SavedCommandStore saved, Au
         switch (s.Kind)
         {
             case "restart":
+            {
                 op = "server_restart";
                 args = new JsonObject { ["seconds"] = OpsHttp.Long(s.Params, "countdownSeconds") ?? 300 };
                 if (OpsHttp.Str(s.Params, "message") is { } msg) args["message"] = msg;
-                var support = kap.Session?.Restart is JsonObject r ? KapFrames.Str(r, "supported") : null;
+                if (OpsHttp.Bool(s.Params, "update") == true) args["update"] = true;
+                // asked now (Kiln 0.2.0-dev.31.31: a launcher's or kilnctl supervise's heartbeat can come and go), else what
+                // the handshake said
+                var support = await RestartSupportAsync(ct).ConfigureAwait(false);
+                audit["restartSupport"] = support;
                 if (support != "supported" && OpsHttp.Bool(s.Params, "allowStopOnly") != true)
                     return Done("refused", "restart_unsupported",
                         $"restart support is '{support ?? "unknown"}': nothing known brings the server back; allow a stop in the schedule to run it anyway");
                 break;
+            }
             case "backup":
                 op = "backup_create";
-                args = new JsonObject();
-                if (OpsHttp.Str(s.Params, "name") is { } prefix) args["name"] = $"{prefix}-{time.GetUtcNow():yyyyMMdd-HHmm}";
+                args = new JsonObject { ["name"] = $"{OpsHttp.Str(s.Params, "name") ?? ScheduleInput.DefaultBackupPrefix}-{time.GetUtcNow():yyyyMMdd-HHmm}" };
                 break;
             case "announce":
                 op = "broadcast";
@@ -195,9 +200,55 @@ internal sealed class Scheduler(ScheduleStore store, SavedCommandStore saved, Au
 
         var result = await kap.CallAsync(caller, op, args, ct).ConfigureAwait(false);
         if (line is not null) KapGateway.AddCommandOutcome(audit, result);
-        return result.Ok
-            ? Done("ok", null, s.Kind == "restart" ? "the countdown started" : null)
-            : Done("failed", result.Code, result.Error);
+        if (!result.Ok) return Done("failed", result.Code, result.Error);
+        if (s.Kind == "backup") return Done("ok", null, await KeepAsync(s, p, caller, result.Data, audit, ct).ConfigureAwait(false));
+        return Done("ok", null, s.Kind == "restart" ? "the countdown started" : null);
+    }
+
+    /// <summary>restart.supported as Kiln.Admin says it now (admin_info), else as the handshake said.</summary>
+    private async Task<string?> RestartSupportAsync(CancellationToken ct)
+    {
+        var info = await kap.CallAsync(KapCaller.Panel, "admin_info", null, ct).ConfigureAwait(false);
+        if (info.Ok && info.Data is JsonObject o && o["restart"] is JsonObject r && KapFrames.Str(r, "supported") is { } now) return now;
+        return kap.Session?.Restart is JsonObject h ? KapFrames.Str(h, "supported") : null;
+    }
+
+    /// <summary>After a scheduled backup: it is recorded as this schedule's own, then keep-K deletes this schedule's oldest
+    /// own backups beyond K (only those backup_list still lists, through Kiln.Admin's backup_delete, as the schedule's
+    /// actor). Nothing else is ever deleted. The run's message says what happened.</summary>
+    private async Task<string> KeepAsync(Schedule s, WebPrincipal p, KapCaller caller, JsonNode? made, JsonObject audit, CancellationToken ct)
+    {
+        var folder = made is JsonObject m ? OpsHttp.Str(m, "folder") : null;
+        var name = made is JsonObject m2 ? OpsHttp.Str(m2, "name") : null;
+        if (folder is null || name is null) return "backup made (Kiln.Admin did not name its folder: nothing is deleted)";
+        var created = made is JsonObject m3 && DateTimeOffset.TryParse(OpsHttp.Str(m3, "created"), System.Globalization.CultureInfo.InvariantCulture,
+            System.Globalization.DateTimeStyles.AssumeUniversal, out var c) ? c : time.GetUtcNow();
+        owned.Add(new OwnedBackup(s.Id, folder, name, created));
+        audit["backup"] = folder;
+        if (ScheduleInput.Keep(s) is not { } keep) return $"backup {folder}";
+        if (!ScheduleInput.KeepConfirmed(s)) return $"backup {folder}; keep {keep} is not confirmed yet (see what it would delete, then save): nothing deleted";
+        if (kap.Session?.Ops.Contains("backup_delete") != true) return $"backup {folder}; this Kiln has no backup_delete (Kiln 0.2.0-dev.31.31 or later): nothing deleted";
+        var gate = KapGate.CheckOp(p, "backup_delete", null, registry, auth.Now, requireRecent: false);
+        if (!gate.Allowed) return $"backup {folder}; {p.Name} may not delete backups ({gate.Code}): nothing deleted";
+        var list = await kap.CallAsync(caller, "backup_list", null, ct).ConfigureAwait(false);
+        if (!list.Ok) return $"backup {folder}; backup_list failed ({list.Error}): nothing deleted";
+        var listed = OwnedBackupStore.Listed(list.Data);
+        var plan = OwnedBackupStore.Plan(owned.Of(s.Id), listed, keep);
+        var deleted = new List<string>();
+        var failed = new List<string>();
+        foreach (var b in plan.DeletesNow)
+        {
+            var r = await kap.CallAsync(caller, "backup_delete", new JsonObject { ["name"] = b.Folder }, ct).ConfigureAwait(false);
+            (r.Ok ? deleted : failed).Add(r.Ok ? b.Folder : $"{b.Folder} ({r.Error})");
+        }
+        // what is gone (deleted now, or by hand earlier) is no longer this schedule's
+        var gone = owned.Of(s.Id).Select(o => o.Folder).Where(f => deleted.Contains(f) || !listed.Any(l => l.Folder == f));
+        owned.Forget(gone.ToList());
+        audit["deleted"] = new JsonArray([.. deleted.Select(d => (JsonNode)d)]);
+        var text = $"backup {folder}; keeping the newest {keep} of this schedule's backups";
+        if (deleted.Count > 0) text += $", deleted {deleted.Count} older: {string.Join(", ", deleted)}";
+        if (failed.Count > 0) text += $"; not deleted: {string.Join(", ", failed)}";
+        return text;
     }
 
     public void Dispose()
