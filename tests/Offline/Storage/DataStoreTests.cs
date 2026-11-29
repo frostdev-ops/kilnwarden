@@ -34,6 +34,21 @@ public class DataStoreTests
         Assert.Equal(("x", 3), (back.Name, back.N));
     }
 
+    /// <summary>0.1.6: people read and copy from these files (relay.json's addresses, webhook links in settings.json): a
+    /// link's &amp;, ' and + are written as they are, not as \u0026 and alike; the file reads back the same.</summary>
+    [Fact]
+    public void Links_in_the_files_are_written_as_they_are()
+    {
+        using var dir = new TempDir();
+        var d = new DataStore(dir.Path);
+        const string link = "https://example.test/hook?a=1&b=it's+<x>";
+        d.WriteJson("s.json", new Doc { Name = link, N = 1 });
+        var text = File.ReadAllText(Path.Combine(dir.Path, "s.json"));
+        Assert.Contains(link, text);
+        Assert.DoesNotContain("\\u00", text);
+        Assert.Equal(link, d.ReadJson<Doc>("s.json")!.Name);
+    }
+
     [Fact]
     public void Secret_files_are_0600_on_unix()
     {

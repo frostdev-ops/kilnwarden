@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -18,6 +19,11 @@ public sealed class DataStore
         AllowTrailingCommas = true,
         Converters = { new JsonStringEnumConverter(JsonNamingPolicy.KebabCaseLower) },
     };
+
+    /// <summary><see cref="Json"/> for writing the files (0.1.6): only what JSON itself needs is escaped, so a link's
+    /// <c>&amp;</c>, <c>'</c> and <c>+</c> stay as they are for whoever reads or copies them (the default encoder wrote
+    /// <c>\u0026</c> and alike). Files only: what a browser gets is written by the HTTP layer's own options.</summary>
+    public static readonly JsonSerializerOptions FileJson = new(Json) { Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
     public DataStore(string root)
     {
@@ -51,7 +57,7 @@ public sealed class DataStore
     }
 
     public void WriteJson<T>(string relative, T value, bool secret = false) =>
-        AtomicFile.Write(PathOf(relative), JsonSerializer.SerializeToUtf8Bytes(value, Json), secret);
+        AtomicFile.Write(PathOf(relative), JsonSerializer.SerializeToUtf8Bytes(value, FileJson), secret);
 
     public byte[]? ReadBytes(string relative)
     {

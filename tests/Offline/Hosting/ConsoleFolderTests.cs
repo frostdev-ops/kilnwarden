@@ -61,6 +61,10 @@ public sealed class ConsoleFolderTests
         // kiln.log says the file was answered, never what the answer was
         Assert.True(h.Log.Has("answered the console file setup.txt (1 line) in setup.result.json"), h.Log.ToString());
         Assert.DoesNotContain(token, h.Log.ToString());
+        // 0.1.6: the link is in both answer files as it is, and on a line of its own in setup.result.txt
+        var link = Regex.Match(answer, @"https://\S+/setup#token=[A-Za-z0-9_-]{43}").Value;
+        Assert.Contains(link, File.ReadAllText(Path.Combine(dir, "setup.result.json")));
+        Assert.Contains(link, File.ReadAllText(Path.Combine(dir, "setup.result.txt")).Split('\n').Select(l => l.TrimEnd('\r')));
 
         using (var b = h.NewClient())
             Assert.Equal(HttpStatusCode.OK, (await b.PostAsync("/api/auth/setup", new { token, name = "owner", password = AuthHarness.Password })).StatusCode);
@@ -156,6 +160,63 @@ public sealed class ConsoleFolderTests
         var lines = Result(dir, "long")["results"]!.AsArray();
         Assert.Equal(ConsoleFolder.MaxLines + 1, lines.Count);
         Assert.Equal("more than 64 lines; the rest was skipped", lines[^1]!["error"]!.GetValue<string>());
+    }
+
+    /// <summary>0.1.6 (AlphaNovaLight, GTXGaming): setup.result.json held the claim link escaped (&amp; as &), so a
+    /// link copied out of it in a text editor was refused as "not a claim link". Both answer files now hold every link
+    /// byte for byte, and &lt;name&gt;.result.txt has each link on a line of its own; kiln.log never has one.</summary>
+    [Fact]
+    public void A_link_with_ampersands_and_quotes_is_written_byte_exactly_in_both_answer_files_and_never_logged()
+    {
+        using var tmp = new TempDir();
+        var log = new TestLog();
+        const string link = "https://claim.kiln.nexus/claim?v=1&host=it's-mine.kiln.nexus&key=a+b/c<d>`e&nonce=n_1-2&sig=x_y-z";
+        const string token = "https://my-panel.kiln.nexus/setup#token=Ab_cd-EF0123456789abcdefghijklmnopqrstuvwxyz";
+        using var folder = new ConsoleFolder(tmp.Path, line => line switch
+        {
+            "kilnwarden claim" => new ConsoleAnswer(true, [$"Claim it (it works once, for 15 minutes): {link} -- This server's relay key: SHA-256 abc."]),
+            "kilnwarden setup" => new ConsoleAnswer(true, ["Ready. Open this link to create your owner account:", token, "Then bookmark https://my-panel.kiln.nexus/"]),
+            _ => null,
+        }, log, settle: TimeSpan.Zero);
+        File.WriteAllText(Path.Combine(tmp.Path, "setup.txt"), "kilnwarden claim\nkilnwarden setup\ntime set 7\n");
+        Assert.Equal(1, folder.Poll());
+
+        // the .json: valid JSON, the links in it byte for byte (only what JSON itself needs is escaped)
+        var json = File.ReadAllText(Path.Combine(tmp.Path, "setup.result.json"));
+        Assert.Contains(link, json);
+        Assert.Contains(token, json);
+        Assert.DoesNotContain("\\u00", json);
+        var doc = JsonNode.Parse(json)!;
+        Assert.Contains(link, Output(doc, 0));
+        Assert.Equal(token, doc["results"]![1]!["output"]![1]!.GetValue<string>());
+
+        // the .txt: the plain answer, each link on a line of its own, nothing escaped
+        var txtPath = Path.Combine(tmp.Path, "setup.result.txt");
+        Assert.True(File.Exists(txtPath));
+        var txt = File.ReadAllText(txtPath);
+        var lines = txt.Split('\n').Select(l => l.TrimEnd('\r')).ToList();
+        Assert.Contains(link, lines);
+        Assert.Contains(token, lines);
+        Assert.Contains("https://my-panel.kiln.nexus/", lines);
+        Assert.Contains("Claim it (it works once, for 15 minutes):", lines);
+        Assert.Contains("-- This server's relay key: SHA-256 abc.", lines);
+        Assert.Contains("> kilnwarden claim", lines);
+        Assert.Contains("> time set 7", lines);
+        Assert.Contains(ConsoleFolder.NotOurs, txt);
+        Assert.DoesNotContain("\\u00", txt);
+        Assert.DoesNotContain("&amp;", txt);
+
+        // kiln.log: which file was answered, never a link or token
+        Assert.True(log.Has("answered the console file setup.txt (3 lines) in setup.result.json and setup.result.txt"), log.ToString());
+        Assert.DoesNotContain("claim?", log.ToString());
+        Assert.DoesNotContain("token=", log.ToString());
+        Assert.DoesNotContain("Ab_cd-EF", log.ToString());
+        Assert.False(File.Exists(Path.Combine(tmp.Path, "setup.result.txt.tmp")));
+        Assert.False(File.Exists(Path.Combine(tmp.Path, "setup.result.json.tmp")));
+
+        // the answer is a .txt file too, but never read as commands: it stays for the player to download
+        Assert.Equal(0, folder.Poll());
+        Assert.Equal(txt, File.ReadAllText(txtPath));
     }
 
     [Fact]

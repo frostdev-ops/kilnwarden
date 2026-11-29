@@ -122,8 +122,8 @@ signed in, after checking the address itself; otherwise it opens the panel on yo
 `kilnwarden status` shows the checklist at any time.
 
 **No console at all** (0.1.5): put the command in a text file named `setup.txt` and upload it into
-`kiln/control/console/` over FTP; a few seconds later the answer appears next to it as `setup.result.json`. Any name
-ending in `.txt` works. This is the way on hosts that refuse `.cmd` uploads (they count as programs there) and give no
+`kiln/control/console/` over FTP; a few seconds later the answer appears next to it as `setup.result.txt` (plain text,
+each link on a line of its own, since 0.1.6) and `setup.result.json`. Any name ending in `.txt` works. This is the way on hosts that refuse `.cmd` uploads (they count as programs there) and give no
 console, such as G-Portal, HostHavok, Apex Hosting and BisectHosting; Kiln's own `<anything>.cmd` files still work
 where the host allows them. Only Kilnwarden's commands run from a `.txt` file.
 

@@ -20,7 +20,8 @@ internal interface IExtSettings : IDisposable
 internal sealed class ExtSettings<T> : IWebAdminSettings<T>, IExtSettings where T : class, new()
 {
     private static readonly JsonDocumentOptions ReadOptions = new() { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true, MaxDepth = 32 };
-    private static readonly JsonSerializerOptions WriteOptions = new() { WriteIndented = true };
+    // a person edits this file: links as they are (0.1.6, no \u0026 for &)
+    private static readonly JsonSerializerOptions WriteOptions = new() { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
     private readonly DataStore _data;
     private readonly string _file;

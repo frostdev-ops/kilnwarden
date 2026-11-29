@@ -69,7 +69,7 @@ public static class SetupTexts
             $"{Product.Name}: open this link in a browser on the server's own computer to create your owner account. It works once, for {minutes} minutes:",
             link,
             "A rented server? Set up hosted access first: upload a text file kiln/control/console/setup.txt holding " +
-            "kilnwarden setup hosted <a name for your panel>, read setup.result.json, then type /kilnwarden setup again.",
+            "kilnwarden setup hosted <a name for your panel>, read setup.result.txt (or .json) next to it, then type /kilnwarden setup again.",
         ];
     }
 
@@ -90,7 +90,7 @@ public static class SetupTexts
     /// from the chat), or a remote tool without the console's rights.</summary>
     public const string HostedConsoleOnly =
         "kilnwarden setup hosted <name> runs from the server console only, or from a console file: upload a text file " +
-        "kiln/control/console/setup.txt holding that line, then read setup.result.json next to it.";
+        "kiln/control/console/setup.txt holding that line, then read setup.result.txt (or .json) next to it.";
 
     /// <summary><c>kilnwarden status</c>: the checklist and the next step's exact action.</summary>
     public static string Status(string running, IReadOnlyList<SetupStep>? steps, string route, string host, bool ownerExists, bool done, string? extra)

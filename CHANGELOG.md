@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.6 (2026-11-28)
+
+Kilnwarden 0.1.6 needs Kiln 0.2.0-dev.31.31 or later on the server, as 0.1.5 does.
+
+- Fixed: links in setup.result.json were written escaped (`\u0026` for `&`), so a copied claim link failed ("the
+  link is not a claim link"); the answer is now also in setup.result.txt, each link on a line of its own, nothing
+  escaped. Thanks to AlphaNovaLight.
+- The same for every file Kilnwarden writes for people to read: its data files (`relay.json`, `settings.json` and the
+  rest) and extension settings hold links as they are. Only what JSON itself needs is escaped.
+- Kilnwarden never reads its own `<name>.result.txt` answers as commands, and `kiln.log` still never holds a setup or
+  claim link.
+
 ## 0.1.5 (2026-11-28)
 
 Server operations, asked for by Genshi on Nexus Mods: backup schedules keep only their newest backups, restart schedules

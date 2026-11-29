@@ -173,6 +173,42 @@ public sealed class ModLoadTests
         kiln.Unload(mod);
     }
 
+    /// <summary>0.1.6 (AlphaNovaLight, GTXGaming): the claim link from a setup.txt file, as a player copies it out of the
+    /// answer files in a text editor: setup.result.json holds it as it is (no & for &amp;), setup.result.txt on a line
+    /// of its own; kiln.log never holds it.</summary>
+    [Fact]
+    public void The_claim_link_from_a_txt_file_is_written_as_it_is_in_result_json_and_result_txt()
+    {
+        using var server = new TempDir();
+        using var mods = new TempDir();
+        var folder = ModFolder(mods);
+        var port = FreePort();
+        using var kiln = new KilnHarness(new KilnHarnessOptions { ServerDirectory = server.Path });
+        kiln.WriteServerConfig($"{{\"queryPort\": {port - 100}}}");
+        var data = Path.Combine(kiln.DataDirectory, "kilnwarden");
+        Directory.CreateDirectory(data);
+        File.WriteAllText(Path.Combine(data, "relay.json"), "{\"enabled\": false, \"origin\": \"https://127.0.0.1:9\"}");
+        File.WriteAllText(Path.Combine(data, "acme.json"), "{\"format\": 1, \"directory\": \"https://127.0.0.1:9/directory\"}");
+        var mod = kiln.LoadFolder(folder);
+        kiln.Step(2);
+        Assert.True(mod.IsLoaded, mod.Error ?? kiln.DumpLogs());
+        WaitForLog(kiln, "panel at ", 1);
+
+        var answer = Output(TextFile(kiln, "setup", "kilnwarden setup hosted My-Panel"));
+        var link = System.Text.RegularExpressions.Regex.Match(answer, @"https://claim\.kiln\.nexus/claim\?\S+").Value;
+        Assert.StartsWith("https://claim.kiln.nexus/claim?v=1&host=my-panel.kiln.nexus&key=", link);
+        Assert.Contains("&sig=", link);
+        var dir = Path.Combine(kiln.ControlDirectory, "console");
+        var json = File.ReadAllText(Path.Combine(dir, "setup.result.json"));
+        Assert.Contains(link, json);
+        Assert.DoesNotContain("\\u0026", json);
+        var txt = File.ReadAllText(Path.Combine(dir, "setup.result.txt"));
+        Assert.Contains(link, txt.Split('\n').Select(l => l.TrimEnd('\r')));
+        Assert.DoesNotContain("claim?v=1", kiln.DumpLogs());
+        Assert.True(kiln.FindLogs("in setup.result.json and setup.result.txt").Any(), kiln.DumpLogs());
+        kiln.Unload(mod);
+    }
+
     /// <summary>Kilnwarden's own console files (0.1.5): kiln/control/console/&lt;name&gt;.txt, as uploaded to a rented
     /// server that refuses .cmd files; the answer is &lt;name&gt;.result.json beside it, as for a .cmd file.</summary>
     private static JsonNode TextFile(KilnHarness kiln, string name, string text)

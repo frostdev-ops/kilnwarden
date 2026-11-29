@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: MIT
+using System.Text;
+using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using System.Text.RegularExpressions;
 
 namespace Kilnwarden.Hosting;
 
@@ -9,13 +12,14 @@ namespace Kilnwarden.Hosting;
 /// (0.1.5, asked for by JaceTheGrayOne on Nexus Mods). Rented game servers (G-Portal, HostHavok, Apex, Bisect) give no
 /// console and refuse uploads of executables, and a <c>.cmd</c> file counts as one there, so Kiln's own
 /// <c>&lt;name&gt;.cmd</c> route fails. A <c>.txt</c> file holds the same lines as a <c>.cmd</c> file and gets the same
-/// answer, <c>&lt;name&gt;.result.json</c> next to it, in Kiln's format; only Kilnwarden's commands run from it
+/// answer, <c>&lt;name&gt;.result.json</c> next to it, in Kiln's format, and since 0.1.6 the same answer as plain text in
+/// <c>&lt;name&gt;.result.txt</c> (each link on a line of its own, to copy from a text editor); only Kilnwarden's commands run from it
 /// (<see cref="ConsoleCommands.RunLine"/>), other lines are answered as not run (Kiln reads <c>.cmd</c> files only).
 /// Uploading the file proves write access to the server folder: the same proof as a <c>.cmd</c> file.
 /// </summary>
 /// <remarks>A file is read once its size and time have stayed the same for <see cref="DefaultSettle"/> (an upload still
 /// running is never read), then deleted, as Kiln does with a <c>.cmd</c> file. kiln.log gets one line per file, with its
-/// name and how many lines ran, never what they answered: a setup link is in the answer file only.</remarks>
+/// name and how many lines ran, never what they answered: a setup link is in the answer files only.</remarks>
 public sealed class ConsoleFolder : IDisposable
 {
     public const int MaxFiles = 8, MaxLines = 64, MaxBytes = 64 * 1024;
@@ -25,7 +29,13 @@ public sealed class ConsoleFolder : IDisposable
     public static readonly string NotOurs =
         $"only {Product.Name}'s commands (kilnwarden setup, kilnwarden status, kilnwarden claim) run from a .txt file; Kiln runs other commands from <name>.cmd files";
 
-    private static readonly JsonSerializerOptions Indented = new() { WriteIndented = true };
+    /// <summary>The answer file's JSON (0.1.6, AlphaNovaLight and GTXGaming): indented, and only what JSON itself needs is
+    /// escaped. The default encoder wrote a link's <c>&amp;</c> as <c>\u0026</c> (and <c>'</c>, <c>+</c>, <c>&lt;</c>,
+    /// <c>&gt;</c> alike), so a claim link copied out of the file in a text editor was not a claim link. A person reads this
+    /// file; no browser renders it.</summary>
+    internal static readonly JsonSerializerOptions Indented = new() { WriteIndented = true, Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
+
+    private static readonly Regex Link = new(@"https?://\S+", RegexOptions.CultureInvariant);
 
     private readonly string _dir, _extension;
     private readonly Func<string, ConsoleAnswer?> _run;
@@ -103,7 +113,7 @@ public sealed class ConsoleFolder : IDisposable
         if (!Directory.Exists(_dir)) return 0;  // Kiln makes it at its first look
         var now = _time.GetUtcNow();
         var files = Directory.EnumerateFiles(_dir)
-            .Where(f => Path.GetExtension(f).Equals(_extension, StringComparison.OrdinalIgnoreCase))
+            .Where(f => Path.GetExtension(f).Equals(_extension, StringComparison.OrdinalIgnoreCase) && !IsAnswer(f))
             .Order(StringComparer.Ordinal).ToList();
         foreach (var gone in _seen.Keys.Where(k => !files.Contains(k, StringComparer.Ordinal)).ToList()) _seen.Remove(gone);
         _warned.IntersectWith(files);
@@ -133,6 +143,9 @@ public sealed class ConsoleFolder : IDisposable
         return done;
     }
 
+    /// <summary>An answer file of its own (0.1.6: &lt;name&gt;.result.txt is a .txt file too): never read as commands.</summary>
+    private static bool IsAnswer(string file) => file.EndsWith(".result.txt", StringComparison.OrdinalIgnoreCase);
+
     private bool Answer(string file, long length)
     {
         var name = Path.GetFileName(file);
@@ -153,19 +166,65 @@ public sealed class ConsoleFolder : IDisposable
         var doc = text is null
             ? Doc(name, false, new JsonArray(new JsonObject { ["line"] = "", ["ok"] = false, ["error"] = $"the file is larger than {MaxBytes / 1024} KiB; nothing ran" }))
             : Run(name, text, out ran);
+        // the plain text first: whoever waits for the .json (Kiln's format) then finds the .txt there too
+        var plain = Path.ChangeExtension(file, ".result.txt");
         var target = Path.ChangeExtension(file, ".result.json");
+        var wroteText = Write(plain, PlainText(doc));
+        if (!Write(target, doc.ToJsonString(Indented))) return true;
+        _log.Info($"{Product.Name}: answered the console file {name} ({ran} line{(ran == 1 ? "" : "s")}) in {Path.GetFileName(target)}" +
+                  (wroteText ? $" and {Path.GetFileName(plain)}" : ""));
+        return true;
+    }
+
+    // atomic: a temp file next to it, then moved over the old answer (an FTP download never sees half a file)
+    private bool Write(string path, string content)
+    {
         try
         {
-            File.WriteAllText(target + ".tmp", doc.ToJsonString(Indented));
-            File.Move(target + ".tmp", target, overwrite: true);
+            File.WriteAllText(path + ".tmp", content);
+            File.Move(path + ".tmp", path, overwrite: true);
+            return true;
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
-            _log.Warn($"{Product.Name}: cannot write {Path.GetFileName(target)} in the console folder: {e.Message}");
-            return true;
+            _log.Warn($"{Product.Name}: cannot write {Path.GetFileName(path)} in the console folder: {e.Message}");
+            return false;
         }
-        _log.Info($"{Product.Name}: answered the console file {name} ({ran} line{(ran == 1 ? "" : "s")}) in {Path.GetFileName(target)}");
-        return true;
+    }
+
+    /// <summary>&lt;name&gt;.result.txt (0.1.6): the answer document as plain text, for a player who downloads it over FTP
+    /// and opens it in a text editor. Each line of the file is shown after <c>&gt; </c>, then its answer; every link
+    /// stands on a line of its own, nothing escaped, so it copies whole. Windows line ends (Notepad).</summary>
+    internal static string PlainText(JsonObject doc)
+    {
+        var s = new StringBuilder();
+        s.Append($"{Product.Name}'s answer to {doc["file"]?.GetValue<string>()}. Copy a link whole: each one is on a line of its own.").Append("\r\n");
+        foreach (var r in doc["results"]?.AsArray() ?? [])
+        {
+            if (r is null) continue;
+            s.Append("\r\n> ").Append(r["line"]?.GetValue<string>()).Append("\r\n");
+            foreach (var o in r["output"]?.AsArray() ?? [])
+                foreach (var line in (o?.GetValue<string>() ?? "").Replace("\r\n", "\n").Split('\n'))
+                    AppendLinksApart(s, line);
+            if (r["error"]?.GetValue<string>() is { Length: > 0 } error) AppendLinksApart(s, "Error: " + error);
+        }
+        return s.ToString();
+    }
+
+    // a line with links becomes the text before each link, the link, and the rest, each on a line of its own
+    private static void AppendLinksApart(StringBuilder s, string line)
+    {
+        var at = 0;
+        foreach (Match m in Link.Matches(line))
+        {
+            var url = m.Value.TrimEnd('.', ',', ';', ':', '!', '?', ')', '"', '\'');
+            if (line[at..m.Index].TrimEnd() is { Length: > 0 } before) s.Append(before).Append("\r\n");
+            s.Append(url).Append("\r\n");
+            at = m.Index + url.Length;
+        }
+        var rest = line[at..].Trim();
+        if (at == 0) s.Append(line.TrimEnd()).Append("\r\n");
+        else if (rest.Any(char.IsLetterOrDigit)) s.Append(rest).Append("\r\n");
     }
 
     /// <summary>The answer document for one file's lines: Kiln's &lt;name&gt;.result.json (file, ok, time, results with

@@ -43,7 +43,7 @@ server's loopback address.
    starting or ending with `-`; a few are kept for Kiln itself, such as `www`, `api`, `admin`, `kiln` or `claim`). It
    writes every setting itself (relay.json, settings.json's TLS mode, acme.json's DNS-01) and answers with a claim link.
    No web console? Upload a text file holding the command as `kiln/control/console/setup.txt` and download
-   `setup.result.json` a few seconds later (Kilnwarden 0.1.5; the next section has the steps).
+   `setup.result.txt` (or `.json`) a few seconds later (Kilnwarden 0.1.5; the next section has the steps).
 3. **Claim the name.** Open the claim link yourself (it works once, for 15 minutes), sign in with your Discord account
    (a member of the Kiln Discord; one name per account), check the name and press **Claim**.
 4. **About two minutes later, type `kilnwarden setup`.** Until the name is ready it shows a checklist (connected,
@@ -73,15 +73,17 @@ on Nexus Mods for the report and both ideas.
 1. **Install** as in step 1 above, and start the server.
 2. On your PC, make a text file named `setup.txt` holding one line: `kilnwarden setup hosted myserver` (your name, as
    in step 2 above). Upload it into `kiln/control/console/`, and keep its name as it is.
-3. A few seconds later, download `kiln/control/console/setup.result.json` and open it in a text editor. Its `output`
-   lines hold the claim link. Open it yourself (it works once, for 15 minutes) and claim the name with Discord.
+3. A few seconds later, download `kiln/control/console/setup.result.txt` and open it in a text editor: the claim link
+   is on a line of its own; copy the whole line (`setup.result.json` next to it holds the same answer in Kiln's format).
+   Before 0.1.6 the `.json` file held the link's `&` as `\u0026`, and a link copied from it was refused as "not a claim
+   link". Open it yourself (it works once, for 15 minutes) and claim the name with Discord.
 4. About two minutes later, upload `setup.txt` again, now holding `kilnwarden setup`, and download
-   `setup.result.json` again. Until the name is ready it holds the checklist; then the link to create your account at
+   `setup.result.txt` again. Until the name is ready it holds the checklist; then the link to create your account at
    `https://myserver.kiln.nexus/setup#token=...` (it works once, for 30 minutes).
 5. Open it, choose your name and password, and you are in.
 
-`kilnwarden status` works the same way (any name works, such as `status.txt`, answered in `status.result.json`).
-Kilnwarden reads a `.txt` file once it has stopped changing for 2 seconds, so a file still uploading is never read,
+`kilnwarden status` works the same way (any name works, such as `status.txt`, answered in `status.result.txt` and `status.result.json`).
+Kilnwarden reads a `.txt` file (never its own `<name>.result.txt` answers) once it has stopped changing for 2 seconds, so a file still uploading is never read,
 then removes it, as Kiln does with a `.cmd` file. Only Kilnwarden's commands (`kilnwarden setup`, `kilnwarden setup
 hosted <name>`, `kilnwarden status`, `kilnwarden claim`) run from a `.txt` file; for any other line the answer says so
 and nothing runs (Kiln's own commands still need a `.cmd` file). A file saved by Notepad works, whichever encoding.
@@ -157,7 +159,8 @@ open `https://myserver.kiln.nexus` in your browser and sign in with your panel a
 | The browser: "connection closed" / "can't be reached" at `https://myserver.kiln.nexus` | The server is offline, the name is not registered, or not connected yet: the relay closes the connection without answering. |
 | The browser warns about the certificate | The Let's Encrypt certificate is not there yet (the panel serves its self-signed one meanwhile). Wait for `ACME: new certificate`; check `acme.json`. |
 | `the setup link is wrong or was used` | Each link works once; get a new one with `kilnwarden setup` (or restart for a new one in the log). |
-| `Kilnwarden: answered the console file setup.txt (1 line) in setup.result.json` | Your `.txt` file was read (0.1.5): download the answer next to it. |
+| `Kilnwarden: answered the console file setup.txt (1 line) in setup.result.json and setup.result.txt` | Your `.txt` file was read (0.1.5): download the answer next to it (`setup.result.txt` since 0.1.6). |
+| "This claim link is not valid: the link is not a claim link (copy the whole link)" | Copy the link from `setup.result.txt`, the whole line. A link copied from the `.json` of Kilnwarden 0.1.5 had `\u0026` in place of `&`: update to 0.1.6. |
 | `Kilnwarden: cannot read and remove the console file setup.txt (...)` | The file is read-only or still open on the server; nothing ran. Upload it again (or ask the host about file permissions). |
 | `Kilnwarden: a setup link (one use, 15 minutes) went to <player> (Steam <id>) in the game, in a chat line to that player alone` | An admin asked with `/kilnwarden setup` (0.1.5). Not you, and no owner yet? Check who knows your admin group's password. |
 | The game's chat: `You may not use /kilnwarden.` | You don't have the server's admin rights (step "In the game" above). |

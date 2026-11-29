@@ -159,7 +159,8 @@ using var consoleTimer = new Timer(_ =>
             }
             var name = Path.GetFileNameWithoutExtension(cmd);
             var tmp = Path.Combine(consoleDir, name + ".result.json.tmp");
-            File.WriteAllText(tmp, new System.Text.Json.Nodes.JsonObject { ["file"] = name + ".cmd", ["ok"] = true, ["results"] = results }.ToJsonString());
+            File.WriteAllText(tmp, new System.Text.Json.Nodes.JsonObject { ["file"] = name + ".cmd", ["ok"] = true, ["results"] = results }.ToJsonString(
+                new System.Text.Json.JsonSerializerOptions { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }));
             File.Move(tmp, Path.Combine(consoleDir, name + ".result.json"), overwrite: true);
             log.Info($"devhost: console {name}.cmd ({lines.Count} line(s))");
         }
