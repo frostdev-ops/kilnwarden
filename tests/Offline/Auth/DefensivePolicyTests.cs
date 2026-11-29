@@ -152,6 +152,22 @@ public class DefensivePolicyTests
         Assert.False(KapGate.CheckOp(p, "config_set", null, f.Registry).Allowed);
     }
 
+    /// <summary>(0.1.8) altars_list says where players' bases stand: a moderator read, as build_bases is. A viewer may
+    /// not call it, so its session never lists it either (KapGate.Visible filters ready.ops through CheckOp) and the map
+    /// hides its altar layer; the viewer keeps the map's zones.</summary>
+    [Fact]
+    public void Flame_altars_are_for_moderators_not_viewers()
+    {
+        using var f = new Fixture();
+        var viewer = f.PrincipalAs("viewer");
+        var moderator = f.PrincipalAs("moderator");
+        Assert.False(KapGate.CheckOp(viewer, "altars_list", null, f.Registry).Allowed);
+        Assert.False(KapGate.CheckOp(viewer, "build_bases", null, f.Registry).Allowed);
+        Assert.True(KapGate.CheckOp(viewer, "zones_list", null, f.Registry).Allowed);
+        Assert.True(KapGate.CheckOp(moderator, "altars_list", null, f.Registry).Allowed);
+        Assert.True(KapGate.CheckOp(moderator, "build_bases", null, f.Registry).Allowed);
+    }
+
     [Fact]
     public async Task Reauth_contract_and_session_scope()
     {
@@ -292,6 +308,7 @@ public class DefensivePolicyTests
         public readonly SessionStore Sessions;
         public readonly AuthService Auth;
         public readonly Account Account;
+        private readonly AccountStore _accounts;
         private readonly PasswordHasher _hasher;
         private readonly AuditLog _audit;
         private readonly RequestPipeline _pipeline;
@@ -299,7 +316,7 @@ public class DefensivePolicyTests
         {
             var data = new DataStore(Temp.Path);
             var log = new TestLog();
-            var accounts = new AccountStore(data, Time);
+            var accounts = _accounts = new AccountStore(data, Time);
             var roles = new RoleStore(data);
             Sessions = new SessionStore(data, () => Settings, log, Time);
             _hasher = new PasswordHasher(1000, 1, null, null, allowWeak: true);
@@ -313,6 +330,9 @@ public class DefensivePolicyTests
             _pipeline = new RequestPipeline(Registry, [], new PermissionGate(_audit, Auth), _ => ValueTask.FromResult(HttpResponse.NotFound()), log);
         }
         public WebPrincipal Principal() => Auth.Resolve(Sessions.Create(Account, "password", false, "127.0.0.1", "").Record)!;
+        /// <summary>A signed-in account with one built-in role (no password hash needed: it never signs in by password).</summary>
+        public WebPrincipal PrincipalAs(string role) =>
+            Auth.Resolve(Sessions.Create(_accounts.Add(new Account { Name = role + "1", Roles = [role] }), "password", false, "127.0.0.1", "").Record)!;
         public async Task<HttpResponse> Request(string method, string path, WebPrincipal user, object body)
         {
             var headers = new HttpHeaders();

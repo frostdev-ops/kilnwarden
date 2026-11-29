@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.1.8 (2026-11-29)
+
+Kilnwarden 0.1.8 needs Kiln 0.2.0-dev.31.31 or later on the server, as 0.1.7 does; the Flame Altars on the map need
+Kiln 0.2.0-dev.31.32 or later (with an older Kiln the map says so in one line, and everything else works).
+
+- The Map page shows your server's Flame Altars and their build zones, with a switch, a legend and tooltips (level,
+  zone size, position, the altars of one base); abandoned altars are grey. The Live tab lists them with a Show
+  button, and the map's search finds them by name. Moderators and up see them: where players' bases stand matters on
+  PvP servers, so a viewer's map has no altar section at all (on an older Kiln everyone gets the one line). Thanks
+  to AlphaNovaLight.
+- Make a zone by clicking the map: "New zone here…" on a spot, a marker or an altar opens the zone form with that
+  centre, draws the zone on the map and gives it a handle you drag to size it (or type the radius). It is saved as
+  on the Zones page, and only roles that may add zones see it. Thanks to AlphaNovaLight.
+- Teleport to a clicked spot or to an altar: "Teleport me here" comes first when your account has its Steam sign-in
+  linked, then every other player in the world. Only roles that may teleport see these.
+- The "no map art yet" notice says that Kiln's launcher makes the map art automatically, and where to copy it from:
+  `%LOCALAPPDATA%\Kiln\admin-assets` (Windows) or `~/.local/share/kiln/admin-assets` (Linux), or that folder inside
+  your Kiln data folder if you moved it in Settings, into `kiln/data/kilnwarden/map-assets` on the server. Thanks to
+  AlphaNovaLight.
+- New permission `world.altars_list` (Flame Altars on the map), moderators and up by default, as `build.build_bases`
+  (the same build zones) has always been. Give it to another role in that role's permissions if your server has
+  nothing to hide.
+- The admin pages are Kiln's from 0.2.0-dev.31.32 (the Map page's no-art words are the panel's own). They also bring
+  Kiln's admin page fixes since 0.2.0-dev.31.13: on the Configs page a mod setting takes a value past its slider's
+  soft end (kiln#155), and the Map page keeps the map's height whatever its side panel holds, with the search
+  results inside the map.
+
 ## 0.1.7 (2026-11-28)
 
 Kilnwarden 0.1.7 needs Kiln 0.2.0-dev.31.31 or later on the server, as 0.1.6 does.

@@ -27,6 +27,12 @@ export declare function getPath(values: Json, path: string): Json | undefined;
  * larger than max - min that changes a value at either end, whole step and min for int. The range input steps from
  * min, so the slider gives min + n * step; the number box and checkValue never round to it. */
 export declare function sliderStep(e: SnapshotEntry): number | undefined;
+/** The bounds a value is checked against: min and max unless that side is soft ([Range(..., SoftMin/SoftMax = true)]:
+ * the side only ends the slider). Mirrors Kiln.Api ConfigNode.HardMin / HardMax. */
+export declare function hardRange(e: SnapshotEntry): {
+    min?: number;
+    max?: number;
+};
 /** Client-side check mirroring Kiln.Api's rules (the backend validates again). */
 export declare function checkValue(e: SnapshotEntry, v: Json): string | null;
 export declare function SchemaForm({ schema, values, onChange, onReset, errors, pending, disabled, filter, labels, clamp }: SchemaFormProps): import("react").JSX.Element;

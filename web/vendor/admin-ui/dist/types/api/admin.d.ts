@@ -145,7 +145,7 @@ export interface AdminState {
     [key: string]: unknown;
 }
 /** Ops every page can rely on (Ops*.cs); check others with useHasOp. */
-export type KnownOp = "ping" | "status" | "players" | "enemies" | "teleport" | "teleport_to_player" | "inventory" | "give_item" | "item_search" | "spawn" | "spawn_item" | "despawn_spawned" | "settings_get" | "settings_set" | "settings_save" | "broadcast" | "tell" | "command" | "command_run" | "commands" | "time_get" | "time_set" | "weather_reset" | "health" | "heal" | "god" | "kill" | "damage" | "save_now" | "save_status" | "backup_list" | "backup_create" | "backup_restore" | "backup_cancel_restore" | "gameplay_status" | "zones_list" | "zones_add" | "zones_remove" | "content_status" | "content_get" | "content_set" | "content_reset" | "content_fields" | "content_search" | "content_entry" | "content_recipe" | "content_definitions" | "content_report" | "content_dump" | "content_reload" | "sync_status" | "config_list" | "config_get" | "config_set" | "config_reload" | "permissions_get" | "permissions_check" | "permissions_player_node" | "permissions_player_group" | "permissions_group" | "permissions_group_remove" | "permissions_map_user_group" | "permissions_reload" | "commands_describe" | "command_complete" | "events_stats" | "mods" | "mod_load" | "mod_reload" | "mod_unload" | "mod_test" | "crash_reports" | "admin_info" | "network_status" | "network_reload" | "native_status" | "log_tail" | "admin_token_rotate" | "server_restart" | "server_restart_cancel" | "login_mint" | "login_redeem" | "update_list" | "update_stage" | "update_cancel" | "update_rollback";
+export type KnownOp = "ping" | "status" | "players" | "enemies" | "teleport" | "teleport_to_player" | "inventory" | "give_item" | "item_search" | "spawn" | "spawn_item" | "despawn_spawned" | "settings_get" | "settings_set" | "settings_save" | "broadcast" | "tell" | "command" | "command_run" | "commands" | "time_get" | "time_set" | "weather_reset" | "health" | "heal" | "god" | "kill" | "damage" | "save_now" | "save_status" | "backup_list" | "backup_create" | "backup_restore" | "backup_cancel_restore" | "gameplay_status" | "zones_list" | "zones_add" | "zones_remove" | "altars_list" | "content_status" | "content_get" | "content_set" | "content_reset" | "content_fields" | "content_search" | "content_entry" | "content_recipe" | "content_definitions" | "content_report" | "content_dump" | "content_reload" | "sync_status" | "config_list" | "config_get" | "config_set" | "config_reload" | "permissions_get" | "permissions_check" | "permissions_player_node" | "permissions_player_group" | "permissions_group" | "permissions_group_remove" | "permissions_map_user_group" | "permissions_reload" | "commands_describe" | "command_complete" | "events_stats" | "mods" | "mod_load" | "mod_reload" | "mod_unload" | "mod_test" | "crash_reports" | "admin_info" | "network_status" | "network_reload" | "native_status" | "log_tail" | "admin_token_rotate" | "server_restart" | "server_restart_cancel" | "login_mint" | "login_redeem" | "update_list" | "update_stage" | "update_cancel" | "update_rollback";
 /** What the launcher may ask its backend for (Rust `Transport`): automatic, Kiln.Admin's TCP listener, the file bridge,
  * an SSH tunnel to a remote server. A transport lists the ones it offers in `kinds`. */
 export type AdminTransportKind = "auto" | "tcp" | "file" | "ssh";
@@ -218,6 +218,24 @@ export interface AdminArtStatus {
     extracted?: string | null;
     canExtract?: boolean;
 }
+/** What the Map page says while it has no map art, in the host's words (AdminHost.useMapNoArt). The launcher's own
+ *  (admin.map.artPreparing / artNeedsClient over the map, admin.map.noMapData in the Markers tab) speak of its Game art;
+ *  a host that gets the art another way (Kilnwarden: copied from the launcher) says how instead. */
+export interface AdminMapNoArt {
+    /** The banner over the map: its title; null: no banner (the host says it elsewhere, such as its own notice). */
+    title: string | null;
+    /** Under the banner's title: a sentence, or the host's own elements (steps, a fix with its progress); taller than the
+     *  map, the banner scrolls inside it. */
+    body?: ReactNode;
+    /** One button in the banner. */
+    action?: {
+        label: string;
+        onClick: () => void;
+        busy?: boolean;
+    };
+    /** The Markers tab's line (in a paragraph: inline content); default: the banner's title, else the launcher's line. */
+    markers?: ReactNode;
+}
 /** A crash report file the host found itself (logs_crash_reports). */
 export interface AdminCrashFile {
     name: string;
@@ -231,10 +249,16 @@ export interface AdminHost {
     assetsRoot?: () => string | undefined;
     /** A hook: the map art's state, to probe again when the host made it. */
     useArtStatus: () => AdminArtStatus | undefined;
+    /** A hook: what the Map page says while it has no map art, given the art's state (useArtStatus); undefined: the
+     *  launcher's words. Called on every render of the map, art or not. */
+    useMapNoArt: (art: AdminArtStatus | undefined) => AdminMapNoArt | undefined;
     /** The launcher reads a stopped server's crash reports from its folder. */
     crashReportsFromDisk?: (serverId: ServerId) => Promise<AdminCrashFile[]>;
     /** The launcher restarts a server it manages (its own server_restart command, not Kiln.Admin's op). */
     restartManagedServer?: (serverId: ServerId) => Promise<unknown>;
+    /** A hook: the SteamID64 of the signed-in user's own player, where the host knows it (Kilnwarden: the account's
+     *  linked Steam sign-in); the map then offers "Teleport me here" first. Absent or null: every player alike. */
+    useSelfSteamId?: () => string | null | undefined;
 }
 /** Sets what the hub talks through and the app around the pages. Sessions of a previous transport are dropped (their
  * timers stopped; nothing is sent to it). The launcher calls this once (./adminTauri.ts); a web page before it renders

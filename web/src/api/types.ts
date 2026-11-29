@@ -23,6 +23,8 @@ export interface Me {
   recoveryCodesLeft: number;
   restriction: Restriction | null;
   session: { handle: string; via: string; expires: string; reauthenticatedUntil?: string | null };
+  /** (0.1.8) the SteamID64 of the account's linked Steam sign-in: the user's own player, for the map's "Teleport me here" */
+  steamId?: string | null;
 }
 
 /** A sign-in step's answer: signed in (with the user), two-factor next, or setup next (launcher login, no owner). */

@@ -122,6 +122,23 @@ public class KapOpsTests
         Assert.DoesNotContain(ops, op => KapPolicy.Rule(op) is null);
     }
 
+    /// <summary>(0.1.8, Kiln 0.2.0-dev.31.32, AlphaNovaLight) The map's Flame Altar layer reads altars_list, in the World
+    /// module. Where players' bases stand is sensitive on PvP-style servers, so it is a moderator read, as build_bases (the
+    /// same zones) has always been; viewers keep the map's players and zones. Teleports and new zones from the map keep
+    /// their own rows (moderators teleport, admins add zones).</summary>
+    [Fact]
+    public void Altars_are_a_moderator_read_like_build_bases_and_the_map_actions_keep_their_rights()
+    {
+        var r = KapPolicy.Rule("altars_list")!;
+        Assert.Equal("world", r.Module);
+        Assert.Equal("world.altars_list", r.Permission);
+        Assert.Equal(Kilnwarden.Modules.BuiltinRole.Moderator, r.DefaultRole);
+        Assert.Equal(KapPolicy.Rule("build_bases")!.DefaultRole, r.DefaultRole);
+        Assert.False(r.Write);
+        Assert.Equal(Kilnwarden.Modules.BuiltinRole.Moderator, KapPolicy.Rule("teleport")!.DefaultRole);
+        Assert.Equal(Kilnwarden.Modules.BuiltinRole.Admin, KapPolicy.Rule("zones_add")!.DefaultRole);
+    }
+
     [Fact]
     public void Replication_diagnostics_are_admin_and_capture_is_a_write()
     {

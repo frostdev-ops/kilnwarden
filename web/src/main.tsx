@@ -3,15 +3,18 @@ import { configureAdmin, createWebSocketTransport } from "@kiln/admin-ui";
 import "@kiln/admin-ui/style.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { session } from "./app/context";
+import { session, useSession } from "./app/context";
 import { kapUrl, trackingWebSocket } from "./api/kapSocket";
 import { App } from "./App";
-import { useMapArtStatus } from "./pages/MapArt";
+import { useMapArtStatus, useMapNoArt } from "./pages/MapArt";
 import "./app.css";
 
 // the map art and catalogs: the owner's copy of the launcher's admin assets, served by the panel (MapAssetsComponent);
-// its state as the Map page reads it (0.1.3: a panel never prepares art, so the page never says "Preparing…")
-const HOST = { assetsRoot: () => "/api/core/map-assets/", useArtStatus: useMapArtStatus };
+// its state as the Map page reads it (0.1.3: a panel never prepares art, so the page never says "Preparing…"), and the
+// map's words without it (0.1.8: the panel's own notice above the map says how to add it). The user's own player: the
+// account's linked Steam sign-in (0.1.8: the map's "Teleport me here").
+const useSelfSteamId = () => useSession((s) => s.me?.steamId ?? null);
+const HOST = { assetsRoot: () => "/api/core/map-assets/", useArtStatus: useMapArtStatus, useMapNoArt, useSelfSteamId };
 
 const transport = createWebSocketTransport({
     url: () => kapUrl(),

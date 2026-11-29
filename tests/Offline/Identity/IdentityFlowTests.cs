@@ -163,6 +163,8 @@ public sealed class IdentityFlowTests
         // link: signed in, needs recent proof first
         using var alice = h.NewBrowser();
         await alice.SignInAsync("alice");
+        // (0.1.8) no linked Steam sign-in: /me names no SteamID64 (the map has no "Teleport me here")
+        Assert.Null((await LaneHost.Browser.JsonAsync(await alice.GetAsync("/api/auth/me")))!["steamId"]);
         Assert.Equal("reauth_required", await StartUrl(alice, "steam", "link", HttpStatusCode.Forbidden));
         await alice.ReauthAsync();
         var linkUrl = await StartUrl(alice, "steam", "link");
@@ -183,6 +185,8 @@ public sealed class IdentityFlowTests
         Assert.Equal("alice", me!["name"]!.GetValue<string>());
         Assert.Equal("steam", me["session"]!["via"]!.GetValue<string>());
         Assert.Null(me["session"]!["reauthenticatedUntil"]);
+        // (0.1.8, AlphaNovaLight) the linked SteamID64, the user's own player for the map's "Teleport me here"
+        Assert.Equal(SteamId, me["steamId"]!.GetValue<string>());
         // Steam verified each assertion server-to-server with every openid field
         Assert.Equal(3, steam.Calls);
         Assert.All(steam.Forms, f => Assert.Equal("check_authentication", f["openid.mode"]));

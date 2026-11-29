@@ -1,7 +1,10 @@
 // The map art (0.1.3): the terrain behind the Map page is the game's own art, which the panel never ships. When the
 // server has none, the Map page says so plainly with the one action that fixes it: where the Kiln Launcher runs on this
 // same computer and has made its copy, one button copies it here (the server reads only the launcher's fixed folder);
-// otherwise the steps, behind Details. The admin pages' own banner never says "Preparing…" here: the panel prepares
+// otherwise the steps, behind Details. 0.1.8 (AlphaNovaLight): the notice read as if a button made the art; it says that
+// Kiln's launcher makes it by itself, in its data folder's admin-assets (crates/kiln-manage/src/gameart/map.rs writes
+// <data>/admin-assets/map/; the data root is %LOCALAPPDATA%\Kiln, ~/.local/share/kiln, or where Settings moved it), and
+// where to copy it. The admin pages' own banner never says "Preparing…" here: the panel prepares
 // nothing, so the art's state it reports says it cannot make art (useMapArtStatus).
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useLocation } from "react-router-dom";
@@ -31,12 +34,24 @@ export function useMapArtStatus() {
   return d ? { map: d.present, extracted: d.present ? `panel:${d.copy?.files ?? 0}` : null, canExtract: false } : { canExtract: false };
 }
 
-/** How to add the art by hand, in three steps. */
+/** What the admin pages' Markers tab says while there is no map art (AdminHost.useMapNoArt): the notice above the map
+ *  says the rest. */
+export const NO_ART_MARKERS = "No markers without the map art: see the notice above the map.";
+
+/** The admin pages' words while there is no map art: no banner of theirs over the map (MapArtNotice is above it), and
+ *  the Markers tab's line. */
+export const useMapNoArt = () => ({ title: null, markers: NO_ART_MARKERS });
+
+/** The notice's words under its title: nothing makes the art here, Kiln's launcher does by itself. */
+export const NO_ART_BODY = "The map shows players, zones and Flame Altars on a plain background until it has. Kiln's launcher makes the map art automatically.";
+
+/** How to add the art by hand: where Kiln's launcher keeps it, and where it goes on the server. */
 export function MapArtSteps({ folder }: { folder: string }) {
   return (
     <ol className="wa-list">
-      <li>In the Kiln Launcher, open Settings, then Game art. It makes an <span className="k-mono">admin-assets</span> folder from your copy of the game.</li>
-      <li>Copy that folder's <span className="k-mono">map</span> and <span className="k-mono">data</span> folders into <span className="k-mono">{folder}</span> in the server's folder.</li>
+      <li>Copy its <span className="k-mono">map</span> and <span className="k-mono">data</span> folders from <span className="k-mono">%LOCALAPPDATA%\Kiln\admin-assets</span> (Windows)
+        or <span className="k-mono">~/.local/share/kiln/admin-assets</span> (Linux), or from that folder inside your Kiln data folder if you moved it in Settings,
+        into <span className="k-mono">{folder}</span> on the server.</li>
       <li>Reload the Map page. No restart is needed.</li>
     </ol>
   );
@@ -74,7 +89,7 @@ export function MapArtNotice() {
   return (
     <div className="wa-map-note" data-testid="map-art-note">
       <Banner tone="info" title="This server has no map art yet">
-        The map shows players and zones on a plain background until it has.
+        {NO_ART_BODY}
         <MapArtFix status={d} />
       </Banner>
     </div>

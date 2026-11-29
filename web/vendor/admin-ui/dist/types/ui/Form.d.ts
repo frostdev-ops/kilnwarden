@@ -44,14 +44,19 @@ export interface SliderProps {
     min: number;
     max: number;
     step?: number;
+    /** The range's min only starts the slider: the number box takes lower values ([Range(..., SoftMin = true)]). */
+    softMin?: boolean;
+    /** The range's max only ends the slider: the number box takes higher values ([Range(..., SoftMax = true)]). */
+    softMax?: boolean;
     integer?: boolean;
     onCommit: (value: number) => void;
     disabled?: boolean;
     id?: string;
     "aria-label"?: string;
 }
-/** Range + number box. The range commits on release; the box on blur/Enter. */
-export declare function Slider({ value, min, max, step, integer, onCommit, disabled, id, ...rest }: SliderProps): import("react").JSX.Element;
+/** Range + number box. The range commits on release; the box on blur/Enter. A value past a soft end shows as it is in
+ *  the box while the range sits at that end. */
+export declare function Slider({ value, min, max, step, softMin, softMax, integer, onCommit, disabled, id, ...rest }: SliderProps): import("react").JSX.Element;
 export interface ToggleProps {
     checked: boolean;
     onChange: (checked: boolean) => void;

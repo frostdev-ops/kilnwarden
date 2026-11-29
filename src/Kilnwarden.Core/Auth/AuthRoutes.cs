@@ -163,6 +163,8 @@ internal static class AuthRoutes
             _ => null,
         },
         ["session"] = new JsonObject { ["handle"] = p.Session.Handle, ["via"] = p.Session.Via, ["expires"] = p.Session.Expires.ToString("O"), ["reauthenticatedUntil"] = p.Session.ReauthenticatedUntil?.ToString("O") },
+        // (0.1.8, AlphaNovaLight) the account's linked Steam sign-in: the user's own player, the map's "Teleport me here"
+        ["steamId"] = p.Account.Links.TryGetValue("steam", out var steam) ? steam : null,
     };
 
     public static JsonArray Sessions(IEnumerable<SessionRecord> list, string? current) => new([.. list.Select(s => (JsonNode)new JsonObject

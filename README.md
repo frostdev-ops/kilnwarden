@@ -313,10 +313,11 @@ listed in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt):
 - React, TanStack Query and Virtual, React Router, Zustand, Lucide icons and qrcode-generator;
 - the Alegreya Sans, Grenze Gotisch and Inconsolata fonts (SIL Open Font License).
 
-The map's terrain is the game's own art, so it isn't in the zip. When the Kiln Launcher runs on the server's own
-computer and has made its game art, the Map page's **Copy it from the Kiln Launcher** button copies it into
-`kiln/data/kilnwarden/map-assets/`. Elsewhere, copy the launcher's `admin-assets` folder's `map` and `data` there by
-hand. Players, markers and zones show without it.
+The map's terrain is the game's own art, so it isn't in the zip. Kiln's launcher makes it automatically, in its data
+folder's `admin-assets` (`%LOCALAPPDATA%\Kiln\admin-assets` on Windows, `~/.local/share/kiln/admin-assets` on Linux, or
+that folder inside your Kiln data folder if you moved it in Settings). When the launcher runs on the server's own
+computer, the Map page's **Copy it from the Kiln Launcher** button copies it into `kiln/data/kilnwarden/map-assets/`.
+Elsewhere, copy that folder's `map` and `data` there by hand. Players, zones and Flame Altars show without it.
 
 Made by Frostdev. Kilnwarden is unofficial and not affiliated with or endorsed by Keen Games. kiln.nexus is frostdev's
 own domain and has no affiliation with Nexus Mods (nexusmods.com).

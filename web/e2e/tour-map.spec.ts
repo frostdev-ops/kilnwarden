@@ -109,13 +109,15 @@ test('without map art: the plain notice, the steps behind Details, never "Prepar
   const note = page.getByTestId('map-art-note');
   await expect(note).toContainText('This server has no map art yet');
   await expect(page.getByText('Preparing map art…')).toHaveCount(0);
-  // the admin pages' own banner over the map would say it twice: the panel hides it (app.css, .wa-map-noart)
-  await expect(page.locator('.ka-map-area .k-banner')).toHaveCount(1);
-  await expect(page.locator('.ka-map-area .k-banner')).toBeHidden();
+  // the admin pages' own banner over the map would say it twice: since 0.1.8 the panel's useMapNoArt asks for none (and
+  // app.css, .wa-map-noart, still hides one)
+  await expect(page.locator('.ka-map-area .k-banner:visible')).toHaveCount(0);
   await expect(note.getByRole('button', { name: 'Copy it from the Kiln Launcher' })).toHaveCount(0);
-  await expect(note.getByText('In the Kiln Launcher, open Settings, then Game art.')).toBeHidden();
+  // 0.1.8 (AlphaNovaLight): the launcher makes the art by itself; the steps say where to copy it from
+  await expect(note).toContainText("Kiln's launcher makes the map art automatically.");
+  await expect(note.getByText('~/.local/share/kiln/admin-assets')).toBeHidden();
   await note.getByText('How to add it', { exact: true }).click();
-  await expect(note.getByText('In the Kiln Launcher, open Settings, then Game art.')).toBeVisible();
+  await expect(note.getByText('~/.local/share/kiln/admin-assets')).toBeVisible();
   await page.screenshot({ path: resolve(SHOTS, 'map-desktop-no-art-steps.png') });
   // other pages do not show it
   await page.goto('/servers/this/admin/players');

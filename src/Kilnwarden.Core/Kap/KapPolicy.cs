@@ -80,6 +80,9 @@ public static class KapPolicy
         Add("world", R.Viewer, false, "time_get");
         Add("world", R.Moderator, false, "enemies", "world_chests");
         Add("world", R.Moderator, true, "teleport", "teleport_to_player");
+        // (0.1.8, Kiln 0.2.0-dev.31.32) the placed Flame Altars, the map's altar layer: where players' bases stand, which
+        // matters on PvP-style servers, so a moderator read as build_bases (the same zones) is; viewers keep players and zones
+        Add("world", R.Moderator, false, "altars_list");
         Add("world", R.Admin, true, "time_set", "weather_reset");
         Add("world", R.Admin, false, "settings_get");
         Add("world", R.Admin, true, true, "settings_set", "settings_save");

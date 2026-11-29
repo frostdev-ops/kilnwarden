@@ -93,7 +93,7 @@ public sealed class MapAssetsComponent : IWebAdminComponent
             }
             if (Present(root)) throw new HttpError(409, "The map art is here already.");
             if (LauncherArt.Find(_launcherFolders()) is not { } source)
-                throw new HttpError(404, "The Kiln Launcher's map art isn't on this computer. Make it in the launcher (Settings, Game art), or copy it by hand.");
+                throw new HttpError(404, "The Kiln Launcher's map art isn't on this computer. The launcher makes it automatically where it runs: copy it from there by hand (the Map page says how).");
             if (Interlocked.CompareExchange(ref _copying, 1, 0) != 0) throw new HttpError(409, "The map art is being copied already.");
             // a failed copy is not started again at once (RetryAfterFailure); checked once this request holds the copy
             if (Interlocked.Read(ref _retryAtTicks) - time.GetUtcNow().UtcTicks is var left and > 0)
@@ -233,7 +233,7 @@ public sealed class MapAssetsComponent : IWebAdminComponent
                     }
                 }
             }
-            if (files == 0) throw new CopyRefused("The launcher's folder has no map art in it. Make it again in the launcher (Settings, Game art).");
+            if (files == 0) throw new CopyRefused("The launcher's folder has no map art in it. The launcher makes it automatically once it has found your game: open it, then copy again.");
             if (!Directory.Exists(root) && !File.Exists(root))
                 Directory.Move(work, root); // no map-assets yet (the usual case): one rename, all of it or nothing
             else
