@@ -26,11 +26,17 @@ public sealed class SignInLimiter
 
     /// <summary>Counts one attempt from <paramref name="ip"/> against its bucket and checks the address's and the
     /// account key's locks. Returns how long to wait, or null when the attempt may go ahead.</summary>
-    public TimeSpan? Attempt(IPAddress ip, string? accountKey)
+    public TimeSpan? Attempt(IPAddress ip, string? accountKey) => AttemptFrom("ip:" + Prefix(ip), accountKey);
+
+    /// <summary>The same for a caller with no address of its own (0.2.0: the game window, where the source is the player's
+    /// <c>steam:&lt;SteamID64&gt;</c>): <paramref name="sourceKey"/> takes the address's place, with the address's budget
+    /// and lockouts. A source key never collides with an address's ("ip:" ones).</summary>
+    public TimeSpan? Attempt(string sourceKey, string? accountKey) => AttemptFrom(SourceKey(sourceKey), accountKey);
+
+    private TimeSpan? AttemptFrom(string ipKey, string? accountKey)
     {
         var now = _time.GetUtcNow();
         var s = _settings();
-        var ipKey = "ip:" + Prefix(ip);
         lock (_lock)
         {
             if (Locked(ipKey, now) is { } ipWait) return ipWait;
@@ -54,13 +60,25 @@ public sealed class SignInLimiter
     }
 
     /// <summary>A failed check: counts against the address and the account key (an unknown name too).</summary>
-    public void Fail(IPAddress ip, string? accountKey)
+    public void Fail(IPAddress ip, string? accountKey) => FailFrom("ip:" + Prefix(ip), accountKey);
+
+    /// <summary>A failed check from a source key (<see cref="Attempt(string, string?)"/>).</summary>
+    public void Fail(string sourceKey, string? accountKey) => FailFrom(SourceKey(sourceKey), accountKey);
+
+    private static string SourceKey(string key)
+    {
+        if (string.IsNullOrEmpty(key) || key.StartsWith("ip:", StringComparison.Ordinal) || key.StartsWith("acct:", StringComparison.Ordinal))
+            throw new ArgumentException("a source key is like steam:<id>, never an address's or an account's", nameof(key));
+        return "src:" + key;
+    }
+
+    private void FailFrom(string ipKey, string? accountKey)
     {
         var now = _time.GetUtcNow();
         var s = _settings();
         lock (_lock)
         {
-            Count("ip:" + Prefix(ip), s.IpFreeFailures, s, now);
+            Count(ipKey, s.IpFreeFailures, s, now);
             if (accountKey is not null) Count("acct:" + accountKey, s.AccountFreeFailures, s, now);
             Trim(_failures, now);
         }

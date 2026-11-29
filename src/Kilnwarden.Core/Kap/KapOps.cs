@@ -37,6 +37,8 @@ public static partial class KapOps
     public static readonly IReadOnlySet<string> ByOps = new HashSet<string>(StringComparer.Ordinal)
     {
         "server_restart", "server_restart_cancel", "update_stage", "update_remove", "update_cancel", "update_rollback", "backup_delete", "supervisor_set",
+        // (0.2.0) a tally reset is logged with who asked
+        "combat_tally",
     };
 
     /// <summary>An op's budget in seconds (admin-protocol.md §4).</summary>

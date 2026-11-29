@@ -15,10 +15,10 @@ public static class FuzzDriver
         var name = args.Length > 0 ? args[0] : "all";
         var seconds = args.Length > 1 ? double.Parse(args[1], System.Globalization.CultureInfo.InvariantCulture) : 10;
         var seed = args.Length > 2 ? int.Parse(args[2]) : Environment.TickCount;
-        var targets = name == "all" ? Targets.All.Concat(GlueTargets.All()).Concat(AuthTargets.All).Concat(BrandingTargets.All).Concat(CompleteTargets.All).ToArray() : [.. Targets.All.Concat(GlueTargets.All()).Concat(AuthTargets.All).Concat(BrandingTargets.All).Concat(CompleteTargets.All).Where(t => t.Name == name)];
+        var targets = name == "all" ? Targets.All.Concat(GlueTargets.All()).Concat(AuthTargets.All).Concat(BrandingTargets.All).Concat(CompleteTargets.All).Concat(GameWindowTargets.All).ToArray() : [.. Targets.All.Concat(GlueTargets.All()).Concat(AuthTargets.All).Concat(BrandingTargets.All).Concat(CompleteTargets.All).Concat(GameWindowTargets.All).Where(t => t.Name == name)];
         if (targets.Length == 0)
         {
-            Console.Error.WriteLine($"no target '{name}'; targets: {string.Join(", ", Targets.All.Concat(GlueTargets.All()).Concat(AuthTargets.All).Concat(BrandingTargets.All).Concat(CompleteTargets.All).Select(t => t.Name))}");
+            Console.Error.WriteLine($"no target '{name}'; targets: {string.Join(", ", Targets.All.Concat(GlueTargets.All()).Concat(AuthTargets.All).Concat(BrandingTargets.All).Concat(CompleteTargets.All).Concat(GameWindowTargets.All).Select(t => t.Name))}");
             return 2;
         }
         var save = !args.Contains("--no-save", StringComparer.Ordinal);

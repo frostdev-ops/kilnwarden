@@ -39,6 +39,12 @@ public sealed class ServerSettings
     /// link (kiln.log, or the console command <c>kilnwarden setup</c>). No effect once the owner exists. Off by
     /// default: until the owner exists the panel is this machine's only.</summary>
     public bool RemoteSetup { get; set; }
+
+    /// <summary>The in-game Kilnwarden window (0.2.0; Kiln menu > Server > Kilnwarden on a player's game with Kiln
+    /// 0.2.0-dev.31.33 or later): before the owner exists any game admin may create it there and set up hosted access;
+    /// afterwards a linked account with the right to manage accounts adds accounts there. False withdraws the window
+    /// entirely (and the hint at join). Default true.</summary>
+    public bool GameSetup { get; set; } = true;
 }
 
 public enum TlsMode

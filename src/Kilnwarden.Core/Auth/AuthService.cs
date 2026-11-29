@@ -593,16 +593,165 @@ public sealed class AuthService
     // ------------------------------------------------------------------------------------------------ rules, helpers
 
     /// <summary>Why a new password is not acceptable, or null.</summary>
-    public string? PasswordProblem(string name, string? password)
+    public string? PasswordProblem(string name, string? password) =>
+        password is null ? $"a password needs at least {Settings.PasswordMinLength} characters" : PasswordProblem(name, password.AsSpan());
+
+    /// <summary>The same rules over a password's characters, so that a caller holding no string can check it.</summary>
+    public string? PasswordProblem(string name, ReadOnlySpan<char> password)
     {
         var min = Settings.PasswordMinLength;
-        if (password is null || password.Length < min) return $"a password needs at least {min} characters";
+        if (password.Length < min) return $"a password needs at least {min} characters";
         if (password.Length > MaxPasswordLength) return $"a password has at most {MaxPasswordLength} characters";
-        if (password.Any(char.IsControl)) return "a password cannot hold control characters";
-        if (password.Distinct().Count() < 4) return "that password is too simple";
-        if (password.Contains(name, StringComparison.OrdinalIgnoreCase)) return "a password cannot contain the account name";
+        Span<char> seen = stackalloc char[4];
+        var distinct = 0;
+        foreach (var ch in password)
+        {
+            if (char.IsControl(ch)) return "a password cannot hold control characters";
+            if (distinct < 4 && seen[..distinct].IndexOf(ch) < 0) seen[distinct++] = ch;
+        }
+        seen.Clear();
+        if (distinct < 4) return "that password is too simple";
+        if (password.Contains(name.AsSpan(), StringComparison.OrdinalIgnoreCase)) return "a password cannot contain the account name";
         return null;
     }
+
+    /// <summary>The same rules over a password given as UTF-8 bytes (0.2.0: the game window's masked fields): it is decoded
+    /// into a buffer that is cleared right after; bytes that are not UTF-8 are refused.</summary>
+    public string? PasswordProblem(string name, ReadOnlySpan<byte> passwordUtf8)
+    {
+        if (passwordUtf8.Length > PasswordHasher.MaxPasswordBytes) return $"a password is at most {PasswordHasher.MaxPasswordBytes} bytes";
+        var chars = System.Buffers.ArrayPool<char>.Shared.Rent(Math.Max(1, passwordUtf8.Length));
+        try
+        {
+            int n;
+            try { n = StrictUtf8.GetChars(passwordUtf8, chars); }
+            catch (System.Text.DecoderFallbackException) { return "a password is text (these bytes are not UTF-8)"; }
+            return PasswordProblem(name, chars.AsSpan(0, n));
+        }
+        finally
+        {
+            Array.Clear(chars);
+            System.Buffers.ArrayPool<char>.Shared.Return(chars);
+        }
+    }
+
+    private static readonly System.Text.UTF8Encoding StrictUtf8 = new(false, true);
+
+    // ------------------------------------------------------------------------------------------------ accounts (shared)
+
+    /// <summary>The rules of a new account, shared by the users route and the game window (0.2.0): a valid, free name;
+    /// one to 32 known roles; the delegation rule (never more than <paramref name="actor"/> has). Null when it may be
+    /// made, else (HTTP status, code, why).</summary>
+    public (int Status, string Code, string Message)? NewAccountProblem(WebPrincipal actor, string name, IReadOnlyList<string>? roleIds, out List<RoleDef> roles)
+    {
+        roles = [];
+        if (!AccountNames.IsValid(name)) return (422, "invalid", "a name is 3 to 32 of A-Z a-z 0-9 . _ - (starting with a letter or digit)");
+        if (Accounts.FindByName(name) is not null) return (409, "name_taken", $"the name '{name}' is taken");
+        if (roleIds is null || roleIds.Count == 0) return (422, "invalid", "an account needs at least one role");
+        if (roleIds.Count > 32) return (422, "invalid", "too many roles");
+        foreach (var id in roleIds.Distinct(StringComparer.Ordinal))
+        {
+            if (Roles.Find(id) is not { } r) return (422, "invalid", $"no role '{id}'");
+            roles.Add(r);
+        }
+        if (!Delegation.Covers(actor, roles, Registry)) return (403, "forbidden", "you cannot give roles with permissions you do not have");
+        return null;
+    }
+
+    /// <summary>Adds the account the rules allowed: it must change its password at its first sign-in, and names who made
+    /// it. InvalidOperationException when the name was taken meanwhile.</summary>
+    public Account AddAccount(string createdBy, string name, string hash, IReadOnlyList<RoleDef> roles) =>
+        Accounts.Add(new Account { Name = name, PasswordHash = hash, Roles = [.. roles.Select(r => r.Id)], MustChangePassword = true, CreatedBy = createdBy });
+
+    // ------------------------------------------------------------------------------------------------ the game window (0.2.0)
+
+    /// <summary>What creating the owner from the game gave: the account, or the refusal; and whether the player's Steam
+    /// account was linked to it.</summary>
+    public sealed record GameOwnerResult(Account? Owner, string? Refusal, bool Linked, string? LinkNote = null);
+
+    /// <summary>Creates the owner account from the game window (DESIGN §3 "In the game"): only while no enabled owner
+    /// exists, inside the same lock as <see cref="SetupOwnerAsync"/>, with the same name and password rules; the password
+    /// arrives as UTF-8 bytes and never becomes a string. With <paramref name="linkSteam"/> the player's SteamID64 is linked
+    /// to the account (Links["steam"]) if no other account holds it. Every setup token stops working, as after the
+    /// browser's setup. Audited (auth.setup, source game) and said in kiln.log, never the password.</summary>
+    public async Task<GameOwnerResult> CreateOwnerFromGameAsync(GameCaller caller, string name, ReadOnlyMemory<byte> password, bool linkSteam, CancellationToken ct)
+    {
+        if (OwnerExists) return Refuse("the owner account exists already");
+        name = name.Trim();
+        if (!AccountNames.IsValid(name)) return new GameOwnerResult(null, "A name is 3 to 32 of A-Z a-z 0-9 . _ - (starting with a letter or digit).", false);
+        if (PasswordProblem(name, password.Span) is { } problem) return new GameOwnerResult(null, Capital(problem) + ".", false);
+        var hash = await Hasher.HashAsync(password.Span, ct).ConfigureAwait(false);
+        Account owner;
+        lock (_setupLock)
+        {
+            if (OwnerExists) return Refuse("another admin created the owner account first");
+            owner = Accounts.FindByName(name) is { } existing
+                ? Accounts.Update(existing.Id, x => x with { PasswordHash = hash, Roles = [BuiltinRoles.Owner], Disabled = false, Primary = true, CredentialStamp = x.CredentialStamp + 1, PrivilegeStamp = x.PrivilegeStamp + 1 })
+                : Accounts.Add(new Account { Name = name, PasswordHash = hash, Roles = [BuiltinRoles.Owner], Primary = true, CreatedBy = "game" });
+            _setupTokens.Clear();
+        }
+        var linked = false;
+        string? note = null;
+        if (linkSteam && caller.SteamId != 0)
+        {
+            try
+            {
+                owner = Accounts.LinkIfFree(owner.Id, "steam", caller.SteamId.ToString(System.Globalization.CultureInfo.InvariantCulture));
+                linked = true;
+            }
+            catch (InvalidOperationException) { note = "your Steam account is linked to another panel account, so it was not linked to this one"; }
+        }
+        else if (linkSteam) note = "the server does not know your Steam id, so it was not linked";
+        _log.Info($"{Product.Name}: {GameCaller.Clean(caller.Name)} (Steam {caller.SteamId}) created the owner account '{owner.Name}' in the game" +
+                  (linked ? ", linked to that Steam account" : "") + "; setup links no longer work");
+        Audit.Record(AuditLog.Entry("auth.setup", null, null, true, args: GameArgs(caller, new JsonObject { ["account"] = owner.Id, ["linkedSteam"] = linked }),
+            userName: owner.Name) with { User = owner.Id });
+        return new GameOwnerResult(owner, null, linked, note);
+
+        GameOwnerResult Refuse(string why)
+        {
+            Audit.Record(AuditLog.Entry("auth.setup", null, null, false, why, GameArgs(caller, new JsonObject())));
+            return new GameOwnerResult(null, Capital(why) + ": sign in to the panel instead.", false);
+        }
+    }
+
+    /// <summary>The game window's password proof for <paramref name="account"/> (adding an account, the panel's address):
+    /// rate-limited and locked out like a sign-in, by the account's key and the player's <c>steam:&lt;id&gt;</c> in place of an
+    /// address. Null when right, else the refusal (with the wait when limited).</summary>
+    public async Task<string?> ConfirmPasswordFromGameAsync(GameCaller caller, Account account, ReadOnlyMemory<byte> password, string op, CancellationToken ct)
+    {
+        var key = AccountKey(account.Id);
+        if (Limiter.Attempt(caller.Key, key) is { } wait)
+        {
+            var s = Math.Max(1, (int)Math.Ceiling(wait.TotalSeconds));
+            Audit.Record(AuditLog.Entry(op, null, null, false, "rate limited", GameArgs(caller, new JsonObject()), userName: account.Name) with { User = account.Id });
+            return $"Too many attempts: try again in {s} s.";
+        }
+        var bytes = password.Span;
+        var usable = bytes.Length is > 0 and <= PasswordHasher.MaxPasswordBytes && account is { PasswordHash.Length: > 0 };
+        var (ok, _) = await Hasher.VerifyAsync(usable ? bytes : "x"u8, usable ? account.PasswordHash : null, ct).ConfigureAwait(false);
+        var live = Accounts.Find(account.Id);
+        if (ok && live is { Disabled: false } && live.CredentialStamp == account.CredentialStamp && live.PrivilegeStamp == account.PrivilegeStamp)
+        {
+            Limiter.Succeed(key);
+            return null;
+        }
+        Limiter.Fail(caller.Key, key);
+        Audit.Record(AuditLog.Entry(op, null, null, false, "wrong password", GameArgs(caller, new JsonObject()), userName: account.Name) with { User = account.Id });
+        return "Wrong password (your panel account's password).";
+    }
+
+    /// <summary>The audit entry's arguments of a game window action: <c>source: "game"</c>, the player's name and SteamID64
+    /// (as text: JSON numbers lose its last digits).</summary>
+    internal static JsonObject GameArgs(GameCaller caller, JsonObject args)
+    {
+        args["source"] = "game";
+        args["player"] = GameCaller.Clean(caller.Name);
+        if (caller.SteamId != 0) args["steamId"] = caller.SteamId.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        return args;
+    }
+
+    private static string Capital(string s) => s.Length == 0 ? s : char.ToUpperInvariant(s[0]) + s[1..];
 
     /// <summary>The lockout key of a typed name: the name's key when it could be an account name (whether or not one
     /// exists), else one shared key for malformed names.</summary>

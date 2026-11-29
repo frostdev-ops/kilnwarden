@@ -3,7 +3,7 @@
 
 [size=3][b][url=https://www.nexusmods.com/enshrouded/mods/301][color=#FF6A1A]Kiln[/color][/url]  [color=#71717A]◆[/color]  [url=https://github.com/frostdev-ops/kilnwarden][color=#FF6A1A]Source on GitHub[/color][/url]  [color=#71717A]◆[/color]  [url=https://discord.gg/7pjr8SMTfU][color=#FF6A1A]Discord[/color][/url][/b][/size]
 
-[size=2][b][color=#F9C74F]NEEDS KILN 0.2.0-dev.31.31+[/color]  [color=#71717A]◆[/color]  [color=#F9C74F]DEDICATED SERVER ONLY[/color]  [color=#71717A]◆[/color]  [color=#F9C74F]PLAYERS NEED NOTHING[/color]  [color=#71717A]◆[/color]  [color=#F9C74F]MIT[/color][/b][/size][/center]
+[size=2][b][color=#F9C74F]NEEDS KILN 0.2.0-dev.31.33+[/color]  [color=#71717A]◆[/color]  [color=#F9C74F]DEDICATED SERVER ONLY[/color]  [color=#71717A]◆[/color]  [color=#F9C74F]PLAYERS NEED NOTHING[/color]  [color=#71717A]◆[/color]  [color=#F9C74F]MIT[/color][/b][/size][/center]
 
 [center][img]https://raw.githubusercontent.com/frostdev-ops/kilnwarden/main/art/nexus_main_1280x720.png[/img][/center]
 
@@ -11,7 +11,7 @@
 [size=2][color=#A1A1AA]Questions, bug reports and ideas: the Kiln Discord.[/color][/size][/center]
 
 [size=5][b][color=#FF6A1A]Quick start[/color][/b][/size]
-[size=3][color=#D4D4D8]Your server needs [url=https://www.nexusmods.com/enshrouded/mods/301][color=#F9C74F]Kiln[/color][/url] [b]0.2.0-dev.31.31 or later[/b].[/color][/size]
+[size=3][color=#D4D4D8]Your server needs [url=https://www.nexusmods.com/enshrouded/mods/301][color=#F9C74F]Kiln[/color][/url] [b]0.2.0-dev.31.33 or later[/b].[/color][/size]
 [list=1]
 [*][size=3][color=#D4D4D8]Stop the server.[/color][/size][/*]
 [*][size=3][color=#D4D4D8]Unzip the file from the Files tab into the server's [b]kiln/mods/[/b] folder.[/color][/size][/*]
@@ -34,6 +34,8 @@
 
 [size=2][color=#A1A1AA]Every route in detail (home PC, VPS, Docker, your own reverse proxy): [url=https://github.com/frostdev-ops/kilnwarden/blob/main/docs/hosting-routes.md][color=#F9C74F]docs/hosting-routes.md[/color][/url].[/color][/size]
 
+[size=3][color=#D4D4D8][b]New in 0.2.0:[/b] set the panel up from inside the game: with Kiln 0.2.0-dev.31.33 or later on the server and on your game, a server admin opens [b]Kiln menu > Server > Kilnwarden[/b] for the address, hosted access and the owner account, with masked password fields sealed to your server. A fuller admin panel: [b]Spawners[/b] and [b]Raids[/b] (named places, persistent spawners, enemy groups sent at a zone now or on a schedule), [b]Teams & PvP[/b] (teams with leaders and [b]/team[/b] in chat, PvP off, everywhere or only in arenas, safe zones), [b]Bases[/b] (protected bases, locked chests, doors and other objects, chest labels), a player's [b]Powers[/b] (god mode, stamina, mana, no fall damage, a heal aura, all ending when the player leaves), item [b]Edits[/b] the server keeps, [b]Progression[/b] (level cap, skill points per level, skill unlocks at normal, half or no cost), [b]Server stats[/b] on the overview and a combat [b]Tally[/b]. Moderators see these pages read-only. And a new look, Hearth, on the whole panel. Thank you, AlphaNovaLight and Felup, for asking for these.[/color][/size]
+
 [size=3][color=#D4D4D8][b]New in 0.1.8:[/b] the Map page shows your server's [b]Flame Altars[/b] and their build zones to moderators and up (needs Kiln 0.2.0-dev.31.32 or later; with an older Kiln the map says so and the rest works). Click the map for [b]New zone here[/b]: the zone is drawn with a handle you drag to size it. And teleport yourself or any player to a clicked spot or an altar. The "no map art yet" notice now says that Kiln's launcher makes the art automatically and where to copy it from (thank you, AlphaNovaLight).[/color][/size]
 
 [size=3][color=#D4D4D8][b]New in 0.1.7:[/b] a fix for dialogs such as [b]Stop the server[/b]: the focus jumped back to the first field every second while the panel refreshed, so the other fields couldn't be typed in. And the Stop and Restart dialogs now say when your host starts the server again after it stops; to keep it off there, use your host's own panel (thank you, AlphaNovaLight).[/color][/size]
@@ -43,7 +45,7 @@
 [size=3][color=#D4D4D8][b]New in 0.1.5:[/b] drop a mod's zip on the Mods page to install or update it, and remove mods, from any browser (handy on rented hosts where FTP won't take DLLs). Backup schedules can keep only their newest backups, restart schedules can update the game first, and the new [b]Supervision[/b] page shows what brings your server back after a restart or a crash (thank you, Genshi). The first setup works on rented servers without a console, with a [b].txt[/b] file over FTP or [b]/kilnwarden setup[/b] in the game (thank you, JaceTheGrayOne).[/color][/size]
 
 [quote][size=3][b][color=#F9C74F]First release: tell us how it goes[/color][/b]
-[color=#D4D4D8]0.1.8 passed our offline tests and the web panel's unit tests on Linux, and the map's new parts ran in a browser against a stand-in server. Not seen on a real server yet: the Flame Altars on the map, zones sized on the map, mods by drag and drop, the Supervision page, keep-the-newest backups, the [b].txt[/b] console file and [b]/kilnwarden setup[/b] in the game; and the panel itself did not run on Windows this time. Back up [b]kiln/data/kilnwarden/[/b] with your save, and tell us what you find on [url=https://discord.gg/7pjr8SMTfU][color=#F9C74F]Discord[/color][/url] (#bug-reports), in the Bugs tab here, or on [url=https://github.com/frostdev-ops/kilnwarden/issues][color=#F9C74F]GitHub[/color][/url], with [b]kiln/logs/kiln.log[/b].[/color][/size][/quote][line]
+[color=#D4D4D8]0.2.0 passed our offline tests and the web panel's unit tests on Linux, and its new pages ran in a browser against a stand-in server. Not seen on a real server yet: the in-game setup window, the Spawners, Raids, Teams & PvP and Bases pages, Powers, item Edits, Progression, the server stats and the combat tally, and the panel itself did not run on Windows this time. Back up [b]kiln/data/kilnwarden/[/b] with your save, and tell us what you find on [url=https://discord.gg/7pjr8SMTfU][color=#F9C74F]Discord[/color][/url] (#bug-reports), in the Bugs tab here, or on [url=https://github.com/frostdev-ops/kilnwarden/issues][color=#F9C74F]GitHub[/color][/url], with [b]kiln/logs/kiln.log[/b].[/color][/size][/quote][line]
 [size=5][b][color=#FF6A1A]What you get[/color][/b][/size]
 [list]
 [*][size=3][color=#D4D4D8][b]The Kiln Launcher's admin pages, in any browser:[/b] players, the live map, zones, items, spawning, world and weather, combat, creatures, content, game data, saves and backups, configs, permissions and crash reports.[/color][/size][/*]
@@ -62,7 +64,7 @@
 [line]
 [size=5][b][color=#FF6A1A]Installation[/color][/b][/size]
 [list=1]
-[*][size=3][color=#D4D4D8]Your server needs [url=https://www.nexusmods.com/enshrouded/mods/301][color=#F9C74F]Kiln[/color][/url] [b]0.2.0-dev.31.31 or later[/b] with its admin part (installed by default on a server).[/color][/size][/*]
+[*][size=3][color=#D4D4D8]Your server needs [url=https://www.nexusmods.com/enshrouded/mods/301][color=#F9C74F]Kiln[/color][/url] [b]0.2.0-dev.31.33 or later[/b] with its admin part (installed by default on a server).[/color][/size][/*]
 [*][size=3][color=#D4D4D8]Stop the server and unzip the file from the Files tab into its [b]kiln/mods/[/b] folder, so that [b]kiln/mods/kilnwarden/kiln.mod.json[/b] exists.[/color][/size][/*]
 [*][size=3][color=#D4D4D8]Start the server. [b]kiln/logs/kiln.log[/b] shows the panel's address ([b]https://127.0.0.1:15737/[/b] with the default ports: the query port + 100) and a one-time [b]setup link[/b].[/color][/size][/*]
 [*][size=3][color=#D4D4D8]On the server's machine, open the setup link and create your owner account. The first certificate is self-signed: check that the fingerprint your browser shows is the one in kiln.log.[/color][/size][/*]

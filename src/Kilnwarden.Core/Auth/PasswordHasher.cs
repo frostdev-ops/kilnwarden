@@ -48,9 +48,15 @@ public sealed class PasswordHasher : IDisposable
     public int Iterations { get; }
 
     /// <summary>A new hash of <paramref name="password"/>. Throws <see cref="HttpError"/> 503 when every slot stays busy.</summary>
-    public async Task<string> HashAsync(string password, CancellationToken ct)
+    public Task<string> HashAsync(string password, CancellationToken ct) => HashCopyAsync(Bytes(password), ct);
+
+    /// <summary>A new hash of a password given as UTF-8 bytes (0.2.0: the game window's masked fields, which never become
+    /// strings). The bytes are copied into a buffer of the hasher's own that is cleared after use; the caller clears its own.
+    /// Throws <see cref="HttpError"/> 400 for more than <see cref="MaxPasswordBytes"/> bytes, 503 when every slot stays busy.</summary>
+    public Task<string> HashAsync(ReadOnlySpan<byte> passwordUtf8, CancellationToken ct) => HashCopyAsync(Bytes(passwordUtf8), ct);
+
+    private async Task<string> HashCopyAsync(byte[] pw, CancellationToken ct)
     {
-        var pw = Bytes(password);
         var salt = RandomNumberGenerator.GetBytes(SaltBytes);
         var hash = await RunAsync(() => Pbkdf2.Derive(pw, salt, Iterations, HashBytes), pw, ct).ConfigureAwait(false);
         return Format(Iterations, salt, hash);
@@ -59,13 +65,19 @@ public sealed class PasswordHasher : IDisposable
     /// <summary>Whether <paramref name="password"/> matches <paramref name="stored"/> (constant-time compare). With
     /// <paramref name="stored"/> null or unreadable it is checked against a dummy hash at the same cost and is false.
     /// <c>Rehash</c>: it matched with fewer iterations than now.</summary>
-    public async Task<(bool Ok, bool Rehash)> VerifyAsync(string password, string? stored, CancellationToken ct)
+    public Task<(bool Ok, bool Rehash)> VerifyAsync(string password, string? stored, CancellationToken ct) => VerifyCopyAsync(Bytes(password), stored, ct);
+
+    /// <summary><see cref="VerifyAsync(string, string?, CancellationToken)"/> for a password given as UTF-8 bytes (0.2.0:
+    /// the game window), copied into a buffer of the hasher's own that is cleared after use.</summary>
+    public Task<(bool Ok, bool Rehash)> VerifyAsync(ReadOnlySpan<byte> passwordUtf8, string? stored, CancellationToken ct) =>
+        VerifyCopyAsync(Bytes(passwordUtf8), stored, ct);
+
+    private async Task<(bool Ok, bool Rehash)> VerifyCopyAsync(byte[] pw, string? stored, CancellationToken ct)
     {
         var real = stored is not null && TryParse(stored, out _, out _, out _);
         TryParse(real ? stored! : _dummy, out var iterations, out var salt, out var expected);
         // an attacker-written accounts.json could ask for a billion iterations: never more than 10x the current count
         if (iterations > Iterations * 10) (real, iterations) = (false, Iterations);
-        var pw = Bytes(password);
         var got = await RunAsync(() => Pbkdf2.Derive(pw, salt, iterations, expected.Length), pw, ct).ConfigureAwait(false);
         var ok = CryptographicOperations.FixedTimeEquals(got, expected) && real;
         return (ok, ok && iterations < Iterations);
@@ -107,6 +119,14 @@ public sealed class PasswordHasher : IDisposable
             CryptographicOperations.ZeroMemory(b);
             throw new HttpError(400, $"a password is at most {MaxPasswordBytes} bytes");
         }
+        return b;
+    }
+
+    private static byte[] Bytes(ReadOnlySpan<byte> utf8)
+    {
+        if (utf8.Length > MaxPasswordBytes) throw new HttpError(400, $"a password is at most {MaxPasswordBytes} bytes");
+        var b = GC.AllocateArray<byte>(utf8.Length, pinned: true);
+        utf8.CopyTo(b);
         return b;
     }
 

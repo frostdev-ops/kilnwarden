@@ -54,3 +54,19 @@ test('legacy Console page identity is preserved but displayed as Commands', () =
   expect(n.path).toBe('/commands');
   expect(n.title).toBe('Commands');
 });
+
+describe("the admin deck-out's pages (0.2.0)", () => {
+  test("Spawners, Raids, Teams and Bases are admin pages in the server group, in the server's order", () => {
+    const nav = buildNav([
+      mod("spawners", [["spawners", "spawners"], ["raids", "raids"]]),
+      mod("teams", [["teams", "teams"]]),
+      mod("bases", [["bases", "bases"]]),
+      mod("players", [["players", "players"], ["map", "map"]]),
+      mod("combat", [["combat", "combat"]]),
+    ]);
+    expect(nav.map((n) => [n.path, n.group])).toEqual([
+      ["/servers/this/admin/players", "server"], ["/servers/this/admin/map", "server"], ["/servers/this/admin/teams", "server"], ["/servers/this/admin/bases", "server"],
+      ["/servers/this/admin/combat", "server"], ["/servers/this/admin/spawners", "server"], ["/servers/this/admin/raids", "server"],
+    ]);
+  });
+});

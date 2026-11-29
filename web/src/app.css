@@ -397,3 +397,10 @@ textarea.k-input.wa-textarea { height: auto; min-height: 0; padding: 8px 10px; l
   .wa-preview-grid { grid-template-columns: minmax(0, 1fr); }
   .wa-preview { height: 104px; }
 }
+
+/* ------------------------------------------------------------------ server stats card (0.2.0) */
+.wa-stat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 16px 22px; }
+.wa-stat { min-width: 0; }
+.wa-stat .ka-stat-v { font-size: 24px; }
+/* the stats card is wide: it takes the overview's whole row (and its place in the layout editor's preview) */
+.wa-dash-item[data-card="panel/stats"], .wa-dash > [data-sort-key="panel/stats"] { grid-column: 1 / -1; }

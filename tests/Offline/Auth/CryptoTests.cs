@@ -39,23 +39,33 @@ public class PasswordHasherTests
     {
         using var h = new PasswordHasher(100_000, 1, null, null, allowWeak: true);
         var s = await h.HashAsync("x", CancellationToken.None);
-        // the fastest of several runs each: other tests share the CPU, the minimum is what the work itself costs
-        async Task<double> Fastest(string? stored)
+        Func<Task<(bool Ok, bool Rehash)>>[] kinds =
+        [
+            () => h.VerifyAsync("guess", s, CancellationToken.None),                      // a real account
+            () => h.VerifyAsync("guess", null, CancellationToken.None),                   // an unknown one
+            () => h.VerifyAsync("guess", "pbkdf2-sha256$x$y$z", CancellationToken.None),  // an unreadable hash
+            () => h.VerifyAsync("guess"u8, null, CancellationToken.None),                 // the game window's byte path (0.2.0)
+        ];
+        async Task<double> Time(Func<Task<(bool Ok, bool Rehash)>> verify)
         {
-            var best = double.MaxValue;
-            for (var i = 0; i < 7; i++)
-            {
-                var sw = Stopwatch.StartNew();
-                Assert.False((await h.VerifyAsync("guess", stored, CancellationToken.None)).Ok);
-                best = Math.Min(best, sw.Elapsed.TotalMilliseconds);
-            }
-            return best;
+            var sw = Stopwatch.StartNew();
+            Assert.False((await verify()).Ok);
+            return sw.Elapsed.TotalMilliseconds;
         }
-        var real = await Fastest(s);
-        var unknown = await Fastest(null);
-        var unreadable = await Fastest("pbkdf2-sha256$x$y$z");
-        Assert.InRange(unknown / real, 0.6, 1.6);
-        Assert.InRange(unreadable / real, 0.6, 1.6);
+        foreach (var k in kinds) await Time(k);  // warm-up: each path's JIT and first allocations
+        // Other tests share the CPU: a block of runs of one kind can land in a busy moment that the other kind's block
+        // missed. So each round times every kind back to back (a busy moment hits them alike) and the median of the rounds'
+        // ratios drops the rounds a burst of load split. A check that skipped the work would sit far below 0.6 every round.
+        var ratios = new List<double>[kinds.Length - 1];
+        for (var k = 0; k < ratios.Length; k++) ratios[k] = [];
+        for (var round = 0; round < 9; round++)
+        {
+            var real = await Time(kinds[0]);
+            for (var k = 1; k < kinds.Length; k++) ratios[k - 1].Add(await Time(kinds[k]) / real);
+        }
+        static double Median(List<double> xs) => xs.Order().ElementAt(xs.Count / 2);
+        foreach (var (r, name) in ratios.Zip(["unknown", "unreadable", "unknown (bytes)"]))
+            Assert.True(Median(r) is >= 0.6 and <= 1.6, $"{name}: median ratio {Median(r):F2} of [{string.Join(", ", r.Select(x => x.ToString("F2")))}]");
     }
 
     [Fact]

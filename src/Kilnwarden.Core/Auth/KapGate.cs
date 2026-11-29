@@ -13,7 +13,7 @@ public readonly record struct KapDecision(bool Allowed, string Code, string Mess
 }
 
 /// <summary>The server-side check of every KAP op and topic a web user asks for (DESIGN §3: "the gate checks every KAP
-/// op"): the op must be one the web may use at all (<see cref="KapPolicy.Rule"/>), its module must be on, the user must
+/// op"): the op must be one the web may use at all (<see cref="KapPolicy.Rule(string, JsonObject?)"/>), its module must be on, the user must
 /// have its permission; command ops need a command level, and a line run as another player needs
 /// <see cref="KapPolicy.RunAs"/>.</summary>
 public static class KapGate
@@ -21,7 +21,7 @@ public static class KapGate
     public static KapDecision CheckOp(WebPrincipal p, string op, JsonObject? args, ModuleRegistry registry, DateTimeOffset? now = null, bool requireRecent = true)
     {
         if (p.Restriction != Restriction.None) return KapDecision.Deny("forbidden", "finish your account setup first");
-        if (KapPolicy.Rule(op) is not { } rule) return KapDecision.Deny("forbidden", $"{op} is not available in the web panel");
+        if (KapPolicy.Rule(op, args) is not { } rule) return KapDecision.Deny("forbidden", $"{op} is not available in the web panel");
         if (!registry.IsEnabled(rule.Module)) return KapDecision.Deny("forbidden", $"the {rule.Module} module is switched off", rule);
         if (rule.Permission is { } perm && !p.Has(perm)) return KapDecision.Deny("forbidden", $"needs permission {perm}", rule);
         if (requireRecent && (rule.Sensitive || op == "command_run" && p.CommandLevel == CommandLevel.Console) &&
@@ -41,6 +41,11 @@ public static class KapGate
         if (!KapOps.IsOpName(topic)) return KapDecision.Deny("unknown_topic", "no such topic");
         if (!KapPolicy.TopicPermission.TryGetValue(topic, out var perm)) return KapDecision.Deny("unknown_topic", "no such topic");
         if (!registry.IsEnabled("server")) return KapDecision.Deny("forbidden", "the server module is switched off");
+        // a topic belongs to the module of its permission, as an op does ("spawners.spawners_list": the Spawners and raids
+        // module): switched off, its live topic is refused too
+        var dot = perm.IndexOf('.');
+        var module = dot > 0 ? perm[..dot] : "server";
+        if (!registry.IsEnabled(module)) return KapDecision.Deny("forbidden", $"the {module} module is switched off");
         return p.Has(perm) ? new KapDecision(true, "", "", null) : KapDecision.Deny("forbidden", $"needs permission {perm}");
     }
 

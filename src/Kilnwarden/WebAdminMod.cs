@@ -13,6 +13,10 @@ public sealed class WebAdminMod : Mod
     private GameThreadQueue? _game;
     private LegacyNotice? _notice;
     private ConsoleFolder? _consoleFiles;
+#if KILN_SERVER_UI
+    // 0.2.0: the in-game window (Kiln menu > Server > Kilnwarden; GameWindow/GameWindowHost.cs)
+    private GameWindowHost.GameWindowHost? _gameWindow;
+#endif
 #if LAB
     private Lab.LabProbe? _lab;
     private PacingHandler? _pacing;
@@ -80,6 +84,9 @@ public sealed class WebAdminMod : Mod
 #endif
         _host = new WebAdminHost(env, components);
         _host.Start();
+#if KILN_SERVER_UI
+        _gameWindow = GameWindowHost.GameWindowHost.Start(() => Volatile.Read(ref _host), Log, Context.Scheduler);
+#endif
         Log.Info($"{Product.Name} {Context.Info.Version}: starting in the background (OnLoad {sw.Elapsed.TotalMilliseconds:F1} ms)");
     }
 
@@ -105,7 +112,8 @@ public sealed class WebAdminMod : Mod
     {
         if (what.Equals("hosted", StringComparison.OrdinalIgnoreCase)) return Setup.SetupTexts.HostedConsoleOnly;
         if (InGame(c.Source))
-            return what.Length > 0 ? Setup.SetupTexts.GameUsage : ConsoleCommands.GameSetup(Volatile.Read(ref _host), new GameCaller(c.Source.Name, c.Source.SteamId));
+            return what.Length > 0 ? Setup.SetupTexts.GameUsage
+                : ConsoleCommands.GameSetup(Volatile.Read(ref _host), new GameCaller(c.Source.Name, c.Source.SteamId), WindowShows(c.Source));
         return ConsoleCommands.Setup(_host, what, name);
     }
 
@@ -115,6 +123,17 @@ public sealed class WebAdminMod : Mod
         Permission = CommandPermission.Console)]
     private string SetupHostedCommand(CommandContext c, string name = "") =>
         InGame(c.Source) ? Setup.SetupTexts.HostedConsoleOnly : ConsoleCommands.Setup(_host, "hosted", name);
+
+    /// <summary>0.2.0: the player's game shows Kilnwarden's window to them (Kiln 0.2.0-dev.31.33 or later on their game,
+    /// and they may use it now): the chat answer then starts by pointing there.</summary>
+    private bool WindowShows(CommandSource s)
+    {
+#if KILN_SERVER_UI
+        return _gameWindow?.Shows(s.Player, s.Name, s.SteamId) == true;
+#else
+        return false;
+#endif
+    }
 
     /// <summary>A player typing in the game (the console of a game that hosts its own world acts as its player but has
     /// the console's rights).</summary>
@@ -149,6 +168,10 @@ public sealed class WebAdminMod : Mod
         Context.Tick.Post -= OnLabPost;
         _pacing?.Dispose();
         _pacing = null;
+#endif
+#if KILN_SERVER_UI
+        _gameWindow?.Dispose();
+        _gameWindow = null;
 #endif
         var summary = _host?.Stop() ?? "never started";
         _host = null;

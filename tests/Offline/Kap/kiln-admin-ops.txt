@@ -3,6 +3,9 @@
 # 0.1.5: backup_delete, supervisor_get, supervisor_set (Kiln 0.2.0-dev.31.31, Kiln.Admin Ops.Saves.cs / Ops.Supervisor.cs).
 # 0.1.5: update_remove (Kiln 0.2.0-dev.31.31, Kiln.Admin Ops.Updates.cs: a mod folder's removal at the next start).
 # 0.1.8: altars_list (Kiln 0.2.0-dev.31.32, Kiln.Admin Ops.Altars.cs: the placed Flame Altars for the map).
+# 0.2.0: server_stats (Ops.Stats.cs) and combat_tally (Ops.Tally.cs), Kiln 0.2.0-dev.31.33.
+# 0.2.0: lane B3's places_*, spawners_*, groups_*, raids_*, raid_launch, raid_stop; lane B4's teams_*, pvp_*, bases_*, objects_*,
+# chest_label; lane B5's powers_*, item_edit_fields, item_edits_*, progression_rules_* (Kiln 0.2.0-dev.31.33).
 admin_info
 altars_list
 arsenal_get
@@ -13,6 +16,8 @@ backup_create
 backup_delete
 backup_list
 backup_restore
+bases_list
+bases_set
 broadcast
 build_bases
 build_capture
@@ -30,6 +35,8 @@ build_schematics
 build_shape
 build_status
 build_undo
+chest_label
+combat_tally
 command_complete
 command_run
 commands
@@ -81,9 +88,16 @@ give_item
 give_skill_points
 give_xp
 god
+groups_list
+groups_remove
+groups_set
 heal
 health
 inventory
+item_edit_fields
+item_edits_list
+item_edits_remove
+item_edits_set
 item_search
 kill
 knowledge_get
@@ -111,6 +125,9 @@ mods
 native_status
 network_reload
 network_status
+objects_list
+objects_protect
+objects_remove
 permissions_check
 permissions_get
 permissions_group
@@ -120,13 +137,27 @@ permissions_player_group
 permissions_player_node
 permissions_reload
 ping
+places_list
+places_remove
+places_set
 players
 players_progression
 players_progression_get
 players_progression_set
+powers_get
+powers_set
+progression_rules_get
+progression_rules_set
 progression_status
+pvp_get
+pvp_set
 quest_state
 quests_list
+raid_launch
+raid_stop
+raids_list
+raids_remove
+raids_set
 repl_capture
 repl_component
 repl_stats
@@ -139,6 +170,7 @@ sequence_reset
 sequence_set
 server_restart
 server_restart_cancel
+server_stats
 settings_get
 settings_save
 settings_set
@@ -149,10 +181,18 @@ skill_tree
 skill_unlock
 spawn
 spawn_item
+spawners_list
+spawners_remove
+spawners_reset
+spawners_set
 status
 supervisor_get
 supervisor_set
 sync_status
+teams_list
+teams_member
+teams_remove
+teams_set
 teleport
 teleport_to_player
 tell

@@ -168,6 +168,99 @@ public class DefensivePolicyTests
         Assert.True(KapGate.CheckOp(moderator, "build_bases", null, f.Registry).Allowed);
     }
 
+    /// <summary>(0.2.0, Kiln 0.2.0-dev.31.33) The combat tally and the server stats are Kilnwarden's deck-out: a moderator
+    /// reads them (and the tally's live topic), a reset of the tally is an admin's, and a call that names `reset` in any
+    /// form but a plain false is judged as a reset (Kiln.Admin resets only on true; the gate never judges it milder).</summary>
+    [Fact]
+    public void The_combat_tally_and_server_stats_are_a_moderators_read_and_a_reset_is_an_admins()
+    {
+        using var f = new Fixture();
+        var viewer = f.PrincipalAs("viewer");
+        var moderator = f.PrincipalAs("moderator");
+        var admin = f.PrincipalAs("admin");
+        foreach (var op in new[] { "combat_tally", "server_stats" })
+        {
+            Assert.False(KapGate.CheckOp(viewer, op, null, f.Registry).Allowed);
+            Assert.True(KapGate.CheckOp(moderator, op, null, f.Registry).Allowed);
+        }
+        Assert.False(KapGate.CheckTopic(viewer, "tally", f.Registry).Allowed);
+        Assert.True(KapGate.CheckTopic(moderator, "tally", f.Registry).Allowed);
+
+        Assert.True(KapGate.CheckOp(moderator, "combat_tally", new JsonObject { ["reset"] = false }, f.Registry).Allowed);
+        var asked = KapGate.CheckOp(moderator, "combat_tally", new JsonObject { ["reset"] = true }, f.Registry);
+        Assert.False(asked.Allowed);
+        Assert.Contains("combat.combat_tally_reset", asked.Message);
+        foreach (var odd in new JsonNode?[] { JsonValue.Create("true"), JsonValue.Create(1), null, new JsonObject() })
+            Assert.False(KapGate.CheckOp(moderator, "combat_tally", new JsonObject { ["reset"] = odd }, f.Registry).Allowed);
+        var ok = KapGate.CheckOp(admin, "combat_tally", new JsonObject { ["reset"] = true }, f.Registry);
+        Assert.True(ok.Allowed);
+        Assert.True(ok.Rule!.Write, "a reset is audited");
+        Assert.False(KapGate.CheckOp(admin, "combat_tally", null, f.Registry).Rule!.Write, "a read is not");
+        // the reset has no op name of its own: the permission is a rule on the same op, so a browser cannot call it
+        Assert.False(KapGate.CheckOp(admin, "combat_tally_reset", null, f.Registry).Allowed);
+    }
+
+    /// <summary>(0.2.0) A topic belongs to the module of its permission, as an op does: with the Spawners and raids module or the
+    /// Combat module switched off, their live topics are refused too (and the Kiln Admin's server topics still need "server").</summary>
+    [Fact]
+    public void A_switched_off_module_refuses_its_topics_too()
+    {
+        using var f = new Fixture();
+        var moderator = f.PrincipalAs("moderator");
+        foreach (var topic in new[] { "spawners", "raids", "tally", "state", "metrics" })
+            Assert.True(KapGate.CheckTopic(moderator, topic, f.Registry).Allowed, topic + " with every module on");
+        f.Registry.SetEnabled("spawners", false);
+        f.Registry.SetEnabled("combat", false);
+        foreach (var topic in new[] { "spawners", "raids", "tally" })
+        {
+            var d = KapGate.CheckTopic(moderator, topic, f.Registry);
+            Assert.False(d.Allowed, topic + " with its module off");
+            Assert.Equal("forbidden", d.Code);
+        }
+        Assert.False(KapGate.CheckOp(moderator, "spawners_list", null, f.Registry).Allowed);
+        foreach (var topic in new[] { "state", "metrics" })
+            Assert.True(KapGate.CheckTopic(moderator, topic, f.Registry).Allowed, topic + " is the server module's");
+        f.Registry.SetEnabled("spawners", true);
+        Assert.True(KapGate.CheckTopic(moderator, "spawners", f.Registry).Allowed);
+        Assert.False(KapGate.CheckTopic(moderator, "tally", f.Registry).Allowed);
+    }
+
+    /// <summary>(0.2.0) The deck-out's other lanes through the gate: a viewer reaches none of their lists, a moderator reads them
+    /// (and the spawner and raid topics), an admin changes them, and the sensitive ones (PvP, protection, item edits,
+    /// progression rules) ask for a recent proof first.</summary>
+    [Fact]
+    public void The_deck_outs_lists_are_moderators_changes_are_admins_and_the_sensitive_ones_ask_again()
+    {
+        using var f = new Fixture();
+        var viewer = f.PrincipalAs("viewer");
+        var moderator = f.PrincipalAs("moderator");
+        var admin = f.PrincipalAs("admin");
+        foreach (var op in new[] { "places_list", "spawners_list", "groups_list", "raids_list", "teams_list", "pvp_get", "bases_list", "objects_list", "powers_get", "item_edit_fields", "item_edits_list", "progression_rules_get" })
+        {
+            Assert.False(KapGate.CheckOp(viewer, op, null, f.Registry).Allowed, op + " for a viewer");
+            Assert.True(KapGate.CheckOp(moderator, op, null, f.Registry).Allowed, op + " for a moderator");
+        }
+        foreach (var op in new[] { "places_set", "spawners_set", "raid_launch", "teams_set", "teams_member", "chest_label", "powers_set", "item_edits_remove", "creature_spawn" })
+        {
+            Assert.False(KapGate.CheckOp(moderator, op, null, f.Registry).Allowed, op + " for a moderator");
+            Assert.True(KapGate.CheckOp(admin, op, null, f.Registry).Allowed, op + " for an admin");
+        }
+        foreach (var topic in new[] { "spawners", "raids", "tally" })
+        {
+            Assert.False(KapGate.CheckTopic(viewer, topic, f.Registry).Allowed, topic + " for a viewer");
+            Assert.True(KapGate.CheckTopic(moderator, topic, f.Registry).Allowed, topic + " for a moderator");
+        }
+        // sensitive: refused until the session has a recent proof (requireRecent: the live check), allowed once it has not been asked for
+        foreach (var op in new[] { "pvp_set", "bases_set", "objects_protect", "objects_remove", "item_edits_set", "progression_rules_set" })
+        {
+            Assert.False(KapGate.CheckOp(moderator, op, null, f.Registry).Allowed, op + " for a moderator");
+            Assert.True(KapPolicy.Rule(op)!.Sensitive, op);
+            Assert.True(KapGate.CheckOp(admin, op, null, f.Registry, requireRecent: false).Allowed, op + " for an admin (no proof asked here)");
+        }
+        // the lists a session shows: the moderator's ready.ops has the lists and not the changes
+        Assert.False(KapGate.CheckOp(moderator, "teams_member", new JsonObject { ["team"] = "t", ["steamId"] = "1", ["action"] = "add" }, f.Registry).Allowed);
+    }
+
     [Fact]
     public async Task Reauth_contract_and_session_scope()
     {

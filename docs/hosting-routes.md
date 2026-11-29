@@ -7,6 +7,7 @@ log is `kiln/logs/kiln.log`.
 
 | Your server | Route | What you need |
 |---|---|---|
+| Any, with Kiln 0.2.0-dev.31.33 or later on your own game too (Kilnwarden 0.2.0) | **In the game**: Kiln menu > Server > Kilnwarden (section 0), then any route below | the server's admin rights in the game |
 | Rented game server: FTP and a web console, no SSH, maybe no extra port | **Hosted access**: `https://<name>.kiln.nexus` through frostdev.io's relay. Or **direct HTTPS** on one extra port from your host | file access (FTP/SFTP), outbound HTTPS (TCP 443) from the server, a Discord account in the Kiln Discord to claim the name; or one more TCP port |
 | VPS or cloud VM, or a home server with a public IP | **Your own address** (direct HTTPS on an open port), or **the Kiln Launcher over SSH**, or hosted access | an open TCP port and a name with a real certificate; or SSH; or as above |
 | Docker, Pterodactyl | **A published port**, or **hosted access** | one more TCP port (allocation), `bind` 0.0.0.0 inside the container; or outbound TCP 443 |
@@ -24,6 +25,28 @@ certificate for `<name>.kiln.nexus`, whose key never leaves the server.
 
 **The Kiln Launcher's "Open web panel"** (sections 2A and 2C) needs Kiln 0.2.0-dev.31.14 or newer: earlier launchers
 look for the mod's old name. With an older launcher, use the setup link from `kiln.log` and an SSH tunnel.
+
+## 0. In the game, with Kiln on your PC (Kilnwarden 0.2.0)
+
+With Kiln 0.2.0-dev.31.33 or later on the server and on your own game, you set the panel up from inside the game, on any
+kind of server, with no browser and no file access:
+
+1. Join your server as a player with its admin rights (the user group with kick and ban, or a `permissions.json` grant).
+2. Open the Kiln menu (Insert, or the pause menu's Mods), go to **Server**, pick **Kilnwarden**.
+3. For hosted access, type a panel name (3 to 40 of a-z 0-9 -) and press **Set up hosted access**: the window shows a
+   claim link for `<name>.kiln.nexus` that works once, for 15 minutes. **Open in browser** asks you first and shows the
+   site's name; sign in with your Discord account in the Kiln Discord. The checklist above it shows connected, claimed,
+   secure and ready as they happen. Without hosted access the panel already listens on the server's own computer.
+4. Type a name and a password twice, keep **Link this account to my Steam account** on, and press **Create the owner
+   account**. The first admin to finish becomes the owner. Then sign in at `https://<name>.kiln.nexus/` once the
+   checklist is all done, and turn on two-factor sign-in in My account.
+5. Later, as the owner (or an account with the right to manage accounts, linked to your Steam account), the same window
+   lists the accounts and adds one: name, password, a role, and your own password as proof.
+
+Never type your Steam, Discord or game password in a server's window: Kiln shows that line on every page that asks for
+a password. The window's password fields are sealed to the server on the wire, never logged, and cleared from your game
+right after you press the button. To turn the window off, set `"gameSetup": false` in `kiln/data/kilnwarden/settings.json`.
+An older Kiln on your game, or none, still has `/kilnwarden setup` and the console routes below.
 
 ## 1. A rented game server (FTP and the host's web console): hosted access
 
@@ -336,6 +359,7 @@ Direct IPv6 (`bind` `::` and a firewall rule) works too, but then IPv4-only visi
 | The console folder over FTP (`kilnwarden setup`, `kilnwarden status`) | `tests/Offline/Mod/ModLoadTests.cs` (Kiln's test harness) |
 | `.txt` console files (0.1.5): the same answer as a `.cmd` file, uploads in progress, other lines, encodings, limits | `tests/Offline/Hosting/ConsoleFolderTests.cs`; `tests/Offline/Mod/ModLoadTests.cs` (the real mod in Kiln's test harness) |
 | `/kilnwarden setup` in the game (0.1.5): admins only, the answer to that player alone, one use, 15 minutes, the limits, no link in any log | `tests/Offline/Setup/GameSetupTests.cs`; `tests/Offline/Mod/ModLoadTests.cs` (Kiln's permission check and chat) |
+| The game window (0.2.0, section 0): admins only before the owner, then linked account managers only; the owner made once under racing admins; delegation; the limits and lockouts; no secret or link in any log | `tests/Offline/Setup/GameWindowTests.cs`; the fuzz target `game-window-submit` (`tests/Offline/Fuzz/GameWindowFuzzTests.cs`); Kiln's own server-window tests (Kiln.Blocks.Tests ServerUi*, the server-ui-test lab) |
 | remoteSetup, setup links, relay errors | `tests/Offline/Hosting/RemoteSetupTests.cs` |
 | Claim links (Settings, `kilnwarden claim`) | `tests/Offline/Relay/ClaimLinkTests.cs`; the web tour (`web/e2e/tour.spec.ts`) |
 | The claim through Discord, then the panel through the relay | our end-to-end tests (the real mod, the claim pages, a fake Discord) |

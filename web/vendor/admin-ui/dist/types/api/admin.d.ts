@@ -90,13 +90,31 @@ export interface KapRestart {
     code: number | null;
 }
 /** Topics Kiln.Admin offers (ready.topics lists the server's). "metrics": AdminMetrics every 2 s (since 30.9). */
-export type AdminTopic = "state" | "log" | "metrics";
+export type AdminTopic = "state" | "log" | "metrics" | "tally";
 export interface AdminPos {
     x: number;
     y: number;
     z: number;
 }
-/** A player in the world (Ops.Players.cs PlayerList): name/steamId/admin/permissions, pos, health, god. */
+/** What a server user group can give, by name (Ops.Players.cs RightNames; the game gives ReceiveExp to every group, so it is not listed). */
+export type AdminRight = "kickBan" | "accessInventories" | "editBase" | "editWorld" | "extendBase";
+/** The team a player is in (Kiln.Admin's teams; only on a server whose Kiln.Admin has them). */
+export interface AdminPlayerTeam {
+    id: string;
+    name: string;
+    color?: string;
+    leader?: boolean;
+}
+/** The admin powers switched on for a player (only the switches that are on; they end when the player leaves). */
+export interface AdminPlayerPowers {
+    god?: boolean;
+    stamina?: boolean;
+    mana?: boolean;
+    noFall?: boolean;
+    aura?: boolean;
+}
+/** A player in the world (Ops.Players.cs PlayerList): name/steamId/admin/permissions, pos, health, god. Since
+ *  0.2.0-dev.31.33 also userGroupId, rights, team and powers (Kilnwarden shows them; the launcher does not). */
 export interface AdminPlayer {
     entity: number;
     name: string;
@@ -107,6 +125,12 @@ export interface AdminPlayer {
     health?: number;
     healthMax?: number;
     god?: boolean;
+    /** the player's server user group (its id), when the game's player records are read */
+    userGroupId?: number;
+    /** the rights that group gives, by name; absent when they are unknown */
+    rights?: AdminRight[];
+    team?: AdminPlayerTeam;
+    powers?: AdminPlayerPowers;
     [key: string]: unknown;
 }
 /** A player death from kiln.combat (state.combatDeaths): victim, killer, origin, where, unix seconds. */
@@ -145,7 +169,7 @@ export interface AdminState {
     [key: string]: unknown;
 }
 /** Ops every page can rely on (Ops*.cs); check others with useHasOp. */
-export type KnownOp = "ping" | "status" | "players" | "enemies" | "teleport" | "teleport_to_player" | "inventory" | "give_item" | "item_search" | "spawn" | "spawn_item" | "despawn_spawned" | "settings_get" | "settings_set" | "settings_save" | "broadcast" | "tell" | "command" | "command_run" | "commands" | "time_get" | "time_set" | "weather_reset" | "health" | "heal" | "god" | "kill" | "damage" | "save_now" | "save_status" | "backup_list" | "backup_create" | "backup_restore" | "backup_cancel_restore" | "gameplay_status" | "zones_list" | "zones_add" | "zones_remove" | "altars_list" | "content_status" | "content_get" | "content_set" | "content_reset" | "content_fields" | "content_search" | "content_entry" | "content_recipe" | "content_definitions" | "content_report" | "content_dump" | "content_reload" | "sync_status" | "config_list" | "config_get" | "config_set" | "config_reload" | "permissions_get" | "permissions_check" | "permissions_player_node" | "permissions_player_group" | "permissions_group" | "permissions_group_remove" | "permissions_map_user_group" | "permissions_reload" | "commands_describe" | "command_complete" | "events_stats" | "mods" | "mod_load" | "mod_reload" | "mod_unload" | "mod_test" | "crash_reports" | "admin_info" | "network_status" | "network_reload" | "native_status" | "log_tail" | "admin_token_rotate" | "server_restart" | "server_restart_cancel" | "login_mint" | "login_redeem" | "update_list" | "update_stage" | "update_cancel" | "update_rollback";
+export type KnownOp = "ping" | "status" | "players" | "enemies" | "teleport" | "teleport_to_player" | "inventory" | "give_item" | "item_search" | "spawn" | "spawn_item" | "despawn_spawned" | "settings_get" | "settings_set" | "settings_save" | "broadcast" | "tell" | "command" | "command_run" | "commands" | "time_get" | "time_set" | "weather_reset" | "health" | "heal" | "god" | "kill" | "damage" | "save_now" | "save_status" | "backup_list" | "backup_create" | "backup_restore" | "backup_cancel_restore" | "gameplay_status" | "zones_list" | "zones_add" | "zones_remove" | "altars_list" | "content_status" | "content_get" | "content_set" | "content_reset" | "content_fields" | "content_search" | "content_entry" | "content_recipe" | "content_definitions" | "content_report" | "content_dump" | "content_reload" | "sync_status" | "config_list" | "config_get" | "config_set" | "config_reload" | "permissions_get" | "permissions_check" | "permissions_player_node" | "permissions_player_group" | "permissions_group" | "permissions_group_remove" | "permissions_map_user_group" | "permissions_reload" | "commands_describe" | "command_complete" | "events_stats" | "mods" | "mod_load" | "mod_reload" | "mod_unload" | "mod_test" | "crash_reports" | "server_stats" | "combat_tally" | "admin_info" | "network_status" | "network_reload" | "native_status" | "log_tail" | "admin_token_rotate" | "server_restart" | "server_restart_cancel" | "login_mint" | "login_redeem" | "update_list" | "update_stage" | "update_cancel" | "update_rollback";
 /** What the launcher may ask its backend for (Rust `Transport`): automatic, Kiln.Admin's TCP listener, the file bridge,
  * an SSH tunnel to a remote server. A transport lists the ones it offers in `kinds`. */
 export type AdminTransportKind = "auto" | "tcp" | "file" | "ssh";
@@ -242,9 +266,33 @@ export interface AdminCrashFile {
     created: string;
     size: number;
 }
+/** Which app shows the pages: the Kiln Launcher (the default) or Kilnwarden's web panel. The admin features the owner
+ *  kept for Kilnwarden alone (2026-11-29: the server stats, the combat tally, the session view of players, spawners,
+ *  raids, teams, bases, powers, item edits, progression rules; catalog.ts KILNWARDEN_ONLY_*) are listed and shown only
+ *  for "kilnwarden". */
+export type AdminHostKind = "launcher" | "kilnwarden";
+/** What a host knows of one player's time on the server, from its own log (Kilnwarden: the activity log). */
+export interface AdminPlayerActivity {
+    steamId: string | null;
+    name: string;
+    online: boolean;
+    /** how many joins the log holds */
+    joins: number;
+    /** seconds played within the log's window (<see playedDays/>), this session included */
+    playedSeconds: number;
+    /** the length of that window in days (Kilnwarden: 30) */
+    playedDays: number;
+    /** seconds in the current session while online, else null */
+    sessionSeconds: number | null;
+    /** ISO 8601 */
+    firstSeen: string | null;
+    lastSeen: string | null;
+}
 /** What the pages need from the app around them, beyond KAP. A launcher action here is never an op: a KAP op of a
  * similar name (server_restart) goes through the transport (kapOps), these through the host. */
 export interface AdminHost {
+    /** Which app this is; absent: the launcher. Gates the Kilnwarden-only features (catalog.ts hostIsKilnwarden). */
+    kind?: AdminHostKind;
     /** Base URL of the local game art (map/..., data/...); undefined: /assets-local/ (catalog.ts assetsRoot). */
     assetsRoot?: () => string | undefined;
     /** A hook: the map art's state, to probe again when the host made it. */
@@ -259,6 +307,10 @@ export interface AdminHost {
     /** A hook: the SteamID64 of the signed-in user's own player, where the host knows it (Kilnwarden: the account's
      *  linked Steam sign-in); the map then offers "Teleport me here" first. Absent or null: every player alike. */
     useSelfSteamId?: () => string | null | undefined;
+    /** A hook (Kilnwarden only): every player the host's log knows, online or not, with session time, last seen, time
+     *  played and joins; the Players page joins them to the live list and lists the offline ones. undefined while
+     *  loading, absent or null where the host has no log or the user may not read it. */
+    usePlayerActivity?: () => AdminPlayerActivity[] | null | undefined;
 }
 /** Sets what the hub talks through and the app around the pages. Sessions of a previous transport are dropped (their
  * timers stopped; nothing is sent to it). The launcher calls this once (./adminTauri.ts); a web page before it renders

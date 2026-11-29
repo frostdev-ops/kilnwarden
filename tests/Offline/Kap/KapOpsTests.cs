@@ -153,6 +153,130 @@ public class KapOpsTests
         Assert.True(capture.Write);
     }
 
+    /// <summary>(0.2.0, Kiln 0.2.0-dev.31.33) The deck-out's first ops: server_stats (the overview's cards, its own "stats"
+    /// module) and combat_tally with its live topic; both are moderator reads, and a reset of the tally is the one call
+    /// whose arguments make it a stricter rule (admin, audited) with a permission of its own.</summary>
+    [Fact]
+    public void Server_stats_and_the_combat_tally_have_their_rows()
+    {
+        var stats = KapPolicy.Rule("server_stats")!;
+        Assert.Equal("stats", stats.Module);
+        Assert.Equal("stats.server_stats", stats.Permission);
+        Assert.Equal(Kilnwarden.Modules.BuiltinRole.Moderator, stats.DefaultRole);
+        Assert.False(stats.Write);
+        Assert.Contains(KapPolicy.Modules, m => m.Id == "stats" && m.Pages.Count == 0);
+
+        var read = KapPolicy.Rule("combat_tally", new JsonObject())!;
+        Assert.Equal("combat", read.Module);
+        Assert.Equal("combat.combat_tally", read.Permission);
+        Assert.Equal(Kilnwarden.Modules.BuiltinRole.Moderator, read.DefaultRole);
+        Assert.False(read.Write);
+        Assert.Same(read, KapPolicy.Rule("combat_tally"));
+        Assert.Same(read, KapPolicy.Rule("combat_tally", new JsonObject { ["reset"] = false }));
+
+        var reset = KapPolicy.Rule("combat_tally", new JsonObject { ["reset"] = true })!;
+        Assert.Equal("combat.combat_tally_reset", reset.Permission);
+        Assert.Equal(Kilnwarden.Modules.BuiltinRole.Admin, reset.DefaultRole);
+        Assert.True(reset.Write);
+        Assert.Equal("combat.combat_tally", KapPolicy.TopicPermission["tally"]);
+        Assert.Contains(KapPolicy.PermissionsOf("combat"), p => p.Name == "combat.combat_tally_reset" && p.DefaultRole == Kilnwarden.Modules.BuiltinRole.Admin);
+        Assert.Contains(KapPolicy.PermissionsOf("combat"), p => p.Name == "combat.combat_tally");
+        Assert.Contains(KapPolicy.PermissionsOf("stats"), p => p.Name == "stats.server_stats");
+        Assert.Contains("combat_tally", KapOps.ByOps);
+        // an unknown op stays unknown, with or without arguments
+        Assert.Null(KapPolicy.Rule("brand_new_op", new JsonObject { ["reset"] = true }));
+        Assert.Null(KapPolicy.Rule("command", new JsonObject()));
+    }
+
+    /// <summary>(0.2.0, Kiln 0.2.0-dev.31.33) The admin deck-out's ops of lanes B3 (places, spawners, groups, raids), B4 (teams,
+    /// PvP, bases, protected objects, chest labels) and B5 (powers, item edits, progression rules), mapped as the lanes'
+    /// reviews asked: views are moderators', changes admins', and the ones that turn PvP on or off or raise or lower
+    /// protection, or change item edits or progression rules, are sensitive (asked again). Every row is the op's own:
+    /// nothing is reachable through another.</summary>
+    [Theory]
+    // views: Moderator
+    [InlineData("places_list", "spawners", "Moderator", false, false)]
+    [InlineData("spawners_list", "spawners", "Moderator", false, false)]
+    [InlineData("groups_list", "spawners", "Moderator", false, false)]
+    [InlineData("raids_list", "spawners", "Moderator", false, false)]
+    [InlineData("teams_list", "teams", "Moderator", false, false)]
+    [InlineData("pvp_get", "teams", "Moderator", false, false)]
+    [InlineData("bases_list", "bases", "Moderator", false, false)]
+    [InlineData("objects_list", "bases", "Moderator", false, false)]
+    [InlineData("powers_get", "powers", "Moderator", false, false)]
+    [InlineData("item_edit_fields", "items", "Moderator", false, false)]
+    [InlineData("item_edits_list", "items", "Moderator", false, false)]
+    [InlineData("progression_rules_get", "progression", "Moderator", false, false)]
+    // writes: Admin
+    [InlineData("places_set", "spawners", "Admin", true, false)]
+    [InlineData("places_remove", "spawners", "Admin", true, false)]
+    [InlineData("spawners_set", "spawners", "Admin", true, false)]
+    [InlineData("spawners_remove", "spawners", "Admin", true, false)]
+    [InlineData("spawners_reset", "spawners", "Admin", true, false)]
+    [InlineData("groups_set", "spawners", "Admin", true, false)]
+    [InlineData("groups_remove", "spawners", "Admin", true, false)]
+    [InlineData("raids_set", "spawners", "Admin", true, false)]
+    [InlineData("raids_remove", "spawners", "Admin", true, false)]
+    [InlineData("raid_launch", "spawners", "Admin", true, false)]
+    [InlineData("raid_stop", "spawners", "Admin", true, false)]
+    [InlineData("teams_set", "teams", "Admin", true, false)]
+    [InlineData("teams_remove", "teams", "Admin", true, false)]
+    [InlineData("teams_member", "teams", "Admin", true, false)]
+    [InlineData("chest_label", "bases", "Admin", true, false)]
+    [InlineData("powers_set", "powers", "Admin", true, false)]
+    [InlineData("item_edits_remove", "items", "Admin", true, false)]
+    [InlineData("creature_spawn", "creatures", "Admin", true, false)]
+    // writes: Admin, sensitive
+    [InlineData("pvp_set", "teams", "Admin", true, true)]
+    [InlineData("bases_set", "bases", "Admin", true, true)]
+    [InlineData("objects_protect", "bases", "Admin", true, true)]
+    [InlineData("objects_remove", "bases", "Admin", true, true)]
+    [InlineData("item_edits_set", "items", "Admin", true, true)]
+    [InlineData("progression_rules_set", "progression", "Admin", true, true)]
+    public void The_deck_outs_ops_have_the_rows_the_lane_reviews_asked_for(string op, string module, string role, bool write, bool sensitive)
+    {
+        var r = KapPolicy.Rule(op)!;
+        Assert.Equal(module, r.Module);
+        Assert.Equal($"{module}.{op}", r.Permission);
+        Assert.Equal(Enum.Parse<Kilnwarden.Modules.BuiltinRole>(role), r.DefaultRole);
+        Assert.Equal(write, r.Write);
+        Assert.Equal(sensitive, r.Sensitive);
+    }
+
+    [Fact]
+    public void The_spawner_and_raid_topics_follow_their_lists_and_unknown_topics_stay_closed()
+    {
+        Assert.Equal("spawners.spawners_list", KapPolicy.TopicPermission["spawners"]);
+        Assert.Equal("spawners.raids_list", KapPolicy.TopicPermission["raids"]);
+        Assert.Equal("combat.combat_tally", KapPolicy.TopicPermission["tally"]);
+        Assert.False(KapPolicy.TopicPermission.ContainsKey("bases"));
+        Assert.False(KapPolicy.TopicPermission.ContainsKey("future_topic"));
+        // each topic's permission is one a module declares
+        var declared = KapPolicy.Modules.SelectMany(m => KapPolicy.PermissionsOf(m.Id)).Select(p => p.Name).ToHashSet();
+        foreach (var perm in KapPolicy.TopicPermission.Values) Assert.Contains(perm, declared);
+    }
+
+    [Fact]
+    public void The_deck_outs_pages_are_in_their_modules_with_the_permission_of_their_list()
+    {
+        var pages = KapPolicy.Modules.SelectMany(m => m.Pages.Select(p => (Module: m.Id, p.Id, p.Permission, p.Order))).ToDictionary(p => p.Id);
+        Assert.Equal(("spawners", "spawners.spawners_list"), (pages["spawners"].Module, pages["spawners"].Permission));
+        Assert.Equal(("spawners", "spawners.raids_list"), (pages["raids"].Module, pages["raids"].Permission));
+        Assert.Equal(("teams", "teams.teams_list"), (pages["teams"].Module, pages["teams"].Permission));
+        Assert.Equal(("bases", "bases.bases_list"), (pages["bases"].Module, pages["bases"].Permission));
+        // every page's permission is a declared one, and no two pages share an order
+        var declared = KapPolicy.Modules.SelectMany(m => KapPolicy.PermissionsOf(m.Id)).Select(p => p.Name).ToHashSet();
+        Assert.All(pages.Values, p => Assert.Contains(p.Permission, declared));
+        Assert.Equal(pages.Count, pages.Values.Select(p => p.Order).Distinct().Count());
+    }
+
+    [Fact]
+    public void Ops_the_deck_out_did_not_name_still_fail_closed()
+    {
+        foreach (var op in new[] { "teams_wipe", "bases_delete", "powers_all", "spawners_import", "raid_start" }) Assert.Null(KapPolicy.Rule(op));
+        Assert.Null(KapPolicy.Rule("teams_member_", new JsonObject { ["action"] = "add" }));
+    }
+
     [Fact]
     public void Policy_never_lists_a_blocked_or_unknown_op()
     {

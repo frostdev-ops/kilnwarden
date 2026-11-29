@@ -11,6 +11,9 @@ public sealed record GameCaller(string Name, ulong SteamId)
 {
     /// <summary>The rate limit's key: the Steam id, else the name.</summary>
     internal string Key => SteamId != 0 ? $"steam:{SteamId}" : $"name:{Name}";
+
+    /// <summary>A player's name for a log line or the audit log: control characters become '?', so it can't forge a line.</summary>
+    internal static string Clean(string name) => string.Concat(name.Select(c => char.IsControl(c) ? '?' : c));
 }
 
 /// <summary>One console line's answer, as an entry of Kiln's &lt;name&gt;.result.json: whether it ran to its end, the
@@ -22,7 +25,7 @@ public sealed record ConsoleAnswer(bool Ok, IReadOnlyList<string> Output, string
 /// since 0.1.5, <c>&lt;name&gt;.txt</c> (<see cref="ConsoleFolder"/>, for hosts that refuse <c>.cmd</c> uploads) holding
 /// <c>kilnwarden setup</c>, uploaded over FTP, and its answer in <c>&lt;name&gt;.result.json</c> next to it; also the
 /// host's web console and <c>kilnctl cmd</c>. Since 0.1.5 a player with the server's admin rights may type
-/// <c>/kilnwarden setup</c> in the game while no owner exists (<see cref="GameSetup"/>). These build the answers' text.</summary>
+/// <c>/kilnwarden setup</c> in the game while no owner exists (<see cref="GameSetup(WebAdminHost?, GameCaller, bool)"/>). These build the answers' text.</summary>
 public static class ConsoleCommands
 {
     /// <summary>How long the game's setup link works (0.1.5): shorter than the console's, as it is shown on a game screen
@@ -75,10 +78,17 @@ public static class ConsoleCommands
     /// there. Once the owner exists it makes no link and points to the panel's own way in (Users and roles). Rate limited
     /// (one ask every 30 seconds per player, 10 every 10 minutes in all) and audited; the link is never written to
     /// kiln.log or any other log.</summary>
-    public static string GameSetup(WebAdminHost? host, GameCaller caller)
+    public static string GameSetup(WebAdminHost? host, GameCaller caller) => GameSetup(host, caller, window: false);
+
+    /// <summary>0.2.0: with <paramref name="window"/> (the player's game shows Kilnwarden's window to them: Kiln
+    /// 0.2.0-dev.31.33 or later there) the answer starts with a line pointing to Kiln menu > Server > Kilnwarden; the rest
+    /// is 0.1.5's answer, link included, unchanged (vanilla and older clients get exactly that).</summary>
+    public static string GameSetup(WebAdminHost? host, GameCaller caller, bool window)
     {
-        try { return GameSetupText(host, caller); }
-        catch (InvalidOperationException) { return $"{Product.Name} is still starting; try again in a few seconds."; }
+        string text;
+        try { text = GameSetupText(host, caller); }
+        catch (InvalidOperationException) { text = $"{Product.Name} is still starting; try again in a few seconds."; }
+        return window ? SetupTexts.GameWindowFirst + "\n" + text : text;
     }
 
     private static string GameSetupText(WebAdminHost? host, GameCaller caller)

@@ -15,7 +15,7 @@ panel over HTTPS from inside the dedicated server process.
 | Public page | Yes, optional |
 | Delivery | Standalone mod (own repo, own releases) |
 | Relay | Encrypted traffic only: SNI passthrough, frostdev.io never decrypts |
-| Kiln-side changes | In Kiln itself (section 9); the mod needs Kiln 0.2.0-dev.31.31 or later (0.1.5) |
+| Kiln-side changes | In Kiln itself (section 9); the mod needs Kiln 0.2.0-dev.31.33 or later (0.2.0; 0.2.0-dev.31.31 for 0.1.5 to 0.1.8) |
 | TLS engine | Native rustls DLL (`kwtls`, versioned file name, static CRT) behind a `TlsServer` seam; SslStream only as a fallback (Wine's SChannel does RSA + TLS 1.2 only and sends no chains) |
 
 ## 1. Shape
@@ -31,7 +31,7 @@ frostdev.io relay ◄─outbound WSS─ (optional)      launcher ─SSH/KAP tunn
 - **It reuses Kiln.Admin and does not duplicate it.** Every live tool (players, map, zones, items, spawn, world, saves, configs,
   crashes, permissions, console) is already a Kiln.Admin op. The web mod speaks **KAP/1 to it over loopback**. It reads
   `kiln/data/kiln-admin/admin-token`, which sits in the same server folder. KAP/1 is documented and versioned, so the mod
-  never links Kiln.Admin's internals. The manifest has `dependencies: {kiln: ">=0.2.0-dev.31.31", "kiln-admin": "*"}` and
+  never links Kiln.Admin's internals. The manifest has `dependencies: {kiln: ">=0.2.0-dev.31.33", "kiln-admin": "*"}` and
   `side: "server"`.
 - **The panel lives and dies with the server**. While the server is down there is no panel. "Restart" means
   a clean save and exit that the host brings back (section 7).
@@ -75,6 +75,34 @@ frostdev.io relay ◄─outbound WSS─ (optional)      launcher ─SSH/KAP tunn
   only) no link is ever made without such an action (decided with JaceTheGrayOne's report, Nexus Mods): one that works
   over the internet, written by itself at start-up, could be claimed first by anyone who can read the server folder (a
   read-only sub-user, host support, a backup or a shared zip).
+- **In the game (0.2.0):** on a player's game with Kiln 0.2.0-dev.31.33 or later, **Kiln menu > Server > Kilnwarden**
+  is the panel's own window, built on Kiln's server windows (`Kiln.ServerUi`; Kiln's docs/kiln/services/server-ui.md):
+  the server builds every page for the one player who looks, and checks every message (the connection's player, a
+  per-connection nonce and strictly increasing ids, the page's revision, the button and its fields, `Visible` again);
+  password fields are masked and each is sealed with HPKE (X25519, HKDF-SHA256, ChaCha20-Poly1305) to the server's key,
+  bound to that connection, submit, page and Steam id, so a copied or replayed frame does not open. The engine
+  (`Setup/GameWindow`) checks again at handling time.
+  - **Before the owner exists** (settings.json `gameSetup`, default true): any player Kiln's admin check passes (the node
+    `kilnwarden.pair`, Admin level: the user group's kick/ban right or a permissions.json grant) sees the route's
+    checklist, **Set up hosted access** (a panel name, then a one-time claim link shown to that player alone, sealed to
+    their game) and **Create the owner account** (name, password twice, "link this account to my Steam account", on).
+    The first admin to finish becomes the owner, inside the same lock as the browser's setup; every setup link stops
+    working. The owner decided (2026-11-29) that any game admin may also claim the hosted name before an owner exists,
+    with no audit entry for the claim; `gameSetup: false` turns the window off for everyone.
+  - **After the owner exists:** a player whose SteamID64 is linked to an enabled panel account that may manage accounts
+    (`users.manage`, no restriction) sees the accounts and **Add an account** (only roles they cover, never more than
+    they have; their own password as proof; the new account changes its password at its first sign-in); an owner also
+    changes the hosted name or makes a new claim link (their password as proof). An admin without a linked account gets
+    nothing from the window for now (owner, 2026-11-29), and nobody else ever sees it.
+  - **Limits:** per player one action every 10 seconds and 10 every 10 minutes, 30 every 10 minutes in all (on top of
+    Kiln's 2 submits a second); password proofs count against `SignInLimiter` by the account and by `steam:<id>`, with
+    its lockouts. Passwords arrive as UTF-8 bytes in pinned buffers, are hashed (PBKDF2) on pool threads, never on the
+    tick thread, and cleared right after; no secret and no link is ever logged. Audit lines (`auth.setup`,
+    `users.create`, `setup.hosted`, refusals) carry `source: "game"`, the player's name and SteamID64; kiln.log says
+    "<player> (Steam <id>) created the owner account '<name>' in the game" and the like.
+  - `/kilnwarden setup` typed on such a game starts its answer with "open Kiln menu > Server > Kilnwarden", then 0.1.5's
+    answer and link; a vanilla or older game gets exactly 0.1.5's. An admin who joins while no owner exists gets one
+    hint a session, a toast that never opens anything.
 - **Local accounts:** PBKDF2-SHA256 (600k iterations, built into .NET), optional TOTP 2FA (the owner can require it per
   role), recovery codes, session list with revoke.
 - **Steam:** OpenID 2.0 straight to steamcommunity.com, with the panel's own URL as the realm, so no broker is needed. A
@@ -141,11 +169,19 @@ passed check is not run again (a failed one still is, for the wizard) and the fi
 ## 4. UI: one codebase with the launcher
 - **In Kiln:** the launcher's admin pages (`launcher/src/admin/**`) are a package (`@kiln/admin-ui`) with a transport
   seam: an `AdminTransport` interface with two implementations, Tauri (launcher) and WebSocket (web). Both panels get
-  every new page. This repo vendors a build of it in `web/vendor/`.
+  the pages that were always there. **Since 0.2.0 the admin deck-out is Kilnwarden's alone** (owner, 2026-11-29): server
+  stats, the combat tally, the players' session view and the pages lanes B3 to B5 add (spawners, raids, teams, bases,
+  powers, item edits, progression rules) are in the package, but the launcher's own host does not list or show them.
+  The gate is the package's `catalog.ts` (`AdminHost.kind`, which Kilnwarden's `main.tsx` sets to `"kilnwarden"`; a host
+  that says nothing is the launcher). This repo vendors a build of it in `web/vendor/`.
 - **The web app** is that package, plus:
   - sign-in screens, an account menu, and a module switcher;
   - the web-only pages: Schedules, Mods, Audit, Webhooks, Metrics, Users & Roles, Panel settings, Public page.
-- It is the same Hearth look as the launcher and responsive down to phones; the map gets touch controls.
+- It is the same Hearth look as the launcher and responsive down to phones; the map gets touch controls. Since 0.2.0
+  that is the whole panel, not only its pages: `web/src/hearth.css` lays the launcher's look over the shell (the wall
+  lit by the kiln, the pilot light in the corner, the server's name in lit blackletter, the nav in small caps with a gold
+  diamond, each page as a sheet) and over the sign-in and setup pages, in plain CSS from the launcher's own tokens and
+  fonts (no script, no image, no inline style).
 - **Branding:** the server name, logo, accent colour and favicon are configurable.
 - It is built into the mod as hashed static files with brotli pre-compressed, served with immutable caching. It makes
   no CDN calls, and all fonts and map tiles are local or served by the server.

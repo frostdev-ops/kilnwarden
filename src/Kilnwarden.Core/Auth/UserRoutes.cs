@@ -62,20 +62,16 @@ internal static class UserRoutes
             var actor = (WebPrincipal)ctx.User!;
             var b = ctx.ReadJson<CreateBody>();
             var name = b.Name?.Trim() ?? "";
-            if (!AccountNames.IsValid(name)) return Bad("a name is 3 to 32 of A-Z a-z 0-9 . _ - (starting with a letter or digit)");
-            if (auth.Accounts.FindByName(name) is not null) return HttpResponse.Error(409, "name_taken", $"the name '{name}' is taken");
-            if (RolesOf(auth, b.Roles, out var roles) is { } bad) return Bad(bad);
-            if (!Delegation.Covers(actor, roles, reg)) return Forbidden(actor, ctx, "users.create", "you cannot give roles with permissions you do not have");
+            // the rules a new account follows here and in the game window (AuthService.NewAccountProblem, 0.2.0)
+            if (auth.NewAccountProblem(actor, name, b.Roles, out var roles) is { } refused)
+                return refused.Status == 403 ? Forbidden(actor, ctx, "users.create", refused.Message) : HttpResponse.Error(refused.Status, refused.Code, refused.Message);
             if (auth.PasswordProblem(name, b.Password) is { } weak) return HttpResponse.Error(422, "weak_password", weak);
             var hash = await auth.Hasher.HashAsync(b.Password!, ctx.Aborted).ConfigureAwait(false);
             if (RecheckAfterHash(auth, actor) is { } changed) return changed;
             Account a;
             try
             {
-                a = auth.Accounts.Add(new Account
-                {
-                    Name = name, PasswordHash = hash, Roles = [.. roles.Select(r => r.Id)], MustChangePassword = true, CreatedBy = actor.Name,
-                });
+                a = auth.AddAccount(actor.Name, name, hash, roles);
             }
             catch (InvalidOperationException e)
             {

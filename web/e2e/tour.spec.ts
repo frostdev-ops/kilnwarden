@@ -379,6 +379,7 @@ test('flows: dialog, filter, empty and error states, the re-auth prompt, setting
   await page.getByRole('button', { name: 'Move Quick links' }).focus();
   await page.keyboard.press('Space');
   await page.keyboard.press('ArrowUp');
+  await page.keyboard.press('ArrowUp'); // above Server and the stats band: the first card
   await page.keyboard.press('Space');
   await page.locator('label.k-toggle', { has: page.getByRole('switch', { name: 'Show Panel', exact: true }) }).click();
   await expect(page.getByRole('switch', { name: 'Show Panel' })).not.toBeChecked();
@@ -392,7 +393,7 @@ test('flows: dialog, filter, empty and error states, the re-auth prompt, setting
   await page.getByRole('button', { name: 'Customize' }).click();
   await page.getByRole('button', { name: 'Use the default' }).click();
   await page.getByRole('button', { name: 'Save layout' }).click();
-  await expect(page.locator('.wa-dash-item .k-card-title').first()).toHaveText('Server');
+  await expect(page.locator('.wa-dash-item .k-card-title').first()).toHaveText('Server stats');
   // the public page, on, with map dots and markdown rules (seeded through the API with a recent proof)
   expect((await jsonCall(page, '/api/auth/reauth', 'POST', { password })).status).toBe(200);
   const pub = (await jsonCall(page, '/api/public/settings', 'GET')).data.settings;

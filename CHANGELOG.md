@@ -1,5 +1,61 @@
 # Changelog
 
+## 0.2.0 (2026-11-29)
+
+Kilnwarden 0.2.0 needs Kiln 0.2.0-dev.31.33 or later on the server (an older Kiln refuses to load this version; 0.1.8
+runs on 0.2.0-dev.31.31 and later). The admin deck-out is Kilnwarden's: the Kiln Launcher's own admin pages do
+not have it.
+
+- **Set up the panel from inside the game.** On a game with Kiln 0.2.0-dev.31.33 or later, a server admin opens
+  **Kiln menu > Server > Kilnwarden**: a checklist of the panel's address, hosted access with a panel name and a claim
+  link you open in the browser (Kiln asks first and shows the site), and the owner account with a name and a password
+  typed twice into masked fields. The first admin to finish becomes the owner, and the window can link that account to
+  your Steam account. Thanks to AlphaNovaLight and Felup for asking for it.
+- **Add accounts from the game.** Later, the owner, or an account allowed to manage accounts and linked to your Steam
+  account, sees the accounts in the same window and adds one (a role you may give, your own password as proof). The new
+  account changes its password at its first sign-in. An owner also changes the hosted name or makes a new claim link
+  there. Admins without a panel account see nothing in the window after the owner exists.
+- **Safe by design.** The window's password fields are sealed to your server on the wire (HPKE), checked again by the
+  panel at every press, limited (one action every 10 seconds per player) and locked out after wrong passwords like a
+  sign-in. No password and no link is ever written to a log. `"gameSetup": false` in `settings.json` turns the window off.
+- `/kilnwarden setup` in the chat, on such a game, now starts by pointing to the window; on an older or unmodded game it
+  answers exactly as before.
+- **A new look: Hearth, on the whole panel.** The Kiln Launcher's look everywhere: the dark wall lit by the kiln with
+  the pilot light in the corner, the server's name in lit blackletter, the nav in small caps with a gold diamond where
+  you are, and each page as a sheet laid over the wall. The sign-in and setup pages have it too, and on a phone the
+  menu is a drawer with 44 px touch targets and tables turn into cards.
+- **Server stats on the overview.** A "Server stats" card: how long the server has been up, the Kiln and mod API
+  versions, the game's build, players and slots, frame and tick time (median, 95th percentile and maximum, live every
+  two seconds), CPU, memory, GC pauses, entities, the world file and when it was last saved. Moderators and up see it
+  (permission `stats.server_stats`); hide it or move it with Customize like any card.
+- **The combat tally.** The Combat page has a Tally tab: per player, the damage dealt to creatures and to players, damage
+  taken, kills, player kills, deaths and kills per death, sortable by every column and live. Moderators and up read it
+  (`combat.combat_tally`); Reset, which starts counting again, needs `combat.combat_tally_reset` (admins) and is
+  audited. Thanks to AlphaNovaLight and Felup for asking for these.
+- **More on the Players page.** The selected player's Session shows their server user group and its rights, their Kiln
+  permission groups, their team and the admin powers they have on, and from the panel's activity log how long they have
+  been on, their last seen, time played over the last 30 days and joins. The table has a "Team" column where players are in
+  teams, and "Everyone seen" lists the players the activity log knows (joins and time played) as well as those seen live. Needs the
+  permission `activity.view` for the log's part.
+- **Spawners and raids.** New Spawners and Raids pages: save named places (from the Map's spot menu or by coordinates),
+  keep a number of creatures at a place (a persistent spawner: level, health and damage, a respawn delay, an activation
+  radius; it wakes when a player is near and nothing it spawns is saved), make enemy groups, and send a group at a zone or
+  a place now or on a schedule, with a warning broadcast first. Summon now takes a level, health and damage too.
+  Moderators read them, admins change them. Thanks to AlphaNovaLight and Felup for asking for these.
+- **Teams, PvP and protected bases.** New Teams & PvP and Bases pages: teams with leaders (and the `/team` chat commands),
+  PvP off, everywhere or only in arena zones with safe zones always winning, protected bases (strangers may not build,
+  open doors, use stations, altars, chests or beds), locked single objects with slot locks, and chest labels. Turning PvP
+  on and changing protection are sensitive: they ask for your password again. The Zones page gains zone kinds and the
+  safe and arena zones, and the Map shows a team's colour on its players' dots and each base's team and protection on its
+  altars.
+- **Admin powers, item edits and progression.** A player's Session has Powers (God, Stamina, Mana, no fall damage and a
+  heal aura, which end when the player leaves; Heal now). The Items page has Edits (item stat edits the server keeps
+  and applies at every start) and Progression (the level cap, skill points per level, and what skill unlocks cost:
+  normal, half or free). Setting an item edit or a progression rule is sensitive.
+- **Read-only for moderators.** A moderator sees the Spawners, Raids, Teams & PvP and Bases pages, a player's Powers and
+  the Items page's Edits and Progression with everything they list, without the buttons and switches that would change
+  it (the page says so). Switching off a module (Spawners and raids, Combat) also stops its live updates.
+
 ## 0.1.8 (2026-11-29)
 
 Kilnwarden 0.1.8 needs Kiln 0.2.0-dev.31.31 or later on the server, as 0.1.7 does; the Flame Altars on the map need

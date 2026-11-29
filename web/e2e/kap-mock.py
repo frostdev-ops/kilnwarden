@@ -30,9 +30,20 @@ ma = importlib.util.module_from_spec(_spec)
 sys.modules["mock_admin"] = ma
 _spec.loader.exec_module(ma)
 
+# the admin deck-out's ops (lanes B3, B4, B5): deckout_mock.py, loaded by path (python -I has no script directory on sys.path)
+_dspec = importlib.util.spec_from_file_location("deckout_mock", Path(__file__).resolve().parent / "deckout_mock.py")
+deck = importlib.util.module_from_spec(_dspec)
+sys.modules["deckout_mock"] = deck
+_dspec.loader.exec_module(deck)
+
 LEVELS = {"everyone": 0, "admin": 1, "console": 2}
 NEW_OPS = ["login_mint", "login_redeem", "server_restart", "server_restart_cancel", "update_list", "update_stage", "update_cancel", "update_rollback",
-           "command_run", "command_complete", "commands_describe"]
+           "command_run", "command_complete", "commands_describe",
+           # 0.2.0-dev.31.33 (Kilnwarden 0.2.0): the server stats and the combat tally
+           "server_stats", "combat_tally",
+           # 0.2.0-dev.31.31 (what brings the server back): the panel's Supervision page reads and sets them
+           "supervisor_get", "supervisor_set"]
+TOPICS = ["state", "log", "metrics", "tally", *deck.DECK_TOPICS]
 
 
 def arg(name, type_, **kw):
@@ -81,15 +92,72 @@ CATALOG = [
 ]
 
 
-class World30(ma.World):
+class World30(deck.DeckOut, ma.World):
     def __init__(self, fixture, players=2, calls: Path | None = None):
         super().__init__(fixture, players)
-        for op in NEW_OPS:
+        self.init_deck(ma)
+        for op in [*NEW_OPS, *deck.DECK_OPS]:
             if op not in self.ops:
                 self.ops.append(op)
         self.calls = calls
         self.minted: dict[str, dict] = {}
         self.restart = None
+        self.started = time.time() - (26 * 3600 + 3 * 60)
+        self.tally_since = int(time.time()) - 3 * 3600
+        self.tally_rev = 0
+        self.tally = [
+            {"steamId": "76561198000000101", "name": "Brannoc", "dealtCreatures": 18420, "dealtPlayers": 0, "taken": 6310, "kills": 143, "playerKills": 0, "deaths": 3},
+            {"steamId": "76561198000000102", "name": "Ysolde", "dealtCreatures": 9120, "dealtPlayers": 450, "taken": 3100, "kills": 77, "playerKills": 1, "deaths": 1},
+            {"steamId": "76561198000000103", "name": "Corvin", "dealtCreatures": 1200, "dealtPlayers": 0, "taken": 980, "kills": 9, "playerKills": 0, "deaths": 0},
+        ]
+
+    def deck_players(self):
+        return self.players
+
+    def player_list(self):
+        """Kiln.Admin 0.2.0-dev.31.33's players: userGroupId and rights (the game's records), their team (the teams' members) and the
+        admin powers that are on (powers_set). The second player starts in Ember Guard with God and the aura on."""
+        out = super().player_list()
+        for i, p in enumerate(out):
+            p["userGroupId"] = 2 if i == 0 else 1
+            p["rights"] = ["kickBan", "accessInventories", "editBase", "editWorld", "extendBase"] if i == 0 else ["editBase"]
+            if i == 1 and p["entity"] not in self.powers:
+                self.powers[p["entity"]] = {"god": True, "aura": True}
+            sid = p.get("steamId")
+            team = next((t for t in self.teams if sid and sid in t["members"]), None)
+            if team:
+                p["team"] = {"id": team["id"], "name": team["name"], "color": team["color"], "leader": sid in team["leaders"]}
+            on = {k: True for k, v in self.powers.get(p["entity"], {}).items() if v}
+            if on:
+                p["powers"] = on
+        return out
+
+    SUPERVISOR = {"crashRestart": {"enabled": True, "limit": 5, "windowMinutes": 10, "backoffSeconds": [15, 30, 60, 120]}, "updateOnRestart": False}
+
+    def op_supervisor_get(self, _):
+        return {"config": self.SUPERVISOR, "configError": None, "state": None, "fresh": False, "restart": {"supported": "unknown", "via": None, "code": None}}
+
+    def op_supervisor_set(self, req):
+        for k in ("crashRestart", "updateOnRestart"):
+            if k in req:
+                self.SUPERVISOR = dict(self.SUPERVISOR, **{k: req[k]})
+        return {"config": self.SUPERVISOR}
+
+    def op_server_stats(self, _):
+        now = time.time()
+        iso = lambda t: time.strftime("%Y-%m-%dT%H:%M:%S.0000000+00:00", time.gmtime(t))
+        return {"startedAt": iso(self.started), "uptimeSeconds": round(now - self.started, 1), "kilnVersion": self.kiln, "apiVersion": "0.2.30",
+                "gameBuild": "26430253", "slots": 16, "players": len(self.players), "entities": 48211, "saveBytes": 73400320, "worldFile": "3ad85aea",
+                "lastSaved": iso(now - 240), "autosaveSeconds": 300.0, "saveState": "idle"}
+
+    def op_combat_tally(self, req):
+        if "reset" in req and req["reset"] is not False:
+            if req["reset"] is True:
+                self.tally = []
+                self.tally_since = int(time.time())
+                self.tally_rev += 1
+                self.say("combat tally reset by " + str(req.get("by") or "?"))
+        return [dict(r, since=self.tally_since) for r in self.tally]
 
     def record(self, op, req):
         if self.calls:
@@ -188,8 +256,8 @@ def metrics_sample(players: int) -> dict:
     tick = 0.7 + 0.25 * w + random.random() * 0.2
     frame = 16.6 + 0.8 * w + random.random() * 0.6
     return {"at": int(t * 1000), "windowS": 2.0, "steps": 120, "stepsPerS": round(59.6 + 0.3 * random.random(), 2),
-            "frameMs": {"avg": round(frame, 2), "p95": round(frame + 1.4, 2), "max": round(frame + 3.5, 2)},
-            "tickMs": {"avg": round(tick, 2), "p95": round(tick * 3.6, 2), "max": round(tick * 9, 2)},
+            "frameMs": {"avg": round(frame, 2), "p50": round(frame - 0.2, 2), "p95": round(frame + 1.4, 2), "max": round(frame + 3.5, 2)},
+            "tickMs": {"avg": round(tick, 2), "p50": round(tick * 0.9, 2), "p95": round(tick * 3.6, 2), "max": round(tick * 9, 2)},
             "memory": {"workingSet": int(1.06e9 + 4e7 * w), "managedHeap": int(2.1e7 + 3e6 * w)},
             "cpu": {"percent": round(34 + 8 * w + 4 * random.random(), 1), "cores": 16},
             "gcPauseMs": round(max(0.0, 2.5 + 2 * w), 1), "players": players}
@@ -198,22 +266,38 @@ def metrics_sample(players: int) -> dict:
 class Server30(ma.MockServer):
     async def send(self, c, obj):
         if isinstance(obj, dict) and obj.get("t") == "ready":
-            obj = dict(obj, topics=["state", "log", "metrics"], restart={"supported": "unknown", "via": None, "code": None})
+            obj = dict(obj, topics=TOPICS, restart={"supported": "unknown", "via": None, "code": None})
             c.seq.setdefault("metrics", 0)
         await super().send(c, obj)
 
     async def dispatch(self, c, f):
-        if f.get("t") in ("sub", "unsub") and f.get("topic") == "metrics" and isinstance(f.get("id"), int):
-            (c.sub.add if f["t"] == "sub" else c.sub.discard)("metrics")
+        if f.get("t") in ("sub", "unsub") and f.get("topic") in ("metrics", "tally", *deck.DECK_TOPICS) and isinstance(f.get("id"), int):
+            topic = f["topic"]
+            (c.sub.add if f["t"] == "sub" else c.sub.discard)(topic)
             await self.send(c, {"t": "res", "id": f["id"], "ok": True, "op": f["t"]})
+            if f["t"] == "sub" and topic in deck.DECK_TOPICS:  # the status at once (Kiln.Admin: then about every 2 s while it changes)
+                c.seq[topic] = c.seq.get(topic, 0) + 1
+                await self.send(c, {"t": "push", "topic": topic, "seq": c.seq[topic], "data": self.world.topic_data(topic)})
+            if f["t"] == "sub" and topic == "tally":  # the table at once; the web page's own call follows a reset
+                c.seq["tally"] = c.seq.get("tally", 0) + 1
+                c.tally_rev = self.world.tally_rev
+                await self.send(c, {"t": "push", "topic": "tally", "seq": c.seq["tally"], "data": self.tally_topic()})
             return
         await super().dispatch(c, f)
+
+    def tally_topic(self):
+        w = self.world
+        return {"at": int(time.time() * 1000), "since": w.tally_since, "rows": [dict(r, since=w.tally_since) for r in w.tally]}
 
     async def ticker(self):
         async def metrics():
             while True:
                 await asyncio.sleep(2.0)
                 for c in list(self.conns):
+                    if c.ready and not c.closed and "tally" in c.sub and getattr(c, "tally_rev", None) != self.world.tally_rev:
+                        c.tally_rev = self.world.tally_rev  # a change since its last push (Kiln.Admin: the topic's revision)
+                        c.seq["tally"] = c.seq.get("tally", 0) + 1
+                        await self.send(c, {"t": "push", "topic": "tally", "seq": c.seq["tally"], "data": self.tally_topic()})
                     if c.ready and not c.closed and "metrics" in c.sub:
                         c.seq["metrics"] = c.seq.get("metrics", 0) + 1
                         await self.send(c, {"t": "push", "topic": "metrics", "seq": c.seq["metrics"],

@@ -30,3 +30,25 @@ export function sentence(text: string): string {
   const first = t[0].toUpperCase() + t.slice(1);
   return /[.!?…)]$/.test(first) ? first : `${first}.`;
 }
+
+/** Bytes as "512 B", "73.4 MB", "4.2 GB" (powers of 1024, one decimal from KB up). */
+export function bytes(n: number | null | undefined): string {
+  if (n === null || n === undefined || !Number.isFinite(n) || n < 0) return "–";
+  if (n < 1024) return `${Math.round(n)} B`;
+  const units = ["KB", "MB", "GB", "TB"];
+  let v = n / 1024;
+  let i = 0;
+  while (v >= 1024 && i < units.length - 1) { v /= 1024; i++; }
+  return `${v >= 100 ? Math.round(v) : v.toFixed(1)} ${units[i]}`;
+}
+
+/** Milliseconds as "0.8 ms", "16 ms", "120 ms" (one decimal below 10). */
+export function millis(n: number | null | undefined): string {
+  if (n === null || n === undefined || !Number.isFinite(n)) return "–";
+  return `${n < 10 ? n.toFixed(1) : Math.round(n)} ms`;
+}
+
+/** A count with thousands separators ("48,211"). */
+export function count(n: number | null | undefined): string {
+  return n === null || n === undefined || !Number.isFinite(n) ? "–" : Math.round(n).toLocaleString("en-US");
+}

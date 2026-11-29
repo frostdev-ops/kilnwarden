@@ -334,6 +334,7 @@ test('hosted access: the choice, the name, the claim with Discord, the checklist
   await page.getByRole('button', { name: 'Move Quick links', exact: true }).focus();
   await page.keyboard.press('Space');
   await page.keyboard.press('ArrowUp');
+  await page.keyboard.press('ArrowUp'); // above Server and the stats band (0.2.0: the third card): the first
   await page.keyboard.press('Space');
   await expect(page.locator('[aria-live="assertive"]')).toContainText('Quick links dropped at position 1');
   // the switch by the keyboard too (a click on its track works the same)

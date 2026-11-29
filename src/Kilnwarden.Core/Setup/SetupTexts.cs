@@ -164,4 +164,7 @@ public static class SetupTexts
     public static string OldCopy(string where) =>
         $"{Product.Name} is off: Kiln Web Admin, its old name, is still installed. Stop the server, delete the folder {where}, then start the server again. " +
         $"Your accounts and settings are kept: {Product.Name} moves them over.";
+
+    /// <summary>0.2.0: the first line of /kilnwarden setup's answer on a game that shows Kilnwarden's window.</summary>
+    public const string GameWindowFirst = "Kilnwarden: open Kiln menu > Server > Kilnwarden to set it up in the game (no browser needed). Or, as before:";
 }

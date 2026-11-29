@@ -5,13 +5,15 @@ your server from any browser, on a phone or a desktop. Players join with an unmo
 
 ## Quick start
 
-You need [Kiln](https://github.com/frostdev-ops/kiln) 0.2.0-dev.31.31 or later on the server.
+You need [Kiln](https://github.com/frostdev-ops/kiln) 0.2.0-dev.31.33 or later on the server.
 
 1. Stop the server.
 2. Unzip `kilnwarden-<version>.zip` into the server's `kiln/mods/` folder.
 3. Start the server.
 4. Open the setup link from `kiln/logs/kiln.log` (it ends in `/setup#token=…`).
    No browser on the server, such as a rented one? Type `kilnwarden setup hosted <a name>` in its console instead.
+   Or, from Kilnwarden 0.2.0 with Kiln 0.2.0-dev.31.33 or later on the server and your game: join as an admin and open
+   **Kiln menu > Server > Kilnwarden**.
 5. Answer the setup's few questions. Your panel opens at `https://<name>.kiln.nexus`.
 
 Stuck? Type `kilnwarden status` in the server console: it says what is done and what to do next.
@@ -69,7 +71,7 @@ The screenshots use demo data: a test server with made-up players.
 
 ## Requirements
 
-- An Enshrouded **dedicated server** with **Kiln 0.2.0-dev.31.31 or later**, including Kiln's admin part (Kiln.Admin,
+- An Enshrouded **dedicated server** with **Kiln 0.2.0-dev.31.33 or later**, including Kiln's admin part (Kiln.Admin,
   installed by default on a server). An older Kiln refuses to load the mod.
 - Windows, or Linux with Wine or Proton. The panel works the same on both.
 - Players need nothing: Kilnwarden runs only on the server.
@@ -133,6 +135,13 @@ checklist, then the link to create the account, which works once, for 15 minutes
 comes from the console or a `.txt` file (it is far too long to type from the chat). Once the owner exists, the command
 makes no link: the owner adds people in **Users and roles**. Thanks to JaceTheGrayOne on Nexus Mods for both ideas.
 [docs/hosting-routes.md](docs/hosting-routes.md) has the steps for both.
+
+**The Kilnwarden window in the game** (0.2.0, Kiln 0.2.0-dev.31.33 or later on the server and on your game): an admin
+opens **Kiln menu > Server > Kilnwarden**, sets up hosted access there (the claim link opens in the browser after Kiln
+asks) and creates the owner account with a name and a password typed into masked fields; the first admin to finish
+becomes the owner. Afterwards the owner (or an account allowed to manage accounts, linked to that player's Steam
+account) adds accounts from the same window. The passwords are sealed to the server on the wire and never logged.
+`"gameSetup": false` in `settings.json` turns the window off. Thanks to AlphaNovaLight and Felup for asking for it.
 
 How the console-only setup stays safe: until the owner exists, only the server console can open the panel to the
 internet, for an hour at a time, through the relay only (no port opens). The account link it gives works once, for 30
@@ -273,10 +282,10 @@ Read [docs/extension-api.md](docs/extension-api.md) and see the sample in `sampl
 ## Building from source
 
 You need .NET 10, [Bun](https://bun.sh), Rust with `cargo-xwin` and LLVM (for the Windows TLS library), and the
-`sdk/` folder of the Kiln release that `global.json` names (0.2.0-dev.31.31).
+`sdk/` folder of the Kiln release that `global.json` names (0.2.0-dev.31.33).
 
 ```sh
-bash tools/link-sdk.sh /path/to/kiln-0.2.0-dev.31.31/sdk
+bash tools/link-sdk.sh /path/to/kiln-0.2.0-dev.31.33/sdk
 bash native/kwtls/build.sh all              # the TLS library: dist/kwtls-1.0.0.dll and a host build for the tests
 (cd web && bun install --frozen-lockfile && bun run build && bun run test)
 dotnet test tests/Offline -c Release

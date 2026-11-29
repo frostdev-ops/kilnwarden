@@ -18,8 +18,11 @@
     <KilnUpdatesRepository>frostdev-ops/kilnwarden</KilnUpdatesRepository>
     <KilnClients>none</KilnClients>
     <KilnGameIds>None</KilnGameIds>
-    <!-- Kiln.Chat: the console-only commands kilnwarden setup and kilnwarden status (Kiln's console folder works over FTP) -->
-    <KilnServices>Chat</KilnServices>
+    <!-- Kiln.Chat: the console-only commands kilnwarden setup and kilnwarden status (Kiln's console folder works over FTP).
+         0.2.0, the in-game window (GameWindow/): Stations (Kiln.Blocks' assembly, where Kiln.ServerUi is, without Blocks'
+         side both / clients kiln: players without Kiln still join), Permissions (the kilnwarden.pair node), Players (the
+         hint at join) -->
+    <KilnServices>Chat;Stations;Permissions;Players</KilnServices>
     <!-- the public extension API other mods compile against (DESIGN §6; src/Kilnwarden.Api) -->
     <KilnExports>$(WebAdminNamespace).Api.dll</KilnExports>
     <!-- the mod folder gets the engine DLL, not its XML docs -->
@@ -41,6 +44,10 @@
        lab checks (tools/load). KilnPack refuses a lab build. -->
   <PropertyGroup Condition="'$(WebAdminLab)' == 'true'">
     <DefineConstants>$(DefineConstants);LAB</DefineConstants>
+  </PropertyGroup>
+  <!-- 0.2.0: the in-game window needs Kiln.ServerUi (Kiln.Sdk 0.2.0-dev.31.33 or later; Directory.Build.props WebAdminServerUi) -->
+  <PropertyGroup Condition="'$(WebAdminServerUi)' == 'true'">
+    <DefineConstants>$(DefineConstants);KILN_SERVER_UI</DefineConstants>
   </PropertyGroup>
 
   <!-- the native TLS engine (Windows build) and the web app -->

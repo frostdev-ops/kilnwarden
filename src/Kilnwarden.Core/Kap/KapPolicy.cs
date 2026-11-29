@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+using System.Text.Json.Nodes;
 using Kilnwarden.Modules;
 using R = Kilnwarden.Modules.BuiltinRole;
 
@@ -46,6 +47,15 @@ public static class KapPolicy
         new("permissions", "Permissions", "key", [("permissions", "Permissions", "permissions.permissions_get", 61)]),
         new("commands", "Commands", "terminal", [("console", "Console", "commands.command_run", 70)]),
         new("mods", "Mods", "puzzle", [("mods", "Mods", "mods.mods", 80), ("crashes", "Crashes", "mods.crash_reports", 81)]),
+        // (0.2.0) the overview's server stats cards (Kiln.Admin's server_stats): no page of its own, a switch for the cards
+        new("stats", "Server stats", "activity", []),
+        // (0.2.0, Kiln 0.2.0-dev.31.33; Kilnwarden only: the Kiln Launcher's admin pages do not have these) the admin deck-out's
+        // modules: places, persistent spawners, enemy groups and raids; teams and PvP; protected bases, locked objects and
+        // chest labels; per-player admin powers
+        new("spawners", "Spawners and raids", "sparkles", [("spawners", "Spawners", "spawners.spawners_list", 33), ("raids", "Raids", "spawners.raids_list", 34)]),
+        new("teams", "Teams and PvP", "users-round", [("teams", "Teams & PvP", "teams.teams_list", 14)]),
+        new("bases", "Bases", "castle", [("bases", "Bases", "bases.bases_list", 15)]),
+        new("powers", "Admin powers", "zap", []),
     ];
 
     private static readonly List<KapOpRule> Table = [];
@@ -93,6 +103,33 @@ public static class KapPolicy
         Add("items", R.Viewer, false, "item_search");
         Add("items", R.Admin, true, "give_item");
         Add("spawn", R.Admin, true, "spawn", "spawn_item", "despawn_spawned");
+        // (0.2.0, Kiln 0.2.0-dev.31.33) the combat tally: a moderator read; a reset is its own, admin-level permission
+        // (ArgRules: combat_tally with reset). Kilnwarden only: the Kiln Launcher's admin pages do not have it.
+        Add("combat", R.Moderator, false, "combat_tally");
+        // (0.2.0, Kiln 0.2.0-dev.31.33) the overview's cards: uptime, versions, players and slots, entities, the world file
+        Add("stats", R.Moderator, false, "server_stats");
+        // (0.2.0, lane B3) places, persistent spawners, enemy group templates and raids: views are moderators', changes admins'
+        // (creature_spawn kept its row in "creatures": Admin, a write; it gained level, health, damage and place)
+        Add("spawners", R.Moderator, false, "places_list", "spawners_list", "groups_list", "raids_list");
+        Add("spawners", R.Admin, true, "places_set", "places_remove", "spawners_set", "spawners_remove", "spawners_reset", "groups_set", "groups_remove",
+            "raids_set", "raids_remove", "raid_launch", "raid_stop");
+        // (0.2.0, lane B4) teams (teams_member takes `action`), PvP, protected bases and objects, chest labels. Turning PvP on or
+        // off and raising or lowering a base's or an object's protection (objects_remove lowers it) are sensitive: asked again
+        Add("teams", R.Moderator, false, "teams_list", "pvp_get");
+        Add("teams", R.Admin, true, "teams_set", "teams_remove", "teams_member");
+        Add("teams", R.Admin, true, true, "pvp_set");
+        Add("bases", R.Moderator, false, "bases_list", "objects_list");
+        Add("bases", R.Admin, true, "chest_label");
+        Add("bases", R.Admin, true, true, "bases_set", "objects_protect", "objects_remove");
+        // (0.2.0, lane B5) per-player powers (they end when the player leaves), kept item stat edits and the progression rules
+        // (item edits live in "items", the rules in "progression"); setting an item edit or a rule is sensitive
+        Add("powers", R.Moderator, false, "powers_get");
+        Add("powers", R.Admin, true, "powers_set");
+        Add("items", R.Moderator, false, "item_edit_fields", "item_edits_list");
+        Add("items", R.Admin, true, "item_edits_remove");
+        Add("items", R.Admin, true, true, "item_edits_set");
+        Add("progression", R.Moderator, false, "progression_rules_get");
+        Add("progression", R.Admin, true, true, "progression_rules_set");
         // combat, rules
         Add("combat", R.Viewer, false, "health");
         Add("combat", R.Moderator, true, "heal");
@@ -158,6 +195,11 @@ public static class KapPolicy
         ["state"] = "server.state",
         ["metrics"] = "server.metrics",
         ["log"] = "server.log",
+        // (0.2.0) the combat tally's live rows: whoever may read the tally
+        ["tally"] = "combat.combat_tally",
+        // (0.2.0, lane B3) the spawners' and raids' live status: whoever may read their lists
+        ["spawners"] = "spawners.spawners_list",
+        ["raids"] = "spawners.raids_list",
     };
 
     /// <summary>The explicit rule, or null for unknown or blocked operations.</summary>
@@ -167,12 +209,38 @@ public static class KapPolicy
         return ByOp.GetValueOrDefault(op);
     }
 
+    /// <summary>The rule for a call with its arguments: an op whose arguments change what it does has a stricter rule for
+    /// that call (<see cref="ArgRules"/>), else <see cref="Rule(string)"/>.</summary>
+    public static KapOpRule? Rule(string op, JsonObject? args)
+    {
+        var rule = Rule(op);
+        return rule is not null && args is not null && ArgRule(op, args) is { } stricter ? stricter : rule;
+    }
+
+    /// <summary>Calls that a plain op rule cannot tell apart: <c>combat_tally {reset}</c> reads the tally, with reset it
+    /// clears it for everyone (a write: audited, an admin's). The permission is its own, so a role may read the tally
+    /// without being able to reset it.</summary>
+    public static readonly IReadOnlyList<KapOpRule> ArgRules =
+    [
+        new KapOpRule("combat_tally", "combat", "combat.combat_tally_reset", R.Admin, true, false),
+    ];
+
+    private static KapOpRule? ArgRule(string op, JsonObject args)
+    {
+        // fails closed: any value of `reset` but a plain false counts as a reset (Kiln.Admin resets only on true)
+        if (op == "combat_tally" && args.ContainsKey("reset") && !(args["reset"] is JsonValue v && v.TryGetValue<bool>(out var b) && !b))
+            return ArgRules[0];
+        return null;
+    }
+
     /// <summary>The permission specs each KAP module declares (registered by the auth component).</summary>
     public static IReadOnlyList<PermissionSpec> PermissionsOf(string module)
     {
         var list = Table.Where(r => r.Module == module && r.Permission is not null)
             .Select(r => new PermissionSpec(r.Permission!, Title(r.Op)) { DefaultRole = r.DefaultRole, Sensitive = r.Sensitive })
             .ToList();
+        list.AddRange(ArgRules.Where(r => r.Module == module).Select(r =>
+            new PermissionSpec(r.Permission!, Title(r.Op) + " (reset)") { DefaultRole = r.DefaultRole, Sensitive = r.Sensitive }));
         switch (module)
         {
             case "server":
