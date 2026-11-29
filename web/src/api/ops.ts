@@ -454,6 +454,18 @@ export function crashRule(c: CrashRestart): string {
   return `After a crash the server is started again, waiting ${backoffText(c.backoffSeconds)}; after ${c.limit} restart${c.limit === 1 ? "" : "s"} in ${c.windowMinutes} minutes it stays down until it is started by hand. Requested restarts count too. A stop never restarts it.`;
 }
 
+/** 0.1.7 (AlphaNovaLight, GTXGaming): the Stop or Restart dialog's note when the host itself starts the server again
+ * after it stops (a rented host's watchdog), so Stop there doesn't keep it off. The host says so with KILN_RESTART=host
+ * (restart via "host"); a hosted panel (a kiln.nexus name) with no known restart route is usually on such a host.
+ * Text only: Stop still saves and stops the server. null: no note. */
+export function hostRestartNote(restart: { supported?: string; via?: string | null } | null | undefined, hostname: string): string | null {
+  const supported = restart?.supported === "supported";
+  if (restart?.via === "host") return `Your host starts the server again when it stops. To keep it off, use your host's own panel${supported ? "; to restart it, use Restart" : ""}.`;
+  const hosted = /(^|\.)kiln\.nexus$/.test(hostname.toLowerCase().replace(/\.$/, ""));
+  if (!supported && hosted) return "On a rented host, the host usually starts the server again when it stops. To keep it off, use your host's own panel.";
+  return null;
+}
+
 /** What the supervisor is doing, in one line. */
 export function phaseLine(s: SupervisorState | null, fresh: boolean): string {
   if (!s) return "No supervisor has written its state for this server yet.";

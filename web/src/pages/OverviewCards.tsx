@@ -12,6 +12,7 @@ import { Link } from "react-router-dom";
 import { ep, useSession } from "../app/context";
 import { panel } from "../app/panel";
 import { SERVER_ID } from "../api/kapSocket";
+import { hostRestartNote } from "../api/ops";
 import { layoutOf, type DashboardLayout } from "../api/panel";
 import { Widget, widgetsOf } from "../ext/Widgets";
 import { can } from "../state/session";
@@ -97,7 +98,7 @@ function ServerCard() {
           <dd>{s.restart?.supported === "supported" ? <Pill tone="ok">supported ({s.restart.via ?? "host"})</Pill> : <Pill tone="warn">unknown</Pill>}</dd>
         </dl>
       )}
-      <RestartControls supported={s?.restart?.supported === "supported"} />
+      <RestartControls supported={s?.restart?.supported === "supported"} via={s?.restart?.via} />
     </Card>
   );
 }
@@ -147,8 +148,8 @@ function PanelCard() {
 }
 
 /** Restart (or stop) with a countdown, typed confirmation and cancel. `compact` (the setup wizard): one "Restart now"
- * button, shown only where restarts are supported. */
-export function RestartControls({ supported, compact }: { supported: boolean; compact?: boolean }) {
+ * button, shown only where restarts are supported. `via`: who restarts it (0.1.7: "host" puts the host note in the dialog). */
+export function RestartControls({ supported, compact, via }: { supported: boolean; compact?: boolean; via?: string | null }) {
   const has = useHasOp(SERVER_ID, "server_restart");
   const hasCancel = useHasOp(SERVER_ID, "server_restart_cancel");
   const call = useAdminCaller(SERVER_ID);
@@ -162,6 +163,8 @@ export function RestartControls({ supported, compact }: { supported: boolean; co
   const secs = Number(seconds);
   const secsOk = Number.isInteger(secs) && secs >= 0 && secs <= 3600;
   const ok = secsOk && confirm.trim().toLowerCase() === word;
+  // 0.1.7: a rented host's watchdog starts the server again after a stop; the dialog says so (text only)
+  const hostNote = hostRestartNote({ supported: supported ? "supported" : "unknown", via }, typeof location === "undefined" ? "" : location.hostname);
   return (
     <div className="wa-stack wa-gap">
       <div className="wa-row">
@@ -188,7 +191,8 @@ export function RestartControls({ supported, compact }: { supported: boolean; co
           </>
         }>
           <div className="wa-form">
-            <p className="wa-p">Players see a countdown in chat; the world is saved first. {supported ? "kilnctl's service starts the server again." : "The server stays off until someone starts it."}</p>
+            <p className="wa-p">Players see a countdown in chat; the world is saved first. {hostNote ? "" : supported ? "kilnctl's service starts the server again." : "The server stays off until someone starts it."}</p>
+            {hostNote && <p className="wa-note" role="note">{hostNote}</p>}
             <TextField label="Countdown (seconds, 0 to 3600)" value={seconds} onChange={setSeconds} inputMode="numeric" error={secsOk ? undefined : "A whole number of seconds, 0 to 3600."} />
             <TextField label="Message for the players (optional)" value={message} onChange={setMessage} maxLength={200} />
             <TextField label={`Type "${word}" to confirm`} value={confirm} onChange={setConfirm} autoComplete="off" />

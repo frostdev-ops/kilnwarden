@@ -57,7 +57,7 @@ export function ModsPage() {
       <div aria-live="polite">{msg && <Banner tone={msg.tone} title={msg.text} actions={<Button size="s" kind="ghost" onClick={() => setMsg(null)}>Close</Button>} />}</div>
       {waiting.length > 0 && (
         <Banner tone="warn" title={`${waiting.length} change${waiting.length > 1 ? "s" : ""} wait for the next start`}
-          actions={data?.restart?.supported === "supported" ? <RestartControls supported compact /> : undefined}>
+          actions={data?.restart?.supported === "supported" ? <RestartControls supported compact via={data?.restart?.via} /> : undefined}>
           {data?.restart?.supported === "supported" ? "Restart the server to apply them: the world is saved first, and players see a countdown." : "Stop and start the server to apply them (nothing known brings this server back after a stop)."}
         </Banner>
       )}

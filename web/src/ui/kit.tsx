@@ -243,12 +243,19 @@ export function Button({ kind = "default", size, children, onClick, type = "butt
   );
 }
 
-/** A dialog in a portal: Escape and the backdrop close it; focus goes in and comes back. */
+/** A dialog in a portal: Escape and the backdrop close it; focus goes in and comes back. The focus moves in ONCE, when
+ * the dialog opens: re-renders (a live status refresh behind it, the user's own typing, a new inline onClose each time)
+ * never move it again (0.1.7: before, every re-render sent it back to the first field; AlphaNovaLight). */
 export function Modal({ title, onClose, children, footer, wide }: { title: ReactNode; onClose: () => void; children: ReactNode; footer?: ReactNode; wide?: boolean }) {
   const id = useId();
   const box = useRef<HTMLDivElement>(null);
+  // the latest onClose, read when a key or the backdrop closes the dialog (callers pass a new arrow on each render)
+  const close = useRef(onClose);
+  close.current = onClose;
+  // where the focus was before the dialog opened, read in the first render: an autoFocus field takes the focus during
+  // the first commit, before any effect could see the opener
+  const [before] = useState(() => (typeof document === "undefined" ? null : (document.activeElement as HTMLElement | null)));
   useEffect(() => {
-    const before = document.activeElement as HTMLElement | null;
     // a field that took the focus itself (autoFocus) keeps it; else the first control gets it
     if (!box.current?.contains(document.activeElement)) box.current?.querySelector<HTMLElement>("input, select, textarea, button:not(.wa-modal-x)")?.focus();
     const key = (e: globalThis.KeyboardEvent) => {
@@ -257,7 +264,7 @@ export function Modal({ title, onClose, children, footer, wide }: { title: React
       if (all[all.length - 1] !== box.current) return;
       if (e.key === "Escape") {
         e.stopPropagation();
-        onClose();
+        close.current();
       } else if (e.key === "Tab") {
         const f = [...(box.current?.querySelectorAll<HTMLElement>("a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex='-1'])") ?? [])]
           .filter((el) => el.offsetParent !== null);
@@ -272,9 +279,9 @@ export function Modal({ title, onClose, children, footer, wide }: { title: React
       document.removeEventListener("keydown", key);
       before?.focus?.();
     };
-  }, [onClose]);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps -- once per opening: see above
   return createPortal(
-    <div className="k-modal-backdrop wa-backdrop" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+    <div className="k-modal-backdrop wa-backdrop" onMouseDown={(e) => e.target === e.currentTarget && close.current()}>
       <div ref={box} className={"k-modal wa-modal" + (wide ? " wa-modal-wide" : "")} role="dialog" aria-modal="true" aria-labelledby={id}>
         <div className="k-modal-head">
           <h2 className="k-modal-title" id={id}>{title}</h2>

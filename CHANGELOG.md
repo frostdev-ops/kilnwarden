@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.7 (2026-11-28)
+
+Kilnwarden 0.1.7 needs Kiln 0.2.0-dev.31.31 or later on the server, as 0.1.6 does.
+
+- Fixed: in dialogs such as Stop the server, the focus jumped back to the first field every second while the panel
+  refreshed, so the other fields couldn't be typed in. Thanks to AlphaNovaLight.
+- The Stop and Restart dialogs say when your host starts the server again after it stops (a rented host's own
+  watchdog), so Stop doesn't keep it off there: use your host's own panel for that. Thanks to AlphaNovaLight.
+
 ## 0.1.6 (2026-11-28)
 
 Kilnwarden 0.1.6 needs Kiln 0.2.0-dev.31.31 or later on the server, as 0.1.5 does.

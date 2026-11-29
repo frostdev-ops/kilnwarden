@@ -80,7 +80,7 @@ export function ModsStep({ route, back, next }: { route: Route | ""; back: () =>
       {data && isPartError(data.updates) && <Banner tone="warn" title="The server isn't answering about mods right now.">You can add mods later on the Mods page.</Banner>}
       {staged.length > 0 && (
         <Banner tone="ok" title={`${staged.join(", ")}: installs at the next restart.`}>
-          <RestartControls supported={supported} compact />
+          <RestartControls supported={supported} compact via={data?.restart?.via} />
         </Banner>
       )}
       {!plan ? (
