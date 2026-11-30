@@ -156,9 +156,9 @@ for (const [label, viewport] of SIZES) {
     await give.fill('sword');
     await expect(page.locator('.ka-pick-list .ka-pick-row').first()).toBeVisible();
     await expect(page.locator('.ka-pick-list img')).toHaveCount(0);
-    // the owner's rule for 0.2.1: no internal id line under a name (the admin pages draw it; the panel's theme hides it)
+    // the owner's rule for 0.2.1: no internal id line under a name (the admin pages of Kiln 0.2.0-dev.31.35 drew it and the
+    // panel's theme hid it; since Kiln 0.2.0-dev.32 they draw none, the id is the row's hover title). None shows either way
     const ids = page.locator('.ka-pick-list .ka-pick-row .ka-pick-meta > small');
-    expect(await ids.count()).toBeGreaterThan(0);
     expect(await ids.evaluateAll((els) => els.filter((e) => (e as HTMLElement).offsetParent !== null).length)).toBe(0);
     await listInsideModal(page);
     await settled(page);
@@ -181,6 +181,8 @@ for (const [label, viewport] of SIZES) {
     await page.goto('/servers/this/admin/zones');
     await expect(page.getByRole('heading', { level: 1, name: 'Zones' })).toBeVisible();
     await settled(page);
+    // (0.2.3) a new zone's form opens on the kind tiles (Kiln 0.2.0-dev.32.1): the full form has the centre's map button
+    await page.getByTestId('zone-kind-advanced').click();
     await page.getByRole('button', { name: /Pick on the map/ }).first().click();
     await expect(page.getByRole('dialog', { name: /Pick a spot on the map/ })).toBeVisible();
     await settled(page);

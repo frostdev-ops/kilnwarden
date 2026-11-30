@@ -83,3 +83,19 @@ test('vendored built admin-ui matches its recorded upstream SHA and file hashes'
     expect(createHash('sha256').update(readFileSync(resolve(dir, path))).digest('hex')).toBe(hash);
   }
 });
+
+test('the patches applied to the admin pages before their build are in the repo, as VENDOR.json hashed them, and name their Kiln commit', async () => {
+  // web/scripts/refresh-admin-ui.sh --export <kiln> <commit> --patch <file>: the bundle is rebuilt from the commit and these
+  const { createHash } = await import('node:crypto');
+  const { readFileSync } = await import('node:fs');
+  const { resolve } = await import('node:path');
+  const web = resolve(import.meta.dir, '..');
+  const manifest = JSON.parse(readFileSync(resolve(web, 'vendor/admin-ui/VENDOR.json'), 'utf8')) as { kilnCommit: string; patches?: { file: string; sha256: string }[] };
+  expect(manifest.patches?.map((p) => p.file)).toEqual(['scripts/admin-ui-heal-default.patch']);
+  for (const p of manifest.patches ?? []) {
+    expect(p.file).toMatch(/^scripts\/admin-ui-[a-z0-9-]+\.patch$/);
+    const text = readFileSync(resolve(web, p.file));
+    expect(createHash('sha256').update(text).digest('hex')).toBe(p.sha256);
+    expect(text.toString('utf8')).toContain(manifest.kilnCommit);
+  }
+});

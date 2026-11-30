@@ -288,6 +288,41 @@ test('a team is made, a base is protected for it (sensitive: proof first) and th
   await ctx.close();
 });
 
+test("a PvP-only zone: the Zones page's PvP zone preset refuses nothing else; a base of two Flame Altars lists both", async ({ browser }) => {
+  // the "PvP zone" preset (AlphaNovaLight 11-29; Kiln 0.2.0-dev.32.1's admin pages): zones_add with no denies and pvp
+  // "arena", so no other permission changes inside, and no question about owners
+  const { ctx, page, errors } = await owner(browser);
+  const sent: Record<string, unknown>[] = [];
+  page.on('websocket', (ws) => ws.on('framesent', (f) => { try { sent.push(JSON.parse(String(f.payload))); } catch { /* not JSON */ } }));
+  await page.goto('/servers/this/admin/bases');
+  // (zones_add is an admin's and asks for no recent password; the proof is given anyway, as an earlier action would have)
+  expect((await jsonCall(page, '/api/auth/reauth', 'POST', { password: ownerPassword })).status).toBeLessThan(300);
+  const key = '6f1c2a90-0000-4000-8000-000000000001';
+  await expect(page.getByTestId(`base-expand-${key}`)).toContainText('2 altars');
+  await page.getByTestId(`base-expand-${key}`).click();
+  const altars = page.getByTestId(`base-altars-${key}`);
+  await expect(altars).toContainText("Brannoc's hall");
+  await expect(altars).toContainText('Flame Altar 2/2');
+  await expect(altars).toContainText('3');
+  await expect(page.getByTestId('base-altar-5102-show')).toBeVisible();
+  await shot(page, 'deckout-bases-altars-desktop');
+  await page.getByRole('navigation', { name: 'Modules' }).getByRole('link', { name: 'Zones', exact: true }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Protection zones' })).toBeVisible();
+  const form = page.locator('form', { has: page.getByText('Add a zone', { exact: true }) });
+  await form.getByTestId('zone-kind-pvp').click();
+  await form.locator('#zone-name').fill('Duel ring');
+  for (const [k, v] of [['x', '3900'], ['y', '60'], ['z', '2100']]) await form.getByRole('textbox', { name: k, exact: true }).fill(v);
+  await form.getByRole('button', { name: 'Add zone', exact: true }).click();
+  await expect(page.getByText('Added Duel ring')).toBeVisible();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(page.getByRole('row', { name: /Duel ring/ })).toContainText('PvP zone');
+  const req = sent.find((f) => f.t === 'req' && f.op === 'zones_add') as { args?: Record<string, unknown> } | undefined;
+  expect(req?.args).toMatchObject({ name: 'Duel ring', deny: [], pvp: 'arena', owners: [], allowAdmins: true, kinds: null, base: null, heal: null, calm: false });
+  expect((await auditOps(page)).some((e) => e.op === 'kap.zones_add' && e.ok)).toBe(true);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
 test("a player's Powers: switched on from the session view, audited, and listed on the players op", async ({ browser }) => {
   const { ctx, page, errors } = await owner(browser);
   await page.goto('/servers/this/admin/players');
@@ -315,10 +350,13 @@ test('the Items page has Edits and Progression: an edit is kept and reverted, a 
   await page.locator('input.k-num').fill('150');
   await page.locator('input.k-num').blur();  // the number is taken when the field is left
   await page.getByRole('button', { name: 'Save edit', exact: true }).click();
-  await expect(page.getByRole('cell', { name: 'game:iron_sword' })).toBeVisible();
+  // (0.2.3) the admin pages of Kiln 0.2.0-dev.32.1 name the item by its display name once the game's names are read
+  // ("Iron Sword"), before that by its id
+  const edited = page.getByRole('table', { name: 'Saved edits' }).getByRole('row', { name: /Iron Sword|game:iron_sword/ });
+  await expect(edited).toBeVisible();
   expect((await auditOps(page)).some((e) => e.op === 'kap.item_edits_set' && e.ok)).toBe(true);
-  await page.getByRole('button', { name: 'Revert', exact: true }).click();
-  await expect(page.getByRole('cell', { name: 'game:iron_sword' })).toHaveCount(0);
+  await edited.getByRole('button', { name: 'Revert', exact: true }).click();
+  await expect(edited).toHaveCount(0);
   await page.getByRole('radio', { name: 'Progression' }).click();
   await expect(page.getByText('Progression settings')).toBeVisible();
   await page.getByRole('radio', { name: 'Half' }).click();

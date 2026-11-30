@@ -157,6 +157,12 @@ export interface SpawnResult {
 export interface SettingsGet {
     values: Record<string, number | boolean | string | null>;
     write_supported: boolean;
+    /** The game's own range of each numeric setting (durations in nanoseconds, as the values); Kiln.Admin since 0.2.0-dev.32.
+     * settings_set keeps an operator inside it, so the sliders follow it. */
+    ranges?: Record<string, {
+        min: number;
+        max: number;
+    }>;
 }
 export interface SettingsSet {
     path: string;
@@ -227,6 +233,13 @@ export interface GameplayStatus {
     zones?: number;
     denied?: number;
     canceled?: number;
+    /** the zone effects this Kiln.Admin has ("heal", "calm"; 0.2.0-dev.32.1): a client shows a zone's heal and
+     *  calm switches only when listed. Absent on an older Kiln.Admin */
+    zoneEffects?: string[];
+    /** calm zones work here now (Combat.Shelter behind the combat.shelter capability) */
+    calmActive?: boolean;
+    /** why not, when calmActive is false */
+    calmReason?: string | null;
 }
 export type ContentKind = "items" | "recipes" | "loot" | "drops";
 export interface ContentStatus {

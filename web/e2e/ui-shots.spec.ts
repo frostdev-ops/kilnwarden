@@ -264,6 +264,8 @@ for (const [label, viewport] of [['desktop', DESKTOP], ['phone', PHONE]] as cons
     await page.goto('/servers/this/admin/zones');
     await settle(page);
     await step(page, `${label}-x-picker-map-spot`, async () => {
+      // (0.2.3) the kind tiles first (Kiln 0.2.0-dev.32.1): the full form has the centre's map button
+      await page.getByTestId('zone-kind-advanced').click();
       await page.getByRole('button', { name: /Pick on the map/ }).first().click();
       await expect(page.getByRole('dialog', { name: /Pick a spot on the map/ })).toBeVisible();
     });

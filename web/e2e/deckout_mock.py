@@ -52,10 +52,15 @@ class DeckOut:
             "online": None, "createdBy": None,
         }]
         self.pvp = {"mode": "off", "playersMayCreateTeams": True}
+        # one base of two Flame Altars, as the kiln mock's altars_list has them (5101 "Brannoc's hall", level 3, and 5102
+        # with no name, level 2, both of base ...0001; in the game, altars whose areas touch are one base): AlphaNovaLight's
+        # "LakeShire 2 altar(s)" row
         self.bases = [{
             "id": "6f1c2a90-0000-4000-8000-000000000001", "present": True, "key": "6f1c2a90-0000-4000-8000-000000000001", "name": "Brannoc's hall",
-            "altars": [{"entity": 5101, "id": "6f1c2a90-0000-4000-8000-000000000001"}],
-            "min": {"x": 4140.0, "y": 0.0, "z": 1740.0}, "max": {"x": 4260.0, "y": 120.0, "z": 1860.0},
+            # (Kiln.Admin 0.2.0-dev.32.1: each altar line has altars_list's pos, level and name)
+            "altars": [{"entity": 5101, "id": "6f1c2a90-0000-4000-8000-000000000001", "pos": {"x": 4200.0, "y": 60.0, "z": 1800.0}, "level": 3, "name": "Brannoc's hall"},
+                       {"entity": 5102, "id": "6f1c2a90-0000-4000-8000-000000000002", "pos": {"x": 4700.0, "y": 62.0, "z": 1800.0}, "level": 2, "name": None}],
+            "min": {"x": 4140.0, "y": 0.0, "z": 1740.0}, "max": {"x": 4740.0, "y": 120.0, "z": 1860.0},
             "team": None, "players": [], "founder": None, "zone": None,
             "protect": {"on": False, "build": True, "kinds": ["door", "station", "altar", "container", "bed"], "transfer": True, "altar": True, "allowAdmins": True},
         }]
@@ -274,6 +279,82 @@ class DeckOut:
             self.pvp["playersMayCreateTeams"] = bool(req["playersMayCreateTeams"])
         self.note(f"pvp {self.pvp['mode']} by {req.get('by') or 'the panel'}")
         return self.op_pvp_get(req)
+
+    # Kilnwarden's zone fields as Kiln.Admin 0.2.0-dev.32.1 has them (Ops.Gameplay.cs, Ops.ZoneEffects.cs): pvp "safe" |
+    # "arena", kinds, base, the transfer and altar actions (since 0.2.0-dev.31.33), heal (1 to 25 percent of the maximum
+    # health every 2 s) and calm (enemies leave the players inside alone). The kiln mock's zones_add knows only the
+    # launcher's fields. On a zone that is there already EVERY key the request leaves out keeps what the zone had (null
+    # clears; before 32.1 deny went back to the five defaults, owners to none and allowAdmins to true); a zone must refuse
+    # an action, be a safe or PvP zone, heal or be calm.
+    ZONE_ACTIONS = ["build", "break", "terraform", "interact", "loot", "craft", "spawn", "transfer", "altar"]
+    ZONE_KINDS = ["container", "door", "station", "altar", "bed", "switch", "portal", "npc", "creature", "other"]
+    ZONE_DEFAULT_DENY = ["build", "break", "terraform", "interact", "loot"]
+
+    def op_gameplay_status(self, req):
+        # the zone effects this Kiln.Admin has, and calm working (Combat.Shelter there)
+        return {**super().op_gameplay_status(req), "zoneEffects": ["heal", "calm"], "calmActive": True, "calmReason": None}
+
+    @staticmethod
+    def _zone_row(z):
+        return {"kinds": None, "pvp": None, "base": None, "baseFound": None, "shape": "sphere", "min": None, "max": None,
+                **z, "heal": z.get("heal"), "calm": bool(z.get("calm")), "calmActive": bool(z.get("calm")), "calmReason": None}
+
+    def op_zones_list(self, _):
+        return [self._zone_row(z) for z in copy.deepcopy(self.zones)]
+
+    def op_zones_add(self, req):
+        ma = self._ma
+        name = req.get("name").strip() if isinstance(req.get("name"), str) else ""
+        if not name or len(name) > 64:
+            raise _err(ma, "name required (up to 64 characters)")
+        had = next((z for z in self.zones if z["name"].lower() == name.lower()), None)
+
+        def kept(key):
+            return had is not None and key not in req
+
+        if isinstance(req.get("deny"), list):
+            deny = list(req["deny"])
+        else:
+            deny = list(had.get("deny") or []) if kept("deny") else list(self.ZONE_DEFAULT_DENY)
+        for a in deny:
+            if a not in self.ZONE_ACTIONS:
+                raise _err(ma, f"unknown action '{a}' ({', '.join(self.ZONE_ACTIONS)})")
+        owners = list(had.get("owners") or []) if kept("owners") else [str(o) for o in (req.get("owners") or [])]
+        for o in owners:
+            if not str(o).isdigit() or int(o) <= 76561197960265728:
+                raise _err(ma, "owners must be SteamID64s")
+        allow = had.get("allowAdmins", True) if kept("allowAdmins") else req.get("allowAdmins", True) is not False
+        kinds = had.get("kinds") if kept("kinds") else req.get("kinds")
+        if kinds is not None and (not isinstance(kinds, list) or any(k not in self.ZONE_KINDS for k in kinds)):
+            raise _err(ma, "kinds must be a list of " + ", ".join(self.ZONE_KINDS))
+        pvp = (had.get("pvp") if kept("pvp") else req.get("pvp")) or None
+        if pvp not in (None, "safe", "arena"):
+            raise _err(ma, 'pvp must be "safe", "arena" or null')
+        heal = had.get("heal") if kept("heal") else req.get("heal")
+        if heal is not None and (isinstance(heal, bool) or not isinstance(heal, (int, float)) or not 1 <= heal <= 25):
+            raise _err(ma, "heal must be a number from 1 to 25 (percent of the maximum health every 2 s), or null")
+        calm = bool(had.get("calm")) if kept("calm") else req.get("calm") is True
+        if not deny and pvp is None and heal is None and not calm:
+            raise _err(ma, "a zone refuses at least one action, is a safe or arena zone, heals or is calm")
+        base = (had.get("base") if kept("base") else req.get("base")) or None
+        z = {"name": name, "id": had["id"] if had else 100 + len(self.zones), "active": True, "deny": deny, "owners": owners,
+             "allowAdmins": allow, "kinds": kinds, "pvp": pvp, "heal": heal, "calm": calm, "base": base}
+        if base:
+            b = next((b for b in self.bases if b["present"] and any(a["id"] == base for a in b["altars"])), None)
+            if b is None:
+                raise _err(ma, f"no base has the Flame Altar {base} now")
+            mn, mx = b["min"], b["max"]
+            z.update(pos={"x": (mn["x"] + mx["x"]) / 2, "y": mn["y"], "z": (mn["z"] + mx["z"]) / 2},
+                     radius=((mx["x"] - mn["x"]) ** 2 + (mx["z"] - mn["z"]) ** 2) ** 0.5 / 2, shape="box", min=dict(mn), max=dict(mx), baseFound=True)
+        else:
+            # a centre or radius left out: the zone's
+            radius = had["radius"] if kept("radius") else self._num(req, "radius")
+            if not 1 <= radius <= 2000:
+                raise _err(ma, "radius must be 1 to 2000 metres")
+            z.update(pos={k: (had["pos"][k] if kept(k) else self._num(req, k)) for k in "xyz"}, radius=radius, shape="sphere", min=None, max=None, baseFound=None)
+        self.zones = [x for x in self.zones if x["name"].lower() != name.lower()] + [z]
+        self.note(f"zone '{name}' set: deny {','.join(deny) or '-'}" + (f", pvp {pvp}" if pvp else "") + (f", heals {heal:g}%" if heal else "") + (", calm" if calm else ""))
+        return self.op_zones_list({})
 
     def op_bases_list(self, _):
         return copy.deepcopy(self.bases)

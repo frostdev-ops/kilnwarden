@@ -261,6 +261,60 @@ public class DefensivePolicyTests
         Assert.False(KapGate.CheckOp(moderator, "teams_member", new JsonObject { ["team"] = "t", ["steamId"] = "1", ["action"] = "add" }, f.Registry).Allowed);
     }
 
+    /// <summary>(0.2.3, the zone presets of Kiln 0.2.0-dev.32.1's admin pages) Heal and calm are fields of zones_add, as
+    /// pvp ("safe", "arena"), kinds and base have been since 0.2.0: whatever a zone request carries (a PvP zone, a Safe zone
+    /// that heals and calms, the map's radius-only change) it is the zones_add row, an admin's write that asks for no
+    /// recent password, refused to viewers and moderators. The server's PvP mode is not a zone field: only pvp_set turns
+    /// PvP on (the PvP tile's "Allow PvP in PvP zones" too), an admin's with a recent password. bases_list's altar lines
+    /// (pos, level, name) are a moderator's read, as altars_list is.</summary>
+    [Fact]
+    public void Zone_presets_ride_on_zones_add_and_only_pvp_set_turns_pvp_on_with_a_recent_password()
+    {
+        using var f = new Fixture();
+        var viewer = f.PrincipalAs("viewer");
+        var moderator = f.PrincipalAs("moderator");
+        var admin = f.PrincipalAs("admin");
+        var later = f.Time.GetUtcNow().AddHours(2);  // no proof of this session is recent then
+        JsonObject Zone(string name, Action<JsonObject>? more = null)
+        {
+            var z = new JsonObject { ["name"] = name, ["x"] = 3900.0, ["y"] = 60.0, ["z"] = 2100.0, ["radius"] = 30.0 };
+            more?.Invoke(z);
+            return z;
+        }
+        var requests = new[]
+        {
+            Zone("Duel ring", z => { z["deny"] = new JsonArray(); z["owners"] = new JsonArray(); z["allowAdmins"] = true; z["kinds"] = null; z["base"] = null; z["pvp"] = "arena"; }),
+            Zone("Haven", z => { z["deny"] = new JsonArray(); z["owners"] = new JsonArray(); z["allowAdmins"] = true; z["kinds"] = null; z["base"] = null; z["pvp"] = "safe"; z["heal"] = 4; z["calm"] = true; }),
+            Zone("Haven", z => { z["deny"] = new JsonArray(); z["owners"] = new JsonArray(); z["allowAdmins"] = true; }),
+        };
+        var rule = KapPolicy.Rule("zones_add")!;
+        Assert.Equal(("zones", "zones.zones_add", Kilnwarden.Modules.BuiltinRole.Admin, true, false), (rule.Module, rule.Permission, rule.DefaultRole, rule.Write, rule.Sensitive));
+        foreach (var args in requests)
+        {
+            Assert.Same(rule, KapPolicy.Rule("zones_add", args));  // no field makes it another rule
+            Assert.False(KapGate.CheckOp(viewer, "zones_add", args, f.Registry).Allowed);
+            Assert.False(KapGate.CheckOp(moderator, "zones_add", args, f.Registry).Allowed);
+            Assert.True(KapGate.CheckOp(admin, "zones_add", args, f.Registry, later).Allowed);
+        }
+        var remove = KapPolicy.Rule("zones_remove")!;
+        Assert.Equal((Kilnwarden.Modules.BuiltinRole.Admin, true, false), (remove.DefaultRole, remove.Write, remove.Sensitive));
+        Assert.False(KapGate.CheckOp(moderator, "zones_remove", new JsonObject { ["name"] = "Haven" }, f.Registry).Allowed);
+        Assert.True(KapGate.CheckOp(viewer, "zones_list", null, f.Registry).Allowed);
+        Assert.True(KapGate.CheckOp(viewer, "gameplay_status", null, f.Registry).Allowed);  // zoneEffects, calmActive: what the tiles show
+        // PvP on for the whole server: pvp_set only, an admin's, asked again without a recent proof
+        var arenas = new JsonObject { ["mode"] = "arenas" };
+        Assert.False(KapGate.CheckOp(moderator, "pvp_set", arenas, f.Registry).Allowed);
+        Assert.True(KapGate.CheckOp(moderator, "pvp_get", null, f.Registry).Allowed);
+        var stale = KapGate.CheckOp(admin, "pvp_set", arenas, f.Registry, later);
+        Assert.False(stale.Allowed);
+        Assert.Equal("reauth_required", stale.Code);
+        Assert.True(KapGate.CheckOp(admin, "pvp_set", arenas, f.Registry, requireRecent: false).Allowed);
+        // the Bases page's altar lines: who may see where the altars stand
+        Assert.False(KapGate.CheckOp(viewer, "bases_list", null, f.Registry).Allowed);
+        Assert.True(KapGate.CheckOp(moderator, "bases_list", null, f.Registry).Allowed);
+        Assert.Equal(KapPolicy.Rule("altars_list")!.DefaultRole, KapPolicy.Rule("bases_list")!.DefaultRole);
+    }
+
     [Fact]
     public async Task Reauth_contract_and_session_scope()
     {

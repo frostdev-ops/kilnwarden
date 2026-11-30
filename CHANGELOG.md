@@ -1,5 +1,36 @@
 # Changelog
 
+## 0.2.3 (2026-11-30)
+
+Kilnwarden 0.2.3 needs Kiln 0.2.0-dev.31.35 or later on the server, as 0.2.2 did. It brings the admin pages of Kiln
+0.2.0-dev.32.1: zone presets on the map and the Zones page, and every Flame Altar of a base. Thanks to AlphaNovaLight,
+who asked for the presets, asked for healing to be a choice, and found that changing one thing on a zone reset the rest.
+
+- **Zone presets.** Right-click the map, **New zone here…**: give it a name, drag the circle to size it, then pick a
+  tile. **PvP zone**: players may fight each other there, and nothing else changes. **Safe zone**: no PvP, and two
+  switches on the tile: **Enemies leave players alone** (on) and **Heal players inside** (4 % of their health every
+  2 s, off until you turn it on). The tile says what the zone will do as the switches stand. The circle takes the
+  tile's colour; **Advanced…** is the full form as before. The Zones page has the same tiles, plus **Custom**, and the
+  full form can set the heal rate (1 to 25 %) and calm on any zone.
+- **Healing and keeping enemies off need Kiln 0.2.0-dev.32.1 on the server.** With an older Kiln the tiles still make
+  PvP and safe (no PvP) zones, without the two switches, and the panel sends the server nothing it would not keep.
+- **The PvP tile tells you when PvP is off** and offers **Allow PvP in PvP zones** (it sets PvP to "PvP zones only" for
+  the whole server, after the same question as the Teams page, and asks for your password again if you haven't given
+  it recently). A role that may not change it is told who can.
+- **Zones say what they are.** The Zones table shows "PvP zone", "Safe zone", "Heals 4 %" and "Calm"; the map's popup
+  and Live tab say the same, and the map draws PvP zones in ember, safe zones in green and other zones in blue. A calm
+  zone that can't keep enemies off on your server says so, with the reason.
+- **Changing one thing keeps the rest.** On Kiln 0.2.0-dev.32.1 a zone change that leaves a field out keeps what the
+  zone had (before, it reset the zone's denies, owners and admins switch). The panel's own changes always send those
+  three, so an older Kiln keeps them too. A zone that follows a base no longer offers "Change the radius…", and a zone
+  changed on the Zones page keeps its exact radius.
+- **Each Flame Altar of a base.** On the Bases page, "2 altars" opens the row: each altar's name, level, position,
+  "Abandoned" where it is, and **Show on the map**, which flashes its pin. On the map, a pin names its base ("Brannoc's
+  hall · altar 2 of 2"), the Live tab lists altars under their base, and **Show base** fits the whole base in view.
+- **Smaller things.** "Arena" is now "PvP zone" and "Only in arenas" is "PvP zones only". A zone that refuses nothing
+  no longer asks "A zone without owners?". A raid saved on a calm zone says so and the notice stays until you close
+  it. The world sliders follow the game's own ranges where the server reports them (Kiln 0.2.0-dev.32 or later).
+
 ## 0.2.2 (2026-11-30)
 
 Kilnwarden 0.2.2 needs Kiln 0.2.0-dev.31.35 or later on the server, as 0.2.1 did. Setting up hosted access again, or

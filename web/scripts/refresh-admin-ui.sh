@@ -11,6 +11,14 @@
 #   web/scripts/refresh-admin-ui.sh --export <kiln repo or worktree> <commit>
 #       builds from `git archive <commit> launcher` in a scratch folder instead: nothing in the kiln checkout is
 #       touched (no node_modules, no dist), and any commit can be vendored without a worktree of its own.
+#
+#   web/scripts/refresh-admin-ui.sh --export <kiln repo> <commit> --patch <file> [--patch <file> ...]
+#       the same, with Kilnwarden's own changes to the admin pages applied (git apply, in order) to the exported tree
+#       before the build. Each patch is a file in this repo (web/scripts/admin-ui-*.patch) whose text says the Kiln
+#       commit it is against and why; VENDOR.json records each one with its hash, so the bundle can be rebuilt from the
+#       commit and the patches. Only with --export: a kiln worktree is never changed.
+#
+#   0.2.3: web/scripts/refresh-admin-ui.sh --export <kiln repo> v0.2.0-dev.32.1 --patch web/scripts/admin-ui-heal-default.patch
 set -euo pipefail
 here=$(cd "$(dirname "$0")/.." && pwd)
 dest="$here/vendor/admin-ui"
@@ -18,11 +26,19 @@ if [ "${1:-}" = "--export" ]; then
   repo=${2:?usage: refresh-admin-ui.sh --export <kiln repo> <commit>}; rev=${3:?usage: refresh-admin-ui.sh --export <kiln repo> <commit>}
   commit=$(git -C "$repo" rev-parse "$rev^{commit}")
   subject=$(git -C "$repo" log -1 --format=%s "$commit")
+  shift 3
+  patches=()
+  while [ $# -gt 0 ]; do
+    [ "$1" = "--patch" ] && [ -f "${2:-}" ] || { echo "usage: refresh-admin-ui.sh --export <kiln repo> <commit> [--patch <file>]..." >&2; exit 1; }
+    patches+=("$(cd "$(dirname "$2")" && pwd)/$(basename "$2")"); shift 2
+  done
   scratch=$(mktemp -d "${TMPDIR:-/tmp}/kwa-admin-ui.XXXXXX")
   trap 'rm -rf -- "$scratch"' EXIT
   git -C "$repo" archive "$commit" launcher | tar -x -C "$scratch"
+  for pf in "${patches[@]}"; do ( cd "$scratch" && git apply --whitespace=nowarn -p1 "$pf" ) || { echo "$pf does not apply to kiln $commit" >&2; exit 1; }; done
   kiln=$scratch
 else
+  patches=()
   kiln=${1:?usage: refresh-admin-ui.sh <kiln worktree> | --export <kiln repo> <commit>}
   kiln=$(cd "$kiln" && pwd)
   if [ -n "$(git -C "$kiln" status --porcelain -- launcher ':!launcher/packages/admin-ui/dist' ':!launcher/node_modules')" ]; then
@@ -49,12 +65,14 @@ bun -e '
   const { createHash } = require("node:crypto");
   const { readdirSync, readFileSync, statSync, writeFileSync } = require("node:fs");
   const { join, relative } = require("node:path");
-  const [dir, commit, subject] = process.argv.slice(1);
+  const [dir, commit, subject, web, ...patches] = process.argv.slice(1);
   const walk = (d) => readdirSync(d).flatMap((n) => (statSync(join(d, n)).isDirectory() ? walk(join(d, n)) : [join(d, n)]));
   const files = Object.fromEntries(walk(dir).sort().map((f) => [relative(dir, f), createHash("sha256").update(readFileSync(f)).digest("hex")]));
+  // the patches applied before the build (refresh-admin-ui.sh --patch): each file, as web/ names it, and its hash
+  const patched = patches.map((f) => ({ file: relative(web, f), sha256: createHash("sha256").update(readFileSync(f)).digest("hex") }));
   writeFileSync(join(dir, "VENDOR.json"), JSON.stringify({ package: "@kiln/admin-ui", kilnCommit: commit, kilnSubject: subject,
-    built: "bun run build:admin-ui (launcher/)", files }, null, 2) + "\n");
-' "$dest.new" "$commit" "$subject"
+    built: "bun run build:admin-ui (launcher/)", ...(patched.length ? { patches: patched } : {}), files }, null, 2) + "\n");
+' "$dest.new" "$commit" "$subject" "$here" "${patches[@]}"
 rm -rf "$dest"
 mv "$dest.new" "$dest"
-echo "vendored @kiln/admin-ui from kiln $commit into ${dest#$here/}"
+echo "vendored @kiln/admin-ui from kiln $commit${patches:+ with ${#patches[@]} patch(es)} into ${dest#$here/}"

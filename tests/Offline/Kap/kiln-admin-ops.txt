@@ -6,6 +6,8 @@
 # 0.2.0: server_stats (Ops.Stats.cs) and combat_tally (Ops.Tally.cs), Kiln 0.2.0-dev.31.33.
 # 0.2.0: lane B3's places_*, spawners_*, groups_*, raids_*, raid_launch, raid_stop; lane B4's teams_*, pvp_*, bases_*, objects_*,
 # chest_label; lane B5's powers_*, item_edit_fields, item_edits_*, progression_rules_* (Kiln 0.2.0-dev.31.33).
+# 0.2.3: Kiln 0.2.0-dev.32.1's Kiln.Admin registers the same ops as 0.2.0-dev.31.35's (zones_add and zones_list gained
+# heal and calm, gameplay_status zoneEffects, bases_list's altar lines pos, level and name: fields, not ops).
 admin_info
 altars_list
 arsenal_get

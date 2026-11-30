@@ -152,12 +152,43 @@
   .kw .wa-admin > .ka-mapwrap-page { padding: 8px 8px 10px; }
   .wa-map-note { padding: 8px 8px 0; }
   .kw .wa-admin .k-sform-row { grid-template-columns: minmax(0, 1fr); }
-  /* (0.2.1) the admin pages 31.35 give every table a 560 px minimum on a phone and let it scroll sideways in its own box;
-     the combat tally is made to fit one (it drops to Player, Dealt, Kills and Deaths), and the minimum pushed those
-     columns off the screen behind a wide first column. Its columns' own minimums decide there */
-  .kw .ka-page .k-table[aria-label="Combat tally"] > .k-table-head, .kw .ka-page .k-table[aria-label="Combat tally"] > .k-table-scroll,
-  .kw .ka-page .k-table[aria-label="Combat tally"] > .k-table-empty { min-width: min-content; }
+  /* (0.2.3) the combat tally's own phone fit comes with the admin pages of Kiln 0.2.0-dev.32.1 (.ka-table-fit): the
+     panel's override of 0.2.1 is gone. The Bases list (below) takes its phone layout here, where the panel's does: the
+     admin pages switch it at 760 px, and between 761 and 860 px its six columns ran out of the narrower column */
+  .kw .ka-bases-head { display: none; }
+  .kw .ka-bases-body { max-height: none; overflow: visible; }
+  .kw .ka-bases, .kw .ka-bases.can-edit { --cols: minmax(0, 1fr) auto; }
+  .kw .ka-base-row { grid-template-areas: "name act" "prot prot" "where where" "owner owner" "founder founder"; row-gap: 2px; padding: 10px 4px; }
+  .kw .ka-bases:not(.can-edit) .ka-base-row { grid-template-areas: "name name" "prot prot" "where where" "owner owner" "founder founder"; }
+  .kw .ka-base-name { grid-area: name; flex-wrap: wrap; row-gap: 6px; }
+  .kw .ka-base-row > .ka-base-name { overflow: visible; white-space: normal; }
+  .kw .ka-base-act { grid-area: act; }
+  .kw .ka-base-prot { grid-area: prot; }
+  .kw .ka-base-where { grid-area: where; color: var(--kw-text-3); }
+  .kw .ka-base-owner { grid-area: owner; }
+  .kw .ka-base-founder { grid-area: founder; }
+  .kw .ka-base-owner, .kw .ka-base-founder { font-size: 15.5px; }
+  .kw .ka-base-owner::before, .kw .ka-base-founder::before { content: attr(data-label) " "; font-family: var(--kw-font); font-weight: 500; font-size: 14.5px; color: var(--kw-text-3); margin-right: 4px; }
+  .kw .ka-base-altars { margin: 0 2px 10px 6px; }
+  .kw .ka-base-altar-show { margin-left: 0; }
 }
+
+/* (0.2.3) the Bases list of Kiln 0.2.0-dev.32.1 is a list of its own whose rows open on the base's Flame Altars, not a
+   design-system table: the panel's table look for its head and rows */
+.kw .ka-bases { font-size: 16px; }
+/* beside the panel's side column the list has about 650 px at 1280 px: the admin pages' minimums (210 px for the name,
+   six columns with Edit) ran it out of its column and scrolled it sideways, the names cut off. Here the name column
+   gives way first: the name and its altars button wrap onto two lines rather than push the row wider */
+@media (min-width: 861px) {
+  .kw .ka-bases { --cols: minmax(0, 1.6fr) 112px minmax(84px, 1fr) minmax(72px, .8fr) 92px; }
+  .kw .ka-bases.can-edit { --cols: minmax(0, 1.6fr) 112px minmax(84px, 1fr) minmax(72px, .8fr) 92px 48px; }
+  .kw .ka-bases-head, .kw .ka-base-row { column-gap: 10px; }
+  .kw .ka-base-row > .ka-base-name { flex-wrap: wrap; row-gap: 4px; white-space: normal; padding: 6px 0; }
+}
+.kw .ka-bases-head { font-family: var(--kw-font); font-size: 14.5px; font-weight: 500; letter-spacing: 0; color: var(--kw-text-3); box-shadow: inset 0 -1px 0 var(--kw-line-2); padding-bottom: 7px; }
+.kw .ka-base { box-shadow: inset 0 -1px 0 var(--kw-line); }
+.kw .ka-base-row:hover { background: var(--kw-hover); }
+.kw .ka-base-name > b { font-size: 16.5px; font-weight: 600; }
 
 /* ---------------------------------------------------------------- what their inline styles and bare controls need */
 /* bare ticks, radios and sliders (the map's side panel, the flag lists) take the accent instead of the browser's blue */
