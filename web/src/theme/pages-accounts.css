@@ -1,0 +1,99 @@
+/* The pages of accounts, roles, mods, sign-in proofs and the setup wizard (their own pieces). */
+
+/* ---------------------------------------------------------------- sections inside a dialog or a card */
+.wa-section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.wa-section + .wa-section { padding-top: 18px; box-shadow: inset 0 1px 0 var(--kw-line); }
+.wa-section > .wa-h3 { margin: 0; }
+
+/* ---------------------------------------------------------------- Users and roles */
+.wa-account-cell { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; min-width: 0; }
+.wa-account-cell > strong { font-weight: 600; }
+.wa-role-badges { display: flex; flex-wrap: wrap; gap: 4px 6px; }
+.wa-accounts td { vertical-align: middle; }
+.wa-reset-row { align-items: flex-end; gap: 10px; }
+.wa-reset-row > .k-field { flex: 1 1 260px; max-width: 420px; }
+/* a button beside a field that may show a line under it stays level with the field */
+.wa-reset-row:has(.kw-meter) { align-items: flex-start; }
+.wa-reset-row:has(.kw-meter) > .k-btn { margin-top: 27px; }
+
+/* the role editor's permissions: a list that can be searched, a module to a block */
+.wa-perm-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; }
+.wa-perm-head > .wa-h3 { margin: 0; }
+.wa-perm-find { flex: 0 1 280px; color: var(--kw-text-3); }
+.kw .wa-perm-find input { font-family: var(--kw-font); font-size: 15.5px; }
+.wa-perm-find input::placeholder { color: var(--kw-text-3); }
+.wa-perm-find input::-webkit-search-cancel-button { filter: grayscale(1) brightness(1.6); cursor: pointer; }
+.wa-perm-group { position: relative; }
+.wa-perm-group legend { display: flex; align-items: baseline; gap: 8px; }
+.wa-perm-count { font-size: 13.5px; font-weight: 400; color: var(--kw-text-3); font-variant-numeric: tabular-nums; }
+.wa-perm-all { display: flex; gap: 12px; font-size: 14.5px; padding-bottom: 2px; }
+.kw .wa-perm-all .k-link { font-size: 14.5px; color: var(--kw-text-3); }
+.kw .wa-perm-all .k-link:hover { color: var(--kw-text); }
+.wa-perm { align-items: flex-start; }
+.wa-perm > .k-check { margin-top: 3px; }
+.wa-perm-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.wa-perm-text > span:first-child { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.wa-perm-text > .k-mono { font-size: 13.5px; overflow-wrap: anywhere; }
+
+/* ---------------------------------------------------------------- My account */
+.wa-state-line { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; margin: 0; }
+.wa-state-icon { flex: none; color: var(--kw-text-3); }
+.wa-state-icon.ok { color: var(--kw-ok); }
+.wa-steps { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; flex: 1 1 240px; min-width: 0; color: var(--kw-text-2); line-height: 1.45; }
+.wa-steps > li::marker { color: var(--kw-text-3); font-variant-numeric: tabular-nums; }
+.wa-steps .wa-copy { display: flex; }
+.wa-qr-row { align-items: flex-start; }
+/* the recovery codes: a grid to read and to copy from */
+.wa-codes { columns: auto; list-style: none; margin: 0; padding: 12px; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; border-radius: var(--kw-r2); background: var(--kw-stone-0); box-shadow: inset 0 0 0 1px var(--kw-line); }
+.wa-codes > li { padding: 7px 10px; border-radius: var(--kw-r1); background: var(--kw-stone-2); box-shadow: inset 0 0 0 1px var(--kw-line); text-align: center; }
+.wa-codes code { font-size: 16.5px; letter-spacing: .04em; user-select: all; -webkit-user-select: all; }
+.wa-device { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px 9px; min-width: 0; }
+.wa-device-icon { flex: none; color: var(--kw-text-3); }
+.wa-session-current .wa-device-icon { color: var(--kw-ember-hi); }
+.wa-sessions td { vertical-align: middle; }
+.wa-link-rows { display: flex; flex-direction: column; }
+.wa-link-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; padding: 10px 0; box-shadow: inset 0 -1px 0 var(--kw-line); min-height: 52px; }
+.wa-link-row:last-child { box-shadow: none; }
+.wa-link-name { font-weight: 600; min-width: 80px; }
+
+/* ---------------------------------------------------------------- Mods: one row a mod */
+.wa-drop-icon { flex: 0 0 100%; margin: 0 auto -2px; color: var(--kw-text-3); transition: color var(--kw-t1), transform var(--kw-t2) var(--kw-ease); }
+.wa-drop:hover .wa-drop-icon, .wa-drop-over .wa-drop-icon { color: var(--kw-ember-hi); }
+.wa-drop-over .wa-drop-icon { transform: translateY(-2px); }
+/* the list is one grid and each mod a row of it, so the states, the switches and the actions line up down the list */
+.wa-mods { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 36px minmax(160px, 1fr) max-content minmax(max-content, 220px) max-content; column-gap: 18px; }
+.wa-mod {
+  display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; row-gap: 6px;
+  padding: 11px 4px; box-shadow: inset 0 -1px 0 var(--kw-line); min-width: 0; transition: background-color var(--kw-t1);
+}
+.wa-mod:last-child { box-shadow: none; }
+.wa-mod:hover { background: var(--kw-hover); }
+.wa-mod-icon { width: 34px; height: 34px; border-radius: 8px; display: grid; place-items: center; background: var(--kw-hover); color: var(--kw-text-2); box-shadow: inset 0 0 0 1px var(--kw-line); }
+.wa-mod.off .wa-mod-icon { color: var(--kw-text-3); background: transparent; }
+.wa-mod.off .wa-mod-name strong { color: var(--kw-text-2); }
+.wa-mod-name { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.wa-mod-name strong { font-weight: 600; }
+.wa-mod-name .k-mono { font-size: 13.5px; }
+.wa-mod-switch { min-width: 0; }
+.kw .wa-mod-switch .wa-toggle { padding: 0; align-items: center; }
+.kw .wa-mod-switch .k-toggle-track { margin-top: 0; }
+.wa-mod-switch .wa-row { gap: 6px 10px; }
+.wa-mod-switch .k-muted { font-size: 14.5px; }
+.wa-mod-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
+.wa-load-folder { padding-top: 14px; box-shadow: inset 0 1px 0 var(--kw-line); max-width: 560px; }
+.wa-install-grid { align-items: start; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+
+/* ---------------------------------------------------------------- phones and small tablets */
+@media (max-width: 860px) {
+  .wa-reset-row:has(.kw-meter) > .k-btn { margin-top: 0; }
+  .wa-perm-find { flex: 1 1 100%; }
+  .wa-codes { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 8px; }
+  .wa-codes code { font-size: 15px; letter-spacing: 0; }
+  .wa-mods { grid-template-columns: 36px minmax(0, 1fr) max-content; column-gap: 12px; }
+  .wa-mod { padding: 12px 2px; }
+  .wa-mod-state { justify-self: end; }
+  .wa-mod-switch { grid-column: 2 / -1; }
+  .wa-mod-actions { grid-column: 2 / -1; justify-content: flex-start; margin-left: -8px; }
+  .wa-install-grid { grid-template-columns: minmax(0, 1fr); }
+  .wa-link-row > .k-spacer { display: none; }
+}

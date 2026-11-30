@@ -2,12 +2,13 @@
 // deaths (filtered by kind and player, "Older" pages back with `before`), and playtime per player over 7 and 30 days.
 // "This is you" marks the player whose SteamID the signed-in account linked (My account > Linked sign-ins).
 import { useInfiniteQuery, useQuery, type UseQueryResult } from "@tanstack/react-query";
-import { LogIn, LogOut, Skull } from "lucide-react";
+import { Clock, LogIn, LogOut, Skull, Users } from "lucide-react";
 import { useMemo, useState } from "react";
 import { panel } from "../app/panel";
 import { eventText, type ActivityEvent, type ActivityOnline, type ActivityType, type OnlinePlayer } from "../api/panel";
 import { ago, duration } from "../ui/format";
-import { Banner, Button, Card, Empty, LoadError, Loading, Page, Pill, SelectField, when } from "../ui/kit";
+import { Combo, Segmented } from "../ui/pick";
+import { Banner, Button, Card, Empty, LoadError, Loading, Page, Pill, when } from "../ui/kit";
 
 const PAGE = 50;
 const TYPES: { value: ActivityType | ""; label: string }[] = [
@@ -27,7 +28,7 @@ export function ActivityPage() {
       <Card title="Playtime" sub={players.data?.since ? `Counted from ${when(players.data.since)}: the newest 5,000 joins, leaves and deaths are kept.` : "Counted from the joins, leaves and deaths the panel kept."}>
         {players.isError ? <LoadError what="Playtime" error={players.error} retry={() => void players.refetch()} />
           : players.isLoading ? <Loading />
-          : !players.data?.players.length ? <Empty title="No one has played yet">Players show up here after their first join while the panel runs.</Empty>
+          : !players.data?.players.length ? <Empty title="No one has played yet" icon={<Clock size={19} strokeWidth={1.75} />}>Players show up here after their first join while the panel runs.</Empty>
           : (
             <div className="wa-table-wrap">
               <table className="wa-table wa-table-compact">
@@ -64,7 +65,7 @@ function OnlineCard({ q }: { q: UseQueryResult<ActivityOnline> }) {
     <Card title="Online now" actions={q.data && <Pill tone={list.length ? "ok" : "idle"}>{list.length} online</Pill>}>
       {q.isError ? <LoadError what="Who is on" error={q.error} retry={() => void q.refetch()} />
         : q.isLoading ? <Loading />
-        : !list.length ? <Empty title="Nobody is on right now">Joins show up here and in the list beside it as they happen.</Empty>
+        : !list.length ? <Empty title="Nobody is on right now" icon={<Users size={19} strokeWidth={1.75} />}>Joins show up here and in the list beside it as they happen.</Empty>
         : <OnlineList players={list} />}
     </Card>
   );
@@ -100,8 +101,9 @@ function EventsCard({ players }: { players: { key: string; name: string }[] }) {
   return (
     <Card title="Recent" sub="Newest first.">
       <div className="wa-filters">
-        <SelectField label="Show" value={type} onChange={setType} options={TYPES} />
-        <SelectField label="Player" value={player} onChange={setPlayer} options={[{ value: "", label: "Everyone" }, ...players.map((p) => ({ value: p.key, label: p.name }))]} />
+        <Segmented label="Show" value={type} onChange={setType} options={TYPES} />
+        <div className="wa-grow"><Combo label="Player" value={player} onChange={setPlayer} clearable placeholder="Everyone"
+          options={[{ value: "", label: "Everyone" }, ...players.map((p) => ({ value: p.key, label: p.name }))]} /></div>
         {filtered && <Button kind="ghost" onClick={() => { setType(""); setPlayer(""); }}>Clear filter</Button>}
       </div>
       <div aria-live="polite">

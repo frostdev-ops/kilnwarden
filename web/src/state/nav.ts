@@ -53,6 +53,22 @@ export const ENTRIES: Record<string, { path: string; group: NavItem["group"]; or
   audit: { path: "/audit", group: "panel", order: 920 },
 };
 
+/** The list's sections, so thirty pages read as five short lists: each takes the pages whose order is in its range
+ * (the server's PageSpec.Order). Extension pages (order 500) and the panel's own pages make the last one. */
+export const SECTIONS: readonly { id: string; title: string; from: number; to: number }[] = [
+  { id: "players", title: "Players", from: 0, to: 19 },
+  { id: "world", title: "World", from: 20, to: 39 },
+  { id: "data", title: "Data", from: 40, to: 69 },
+  { id: "run", title: "Run the server", from: 70, to: 499 },
+  { id: "panel", title: "Panel", from: 500, to: Number.MAX_SAFE_INTEGER },
+];
+
+/** The section of the list an item belongs to. */
+export function sectionOf(item: Pick<NavItem, "order" | "group">): string {
+  if (item.group === "panel") return "panel";
+  return (SECTIONS.find((s) => item.order >= s.from && item.order <= s.to) ?? SECTIONS[SECTIONS.length - 1]).id;
+}
+
 /** The account page lives in the account menu, not the list. */
 const HIDDEN = new Set(["auth/account"]);
 

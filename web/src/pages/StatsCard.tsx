@@ -21,7 +21,8 @@ export function StatsCard() {
           {tiles.map((t) => (
             <div key={t.key} role="listitem" className="ka-stat wa-stat" data-stat={t.key}>
               <div className="ka-stat-k">{t.label}</div>
-              <div className="ka-stat-v">{t.value}</div>
+              {/* a figure that changed ticks over (a short fade; none under reduced motion) */}
+              <div className="ka-stat-v"><span key={String(t.value)} className="kw-tick">{t.value}</span></div>
               {t.sub && <div className="ka-stat-s">{t.sub}</div>}
             </div>
           ))}

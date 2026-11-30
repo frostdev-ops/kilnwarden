@@ -13,6 +13,8 @@ public static class FirstPartyComponents
         // step 2 lane A: provider sign-ins hook into auth's sign-in providers; ACME into the TLS seam
         new Identity.IdentityComponent(), new Tls.Acme.AcmeComponent(),
         new Branding.BrandingComponent(), new Static.MapAssetsComponent(),
+        // 0.2.1: where the admin pages get the game's pictures and names (Kiln's asset API, gameArt in settings.json)
+        new GameArt.GameArtComponent(),
         // step 2 lane B: schedules, saved commands, mod updates
         new Ops.OpsComponent(),
         // player activity: joins, leaves, deaths (the player.* events webhooks send); restarts, mod faults, crash

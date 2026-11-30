@@ -28,7 +28,7 @@ using Kilnwarden.Config;
 using Kilnwarden.Hosting;
 using Kilnwarden.Storage;
 
-string? server = null, web = null, tls = "off", relayOrigin = null, relayZone = null, acmeDirectory = null, probeVia = null, launcherAssets = null, brokerOrigin = null;
+string? server = null, web = null, tls = "off", relayOrigin = null, relayZone = null, acmeDirectory = null, probeVia = null, launcherAssets = null, brokerOrigin = null, gameArt = null;
 int? acmeWait = null;
 var port = 15800;
 for (var i = 0; i < args.Length; i++)
@@ -47,6 +47,7 @@ for (var i = 0; i < args.Length; i++)
         case "--probe-via": probeVia = Next(); break;
         case "--launcher-assets": launcherAssets = Path.GetFullPath(Next()); break;
         case "--broker-origin": brokerOrigin = Next(); break;
+        case "--game-art": gameArt = Next(); break;
         default:
             Console.Error.WriteLine($"unknown argument {args[i]}\nusage: devhost --server <dir> [--port 15800] [--web web/dist] [--tls off|self-signed]");
             return 2;
@@ -68,6 +69,10 @@ if (!store.Exists("settings.json"))
 {
     var s = new ServerSettings { Port = port };
     s.Tls.Mode = tls == "off" ? TlsMode.Off : TlsMode.SelfSigned;
+    // --game-art off | <asset API base>: the admin pages' pictures and names (0.2.1); the end-to-end tests start with
+    // them off, so no page asks the internet for anything (tour-gameart.spec.ts points them at a stand-in on this PC)
+    if (gameArt == "off") s.GameArt.Cdn = false;
+    else if (gameArt is not null) s.GameArt.CdnBase = gameArt;
     store.WriteJson("settings.json", s);
 }
 if (!store.Exists("auth.json")) store.WriteJson("auth.json", new AuthSettings

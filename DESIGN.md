@@ -15,7 +15,7 @@ panel over HTTPS from inside the dedicated server process.
 | Public page | Yes, optional |
 | Delivery | Standalone mod (own repo, own releases) |
 | Relay | Encrypted traffic only: SNI passthrough, frostdev.io never decrypts |
-| Kiln-side changes | In Kiln itself (section 9); the mod needs Kiln 0.2.0-dev.31.33 or later (0.2.0; 0.2.0-dev.31.31 for 0.1.5 to 0.1.8) |
+| Kiln-side changes | In Kiln itself (section 9); the mod needs Kiln 0.2.0-dev.31.35 or later (0.2.1; 0.2.0-dev.31.33 for 0.2.0, 0.2.0-dev.31.31 for 0.1.5 to 0.1.8) |
 | TLS engine | Native rustls DLL (`kwtls`, versioned file name, static CRT) behind a `TlsServer` seam; SslStream only as a fallback (Wine's SChannel does RSA + TLS 1.2 only and sends no chains) |
 
 ## 1. Shape
@@ -31,7 +31,7 @@ frostdev.io relay ◄─outbound WSS─ (optional)      launcher ─SSH/KAP tunn
 - **It reuses Kiln.Admin and does not duplicate it.** Every live tool (players, map, zones, items, spawn, world, saves, configs,
   crashes, permissions, console) is already a Kiln.Admin op. The web mod speaks **KAP/1 to it over loopback**. It reads
   `kiln/data/kiln-admin/admin-token`, which sits in the same server folder. KAP/1 is documented and versioned, so the mod
-  never links Kiln.Admin's internals. The manifest has `dependencies: {kiln: ">=0.2.0-dev.31.33", "kiln-admin": "*"}` and
+  never links Kiln.Admin's internals. The manifest has `dependencies: {kiln: ">=0.2.0-dev.31.35", "kiln-admin": "*"}` and
   `side: "server"`.
 - **The panel lives and dies with the server**. While the server is down there is no panel. "Restart" means
   a clean save and exit that the host brings back (section 7).
@@ -177,11 +177,18 @@ passed check is not run again (a failed one still is, for the wizard) and the fi
 - **The web app** is that package, plus:
   - sign-in screens, an account menu, and a module switcher;
   - the web-only pages: Schedules, Mods, Audit, Webhooks, Metrics, Users & Roles, Panel settings, Public page.
-- It is the same Hearth look as the launcher and responsive down to phones; the map gets touch controls. Since 0.2.0
-  that is the whole panel, not only its pages: `web/src/hearth.css` lays the launcher's look over the shell (the wall
-  lit by the kiln, the pilot light in the corner, the server's name in lit blackletter, the nav in small caps with a gold
-  diamond, each page as a sheet) and over the sign-in and setup pages, in plain CSS from the launcher's own tokens and
-  fonts (no script, no image, no inline style).
+- It is responsive down to phones; the map gets touch controls. 0.2.0 dressed the whole panel in the launcher's Hearth
+  look. **Since 0.2.1 the panel has its own look**, the "control room" (`web/src/theme/`): stone for the ground and
+  ember for the signal, one face (Instrument Sans, bundled; size-adjusted to the launcher's x-height so the admin pages
+  keep their layout), motion of 120 to 240 ms that stops under reduced motion. The vendored admin pages are not
+  edited: `theme/tokens.css` re-points the launcher's `--k-*` tokens on `html.kw`, `theme/components.css` and
+  `theme/admin.css` restyle the shared components and the page frame under that root, and the build drops the
+  launcher's three unused text faces from the stylesheet it ships. Plain CSS: no script-driven styling, no image, no
+  inline style in the markup (the panel's CSP).
+- **Pick, don't type** (0.2.1): a value that comes from a known set or has a shape gets a control of that shape
+  (`web/src/ui/pick/`: segmented switches, chips, searchable lists, steppers and duration pickers, a clock and a
+  calendar, swatches, token lists, drop zones, the code in cells, hold to confirm). Text boxes are for free text and
+  for the "advanced" raw value where a list cannot know every case. The shell has a command palette (Ctrl or Cmd K).
 - **Branding:** the server name, logo, accent colour and favicon are configurable.
 - It is built into the mod as hashed static files with brotli pre-compressed, served with immutable caching. It makes
   no CDN calls, and all fonts and map tiles are local or served by the server.

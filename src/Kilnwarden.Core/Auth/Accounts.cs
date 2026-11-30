@@ -169,9 +169,12 @@ public sealed class AccountStore : ISetupState
     });
 
     /// <summary>Removes one account. Same refusals as <see cref="Update"/>.</summary>
-    public Account Remove(string id) => Mutate(list =>
+    public Account Remove(string id) => Remove(id, null);
+
+    internal Account Remove(string id, Action<Account>? validate) => Mutate(list =>
     {
         var old = list.FirstOrDefault(x => x.Id == id) ?? throw new KeyNotFoundException($"no account {id}");
+        validate?.Invoke(old);
         return ([.. list.Where(x => x.Id != id)], old, null);
     });
 

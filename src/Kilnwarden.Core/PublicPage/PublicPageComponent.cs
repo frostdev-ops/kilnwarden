@@ -375,19 +375,19 @@ public static class PublicHtml
     {
         var nonce = Convert.ToBase64String(RandomNumberGenerator.GetBytes(16));
         string E(string? x) => WebUtility.HtmlEncode(x ?? "");
-        // the panel's Hearth colours (warm dark, ember accent; the owner's branding accent when set); system fonts only
+        // the panel's look (0.2.1: stone and ember; the owner's branding accent when set); system fonts only, sentence case
         var ember = accent is { Length: 7 } a && a[0] == '#' && a.Skip(1).All(char.IsAsciiHexDigit) ? a : "#ff8f45";
         var h = new StringBuilder();
         h.Append("<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">");
         h.Append("<meta name=\"robots\" content=\"noindex\"><meta name=\"color-scheme\" content=\"dark\"><title>").Append(E(s["name"]?.ToString())).Append("</title><style nonce=\"").Append(nonce).Append("\">");
-        h.Append(":root{--bg:#080504;--panel:#110c09;--line:#ffbe8c21;--text:#f5e9db;--muted:#ab9682;--ember:").Append(ember).Append("}");
-        h.Append("body{margin:0;font:16px/1.55 \"Alegreya Sans\",\"Segoe UI\",system-ui,sans-serif;background:var(--bg);color:var(--text)}");
-        h.Append("main{max-width:680px;margin:0 auto;padding:28px 16px 40px}h1{font:600 2rem/1.15 \"Grenze Gotisch\",Georgia,serif;margin:0 0 12px;color:var(--text)}");
-        h.Append(".pill{display:inline-block;padding:2px 12px;border-radius:999px;font-weight:700;font-size:.9rem}.on{background:#1f5a3f;color:#d9f5e7}.off{background:#5a2620;color:#ffd9d2}");
-        h.Append(".count{color:var(--muted);margin-left:8px}section{margin-top:18px;padding:14px 18px;background:var(--panel);border:1px solid var(--line);border-radius:10px}");
-        h.Append("h2{font:600 .8rem/1.2 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px;color:var(--ember)}h3{font-size:1.1rem;margin:8px 0}h4{font-size:1rem;margin:8px 0}");
-        h.Append("ul,ol{margin:0 0 8px;padding-left:22px}p{margin:0 0 8px}small{color:var(--muted)}a{color:var(--ember)}code{font-family:ui-monospace,Consolas,monospace;background:#0a0705;padding:1px 5px;border-radius:4px}");
-        h.Append(".map{display:block;width:100%;height:auto;border-radius:8px;background:#0a0705}.map .grid{stroke:var(--line);stroke-width:12}.map .dot{fill:var(--ember);stroke:#170803;stroke-width:24}");
+        h.Append(":root{--bg:#0c0b0a;--panel:#1a1816;--line:#fff0e11a;--text:#f4efe9;--muted:#9c9288;--ember:").Append(ember).Append("}");
+        h.Append("body{margin:0;font:16px/1.55 \"Segoe UI\",system-ui,-apple-system,Roboto,\"Helvetica Neue\",sans-serif;background:var(--bg);color:var(--text)}");
+        h.Append("main{max-width:680px;margin:0 auto;padding:36px 16px 48px}h1{font-size:1.9rem;line-height:1.15;font-weight:600;letter-spacing:-.02em;margin:0 0 12px;color:var(--text)}");
+        h.Append(".pill{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.95rem}.pill::before{content:\"\";width:8px;height:8px;border-radius:50%;background:currentColor}.on{color:#7fd9b0}.off{color:#ff8370}");
+        h.Append(".count{color:var(--muted);margin-left:12px}section{margin-top:16px;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-radius:10px}");
+        h.Append("h2{font-size:.95rem;line-height:1.2;font-weight:600;margin:0 0 10px;color:var(--muted)}h3{font-size:1.1rem;margin:8px 0}h4{font-size:1rem;margin:8px 0}");
+        h.Append("ul,ol{margin:0 0 8px;padding-left:22px}p{margin:0 0 8px}small{color:var(--muted)}a{color:var(--ember)}code{font-family:ui-monospace,Consolas,monospace;background:var(--bg);padding:1px 5px;border-radius:4px}");
+        h.Append(".map{display:block;width:100%;height:auto;border-radius:8px;background:var(--bg)}.map .grid{stroke:var(--line);stroke-width:12}.map .dot{fill:var(--ember);stroke:#1a0a03;stroke-width:24}");
         h.Append("</style></head><body><main>");
         h.Append("<h1>").Append(E(s["name"]?.ToString())).Append("</h1>");
         if (s["online"] is JsonValue on)

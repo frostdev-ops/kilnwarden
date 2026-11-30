@@ -4,12 +4,13 @@ import "@kiln/admin-ui/style.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { session, useSession } from "./app/context";
+import { reloadGameArt } from "./app/gameArt";
+import { clearGameArt, gameNamesSeam, hostCreatureIconsRoot, hostItemIconsRoot } from "./api/gameArt";
 import { kapUrl, trackingWebSocket } from "./api/kapSocket";
 import { App } from "./App";
 import { useMapArtStatus, useMapNoArt } from "./pages/MapArt";
 import { usePlayerActivity } from "./pages/playerActivityHost";
-import "./app.css";
-import "./hearth.css";
+import "./theme/index.css";
 
 // the map art and catalogs: the owner's copy of the launcher's admin assets, served by the panel (MapAssetsComponent);
 // its state as the Map page reads it (0.1.3: a panel never prepares art, so the page never says "Preparing…"), and the
@@ -19,7 +20,13 @@ const useSelfSteamId = () => useSession((s) => s.me?.steamId ?? null);
 // kind: the admin deck-out (server stats, the combat tally, the players' session view, spawners, teams...) is Kilnwarden's
 // alone: the pages show it only for a host that says so (owner 2026-11-29). usePlayerActivity: the Players page joins this
 // panel's own activity log (0.2.0).
-const HOST = { kind: "kilnwarden" as const, assetsRoot: () => "/api/core/map-assets/", useArtStatus: useMapArtStatus, useMapNoArt, useSelfSteamId, usePlayerActivity };
+// 0.2.1: the game's item icons, creature pictures and names from Kiln's asset API where the panel's owner allows it
+// (settings.json gameArt; api/gameArt.ts): itemIconsRoot and creatureIconsRoot for the pickers, and gameNames (set at
+// every sign-in below) for the pages that name items (an @kiln/admin-ui without a seam ignores it).
+const HOST = {
+  kind: "kilnwarden" as const, assetsRoot: () => "/api/core/map-assets/", useArtStatus: useMapArtStatus, useMapNoArt, useSelfSteamId, usePlayerActivity,
+  itemIconsRoot: hostItemIconsRoot, creatureIconsRoot: hostCreatureIconsRoot,
+};
 
 // the Zones page's kinds, safe and arena zones and base zones (lane B4's fields) are shown only where the host asks: ours does
 setProtectFeaturesShown(true);
@@ -34,7 +41,12 @@ session.subscribe(s => {
   const next = s.phase === "signedIn" && !s.me?.restriction ? `${s.me!.session.handle}:${s.signIns}:${s.me!.roles.join(",")}` : "";
   if (next === identity) return;
   identity = next;
-  configureAdmin({ transport: next ? transport : null, host: HOST });
+  if (next) void reloadGameArt();
+  else clearGameArt();
+  // a new names seam per sign-in: the admin pages ask a seam once per language and keep its answer while it is the
+  // same function, so an answer from before this sign-in (none while signed out) is asked again
+  const host = { ...HOST, gameNames: gameNamesSeam() };
+  configureAdmin({ transport: next ? transport : null, host });
 });
 configureAdmin({ transport: null, host: HOST });
 

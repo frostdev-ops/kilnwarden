@@ -51,6 +51,7 @@ export interface TwoFactorSetup {
 }
 
 export interface Account {
+  canManage: boolean;
   id: string;
   name: string;
   roles: string[];

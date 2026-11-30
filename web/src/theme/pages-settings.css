@@ -1,0 +1,73 @@
+/* The pages of panel settings, the public page, webhooks and extension forms (their own pieces). */
+
+/* ---------------------------------------------------------------- a settings form */
+/* two columns of fields on a wide screen, one on a phone; a field never stretches past what reads well */
+.wa-set-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; align-items: start; max-width: 980px; }
+.wa-limit-grid { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px 24px; }
+.wa-narrow-field { max-width: 476px; }
+.wa-chip-code { margin-left: 2px; color: var(--kw-text-3); font-size: 14px; }
+/* a field alone on its row is as wide as the two columns, and its hint reads as a paragraph */
+.wa-tabpanel .wa-form-wide > .k-field, .wa-tabpanel .wa-sections > .k-field, .wa-tabpanel .wa-form-wide > .wa-toggle, .wa-tabpanel .wa-sections > .wa-toggle,
+.wa-tabpanel .wa-sections > .wa-sections > .k-field, .wa-tabpanel .wa-form-wide > .k-banner, .wa-tabpanel .wa-fieldset { max-width: 980px; }
+.kw .wa-tabpanel .k-field > .k-hint { max-width: 72ch; }
+
+/* the foot of a form stays in view while the form is on screen: what the last save answered, and the save row, which
+   comes with the first change */
+.wa-savezone { position: sticky; bottom: 14px; z-index: 5; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.wa-savezone > [aria-live]:empty { display: none; }
+.kw .wa-savezone .k-banner { background: var(--kw-stone-3); box-shadow: inset 0 0 0 1px var(--kw-line-2), var(--kw-shadow); max-height: 42dvh; overflow: auto; animation: kw-rise var(--kw-t2) var(--kw-ease) backwards; }
+.wa-savebar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 12px 10px 16px;
+  border-radius: var(--kw-r2); background: var(--kw-stone-3); box-shadow: inset 0 0 0 1px var(--kw-line-2), var(--kw-shadow);
+  animation: kw-rise var(--kw-t2) var(--kw-ease) backwards;
+}
+.wa-savebar-text { flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.wa-savebar-title { display: inline-flex; align-items: center; gap: 9px; font-weight: 600; font-size: 15.5px; color: var(--kw-text); }
+.wa-savebar-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--kw-ember); flex: none; animation: kw-pulse 1.2s var(--kw-ease) 1; color: var(--kw-ember); }
+.wa-savebar-note { color: var(--kw-text-3); font-size: 14.5px; line-height: 1.35; }
+
+/* ---------------------------------------------------------------- branding */
+.wa-accent-preview {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; padding: 14px 16px; border-radius: var(--kw-r2); max-width: 720px;
+  background: var(--kw-stone-0); box-shadow: inset 0 0 0 1px var(--kw-line);
+}
+/* the box is tinted with the colour being chosen: the tokens that follow the accent are worked out again inside it */
+.wa-accent-preview {
+  --kw-ember: var(--k-ember-500); --kw-ember-hi: var(--k-ember-400); --kw-ember-text: var(--k-ember-300);
+  --kw-ember-soft: color-mix(in srgb, var(--k-ember-500) 14%, transparent); --kw-ember-line: color-mix(in srgb, var(--k-ember-500) 55%, transparent);
+}
+.wa-accent-brand { display: inline-flex; align-items: center; gap: 9px; min-width: 0; max-width: 220px; font-weight: 600; font-size: 16px; color: var(--kw-text); }
+.wa-accent-nav { pointer-events: none; padding-right: 14px; }
+.wa-accent-nav::before { left: 0; }
+.wa-accent-preview .wa-accent-nav { padding-left: 14px; }
+.wa-brand-img { display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap; }
+.wa-brand-pick { flex: 1 1 280px; min-width: 0; max-width: 520px; display: flex; flex-direction: column; gap: 10px; }
+
+/* ---------------------------------------------------------------- modules: a list of switches, each with what it is */
+.wa-module-list { gap: 2px 24px; }
+.wa-module-list .wa-toggle { padding: 9px 0; box-shadow: inset 0 -1px 0 var(--kw-line); }
+
+/* a list of switches in two columns, each on its own line of the list (the public page's parts) */
+.wa-switch-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; max-width: 980px; }
+.wa-switch-list > .wa-toggle { padding: 10px 0; box-shadow: inset 0 -1px 0 var(--kw-line); }
+/* an empty live region takes no row of a form's column */
+.wa-tabpanel > [aria-live]:empty, .wa-form > [aria-live]:empty { display: none; }
+
+/* ---------------------------------------------------------------- webhooks */
+.wa-hook-events { display: flex; flex-direction: column; gap: 14px; }
+.wa-hook-where { max-width: 320px; }
+.wa-template-help { display: flex; flex-direction: column; gap: 3px; margin-top: 6px; }
+
+/* ---------------------------------------------------------------- extension forms */
+.wa-schema { display: flex; flex-direction: column; gap: 16px; max-width: 640px; }
+
+@media (max-width: 860px) {
+  .wa-set-grid, .wa-limit-grid, .wa-switch-list { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .wa-switch-list { gap: 0; }
+  .wa-savezone { bottom: 8px; }
+  .wa-savebar { padding: 10px 12px; }
+  .wa-savebar-text { flex-basis: 100%; }
+  .wa-savebar > .k-btn { flex: 1 1 0; }
+  .wa-accent-preview { gap: 12px 16px; }
+  .wa-brand-pick { flex-basis: 100%; }
+}

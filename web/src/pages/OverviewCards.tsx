@@ -7,8 +7,8 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { kapOps, toast, useAdminCaller, useAdminState, useHasOp } from "@kiln/admin-ui";
 import { EyeOff, GripVertical } from "lucide-react";
-import { useMemo, useState, type ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ep, useSession } from "../app/context";
 import { panel } from "../app/panel";
 import { SERVER_ID } from "../api/kapSocket";
@@ -16,6 +16,8 @@ import { hostRestartNote } from "../api/ops";
 import { layoutOf, type DashboardLayout } from "../api/panel";
 import { Widget, widgetsOf } from "../ext/Widgets";
 import { can } from "../state/session";
+import { NavIcon } from "../shell/icons";
+import { DurationPicker, HoldToConfirm } from "../ui/pick";
 import { SortableList } from "../ui/Sortable";
 import { Button, Card, LoadError, Loading, Modal, Pill, TextField, Toggle, when } from "../ui/kit";
 import { StatsCard } from "./StatsCard";
@@ -107,21 +109,27 @@ function ServerCard() {
   );
 }
 
+/** The pages most people open, as tiles (the rail and Jump to have every page). */
 function LinksCard() {
   const me = useSession((s) => s.me)!;
+  const tiles: [string, string, string, boolean][] = [
+    [`/servers/${SERVER_ID}/admin/players`, "Players", "users", true],
+    [`/servers/${SERVER_ID}/admin/map`, "Map", "map", true],
+    ["/activity", "Player activity", "history", can(me, "activity.view")],
+    ["/commands", "Commands", "terminal", true],
+    ["/schedules", "Schedules", "calendar-clock", can(me, "schedules.view")],
+    ["/metrics", "Metrics", "trending-up", can(me, "metrics.view")],
+    ["/audit", "Audit log", "scroll-text", can(me, "audit.view")],
+    ["/users", "Users and roles", "users-round", can(me, "users.view")],
+    ["/settings", "Panel settings", "settings", can(me, "core.settings.view")],
+    ["/account", "My account", "user", true],
+  ];
   return (
     <Card title="Quick links">
-      <ul className="wa-links">
-        <li><Link to={`/servers/${SERVER_ID}/admin/players`}>Players</Link></li>
-        <li><Link to={`/servers/${SERVER_ID}/admin/map`}>Map</Link></li>
-        {can(me, "activity.view") && <li><Link to="/activity">Player activity</Link></li>}
-        <li><Link to="/commands">Commands</Link></li>
-        {can(me, "schedules.view") && <li><Link to="/schedules">Schedules</Link></li>}
-        {can(me, "metrics.view") && <li><Link to="/metrics">Metrics</Link></li>}
-        {can(me, "audit.view") && <li><Link to="/audit">Audit log</Link></li>}
-        {can(me, "users.view") && <li><Link to="/users">Users and roles</Link></li>}
-        {can(me, "core.settings.view") && <li><Link to="/settings">Panel settings</Link></li>}
-        <li><Link to="/account">My account</Link></li>
+      <ul className="wa-tiles">
+        {tiles.filter((t) => t[3]).map(([to, title, icon]) => (
+          <li key={to}><Link className="wa-tile" to={to}><NavIcon name={icon} /> <span>{title}</span></Link></li>
+        ))}
       </ul>
     </Card>
   );
@@ -151,24 +159,14 @@ function PanelCard() {
   );
 }
 
-/** Restart (or stop) with a countdown, typed confirmation and cancel. `compact` (the setup wizard): one "Restart now"
+/** Restart (or stop) with a countdown and a cancel. `compact` (the setup wizard, the Mods page): one "Restart now"
  * button, shown only where restarts are supported. `via`: who restarts it (0.1.7: "host" puts the host note in the dialog). */
 export function RestartControls({ supported, compact, via }: { supported: boolean; compact?: boolean; via?: string | null }) {
   const has = useHasOp(SERVER_ID, "server_restart");
   const hasCancel = useHasOp(SERVER_ID, "server_restart_cancel");
   const call = useAdminCaller(SERVER_ID);
   const [ask, setAsk] = useState(false);
-  const [seconds, setSeconds] = useState("60");
-  const [message, setMessage] = useState("");
-  const [confirm, setConfirm] = useState("");
-  const [busy, setBusy] = useState(false);
   if (!has || (compact && !supported)) return null;
-  const word = supported ? "restart" : "stop";
-  const secs = Number(seconds);
-  const secsOk = Number.isInteger(secs) && secs >= 0 && secs <= 3600;
-  const ok = secsOk && confirm.trim().toLowerCase() === word;
-  // 0.1.7: a rented host's watchdog starts the server again after a stop; the dialog says so (text only)
-  const hostNote = hostRestartNote({ supported: supported ? "supported" : "unknown", via }, typeof location === "undefined" ? "" : location.hostname);
   return (
     <div className="wa-stack wa-gap">
       <div className="wa-row">
@@ -176,33 +174,64 @@ export function RestartControls({ supported, compact, via }: { supported: boolea
         {hasCancel && !compact && <Button kind="ghost" onClick={() => void kapOps(call).serverRestartCancel().then(() => toast.ok("Restart canceled")).catch((e) => toast.error(e))}>Cancel a restart</Button>}
       </div>
       {!supported && !compact && <p className="k-hint wa-p">Nothing known brings this server back after a stop (it does not run under kilnctl's service). Start it again from where you host it.</p>}
-      {ask && (
-        <Modal title={supported ? "Restart the server" : "Stop the server"} onClose={() => setAsk(false)} footer={
-          <>
-            <Button kind="ghost" onClick={() => setAsk(false)}>Keep it running</Button>
-            <Button kind="danger" busy={busy} disabled={!ok} onClick={async () => {
-              setBusy(true);
-              try {
-                const r = await kapOps(call).serverRestart({ seconds: secs, ...(message.trim() ? { message: message.trim() } : {}) });
-                toast.ok(`The server will ${word} in ${r.secondsLeft} s`);
-                setAsk(false);
-              } catch (e) {
-                toast.error(e);
-              } finally {
-                setBusy(false);
-              }
-            }}>{supported ? "Restart" : "Stop"}</Button>
-          </>
-        }>
-          <div className="wa-form">
-            <p className="wa-p">Players see a countdown in chat; the world is saved first. {hostNote ? "" : supported ? "kilnctl's service starts the server again." : "The server stays off until someone starts it."}</p>
-            {hostNote && <p className="wa-note" role="note">{hostNote}</p>}
-            <TextField label="Countdown (seconds, 0 to 3600)" value={seconds} onChange={setSeconds} inputMode="numeric" error={secsOk ? undefined : "A whole number of seconds, 0 to 3600."} />
-            <TextField label="Message for the players (optional)" value={message} onChange={setMessage} maxLength={200} />
-            <TextField label={`Type "${word}" to confirm`} value={confirm} onChange={setConfirm} autoComplete="off" />
-          </div>
-        </Modal>
-      )}
+      {ask && <RestartDialog supported={supported} via={via} onClose={() => setAsk(false)} />}
     </div>
   );
+}
+
+/** The restart (or stop) dialog: how long the players get, a word for them, and a button that is held to confirm
+ * (0.2.1: the countdown is a picker with the usual lengths, and holding replaces typing the word). */
+export function RestartDialog({ supported, via, onClose }: { supported: boolean; via?: string | null; onClose: () => void }) {
+  const call = useAdminCaller(SERVER_ID);
+  const [seconds, setSeconds] = useState(60);
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+  const word = supported ? "restart" : "stop";
+  // 0.1.7: a rented host's watchdog starts the server again after a stop; the dialog says so (text only)
+  const hostNote = hostRestartNote({ supported: supported ? "supported" : "unknown", via }, typeof location === "undefined" ? "" : location.hostname);
+  const go = async () => {
+    setBusy(true);
+    try {
+      const r = await kapOps(call).serverRestart({ seconds, ...(message.trim() ? { message: message.trim() } : {}) });
+      toast.ok(`The server will ${word} in ${r.secondsLeft} s`);
+      onClose();
+    } catch (e) {
+      toast.error(e);
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <Modal title={supported ? "Restart the server" : "Stop the server"} onClose={onClose} footer={
+      <>
+        <Button kind="ghost" onClick={onClose}>Keep it running</Button>
+        <HoldToConfirm kind="danger" busy={busy} onConfirm={() => void go()}>{supported ? "Hold to restart" : "Hold to stop"}</HoldToConfirm>
+      </>
+    }>
+      <div className="wa-form">
+        <p className="wa-p">Players see a countdown in chat; the world is saved first. {hostNote ? "" : supported ? "kilnctl's service starts the server again." : "The server stays off until someone starts it."}</p>
+        {hostNote && <p className="wa-note" role="note">{hostNote}</p>}
+        <DurationPicker label="Countdown" value={seconds} onChange={setSeconds} unit="s" min={0} max={3600} presets={[0, 30, 60, 300, 600]} hint="How long the players get. 0 is at once." />
+        <TextField label="Message for the players (optional)" value={message} onChange={setMessage} maxLength={200} />
+      </div>
+    </Modal>
+  );
+}
+
+/** Opens the restart dialog for the address /#restart (the command palette's and the overview's "Restart the
+ * server…"), whether or not the Server card is on the overview; the address is put back as it was. */
+export function RestartFromAddress() {
+  const loc = useLocation();
+  const go = useNavigate();
+  const has = useHasOp(SERVER_ID, "server_restart");
+  const status = useQuery({ queryKey: ["server-status"], queryFn: ep.serverStatus, refetchInterval: 15_000 });
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (loc.hash !== "#restart") return;
+    setOpen(true);
+    go({ pathname: loc.pathname, search: loc.search, hash: "" }, { replace: true });
+  }, [loc.hash]); // eslint-disable-line react-hooks/exhaustive-deps
+  // the dialog waits for the server's status: until then it would say "stop" for a server that restarts
+  if (!open || !has || status.isLoading) return null;
+  return <RestartDialog supported={status.data?.restart?.supported === "supported"} via={status.data?.restart?.via} onClose={() => setOpen(false)} />;
 }

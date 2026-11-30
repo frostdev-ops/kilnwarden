@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { moduleApiPath } from "../src/api/laneC";
 import { allowed, fromOurFrame, parseFrameMessage, rateLimiter, MAX_BYTES } from "../src/ext/bridge";
-import { formatValue, linePath, nearestIndex, niceMax } from "../src/ui/chartMath";
+import { axis, formatValue, linePath, nearestIndex, niceMax } from "../src/ui/chartMath";
 import { coerce, initialValues } from "../src/ext/SchemaForm";
 
 describe("custom page bridge", () => {
@@ -83,4 +83,14 @@ describe("frame guard", () => {
     expect(g.accepts()).toBe(false);
     expect(g.navigated()).toBe(true);
   });
+});
+
+test("a chart of whole things has whole lines, one each (0.2.1: the Players chart said 2, 2, 1, 1, 0)", () => {
+  expect(axis(2, "count")).toEqual({ top: 2, ticks: [0, 1, 2] });
+  expect(axis(0, "count")).toEqual({ top: 1, ticks: [0, 1] });
+  expect(axis(3, "count")).toEqual({ top: 3, ticks: [0, 1, 2, 3] });
+  expect(axis(16, "count")).toEqual({ top: 20, ticks: [0, 5, 10, 15, 20] });
+  expect(axis(22, "count")).toEqual({ top: 25, ticks: [0, 5, 10, 15, 20, 25] }); // four steps of 6.25 would not be whole
+  expect(axis(3.7, "ms")).toEqual({ top: 5, ticks: [0, 1.25, 2.5, 3.75, 5] });
+  expect(new Set(axis(2, "count").ticks.map((v) => formatValue(v, "count"))).size).toBe(3);
 });

@@ -9,6 +9,7 @@
 // KWA_WIZARD_SCREENS, with the words each page shows (words.json; the dashboard's live preview and screen-reader-only
 // text are not counted).
 import { test, expect, type Browser, type BrowserContext, type Page, type Route } from '@playwright/test';
+import { DESKTOP, PHONE } from './viewport';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -16,8 +17,6 @@ import { resolve } from 'node:path';
 const dir = process.env.KWA_E2E_WIZARD_DIR!;
 const BASE = `https://127.0.0.1:${process.env.KWA_E2E_WIZARD_PORT}`;
 const SHOTS = process.env.KWA_WIZARD_SCREENS ?? resolve('test-results', 'wizard-screens');
-const DESKTOP = { width: 1280, height: 800 };
-const PHONE = { width: 390, height: 844 };
 const password = 'OnlyDisposableWizard-42!';
 const words: Record<string, number> = {};
 mkdirSync(SHOTS, { recursive: true });

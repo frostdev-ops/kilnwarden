@@ -2,7 +2,8 @@ import { type AdminPlayer } from "../../api/admin";
 import { type Place, type Problem } from "../api/creatures-admin";
 /** A check's message in the current language. */
 export declare function problemText(p: Problem): string | null;
-/** A creature variant id or template name, with suggestions from the server's catalog. */
+/** The creature of a spawner, a summon or a group line: the shared picker over the server's catalog, stored by template
+ *  name or variant id (pick/CreaturePicker.tsx; the plain text box where the server has no catalog). */
 export declare function WhatInput({ value, onChange, id }: {
     value: string;
     onChange: (v: string) => void;
@@ -27,6 +28,7 @@ export declare function useWhereChoice(players: AdminPlayer[], places: Place[], 
         z?: number;
     }) => void;
 };
+/** Level, health and damage of what is spawned: steppers, each empty for the game's own value (a factor starts at 1). */
 export declare function FactorInputs({ level, health, damage, onChange }: {
     level: number | null;
     health: number | null;

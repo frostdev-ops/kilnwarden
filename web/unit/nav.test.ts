@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import type { NavModule } from "../src/api/types";
-import { buildNav, isActive } from "../src/state/nav";
+import { SECTIONS, buildNav, isActive, sectionOf } from "../src/state/nav";
 
 const mod = (id: string, pages: [string, string, string?][], icon = "x"): NavModule => ({
   id, title: id, icon, widgets: [], permissions: [],
@@ -68,5 +68,24 @@ describe("the admin deck-out's pages (0.2.0)", () => {
       ["/servers/this/admin/players", "server"], ["/servers/this/admin/map", "server"], ["/servers/this/admin/teams", "server"], ["/servers/this/admin/bases", "server"],
       ["/servers/this/admin/combat", "server"], ["/servers/this/admin/spawners", "server"], ["/servers/this/admin/raids", "server"],
     ]);
+  });
+});
+
+describe("the list's sections (0.2.1)", () => {
+  test("every page falls in one of five sections, by the server's order", () => {
+    const nav = buildNav([
+      mod("players", [["players", "players"], ["map", "map"], ["zones", "zones"]]), mod("teams", [["teams", "teams"], ["bases", "bases"]]),
+      mod("items", [["items", "items"], ["spawn", "spawn"]]), mod("creatures", [["spawners", "spawners"], ["raids", "raids"]]),
+      mod("content", [["content", "content"], ["gamedata", "gamedata"]]), mod("saves", [["saves", "saves"]]), mod("configs", [["configs", "configs"]]),
+      mod("commands", [["console", "console"]]), mod("updates", [["mods", "mods"]]), mod("schedules", [["schedules", "schedules"]]), mod("metrics", [["metrics", "metrics"]]),
+      mod("users", [["users", "users"]]), mod("core", [["settings", "core/settings"]]), mod("mymod", [["stats", "mymod/stats"]]),
+    ]);
+    const by = (id: string) => nav.filter((n) => sectionOf(n) === id).map((n) => n.path.replace(/^\/servers\/this\/(admin\/)?/, "/"));
+    expect(by("players")).toEqual(["/players", "/map", "/zones", "/teams", "/bases"]);
+    expect(by("world")).toEqual(["/items", "/spawn", "/spawners", "/raids"]);
+    expect(by("data")).toEqual(["/content", "/gamedata", "/saves", "/configs"]);
+    expect(by("run")).toEqual(["/commands", "/mods", "/schedules", "/metrics"]);
+    expect(by("panel")).toEqual(["/m/mymod/stats", "/settings", "/users"]);
+    expect(nav.every((n) => SECTIONS.some((s) => s.id === sectionOf(n)))).toBe(true);
   });
 });

@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { createApi } from "../src/api/http";
 import { groupEvents } from "../src/api/laneC";
 import {
-  TLS_ENGINES, TLS_MODES, arrange, enumName, enumValue, eventText, imageType, isClaimPages, isClaimUrl, isLoopback, move, panelEndpoints, scheduledText,
+  type ServerSettings, TLS_ENGINES, TLS_MODES, arrange, enumName, enumValue, eventText, imageType, isClaimPages, isClaimUrl, isLoopback, move, panelEndpoints, scheduledText,
   shortFingerprint,
 } from "../src/api/panel";
 import { durationShort, formatValue } from "../src/ui/chartMath";
@@ -17,6 +17,13 @@ describe("settings.json enums", () => {
     expect(enumName(TLS_ENGINES, "SslStream", "auto")).toBe("ssl-stream");
     expect(enumName(TLS_MODES, 9, "self-signed")).toBe("self-signed");
     expect(enumName(TLS_MODES, null, "file")).toBe("file");
+  });
+
+  test("a full settings save identifies the version the owner edited", async () => {
+    const calls: string[] = [];
+    const p = panelEndpoints(createApi(async (url) => { calls.push(url); return Response.json({ ok: true }); }));
+    await p.saveSettings({ port: 443 } as ServerSettings, "initial-version");
+    expect(calls).toEqual(["/api/core/settings?revision=initial-version"]);
   });
 
   test("a save sends the form the server sent", () => {

@@ -12,6 +12,20 @@ export function ticks(top: number, n = 4): number[] {
   return Array.from({ length: n + 1 }, (_, i) => (top * i) / n);
 }
 
+/** The axis of a chart: its top and where the lines go. Whole things (players, faults) get whole lines: one each up to
+ * five, then round steps that are whole numbers, so the axis never says "1" twice (0.2.1). Everything else gets the
+ * round top in four steps. */
+export function axis(max: number, unit: string | null): { top: number; ticks: number[] } {
+  if (unit === "count") {
+    const whole = Math.max(1, Math.ceil(Number.isFinite(max) && max > 0 ? max : 0));
+    if (whole <= 5) return { top: whole, ticks: Array.from({ length: whole + 1 }, (_, i) => i) };
+    const top = niceMax(max);
+    return { top, ticks: ticks(top, Number.isInteger(top / 4) ? 4 : 5) };
+  }
+  const top = niceMax(max);
+  return { top, ticks: ticks(top) };
+}
+
 export function formatValue(v: number | null | undefined, unit: string | null): string {
   if (v === null || v === undefined || !Number.isFinite(v)) return "–";
   switch (unit) {

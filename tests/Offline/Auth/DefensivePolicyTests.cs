@@ -283,6 +283,103 @@ public class DefensivePolicyTests
     }
 
     [Fact]
+    public async Task Account_management_tracks_the_targets_current_mapped_roles()
+    {
+        using var f = new Fixture();
+        f.Auth.Roles.Put(new RoleDef { Id = "manager", Name = "Manager", Grants = ["users.view", "users.manage"] });
+        var manager = f.PrincipalAs("manager");
+        var target = f.Auth.Accounts.Add(new Account { Name = "helper", Roles = ["manager"] });
+        f.Auth.SyncRoles(target.Id, "discord", ["admin"], null);
+        f.Auth.MappedRoles = a => a.Synced.Values.SelectMany(ids => ids);
+        async Task<bool> MayManage()
+        {
+            var response = await f.Request("GET", "/api/users/" + target.Id, manager, new { });
+            Assert.Equal(200, response.Status);
+            return JsonNode.Parse(response.Body.Span)!["canManage"]!.GetValue<bool>();
+        }
+        Assert.True(f.Sessions.MarkReauthenticated(manager.Session, manager.Account, f.Time.GetUtcNow() + AuthService.ReauthLifetime));
+        Assert.False(await MayManage());
+        Assert.Equal(403, (await f.Request("PATCH", "/api/users/" + target.Id, manager, new { })).Status);
+        f.Auth.MappedRoles = _ => [];
+        Assert.True(await MayManage());
+        Assert.Equal(200, (await f.Request("PATCH", "/api/users/" + target.Id, manager, new { })).Status);
+    }
+
+    [Theory]
+    [InlineData("PATCH", "")]
+    [InlineData("POST", "/2fa/reset")]
+    [InlineData("DELETE", "")]
+    [InlineData("DELETE", "/sessions")]
+    public async Task Account_actions_recheck_current_target_before_committing(string method, string suffix)
+    {
+        using var f = new Fixture();
+        f.Auth.Roles.Put(new RoleDef { Id = "manager", Name = "Manager", Grants = ["users.manage"] });
+        var manager = f.PrincipalAs("manager");
+        Assert.True(f.Sessions.MarkReauthenticated(manager.Session, manager.Account, f.Time.GetUtcNow() + AuthService.ReauthLifetime));
+        var target = f.Auth.Accounts.Add(new Account { Name = "helper", Roles = ["manager"] });
+        f.Auth.SyncRoles(target.Id, "discord", ["manager"], null);
+
+        // Pause the initial permission lookup at its existing mapping seam, then change the target snapshot.
+        // The pending request must observe the new state when it actually acquires the write lock.
+        using var initial = new ManualResetEventSlim();
+        using var resume = new ManualResetEventSlim();
+        f.Auth.MappedRoles = _ =>
+        {
+            initial.Set();
+            if (!resume.Wait(TimeSpan.FromSeconds(5))) throw new TimeoutException();
+            return [];
+        };
+        var pending = Task.Run(() => f.Request(method, $"/api/users/{target.Id}{suffix}", manager, new { }));
+        try
+        {
+            Assert.True(initial.Wait(TimeSpan.FromSeconds(5)));
+            f.Auth.Accounts.Update(target.Id, x => x with { Roles = ["admin"], PrivilegeStamp = x.PrivilegeStamp + 1 });
+        }
+        finally { resume.Set(); }
+        Assert.Equal(403, (await pending).Status);
+        Assert.Equal(new[] { "admin" }, f.Auth.Accounts.Find(target.Id)!.Roles);
+    }
+
+    [Fact]
+    public async Task Pending_password_reset_rechecks_the_targets_roles()
+    {
+        using var f = new Fixture();
+        f.Auth.Roles.Put(new RoleDef { Id = "manager", Name = "Manager", Grants = ["users.manage"] });
+        var manager = f.PrincipalAs("manager");
+        Assert.True(f.Sessions.MarkReauthenticated(manager.Session, manager.Account, f.Time.GetUtcNow() + AuthService.ReauthLifetime));
+        var target = f.Auth.Accounts.Add(new Account { Name = "helper", Roles = ["manager"] });
+        var slots = (SemaphoreSlim)typeof(PasswordHasher).GetField("_slots", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!.GetValue(f.Auth.Hasher)!;
+        Assert.True(slots.Wait(0));
+        Task<HttpResponse> pending;
+        try
+        {
+            pending = f.Request("POST", $"/api/users/{target.Id}/password", manager, new { password = "another fixture password" });
+            Assert.False(pending.IsCompleted);
+            f.Auth.Accounts.Update(target.Id, x => x with { Roles = ["admin"], PrivilegeStamp = x.PrivilegeStamp + 1 });
+        }
+        finally { slots.Release(); }
+        Assert.Equal(403, (await pending).Status);
+        Assert.Equal(target.PasswordHash, f.Auth.Accounts.Find(target.Id)!.PasswordHash);
+    }
+
+    [Fact]
+    public async Task Role_editor_can_clear_command_only_without_clearing_it_on_partial_updates()
+    {
+        using var f = new Fixture();
+        var owner = f.Principal();
+        Assert.Equal(200, (await f.Request("POST", "/api/auth/reauth", owner, new { password = "fixture password" })).Status);
+        const string path = "/api/users/roles/helper";
+        Assert.Equal(201, (await f.Request("POST", "/api/users/roles", owner, new { id = "helper", commandOnly = new[] { "kick" } })).Status);
+
+        Assert.Equal(200, (await f.Request("PUT", path, owner, new { name = "Helpers" })).Status);
+        Assert.Equal(new[] { "kick" }, f.Auth.Roles.Find("helper")!.CommandOnly);
+        Assert.Equal(200, (await f.Request("PUT", path, owner, new { commandOnly = Array.Empty<string>() })).Status);
+        Assert.Empty(f.Auth.Roles.Find("helper")!.CommandOnly!);
+        Assert.Equal(200, (await f.Request("PUT", path, owner, new { commandOnly = (string[]?)null })).Status);
+        Assert.Null(f.Auth.Roles.Find("helper")!.CommandOnly);
+    }
+
+    [Fact]
     public async Task Enrolled_totp_steps_up_once_but_recovery_codes_do_not()
     {
         using var f = new Fixture();

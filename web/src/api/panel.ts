@@ -32,6 +32,8 @@ export interface ServerSettings {
   ipAllowlist: string[];
   limits: Record<string, number>;
   hsts: boolean;
+  /** 0.2.1: the admin pages' pictures and names from Kiln's asset API (absent from an older panel's answer) */
+  gameArt?: { cdn: boolean; cdnBase: string };
 }
 
 /** The enum as a name, whether the server sent a number or a name. */
@@ -154,8 +156,8 @@ export function panelEndpoints(api: Api) {
     activityPlayers: () => api.get<{ since: string | null; players: ActivityPlayer[] }>("/api/activity/players"),
     activityRecent: () => api.get<ActivityOnline & { recent: ActivityEvent[] }>("/api/activity/recent"),
 
-    settings: () => api.get<{ settings: ServerSettings; problems: string[] }>("/api/core/settings"),
-    saveSettings: (s: ServerSettings) => api.put<{ ok: true }>("/api/core/settings", s),
+    settings: () => api.get<{ settings: ServerSettings; revision: string; problems: string[] }>("/api/core/settings"),
+    saveSettings: (s: ServerSettings, revision: string) => api.put<{ ok: true }>(`/api/core/settings?revision=${seg(revision)}`, s),
     settingsFiles: () => api.get<{ files: SettingsFile[] }>("/api/core/settings/files"),
     saveSettingsFile: <K extends SettingsFileId>(id: K, value: SettingsFiles[K]) => api.put<{ ok: true }>(`/api/core/settings/files/${seg(id)}`, value),
 

@@ -16,7 +16,6 @@ import { formatValue } from "../ui/chartMath";
 import { sentence } from "../ui/format";
 import { PinnedCommands } from "../pages/SavedCommands";
 import { EventList, OnlineList } from "../pages/Activity";
-import "../laneC.css";
 
 export interface WidgetInfo { id: string; title: string; data: string; kind: string | null; field?: string | null }
 

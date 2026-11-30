@@ -96,6 +96,22 @@ public class RoleTests
         return r;
     }
 
+    [Theory]
+    [InlineData("updates.*", false)]
+    [InlineData("updates.install", true)]
+    public void Account_shortcuts_get_the_actual_mod_install_permission(string grant, bool installer)
+    {
+        var registry = new ModuleRegistry();
+        registry.Register(new ModuleSpec
+        {
+            Id = "updates", Title = "Updates", Permissions = [new PermissionSpec("updates.install", "Install mods")],
+        }, "test");
+        var role = new RoleDef { Id = "helper", Name = "Helper", Grants = [grant] };
+        var p = new WebPrincipal(new Account { Roles = [role.Id] }, [role], new SessionRecord(), registry);
+        var permissions = AuthRoutes.Me(p)["permissions"]!.AsArray().Select(x => x!.GetValue<string>());
+        Assert.Equal(installer, permissions.Contains("updates.install"));
+    }
+
     [Fact]
     public void Builtins_have_their_rank_plus_grants_minus_revokes()
     {

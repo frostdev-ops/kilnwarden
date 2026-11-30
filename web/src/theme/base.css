@@ -1,0 +1,49 @@
+/* The ground rules of the panel: the page, text, links, the focus ring, scrollbars, and how things move.
+   Rules for the vendored admin pages' classes (k-*, ka-*) sit under html.kw, so they win over the admin pages'
+   own stylesheet whatever order the two files load in; Kilnwarden's own classes (wa-*, kw-*) need no scope. */
+
+.kw body {
+  background: var(--kw-stone-0);
+  color: var(--kw-text);
+  font-family: var(--kw-font);
+  font-optical-sizing: auto;
+  font-synthesis-weight: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.kw ::selection { background: color-mix(in srgb, var(--k-ember-500) 38%, transparent); color: var(--kw-text); }
+
+/* links in running text (links that are buttons or rows carry a class and keep their own look) */
+.kw a:not([class]) { color: var(--kw-ember-text); text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 3px; transition: text-decoration-color var(--kw-t1); }
+.kw a:not([class]):hover { text-decoration-color: currentColor; }
+.kw .k-link { color: var(--kw-text-2); text-decoration-color: var(--kw-line-3); text-underline-offset: 3px; }
+.kw .k-link:hover { color: var(--kw-text); text-decoration-color: var(--kw-ember); }
+
+.kw code, .kw .k-mono { font-family: var(--kw-mono); }
+.kw .k-num, .kw .wa-num-cell { font-variant-numeric: lining-nums tabular-nums; }
+
+/* one focus ring everywhere: 2 px, 2 px away, in the one colour nothing else uses */
+.kw :where(button, a, [tabindex], summary, input[type=checkbox], input[type=radio], input[type=range], [role=radio], [role=checkbox], [role=tab], [role=option], [role=switch]):focus-visible {
+  outline: 2px solid var(--kw-focus); outline-offset: 2px;
+}
+.kw :where([tabindex="-1"]):focus-visible { outline: 0; }
+
+/* scrollbars: thin, stone */
+.kw * { scrollbar-color: rgb(255 240 225 / .18) transparent; }
+.kw ::-webkit-scrollbar-thumb { background: rgb(255 240 225 / .16) padding-box; }
+.kw ::-webkit-scrollbar-thumb:hover { background-color: rgb(255 240 225 / .28); }
+
+/* ---------------------------------------------------------------- motion */
+@keyframes kw-rise { from { opacity: 0; transform: translateY(6px); } }
+@keyframes kw-fade { from { opacity: 0; } }
+@keyframes kw-drop { from { opacity: 0; transform: translateY(-4px); } }
+@keyframes kw-pop { from { opacity: 0; transform: scale(.97); } }
+@keyframes kw-slide-in { from { opacity: 0; transform: translateX(16px); } }
+@keyframes kw-tick { from { opacity: .35; transform: translateY(2px); } }
+@keyframes kw-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 55%, transparent); } 100% { box-shadow: 0 0 0 7px transparent; } }
+@keyframes kw-shimmer { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+@keyframes kw-breathe { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+
+/* nothing moves for people who asked for that (the admin pages' stylesheet says the same; this does not rely on it) */
+@media (prefers-reduced-motion: reduce) {
+  .kw *, .kw *::before, .kw *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

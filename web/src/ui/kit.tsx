@@ -1,5 +1,6 @@
 // The web app's small components on the launcher's design system (the Hearth classes and tokens of
 // @kiln/admin-ui/style.css: k-card, k-field, k-input, k-btn, k-pill, k-banner, k-modal...).
+import { CircleAlert, CircleCheck, Eye, Flame, Inbox, Info, TriangleAlert, X } from "lucide-react";
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { isApiError } from "../api/http";
@@ -168,20 +169,26 @@ export function Check({ label, checked, onChange, hint, disabled }: { label: Rea
   );
 }
 
-/** What is loading, said (a spinner and a line; screen readers hear it once). */
-export function Loading({ label = "Loading…" }: { label?: string }) {
+/** What is loading. Without a label: the shape of what will come (three shimmering lines; screen readers hear
+ * "Loading" once). With a label (a short wait that is worth naming): a spinner and the line. */
+export function Loading({ label }: { label?: string }) {
   return (
     <div className="wa-loading" role="status" aria-live="polite">
-      <span className="k-spin" aria-hidden />
-      <span>{label}</span>
+      {label ? <><span className="k-spin" aria-hidden /><span>{label}</span></> : (
+        <>
+          <span className="k-sr-only">Loading…</span>
+          <span className="wa-skel-lines" aria-hidden><span className="kw-skel" /><span className="kw-skel" /><span className="kw-skel" /></span>
+        </>
+      )}
     </div>
   );
 }
 
 /** Nothing to show yet: what that means and what to do. */
-export function Empty({ title, children, action }: { title: ReactNode; children?: ReactNode; action?: ReactNode }) {
+export function Empty({ title, children, action, icon }: { title: ReactNode; children?: ReactNode; action?: ReactNode; icon?: ReactNode }) {
   return (
     <div className="k-empty wa-empty">
+      <span className="wa-empty-icon" aria-hidden>{icon ?? <Inbox size={19} strokeWidth={1.75} />}</span>
       <div className="k-empty-title">{title}</div>
       {children && <div className="k-empty-hint">{children}</div>}
       {action && <div className="k-empty-action">{action}</div>}
@@ -189,8 +196,24 @@ export function Empty({ title, children, action }: { title: ReactNode; children?
   );
 }
 
-/** A failed read: what failed, in a sentence, and a way to try again. */
+/** Said once on a page whose controls this account does not get: it may look, not change. */
+export function ReadOnlyNote({ children = "You can look, not change: your role has no rights to change this." }: { children?: ReactNode }) {
+  return <p className="wa-readonly wa-p"><Eye size={15} aria-hidden /> <span>{children}</span></p>;
+}
+
+/** 403s that are about the session, not the role: a proof is needed, or the session must first fix itself. */
+const NOT_THE_ROLE = new Set(["reauth_required", "password_change_required", "2fa_setup_required", "2fa_signin_required"]);
+
+/** A failed read: what failed, in a sentence, and a way to try again. A read the server refuses this role (403) is
+ * not a failure to try again: it says whose it is not, and who can change that (0.2.1). */
 export function LoadError({ what, error, retry }: { what: string; error: unknown; retry?: () => void }) {
+  if (isApiError(error) && error.status === 403 && !NOT_THE_ROLE.has(error.code)) {
+    return (
+      <Banner tone="warn" title={`Your role may not see ${what.slice(0, 1).toLowerCase()}${what.slice(1)}`}>
+        {explain(error)} Ask the server's owner for a role that has it.
+      </Banner>
+    );
+  }
   return (
     <Banner tone="err" title={`${what} did not load`} actions={retry && <Button size="s" onClick={retry}>Try again</Button>}>
       {explain(error)}
@@ -217,9 +240,14 @@ export function Pill({ tone = "idle", children, title }: { tone?: Tone; children
   return <span className={`k-pill k-tone-${tone}`} title={title}>{children}</span>;
 }
 
+const BANNER_ICON = { ok: CircleCheck, warn: TriangleAlert, err: CircleAlert, info: Info, idle: Info, ember: Flame, gold: Info } as const;
+
+/** A notice: an icon and an edge in the colour of what it says (never the colour alone), a title, a line, actions. */
 export function Banner({ tone = "info", title, children, actions }: { tone?: Tone; title?: ReactNode; children?: ReactNode; actions?: ReactNode }) {
+  const Icon = BANNER_ICON[tone];
   return (
-    <div className="k-banner wa-banner" role={tone === "err" ? "alert" : "status"}>
+    <div className={`k-banner wa-banner wa-tone-${tone}`} role={tone === "err" ? "alert" : "status"}>
+      <Icon className="wa-banner-icon" size={18} strokeWidth={1.9} aria-hidden />
       <div className="k-banner-body">
         {title && <div className={`k-banner-title k-tone-${tone}`}>{title}</div>}
         {children && <div className="k-banner-text">{children}</div>}
@@ -257,7 +285,10 @@ export function Modal({ title, onClose, children, footer, wide }: { title: React
   const [before] = useState(() => (typeof document === "undefined" ? null : (document.activeElement as HTMLElement | null)));
   useEffect(() => {
     // a field that took the focus itself (autoFocus) keeps it; else the first control gets it
-    if (!box.current?.contains(document.activeElement)) box.current?.querySelector<HTMLElement>("input, select, textarea, button:not(.wa-modal-x)")?.focus();
+    if (!box.current?.contains(document.activeElement)) {
+      const first = [...(box.current?.querySelectorAll<HTMLElement>("input, select, textarea, button:not(.wa-modal-x)") ?? [])].find((el) => el.tabIndex >= 0 && !(el as HTMLInputElement).disabled && (el as HTMLInputElement).type !== "file");
+      (first ?? box.current?.querySelector<HTMLElement>("input, select, textarea, button:not(.wa-modal-x)"))?.focus();
+    }
     const key = (e: globalThis.KeyboardEvent) => {
       // the topmost dialog only (a confirmation over a dialog)
       const all = document.querySelectorAll(".wa-modal");
@@ -266,8 +297,9 @@ export function Modal({ title, onClose, children, footer, wide }: { title: React
         e.stopPropagation();
         close.current();
       } else if (e.key === "Tab") {
+        // what Tab stops at: the pickers' inner buttons and unchosen radios carry tabindex -1 and are not stops
         const f = [...(box.current?.querySelectorAll<HTMLElement>("a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex='-1'])") ?? [])]
-          .filter((el) => el.offsetParent !== null);
+          .filter((el) => el.offsetParent !== null && el.tabIndex >= 0);
         if (!f.length) return;
         const first = f[0], last = f[f.length - 1];
         if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
@@ -286,13 +318,31 @@ export function Modal({ title, onClose, children, footer, wide }: { title: React
         <div className="k-modal-head">
           <h2 className="k-modal-title" id={id}>{title}</h2>
           <span className="k-spacer" />
-          <button type="button" className="k-btn k-btn-ghost k-btn-s wa-modal-x" aria-label="Close" onClick={onClose}>×</button>
+          <button type="button" className="k-btn k-btn-ghost k-btn-s wa-modal-x" aria-label="Close" onClick={onClose}><X size={17} aria-hidden /></button>
         </div>
         <div className="k-modal-body">{children}</div>
         {footer && <div className="k-modal-foot">{footer}</div>}
       </div>
     </div>,
     document.body,
+  );
+}
+
+/** A question before something that cannot be taken back with one click: what will happen, a way out (the first
+ * button, which has the focus), and the action. It replaces the browser's own confirm box (0.2.1). */
+export function ConfirmDialog({ title, children, confirm, cancel = "Cancel", danger = true, busy, error, onConfirm, onClose }: {
+  title: ReactNode; children?: ReactNode; confirm: ReactNode; cancel?: ReactNode; danger?: boolean; busy?: boolean; error?: ReactNode; onConfirm: () => void; onClose: () => void;
+}) {
+  return (
+    <Modal title={title} onClose={onClose} footer={
+      <>
+        <Button kind="ghost" onClick={onClose}>{cancel}</Button>
+        <Button kind={danger ? "danger" : "primary"} busy={busy} onClick={onConfirm}>{confirm}</Button>
+      </>
+    }>
+      {children && <div className="wa-form">{children}</div>}
+      <div aria-live="polite">{error && <Banner tone="err" title={error} />}</div>
+    </Modal>
   );
 }
 

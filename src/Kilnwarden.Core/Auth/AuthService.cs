@@ -126,6 +126,9 @@ public sealed class AuthService
             }) with { User = accountId });
     }
 
+    internal IEnumerable<string> CurrentMappedRoles(Account a) =>
+        a.Synced.Count > 0 && MappedRoles is { } mapped ? mapped(a).Where(id => id != BuiltinRoles.Owner).Distinct() : [];
+
     public WebPrincipal? Resolve(SessionRecord? rec)
     {
         if (rec is null) return null;
@@ -135,10 +138,7 @@ public sealed class AuthService
             Sessions.Revoke(rec.Handle);
             return null;
         }
-        var ids = a.Roles.ToList();
-        if (MappedRoles is { } mapped && a.Synced.Count > 0)
-            foreach (var r in mapped(a)) if (r != BuiltinRoles.Owner && !ids.Contains(r)) ids.Add(r);
-        var roles = ids.Select(Roles.Find).OfType<RoleDef>().ToList();
+        var roles = a.Roles.Union(CurrentMappedRoles(a)).Select(Roles.Find).OfType<RoleDef>().ToList();
         return new WebPrincipal(a, roles, rec, Registry);
     }
 

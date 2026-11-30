@@ -1,7 +1,7 @@
 {
   "name": "kilnwarden-web",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "The web app of the Kilnwarden mod: the sign-in shell, the web-only pages and the launcher's admin pages (@kiln/admin-ui, vendored in vendor/admin-ui). Built into dist/, which the mod folder serves as web/.",
   "license": "MIT",
   "type": "module",
@@ -10,9 +10,11 @@
     "typecheck": "tsc --noEmit -p .",
     "test": "bun test ./unit",
     "e2e": "playwright test",
+    "goldens": "KWA_GOLDENS=1 KWA_MOCK_FROZEN=1 playwright test e2e/goldens.spec.ts",
     "dev": "vite"
   },
   "dependencies": {
+    "@fontsource-variable/instrument-sans": "5.3.0",
     "@tanstack/react-query": "5.105.3",
     "@tanstack/react-virtual": "3.14.26",
     "leaflet": "1.9.4",

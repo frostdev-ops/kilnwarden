@@ -2,6 +2,7 @@
 using System.Text.Json.Nodes;
 using Kilnwarden.Http;
 using Kilnwarden.Modules;
+using Kilnwarden.Ops;
 using Kilnwarden.Routing;
 
 namespace Kilnwarden.Auth;
@@ -151,7 +152,9 @@ internal static class AuthRoutes
         ["name"] = p.Name,
         ["roles"] = new JsonArray([.. p.Roles.Select(r => (JsonNode)r.Id)]),
         ["owner"] = p.IsOwner,
-        ["permissions"] = new JsonArray([.. p.Effective().Select(x => (JsonNode)x)]),
+        // Install is an explicit grant. The overview and palette use this list to offer the same actions as the Mods page.
+        ["permissions"] = new JsonArray([.. p.Effective()
+            .Where(x => x != UpdateRoutes.Install || UpdateRoutes.CanInstall(p)).Select(x => (JsonNode)x)]),
         ["commandLevel"] = Kap.CommandLevels.Name(p.CommandLevel),
         ["twoFactor"] = p.Account.TwoFactor,
         ["recoveryCodesLeft"] = p.Account.RecoveryCodes.Count,

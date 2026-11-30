@@ -3,7 +3,7 @@
 // Series colour: categorical slot 1 (#3987e5, validated against the Hearth surface #1a120e: lightness, chroma and
 // 3:1 contrast pass); text stays in the text tokens.
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { formatValue, linePath, nearestIndex, niceMax, ticks } from "./chartMath";
+import { axis, formatValue, linePath, nearestIndex } from "./chartMath";
 
 const H = 160;
 const PAD = { l: 52, r: 12, t: 10, b: 22 };
@@ -22,7 +22,7 @@ export function LineChart({ title, unit, t, values, empty }: { title: string; un
     return () => ro.disconnect();
   }, []);
   const nums = values.filter((v): v is number => v !== null && Number.isFinite(v));
-  const top = niceMax(nums.length ? Math.max(...nums) : 0);
+  const { top, ticks: lines } = axis(nums.length ? Math.max(...nums) : 0, unit);
   const t0 = t[0] ?? 0;
   const t1 = t[t.length - 1] ?? 1;
   const x = (v: number) => PAD.l + ((v - t0) / Math.max(1, t1 - t0)) * (w - PAD.l - PAD.r);
@@ -57,7 +57,7 @@ export function LineChart({ title, unit, t, values, empty }: { title: string; un
         ) : (
           <svg width={w} height={H} role="img" aria-label={`${title}: latest ${formatValue(last, unit)}`}
             onPointerMove={(e) => onMove(e.clientX)} onPointerLeave={() => setHover(null)} onPointerDown={(e) => onMove(e.clientX)}>
-            {ticks(top).map((v) => (
+            {lines.map((v) => (
               <g key={v}>
                 <line x1={PAD.l} x2={w - PAD.r} y1={y(v)} y2={y(v)} className="wa-chart-grid" />
                 <text x={PAD.l - 6} y={y(v)} className="wa-chart-axis" textAnchor="end" dominantBaseline="middle">{formatValue(v, unit)}</text>

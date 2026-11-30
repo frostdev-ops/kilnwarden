@@ -37,10 +37,10 @@ class DeckOut:
         self._ma = ma
         self.places = [{"name": "Ember Gate", "pos": {"x": 4300.0, "y": 61.0, "z": 1900.0}, "note": "the east gate"}]
         self.spawners = [{
-            "id": "sp1", "name": "Wolf den", "what": "Wolf", "place": "Ember Gate", "count": 4, "level": 10, "health": 1.5, "damage": 1.0,
+            "id": "sp1", "name": "Wolf den", "what": "Enemy_Wildlife_Wolf_T2", "place": "Ember Gate", "count": 4, "level": 10, "health": 1.5, "damage": 1.0,
             "respawnSeconds": 300, "radius": 128, "spread": 4, "enabled": True,
         }]
-        self.groups = [{"name": "Wolf pack", "lines": [{"what": "Wolf", "count": 6, "level": 12, "health": 1.0, "damage": 1.0, "loot": "game"}], "size": 6}]
+        self.groups = [{"name": "Wolf pack", "lines": [{"what": "Enemy_Wildlife_Wolf_T2", "count": 6, "level": 12, "health": 1.0, "damage": 1.0, "loot": "game"}], "size": 6}]
         self.raids = [{
             "id": "rd1", "name": "Dusk raid", "group": "Wolf pack", "zone": None, "place": "Ember Gate", "everyMinutes": 60,
             "onlyWhenOccupied": True, "warnSeconds": 30, "enabled": False, "nextAt": None, "waiting": False, "running": None,

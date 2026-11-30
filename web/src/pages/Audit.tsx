@@ -5,7 +5,9 @@ import { Fragment, useMemo, useState } from "react";
 import { ep, useSession } from "../app/context";
 import type { AuditEntry } from "../api/types";
 import { can } from "../state/session";
-import { Button, Card, Empty, LoadError, Loading, Page, Pill, when } from "../ui/kit";
+import { Download, RefreshCw, ScrollText, User, Users } from "lucide-react";
+import { Combo, Segmented } from "../ui/pick";
+import { Button, Empty, LoadError, Loading, Page, Pill, when } from "../ui/kit";
 
 const PAGE = 100;
 const PRESETS: [string, string][] = [["", "Everything"], ["auth.", "Sign-ins"], ["users.", "Accounts and roles"], ["kap.", "Server actions"], ["core.", "Panel settings"]];
@@ -26,28 +28,23 @@ export function AuditPage() {
   const exportUrl = useMemo(() => (entries.length ? URL.createObjectURL(new Blob([entries.map((e) => JSON.stringify(e)).join("\n") + "\n"], { type: "application/x-ndjson" })) : null), [entries]);
   return (
     <Page title="Audit log" wide sub="Every sign-in, account and role change, and every action on the server through this panel.">
-      <Card title="Filter" actions={exportUrl && <a className="k-btn k-btn-s" href={exportUrl} download="audit.jsonl">Export loaded</a>}>
-        <div className="wa-row wa-end">
-          <div className="k-field">
-            <label className="k-label" htmlFor="wa-audit-user">User</label>
-            <select id="wa-audit-user" className="k-select" value={user} onChange={(e) => setUser(e.target.value)}>
-              <option value="">Everyone</option>
-              {(accounts.data ?? []).map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
-            </select>
+      <div className="wa-filters wa-audit-filters">
+        <Segmented label="What" value={op} onChange={setOp} options={PRESETS.map(([v, l]) => ({ value: v, label: l }))} />
+        {can(me, "users.view") && (
+          <div className="wa-audit-who">
+            <Combo label="User" value={user} onChange={setUser} clearable placeholder="Everyone" loading={accounts.isLoading}
+              options={[{ value: "", label: "Everyone", icon: <Users size={16} aria-hidden /> }, ...(accounts.data ?? []).map((a) => ({ value: a.id, label: a.name, sub: a.roles.join(", "), icon: <User size={16} aria-hidden /> }))]} />
           </div>
-          <div className="k-field">
-            <label className="k-label" htmlFor="wa-audit-op">What</label>
-            <select id="wa-audit-op" className="k-select" value={op} onChange={(e) => setOp(e.target.value)}>
-              {PRESETS.map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-            </select>
-          </div>
-          <Button onClick={() => void q.refetch()} busy={q.isRefetching}>Refresh</Button>
-        </div>
-      </Card>
+        )}
+        <span className="k-spacer" />
+        <Button onClick={() => void q.refetch()} busy={q.isRefetching}><RefreshCw size={15} aria-hidden /> Refresh</Button>
+        {exportUrl && <a className="k-btn" href={exportUrl} download="audit.jsonl"><Download size={15} aria-hidden /> Export loaded</a>}
+      </div>
       {q.isError && <LoadError what="The audit log" error={q.error} retry={() => void q.refetch()} />}
       {q.isLoading && <Loading />}
       {!q.isLoading && !q.isError && !entries.length && (
-        <Empty title={op || user ? "Nothing matches this filter" : "Nothing recorded yet"}>
+        <Empty title={op || user ? "Nothing matches this filter" : "Nothing recorded yet"} icon={<ScrollText size={19} strokeWidth={1.75} />}
+          action={(op || user) && <Button onClick={() => { setOp(""); setUser(""); }}>Clear the filter</Button>}>
           {op || user ? "Choose someone else or another kind of action." : "Sign-ins, account changes and actions on the server appear here as they happen."}
         </Empty>
       )}
@@ -64,7 +61,7 @@ export function AuditPage() {
           </tbody>
         </table>
       </div>}
-      {q.hasNextPage && <Button onClick={() => void q.fetchNextPage()} busy={q.isFetchingNextPage}>Older</Button>}
+      {q.hasNextPage && <div className="wa-row"><Button onClick={() => void q.fetchNextPage()} busy={q.isFetchingNextPage}>Older</Button></div>}
     </Page>
   );
 }

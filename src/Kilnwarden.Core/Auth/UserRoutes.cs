@@ -23,19 +23,22 @@ public static class Delegation
         {
             if (r.Id == BuiltinRoles.Owner) return false;
             if (r.Grants.Contains(Ops.UpdateRoutes.Install, StringComparer.Ordinal)) return false;
-            if (r.CommandLevel > actor.CommandLevel) return false;
+            if (!actor.CoversCommands(r)) return false;
             if (!WebPrincipal.Effective(r, registry).IsSubsetOf(mine)) return false;
         }
         return true;
     }
 
     /// <summary>Why <paramref name="actor"/> may not manage <paramref name="target"/>, or null.</summary>
-    public static string? CannotManage(WebPrincipal actor, Account target, RoleStore roles, ModuleRegistry registry)
+    public static string? CannotManage(WebPrincipal actor, Account target, RoleStore roles, ModuleRegistry registry) =>
+        CannotManage(actor, target, roles, registry, target.Synced.Values.SelectMany(ids => ids));
+
+    internal static string? CannotManage(WebPrincipal actor, Account target, RoleStore roles, ModuleRegistry registry, IEnumerable<string> mapped)
     {
         if (actor.Id == target.Id) return "change your own account from your account page";
         if (actor.IsOwner) return null;
         if (target.IsOwner) return "only an owner can change an owner's account";
-        return Covers(actor, target.Roles.Select(roles.Find).OfType<RoleDef>(), registry) ? null : "that account has permissions you do not have";
+        return Covers(actor, target.Roles.Union(mapped).Select(roles.Find).OfType<RoleDef>(), registry) ? null : "that account has permissions you do not have";
     }
 }
 
@@ -49,13 +52,22 @@ internal static class UserRoutes
     internal sealed record PatchBody(List<string>? Roles, bool? Disabled);
     internal sealed record PasswordBody(string? Password);
     internal sealed record RoleBody(string? Id, string? Name, List<string>? Grants, List<string>? Revokes, string? CommandLevel,
-        List<string>? CommandDeny, List<string>? CommandOnly, bool? Require2fa);
+        List<string>? CommandDeny, bool? Require2fa)
+    {
+        // The editor sends null to turn off the allowlist. Partial updates omit the field to keep the current rule.
+        public bool HasCommandOnly { get; private set; }
+        public List<string>? CommandOnly
+        {
+            get;
+            init { field = value; HasCommandOnly = true; }
+        }
+    }
 
     public static void Map(ModuleRegistration m, AuthService auth)
     {
         var reg = auth.Registry;
 
-        m.MapGet("/", RouteAccess.Requires(View), _ => Ok(new JsonArray([.. auth.Accounts.All.OrderBy(a => a.Name, StringComparer.OrdinalIgnoreCase).Select(a => (JsonNode)Describe(a, auth))])));
+        m.MapGet("/", RouteAccess.Requires(View), ctx => Ok(new JsonArray([.. auth.Accounts.All.OrderBy(a => a.Name, StringComparer.OrdinalIgnoreCase).Select(a => (JsonNode)Describe(a, auth, (WebPrincipal)ctx.User!))])));
 
         m.MapPost("/", RouteAccess.Requires(Manage), async ctx =>
         {
@@ -63,11 +75,16 @@ internal static class UserRoutes
             var b = ctx.ReadJson<CreateBody>();
             var name = b.Name?.Trim() ?? "";
             // the rules a new account follows here and in the game window (AuthService.NewAccountProblem, 0.2.0)
-            if (auth.NewAccountProblem(actor, name, b.Roles, out var roles) is { } refused)
+            HttpResponse? CheckRoles(out List<RoleDef> roles)
+            {
+                if (auth.NewAccountProblem(actor, name, b.Roles, out roles) is not { } refused) return null;
                 return refused.Status == 403 ? Forbidden(actor, ctx, "users.create", refused.Message) : HttpResponse.Error(refused.Status, refused.Code, refused.Message);
+            }
+            if (CheckRoles(out _) is { } refusal) return refusal;
             if (auth.PasswordProblem(name, b.Password) is { } weak) return HttpResponse.Error(422, "weak_password", weak);
             var hash = await auth.Hasher.HashAsync(b.Password!, ctx.Aborted).ConfigureAwait(false);
-            if (RecheckAfterHash(auth, actor) is { } changed) return changed;
+            if (RecheckAfterHash(auth, ref actor) is { } changed) return changed;
+            if (CheckRoles(out var roles) is { } roleChange) return roleChange;
             Account a;
             try
             {
@@ -78,11 +95,11 @@ internal static class UserRoutes
                 return HttpResponse.Error(409, "name_taken", e.Message);
             }
             Audit(auth, actor, ctx, "users.create", new JsonObject { ["account"] = a.Id, ["name"] = a.Name, ["roles"] = Arr(a.Roles) });
-            return HttpResponse.Json(Describe(a, auth), 201);
+            return HttpResponse.Json(Describe(a, auth, actor), 201);
         }, AuthRoutes.BodyCap);
 
         m.MapGet("/{id}", RouteAccess.Requires(View), ctx =>
-            Ok(auth.Accounts.Find(ctx.RouteValue("id")) is { } a ? Describe(a, auth) : null));
+            Ok(auth.Accounts.Find(ctx.RouteValue("id")) is { } a ? Describe(a, auth, (WebPrincipal)ctx.User!) : null));
 
         m.MapPatch("/{id}", RouteAccess.Requires(Manage), ctx =>
         {
@@ -96,25 +113,18 @@ internal static class UserRoutes
                 if (!Delegation.Covers(actor, r, reg)) return Done(Forbidden(actor, ctx, "users.update", "you cannot give roles with permissions you do not have"));
                 roles = r;
             }
-            Account updated;
-            try
+            Account Patch(Account x)
             {
-                updated = auth.Accounts.Update(target!.Id, x =>
-                {
-                    var next = x;
-                    if (roles is not null && !roles.Select(r => r.Id).SequenceEqual(x.Roles))
-                        next = next with { Roles = [.. roles.Select(r => r.Id)], PrivilegeStamp = x.PrivilegeStamp + 1 };
-                    if (b.Disabled is { } d && d != x.Disabled) next = next with { Disabled = d, CredentialStamp = x.CredentialStamp + 1 };
-                    return next;
-                });
+                var next = x;
+                if (roles is not null && !roles.Select(r => r.Id).SequenceEqual(x.Roles))
+                    next = next with { Roles = [.. roles.Select(r => r.Id)], PrivilegeStamp = x.PrivilegeStamp + 1 };
+                if (b.Disabled is { } d && d != x.Disabled) next = next with { Disabled = d, CredentialStamp = x.CredentialStamp + 1 };
+                return next;
             }
-            catch (InvalidOperationException e)
-            {
-                return Done(HttpResponse.Error(409, "last_owner", e.Message));
-            }
+            if (ChangeTarget(auth, actor, ctx, "users.update", target!.Id, Patch, out var updated) is { } changed) return Done(changed);
             if (updated.Disabled) auth.Sessions.RevokeAccount(updated.Id);
             Audit(auth, actor, ctx, "users.update", new JsonObject { ["account"] = updated.Id, ["roles"] = b.Roles is null ? null : Arr(updated.Roles), ["disabled"] = b.Disabled });
-            return Done(HttpResponse.Json(Describe(updated, auth)));
+            return Done(HttpResponse.Json(Describe(updated, auth, actor)));
         }, AuthRoutes.BodyCap);
 
         m.MapPost("/{id}/password", RouteAccess.Requires(Manage), async ctx =>
@@ -124,8 +134,9 @@ internal static class UserRoutes
             var b = ctx.ReadJson<PasswordBody>();
             if (auth.PasswordProblem(target!.Name, b.Password) is { } weak) return HttpResponse.Error(422, "weak_password", weak);
             var hash = await auth.Hasher.HashAsync(b.Password!, ctx.Aborted).ConfigureAwait(false);
-            if (RecheckAfterHash(auth, actor) is { } changed) return changed;
-            auth.Accounts.Update(target.Id, x => x with { PasswordHash = hash, MustChangePassword = true, CredentialStamp = x.CredentialStamp + 1 });
+            if (RecheckAfterHash(auth, ref actor) is { } changed) return changed;
+            if (ChangeTarget(auth, actor, ctx, "users.password_reset", target.Id,
+                x => x with { PasswordHash = hash, MustChangePassword = true, CredentialStamp = x.CredentialStamp + 1 }, out _) is { } denied) return denied;
             auth.Sessions.RevokeAccount(target.Id);
             Audit(auth, actor, ctx, "users.password_reset", new JsonObject { ["account"] = target.Id });
             return HttpResponse.Empty();
@@ -135,7 +146,9 @@ internal static class UserRoutes
         {
             var actor = (WebPrincipal)ctx.User!;
             if (Target(auth, actor, ctx, out var target) is { } refusal) return Done(refusal);
-            auth.Accounts.Update(target!.Id, x => x with { TotpSecret = null, TotpLastStep = 0, PendingTotpSecret = null, RecoveryCodes = [], CredentialStamp = x.CredentialStamp + 1 });
+            if (ChangeTarget(auth, actor, ctx, "users.2fa_reset", target!.Id,
+                x => x with { TotpSecret = null, TotpLastStep = 0, PendingTotpSecret = null, RecoveryCodes = [], CredentialStamp = x.CredentialStamp + 1 }, out _) is { } denied)
+                return Done(denied);
             auth.Sessions.RevokeAccount(target.Id);
             Audit(auth, actor, ctx, "users.2fa_reset", new JsonObject { ["account"] = target.Id });
             return Done(HttpResponse.Empty());
@@ -145,14 +158,7 @@ internal static class UserRoutes
         {
             var actor = (WebPrincipal)ctx.User!;
             if (Target(auth, actor, ctx, out var target) is { } refusal) return Done(refusal);
-            try
-            {
-                auth.Accounts.Remove(target!.Id);
-            }
-            catch (InvalidOperationException e)
-            {
-                return Done(HttpResponse.Error(409, "last_owner", e.Message));
-            }
+            if (ChangeTarget(auth, actor, ctx, "users.delete", target!.Id, null, out _) is { } denied) return Done(denied);
             auth.Sessions.RevokeAccount(target.Id);
             Audit(auth, actor, ctx, "users.delete", new JsonObject { ["account"] = target.Id, ["name"] = target.Name });
             return Done(HttpResponse.Empty());
@@ -165,7 +171,11 @@ internal static class UserRoutes
         {
             var actor = (WebPrincipal)ctx.User!;
             if (Target(auth, actor, ctx, out var target) is { } refusal) return Done(refusal);
-            var n = auth.Sessions.RevokeAccount(target!.Id);
+            // The session set stays fixed during authorization. Finding the current target reads a lock-free snapshot.
+            int n;
+            try { n = auth.Sessions.RevokeAccount(target!.Id, null, () => CheckTarget(auth, actor, auth.Accounts.Find(target.Id))); }
+            catch (TargetRefused e) { return Done(Forbidden(actor, ctx, "users.session_revoke", e.Message)); }
+            catch (KeyNotFoundException) { return Done(HttpResponse.NotFound()); }
             Audit(auth, actor, ctx, "users.session_revoke", new JsonObject { ["account"] = target.Id, ["revoked"] = n });
             return Done(HttpResponse.Json(new JsonObject { ["revoked"] = n }));
         });
@@ -214,12 +224,13 @@ internal static class UserRoutes
         })])));
     }
 
-    private static HttpResponse? RecheckAfterHash(AuthService auth, WebPrincipal actor)
+    private static HttpResponse? RecheckAfterHash(AuthService auth, ref WebPrincipal actor)
     {
         if (auth.ResolveHandle(actor.Session.Handle) is not { } live)
             return HttpResponse.Error(401, "unauthenticated", "the sign-in ended");
-        if (live.Account.PrivilegeStamp != actor.Account.PrivilegeStamp)
+        if (live.Account.PrivilegeStamp != actor.Account.PrivilegeStamp || !live.Has(Manage))
             return HttpResponse.Error(403, "forbidden", "permissions changed: retry the request");
+        actor = live;
         return auth.RecentlyAuthenticated(live) ? null
             : HttpResponse.Error(403, "reauth_required", "re-authenticate with your password or enrolled two-factor code, then retry");
     }
@@ -237,7 +248,7 @@ internal static class UserRoutes
             Id = id, Name = b.Name?.Trim() ?? old?.Name ?? id,
             Grants = b.Grants ?? old?.Grants ?? [], Revokes = b.Revokes ?? old?.Revokes ?? [],
             CommandLevel = level, CommandDeny = b.CommandDeny ?? old?.CommandDeny ?? [],
-            CommandOnly = b.CommandOnly ?? old?.CommandOnly, Require2fa = b.Require2fa ?? old?.Require2fa ?? false,
+            CommandOnly = b.HasCommandOnly ? b.CommandOnly : old?.CommandOnly, Require2fa = b.Require2fa ?? old?.Require2fa ?? false,
         };
         if (RoleStore.Validate(role) is { } problem) return Bad(problem);
         if (!actor.IsOwner)
@@ -267,22 +278,58 @@ internal static class UserRoutes
         return null;
     }
 
+    private sealed class TargetRefused(string reason) : Exception(reason);
+
+    private static void CheckTarget(AuthService auth, WebPrincipal actor, Account? target)
+    {
+        if (target is null) throw new KeyNotFoundException();
+        if (Delegation.CannotManage(actor, target, auth.Roles, auth.Registry, auth.CurrentMappedRoles(target)) is { } why)
+            throw new TargetRefused(why);
+    }
+
+    // Validate the account snapshot inside the same store mutation that writes or deletes it.
+    private static HttpResponse? ChangeTarget(AuthService auth, WebPrincipal actor, RequestContext ctx, string op,
+        string id, Func<Account, Account>? change, out Account updated)
+    {
+        updated = null!;
+        try
+        {
+            if (change is null)
+                updated = auth.Accounts.Remove(id, x => CheckTarget(auth, actor, x));
+            else
+                updated = auth.Accounts.Update(id, x =>
+                {
+                    CheckTarget(auth, actor, x);
+                    return change(x);
+                });
+            return null;
+        }
+        catch (TargetRefused e) { return Forbidden(actor, ctx, op, e.Message); }
+        catch (KeyNotFoundException) { return HttpResponse.NotFound(); }
+        catch (InvalidOperationException e) { return HttpResponse.Error(409, "last_owner", e.Message); }
+    }
+
     private static HttpResponse? Target(AuthService auth, WebPrincipal actor, RequestContext ctx, out Account? target)
     {
         target = auth.Accounts.Find(ctx.RouteValue("id"));
         if (target is null) return HttpResponse.NotFound();
-        return Delegation.CannotManage(actor, target, auth.Roles, auth.Registry) is { } why ? Forbidden(actor, ctx, "users.manage", why) : null;
+        return Delegation.CannotManage(actor, target, auth.Roles, auth.Registry, auth.CurrentMappedRoles(target)) is { } why ? Forbidden(actor, ctx, "users.manage", why) : null;
     }
 
-    public static JsonObject Describe(Account a, AuthService auth) => new()
+    public static JsonObject Describe(Account a, AuthService auth, WebPrincipal actor)
     {
-        ["id"] = a.Id, ["name"] = a.Name, ["roles"] = Arr(a.Roles), ["owner"] = a.IsOwner, ["primary"] = a.Primary, ["disabled"] = a.Disabled,
-        ["twoFactor"] = a.TwoFactor, ["mustChangePassword"] = a.MustChangePassword, ["created"] = a.Created.ToString("O"),
-        ["lastSignIn"] = a.LastSignIn?.ToString("O"), ["createdBy"] = a.CreatedBy, ["sessions"] = auth.Sessions.ForAccount(a.Id).Count,
-        ["links"] = new JsonArray([.. a.Links.Keys.Select(k => (JsonNode)k)]),
-        // roles a Discord or Steam role mapping gives now (identity.json roleMap), apart from the ones set here
-        ["mappedRoles"] = Arr([.. auth.MappedRoles?.Invoke(a).Distinct() ?? []]),
-    };
+        var mapped = auth.CurrentMappedRoles(a).ToList();
+        return new JsonObject
+        {
+            ["id"] = a.Id, ["name"] = a.Name, ["roles"] = Arr(a.Roles), ["owner"] = a.IsOwner, ["primary"] = a.Primary, ["disabled"] = a.Disabled,
+            ["twoFactor"] = a.TwoFactor, ["mustChangePassword"] = a.MustChangePassword, ["created"] = a.Created.ToString("O"),
+            ["lastSignIn"] = a.LastSignIn?.ToString("O"), ["createdBy"] = a.CreatedBy, ["sessions"] = auth.Sessions.ForAccount(a.Id).Count,
+            ["links"] = new JsonArray([.. a.Links.Keys.Select(k => (JsonNode)k)]),
+            // roles a Discord or Steam role mapping gives now (identity.json roleMap), apart from the ones set here
+            ["mappedRoles"] = Arr(mapped),
+            ["canManage"] = actor.Has(Manage) && Delegation.CannotManage(actor, a, auth.Roles, auth.Registry, mapped) is null,
+        };
+    }
 
     public static JsonObject DescribeRole(RoleDef r, AuthService auth) => new()
     {

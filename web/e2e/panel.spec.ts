@@ -55,6 +55,26 @@ test('step 2 pages open from the navigation, and the overview shows the dashboar
   // the public page is off by default: its anonymous route answers 404
   expect((await page.request.get('/api/public/status')).status()).toBe(404);
 });
+test('a rejected allowlist replacement blocks the settings save', async ({ page }) => {
+  await signIn(page);
+  await page.goto('/settings');
+  const addresses = page.getByLabel('Who may connect', { exact: true });
+  await addresses.fill('192.0.2.0/24');
+  await addresses.press('Enter');
+  await page.getByRole('button', { name: 'Remove 192.0.2.0/24' }).click();
+  await addresses.fill('192.0.2.0/33');
+  const writes: string[] = [];
+  await page.route('**/api/core/settings*', async route => {
+    if (route.request().method() === 'PUT') {
+      writes.push(route.request().url());
+      await route.fulfill({ json: { ok: true } });
+    } else await route.continue();
+  });
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(addresses).toBeFocused();
+  expect(await addresses.evaluate(el => (el as HTMLInputElement).validity.patternMismatch)).toBe(true);
+  expect(writes).toEqual([]);
+});
 test('KAP recent-auth refuses without dispatch, prompts, and needs an explicit retry', async ({ page }) => {
   const frames: Record<string, unknown>[] = [];
   const sent: Record<string, unknown>[] = [];
@@ -67,7 +87,7 @@ test('KAP recent-auth refuses without dispatch, prompts, and needs an explicit r
   await expect(page.getByRole('heading', { name: 'Players', exact: true })).toBeVisible();
   await page.goto('/commands');
   await page.getByRole('button', { name: '/weather' }).click();
-  await page.getByLabel('kind', { exact: true }).selectOption('rain');
+  await page.getByRole('radiogroup', { name: 'kind', exact: true }).getByRole('radio', { name: 'rain', exact: true }).click();
   await expect(page.getByTestId('command-line')).toHaveText('/weather rain');
   const dispatched = kapCalls().filter(c => c.op === 'command_run').length;
   await page.getByRole('button', { name: 'Run', exact: true }).click();
@@ -102,7 +122,11 @@ test('KAP recent-auth refuses without dispatch, prompts, and needs an explicit r
 test('HTTP recent-auth leaves a Users write unapplied until explicit retry, then audits it', async ({ page }) => {
   await signIn(page);
   await page.goto('/users');
-  await page.getByRole('button', { name: 'New account', exact: true }).click();
+  // The palette action also opens the account form when the Roles tab is already mounted.
+  await page.getByRole('tab', { name: 'Roles', exact: true }).click();
+  await page.getByRole('button', { name: 'Jump to a page or an action' }).click();
+  await page.getByRole('combobox', { name: 'Jump to' }).fill('New account');
+  await page.getByRole('option', { name: /New account/ }).click();
   const dialog = page.getByRole('dialog', { name: 'New account' });
   await dialog.getByLabel('Name', { exact: true }).fill('reader');
   await dialog.getByLabel('Temporary password').fill('TemporaryAccount-42!');
@@ -117,20 +141,101 @@ test('HTTP recent-auth leaves a Users write unapplied until explicit retry, then
   await expect(dialog).toBeVisible();
   await dialog.getByRole('button', { name: 'Create', exact: true }).click();
   await expect(dialog).not.toBeVisible();
-  await expect(page.getByRole('row').filter({ hasText: 'reader' })).toBeVisible();
+  await page.getByRole('button', { name: 'Manage reader', exact: true }).click();
+  const account = page.getByRole('dialog', { name: 'Account: reader' });
+  const moderator = account.getByRole('checkbox', { name: 'Moderator', exact: true });
+  const save = account.getByRole('button', { name: 'Save roles' });
+  await moderator.click();
+  await save.click();
+  await expect(account.getByText(/Roles saved/)).toBeVisible();
+  await expect(save).toBeDisabled();
+  await moderator.click();
+  await expect(save).toBeEnabled();
+  await save.click();
+  await expect(account.getByText(/Roles saved/)).toBeVisible();
+  await expect(save).toBeDisabled();
+  await account.getByRole('button', { name: 'Close', exact: true }).click();
   await page.getByRole('tab', { name: 'Roles', exact: true }).click();
   await page.getByRole('button', { name: 'New role', exact: true }).click();
   const role = page.getByRole('dialog', { name: 'New role' });
   await role.getByLabel('Role id').fill('helper');
   await role.getByLabel('Name', { exact: true }).fill('Test helpers');
-  await role.getByLabel('Commands up to', { exact: true }).selectOption('everyone');
+  await role.getByRole('radiogroup', { name: 'Commands up to', exact: true }).getByRole('radio', { name: 'everyone', exact: true }).click();
   await role.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(role).not.toBeVisible();
   await expect(page.getByRole('row').filter({ hasText: 'Test helpers' })).toBeVisible();
   await page.goto('/audit');
   await expect(page.getByRole('cell', { name: 'users.create', exact: true })).toBeVisible();
-  await page.getByLabel('What', { exact: true }).selectOption('users.');
+  await page.getByRole('radiogroup', { name: 'What', exact: true }).getByRole('radio', { name: 'Accounts and roles', exact: true }).click();
   await expect(page.getByRole('cell', { name: 'users.role_create', exact: true })).toBeVisible();
+});
+
+test('custom roles remove wildcard grants before editing individual permissions', async ({ page }) => {
+  await signIn(page);
+  expect((await jsonCall(page, '/api/auth/reauth', 'POST', { password })).status).toBe(200);
+  expect((await jsonCall(page, '/api/users/roles', 'POST', { id: 'pattern-helper', grants: ['users.*'] })).status).toBe(201);
+  await page.goto('/users');
+  await page.getByRole('tab', { name: 'Roles', exact: true }).click();
+  await page.getByRole('row').filter({ hasText: 'pattern-helper' }).getByRole('button', { name: 'Edit' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Role: pattern-helper' });
+  const manage = dialog.getByRole('checkbox', { name: /users\.manage/ });
+  await expect(manage).toBeChecked();
+  await expect(manage).toBeDisabled();
+  await dialog.getByRole('button', { name: 'Remove users.*', exact: true }).click();
+  await expect(manage).toBeEnabled();
+  await expect(manage).not.toBeChecked();
+  await dialog.getByRole('checkbox', { name: /users\.view/ }).check();
+  await dialog.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(dialog).not.toBeVisible();
+  const roles = (await jsonCall(page, '/api/users/roles', 'GET')).data;
+  expect(roles.find((r: { id: string }) => r.id === 'pattern-helper').grants).toEqual(['users.view']);
+});
+
+test('hold to confirm: a press dragged off the button deletes nothing; two presses, or a hold, delete the role', async ({ page }) => {
+  await signIn(page);
+  expect((await jsonCall(page, '/api/auth/reauth', 'POST', { password })).status).toBe(200);
+  for (const id of ['dragged', 'twice', 'held'])
+    expect((await jsonCall(page, '/api/users/roles', 'POST', { id, name: `Hold ${id}` })).status).toBe(201);
+  const roles = async () => (await jsonCall(page, '/api/users/roles', 'GET')).data.map((r: { id: string }) => r.id);
+  await page.goto('/users');
+  await page.getByRole('tab', { name: 'Roles', exact: true }).click();
+  const open = async (id: string) => {
+    await page.getByRole('row').filter({ hasText: `Hold ${id}` }).getByRole('button', { name: 'Edit', exact: true }).click();
+    const dialog = page.getByRole('dialog', { name: `Role: Hold ${id}` });
+    await expect(dialog).toBeVisible();
+    const button = dialog.getByRole('button', { name: 'Hold to delete the role', exact: true });
+    await button.scrollIntoViewIfNeeded();
+    const box = (await button.boundingBox())!;
+    return { dialog, button, x: box.x + box.width / 2, y: box.y + box.height / 2, below: box.y + box.height + 60 };
+  };
+  // pressed, then dragged off the button (a scroll, a change of mind) and kept down: no hold, nothing deleted
+  const dragged = await open('dragged');
+  await page.mouse.move(dragged.x, dragged.y);
+  await page.mouse.down();
+  await page.mouse.move(dragged.x, dragged.below, { steps: 4 });
+  await page.waitForTimeout(1300);
+  await page.mouse.up();
+  await page.waitForTimeout(300);
+  expect(await roles()).toContain('dragged');
+  await expect(dragged.dialog).toBeVisible();
+  await dragged.dialog.getByRole('button', { name: 'Cancel', exact: true }).click();
+  await expect(dragged.dialog).not.toBeVisible();
+  // two presses: the first arms it and deletes nothing, a second one deletes
+  const twice = await open('twice');
+  await twice.button.click();
+  await expect(twice.dialog.getByRole('button', { name: 'Press again to confirm', exact: true })).toBeVisible();
+  expect(await roles()).toContain('twice');
+  await page.waitForTimeout(600);
+  await twice.dialog.getByRole('button', { name: 'Press again to confirm', exact: true }).click();
+  await expect(twice.dialog).not.toBeVisible();
+  expect(await roles()).not.toContain('twice');
+  // held until the fill is full
+  const held = await open('held');
+  await page.mouse.move(held.x, held.y);
+  await page.mouse.down();
+  await expect(held.dialog).not.toBeVisible({ timeout: 4000 });
+  await page.mouse.up();
+  expect(await roles()).not.toContain('held');
 });
 
 test('real session revoke returns to sign-in and supports a fresh connection', async ({ page }) => {
@@ -173,7 +278,7 @@ test('launcher session needs an account credential for HTTP and KAP step-up, nev
   expect((await jsonCall(page, '/api/auth/reauth', 'POST', { secret })).status).toBe(400);
   await page.goto('/commands');
   await page.getByRole('button', { name: '/weather' }).click();
-  await page.getByLabel('kind', { exact: true }).selectOption('storm');
+  await page.getByRole('radiogroup', { name: 'kind', exact: true }).getByRole('radio', { name: 'storm', exact: true }).click();
   const dispatched = kapCalls().filter(c => c.op === 'command_run').length;
   await page.getByRole('button', { name: 'Run', exact: true }).click();
   const prompt = page.getByRole('dialog', { name: 'Confirm your identity', exact: true });
@@ -204,7 +309,7 @@ test('phone sign-in and command forms fit without horizontal overflow', async ({
   await signIn(page);
   await page.goto('/commands');
   await page.getByRole('button', { name: '/weather' }).click();
-  await expect(page.getByLabel('kind', { exact: true })).toBeVisible();
+  await expect(page.getByRole('radiogroup', { name: 'kind', exact: true })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   await page.screenshot({ path: info.outputPath('phone-commands.png'), fullPage: true });
   await page.getByRole('button', { name: 'Menu', exact: true }).click();
@@ -213,6 +318,8 @@ test('phone sign-in and command forms fit without horizontal overflow', async ({
 
 let readerSecret = '';
 let recoveryCodes: string[] = [];
+// the owner's recovery codes (the last tests): one signs in, another turns two-factor off
+let ownerRecovery: string[] = [];
 const readerPassword = 'ChangedForTests-73!';
 async function totp(secret: string, ahead = 0) {
   const { createHmac } = await import('node:crypto');
@@ -315,19 +422,20 @@ test('enrolled TOTP can satisfy a KAP step-up prompt, but recovery and replayed 
   await page.getByLabel('The 6-digit code the app shows now').fill(await totp(secret));
   await page.getByRole('button', { name: 'Turn on two-factor', exact: true }).click();
   await expect(page.getByText('Save these recovery codes now', { exact: true })).toBeVisible();
-  const recovery = await page.getByRole('list', { name: 'Recovery codes' }).locator('code').first().innerText();
+  ownerRecovery = await page.getByRole('list', { name: 'Recovery codes' }).locator('code').allTextContents();
+  const recovery = ownerRecovery[0];
   await page.getByRole('button', { name: 'I saved them', exact: true }).click();
   await page.goto('/commands');
   expect((await jsonCall(page, '/api/auth/me', 'GET')).data.session.reauthenticatedUntil).toBeNull();
   await page.getByRole('button', { name: '/weather' }).click();
-  await page.getByLabel('kind', { exact: true }).selectOption('clear');
+  await page.getByRole('radiogroup', { name: 'kind', exact: true }).getByRole('radio', { name: 'clear', exact: true }).click();
   const dispatched = kapCalls().filter(c => c.op === 'command_run').length;
   await page.getByRole('button', { name: 'Run', exact: true }).click();
   const prompt = page.getByRole('dialog', { name: 'Confirm your identity', exact: true });
   await expect(prompt).toBeVisible();
   expect((await jsonCall(page, '/api/auth/reauth', 'POST', { code: recovery })).status).toBe(401);
   expect((await jsonCall(page, '/api/auth/me', 'GET')).data.recoveryCodesLeft).toBe(10);
-  await prompt.getByLabel('Verify with').selectOption('code');
+  await prompt.getByRole('radiogroup', { name: 'Verify with' }).getByRole('radio', { name: 'Authenticator code', exact: true }).click();
   const code = await totp(secret, 1); // A fresh step in the server's accepted TOTP window, not the enrollment step.
   await prompt.getByLabel('Authenticator code', { exact: true }).fill(code);
   await prompt.getByRole('button', { name: 'Confirm identity', exact: true }).click();
@@ -337,4 +445,25 @@ test('enrolled TOTP can satisfy a KAP step-up prompt, but recovery and replayed 
   expect((await jsonCall(page, '/api/auth/reauth', 'POST', { code })).status).toBe(401);
   await page.getByRole('button', { name: 'Run', exact: true }).click();
   await expect(page.getByTestId('command-output')).toContainText('(mock) ran /weather clear');
+});
+
+test('a recovery code also turns two-factor off, for whoever lost their phone', async ({ page }) => {
+  // signed in with one recovery code, two-factor goes off with another (the server takes either kind of code there)
+  expect(ownerRecovery).toHaveLength(10);
+  await page.goto('/signin');
+  await page.getByLabel('Name', { exact: true }).fill(name);
+  await page.getByLabel('Password', { exact: true }).fill(password);
+  await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+  await page.getByRole('button', { name: 'Use a recovery code instead' }).click();
+  await page.getByLabel('Recovery code', { exact: true }).fill(ownerRecovery[1]);
+  await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+  await expect(page.getByRole('navigation', { name: 'Modules' })).toBeVisible();
+  await page.goto('/account');
+  await page.getByRole('button', { name: 'Turn off', exact: true }).click();
+  await page.getByLabel('Your password', { exact: true }).fill(password);
+  await page.getByRole('button', { name: 'Use a recovery code instead' }).click();
+  await page.getByLabel('Recovery code', { exact: true }).fill(ownerRecovery[2]);
+  await page.getByRole('button', { name: 'Turn off two-factor', exact: true }).click();
+  await expect(page.getByText('Sign-in asks only for your password.')).toBeVisible();
+  expect((await jsonCall(page, '/api/auth/me', 'GET')).data.twoFactor).toBe(false);
 });

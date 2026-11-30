@@ -6,6 +6,7 @@
 // (not only its buttons, which can happen to sit beside the map) and then uses it. Runs after panel.spec.ts (the owner
 // it makes). Screenshots in KWA_SCREENS (map-dialog-*).
 import { test, expect, type Browser, type BrowserContext, type Locator, type Page } from '@playwright/test';
+import { DESKTOP, PHONE } from './viewport';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -13,8 +14,6 @@ import { ownerThroughWizard } from './wizard-flow';
 
 const dir = process.env.KWA_E2E_DIR!;
 const SHOTS = process.env.KWA_SCREENS ?? resolve('test-results', 'screens');
-const DESKTOP = { width: 1280, height: 800 };
-const PHONE = { width: 390, height: 844 };
 const PASSWORD = 'OnlyDisposableTests-42!';
 const LAUNCHER = resolve(dir, 'launcher-admin-assets');
 const ART = resolve(dir, 'kiln/data/kilnwarden/map-assets');

@@ -11,7 +11,8 @@ const here = fileURLToPath(new URL(".", import.meta.url));
 export default defineConfig({
   root: here,
   base: "/",
-  plugins: [react(), inlineFonts()],
+  // the launcher's three text faces (seven files) are not used: the panel's theme has its own (src/theme/fonts.css)
+  plugins: [react(), inlineFonts({ drop: ["Grenze Gotisch", "Alegreya Sans", "Alegreya Sans SC"] })],
   resolve: {
     alias: [
       { find: /^@kiln\/admin-ui\/style\.css$/, replacement: `${here}vendor/admin-ui/dist/admin-ui.css` },

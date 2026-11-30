@@ -5,11 +5,6 @@
 // kilnwarden.pair, and opened secrets go to the engine as IGwSecret (Kiln disposes its own when the task completes).
 // Compiled when the referenced Kiln SDK has Kiln.ServerUi (KILN_SERVER_UI, Directory.Build.props WebAdminServerUi).
 #if KILN_SERVER_UI
-// KILN108 ("ServerUi comes from Kiln.Blocks, but KilnServices does not list Blocks"): the reference is KilnServices'
-// Stations, which the SDK resolves to Kiln.Blocks' assembly without what listing Blocks brings (the side and clients
-// defaults, the bake of Blocks content this mod does not have). The Kiln 0.2.0-dev.31.33 analyzer counts only the
-// stations' and bases' own types as Stations (ModProjectAnalyzer.StationsTypes), not Kiln.ServerUi's.
-#pragma warning disable KILN108
 using Kilnwarden.Setup;
 
 namespace Kilnwarden.GameWindowHost;

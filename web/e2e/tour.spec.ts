@@ -3,6 +3,7 @@
 // that file does not matter); run alone, it creates the owner first.
 import { ownerThroughWizard } from './wizard-flow';
 import { test, expect, type Browser, type BrowserContext, type Page } from '@playwright/test';
+import { DESKTOP, PHONE } from './viewport';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -11,8 +12,6 @@ const dir = process.env.KWA_E2E_DIR!;
 const SHOTS = process.env.KWA_SCREENS ?? resolve('test-results', 'screens');
 const password = 'OnlyDisposableTests-42!';
 const name = 'panel-owner';
-const DESKTOP = { width: 1280, height: 800 };
-const PHONE = { width: 390, height: 844 };
 mkdirSync(SHOTS, { recursive: true });
 
 /** The web app's own pages: path, h1, screenshot name. */
@@ -242,7 +241,7 @@ test('flows: dialog, filter, empty and error states, the re-auth prompt, setting
   await page.goto('/activity');
   await expect(page.getByRole('heading', { level: 1, name: 'Player activity' })).toBeVisible();
   await expect(page.getByRole('list', { name: 'Players online' })).toBeVisible();
-  await page.getByLabel('Show', { exact: true }).selectOption('death');
+  await page.getByRole('radiogroup', { name: 'Show', exact: true }).getByRole('radio', { name: 'Deaths', exact: true }).click();
   await expect(page.getByText('Nothing matches this filter')).toBeVisible();
   await shot(page, 'desktop-activity-filter-empty');
   await page.route('**/api/activity/players', (r) => r.fulfill({ status: 500, json: { error: { code: 'internal', message: 'the activity store is busy' } } }));
@@ -283,14 +282,14 @@ test('flows: dialog, filter, empty and error states, the re-auth prompt, setting
   await shot(page, 'desktop-panel-settings-refused');
   await page.getByRole('button', { name: 'Discard changes' }).click();
   // the challenge notes
-  await page.getByLabel('Challenge', { exact: true }).selectOption('tls-alpn-01');
+  await page.getByRole('radiogroup', { name: 'Challenge', exact: true }).getByRole('radio', { name: 'TLS (port 443)', exact: true }).click();
   await expect(page.getByText(/connects to port 443, so the panel must listen on 443/)).toBeVisible();
-  await page.getByLabel('Challenge', { exact: true }).selectOption('dns-01');
+  await page.getByRole('radiogroup', { name: 'Challenge', exact: true }).getByRole('radio', { name: 'DNS (through the relay)', exact: true }).click();
   await expect(page.getByText(/Needs hosted access \(the relay\)/)).toBeVisible();
   await page.getByRole('button', { name: 'Discard changes' }).click();
   // a public address warns before anything is saved
   await page.getByRole('tab', { name: 'Address and TLS', exact: true }).click();
-  await page.getByLabel('Listen on').selectOption('0.0.0.0');
+  await page.getByRole('radiogroup', { name: 'Listen on' }).getByRole('radio', { name: /Every IPv4 address/ }).click();
   await expect(page.getByText('TLS is off on a public address')).toBeVisible();
   await shot(page, 'desktop-panel-settings-public-warning');
   await page.getByRole('button', { name: 'Discard changes' }).click();
@@ -358,10 +357,11 @@ test('flows: dialog, filter, empty and error states, the re-auth prompt, setting
   await page.getByRole('button', { name: '/time' }).click();
   await page.getByRole('tab', { name: 'add', exact: true }).click();
   await page.getByLabel('duration', { exact: true }).fill('5');
-  await page.getByLabel('Unit', { exact: true }).selectOption('m');
+  await page.getByRole('radiogroup', { name: 'Unit', exact: true }).getByRole('radio', { name: 'minutes', exact: true }).click();
   await expect(page.getByTestId('command-line')).toHaveText('/time add 5m');
   await page.getByRole('tab', { name: 'set', exact: true }).click();
-  await page.getByLabel('time', { exact: true }).fill('07:30');
+  await page.getByRole('spinbutton', { name: 'time hours', exact: true }).fill('07');
+  await page.getByRole('spinbutton', { name: 'time minutes', exact: true }).fill('30');
   await expect(page.getByTestId('command-line')).toHaveText('/time set 07:30');
   await page.getByRole('button', { name: '/zone' }).click();
   await page.getByRole('tab', { name: 'create', exact: true }).click();

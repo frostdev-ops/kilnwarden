@@ -7,6 +7,7 @@ import { ep, useSession } from "../app/context";
 import { isApiError } from "../api/http";
 import { useBranding } from "../shell/useBranding";
 import { ProviderButtons, useExternalCompletion } from "../identity/ExternalSignIn";
+import { CodeField, SecretField } from "../ui/pick";
 import { Banner, Button, TextField, errorText } from "../ui/kit";
 
 /** The value of `key` in the location's fragment (#token=...&x=...), and the fragment wiped from the address bar. */
@@ -23,7 +24,7 @@ function AuthFrame({ title, children, section }: { title: string; children: Reac
   useBranding(b, section);
   return (
     <div className="wa-auth">
-      <main className="wa-auth-card" aria-labelledby="wa-auth-title">
+      <main className="wa-auth-card" aria-labelledby="wa-auth-title" key={title}>
         <div className="wa-auth-brand">
           {b.logo ? <img className="wa-auth-logo" src={b.logo} alt="" /> : <span className="wa-mark wa-mark-l" aria-hidden />}
           <div className="wa-auth-server">{b.name}</div>
@@ -83,7 +84,7 @@ export function SignInPage() {
           {recovery ? (
             <TextField label="Recovery code" value={code} onChange={setCode} autoComplete="one-time-code" mono autoFocus hint="One of the codes you saved when you set up two-factor. Each works once." />
           ) : (
-            <TextField label="Code from your authenticator app" value={code} onChange={setCode} autoComplete="one-time-code" inputMode="numeric" mono autoFocus maxLength={9} placeholder="123 456" />
+            <CodeField label="Code from your authenticator app" value={code} onChange={setCode} autoFocus hint="The six digits it shows now." />
           )}
           {error && <Banner tone="err" title={error} />}
           <Button kind="primary" type="submit" busy={busy} disabled={!code.trim()}>Sign in</Button>
@@ -107,7 +108,7 @@ export function SignInPage() {
       ) : (
         <form className="wa-form" onSubmit={(e) => run(e, () => signIn(name.trim(), password))}>
           <TextField label="Name" value={name} onChange={setName} autoComplete="username" autoFocus name="username" />
-          <TextField label="Password" type="password" value={password} onChange={setPassword} autoComplete="current-password" name="password" />
+          <SecretField label="Password" value={password} onChange={setPassword} autoComplete="current-password" name="password" />
           {(error ?? external.error) && <Banner tone="err" title={error ?? external.error} />}
           <Button kind="primary" type="submit" busy={busy} disabled={!name.trim() || !password}>Sign in</Button>
           <ProviderButtons providers={providers} />
@@ -137,8 +138,8 @@ function OwnerForm({ submit, busy, error }: { submit: (name: string, password: s
   return (
     <form className="wa-form" onSubmit={(e) => { e.preventDefault(); submit(name.trim(), password); }}>
       <TextField label="Owner name" value={name} onChange={setName} autoComplete="username" autoFocus hint="3 to 32 letters, digits, dots, dashes or underscores." />
-      <TextField label="Password" type="password" value={password} onChange={setPassword} autoComplete="new-password" error={short ? "At least 12 characters." : undefined} />
-      <TextField label="Password again" type="password" value={confirm} onChange={setConfirm} autoComplete="new-password" error={mismatch ? "The passwords differ." : undefined} />
+      <SecretField label="Password" value={password} onChange={setPassword} autoComplete="new-password" error={short ? "At least 12 characters." : undefined} meter={{ min: 12 }} />
+      <SecretField label="Password again" value={confirm} onChange={setConfirm} autoComplete="new-password" error={mismatch ? "The passwords differ." : undefined} />
       {error && <Banner tone="err" title={error} />}
       <Button kind="primary" type="submit" busy={busy} disabled={!name.trim() || short || !password || password !== confirm}>Create the owner account</Button>
     </form>
@@ -226,7 +227,7 @@ export function LauncherPage() {
           <Button onClick={() => nav("/signin")}>Sign in with a password</Button>
         </>
       ) : (
-        <p className="wa-lead" role="status">One moment…</p>
+        <p className="wa-lead wa-row" role="status"><span className="k-spin" aria-hidden /> One moment…</p>
       )}
     </AuthFrame>
   );

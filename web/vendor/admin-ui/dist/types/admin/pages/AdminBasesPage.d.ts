@@ -1,5 +1,5 @@
 import { type LockedObject, type Team } from "../api/protect-admin";
-/** Lock a chest or any prop. B6 may mount this on the world chests view and the map with an entity filled in. */
+/** Lock a chest or any prop. Kilnwarden's host may mount this on the world chests view and the map with an entity filled in. */
 export declare function LockObjectCard({ lock, teams, entity, onDone }: {
     lock: LockedObject | null;
     teams: Team[];

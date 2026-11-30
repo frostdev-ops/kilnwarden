@@ -54,6 +54,31 @@ public sealed class WebPrincipal : IPrincipal
     /// <summary>The highest command level of the user's roles (None when restricted).</summary>
     public CommandLevel CommandLevel => Restriction != Restriction.None || Roles.Count == 0 ? CommandLevel.None : Roles.Max(r => r.CommandLevel);
 
+    /// <summary>Whether the role can be delegated without increasing command authority. Compare the rules
+    /// themselves so new commands and aliases registered after the edit are covered too.</summary>
+    internal bool CoversCommands(RoleDef target)
+    {
+        if (target.CommandLevel > CommandLevel) return false;
+        if (target.CommandLevel == CommandLevel.None) return true;
+        var sources = Roles.Where(role => role.CommandLevel >= target.CommandLevel).ToArray();
+        if (sources.Any(role => !role.HasCommandRules)) return true;
+
+        // Distinct names may be aliases of the same command. Only two disjoint permission nodes are
+        // guaranteed not to overlap, since a command has one node.
+        static bool MayOverlap(string a, string b) =>
+            !a.Contains('.') || !b.Contains('.') || PermissionPattern.Matches(a, b) || PermissionPattern.Matches(b, a);
+        var rules = sources.Select(role => (
+            Only: role.CommandOnly,
+            ExtraDenials: role.CommandDeny.Where(denied => !PermissionPattern.Any(target.CommandDeny, denied)).ToArray()
+        )).ToArray();
+
+        return target.CommandOnly is null
+            ? rules.Any(rule => rule.Only is null && rule.ExtraDenials.Length == 0)
+            : target.CommandOnly.All(pattern => PermissionPattern.Any(target.CommandDeny, pattern) ||
+                rules.Any(rule => (rule.Only is null || PermissionPattern.Any(rule.Only, pattern)) &&
+                                  !rule.ExtraDenials.Any(denied => MayOverlap(pattern, denied))));
+    }
+
     /// <summary>The KAP caller for this user at <paramref name="level"/> (default: the user's highest).</summary>
     public KapCaller Caller(CommandLevel? level = null) => KapCaller.ForUser(Name, level ?? CommandLevel);
 

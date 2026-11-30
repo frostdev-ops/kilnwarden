@@ -139,6 +139,15 @@ export interface ItemHit {
     /** The game's debug name (a current Kiln.Admin sends it). */
     debug?: string;
     gear: boolean;
+    /** The game's item category ("Weapons", "Materials", ...); a number as text for one Kiln has no name for. */
+    category?: string;
+    /** "Common" ... "Legendary" (a number as text for one Kiln has no name for). */
+    rarity?: string;
+    maxStack?: number;
+    /** The levels the item rolls at (gear). */
+    levelMin?: number;
+    levelMax?: number;
+    blueprint?: boolean;
 }
 export interface SpawnResult {
     spawned: number;
@@ -252,10 +261,16 @@ export interface ContentHit {
     modified: boolean;
 }
 export interface RecipeStack {
+    /** the item's id as `0x` hex */
     item: string;
+    /** the item's debug name */
     name?: string | null;
     count: number;
     category?: string;
+    /** the item's number */
+    id?: number;
+    /** what players call the item (left out where nobody has a name for it) */
+    display?: string | null;
 }
 export interface ContentEntry {
     kind: ContentKind;
@@ -270,12 +285,22 @@ export interface ContentEntry {
         index: number;
         item: string;
         name?: string | null;
+        id?: number;
+        display?: string | null;
         countMin: number;
         countMax: number;
         chance: number;
         weight: number;
         group: number;
     }[];
+    /** the name players see (left out where nobody has one: never the debug name) */
+    display?: string | null;
+    /** that item's number and debug name (its icon's key) */
+    item?: number | null;
+    icon?: string | null;
+    rarity?: string | null;
+    category?: string | null;
+    gear?: boolean;
 }
 export interface ContentValue {
     value: string;

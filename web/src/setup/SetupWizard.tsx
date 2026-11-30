@@ -10,6 +10,7 @@ import { api, ep, useSession } from "../app/context";
 import { isApiError } from "../api/http";
 import { takeExternalFragment } from "../identity/external";
 import { Splash, takeFragment } from "../pages/Public";
+import { SecretField, Stepper } from "../ui/pick";
 import { Banner, Button, TextField } from "../ui/kit";
 import { DashboardStep } from "./DashboardStep";
 import { DiscordStep, HelpersStep } from "./DiscordSteps";
@@ -115,9 +116,9 @@ function OwnerStep({ token, back }: { token: string; back: () => void }) {
       <p className="wa-lead">You sign in with this. There is no default password.</p>
       <form className="wa-form" onSubmit={submit}>
         <TextField label="Your name" value={name} onChange={setName} autoComplete="username" autoFocus name="username" />
-        <TextField label="Password" type="password" value={password} onChange={setPassword} autoComplete="new-password" name="password"
+        <SecretField label="Password" value={password} onChange={setPassword} autoComplete="new-password" name="password"
           error={short ? "At least 12 characters." : undefined} />
-        <TextField label="Password again" type="password" value={again} onChange={setAgain} autoComplete="new-password" name="password-again"
+        <SecretField label="Password again" value={again} onChange={setAgain} autoComplete="new-password" name="password-again"
           error={differ ? "The passwords differ." : undefined} />
         {error && <Banner tone="err" title={error} />}
         <Button kind="primary" type="submit" busy={busy} disabled={name.trim().length < 3 || short || !password || password !== again}>Next</Button>
@@ -397,11 +398,10 @@ function ProgressStep({ state, lost, route, back, next, recheck }: { state: Setu
 
 function OwnStep({ state, back, next }: { state: SetupState; back: () => void; next: () => void }) {
   const [host, setHost] = useState(state.own?.host ?? "");
-  const [port, setPort] = useState(String(state.own?.port ?? 443));
+  const [portNo, setPort] = useState(state.own?.port ?? 443);
   const [challenge, setChallenge] = useState<"http-01" | "tls-alpn-01">(state.own?.challenge === "tls-alpn-01" ? "tls-alpn-01" : "http-01");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const portNo = Number(port);
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     setBusy(true);
@@ -420,7 +420,7 @@ function OwnStep({ state, back, next }: { state: SetupState; back: () => void; n
       <p className="wa-lead">The name must already point at this server.</p>
       <form className="wa-form" onSubmit={(e) => void submit(e)} noValidate>
         <TextField label="Web address" value={host} onChange={setHost} placeholder="panel.example.com" mono autoFocus spellCheck={false} />
-        <TextField label="Port" value={port} onChange={(v) => setPort(v.replace(/[^0-9]/g, ""))} inputMode="numeric" mono hint="The port people open, as your router forwards it." />
+        <Stepper label="Port" value={portNo} onChange={setPort} min={1} max={65535} presets={[{ value: 443, label: "443" }, { value: 8443, label: "8443" }]} hint="The port your router forwards." />
         <fieldset className="wa-plain wa-choices" aria-label="How Let's Encrypt checks your address">
           <legend className="k-label">How Let's Encrypt checks it</legend>
           <label className={"wa-choice" + (challenge === "http-01" ? " on" : "")}>

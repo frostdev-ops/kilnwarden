@@ -1,0 +1,178 @@
+/* The frame: a header across the top, the rail on the left, the page. Desktop: the header's left end (the mark and
+   the server's name) is as wide as the rail and of its stone, so the two read as one column. Phones (< 860 px): the
+   rail is a drawer behind the menu button. */
+
+body { overflow: hidden; }
+#root { height: 100dvh; }
+
+.wa-shell {
+  height: 100dvh; display: grid; position: relative;
+  grid-template-columns: var(--kw-rail) minmax(0, 1fr); grid-template-rows: var(--kw-head) minmax(0, 1fr);
+  grid-template-areas: "top top" "nav main";
+  background: var(--kw-stone-1);
+}
+
+/* ---------------------------------------------------------------- the header */
+.wa-topbar {
+  grid-area: top; display: flex; align-items: center; gap: 12px; padding: 0 16px 0 0; min-width: 0;
+  background: linear-gradient(90deg, var(--kw-stone-0) var(--kw-rail), var(--kw-stone-1) var(--kw-rail));
+  box-shadow: inset 0 -1px 0 var(--kw-line);
+}
+.wa-menu-btn { display: none; }
+.wa-burger, .wa-burger::before, .wa-burger::after { display: block; width: 18px; height: 2px; border-radius: 2px; background: currentColor; position: relative; content: ""; transition: transform var(--kw-t2) var(--kw-ease), opacity var(--kw-t1); }
+.wa-burger::before { position: absolute; top: -6px; }
+.wa-burger::after { position: absolute; top: 6px; }
+.wa-nav-open .wa-burger { background: transparent; }
+.wa-nav-open .wa-burger::before { transform: translateY(6px) rotate(45deg); }
+.wa-nav-open .wa-burger::after { transform: translateY(-6px) rotate(-45deg); }
+.wa-brand {
+  flex: none; width: var(--kw-rail); height: 100%; display: flex; align-items: center; gap: 10px; padding: 0 16px 0 18px; min-width: 0;
+  color: var(--kw-text); text-decoration: none; box-shadow: inset -1px 0 0 var(--kw-line);
+}
+.wa-brand-name { font-size: 17.5px; font-weight: 600; letter-spacing: -.01em; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-stretch: 96%; }
+.wa-logo { height: 28px; width: auto; max-width: 96px; object-fit: contain; flex: none; }
+.wa-mark { width: 20px; height: 24px; flex: none; background: url("/favicon.svg") center / contain no-repeat; }
+.wa-mark-l { width: 40px; height: 48px; }
+.wa-icon { flex: none; }
+
+/* "Jump to": the command palette's button, drawn as the search box it opens */
+.wa-jump {
+  display: flex; align-items: center; gap: 9px; height: 34px; width: min(340px, 100%); min-width: 0; padding: 0 8px 0 11px; margin-left: 4px;
+  border: 0; border-radius: var(--kw-r1); background: var(--kw-stone-0); box-shadow: inset 0 0 0 1px var(--kw-line-2);
+  color: var(--kw-text-3); font: inherit; font-size: 15.5px; cursor: pointer; text-align: left;
+  transition: box-shadow var(--kw-t1), color var(--kw-t1);
+}
+.wa-jump:hover { box-shadow: inset 0 0 0 1px var(--kw-line-3); color: var(--kw-text-2); }
+.wa-jump-text { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wa-jump .k-kbd { flex: none; }
+
+/* the server's lamp */
+.wa-lamp {
+  display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent;
+  font: inherit; font-size: 15px; font-weight: 500; color: var(--kw-text-2); text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: background-color var(--kw-t1), color var(--kw-t1);
+}
+.wa-lamp:hover { background: var(--kw-hover); color: var(--kw-text); }
+span.wa-lamp { cursor: default; }
+span.wa-lamp:hover { background: transparent; color: var(--kw-text-2); }
+.wa-lamp-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
+.wa-lamp-ok .wa-lamp-dot { color: var(--kw-ok); animation: kw-pulse 1.2s var(--kw-ease) 1; }
+.wa-lamp-err .wa-lamp-dot { color: var(--kw-err); }
+.wa-lamp-wait .wa-lamp-dot { color: var(--kw-warn); animation: kw-breathe 1.4s ease-in-out infinite; }
+.wa-lamp-count { color: var(--kw-text-3); font-weight: 400; font-variant-numeric: tabular-nums; padding-left: 8px; box-shadow: inset 1px 0 0 var(--kw-line-2); }
+.kw-tick { display: inline-block; animation: kw-tick var(--kw-t2) var(--kw-ease); }
+
+/* the account */
+.wa-account { position: relative; }
+.kw .wa-account-btn { gap: 8px; padding: 0 8px 0 5px; font-size: 15.5px; color: var(--kw-text-2); }
+.kw .wa-account-btn:hover:not(:disabled) { color: var(--kw-text); }
+.wa-avatar {
+  width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; flex: none;
+  background: var(--kw-ember-soft); color: var(--kw-ember-text); box-shadow: inset 0 0 0 1px var(--kw-ember-line); font-size: 13.5px; font-weight: 600;
+}
+.wa-account-caret { color: var(--kw-text-3); transition: transform var(--kw-t2) var(--kw-ease); }
+.wa-account-btn[aria-expanded="true"] .wa-account-caret { transform: rotate(180deg); }
+.wa-menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 40; min-width: 232px; display: flex; flex-direction: column; }
+.wa-menu .k-menu-item { text-decoration: none; text-align: left; }
+.wa-menu-head { display: flex; flex-direction: column; padding: 8px 10px 10px; gap: 2px; font-size: 15px; }
+.wa-menu-head strong { font-size: 16px; font-weight: 600; }
+
+/* ---------------------------------------------------------------- the rail */
+.wa-nav {
+  grid-area: nav; overflow-y: auto; overscroll-behavior: contain; padding: 10px 10px 28px;
+  background: var(--kw-stone-0); box-shadow: inset -1px 0 0 var(--kw-line);
+}
+.wa-nav-group { margin-top: 16px; }
+.wa-nav-title { padding: 0 10px 5px; font-size: 13.5px; font-weight: 600; color: var(--kw-text-3); }
+.wa-nav-item {
+  position: relative; display: flex; align-items: center; gap: 10px; min-height: 32px; padding: 5px 10px; border-radius: var(--kw-r1);
+  color: var(--kw-text-2); text-decoration: none; font-size: 15.5px; font-weight: 500; line-height: 1.2; font-stretch: 96%;
+  transition: background-color var(--kw-t1), color var(--kw-t1);
+}
+.wa-nav-item > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wa-nav-item .wa-icon { color: var(--kw-text-3); transition: color var(--kw-t1); }
+.wa-nav-item:hover { background: var(--kw-hover); color: var(--kw-text); }
+.wa-nav-item:hover .wa-icon { color: var(--kw-text-2); }
+.wa-nav-item.active { background: var(--kw-ember-soft); color: var(--kw-text); }
+.wa-nav-item.active .wa-icon { color: var(--kw-ember-hi); }
+/* the lit edge of the page you are on */
+.wa-nav-item::before {
+  content: ""; position: absolute; left: -10px; top: 7px; bottom: 7px; width: 3px; border-radius: 0 3px 3px 0; background: var(--kw-ember);
+  transform: scaleY(0); transition: transform var(--kw-t2) var(--kw-ease);
+}
+.wa-nav-item.active::before { transform: scaleY(1); }
+.wa-nav-item:focus-visible { outline-offset: -2px; }
+.wa-nav-note { padding: 14px 10px; display: flex; flex-direction: column; gap: 10px; }
+.wa-nav-skel { display: block; height: 14px; width: 62%; }
+.wa-nav-skel:nth-child(2n) { width: 48%; }
+.wa-nav-skel:nth-child(3n) { width: 70%; }
+.wa-scrim { display: none; }
+
+/* ---------------------------------------------------------------- the page area */
+.wa-main { grid-area: main; min-width: 0; min-height: 0; overflow: auto; display: flex; flex-direction: column; isolation: isolate; scroll-padding-top: 16px; }
+.wa-main:focus { outline: none; }
+.wa-admin { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.wa-skip { position: absolute; left: 8px; top: -60px; z-index: 80; padding: 8px 14px; border-radius: var(--kw-r1); background: var(--kw-stone-3); color: var(--kw-text); text-decoration: none; box-shadow: inset 0 0 0 1px var(--kw-line-2), var(--kw-shadow); }
+.wa-skip:focus { top: 8px; }
+
+/* ---------------------------------------------------------------- the command palette */
+.wa-pal-backdrop { position: fixed; inset: 0; z-index: 75; display: flex; justify-content: center; align-items: flex-start; padding: min(14vh, 120px) 16px 16px; background: rgb(6 5 4 / .6); animation: kw-fade var(--kw-t1) backwards; }
+.wa-pal {
+  width: min(620px, 100%); max-height: min(560px, 100dvh - 2 * min(14vh, 120px)); display: flex; flex-direction: column; overflow: hidden;
+  background: var(--kw-stone-2); border-radius: var(--kw-r3); box-shadow: inset 0 0 0 1px var(--kw-line-2), 0 24px 70px rgb(0 0 0 / .65);
+  animation: kw-pop var(--kw-t2) var(--kw-ease) backwards;
+}
+.wa-pal-box { display: flex; align-items: center; gap: 10px; padding: 0 14px 0 16px; box-shadow: inset 0 -1px 0 var(--kw-line); flex: none; }
+.wa-pal-icon { color: var(--kw-text-3); flex: none; }
+.wa-pal-input { flex: 1; min-width: 0; height: 52px; border: 0; outline: 0; background: transparent; color: var(--kw-text); font: inherit; font-size: 17.5px; }
+.wa-pal-input::placeholder { color: var(--kw-text-3); }
+.wa-pal-list { overflow-y: auto; overscroll-behavior: contain; padding: 6px 8px 10px; scroll-padding: 34px 0 8px; }
+.wa-pal-head { padding: 10px 10px 4px; font-size: 13.5px; font-weight: 600; color: var(--kw-text-3); }
+.wa-pal-row { display: flex; align-items: center; gap: 11px; min-height: 38px; padding: 6px 10px; border-radius: var(--kw-r1); cursor: pointer; color: var(--kw-text-2); }
+.wa-pal-row .wa-icon { color: var(--kw-text-3); }
+.wa-pal-row.active { background: var(--kw-ember-soft); color: var(--kw-text); }
+.wa-pal-row.active .wa-icon { color: var(--kw-ember-hi); }
+.wa-pal-title { flex: none; max-width: 60%; font-size: 16px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wa-pal-sub { flex: 1; min-width: 0; font-size: 14.5px; color: var(--kw-text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wa-pal-enter { flex: none; margin-left: auto; color: var(--kw-text-3); }
+.wa-pal-none { margin: 0; padding: 22px 12px; color: var(--kw-text-3); font-size: 15.5px; }
+
+/* ---------------------------------------------------------------- phones and small tablets */
+@media (max-width: 860px) {
+  .wa-shell { grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "main"; }
+  .wa-topbar { background: var(--kw-stone-0); padding: 0 8px 0 4px; gap: 4px; }
+  .kw .wa-menu-btn { display: inline-flex; min-width: 44px; min-height: 44px; padding: 0; }
+  .wa-brand { width: auto; flex: 1 1 auto; padding: 0 6px 0 4px; box-shadow: none; }
+  .wa-brand-name { font-size: 17px; }
+  .wa-jump { width: 44px; height: 44px; flex: none; padding: 0; margin: 0; justify-content: center; background: transparent; box-shadow: none; color: var(--kw-text-2); }
+  .wa-jump:hover { box-shadow: none; background: var(--kw-hover); }
+  .wa-jump-text, .wa-jump .k-kbd, .wa-topbar > .k-spacer { display: none; }
+  .wa-lamp { padding: 0 8px; height: 44px; }
+  .wa-lamp-text, .wa-lamp-err .wa-lamp-count { display: none; }
+  .wa-lamp-count { box-shadow: none; padding-left: 0; }
+  .wa-lamp-wait .wa-lamp-text { display: none; }
+  .wa-account-name, .wa-account-caret { display: none; }
+  .kw .wa-account-btn { min-width: 44px; min-height: 44px; padding: 0; justify-content: center; }
+  /* the open drawer is above the toasts (60): a toast at the foot of a phone's screen must not take the taps meant for
+     the drawer's last pages (it did; tour-map-dialogs.spec.ts taps the last one) */
+  .wa-nav {
+    position: fixed; z-index: 66; top: var(--kw-head); bottom: 0; left: 0; width: min(304px, 86vw); padding: 12px 12px 32px;
+    transform: translateX(-102%); visibility: hidden; transition: transform var(--kw-t3) var(--kw-ease), visibility var(--kw-t3);
+    box-shadow: inset -1px 0 0 var(--kw-line-2), 24px 0 60px rgb(0 0 0 / .55);
+  }
+  .wa-nav-open .wa-nav { transform: none; visibility: visible; }
+  .wa-scrim { display: block; position: fixed; inset: var(--kw-head) 0 0 0; z-index: 65; background: rgb(6 5 4 / .6); opacity: 0; pointer-events: none; transition: opacity var(--kw-t3); }
+  .wa-nav-open .wa-scrim { opacity: 1; pointer-events: auto; }
+  .wa-nav-item { min-height: 44px; font-size: 16.5px; }
+  .wa-nav-item::before { left: -12px; }
+  .wa-pal-backdrop { padding: 8px; }
+  .wa-pal { max-height: calc(100dvh - 16px); }
+  .wa-pal-row { min-height: 44px; }
+  .wa-pal-sub { display: none; }
+  .wa-pal-title { max-width: none; flex: 1; }
+  .wa-pal-esc { display: none; }
+}
+
+@media (forced-colors: active) {
+  .wa-nav-item.active, .wa-pal-row.active { outline: 2px solid Highlight; outline-offset: -2px; }
+}

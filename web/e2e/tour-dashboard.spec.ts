@@ -3,6 +3,7 @@
 // it back), with what a screen reader hears; switch cards off and on where they are; the default in one click; saved per
 // account and the same after a reload. Runs after panel.spec.ts (the owner it makes). A frame sequence of a mouse drag goes to KWA_SCREENS/dnd-frames.
 import { test, expect, type Browser, type BrowserContext, type Page } from '@playwright/test';
+import { DESKTOP, PHONE } from './viewport';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -11,8 +12,6 @@ import { ownerThroughWizard } from './wizard-flow';
 const dir = process.env.KWA_E2E_DIR!;
 const SHOTS = process.env.KWA_SCREENS ?? resolve('test-results', 'screens');
 const FRAMES = resolve(SHOTS, 'dnd-frames');
-const DESKTOP = { width: 1280, height: 800 };
-const PHONE = { width: 390, height: 844 };
 mkdirSync(FRAMES, { recursive: true });
 test.describe.configure({ mode: 'serial' });
 

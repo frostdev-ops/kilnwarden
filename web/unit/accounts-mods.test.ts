@@ -1,0 +1,63 @@
+// What the Mods page works out from its data (0.2.1: pages/modsModel.ts): the folders and the loaded mods as one
+// list, and the shapes of the values that are pasted in.
+import { describe, expect, test } from "bun:test";
+import type { ModFolder, ModInfo } from "../src/api/ops";
+import { FOLDER_NAME, MINISIGN_KEY, modRows, originProblem, stateTone, urlProblem } from "../src/pages/modsModel";
+
+describe("Mods", () => {
+  const f = (folder: string, x: Partial<ModFolder> = {}): ModFolder => ({ folder, id: folder, name: null, version: null, disabled: false, locked: null, ...x });
+  const m = (id: string, x: Partial<ModInfo> = {}): ModInfo => ({ id, ...x });
+
+  test("each folder is a row with the loaded mod that is its own: by its folder, else by its id", () => {
+    const rows = modRows(
+      [f("AutoLoot", { id: "kiln-auto-loot", name: "Kiln Auto Loot", version: "0.2.11" }), f("claims", { disabled: true }), f("odd", { id: null }), f("kilnwarden", { locked: "needed by the panel" })],
+      [m("claims", { name: "Claims", version: "0.1.0", state: "Unloaded", folder: "claims" }), m("kiln-auto-loot", { state: "Loaded" }), m("odd", { state: "Loaded" }), m("kiln-admin", { name: "Kiln Admin", version: "0.2.0", state: "Loaded" })],
+    );
+    expect(rows.map((r) => [r.key, r.name, r.id, r.version, r.folder?.folder ?? null, r.loaded?.id ?? null])).toEqual([
+      ["folder:AutoLoot", "Kiln Auto Loot", "kiln-auto-loot", "0.2.11", "AutoLoot", "kiln-auto-loot"],
+      ["folder:claims", "Claims", "claims", "0.1.0", "claims", "claims"],
+      ["folder:odd", "odd", "odd", null, "odd", "odd"],
+      ["folder:kilnwarden", "kilnwarden", "kilnwarden", null, "kilnwarden", null],
+      ["loaded:kiln-admin", "Kiln Admin", "kiln-admin", "0.2.0", null, "kiln-admin"],
+    ]);
+  });
+
+  test("a loaded mod is one row only, and a mod that names another folder is not taken by an id that looks like it", () => {
+    const rows = modRows([f("a"), f("b", { id: "a" })], [m("a", { folder: "b" })]);
+    expect(rows.map((r) => [r.folder?.folder, r.loaded?.id ?? null])).toEqual([["a", null], ["b", "a"]]);
+    expect(modRows(undefined, [m("x")]).map((r) => r.key)).toEqual(["loaded:x"]);
+    expect(modRows([], [])).toEqual([]);
+  });
+
+  test("a loaded mod's state word has a tone", () => {
+    expect([stateTone("Loaded"), stateTone("Unloaded"), stateTone("Failed"), stateTone("load error"), stateTone(undefined)]).toEqual(["ok", "idle", "err", "ok", "idle"]);
+  });
+
+  test("an allowed origin is https, a host and maybe a port, nothing else", () => {
+    for (const ok of ["https://github.com", "https://objects.githubusercontent.com", "https://example.org:8443", "https://example.org/"]) expect(originProblem(ok)).toBeNull();
+    expect(originProblem("github.com")).toContain("https://host");
+    expect(originProblem("http://example.org")).toBe("only https origins");
+    expect(originProblem("https://example.org/mods")).toContain("nothing after it");
+    expect(originProblem("https://example.org?x=1")).toContain("nothing after it");
+    expect(originProblem("https://me:pw@example.org")).toContain("no user name");
+  });
+
+  test("a package's address is https and from an allowed origin (the server checks again)", () => {
+    const origins = ["https://github.com", "https://example.org:8443"];
+    expect(urlProblem("", origins)).toBeNull();
+    expect(urlProblem("  https://github.com/x/y/releases/download/v1/mod.zip ", origins)).toBeNull();
+    expect(urlProblem("https://example.org:8443/mod.zip", origins)).toBeNull();
+    expect(urlProblem("https://example.org/mod.zip", origins)).toBe("Not from an allowed source (https://github.com, https://example.org:8443).");
+    expect(urlProblem("http://github.com/mod.zip", origins)).toBe("An address that starts with https://.");
+    expect(urlProblem("mod.zip", origins)).toBe("An address that starts with https://.");
+    expect(urlProblem("https://github.com/mod.zip", [])).toBe("No source is allowed yet: add one under Sources.");
+  });
+
+  test("a folder's name and a minisign public key have their shapes", () => {
+    for (const ok of ["AutoLoot", "kiln-auto-loot", "a.b_c-1"]) expect(FOLDER_NAME.test(ok)).toBe(true);
+    for (const no of ["", ".hidden", "a/b", "a b", "..", "x".repeat(65)]) expect(FOLDER_NAME.test(no)).toBe(false);
+    expect(MINISIGN_KEY.test("RW" + "A".repeat(54))).toBe(true);
+    expect(MINISIGN_KEY.test("RWQf6LRCGA9i53mlYecO4IzT51TGPpvWucNSCh1CBM0QTaLn73Y7GFO3")).toBe(true);
+    for (const no of ["", "RW", "XX" + "A".repeat(54), "RW" + "A".repeat(53), "RW" + "A".repeat(55), "untrusted comment: minisign public key"]) expect(MINISIGN_KEY.test(no)).toBe(false);
+  });
+});

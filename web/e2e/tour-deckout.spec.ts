@@ -6,14 +6,13 @@
 // Runs after panel.spec.ts (the owner it makes) or alone (it creates the owner).
 import { ownerThroughWizard } from './wizard-flow';
 import { test, expect, type Browser, type BrowserContext, type Page } from '@playwright/test';
+import { DESKTOP, PHONE } from './viewport';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const dir = process.env.KWA_E2E_DIR!;
 const SHOTS = process.env.KWA_SCREENS ?? resolve('test-results', 'screens');
-const DESKTOP = { width: 1280, height: 800 };
-const PHONE = { width: 390, height: 844 };
 const ownerPassword = 'OnlyDisposableTests-42!';
 const modPassword = 'Disposable-Helper-moderator-7!';
 mkdirSync(SHOTS, { recursive: true });
@@ -240,22 +239,25 @@ test('turning PvP on is sensitive: it asks for the password, nothing is sent unt
   await page.goto(`/launcher#secret=${secret}`);
   await expect(page.getByRole('heading', { level: 1, name: 'Kilnwarden', exact: true })).toBeVisible();
   await page.getByRole('navigation', { name: 'Modules' }).getByRole('link', { name: 'Teams & PvP', exact: true }).click();  // in the app: the socket stays
-  const mode = page.getByRole('combobox', { name: 'PvP', exact: true });
-  await expect(mode).toHaveValue('off');
-  await mode.selectOption('everywhere');
+  // the admin pages since Kiln 0.2.0-dev.31.34: the mode is a segmented choice (radios), not a select
+  const mode = page.getByRole('radiogroup', { name: 'PvP', exact: true });
+  const pick = (name: string) => mode.getByRole('radio', { name, exact: true });
+  await expect(pick('Off')).toBeChecked();
+  await pick('Everywhere').click();
   await page.getByRole('dialog').getByRole('button', { name: 'Turn on', exact: true }).click();
   // refused at the gate with reauth_required, so the prompt is up and Kiln.Admin has seen nothing
   await expect(page.getByRole('dialog', { name: 'Confirm your identity', exact: true })).toBeVisible();
   expect(got.some((f) => f.t === 'res' && f.ok === false && f.code === 'reauth_required')).toBe(true);
   await confirmPassword(page);
-  // the proof does not send it; an explicit second try does
-  await expect(mode).toHaveValue('off');
-  await mode.selectOption('everywhere');
+  // the proof does not send it; an explicit second try does (the radios take a click: the prompt goes first)
+  await page.getByRole('dialog', { name: 'Confirm your identity', exact: true }).getByRole('button', { name: 'Return to the action', exact: true }).click();
+  await expect(pick('Off')).toBeChecked();
+  await pick('Everywhere').click();
   await page.getByRole('dialog').getByRole('button', { name: 'Turn on', exact: true }).click();
   await expect(page.getByText('PvP: Everywhere')).toBeVisible();
   expect(sent.filter((f) => f.t === 'req' && f.op === 'pvp_set').length).toBeGreaterThanOrEqual(2);
   expect((await auditOps(page)).some((e) => e.op === 'kap.pvp_set' && e.userName === 'panel-owner' && e.ok)).toBe(true);
-  await mode.selectOption('off');
+  await pick('Off').click();
   await expect(page.getByText('PvP: Off')).toBeVisible();
   await ctx.close();
 });
@@ -274,7 +276,10 @@ test('a team is made, a base is protected for it (sensitive: proof first) and th
   const row = page.getByRole('row', { name: /Brannoc's hall/ });
   await expect(row).toBeVisible();
   await row.getByRole('button', { name: 'Edit' }).click();
-  await page.getByLabel('Owner team', { exact: true }).selectOption({ label: 'Night Watch' });
+  // the admin pages since Kiln 0.2.0-dev.31.35: the owner team is a picker (a box that owns a list), not a select
+  await page.getByLabel('Owner team', { exact: true }).click();
+  await page.locator('.ka-pick-list .ka-pick-row', { hasText: 'Night Watch' }).first().click();
+  await expect(page.getByLabel('Owner team', { exact: true })).toHaveValue('Night Watch');
   await page.getByRole('checkbox', { name: /Protected/ }).or(page.getByRole('switch', { name: /Protected/ })).first().check({ force: true });
   await page.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(page.getByText("Saved Brannoc's hall")).toBeVisible();
@@ -302,8 +307,11 @@ test('the Items page has Edits and Progression: an edit is kept and reverted, a 
   await page.getByRole('radio', { name: 'Edits' }).click();
   await expect(page.getByText('Item edits', { exact: true })).toBeVisible();
   expect((await jsonCall(page, '/api/auth/reauth', 'POST', { password: ownerPassword })).status).toBeLessThan(300);
-  await page.getByPlaceholder('game:material_t1_wood_logs').fill('game:iron_sword');
-  await page.getByRole('combobox').first().selectOption('damage');  // the panel's one drop-down: the field (its labels are not tied to the fields)
+  // the admin pages since Kiln 0.2.0-dev.31.34: the item is a picker (its # button opens the plain id box), the field a
+  // segmented choice, the value a stepper
+  await page.getByRole('button', { name: 'Advanced: paste a raw id', exact: true }).first().click();
+  await page.getByPlaceholder('Debug name, or a Kiln id (mod:name)').fill('game:iron_sword');
+  await page.getByRole('radiogroup', { name: 'Field', exact: true }).getByRole('radio', { name: 'damage', exact: true }).click();
   await page.locator('input.k-num').fill('150');
   await page.locator('input.k-num').blur();  // the number is taken when the field is left
   await page.getByRole('button', { name: 'Save edit', exact: true }).click();
@@ -353,7 +361,7 @@ test('a moderator reads the deck-out but changes none of it', async ({ browser }
   await expect(mp.getByRole('switch', { name: 'On' })).toHaveCount(0);
   await readOnly('/servers/this/admin/raids', 'Raids', ['Dusk raid', 'Wolf pack'], ['Add raid', 'Add group', 'Launch', 'Launch now', 'Stop all']);
   await readOnly('/servers/this/admin/teams', 'Teams & PvP', ['Ember Guard'], ['New team']);
-  await expect(mp.getByRole('combobox', { name: 'PvP', exact: true })).toBeDisabled();
+  await expect(mp.getByRole('radiogroup', { name: 'PvP', exact: true }).getByRole('radio', { name: 'Off', exact: true })).toBeDisabled();
   await readOnly('/servers/this/admin/bases', 'Bases', ["Brannoc's hall"], ['Lock an object', 'Unlock', 'Rename']);
   // the Items page's Edits list the kept edits without the editor; Progression shows the settings without changing them
   await mp.goto('/servers/this/admin/items');
@@ -363,7 +371,8 @@ test('a moderator reads the deck-out but changes none of it', async ({ browser }
   await expect(mp.getByRole('button', { name: 'Revert', exact: true })).toHaveCount(0);
   await mp.getByRole('radio', { name: 'Progression' }).click();
   await expect(mp.getByText('Progression settings')).toBeVisible();
-  await expect(mp.getByRole('radio', { name: 'Half' })).toHaveCount(0);
+  // since Kiln 0.2.0-dev.31.34 the skill cost is shown to a moderator as it is, its choices switched off
+  await expect(mp.getByRole('radio', { name: 'Half' })).toBeDisabled();
   // a player's Powers: shown, the switches still
   await mp.goto('/servers/this/admin/players');
   const powers = mp.getByRole('group', { name: 'Powers' });

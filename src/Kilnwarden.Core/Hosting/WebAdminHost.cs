@@ -79,7 +79,7 @@ public sealed class WebAdminHost : IServerInfo
             _data = new DataStore(_env.DataDirectory);
             _data.Resecure();
             WriteLauncherEndpoint(null);
-            _settings = new SettingsStore<ServerSettings>(_data, "settings.json", _env.Log, SettingsRules.Validate);
+            _settings = ServerSettings.Open(_data, _env.Log);
             _modules = new ModuleRegistry(_data);
             Services.Add(_env);
             Services.Add(_modules);

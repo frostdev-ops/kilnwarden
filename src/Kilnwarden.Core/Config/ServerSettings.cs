@@ -1,4 +1,7 @@
 // SPDX-License-Identifier: MIT
+using Kilnwarden.Hosting;
+using Kilnwarden.Storage;
+
 namespace Kilnwarden.Config;
 
 /// <summary>settings.json in the data folder: the server's own settings (other components keep theirs in their own
@@ -6,6 +9,10 @@ namespace Kilnwarden.Config;
 /// next request, bind/port/TLS changes restart the listener. Defaults are the safe ones (DESIGN §2).</summary>
 public sealed class ServerSettings
 {
+    // Until an existing but invalid file is repaired, the owner's choice of asset mirror or opt-out is unknown.
+    internal static SettingsStore<ServerSettings> Open(DataStore data, IWebAdminLog log) =>
+        new(data, "settings.json", log, SettingsRules.Validate, fallback => fallback.GameArt.Cdn = false);
+
     public int Format { get; set; } = 1;
 
     /// <summary>The address to listen on. "127.0.0.1" (default) is this machine only. "0.0.0.0" or "::" (all addresses)
@@ -45,6 +52,25 @@ public sealed class ServerSettings
     /// afterwards a linked account with the right to manage accounts adds accounts there. False withdraws the window
     /// entirely (and the hint at join). Default true.</summary>
     public bool GameSetup { get; set; } = true;
+
+    /// <summary>The admin pages' item and creature pictures and the game's names (0.2.1), from Kiln's public asset API.</summary>
+    public GameArtSettings GameArt { get; set; } = new();
+}
+
+/// <summary>Where the admin pages get the game's pictures and names (DESIGN.md "Game art"). With <see cref="Cdn"/> on,
+/// admins' browsers load item icons, creature portraits and the game's names from <see cref="CdnBase"/> (frostdev's
+/// Cloudflare-hosted asset API), and the panel's Content-Security-Policy allows that one origin for images and
+/// fetches; off, the pages show neutral tiles and type glyphs and the browser asks nothing of it.</summary>
+public sealed class GameArtSettings
+{
+    public const string DefaultBase = "https://assets.kiln.nexus/v1/";
+
+    /// <summary>"Load item and creature pictures from frostdev's CDN". Default true.</summary>
+    public bool Cdn { get; set; } = true;
+
+    /// <summary>The asset API's base: an https URL ending in "/" (http only on this machine: a local mirror, the
+    /// tests). Default https://assets.kiln.nexus/v1/.</summary>
+    public string CdnBase { get; set; } = DefaultBase;
 }
 
 public enum TlsMode

@@ -194,11 +194,14 @@ public sealed class SessionStore : IDisposable
     }
 
     /// <summary>Ends every session of an account (but <paramref name="exceptHandle"/>); the number ended.</summary>
-    public int RevokeAccount(string accountId, string? exceptHandle = null)
+    public int RevokeAccount(string accountId, string? exceptHandle = null) => RevokeAccount(accountId, exceptHandle, null);
+
+    internal int RevokeAccount(string accountId, string? exceptHandle, Action? validate)
     {
         int n;
         lock (_lock)
         {
+            validate?.Invoke();
             var list = _byHash.Values.Where(x => x.AccountId == accountId && x.Handle != exceptHandle).ToList();
             foreach (var r in list) RemoveLocked(r);
             n = list.Count;

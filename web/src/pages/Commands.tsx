@@ -4,15 +4,19 @@
 // command_run, as the signed-in user: the gateway stamps source "web:<name>" and the role's level on every one (the
 // page never sends them). "Run as" a player needs commands.run_as.
 import { useAdminCaller, useAdminQuery, useAdminState, type CommandInfo, type CommandNode, type CommandRunResult, type CompleteResult, type ItemHit } from "@kiln/admin-ui";
+import { Crosshair, Globe, Package, Search, Swords, User, Users } from "lucide-react";
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { useCommandLocation } from "../commands/location";
 import { useSession } from "../app/context";
 import { SERVER_ID } from "../api/kapSocket";
-import { buildLine, defaultText, isEmpty, type ArgValue, type PositionValue } from "../commands/line";
+import { buildLine, defaultText, type ArgValue, type PositionValue } from "../commands/line";
 import { formsOf, groupCatalog, tabsOf, usageOf, type FormArg } from "../commands/tree";
+import { NumberInput } from "../commands/NumberInput";
 import { loadHistory, saveHistory } from "../commands/history";
 import { DURATION_UNITS, WORLD, durationText, groundDistance, planeToWorld, splitDuration, timeText, worldToPlane, type DurationUnit } from "../commands/units";
 import { can } from "../state/session";
-import { Banner, Button, Card, LoadError, Loading, Page, Pill, Tabs, errorText } from "../ui/kit";
+import { ChipChoice, Combo, Segmented, SegmentedControl, StepperControl, TimePicker, type ComboOption } from "../ui/pick";
+import { Banner, Button, Card, Empty, LoadError, Loading, Page, Pill, Tabs, TextAreaField, TextField, errorText } from "../ui/kit";
 import { SaveCommandDialog } from "./SavedCommands";
 
 interface OutRow {
@@ -21,7 +25,7 @@ interface OutRow {
 }
 
 export function CommandsPage() {
-  const [tab, setTab] = useState<"forms" | "console">("forms");
+  const { tab, setTab, picked, setPicked } = useCommandLocation();
   const hub = useAdminState(SERVER_ID);
   const [rows, setRows] = useState<OutRow[]>([]);
   const add = (r: OutRow[]) => setRows((x) => [...x, ...r].slice(-500));
@@ -33,7 +37,7 @@ export function CommandsPage() {
           {hub.error?.message}
         </Banner>
       )}
-      {tab === "forms" ? <Forms onRows={add} /> : <Console onRows={add} />}
+      {tab === "forms" ? <Forms onRows={add} picked={picked} setPicked={setPicked} /> : <Console onRows={add} />}
       <Output rows={rows} clear={() => setRows([])} />
     </Page>
   );
@@ -69,36 +73,33 @@ function useRun(onRows: (r: OutRow[]) => void) {
 function RunAs({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   const me = useSession((s) => s.me)!;
   const hub = useAdminState(SERVER_ID);
-  const id = useId();
   const players = (hub.state?.players ?? []).filter((p) => p.steamId);
   if (!can(me, "commands.run_as") || !players.length) return null;
-  return (
-    <div className="k-field wa-run-as">
-      <label className="k-label" htmlFor={id}>Run as</label>
-      <select id={id} className="k-select" value={value} onChange={(e) => onChange(e.target.value)}>
-        <option value="">{me.name} (you, up to {me.commandLevel})</option>
-        {players.map((p) => <option key={p.steamId} value={p.steamId!}>{p.name || p.steamId} (their permissions)</option>)}
-      </select>
-    </div>
-  );
+  const options: ComboOption[] = [
+    { value: "", label: `${me.name} (you)`, sub: `up to ${me.commandLevel}`, icon: <User size={16} aria-hidden /> },
+    ...players.map((p) => ({ value: p.steamId!, label: p.name || p.steamId!, sub: "their permissions", icon: <Users size={16} aria-hidden />, group: "Players in the world" })),
+  ];
+  return <div className="wa-run-as"><Combo label="Run as" value={value} onChange={onChange} options={options} /></div>;
 }
 
-function Forms({ onRows }: { onRows: (r: OutRow[]) => void }) {
+function Forms({ onRows, picked, setPicked }: { onRows: (r: OutRow[]) => void; picked: string | null; setPicked: (name: string) => void }) {
   const list = useAdminQuery<CommandInfo[]>("commands_describe", {}, { serverId: SERVER_ID, staleTime: 60_000 });
   const [query, setQuery] = useState("");
-  const [picked, setPicked] = useState<string | null>(null);
   const groups = useMemo(() => groupCatalog(Array.isArray(list.data) ? list.data : [], query), [list.data, query]);
   const cmd = (Array.isArray(list.data) ? list.data : []).find((c) => c.name === picked) ?? null;
   return (
     <div className="wa-commands">
       <Card title="Catalog" className="wa-catalog">
-        <input className="k-input" type="search" placeholder="Search commands" aria-label="Search commands" value={query} onChange={(e) => setQuery(e.target.value)} />
+        <label className="k-well wa-catalog-search">
+          <Search size={16} aria-hidden />
+          <input type="search" placeholder="Search commands" aria-label="Search commands" value={query} onChange={(e) => setQuery(e.target.value)} />
+        </label>
         {list.isError && <LoadError what="The command list" error={list.error} retry={() => void list.refetch()} />}
         {list.isLoading && <Loading label="Loading the commands…" />}
         <div className="wa-catalog-list">
           {groups.map((g) => (
             <div key={g.owner} className="wa-catalog-group">
-              <div className="wa-nav-title k-sc">{g.owner}</div>
+              <div className="wa-nav-title">{g.owner}</div>
               {g.commands.map((c) => (
                 <button key={c.name} type="button" className={"wa-catalog-item" + (c.name === picked ? " active" : "")} onClick={() => setPicked(c.name)} aria-pressed={c.name === picked}>
                   <span className="k-mono">/{c.name}</span>
@@ -110,7 +111,11 @@ function Forms({ onRows }: { onRows: (r: OutRow[]) => void }) {
           {!list.isLoading && !groups.length && <p className="k-muted">{query ? "No command matches." : "No commands you may run."}</p>}
         </div>
       </Card>
-      {cmd ? <CommandForm key={cmd.name} cmd={cmd} onRows={onRows} /> : <Card title="Pick a command"><p className="k-muted">Each command becomes a form from its typed arguments.</p></Card>}
+      {cmd ? <CommandForm key={cmd.name} cmd={cmd} onRows={onRows} /> : (
+        <Card title="Pick a command">
+          <Empty title="Each command becomes a form" icon={<Crosshair size={19} strokeWidth={1.75} />}>Choose one in the catalog: its arguments turn into pickers for players, items, places, amounts and times.</Empty>
+        </Card>
+      )}
     </div>
   );
 }
@@ -145,12 +150,8 @@ function CommandForm({ cmd, onRows }: { cmd: CommandInfo; onRows: (r: OutRow[]) 
           <Tabs label="Subcommands" value={tab.key} onChange={setTabKey} tabs={tabs.map((t) => ({ id: t.key, label: t.label }))} />
         )}
         {tab && tab.forms.length > 1 && (
-          <div className="k-field">
-            <label className="k-label" htmlFor="wa-variant">Form</label>
-            <select id="wa-variant" className="k-select" value={variant} onChange={(e) => setVariant(Number(e.target.value))}>
-              {tab.forms.map((f, i) => <option key={i} value={i}>{usageOf(f)}</option>)}
-            </select>
-          </div>
+          <ChipChoice label="Form" value={String(variant)} onChange={(v) => setVariant(Number(v ?? 0))}
+            options={tab.forms.map((f, i) => ({ value: String(i), label: <span className="k-mono">{usageOf(f)}</span> }))} />
         )}
         {form?.description && tabs.length > 1 && <p className="k-muted">{form.description}</p>}
         {form ? (
@@ -158,11 +159,8 @@ function CommandForm({ cmd, onRows }: { cmd: CommandInfo; onRows: (r: OutRow[]) 
             <ArgInput key={`${tab.key}-${variant}-${i}`} arg={a} value={values[i]} onChange={(v) => setValues((x) => { const n = [...x]; n[i] = v; return n; })} />
           )) : <p className="k-muted">No arguments.</p>
         ) : (
-          <div className="k-field">
-            <label className="k-label" htmlFor="wa-free">Arguments</label>
-            <input id="wa-free" className="k-input k-input-mono" value={free} onChange={(e) => setFree(e.target.value)} autoComplete="off" spellCheck={false} />
-            <div className="k-hint">{(cmd.usageLines ?? [cmd.usage]).filter(Boolean).join(" · ") || "This command takes free text."}</div>
-          </div>
+          <TextField label="Arguments" value={free} onChange={setFree} mono autoComplete="off"
+            hint={(cmd.usageLines ?? [cmd.usage]).filter(Boolean).join(" · ") || "This command takes free text."} />
         )}
         <RunAs value={as} onChange={setAs} />
         <div className="wa-preview" aria-live="polite">
@@ -182,105 +180,94 @@ function CommandForm({ cmd, onRows }: { cmd: CommandInfo; onRows: (r: OutRow[]) 
 }
 
 const NUMERIC = new Set(["int", "integer", "long", "double", "float", "number"]);
+const WHOLE = new Set(["int", "integer", "long"]);
+/** What the selectors mean, for the pickers' rows. */
+const SELECTORS: Record<string, string> = { "@a": "everyone online", "@p": "the nearest player", "@r": "a random player", "@s": "whoever runs it", "@e": "every entity" };
 
+/** One argument as the control its type calls for: a player or an item from a list, a place from the plane, a choice
+ * from chips, an amount from a stepper, a time from the clock. Text boxes are left for what is free text. */
 function ArgInput({ arg, value, onChange }: { arg: FormArg; value: ArgValue; onChange: (v: ArgValue) => void }) {
-  const id = useId();
   const n = arg.node;
   const type = (n.type ?? "string").toLowerCase();
   const label = `${arg.name}${arg.optional ? " (optional)" : ""}`;
-  const hint = [n.describe, n.description, typeof n.min === "number" || typeof n.max === "number" ? `${n.min ?? "…"} to ${n.max ?? "…"}${n.unit === "s" ? " s" : n.unit === "h" ? " h" : ""}` : null].filter(Boolean).join(" · ");
+  const range = typeof n.min === "number" || typeof n.max === "number" ? `${n.min ?? "…"} to ${n.max ?? "…"}${n.unit === "s" ? " s" : n.unit === "h" ? " h" : ""}` : null;
+  const hint = [n.describe, n.description, range].filter(Boolean).join(" · ") || undefined;
   const placeholder = defaultText(n);
   const str = typeof value === "string" ? value : "";
-  let control;
+  const byDefault = arg.optional ? `default${placeholder ? `: ${placeholder}` : ""}` : null;
   if (type === "position") {
     const p: PositionValue = typeof value === "object" ? value : { x: "", y: "", z: "", rel: [false, false, false] };
-    control = <PositionInput id={id} node={n} value={p} onChange={onChange} />;
-  } else if (type === "bool" || type === "boolean") {
-    control = (
-      <select id={id} className="k-select" value={str} onChange={(e) => onChange(e.target.value)}>
-        <option value="">{arg.optional ? `(default${placeholder ? `: ${placeholder}` : ""})` : "choose"}</option>
-        <option value="on">on</option>
-        <option value="off">off</option>
-      </select>
-    );
-  } else if ((type === "enum" || type === "choice") && n.options?.length) {
-    control = (
-      <select id={id} className="k-select" value={str} onChange={(e) => onChange(e.target.value)}>
-        <option value="">{arg.optional ? `(default${placeholder ? `: ${placeholder}` : ""})` : "choose"}</option>
-        {n.options.map((o) => <option key={o} value={o}>{o}</option>)}
-      </select>
-    );
-  } else if (type === "duration") {
-    control = <DurationInput id={id} value={str} onChange={onChange} placeholder={placeholder} />;
-  } else if (type === "time") {
-    control = <TimeInput id={id} value={str} onChange={onChange} />;
-  } else if (NUMERIC.has(type)) {
-    const ranged = NUMERIC.has(type) && typeof n.min === "number" && typeof n.max === "number" && n.max - n.min <= 10_000;
-    control = (
-      <div className="wa-row wa-nowrap-row">
-        <input id={id} className="k-input k-num" inputMode={type === "int" || type === "integer" ? "numeric" : "decimal"} value={str} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} />
-        {ranged && <input type="range" className="k-range" aria-label={`${arg.name} slider`} min={n.min} max={n.max} step={type === "double" || type === "float" ? "any" : 1} value={str === "" ? String(n.default ?? n.min) : str} onChange={(e) => onChange(e.target.value)} />}
-      </div>
-    );
-  } else if (type === "player" || type === "players" || type === "entity" || type === "entities") {
-    control = <>
-      <TargetInput id={id} node={n} value={str} onChange={onChange} players={type.startsWith("player") || type.startsWith("entit")} />
-      {type.startsWith("entit") && <NearbyCreatures value={str} onPick={onChange} />}
-    </>;
-  } else if (type === "item") {
-    control = <ItemInput id={id} value={str} onChange={onChange} placeholder={placeholder} />;
-  } else if (type === "greedy" || n.greedy) {
-    control = <textarea id={id} className="k-textarea" rows={2} value={str} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} />;
-  } else {
-    control = <input id={id} className="k-input" value={str} placeholder={placeholder} autoComplete="off" spellCheck={false} onChange={(e) => onChange(e.target.value)} />;
+    return <PositionInput label={label} hint={hint} node={n} value={p} onChange={onChange} />;
   }
-  return (
-    <div className="k-field">
-      <div className="k-field-head"><label className="k-label" htmlFor={id}>{label}</label> <span className="k-muted k-mono">{type}</span></div>
-      {control}
-      {hint && <div className="k-hint">{hint}</div>}
-      {!arg.optional && isEmpty(value) && <span className="k-sr-only">required</span>}
-    </div>
-  );
+  if (type === "bool" || type === "boolean") {
+    return <Segmented label={label} hint={hint} value={str} onChange={onChange}
+      options={[...(byDefault ? [{ value: "", label: byDefault }] : []), { value: "on", label: "on" }, { value: "off", label: "off" }]} />;
+  }
+  if ((type === "enum" || type === "choice") && n.options?.length) {
+    // a short set shows whole, as chips; a long one is searched
+    if (n.options.length > 12) return <Combo label={label} hint={hint} value={str} onChange={onChange} clearable={arg.optional} placeholder={byDefault ?? "choose"} options={n.options.map((o) => ({ value: o, label: o }))} />;
+    return <ChipChoice label={label} hint={byDefault ? [hint, byDefault].filter(Boolean).join(" · ") : hint} value={str === "" ? null : str} allowNone={arg.optional} onChange={(v) => onChange(v ?? "")}
+      options={n.options.map((o) => ({ value: o, label: o }))} />;
+  }
+  if (type === "duration") return <DurationInput label={label} hint={hint} value={str} onChange={onChange} placeholder={placeholder} />;
+  if (type === "time") return <TimeInput label={label} hint={hint} value={str} onChange={onChange} />;
+  if (NUMERIC.has(type)) return <NumberInput label={label} hint={hint} node={n} whole={WHOLE.has(type)} value={str} onChange={onChange} placeholder={placeholder} />;
+  if (type === "player" || type === "players" || type === "entity" || type === "entities") {
+    return (
+      <>
+        <TargetInput label={label} hint={hint} node={n} value={str} onChange={onChange} />
+        {type.startsWith("entit") && <NearbyCreatures value={str} onPick={onChange} />}
+      </>
+    );
+  }
+  if (type === "item") return <ItemInput label={label} hint={hint} value={str} onChange={onChange} placeholder={placeholder} />;
+  if (type === "greedy" || n.greedy) return <TextAreaField label={label} hint={hint} rows={2} value={str} onChange={onChange} />;
+  return <TextField label={label} hint={hint} value={str} onChange={onChange} placeholder={placeholder} autoComplete="off" spellCheck={false} />;
 }
 
-function PositionInput({ id, node, value, onChange }: { id: string; node: CommandNode; value: PositionValue; onChange: (v: PositionValue) => void }) {
+/** A place: where a player stands, a click on the world's plane, or the three numbers (each can be relative, ~). */
+function PositionInput({ label, hint, node, value, onChange }: { label: string; hint?: string; node: CommandNode; value: PositionValue; onChange: (v: PositionValue) => void }) {
   const hub = useAdminState(SERVER_ID);
+  const id = useId();
   const [map, setMap] = useState(false);
   const players = (hub.state?.players ?? []).filter((p) => p.pos);
   const rel = value.rel ?? [false, false, false];
   const set = (k: 0 | 1 | 2, v: string) => onChange({ ...value, [["x", "y", "z"][k]]: v } as PositionValue);
   const setRel = (k: number, on: boolean) => onChange({ ...value, rel: rel.map((r, i) => (i === k ? on : r)) as [boolean, boolean, boolean] });
+  const at = players.find((p) => p.pos && value.x === p.pos.x.toFixed(1) && value.y === p.pos.y.toFixed(1) && value.z === p.pos.z.toFixed(1));
   return (
-    <div className="wa-stack">
-      <div className="wa-row wa-nowrap-row">
-        {(["x", "y", "z"] as const).map((axis, i) => (
-          <span key={axis} className="wa-axis">
-            <input id={i === 0 ? id : undefined} className="k-input k-num" aria-label={axis} placeholder={axis} inputMode="decimal" value={value[axis]} onChange={(e) => set(i as 0 | 1 | 2, e.target.value)} />
-            {node.relative !== false && (
-              <label className="wa-check" title="relative to the player running it (~)">
-                <input type="checkbox" className="k-check" checked={rel[i]} onChange={(e) => setRel(i, e.target.checked)} />
-                <span>~</span>
-              </label>
-            )}
-          </span>
-        ))}
+    <div className="k-field" role="group" aria-labelledby={`${id}-label`}>
+      <div className="k-field-head"><span className="k-label" id={`${id}-label`}>{label}</span></div>
+      <div className="wa-stack">
+        <div className="wa-row">
+          {players.length > 0 && (
+            <div className="wa-grow">
+              <Combo label="At a player" hideLabel placeholder="At a player…" value={at ? String(at.entity) : ""} clearable
+                options={players.map((p) => ({ value: String(p.entity), label: p.name, sub: `${Math.round(p.pos!.x)}, ${Math.round(p.pos!.y)}, ${Math.round(p.pos!.z)}`, icon: <User size={16} aria-hidden /> }))}
+                onChange={(v) => {
+                  const p = players.find((x) => String(x.entity) === v);
+                  if (p?.pos) onChange({ x: p.pos.x.toFixed(1), y: p.pos.y.toFixed(1), z: p.pos.z.toFixed(1), rel: [false, false, false] });
+                }} />
+            </div>
+          )}
+          <Button kind={map ? "default" : "ghost"} aria-expanded={map} onClick={() => setMap((m) => !m)}><Globe size={16} aria-hidden /> {map ? "Hide the map" : "Pick on the map"}</Button>
+        </div>
+        {map && <WorldPlane value={value} players={players.map((p) => ({ name: p.name, pos: p.pos! }))} onPick={(x, z, y) => onChange({
+          x: String(x), y: y !== undefined ? y.toFixed(1) : value.y, z: String(z), rel: [false, rel[1] && y === undefined, false],
+        })} />}
+        <div className="wa-axes">
+          {(["x", "y", "z"] as const).map((axis, i) => (
+            <span key={axis} className="wa-axis">
+              <span className="wa-axis-name" aria-hidden>{axis}</span>
+              <input className="k-input k-num" aria-label={axis} placeholder={axis === "y" ? "height" : axis} inputMode="decimal" value={value[axis]} onChange={(e) => set(i as 0 | 1 | 2, e.target.value)} />
+              {node.relative !== false && (
+                <button type="button" className={"wa-rel" + (rel[i] ? " on" : "")} aria-pressed={rel[i]} aria-label={`${axis} relative to whoever runs it`} title="relative to the player running it (~)" onClick={() => setRel(i, !rel[i])}>~</button>
+              )}
+            </span>
+          ))}
+        </div>
       </div>
-      <div className="wa-row">
-        {players.length > 0 && (
-          <select className="k-select wa-grow" aria-label="At a player" value="" onChange={(e) => {
-            const p = players.find((x) => String(x.entity) === e.target.value);
-            if (p?.pos) onChange({ x: p.pos.x.toFixed(1), y: p.pos.y.toFixed(1), z: p.pos.z.toFixed(1), rel: [false, false, false] });
-          }}>
-            <option value="">At a player…</option>
-            {players.map((p) => <option key={p.entity} value={p.entity}>{p.name}</option>)}
-          </select>
-        )}
-        <Button size="s" kind="ghost" aria-expanded={map} onClick={() => setMap((m) => !m)}>{map ? "Hide the map" : "Pick on the map"}</Button>
-      </div>
-      {map && <WorldPlane value={value} players={players.map((p) => ({ name: p.name, pos: p.pos! }))} onPick={(x, z, y) => onChange({
-        x: String(x), y: y !== undefined ? y.toFixed(1) : value.y, z: String(z), rel: [false, rel[1] && y === undefined, false],
-      })} />}
+      {hint && <div className="k-hint">{hint}</div>}
     </div>
   );
 }
@@ -321,30 +308,33 @@ function WorldPlane({ value, players, onPick }: { value: PositionValue; players:
   );
 }
 
-/** A duration as a number and a unit ("90s", "5m", "1h"). */
-function DurationInput({ id, value, onChange, placeholder }: { id: string; value: string; onChange: (v: string) => void; placeholder: string }) {
+/** A duration as an amount and a unit ("90s", "5m", "1h"): a stepper and the three units. */
+function DurationInput({ label, hint, value, onChange, placeholder }: { label: string; hint?: string; value: string; onChange: (v: string) => void; placeholder: string }) {
+  const id = useId();
   const parsed = splitDuration(value);
   const def = splitDuration(placeholder);
   const [unit, setUnit] = useState<DurationUnit>(parsed?.unit ?? def?.unit ?? "s");
-  const [amount, setAmount] = useState(parsed?.amount ?? "");
+  const amount = parsed ? Number(parsed.amount) : Number(def?.amount ?? 0);
   return (
-    <div className="wa-row wa-nowrap-row">
-      <input id={id} className="k-input k-num" inputMode="decimal" value={amount} placeholder={def?.amount ?? ""}
-        onChange={(e) => { setAmount(e.target.value); onChange(durationText(e.target.value, unit)); }} />
-      <select className="k-select wa-unit" aria-label="Unit" value={unit} onChange={(e) => { const u = e.target.value as DurationUnit; setUnit(u); onChange(durationText(amount, u)); }}>
-        {DURATION_UNITS.map((u) => <option key={u.value} value={u.value}>{u.label}</option>)}
-      </select>
+    <div className="k-field">
+      <div className="k-field-head"><label className="k-label" id={`${id}-label`} htmlFor={`${id}-input`}>{label}</label></div>
+      <div className="wa-row">
+        <StepperControl id={`${id}-input`} labelledBy={`${id}-label`} value={amount} min={0} step={1} unset={!parsed} onChange={(v) => onChange(durationText(String(v), unit))} />
+        <SegmentedControl ariaLabel="Unit" value={unit} options={DURATION_UNITS.map((u) => ({ value: u.value, label: u.label }))}
+          onChange={(u) => { setUnit(u); onChange(durationText(String(amount), u)); }} />
+      </div>
+      {hint && <div className="k-hint">{hint}</div>}
     </div>
   );
 }
 
-/** A time of day from an hour:minute input ("07:30"), with noon and dusk as Kiln names them. */
-function TimeInput({ id, value, onChange }: { id: string; value: string; onChange: (v: string) => void }) {
+/** A time of day from the clock ("07:30"), or noon and dusk as Kiln names them. */
+function TimeInput({ label, hint, value, onChange }: { label: string; hint?: string; value: string; onChange: (v: string) => void }) {
   const named = value !== "" && !timeText(value);
   return (
-    <div className="wa-row">
-      <input id={id} className="k-input wa-time" type="time" step={60} value={named ? "" : timeText(value)} onChange={(e) => onChange(timeText(e.target.value))} />
-      <div className="k-chip-row" role="group" aria-label="Named times">
+    <div className="wa-row wa-end">
+      <TimePicker label={label} hint={hint} value={named ? "" : timeText(value)} onChange={(v) => onChange(timeText(v))} clearable />
+      <div className="k-chip-row wa-named-times" role="group" aria-label="Named times">
         {["noon", "dusk"].map((t) => <button key={t} type="button" className={"k-chip" + (value === t ? " on" : "")} aria-pressed={value === t} onClick={() => onChange(value === t ? "" : t)}>{t}</button>)}
       </div>
     </div>
@@ -364,11 +354,9 @@ function NearbyCreatures({ value, onPick }: { value: string; onPick: (v: string)
   if (!hub.ops.has("creature_near") || !players.length) return null;
   const list = Array.isArray(near.data) ? near.data.filter((c) => !c.dead) : [];
   return (
-    <div className="wa-stack wa-gap">
-      <select className="k-select" aria-label="Creatures near a player" value={who} onChange={(e) => setWho(e.target.value)}>
-        <option value="">Creatures near a player…</option>
-        {players.map((p) => <option key={p.entity} value={p.entity}>{p.name}</option>)}
-      </select>
+    <div className="wa-stack">
+      <ChipChoice label="Creatures near a player" value={who === "" ? null : who} allowNone onChange={(v) => setWho(v ?? "")}
+        options={players.map((p) => ({ value: String(p.entity), label: p.name, icon: <User size={14} aria-hidden /> }))} />
       {at && (near.isLoading ? <Loading label="Looking around…" />
         : near.isError ? <LoadError what="The creatures nearby" error={near.error} retry={() => void near.refetch()} />
         : !list.length ? <p className="k-muted wa-p">No creatures within 50 m of {player!.name}.</p>
@@ -391,42 +379,52 @@ function NearbyCreatures({ value, onPick }: { value: string; onPick: (v: string)
   );
 }
 
-function TargetInput({ id, node, value, onChange, players }: { id: string; node: CommandNode; value: string; onChange: (v: string) => void; players: boolean }) {
+/** Who a command is for: a player in the world or a selector, from a list; a name, an entity id or another selector
+ * can still be typed (the advanced way). */
+function TargetInput({ label, hint, node, value, onChange }: { label: string; hint?: string; node: CommandNode; value: string; onChange: (v: string) => void }) {
   const hub = useAdminState(SERVER_ID);
-  const online = players ? hub.state?.players ?? [] : [];
+  const online = hub.state?.players ?? [];
   const selectors = node.selectors ?? (node.type === "players" ? ["@a", "@p", "@r", "@s"] : node.type === "player" ? ["@p", "@r", "@s"] : ["@e", "@p", "@s"]);
-  const options = [...online.map((p) => ({ v: /\s/.test(p.name) ? String(p.entity) : p.name, l: p.name })), ...selectors.map((s) => ({ v: s, l: s }))];
-  const listId = `${id}-list`;
+  const options: ComboOption[] = [
+    ...online.map((p) => ({ value: /\s/.test(p.name) ? String(p.entity) : p.name, label: p.name, sub: p.steamId ?? `entity ${p.entity}`, icon: <User size={16} aria-hidden />, group: "In the world now", keywords: String(p.entity) })),
+    ...selectors.map((s) => ({ value: s, label: s, sub: SELECTORS[s], icon: <Swords size={16} aria-hidden />, group: "Selectors" })),
+  ];
   return (
-    <>
-      <input id={id} className="k-input" list={listId} value={value} autoComplete="off" spellCheck={false} placeholder={online.length ? "a player, or a selector" : "a name, an entity id or a selector"} onChange={(e) => onChange(e.target.value)} />
-      <datalist id={listId}>{options.map((o) => <option key={o.v} value={o.v}>{o.l}</option>)}</datalist>
-      {online.length > 0 && (
-        <div className="k-chip-row wa-chips">
-          {online.slice(0, 12).map((p) => (
-            <button key={p.entity} type="button" className={"k-chip" + (value === p.name || value === String(p.entity) ? " on" : "")} onClick={() => onChange(/\s/.test(p.name) ? String(p.entity) : p.name)}>{p.name}</button>
-          ))}
-          {selectors.map((s) => <button key={s} type="button" className={"k-chip" + (value === s ? " on" : "")} onClick={() => onChange(s)}>{s}</button>)}
+    <div className="wa-stack">
+      <Combo label={label} hint={hint} value={value} onChange={onChange} options={options} clearable
+        placeholder={online.length ? "a player, or a selector" : "a name, an entity id or a selector"}
+        allowCustom={{ hint: "a name, an entity id or a selector, as typed" }} />
+      {/* one press for the few who are on (the list above has everyone and the selectors) */}
+      {online.length > 0 && online.length <= 8 && (
+        <div className="k-chip-row" role="group" aria-label="Players in the world now">
+          {online.map((p) => {
+            const v = /\s/.test(p.name) ? String(p.entity) : p.name;
+            return <button key={p.entity} type="button" className={"k-chip" + (value === v ? " on" : "")} aria-pressed={value === v} onClick={() => onChange(v)}>{p.name}</button>;
+          })}
         </div>
       )}
-    </>
+    </div>
   );
 }
 
-function ItemInput({ id, value, onChange, placeholder }: { id: string; value: string; onChange: (v: string) => void; placeholder: string }) {
-  const [q, setQ] = useState(value);
+/** An item from the server's own list (Kiln.Admin's item_search), found by name as you type; an id can be typed too. */
+function ItemInput({ label, hint, value, onChange, placeholder }: { label: string; hint?: string; value: string; onChange: (v: string) => void; placeholder: string }) {
+  const [typed, setTyped] = useState("");
+  const [q, setQ] = useState("");
   useEffect(() => {
-    const t = setTimeout(() => setQ(value), 250);
+    const t = setTimeout(() => setQ(typed.trim()), 200);
     return () => clearTimeout(t);
-  }, [value]);
-  const hits = useAdminQuery<ItemHit[]>("item_search", { q }, { serverId: SERVER_ID, enabled: q.trim().length >= 2, staleTime: 60_000 });
-  const listId = `${id}-items`;
-  return (
-    <>
-      <input id={id} className="k-input" list={listId} value={value} placeholder={placeholder || "an item name or id"} autoComplete="off" onChange={(e) => onChange(e.target.value)} />
-      <datalist id={listId}>{(Array.isArray(hits.data) ? hits.data : []).slice(0, 30).map((h) => <option key={h.id} value={h.name}>{h.debug ?? h.id}</option>)}</datalist>
-    </>
-  );
+  }, [typed]);
+  const hub = useAdminState(SERVER_ID);
+  const search = hub.ops.has("item_search");
+  const hits = useAdminQuery<ItemHit[]>("item_search", { q }, { serverId: SERVER_ID, enabled: search && q.length >= 2, staleTime: 60_000 });
+  const options = useMemo<ComboOption[]>(() => (Array.isArray(hits.data) ? hits.data : []).slice(0, 60).map((h) => ({
+    value: h.name, label: h.name, sub: `${h.debug && h.debug !== h.name ? `${h.debug} · ` : ""}#${h.id}`, keywords: `${h.debug ?? ""} ${h.id}`,
+    icon: h.gear ? <Swords size={16} aria-hidden /> : <Package size={16} aria-hidden />, group: h.gear ? "Gear" : "Items",
+  })), [hits.data]);
+  return <Combo label={label} hint={hint} value={value} onChange={onChange} options={options} onQuery={setTyped} loading={hits.isFetching} clearable
+    placeholder={placeholder || "an item name or id"} emptyText={q.length < 2 ? "Type two letters of its name." : "No item has that name."}
+    allowCustom={{ hint: "an item's name or id, as typed" }} />;
 }
 
 function Console({ onRows }: { onRows: (r: OutRow[]) => void }) {

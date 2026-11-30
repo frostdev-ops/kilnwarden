@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { extractInlineFonts } from "../build/inlineFonts";
+import { dropFontFaces, extractInlineFonts } from "../build/inlineFonts";
 import { checkDist } from "../scripts/distRules";
 
 describe("inline fonts", () => {
@@ -13,6 +13,37 @@ describe("inline fonts", () => {
     expect(out).not.toContain("data:font");
     expect(out).toContain(`url(${fonts[0].fileName}) format("woff2")`);
     expect(out).toContain("data:image/png");
+  });
+});
+
+describe("unused font faces", () => {
+  test("the named families' @font-face rules go, the others and every other rule stay", () => {
+    const css = `:root{--a:1}@font-face{font-family:Grenze Gotisch;src:url(data:font/woff2;base64,AAAA)format("woff2");font-weight:600 700}@font-face{font-family:"Alegreya Sans";src:url(a.woff2)}`
+      + `@font-face{font-family:Alegreya Sans SC;src:url(b.woff2)}@font-face{font-family:Inconsolata;src:url(c.woff2)}@font-face{font-family:'Instrument Sans Variable';src:url(d.woff2)}.k-d{font-family:var(--k-font-display)}`;
+    const { css: out, dropped } = dropFontFaces(css, ["Grenze Gotisch", "Alegreya Sans", "Alegreya Sans SC"]);
+    expect(dropped).toBe(3);
+    expect(out).toBe(`:root{--a:1}@font-face{font-family:Inconsolata;src:url(c.woff2)}@font-face{font-family:'Instrument Sans Variable';src:url(d.woff2)}.k-d{font-family:var(--k-font-display)}`);
+  });
+
+  test("a family is matched by its whole name, whatever its case", () => {
+    const css = `@font-face{font-family:Alegreya Sans SC;src:url(b.woff2)}@font-face{font-family:alegreya sans;src:url(a.woff2)}`;
+    expect(dropFontFaces(css, ["Alegreya Sans"])).toEqual({ css: `@font-face{font-family:Alegreya Sans SC;src:url(b.woff2)}`, dropped: 1 });
+    expect(dropFontFaces(css, [])).toEqual({ css, dropped: 0 });
+  });
+
+  test("the vendored admin pages' stylesheet has exactly the launcher's faces the build drops, and Inconsolata", () => {
+    const { readFileSync } = require("node:fs") as typeof import("node:fs");
+    const { resolve } = require("node:path") as typeof import("node:path");
+    const css = readFileSync(resolve(import.meta.dir, "../vendor/admin-ui/dist/admin-ui.css"), "utf8");
+    const families = [...css.matchAll(/@font-face\s*\{\s*font-family\s*:\s*["']?([^;"'}]+)/g)].map((m) => m[1].trim());
+    expect([...new Set(families)].sort()).toEqual(["Alegreya Sans", "Alegreya Sans SC", "Grenze Gotisch", "Inconsolata"]);
+    const { css: out, dropped } = dropFontFaces(css, ["Grenze Gotisch", "Alegreya Sans", "Alegreya Sans SC"]);
+    expect(dropped).toBe(7);
+    expect(out.includes("font-family:Inconsolata")).toBe(true);
+    // no rule names a dropped family itself: they are reached through the three tokens only (--k-font-display, -ui and
+    // -label, which the panel's theme re-points), so nothing asks for a face that is gone
+    expect(/font-family\s*:\s*["']?(Grenze Gotisch|Alegreya Sans)/.test(out)).toBe(false);
+    expect([...out.matchAll(/(Grenze Gotisch|Alegreya Sans)/g)].length).toBe(4); // in the tokens' values: display, ui, label (twice)
   });
 });
 

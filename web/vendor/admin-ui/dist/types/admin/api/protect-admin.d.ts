@@ -1,17 +1,17 @@
 import { type AdminCall, type AdminPos } from "../../api/admin";
 import type { ServerId } from "../../api/shared";
-/** The admin pages of this lane, by route segment: Kilnwarden only, never in the launcher's own page list. */
+/** The protection admin pages, by route segment: Kilnwarden only, never in the launcher's own page list. */
 export declare const PROTECT_ADMIN_PAGES: readonly ["teams", "bases"];
-/** The ops of this lane, all new in 0.2.0-dev.31.33 (zones_add and zones_list gained fields; they stay where they are). */
+/** The protection ops, all new in 0.2.0-dev.31.33 (zones_add and zones_list gained fields; they stay where they are). */
 export declare const PROTECT_ADMIN_OPS: readonly ["teams_list", "teams_set", "teams_remove", "teams_member", "pvp_get", "pvp_set", "bases_list", "bases_set", "objects_list", "objects_protect", "objects_remove", "chest_label"];
 export type ProtectAdminOp = (typeof PROTECT_ADMIN_OPS)[number];
-/** For Kilnwarden's KapPolicy (lane B6): views (the *_list ops, pvp_get) Moderator, writes Admin, and these writes
+/** For Kilnwarden's KapPolicy: views (the *_list ops, pvp_get) Moderator, writes Admin, and these writes
  *  SENSITIVE: they turn PvP on or off, or raise or lower a base's or an object's protection (spec section 5;
- *  objects_remove too, as it lowers protection). teams_member's field is `action`, not `op`. */
+ *  objects_remove too, as removing a protected object lowers its protection). teams_member's field is `action`, not `op`. */
 export declare const PROTECT_SENSITIVE_OPS: readonly ProtectAdminOp[];
-/** Kilnwarden's web entry turns this on (lane B6): the Zones page then shows the kinds, safe/arena and base fields. */
+/** Kilnwarden's web entry turns this on: the Zones page then shows the kinds, safe/arena and base fields. */
 export declare function setProtectFeaturesShown(on: boolean): void;
-/** The new zone fields are shown: the host asked for them and the server has this lane's ops. */
+/** The new zone fields are shown: the host asked for them and the server has the protection ops. */
 export declare function useProtectFeatures(serverId?: ServerId): boolean;
 export declare const LIMITS: {
     readonly nameMax: 48;
@@ -175,7 +175,7 @@ export interface ZoneExtra {
     /** an altar id: the zone follows that base's box (x, y, z and radius are then not needed) */
     base?: string | null;
 }
-/** Typed calls of this lane's ops on a server's session (useProtectAdmin for the provider's). */
+/** Typed calls of the protection ops on a server's session (useProtectAdmin for the provider's). */
 export declare function protectAdmin(call: AdminCall): {
     teamsList: () => Promise<Team[]>;
     teamsSet: (t: TeamInput) => Promise<Team[]>;
@@ -205,6 +205,8 @@ export type Problem = {
     max?: number;
 } | null;
 export declare const isSteamId: (s: string) => boolean;
+/** Team colors on the wire use six hexadecimal digits. */
+export declare const teamColor: (c: unknown) => string | null;
 export declare function teamProblem(t: TeamInput): Problem;
 export declare function objectProblem(o: ObjectProtectArgs): Problem;
 /** "0, 2-4, 7" -> [0, 2, 3, 4, 7]; null for an empty text; undefined when it does not read. */

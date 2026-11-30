@@ -12,7 +12,8 @@ export interface KilnError {
     detail?: unknown;
 }
 export declare function isKilnError(e: unknown): e is KilnError;
-/** Any rejection as a KilnError (Tauri passes the serialized error through; anything else becomes "internal"). */
+/** Any rejection as a KilnError (Tauri passes the serialized error through; anything else becomes "internal"). A
+ *  `{ message }` without a code (the admin pages' own checks: `toastError({ message })`) keeps its text. */
 export declare function toKilnError(e: unknown): KilnError;
 export interface SnapshotEntry {
     path: string;

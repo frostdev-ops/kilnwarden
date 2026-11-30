@@ -97,13 +97,17 @@ internal sealed class CoreComponent : IWebAdminComponent
             return ValueTask.FromResult(HttpResponse.Json(new { ok = true }));
         });
         m.MapGet("/settings", RouteAccess.Requires(SettingsView), _ =>
-            ValueTask.FromResult(HttpResponse.Json(new { settings = b.Settings.Current, problems = b.Settings.Problems })));
+        {
+            var settings = b.Settings.Current;
+            return ValueTask.FromResult(HttpResponse.Json(new { settings, revision = SettingsStore<ServerSettings>.RevisionOf(settings), problems = b.Settings.Problems }));
+        });
         m.MapPut("/settings", RouteAccess.Requires(SettingsEdit), ctx =>
         {
             var next = ctx.ReadJson<ServerSettings>();
             try
             {
-                b.Settings.Save(next);
+                if (!b.Settings.TrySave(next, ctx.Request.QueryValues.GetValueOrDefault("revision")))
+                    throw new HttpError(409, "Settings changed since this form was opened. Reload the page and apply your change again.");
             }
             catch (ArgumentException e)
             {

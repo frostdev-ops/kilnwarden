@@ -30,14 +30,36 @@ export function extractInlineFonts(css: string, prefix = ""): { css: string; fon
   return { css: out, fonts: [...fonts.values()] };
 }
 
-export function inlineFonts(): Plugin {
+/** `css` without the @font-face rules of `families` (exact names, quoted or not), and how many rules went. The
+ * panel's theme replaces the launcher's three text faces (src/theme/tokens.css re-points --k-font-display, -ui and
+ * -label), so their files would only be dead weight in the mod: the vendored stylesheet itself is not touched. */
+export function dropFontFaces(css: string, families: readonly string[]): { css: string; dropped: number } {
+  const want = new Set(families.map((f) => f.toLowerCase()));
+  let dropped = 0;
+  const out = css.replace(/@font-face\s*\{[^}]*\}/g, (rule) => {
+    const m = /font-family\s*:\s*(["']?)([^;"'}]+)\1\s*[;}]/i.exec(rule);
+    if (!m || !want.has(m[2].trim().toLowerCase())) return rule;
+    dropped++;
+    return "";
+  });
+  return { css: out, dropped };
+}
+
+export function inlineFonts(opts: { drop?: readonly string[] } = {}): Plugin {
   return {
     name: "kwa-inline-fonts",
     apply: "build",
     generateBundle(_opts, bundle) {
       for (const asset of Object.values(bundle)) {
         if (asset.type !== "asset" || !asset.fileName.endsWith(".css")) continue;
-        const text = typeof asset.source === "string" ? asset.source : new TextDecoder().decode(asset.source);
+        let text = typeof asset.source === "string" ? asset.source : new TextDecoder().decode(asset.source);
+        if (opts.drop?.length) {
+          const kept = dropFontFaces(text, opts.drop);
+          if (kept.dropped) {
+            text = kept.css;
+            asset.source = text;
+          }
+        }
         const { css, fonts } = extractInlineFonts(text);
         if (fonts.length === 0) continue;
         const dir = asset.fileName.includes("/") ? asset.fileName.slice(0, asset.fileName.lastIndexOf("/") + 1) : "";

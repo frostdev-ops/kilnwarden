@@ -5,6 +5,7 @@
 // since 0.1.4), or the steps behind Details. It never says "Preparing map art…". Runs after panel.spec.ts (the owner it
 // makes). Screenshots in KWA_SCREENS (map-*). Dialogs and menus over the map: tour-map-dialogs.spec.ts.
 import { test, expect, type Browser, type BrowserContext, type Page } from '@playwright/test';
+import { DESKTOP, PHONE } from './viewport';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -12,8 +13,6 @@ import { ownerThroughWizard } from './wizard-flow';
 
 const dir = process.env.KWA_E2E_DIR!;
 const SHOTS = process.env.KWA_SCREENS ?? resolve('test-results', 'screens');
-const DESKTOP = { width: 1280, height: 800 };
-const PHONE = { width: 390, height: 844 };
 const LAUNCHER = resolve(dir, 'launcher-admin-assets');
 const ART = resolve(dir, 'kiln/data/kilnwarden/map-assets');
 mkdirSync(SHOTS, { recursive: true });
@@ -110,7 +109,7 @@ test('without map art: the plain notice, the steps behind Details, never "Prepar
   await expect(note).toContainText('This server has no map art yet');
   await expect(page.getByText('Preparing map art…')).toHaveCount(0);
   // the admin pages' own banner over the map would say it twice: since 0.1.8 the panel's useMapNoArt asks for none (and
-  // app.css, .wa-map-noart, still hides one)
+  // theme/admin.css, .wa-map-noart, still hides one)
   await expect(page.locator('.ka-map-area .k-banner:visible')).toHaveCount(0);
   await expect(note.getByRole('button', { name: 'Copy it from the Kiln Launcher' })).toHaveCount(0);
   // 0.1.8 (AlphaNovaLight): the launcher makes the art by itself; the steps say where to copy it from

@@ -23,6 +23,7 @@ public sealed class ServerPolicy
             ? [.. s.ReverseProxy.TrustedProxies.Select(a => IpRange.TryParse(a, out var r) ? r : default).Where(r => r.Network is not null)]
             : [];
         _hosts = new HashSet<string>(s.AllowedHosts.Concat(s.Tls.Hostnames).Select(h => h.ToLowerInvariant()), StringComparer.Ordinal);
+        AssetOrigin = GameArtOrigin.Allowed(s.GameArt);
     }
 
     public static ServerPolicy From(ServerSettings settings, bool publicBind) => new(settings, publicBind);
@@ -31,6 +32,10 @@ public sealed class ServerPolicy
     public LimitSettings Limits { get; }
     public HttpLimits HttpLimits { get; }
     public bool Hsts => Settings.Hsts;
+
+    /// <summary>The asset API's origin while the admin pages may load the game's pictures and names from it
+    /// (gameArt.cdn), else null: the one origin the Content-Security-Policy adds for images and fetches.</summary>
+    public string? AssetOrigin { get; }
 
     /// <summary>The optional allowlist; loopback is always allowed (the owner on the machine, the launcher's tunnel),
     /// except for a peer a relay announced (<paramref name="relayed"/>), which must be on the list itself.</summary>

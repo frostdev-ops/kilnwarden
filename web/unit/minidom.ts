@@ -95,6 +95,7 @@ export class MiniText extends MiniNode {
 }
 
 export class MiniElement extends MiniNode {
+  dataset: Record<string, string> = {};
   attributes = new Map<string, string>();
   style: Record<string, string> & { setProperty(k: string, v: string): void; removeProperty(k: string): void };
   value = "";

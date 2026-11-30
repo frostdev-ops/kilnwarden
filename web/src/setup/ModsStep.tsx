@@ -5,11 +5,12 @@
 // on the Mods page; "Restart now" only shows where the panel offers restarts. No catalog here: the Kiln Launcher and
 // Nexus Mods are where mods are found.
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useId, useState } from "react";
+import { useState } from "react";
 import { ops } from "../app/ops";
 import { isPartError, size, type PackagePlan } from "../api/ops";
 import { problem } from "../pages/Mods";
 import { RestartControls } from "../pages/OverviewCards";
+import { FileDrop } from "../ui/pick";
 import { Banner, Button, Check, Copyable, Pill, Tabs, TextField } from "../ui/kit";
 import { Details, Frame } from "./Frame";
 import type { Route } from "./wizard";
@@ -34,7 +35,6 @@ export function ModsStep({ route, back, next }: { route: Route | ""; back: () =>
   const [plan, setPlan] = useState<PackagePlan | null>(null);
   const [trust, setTrust] = useState(false);
   const [staged, setStaged] = useState<string[]>(stagedHere);
-  const zipId = useId();
   const data = q.data;
   const folders = data?.folders ?? [];
   const limit = data?.limits.maxUploadBytes ?? 0;
@@ -87,14 +87,18 @@ export function ModsStep({ route, back, next }: { route: Route | ""; back: () =>
         <form className="wa-form" noValidate onSubmit={(e) => { e.preventDefault(); check.mutate(); }}>
           <Tabs label="Add a mod" value={tab} onChange={(t) => { setTab(t); check.reset(); }} tabs={[{ id: "upload", label: "Upload a zip" }, { id: "url", label: "Paste a link" }]} />
           {tab === "upload" ? (
-            <div className="k-field wa-file">
-              <label className="k-label" htmlFor={zipId}>Mod zip</label>
-              <input id={zipId} type="file" accept=".zip,application/zip" onChange={(e) => { setFile(e.target.files?.[0] ?? null); check.reset(); }} />
+            <>
+              {/* the zone's own words ("Drop a file here or choose one") are a control's, not the page's: they are left
+                  out of the page's word count, as a file button's were */}
+              <div data-words="skip">
+                <FileDrop label="Mod zip" accept=".zip,application/zip" file={file} onChange={(f) => { setFile(f); check.reset(); }} />
+              </div>
               {tooBig && <span className="k-error-text" role="alert">That file is larger than {size(limit)}.</span>}
-            </div>
+            </>
           ) : (
             <>
-              <TextField label="Link" value={url} onChange={setUrl} mono inputMode="url" placeholder="https://…" />
+              <TextField label="Link" value={url} onChange={setUrl} mono inputMode="url" placeholder="https://…" spellCheck={false}
+                error={url.trim() !== "" && !/^https:\/\/\S+$/i.test(url.trim()) ? "A link that starts with https://." : undefined} />
               <TextField label="Its SHA-256" value={sha} onChange={setSha} mono maxLength={64} error={sha && !shaOk ? "64 letters and digits, from the mod's page." : undefined} />
             </>
           )}

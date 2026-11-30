@@ -98,6 +98,9 @@ export function DiscordStep({ state, route, ext, reload, back, next }: {
 export function HelpersStep({ state, route, reload, back, next }: { state: SetupState; route: Route | ""; reload: () => Promise<unknown>; back: () => void; next: () => void }) {
   const [open, setOpen] = useState(false);
   const [guild, setGuild] = useState(state.discord?.kilnGuild ? "" : state.discord?.guildId ?? "");
+  // said once the box is left, not while it is typed in
+  const [left, setLeft] = useState(false);
+  const odd = left && guild !== "" && (guild.length < 17 || guild.length > 20);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const available = state.discord?.available !== false;
@@ -135,7 +138,10 @@ export function HelpersStep({ state, route, reload, back, next }: { state: Setup
         <Button kind="primary" onClick={() => setOpen(true)}>Set it up</Button>
       ) : (
         <form className="wa-form" onSubmit={(e) => void save(e)} noValidate>
-          <TextField label="Your Discord server's ID" value={guild} onChange={(v) => setGuild(v.replace(/[^0-9]/g, ""))} inputMode="numeric" mono autoFocus />
+          <div onBlur={() => setLeft(true)}>
+            <TextField label="Your Discord server's ID" value={guild} onChange={(v) => setGuild(v.replace(/[^0-9]/g, "").slice(0, 20))} inputMode="numeric" mono autoFocus
+              placeholder="17 to 20 digits" hint={odd ? "A Discord server ID has 17 to 20 digits: check it." : undefined} />
+          </div>
           <Details label="How do I find it?">
             <p className="wa-note">In Discord: Settings &gt; Advanced &gt; Developer Mode on. Then right-click your server and choose Copy Server ID.</p>
             <p className="wa-note">Each helper links Discord once, in My account. Roles that may sign in are in Panel settings &gt; Sign-in.</p>

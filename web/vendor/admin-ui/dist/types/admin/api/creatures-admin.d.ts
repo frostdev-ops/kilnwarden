@@ -1,11 +1,11 @@
 import { type AdminCall, type AdminPos } from "../../api/admin";
 import type { ServerId } from "../../api/shared";
-/** The admin pages of this lane, by route segment: Kilnwarden only, never in the launcher's own page list. */
+/** The creature admin pages, by route segment: Kilnwarden only, never in the launcher's own page list. */
 export declare const CREATURES_ADMIN_PAGES: readonly ["spawners", "raids"];
-/** The ops of this lane (all new in 0.2.0-dev.31.33 apart from creature_spawn, which gained fields). */
+/** The creature admin ops (all new in 0.2.0-dev.31.33 apart from creature_spawn, which gained fields). */
 export declare const CREATURES_ADMIN_OPS: readonly ["places_list", "places_set", "places_remove", "spawners_list", "spawners_set", "spawners_remove", "spawners_reset", "groups_list", "groups_set", "groups_remove", "raids_list", "raids_set", "raids_remove", "raid_launch", "raid_stop"];
 export type CreaturesAdminOp = (typeof CREATURES_ADMIN_OPS)[number];
-/** The KAP data topics of this lane. */
+/** The creature admin's KAP data topics. */
 export declare const CREATURES_ADMIN_TOPICS: readonly ["spawners", "raids"];
 export declare const LIMITS: {
     readonly nameMax: 48;
@@ -207,7 +207,7 @@ export interface CreatureSpawnResult {
     health: number | null;
     damage: number | null;
 }
-/** Typed calls of this lane's ops on a server's session (useCreaturesAdmin for the provider's). */
+/** Typed calls of the creature admin ops on a server's session (useCreaturesAdmin for the provider's). */
 export declare function creaturesAdmin(call: AdminCall): {
     placesList: () => Promise<Place[]>;
     placesSet: (p: {

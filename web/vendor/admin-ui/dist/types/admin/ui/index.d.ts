@@ -1,8 +1,9 @@
 import { type ReactNode } from "react";
 import type { KilnError } from "../../api/shared";
+import { Page as DesignPage } from "../../ui/Card";
 export { Button, IconButton, Spinner } from "../../ui/Button";
 export type { ButtonProps, ButtonVariant, ButtonSize, IconButtonProps } from "../../ui/Button";
-export { Card, CardLevel, Section, Panel, PageHeader, Page, SplitPage, KeyValue } from "../../ui/Card";
+export { Card, CardLevel, Section, Panel, PageHeader, SplitPage, KeyValue } from "../../ui/Card";
 export type { CardProps, PanelProps, PageHeaderProps, KeyValueRow } from "../../ui/Card";
 export { StatusPill, Badge, Kbd, Banner } from "../../ui/StatusPill";
 export type { Tone, StatusPillProps, BannerProps } from "../../ui/StatusPill";
@@ -28,6 +29,10 @@ export type { MenuItem } from "../../ui/Menu";
 export { PathText } from "../../ui/PathText";
 export { fmtBytes, fmtAgo, fmtTime, shortHash, errorText, installNote, splitPath } from "../../ui/format";
 export declare const cx: (...c: (string | false | null | undefined)[]) => string;
+/** The design system's Page with the admin pages' mark on it (.ka-page: no look of its own; admin.css hangs the
+ *  phone-width rules on it, so they reach the design system's page parts on the admin pages and nowhere else in the
+ *  launcher). The page stays where it was in the tree: a host's own rules (Kilnwarden's `.wa-admin > ...`) still fit. */
+export declare function Page({ className, ...rest }: Parameters<typeof DesignPage>[0]): import("react").JSX.Element;
 export declare const toastOk: (title: ReactNode, detail?: ReactNode) => number;
 export declare const toastError: (e: unknown, title?: ReactNode) => number;
 interface ConfirmReq {

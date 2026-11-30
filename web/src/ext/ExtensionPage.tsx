@@ -7,12 +7,11 @@ import { useParams } from "react-router-dom";
 import { ep, useSession } from "../app/context";
 import { isApiError } from "../api/http";
 import type { Block, ModuleDescription } from "../api/laneC";
-import { Banner, Button, Card, LoadError, Loading, Page, errorText } from "../ui/kit";
+import { Banner, Button, Card, ConfirmDialog, Empty, LoadError, Loading, Page, errorText } from "../ui/kit";
 import { Link } from "react-router-dom";
 import { allowed, frameGuard, fromOurFrame, parseFrameMessage, rateLimiter, type FrameAllow } from "./bridge";
 import { lc } from "./client";
 import { SchemaForm } from "./SchemaForm";
-import "../laneC.css";
 
 /** A dotted path into a query result ("stats.count"). */
 export function pick(o: unknown, path: string | null | undefined): unknown {
@@ -68,8 +67,13 @@ function BlockView({ module, b }: { module: string; b: Block }) {
     enabled: b.type === "stat" || b.type === "table",
     refetchInterval: 10_000,
   });
-  const run = async (path: string, args: unknown, confirm?: string | null) => {
-    if (confirm && !window.confirm(confirm)) return;
+  // an action that asks first: its question waits here until it is answered (0.2.1: the panel's own dialog)
+  const [ask, setAsk] = useState<{ text: string; go: () => void } | null>(null);
+  const run = async (path: string, args: unknown, confirm?: string | null, confirmed = false) => {
+    if (confirm && !confirmed) {
+      setAsk({ text: confirm, go: () => void run(path, args, confirm, true) });
+      return;
+    }
     setBusy(true);
     setError(null);
     try {
@@ -82,7 +86,17 @@ function BlockView({ module, b }: { module: string; b: Block }) {
       setBusy(false);
     }
   };
-  const status = <>{result && <p className="k-ok-text" role="status">{result}</p>}{error && <p className="k-error-text" role="alert">{error}</p>}</>;
+  const status = (
+    <>
+      {result && <p className="k-ok-text wa-p" role="status">{result}</p>}
+      {error && <p className="k-error-text wa-p" role="alert">{error}</p>}
+      {ask && (
+        <ConfirmDialog title="Are you sure?" confirm="Yes, do it" danger={false} onClose={() => setAsk(null)} onConfirm={() => { const go = ask.go; setAsk(null); go(); }}>
+          <p className="wa-p wa-break">{ask.text}</p>
+        </ConfirmDialog>
+      )}
+    </>
+  );
   switch (b.type) {
     case "text":
       return <Card><p className="wa-break">{b.text}</p></Card>;
@@ -101,7 +115,7 @@ function BlockView({ module, b }: { module: string; b: Block }) {
             <thead><tr>{b.columns.map((c) => <th key={c.field}>{c.title}</th>)}</tr></thead>
             <tbody>{list.map((r, i) => <tr key={i}>{b.columns.map((c) => <td key={c.field} data-label={c.title}>{show(pick(r, c.field))}</td>)}</tr>)}</tbody>
           </table></div>
-          {!list.length && <p className="k-muted">Nothing yet.</p>}
+          {!list.length && (data.isLoading ? <Loading /> : data.isError ? <LoadError what="This table" error={data.error} retry={() => void data.refetch()} /> : <Empty title="Nothing yet" />)}
         </Card>
       );
     }
@@ -125,6 +139,20 @@ function CustomFrameOnce({ module, entry, title, reload }: { module: string; ent
   const guard = useRef(frameGuard());
   const desc = useQuery({ queryKey: ["ext-describe", module], queryFn: () => lc.describe(module) });
   const subs = useRef(new Set<string>());
+  // an action of the page that asks first: the question is the panel's own dialog, and the frame's call waits for the answer
+  const [ask, setAsk] = useState<{ text: string; answer: (yes: boolean) => void } | null>(null);
+  const pending = useRef<((yes: boolean) => void) | null>(null);
+  const confirmed = useCallback((text: string) => new Promise<boolean>((resolve) => {
+    pending.current?.(false); // one question at a time: an earlier one that was never answered is a no
+    const answer = (yes: boolean) => {
+      if (pending.current === answer) pending.current = null;
+      setAsk(null);
+      resolve(yes);
+    };
+    pending.current = answer;
+    setAsk({ text, answer });
+  }), []);
+  useEffect(() => () => pending.current?.(false), []);
   // the frame's document is opaque ("null" origin), so "*" is the only target; the guard keeps it the first document
   const reply = useCallback((m: Record<string, unknown>) => {
     if (guard.current.accepts()) frame.current?.contentWindow?.postMessage({ kwa: 1, ...m }, "*");
@@ -147,7 +175,7 @@ function CustomFrameOnce({ module, entry, title, reload }: { module: string; ent
         switch (req.type) {
           case "call": {
             const a = d.actions.find((x) => x.name === req.action);
-            if (a?.confirm && !window.confirm(a.confirm)) return reply({ type: "result", id, ok: false, error: "cancelled" });
+            if (a?.confirm && !(await confirmed(a.confirm))) return reply({ type: "result", id, ok: false, error: "cancelled" });
             const r = await lc.modulePost<{ result: unknown }>(module, `/api/${module}/actions/${req.action}`, req.args);
             return reply({ type: "result", id, ok: true, result: r?.result ?? null });
           }
@@ -167,7 +195,7 @@ function CustomFrameOnce({ module, entry, title, reload }: { module: string; ent
     const l = (e: MessageEvent) => void onMessage(e);
     window.addEventListener("message", l);
     return () => window.removeEventListener("message", l);
-  }, [desc.data, module, reply]);
+  }, [desc.data, module, reply, confirmed]);
   // topics: poll the module's events while something is subscribed
   useEffect(() => {
     let after = 0;
@@ -207,7 +235,17 @@ function CustomFrameOnce({ module, entry, title, reload }: { module: string; ent
       setLeft(true);
     }
   };
-  return <iframe ref={frame} className="wa-ext-frame" title={title} src={entry} sandbox="allow-scripts" referrerPolicy="no-referrer" style={{ height }} onLoad={onLoad} />;
+  return (
+    <>
+      <iframe ref={frame} className="wa-ext-frame" title={title} src={entry} sandbox="allow-scripts" referrerPolicy="no-referrer" style={{ height }} onLoad={onLoad} />
+      {ask && (
+        <ConfirmDialog title="Are you sure?" confirm="Yes, do it" danger={false} onClose={() => ask.answer(false)} onConfirm={() => ask.answer(true)}>
+          <p className="wa-p wa-break">{ask.text}</p>
+          <p className="wa-note">Asked by the page "{title}".</p>
+        </ConfirmDialog>
+      )}
+    </>
+  );
 }
 
 function themeTokens(): Record<string, string> {
@@ -221,7 +259,7 @@ function themeTokens(): Record<string, string> {
 function ModuleSettings({ module }: { module: string }) {
   const desc = useQuery({ queryKey: ["ext-describe", module], queryFn: () => lc.describe(module) });
   const s = useQuery({ queryKey: ["ext-settings", module], queryFn: () => lc.extSettings(module), enabled: desc.data?.settings === true });
-  const [msg, setMsg] = useState<string | null>(null);
+  const [msg, setMsg] = useState<{ tone: "ok" | "warn" | "err"; text: string } | null>(null);
   const [busy, setBusy] = useState(false);
   if (!desc.data?.settings || !s.data) return null;
   return (
@@ -230,15 +268,15 @@ function ModuleSettings({ module }: { module: string }) {
         setBusy(true);
         try {
           await lc.saveExtSettings(module, v);
-          setMsg("Saved.");
+          setMsg({ tone: "ok", text: "Saved." });
           void s.refetch();
         } catch (e) {
-          setMsg(isApiError(e) && e.code === "reauth_required" ? "Confirm it is you, then save again." : errorText(e));
+          setMsg(isApiError(e) && e.code === "reauth_required" ? { tone: "warn", text: "Confirm it is you, then save again." } : { tone: "err", text: errorText(e) });
         } finally {
           setBusy(false);
         }
       }} />
-      {msg && <p role="status">{msg}</p>}
+      <div aria-live="polite">{msg && <Banner tone={msg.tone} title={msg.text} />}</div>
     </Card>
   );
 }

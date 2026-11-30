@@ -61,6 +61,28 @@ public class SettingsStoreTests
     }
 
     [Fact]
+    public void One_settings_draft_cannot_overwrite_a_newer_cdn_or_access_setting()
+    {
+        using var dir = new TempDir();
+        using var store = new SettingsStore<ServerSettings>(new DataStore(dir.Path), "settings.json", new TestLog(), SettingsRules.Validate);
+        var revision = SettingsStore<ServerSettings>.RevisionOf(store.Current);
+        var privacy = new ServerSettings { GameArt = new() { Cdn = false } };
+        Assert.True(store.TrySave(privacy, revision));
+
+        var address = new ServerSettings { Port = 443, GameArt = new() { Cdn = true } };
+        Assert.False(store.TrySave(address, revision));
+        Assert.False(store.Current.GameArt.Cdn);
+        Assert.Equal(0, store.Current.Port);
+        Assert.False(new DataStore(dir.Path).ReadJson<ServerSettings>("settings.json")!.GameArt.Cdn);
+
+        var fresh = SettingsStore<ServerSettings>.RevisionOf(store.Current);
+        File.WriteAllText(dir.File("settings.json"), """{ "ipAllowlist": ["192.0.2.2"], "gameArt": { "cdn": false } }""");
+        Assert.True(store.Poll());
+        Assert.False(store.TrySave(privacy, fresh));
+        Assert.Equal(["192.0.2.2"], store.Current.IpAllowlist);
+    }
+
+    [Fact]
     public void Unreadable_file_at_start_uses_defaults_without_overwriting()
     {
         using var dir = new TempDir();

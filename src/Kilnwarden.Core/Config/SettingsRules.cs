@@ -19,7 +19,11 @@ public static class SettingsRules
         if (s.AllowedHosts is null || s.AllowedHosts.Any(h => h is null)) p.Add("allowedHosts must be a list of names");
         if (s.IpAllowlist is null) p.Add("ipAllowlist must be a list");
         if (s.Limits is null) p.Add("limits must be an object");
+        if (s.GameArt is null) p.Add("gameArt must be an object with cdnBase");
         if (p.Count > 0) return p;
+        // An unused mirror must not invalidate an explicit opt-out and restore the CDN-enabled startup defaults.
+        if (s.GameArt!.Cdn && GameArtOrigin.Of(s.GameArt.CdnBase) is null)
+            p.Add($"gameArt.cdnBase '{s.GameArt.CdnBase}' must be an https URL ending in / (no user, query or fragment; http only for localhost)");
         var tls = s.Tls!;
         if (!Enum.IsDefined(tls.Mode)) p.Add("tls.mode must be a known value");
         if (!Enum.IsDefined(tls.Engine)) p.Add("tls.engine must be a known value");

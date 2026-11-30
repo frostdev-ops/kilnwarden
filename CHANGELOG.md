@@ -1,5 +1,92 @@
 # Changelog
 
+## 0.2.1 (2026-11-29)
+
+Kilnwarden 0.2.1 needs Kiln 0.2.0-dev.31.35 or later on the server (an older Kiln refuses to load this version; 0.2.0
+runs on 0.2.0-dev.31.33 and later). A new look and feel for the whole panel, admin pages that let you pick things by
+the names players know instead of typing ids, and the game's pictures and names on them. Apart from those pictures and
+names, nothing about what the panel does, who may do it or what it sends to the server changes: this is how it looks
+and how you work it.
+
+- **Pickers on the game's admin pages.** The admin pages shared with the Kiln Launcher (Players, Items,
+  Spawners, Raids, Teams & PvP, Zones, Content and the rest) are Kiln 0.2.0-dev.31.35's: every place that wanted an item
+  number, a creature template, a SteamID or a permission node is a searchable picker with each entry's name, icon,
+  rarity, level and kind, a sheet on a phone, and an id box behind a # button for the rare case a list cannot know.
+  Items and creatures show the names players see (the game's display names, sent by Kiln.Admin since 0.2.0-dev.31.35),
+  never a debug name such as `Material_T2_Ore_Copper` in its place; a name Kiln could only guess from a debug name is
+  marked as a guess. Rows, chosen values, ingredients and entry cards show names only: internal ids are
+  shown only in the # view. The pickers wear the panel's look. Thanks to AlphaNovaLight for asking for these.
+- **The game's pictures and names.** The item pickers and the Items page show each item's icon, the creature pickers
+  a picture of each creature (a glyph of its type, beast, humanoid, undead or boss, until portraits are published),
+  and the admin pages name things in your language, fetched when a page first asks for that language. A dedicated
+  server has no game art, so they come from Kiln's public asset API at `assets.kiln.nexus` (served by Cloudflare for
+  frostdev), for the game build your server runs (read from its `enshrouded_server.kfc`). Panel settings > Map art >
+  **Load item and creature pictures from frostdev's CDN**, on by default; off, the pages show plain tiles and glyphs
+  and the browser asks nothing of the API. What the API sees: Cloudflare sees each admin browser's IP address and
+  which files it asks for; the API sets no cookies and keeps no log of who asked; a picture's request carries no
+  Referer, while a names file's request carries your panel's origin as every cross-origin fetch does (the README's
+  Privacy section).
+  - The panel's Content-Security-Policy allows that one origin for images and fetches, and only while the setting is
+    on (`settings.json` `gameArt.cdn`, `gameArt.cdnBase`: an https address, or http on this machine for a mirror). A
+    change applies to the next page load, on connections the browser keeps open too.
+  - A names file that did not come (offline, the API down) is asked for again the next time a page wants it.
+
+- **A new look: the control room.** Stone for the ground and fire for the signal: near-black basalt surfaces with a
+  hairline between them, and ember only where something is live, chosen or about to happen (the page you are on, a
+  switch that is on, the main action). One modern typeface in sentence case (Instrument Sans, bundled; no blackletter,
+  no small caps), tabular figures for everything that counts. Your server's accent colour (Branding) still replaces the
+  ember everywhere, now also on a button's hover. The admin pages shared with the Kiln Launcher (Players, Map, World,
+  Items and the rest) and the public page wear the same look; the launcher itself is unchanged.
+- **Pick, don't type.** Wherever a value comes from a known set or has a shape, the text box is gone:
+  - switches of a few for kinds and modes (a schedule's kind and timing, the certificate mode, the TLS engine, the ACME
+    challenge, a role's command level, how you prove it is you, the audit log's and the activity's filters);
+  - searchable lists with names and icons for players, items (found by name as you type), saved commands, accounts,
+    metrics, mod folders, a role's commands and time zones;
+  - chips for weekdays, an account's roles, webhook events and short choices; a clock for times of day and a calendar
+    for one moment;
+  - steppers with units, the usual values one press away, and sliders for short ranges, for every amount, port, limit,
+    countdown and interval;
+  - swatches for the accent colour (ten that read well, or your own); lists of addresses, names and origins as chips,
+    each checked as you add it; drop zones for files;
+  - the six-digit code in six cells; passwords you can show while typing, with a length meter when you choose a new one;
+  - a place for a command from a player's position or a click on the world's plane.
+  Free text stays for what is free text (names, messages, passwords, pasted keys and addresses), and a typed value is
+  still possible where a list cannot know every case (a selector, a custom time zone, a hex colour, a raw command line).
+- **Hold to confirm.** Restarting or stopping the server, deleting an account and deleting a role are confirmed by
+  holding the button for a moment, or by pressing it twice, instead of typing a word. Removing a schedule, a saved
+  command or a webhook, unloading a mod and rolling one back ask in the panel's own dialog, not the browser's box.
+- **Jump to (Ctrl or Cmd K, or `/`).** One box that goes to any page, starts the common jobs (restart, a new account,
+  a mod, a schedule) and finds a command or a saved command by name.
+- **The frame.** The pages are in five short sections (Players, World, Data, Run the server, Panel) instead of one
+  list of thirty. The header shows the server's lamp at all times: live with the players online (a press opens
+  Players), connecting, or offline with Try again. On a phone the menu is a drawer, dialogs come up as sheets and
+  every target is at least 44 px.
+- **The overview.** The common jobs are one press each at the top: who is on, restart, add a mod, a new account, run a
+  command. Quick links are tiles.
+- **Schedules** read as rows you can scan: what, when, next and last run, an on/off switch on each. **An alert rule**
+  on the Metrics page reads as a sentence of pickers.
+- **Mods.** The folders of `kiln/mods` and what Kiln has loaded are one "Installed" list, a row a mod: its switch, its
+  state now, Reload, Unload, Load now and Remove.
+- **Users and roles.** A role's permissions can be searched, with a count and All / None per module. **My account**
+  sets up two-factor in numbered steps beside the QR code, and the recovery codes have Copy all and Download.
+- **Panel settings.** A form's Save row appears with the first change and stays in view, with the last save's answer
+  beside it (a refusal could land off the screen).
+- **States.** Every list has an empty state that says what it is for and offers the action; reads show the shape of
+  what will come while they load; errors say what failed with Try again; a role that may look but not change is told
+  so once, and gets no dead buttons; a page a role may not read says "Your role may not see…" and who can change
+  that, instead of "did not load: Try again".
+- **Motion.** Pages, dialogs, menus and toasts arrive in 120 to 240 ms, live figures tick over, lamps pulse once when
+  the state changes. Nothing moves under "reduce motion".
+- **Keyboard and screen readers.** One focus ring everywhere, a skip link, arrow keys in every picker, menu and tab
+  row, dialogs that keep the focus inside and give it back, and state that is never colour alone.
+- **Lighter to load.** The launcher's three display and text faces no longer ship in the panel: its fonts went from
+  eight files (194 KB) to three (99 KB).
+- Fixed on the way: a chart of whole things (players, faults) repeated its axis numbers ("2, 2, 1, 1, 0"); the
+  Commands page's line preview was a fading 132 px box; a primary button's hover ignored the server's accent colour;
+  on a phone, a toast at the foot of the screen took the taps meant for the menu's last pages; pressing Enter in an
+  unchanged settings form saved it; "Save roles" lit up for the same roles in another order; a file dropped on the
+  install form's zip box was also queued as a mod to add; "1 change wait for the next start" is "waits".
+
 ## 0.2.0 (2026-11-29)
 
 Kilnwarden 0.2.0 needs Kiln 0.2.0-dev.31.33 or later on the server (an older Kiln refuses to load this version; 0.1.8

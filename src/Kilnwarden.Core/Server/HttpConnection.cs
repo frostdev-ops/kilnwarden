@@ -134,7 +134,7 @@ internal sealed class HttpConnection
                     break;
                 }
                 foreach (var (k, v) in ctx.ResponseHeaders) res.Headers.Add(k, v);
-                SecurityHeaders.Apply(res, ctx.IsHttps, ctx.Host, policy.Hsts);
+                SecurityHeaders.Apply(res, ctx, policy);
                 var keep = bodyRead && req.KeepAlive && !res.Close && !_closing && requests < limits.MaxRequestsPerConnection;
                 using (var w = CancellationTokenSource.CreateLinkedTokenSource(ct))
                 {
@@ -223,7 +223,7 @@ internal sealed class HttpConnection
         {
             var r = HttpResponse.Error(check.Status, "bad_upgrade", check.Message);
             if (check.Status == 426) r.Headers.Set("Sec-WebSocket-Version", "13");
-            SecurityHeaders.Apply(r, ctx.IsHttps, ctx.Host, policy.Hsts);
+            SecurityHeaders.Apply(r, ctx, policy);
             await ResponseWriter.WriteAsync(stream, r, keepAlive: false, headRequest: false, ct).ConfigureAwait(false);
             return;
         }

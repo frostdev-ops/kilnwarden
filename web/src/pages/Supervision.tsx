@@ -10,7 +10,9 @@ import { ops } from "../app/ops";
 import { isApiError } from "../api/http";
 import { backoffText, crashRule, parseBackoff, phaseLine, type Supervision } from "../api/ops";
 import { can } from "../state/session";
-import { Banner, Button, Card, Check, Empty, LoadError, Loading, Page, Pill, TextField, explain, when, type Tone } from "../ui/kit";
+import { LifeBuoy, Minus, Plus } from "lucide-react";
+import { DurationPicker, Stepper, StepperControl, durationLabel } from "../ui/pick";
+import { Banner, Button, Card, Empty, LoadError, Loading, Page, Pill, ReadOnlyNote, Toggle, explain, when, type Tone } from "../ui/kit";
 
 const KEY = ["supervision"];
 const EXIT: Record<string, Tone> = { stopped: "idle", restart: "ok", crash: "err", failedStart: "warn", elsewhere: "idle" };
@@ -70,42 +72,73 @@ function Status({ s }: { s: Supervision }) {
             <ul className="wa-plain">{[...st.log].reverse().map((l, i) => <li key={i}><span className="k-muted">{when(l.at)}</span> {l.text}</li>)}</ul>
           </details>
         )}
-        {!st && <Empty title="No supervisor yet">Start the server from the Kiln Launcher, kilnctl's systemd unit or kilnctl supervise: its state shows here.</Empty>}
+        {!st && <Empty title="No supervisor yet" icon={<LifeBuoy size={19} strokeWidth={1.75} />}>Start the server from the Kiln Launcher, kilnctl's systemd unit or kilnctl supervise: its state shows here.</Empty>}
       </div>
     </Card>
   );
 }
 
+/** The usual ways to wait between crash restarts, to press instead of building one. */
+const PATTERNS: { label: string; waits: number[] }[] = [
+  { label: "Quick", waits: [5, 15, 60] },
+  { label: "Steady", waits: [10, 30, 120, 300] },
+  { label: "Patient", waits: [60, 300, 900] },
+];
+
 function Settings({ s, manage }: { s: Supervision; manage: boolean }) {
   const qc = useQueryClient();
   const c = s.config.crashRestart;
   const [enabled, setEnabled] = useState(c.enabled);
-  const [limit, setLimit] = useState(String(c.limit));
-  const [windowMin, setWindowMin] = useState(String(c.windowMinutes));
-  const [backoff, setBackoff] = useState(c.backoffSeconds.join(", "));
+  const [limit, setLimit] = useState(c.limit);
+  const [windowMin, setWindowMin] = useState(c.windowMinutes);
+  const [waits, setWaits] = useState<number[]>(c.backoffSeconds);
   const [update, setUpdate] = useState(s.config.updateOnRestart);
   useEffect(() => {
-    setEnabled(c.enabled); setLimit(String(c.limit)); setWindowMin(String(c.windowMinutes)); setBackoff(c.backoffSeconds.join(", "));
+    setEnabled(c.enabled); setLimit(c.limit); setWindowMin(c.windowMinutes); setWaits(c.backoffSeconds);
     setUpdate(s.config.updateOnRestart);
   }, [s.config]); // eslint-disable-line react-hooks/exhaustive-deps
-  const waits = parseBackoff(backoff);
+  // the same rule the text box had: 1 to 8 waits of 0 to 3600 s
+  const ok = parseBackoff(waits.join(", "));
   const save = useMutation({
-    mutationFn: () => ops.setSupervision({ crashRestart: { enabled, limit: Number(limit), windowMinutes: Number(windowMin), backoffSeconds: waits ?? [] }, updateOnRestart: update }),
+    mutationFn: () => ops.setSupervision({ crashRestart: { enabled, limit, windowMinutes: windowMin, backoffSeconds: ok ?? [] }, updateOnRestart: update }),
     onSuccess: () => qc.invalidateQueries({ queryKey: KEY }),
   });
-  const preview = { enabled, limit: Number(limit) || 0, windowMinutes: Number(windowMin) || 0, backoffSeconds: waits ?? c.backoffSeconds };
+  const preview = { enabled, limit: limit || 0, windowMinutes: windowMin || 0, backoffSeconds: ok ?? c.backoffSeconds };
+  const same = (a: number[], b: number[]) => a.length === b.length && a.every((v, i) => v === b[i]);
+  const dirty = enabled !== c.enabled || limit !== c.limit || windowMin !== c.windowMinutes || !same(waits, c.backoffSeconds) || update !== s.config.updateOnRestart;
   return (
     <Card title="Restarts" sub={crashRule(preview)}>
-      <div className="wa-form">
-        <Check label="Start the server again after a crash" checked={enabled} onChange={setEnabled} disabled={!manage} />
-        <TextField label="At most this many restarts" value={limit} onChange={setLimit} inputMode="numeric" disabled={!manage} hint="1 to 10, requested restarts included" />
-        <TextField label="Within (minutes)" value={windowMin} onChange={setWindowMin} inputMode="numeric" disabled={!manage} hint="1 to 1440" />
-        <TextField label="Wait before each restart (seconds)" value={backoff} onChange={setBackoff} disabled={!manage} mono
-          hint={waits ? backoffText(waits) + "; the last wait repeats" : "1 to 8 waits of 0 to 3600 s, comma separated"} />
-        <Check label="Update the game with SteamCMD before every restart" hint="(where the supervisor can: not a Steam install, which Steam updates)" checked={update} onChange={setUpdate} disabled={!manage} />
-        {manage && <div className="wa-row"><Button kind="primary" busy={save.isPending} disabled={!waits} onClick={() => save.mutate()}>Save</Button></div>}
-        {!manage && <p className="k-muted">Changing these needs the supervision.manage permission.</p>}
-        <div aria-live="polite">{save.isError && <Banner tone="err" title={problem(save.error)} />}{save.isSuccess && <Banner tone="ok" title="Saved: the supervisor uses it from its next look." />}</div>
+      <div className="wa-form wa-form-wide">
+        {!manage && <ReadOnlyNote>You can look, not change: changing these needs the supervision.manage permission.</ReadOnlyNote>}
+        <Toggle label="Start the server again after a crash" checked={enabled} onChange={setEnabled} disabled={!manage} />
+        <div className="wa-form-grid">
+          <Stepper label="At most this many restarts" value={limit} onChange={setLimit} min={1} max={10} disabled={!manage || !enabled} hint="Requested restarts included." />
+          <DurationPicker label="Within" value={windowMin} onChange={setWindowMin} unit="min" min={1} max={1440} presets={[10, 30, 60, 180]} disabled={!manage || !enabled} />
+        </div>
+        <fieldset className="wa-plain wa-waits" disabled={!manage || !enabled}>
+          <legend className="k-label">Wait before each restart</legend>
+          <div className="wa-waits-row">
+            {waits.map((w, i) => (
+              <span key={i} className="wa-wait">
+                <span className="wa-wait-n" aria-hidden>{i + 1}</span>
+                <StepperControl ariaLabel={`Wait before restart ${i + 1}, in seconds`} value={w} min={0} max={3600} step={5} unit="s" width="s" disabled={!manage || !enabled}
+                  onChange={(v) => setWaits(waits.map((x, j) => (j === i ? v : x)))} />
+              </span>
+            ))}
+            {waits.length < 8 && <Button size="s" kind="ghost" aria-label="Add a wait" disabled={!manage || !enabled} onClick={() => setWaits([...waits, waits[waits.length - 1] ?? 30])}><Plus size={14} aria-hidden /> Add</Button>}
+            {waits.length > 1 && <Button size="s" kind="ghost" aria-label="Remove the last wait" disabled={!manage || !enabled} onClick={() => setWaits(waits.slice(0, -1))}><Minus size={14} aria-hidden /> Remove</Button>}
+          </div>
+          <div className="k-chip-row" role="group" aria-label="Usual patterns">
+            {PATTERNS.map((p) => (
+              <button key={p.label} type="button" className={"k-chip" + (same(waits, p.waits) ? " on" : "")} aria-pressed={same(waits, p.waits)} disabled={!manage || !enabled} onClick={() => setWaits(p.waits)}
+                title={p.waits.map((w) => durationLabel(w, "s")).join(", ")}>{p.label}: {p.waits.map((w) => durationLabel(w, "s")).join(", ")}</button>
+            ))}
+          </div>
+          <span className={ok ? "k-hint" : "k-error-text"} role={ok ? undefined : "alert"}>{ok ? backoffText(ok) + "; the last wait repeats." : "1 to 8 waits of 0 to 3600 s."}</span>
+        </fieldset>
+        <Toggle label="Update the game with SteamCMD before every restart" hint="Where the supervisor can: not a Steam install, which Steam updates." checked={update} onChange={setUpdate} disabled={!manage} />
+        {manage && <div className="wa-save-row"><Button kind="primary" busy={save.isPending} disabled={!ok || !dirty} onClick={() => save.mutate()}>Save</Button>{!dirty && !save.isSuccess && <span className="k-hint">Nothing to save.</span>}</div>}
+        <div aria-live="polite">{save.isError && <Banner tone="err" title={problem(save.error)} />}{save.isSuccess && !dirty && <Banner tone="ok" title="Saved: the supervisor uses it from its next look." />}</div>
       </div>
     </Card>
   );

@@ -42,8 +42,14 @@ NEW_OPS = ["login_mint", "login_redeem", "server_restart", "server_restart_cance
            # 0.2.0-dev.31.33 (Kilnwarden 0.2.0): the server stats and the combat tally
            "server_stats", "combat_tally",
            # 0.2.0-dev.31.31 (what brings the server back): the panel's Supervision page reads and sets them
-           "supervisor_get", "supervisor_set"]
+           "supervisor_get", "supervisor_set",
+           # 0.2.0-dev.31.35 (Kilnwarden 0.2.1): the creature pickers' catalog (a raid group's lines, spawners, Summon now)
+           "creature_catalog"]
 TOPICS = ["state", "log", "metrics", "tally", *deck.DECK_TOPICS]
+# KWA_MOCK_FROZEN=1 (the goldens, goldens.spec.ts): a world that stands still. The players stay where the first tick put
+# them, the time of day stays, the metrics and the server's stats are the same numbers every time, so a picture of a
+# page is the same picture on every run.
+FROZEN = bool(os.environ.get("KWA_MOCK_FROZEN"))
 
 
 def arg(name, type_, **kw):
@@ -102,7 +108,8 @@ class World30(deck.DeckOut, ma.World):
         self.calls = calls
         self.minted: dict[str, dict] = {}
         self.restart = None
-        self.started = time.time() - (26 * 3600 + 3 * 60)
+        # frozen: a fixed start (the server's stats then show the same "since" on every run)
+        self.started = 1795845420.0 if FROZEN else time.time() - (26 * 3600 + 3 * 60)
         self.tally_since = int(time.time()) - 3 * 3600
         self.tally_rev = 0
         self.tally = [
@@ -111,8 +118,44 @@ class World30(deck.DeckOut, ma.World):
             {"steamId": "76561198000000103", "name": "Corvin", "dealtCreatures": 1200, "dealtPlayers": 0, "taken": 980, "kills": 9, "playerKills": 0, "deaths": 0},
         ]
 
+    def tick(self):
+        if FROZEN:
+            if self.step:
+                return
+            self.t0 = time.time()  # the players where they stand at the world's start, whenever the first tick comes
+        super().tick()
+
     def deck_players(self):
         return self.players
+
+    def items(self):
+        """Kiln.Admin 0.2.0-dev.31.34's item_search hits carry the game's debug name (the admin pages' item icons are named
+        by it; tour-gameart.spec.ts): the fixture's "Test Sword T1" is Test_Sword_T1."""
+        real = {}
+        if os.environ.get("KWA_MOCK_GAME_DEBUG"):  # pictures only: the fixture's own debug names where it has them (real icons)
+            real = {int(e["id"], 16): e["name"] for e in (self.fx.get("content") or {}).get("names", {}).get("items", []) if isinstance(e.get("id"), str)}
+        return [it if it.get("debug") else {**it, "debug": real.get(it["id"]) or "Test_" + it["name"].removeprefix("Test ").replace(" ", "_")}
+                for it in super().items()]
+
+    def op_creature_catalog(self, req):
+        """Kiln.Admin 0.2.0-dev.31.35's creature_catalog (Ops.Creatures.cs, {filter?, kind?}): a row per template with the
+        name players see. Here the fixture's creatures (their template names and names) and the deck-out's wolf; the
+        kind, level and boss flag are made up from the template name, the same on every run."""
+        rows = [{"guid": "00000000-0000-4000-8000-00000000f001", "name": "Enemy_Wildlife_Wolf_T2", "display": "Wolf", "kind": "wildlife", "faction": "Wildlife",
+                 "level": 12, "levelMax": 12, "boss": False}]
+        for i, c in enumerate(self.fx.get("creatures") or []):
+            t = c["template"]
+            wild = "_Wildlife_" in t or "_Wildbeast_" in t
+            rows.append({"guid": c["guid"], "name": t, "display": c.get("name") or "", "kind": "wildlife" if wild else "enemy",
+                         "faction": "Wildlife" if wild else "Enemy", "level": 4 + (i * 7) % 29, "levelMax": 4 + (i * 7) % 29 + (3 if i % 3 == 0 else 0),
+                         "boss": "Boss" in t or "Queen" in (c.get("name") or "")})
+        for r in rows:
+            r.update({"arsenal": None, "runtime": False, "loaded": True, "displayName": r["display"] or r["name"]})
+        f, kind = req.get("filter"), req.get("kind")
+        if kind is not None and kind not in ("enemy", "wildlife", "animal", "villager"):
+            raise ma.AdminError("kind: enemy, wildlife, animal or villager")
+        return [r for r in rows if (not kind or r["kind"] == kind)
+                and (not f or f.lower() in r["name"].lower() or f.lower() in r["displayName"].lower())]
 
     def player_list(self):
         """Kiln.Admin 0.2.0-dev.31.33's players: userGroupId and rights (the game's records), their team (the teams' members) and the
@@ -144,11 +187,11 @@ class World30(deck.DeckOut, ma.World):
         return {"config": self.SUPERVISOR}
 
     def op_server_stats(self, _):
-        now = time.time()
+        now = time.time() if not FROZEN else self.started + 26 * 3600 + 3 * 60
         iso = lambda t: time.strftime("%Y-%m-%dT%H:%M:%S.0000000+00:00", time.gmtime(t))
         return {"startedAt": iso(self.started), "uptimeSeconds": round(now - self.started, 1), "kilnVersion": self.kiln, "apiVersion": "0.2.30",
                 "gameBuild": "26430253", "slots": 16, "players": len(self.players), "entities": 48211, "saveBytes": 73400320, "worldFile": "3ad85aea",
-                "lastSaved": iso(now - 240), "autosaveSeconds": 300.0, "saveState": "idle"}
+                "lastSaved": iso(time.time() - 240), "autosaveSeconds": 300.0, "saveState": "idle"}
 
     def op_combat_tally(self, req):
         if "reset" in req and req["reset"] is not False:
@@ -252,14 +295,15 @@ def metrics_sample(players: int) -> dict:
     """One `metrics` push in Kiln.Admin's shape (admin-protocol.md, metrics: "at" in ms, frame and tick times, memory,
     CPU, GC). Invented numbers that wander a little, so charts have something to draw."""
     t = time.time()
-    w = math.sin(t / 47.0) + 0.5 * math.sin(t / 13.0)
-    tick = 0.7 + 0.25 * w + random.random() * 0.2
-    frame = 16.6 + 0.8 * w + random.random() * 0.6
-    return {"at": int(t * 1000), "windowS": 2.0, "steps": 120, "stepsPerS": round(59.6 + 0.3 * random.random(), 2),
+    w = 0.0 if FROZEN else math.sin(t / 47.0) + 0.5 * math.sin(t / 13.0)
+    rnd = (lambda: 0.5) if FROZEN else random.random
+    tick = 0.7 + 0.25 * w + rnd() * 0.2
+    frame = 16.6 + 0.8 * w + rnd() * 0.6
+    return {"at": int(t * 1000), "windowS": 2.0, "steps": 120, "stepsPerS": round(59.6 + 0.3 * rnd(), 2),
             "frameMs": {"avg": round(frame, 2), "p50": round(frame - 0.2, 2), "p95": round(frame + 1.4, 2), "max": round(frame + 3.5, 2)},
             "tickMs": {"avg": round(tick, 2), "p50": round(tick * 0.9, 2), "p95": round(tick * 3.6, 2), "max": round(tick * 9, 2)},
             "memory": {"workingSet": int(1.06e9 + 4e7 * w), "managedHeap": int(2.1e7 + 3e6 * w)},
-            "cpu": {"percent": round(34 + 8 * w + 4 * random.random(), 1), "cores": 16},
+            "cpu": {"percent": round(34 + 8 * w + 4 * rnd(), 1), "cores": 16},
             "gcPauseMs": round(max(0.0, 2.5 + 2 * w), 1), "players": players}
 
 

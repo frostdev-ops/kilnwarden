@@ -1,0 +1,337 @@
+/* The picker kit (src/ui/pick): controls shaped like what they hold. Stone for the ground, fire for what is chosen:
+   wells are the darkest stone with a hairline, a chosen thing is filled with soft ember (and outlined when it is the
+   one), panels float one step lighter with one shadow. Only transform, opacity and colour move, for 120 to 180 ms.
+   Under 860 px every target is 44 px. All values come from tokens.css. */
+
+/* ---------------------------------------------------------------- shared */
+.kw-field-head-hidden { position: absolute; }
+.kw-mono { font-family: var(--kw-mono); }
+
+/* a well: the frame of anything typed into or opened */
+.kw-well {
+  --kw-h: 36px;
+  display: flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; min-height: var(--kw-h); padding: 0 4px 0 10px;
+  background: var(--kw-stone-0); border-radius: var(--kw-r1); box-shadow: inset 0 0 0 1px var(--kw-line-2); color: var(--kw-text);
+  transition: box-shadow var(--kw-t1) var(--kw-ease);
+}
+.kw-well:hover { box-shadow: inset 0 0 0 1px var(--kw-line-3); }
+.kw-well:focus-within { box-shadow: inset 0 0 0 1px var(--kw-ember), 0 0 0 3px var(--kw-ember-soft); }
+.kw-well.invalid { box-shadow: inset 0 0 0 1px var(--kw-err); }
+.kw-well.invalid:focus-within { box-shadow: inset 0 0 0 1px var(--kw-err), 0 0 0 3px color-mix(in srgb, var(--kw-err) 18%, transparent); }
+.kw-well.disabled { opacity: .5; }
+.kw-well.disabled:hover { box-shadow: inset 0 0 0 1px var(--kw-line-2); }
+.kw-well-input {
+  flex: 1 1 auto; min-width: 0; width: 100%; height: calc(var(--kw-h) - 2px); padding: 0; border: 0; outline: 0; background: none;
+  color: var(--kw-text); font: inherit; font-size: 16px; text-overflow: ellipsis;
+}
+.kw-well-input::placeholder { color: var(--kw-text-3); opacity: .85; }
+.kw-well-input:disabled { cursor: not-allowed; }
+.kw-well-input.kw-mono { font-size: 15px; }
+/* a small button inside a well or a panel's head (clear, reveal, open the grid, the month before) */
+.kw-well-btn {
+  flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--kw-r1);
+  background: none; color: var(--kw-text-3); cursor: pointer; transition: color var(--kw-t1), background-color var(--kw-t1);
+}
+.kw-well-btn:hover:not(:disabled) { color: var(--kw-text); background: var(--kw-hover); }
+.kw-well-btn:active:not(:disabled) { background: var(--kw-press); }
+.kw-well-btn[aria-pressed="true"], .kw-well-btn[aria-expanded="true"] { color: var(--kw-ember-text); }
+.kw-well-btn:disabled { opacity: .4; cursor: not-allowed; }
+.kw-well-btn:focus-visible { outline: 2px solid var(--kw-focus); outline-offset: 0; }
+
+/* a panel that floats under its control (Popover): placed by script, drawn here */
+.kw-pop {
+  position: fixed; z-index: 70; left: 0; top: 0; box-sizing: border-box; max-width: calc(100vw - 16px); overflow: auto; overscroll-behavior: contain;
+  background: var(--kw-stone-3); color: var(--kw-text); border-radius: var(--kw-r2);
+  box-shadow: inset 0 0 0 1px var(--kw-line-2), var(--kw-shadow);
+  animation: kw-pick-drop var(--kw-t2) var(--kw-ease) backwards;
+}
+.kw-pop[data-side="top"] { animation-name: kw-pick-rise; }
+@keyframes kw-pick-drop { from { opacity: 0; transform: translateY(-4px); } }
+@keyframes kw-pick-rise { from { opacity: 0; transform: translateY(4px); } }
+.kw-pop-note { padding: 8px 10px; color: var(--kw-text-3); font-size: 15px; line-height: 1.35; }
+.kw-pop-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; padding-top: 10px; border-top: 1px solid var(--kw-line); }
+
+/* ---------------------------------------------------------------- Segmented */
+.kw-seg {
+  position: relative; isolation: isolate; display: inline-flex; flex-wrap: wrap; gap: 2px; max-width: 100%; padding: 3px; align-self: flex-start;
+  background: var(--kw-stone-0); border-radius: calc(var(--kw-r1) + 2px); box-shadow: inset 0 0 0 1px var(--kw-line-2);
+}
+.kw-seg.invalid { box-shadow: inset 0 0 0 1px var(--kw-err); }
+.kw-seg-full { display: flex; align-self: stretch; }
+.kw-seg-full > .kw-seg-opt { flex: 1 1 0; }
+.kw-seg-thumb {
+  position: absolute; z-index: 0; left: 0; top: 0; width: 0; height: 0; opacity: 0; pointer-events: none; border-radius: var(--kw-r1);
+  background: var(--kw-ember-soft); box-shadow: inset 0 0 0 1px var(--kw-ember-line);
+  transition: transform var(--kw-t2) var(--kw-ease), opacity var(--kw-t1);
+}
+.kw-seg-opt {
+  position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 30px; min-width: 0; padding: 0 12px;
+  border: 0; border-radius: var(--kw-r1); background: none; color: var(--kw-text-2); font: inherit; font-size: 15.5px; font-weight: 500; line-height: 1.15;
+  white-space: nowrap; cursor: pointer; transition: color var(--kw-t1), background-color var(--kw-t1);
+}
+.kw-seg-opt:hover:not(:disabled):not(.on) { color: var(--kw-text); background: var(--kw-hover); }
+.kw-seg-opt.on { color: var(--kw-text); }
+.kw-seg-opt:disabled { opacity: .45; cursor: not-allowed; }
+.kw-seg-opt:focus-visible { outline: 2px solid var(--kw-focus); outline-offset: 1px; }
+.kw-seg-icon { display: inline-grid; place-items: center; flex: none; }
+.kw-seg-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/* on more than one row there is no thumb: the chosen one is filled where it stands */
+.kw-seg-wrapped > .kw-seg-opt.on { background: var(--kw-ember-soft); box-shadow: inset 0 0 0 1px var(--kw-ember-line); }
+.kw-seg-s { padding: 2px; }
+.kw-seg-s > .kw-seg-opt { min-height: 26px; padding: 0 10px; font-size: 14.5px; }
+
+/* ---------------------------------------------------------------- Chips */
+.kw-chips, .kw-presets, .kw-timelist { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+.kw-presets { margin-top: 5px; }
+.kw-chip {
+  display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; height: 30px; padding: 0 12px; border: 0; border-radius: 999px;
+  background: none; box-shadow: inset 0 0 0 1px var(--kw-line-2); color: var(--kw-text-2); font: inherit; font-size: 15.5px; font-weight: 500; line-height: 1;
+  white-space: nowrap; cursor: pointer; transition: color var(--kw-t1), background-color var(--kw-t1), box-shadow var(--kw-t1);
+}
+.kw-chip:hover:not(:disabled):not(.on) { color: var(--kw-text); box-shadow: inset 0 0 0 1px var(--kw-line-3); background: var(--kw-hover); }
+.kw-chip:active:not(:disabled) { background: var(--kw-press); }
+.kw-chip.on { background: var(--kw-ember-soft); box-shadow: inset 0 0 0 1px var(--kw-ember-line); color: var(--kw-text); }
+.kw-chip:disabled { opacity: .45; cursor: not-allowed; }
+.kw-chip:focus-visible { outline: 2px solid var(--kw-focus); outline-offset: 2px; }
+.kw-chip-mark { display: inline-grid; place-items: center; flex: none; margin-left: -3px; color: var(--kw-text-3); }
+.kw-chip-mark:empty { display: none; }
+.kw-chip.on > .kw-chip-mark { color: var(--kw-ember-text); }
+.kw-chip-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.kw-chip-s { height: 26px; padding: 0 10px; font-size: 14.5px; font-variant-numeric: tabular-nums; }
+.kw-chip-add { gap: 4px; padding-left: 9px; box-shadow: none; border: 1px dashed var(--kw-line-3); color: var(--kw-text-2); }
+.kw-chip-add:hover:not(:disabled):not(.on) { box-shadow: none; border-color: var(--kw-text-3); }
+.kw-chip-add[aria-expanded="true"] { border-style: solid; border-color: var(--kw-ember-line); color: var(--kw-text); background: var(--kw-ember-soft); }
+
+/* a chosen value inside a well (MultiCombo, TokenList) or in a list of times */
+.kw-token {
+  display: inline-flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%; height: 26px; padding: 0 3px 0 10px; border-radius: 999px;
+  background: var(--kw-stone-3); box-shadow: inset 0 0 0 1px var(--kw-line); color: var(--kw-text); font-size: 15px; line-height: 1;
+}
+.kw-token.kw-mono { font-size: 14.5px; }
+.kw-token-icon { display: inline-grid; place-items: center; flex: none; margin-left: -3px; color: var(--kw-text-2); }
+.kw-token-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kw-token-x {
+  flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--kw-text-3);
+  cursor: pointer; transition: color var(--kw-t1), background-color var(--kw-t1);
+}
+.kw-token-x:hover { color: var(--kw-text); background: var(--kw-press); }
+.kw-token-x:focus-visible { outline: 2px solid var(--kw-focus); outline-offset: 0; }
+.kw-token-time { height: 30px; padding-left: 12px; font-variant-numeric: tabular-nums; font-weight: 500; }
+.kw-timelist .kw-token { background: var(--kw-ember-soft); box-shadow: inset 0 0 0 1px var(--kw-ember-line); }
+
+/* ---------------------------------------------------------------- Combo and MultiCombo */
+.kw-combo { cursor: text; }
+.kw-combo.disabled { cursor: not-allowed; }
+.kw-combo-icon { display: inline-grid; place-items: center; flex: none; color: var(--kw-text-2); }
+.kw-combo-sub { flex: none; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--kw-text-3); font-size: 14.5px; font-variant-numeric: tabular-nums; }
+.kw-combo-spin { flex: none; width: 14px; height: 14px; }
+.kw-combo-chevron { flex: none; margin-right: 6px; color: var(--kw-text-3); transition: transform var(--kw-t1) var(--kw-ease); }
+.kw-combo.open > .kw-combo-chevron { transform: rotate(180deg); }
+.kw-multi, .kw-tokens { flex-wrap: wrap; gap: 4px 6px; padding: 4px 4px 4px 6px; cursor: text; }
+.kw-multi > .kw-well-input, .kw-tokens > .kw-well-input { flex: 1 1 96px; min-width: 96px; width: auto; height: 26px; padding-left: 4px; }
+.kw-multi > .kw-combo-chevron { margin-left: auto; }
+/* the list scrolls inside the panel, so a press on its scrollbar is the list's (and leaves the focus in the box) */
+.kw-combo-pop { display: flex; flex-direction: column; max-height: min(340px, calc(100dvh - 32px)); overflow: hidden; }
+.kw-combo-list { flex: 1 1 auto; min-height: 0; padding: 4px; overflow: auto; overscroll-behavior: contain; }
+.kw-opts { display: flex; flex-direction: column; gap: 1px; }
+.kw-opt {
+  display: flex; align-items: center; gap: 10px; min-height: 34px; padding: 5px 10px; border-radius: var(--kw-r1); color: var(--kw-text); font-size: 16px; line-height: 1.25;
+  cursor: pointer; scroll-margin: 4px;
+}
+.kw-opt.active { background: var(--kw-ember-soft); }
+.kw-opt.chosen { box-shadow: inset 0 0 0 1px var(--kw-ember-line); }
+.kw-opt.disabled { opacity: .45; cursor: not-allowed; }
+.kw-opt-icon { display: inline-grid; place-items: center; flex: none; min-width: 18px; color: var(--kw-text-2); }
+.kw-opt-label { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.kw-opt-sub { flex: none; max-width: 55%; margin-left: auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--kw-text-3); font-size: 14.5px; font-variant-numeric: tabular-nums; }
+.kw-opt-check { flex: none; color: var(--kw-ember-text); }
+.kw-opt-group { display: flex; flex-direction: column; gap: 1px; }
+.kw-opt-group-name { padding: 9px 10px 3px; color: var(--kw-text-3); font-size: 14px; font-weight: 600; }
+.kw-opt-custom { flex-direction: column; align-items: flex-start; gap: 1px; }
+.kw-opts > .kw-opt-custom:not(:first-child) { margin-top: 4px; border-top: 1px solid var(--kw-line); border-radius: 0 0 var(--kw-r1) var(--kw-r1); }
+.kw-opt-note { color: var(--kw-text-3); font-size: 14.5px; }
+.kw-opt-error { color: var(--kw-err); }
+
+/* ---------------------------------------------------------------- Stepper and DurationPicker */
+.kw-step { display: inline-flex; width: 172px; padding: 0 4px; gap: 4px; align-self: flex-start; }
+.kw-step-s { width: 136px; }
+.kw-step-btn {
+  flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: calc(var(--kw-r1) - 1px);
+  background: var(--kw-stone-3); color: var(--kw-text-2); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  transition: color var(--kw-t1), background-color var(--kw-t1), transform var(--kw-t1);
+}
+.kw-step-btn:hover:not(:disabled) { color: var(--kw-text); background: var(--kw-stone-4); }
+.kw-step-btn:active:not(:disabled) { transform: scale(.94); }
+.kw-step-btn:disabled { opacity: .35; cursor: not-allowed; }
+.kw-step-input { text-align: center; font-variant-numeric: tabular-nums; font-weight: 500; }
+.kw-step-unit { flex: none; padding-right: 2px; color: var(--kw-text-3); font-size: 15px; white-space: nowrap; }
+.kw-duration { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+.kw-duration-unit { color: var(--kw-text-3); font-size: 15px; }
+
+/* ---------------------------------------------------------------- times of day */
+.kw-time { display: inline-flex; gap: 2px; padding: 0 4px 0 8px; align-self: flex-start; }
+.kw-time-box { flex: none; width: 2.1em; text-align: center; font-variant-numeric: tabular-nums; font-weight: 500; }
+.kw-time-colon { color: var(--kw-text-3); font-weight: 600; }
+.kw-time-pop, .kw-dt-pop { display: flex; flex-direction: column; gap: 12px; padding: 12px; width: 312px; }
+.kw-time-panel { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.kw-time-part { min-width: 0; }
+.kw-time-head { margin-bottom: 5px; color: var(--kw-text-3); font-size: 14px; font-weight: 600; }
+.kw-numgrid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 3px; }
+.kw-numgrid-cell {
+  height: 32px; min-width: 0; padding: 0; border: 0; border-radius: var(--kw-r1); background: none; box-shadow: inset 0 0 0 1px var(--kw-line); color: var(--kw-text-2);
+  font: inherit; font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; cursor: pointer; transition: color var(--kw-t1), background-color var(--kw-t1), box-shadow var(--kw-t1);
+}
+.kw-numgrid-cell:hover:not(.on) { color: var(--kw-text); background: var(--kw-hover); box-shadow: inset 0 0 0 1px var(--kw-line-3); }
+.kw-numgrid-cell.on { background: var(--kw-ember-soft); box-shadow: inset 0 0 0 1px var(--kw-ember-line); color: var(--kw-text); }
+.kw-numgrid-cell:focus-visible { outline: 2px solid var(--kw-focus); outline-offset: 1px; }
+.kw-time-fine { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; margin-top: 8px; }
+.kw-time-now { margin-right: auto; color: var(--kw-text); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* ---------------------------------------------------------------- DateTimePicker */
+.kw-dt { cursor: pointer; }
+.kw-dt.disabled { cursor: not-allowed; }
+.kw-dt-icon { flex: none; color: var(--kw-text-3); }
+.kw-dt-input { cursor: pointer; }
+.kw-dt-pop { width: auto; display: grid; grid-template-columns: 280px 280px; align-items: start; gap: 12px 18px; }
+.kw-dt-pop > .kw-pop-foot { grid-column: 1 / -1; }
+.kw-cal { min-width: 0; }
+.kw-cal-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; }
+.kw-cal-title { min-width: 0; font-weight: 600; text-align: center; }
+.kw-cal-grid { display: flex; flex-direction: column; gap: 2px; }
+.kw-cal-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+.kw-cal-wd { padding: 3px 0; color: var(--kw-text-3); font-size: 13.5px; font-weight: 500; text-align: center; overflow: hidden; }
+.kw-cal-cell { min-width: 0; }
+.kw-cal-day {
+  display: block; width: 100%; height: 34px; padding: 0; border: 0; border-radius: var(--kw-r1); background: none; color: var(--kw-text); font: inherit; font-size: 15px;
+  font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color var(--kw-t1), box-shadow var(--kw-t1);
+}
+.kw-cal-day:hover:not(:disabled):not(.on) { background: var(--kw-hover); }
+.kw-cal-day.out { color: var(--kw-text-3); }
+.kw-cal-day.today { box-shadow: inset 0 0 0 1px var(--kw-line-3); font-weight: 600; }
+.kw-cal-day.on { background: var(--kw-ember-soft); box-shadow: inset 0 0 0 1px var(--kw-ember-line); color: var(--kw-text); font-weight: 600; }
+.kw-cal-day:disabled { opacity: .3; cursor: not-allowed; }
+.kw-cal-day:focus-visible { outline: 2px solid var(--kw-focus); outline-offset: 1px; }
+
+/* ---------------------------------------------------------------- Swatches */
+.kw-swatches { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 3px 0; }
+.kw-swatch {
+  display: inline-grid; place-items: center; flex: none; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: var(--kw-swatch, var(--kw-stone-0));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .2); color: #fff; cursor: pointer; transition: transform var(--kw-t1) var(--kw-ease), box-shadow var(--kw-t1);
+}
+/* the check reads on any colour: white with a dark edge */
+.kw-swatch > svg { filter: drop-shadow(0 0 1px rgb(0 0 0 / .9)) drop-shadow(0 1px 1px rgb(0 0 0 / .7)); }
+.kw-swatch:hover:not(:disabled) { transform: scale(1.08); }
+.kw-swatch.on { box-shadow: inset 0 0 0 1px rgb(255 255 255 / .2), 0 0 0 2px var(--kw-stone-2), 0 0 0 4px var(--kw-text); }
+.kw-swatch:disabled { opacity: .45; cursor: not-allowed; }
+.kw-swatch:focus-visible { outline: 2px solid var(--kw-focus); outline-offset: 5px; }
+.kw-swatch-none, .kw-swatch-custom:not(.on) { background: var(--kw-stone-0); box-shadow: inset 0 0 0 1px var(--kw-line-2); color: var(--kw-text-2); }
+.kw-swatch-none > svg, .kw-swatch-custom:not(.on) > svg { filter: none; }
+.kw-swatch-none.on { background: var(--kw-stone-0); box-shadow: inset 0 0 0 1px var(--kw-line-2), 0 0 0 2px var(--kw-stone-2), 0 0 0 4px var(--kw-text); color: var(--kw-text); }
+.kw-swatch-native { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; pointer-events: none; }
+.kw-adv { margin-top: 4px; }
+.kw-adv > summary { width: fit-content; color: var(--kw-text-3); font-size: 15px; cursor: pointer; }
+.kw-adv > summary:hover { color: var(--kw-text-2); }
+.kw-adv-body { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; }
+.kw-hex { max-width: 140px; }
+
+/* ---------------------------------------------------------------- FileDrop */
+.kw-drop {
+  position: relative; display: flex; align-items: center; justify-content: center; min-height: 76px; padding: 12px 14px; border: 1px dashed var(--kw-line-3); border-radius: var(--kw-r2);
+  background: var(--kw-stone-0); color: var(--kw-text-2); transition: border-color var(--kw-t1), background-color var(--kw-t1);
+}
+.kw-drop:hover:not(.disabled) { border-color: var(--kw-text-3); }
+.kw-drop:focus-within { outline: 2px solid var(--kw-focus); outline-offset: 2px; }
+.kw-drop.over { border-style: solid; border-color: var(--kw-ember); background: var(--kw-ember-soft); color: var(--kw-text); }
+.kw-drop.has { justify-content: flex-start; border-style: solid; border-color: var(--kw-line-2); }
+.kw-drop.invalid { border-color: var(--kw-err); }
+.kw-drop.disabled { opacity: .5; }
+/* the real file input lies over the whole zone: a press anywhere opens the chooser, the keyboard finds it by its label */
+.kw-drop-input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; font-size: 0; }
+.kw-drop-input:disabled { cursor: not-allowed; }
+.kw-drop-empty, .kw-drop-file { display: flex; align-items: center; gap: 12px; min-width: 0; pointer-events: none; }
+.kw-drop-file { width: 100%; }
+.kw-drop-icon { flex: none; color: var(--kw-text-3); }
+.kw-drop.has .kw-drop-icon { color: var(--kw-ok); }
+.kw-drop-choose { color: var(--kw-ember-text); text-decoration: underline; text-underline-offset: 3px; }
+.kw-drop-text { display: flex; flex-direction: column; gap: 1px; flex: 1 1 auto; min-width: 0; }
+.kw-drop-name { color: var(--kw-text); font-weight: 500; overflow-wrap: anywhere; }
+.kw-drop-meta { color: var(--kw-text-3); font-size: 14.5px; font-variant-numeric: tabular-nums; }
+.kw-drop-more { color: var(--kw-text-2); font-size: 15px; }
+.kw-drop-remove { position: relative; z-index: 1; flex: none; pointer-events: auto; }
+
+/* ---------------------------------------------------------------- CodeField */
+.kw-code { position: relative; display: inline-block; max-width: 100%; align-self: flex-start; }
+.kw-code-cells { display: flex; gap: 6px; max-width: 100%; }
+.kw-code-cell {
+  display: grid; place-items: center; flex: 0 1 40px; min-width: 26px; height: 46px; background: var(--kw-stone-0); border-radius: var(--kw-r1); box-shadow: inset 0 0 0 1px var(--kw-line-2);
+  color: var(--kw-text); font-family: var(--kw-mono); font-size: 22px; font-variant-numeric: tabular-nums; transition: box-shadow var(--kw-t1);
+}
+/* six digits read as two threes */
+.kw-code-cell:nth-child(3n):not(:last-child) { margin-right: 8px; }
+.kw-code-cell.filled { box-shadow: inset 0 0 0 1px var(--kw-line-3); }
+.kw-code-cell.caret { box-shadow: inset 0 0 0 1px var(--kw-ember), 0 0 0 3px var(--kw-ember-soft); }
+.kw-code.invalid .kw-code-cell { box-shadow: inset 0 0 0 1px var(--kw-err); }
+.kw-code.disabled { opacity: .5; }
+/* the one real input lies over the cells: the caret and the digits are theirs to draw */
+.kw-code-input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; opacity: 0; font-size: 16px; cursor: text; }
+
+/* ---------------------------------------------------------------- SecretField */
+.kw-secret { padding-right: 4px; }
+.kw-meter { display: flex; align-items: center; gap: 10px; min-height: 18px; }
+.kw-meter-bar { flex: 0 1 140px; height: 4px; border-radius: 2px; background: var(--kw-stone-4); overflow: hidden; }
+.kw-meter-fill { display: block; width: 100%; height: 100%; background: var(--kw-warn); transform-origin: 0 50%; transition: transform var(--kw-t2) var(--kw-ease), background-color var(--kw-t2); }
+.kw-meter.ok .kw-meter-fill { background: var(--kw-ok); }
+.kw-meter-text { color: var(--kw-text-3); font-size: 14.5px; font-variant-numeric: tabular-nums; }
+.kw-meter.ok .kw-meter-text { color: var(--kw-ok); }
+
+/* ---------------------------------------------------------------- HoldToConfirm */
+.kw-hold-wrap { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
+/* manipulation: a finger that lands here can still scroll the page (the browser then lets go of the press); no double-tap zoom */
+.kw-hold { position: relative; overflow: hidden; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+/* the fill is driven by script (a variable set every frame), so it also runs when transitions are off */
+.kw-hold-fill { position: absolute; inset: 0; background: currentColor; opacity: .24; transform: scaleX(var(--kw-hold, 0)); transform-origin: 0 50%; pointer-events: none; }
+.kw-hold-text, .kw-hold-spin { position: relative; }
+.kw-hold.holding { transform: scale(.985); }
+.kw-hold.armed { background: color-mix(in srgb, currentColor 18%, transparent); box-shadow: inset 0 0 0 1px currentColor; }
+.kw-hold-note:empty { display: none; }
+
+/* ---------------------------------------------------------------- phones and small tablets: 44 px targets, panels that fit */
+@media (max-width: 860px) {
+  .kw-well { --kw-h: 44px; }
+  .kw-well-btn { width: 36px; height: 36px; }
+  .kw-seg-opt { min-height: 38px; }
+  .kw-seg-s > .kw-seg-opt { min-height: 34px; }
+  .kw-chip { height: 38px; padding: 0 14px; }
+  .kw-chip-s { height: 34px; padding: 0 12px; }
+  .kw-token { height: 32px; }
+  .kw-token-x { width: 28px; height: 28px; }
+  .kw-token-time { height: 38px; }
+  .kw-multi > .kw-well-input, .kw-tokens > .kw-well-input { height: 32px; }
+  .kw-opt { min-height: 44px; }
+  .kw-step { width: 190px; }
+  .kw-step-s { width: 158px; }
+  .kw-step-btn { width: 36px; height: 36px; }
+  .kw-numgrid-cell { height: 40px; }
+  .kw-cal-day { height: 40px; }
+  .kw-swatch { width: 36px; height: 36px; }
+  .kw-time-pop { width: min(312px, calc(100vw - 16px)); }
+}
+/* the calendar and the time panel stand side by side only where two columns fit */
+@media (max-width: 640px) {
+  .kw-dt-pop { grid-template-columns: minmax(0, 1fr); width: min(312px, calc(100vw - 16px)); }
+}
+/* a narrow list puts an option's second line under its name */
+@media (max-width: 520px) {
+  .kw-opt { flex-wrap: wrap; row-gap: 0; }
+  .kw-opt-sub { flex-basis: 100%; max-width: 100%; margin-left: 0; }
+  .kw-opt-icon + .kw-opt-label + .kw-opt-sub { padding-left: 28px; }
+  .kw-combo-sub { display: none; }
+}
+
+/* high-contrast modes: what is chosen keeps a real outline (fills are dropped there) */
+@media (forced-colors: active) {
+  .kw-seg-thumb { display: none; }
+  .kw-seg-opt.on, .kw-chip.on, .kw-opt.active, .kw-numgrid-cell.on, .kw-cal-day.on, .kw-swatch.on, .kw-code-cell.caret { outline: 2px solid Highlight; outline-offset: -2px; }
+  .kw-swatch { forced-color-adjust: none; }
+  .kw-hold-fill { background: Highlight; opacity: .5; }
+}

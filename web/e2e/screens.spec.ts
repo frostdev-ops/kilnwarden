@@ -94,11 +94,12 @@ test('release screenshots', async ({ browser }) => {
   await page.getByRole('button', { name: '/give' }).click();
   await page.getByRole('button', { name: 'Brannoc', exact: true }).click();
   await page.getByPlaceholder('an item name or id').fill('Test Sword T2');
+  await page.getByRole('option', { name: /Test Sword T2/ }).first().click();
   await page.getByRole('spinbutton').first().fill('3', { timeout: 5_000 }).catch(() => undefined);
   await settle(page);
   await shot(page, 'desktop-commands');
   await page.getByRole('button', { name: '/weather' }).click();
-  await page.getByLabel('kind', { exact: true }).selectOption('storm');
+  await page.getByRole('radiogroup', { name: 'kind', exact: true }).getByRole('radio', { name: 'storm', exact: true }).click();
   await settle(page);
   await shot(page, 'desktop-commands-weather');
   // hosted access: a name and its claim link (made locally, signed with the panel's relay key; nothing is sent)
@@ -136,7 +137,7 @@ test('release screenshots', async ({ browser }) => {
   }
   await p.goto('/commands');
   await p.getByRole('button', { name: '/weather' }).click();
-  await p.getByLabel('kind', { exact: true }).selectOption('storm');
+  await p.getByRole('radiogroup', { name: 'kind', exact: true }).getByRole('radio', { name: 'storm', exact: true }).click();
   await p.getByTestId('command-line').evaluate((el) => el.scrollIntoView({ block: 'center' }));
   await settle(p);
   await shot(p, 'phone-commands');

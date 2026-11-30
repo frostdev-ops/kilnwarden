@@ -3,7 +3,7 @@
 
 [size=3][b][url=https://www.nexusmods.com/enshrouded/mods/301][color=#FF6A1A]Kiln[/color][/url]  [color=#71717A]◆[/color]  [url=https://github.com/frostdev-ops/kilnwarden][color=#FF6A1A]Source on GitHub[/color][/url]  [color=#71717A]◆[/color]  [url=https://discord.gg/7pjr8SMTfU][color=#FF6A1A]Discord[/color][/url][/b][/size]
 
-[size=2][b][color=#F9C74F]NEEDS KILN 0.2.0-dev.31.33+[/color]  [color=#71717A]◆[/color]  [color=#F9C74F]DEDICATED SERVER ONLY[/color]  [color=#71717A]◆[/color]  [color=#F9C74F]PLAYERS NEED NOTHING[/color]  [color=#71717A]◆[/color]  [color=#F9C74F]MIT[/color][/b][/size][/center]
+[size=2][b][color=#F9C74F]NEEDS KILN 0.2.0-dev.31.35+[/color]  [color=#71717A]◆[/color]  [color=#F9C74F]DEDICATED SERVER ONLY[/color]  [color=#71717A]◆[/color]  [color=#F9C74F]PLAYERS NEED NOTHING[/color]  [color=#71717A]◆[/color]  [color=#F9C74F]MIT[/color][/b][/size][/center]
 
 [center][img]https://raw.githubusercontent.com/frostdev-ops/kilnwarden/main/art/nexus_main_1280x720.png[/img][/center]
 
@@ -11,7 +11,7 @@
 [size=2][color=#A1A1AA]Questions, bug reports and ideas: the Kiln Discord.[/color][/size][/center]
 
 [size=5][b][color=#FF6A1A]Quick start[/color][/b][/size]
-[size=3][color=#D4D4D8]Your server needs [url=https://www.nexusmods.com/enshrouded/mods/301][color=#F9C74F]Kiln[/color][/url] [b]0.2.0-dev.31.33 or later[/b].[/color][/size]
+[size=3][color=#D4D4D8]Your server needs [url=https://www.nexusmods.com/enshrouded/mods/301][color=#F9C74F]Kiln[/color][/url] [b]0.2.0-dev.31.35 or later[/b].[/color][/size]
 [list=1]
 [*][size=3][color=#D4D4D8]Stop the server.[/color][/size][/*]
 [*][size=3][color=#D4D4D8]Unzip the file from the Files tab into the server's [b]kiln/mods/[/b] folder.[/color][/size][/*]
@@ -33,6 +33,8 @@
 [/list][size=2][color=#A1A1AA]No web console, or a host that refuses [b].cmd[/b] files (G-Portal, HostHavok, Apex, Bisect)? Upload the command as a text file named [b]kiln/control/console/setup.txt[/b] over FTP; a few seconds later the answer appears next to it as [b]setup.result.txt[/b] (each link on a line of its own; copy the whole line) and [b]setup.result.json[/b]. Once the name is claimed, an admin can also type [b]/kilnwarden setup[/b] in the game's chat: the account link comes back to that player alone and works once, for 15 minutes (both ideas from JaceTheGrayOne, thank you). The link in kiln.log only works on the server's own computer, so a log you share for help opens nothing; the console's account link works once, for 30 minutes, and every other link appears only when you ask for it.[/color][/size]
 
 [size=2][color=#A1A1AA]Every route in detail (home PC, VPS, Docker, your own reverse proxy): [url=https://github.com/frostdev-ops/kilnwarden/blob/main/docs/hosting-routes.md][color=#F9C74F]docs/hosting-routes.md[/color][/url].[/color][/size]
+
+[size=3][color=#D4D4D8][b]New in 0.2.1:[/b] a new look for the whole panel, the [b]control room[/b]: dark stone with ember only where something is live or chosen, one modern typeface, motion that says what changed. [b]Pick, don't type:[/b] wherever the panel or the game's admin pages wanted an item number, a creature template, a SteamID or a time, there is now a searchable picker with names and icons, a switch, a stepper, a clock or a calendar, and the items and creatures are named as players know them, never by their debug names (thank you, AlphaNovaLight). The pickers show the game's [b]item icons, creature pictures and names[/b] in your language, from Kiln's public asset API (Panel settings > Map art turns it off; nothing is fetched then). Restart, stop and deleting an account or a role are confirmed by [b]holding the button[/b] or pressing it twice instead of typing a word, and [b]Ctrl K[/b] jumps to any page or job. Needs Kiln 0.2.0-dev.31.35 or later.[/color][/size]
 
 [size=3][color=#D4D4D8][b]New in 0.2.0:[/b] set the panel up from inside the game: with Kiln 0.2.0-dev.31.33 or later on the server and on your game, a server admin opens [b]Kiln menu > Server > Kilnwarden[/b] for the address, hosted access and the owner account, with masked password fields sealed to your server. A fuller admin panel: [b]Spawners[/b] and [b]Raids[/b] (named places, persistent spawners, enemy groups sent at a zone now or on a schedule), [b]Teams & PvP[/b] (teams with leaders and [b]/team[/b] in chat, PvP off, everywhere or only in arenas, safe zones), [b]Bases[/b] (protected bases, locked chests, doors and other objects, chest labels), a player's [b]Powers[/b] (god mode, stamina, mana, no fall damage, a heal aura, all ending when the player leaves), item [b]Edits[/b] the server keeps, [b]Progression[/b] (level cap, skill points per level, skill unlocks at normal, half or no cost), [b]Server stats[/b] on the overview and a combat [b]Tally[/b]. Moderators see these pages read-only. And a new look, Hearth, on the whole panel. Thank you, AlphaNovaLight and Felup, for asking for these.[/color][/size]
 
@@ -64,7 +66,7 @@
 [line]
 [size=5][b][color=#FF6A1A]Installation[/color][/b][/size]
 [list=1]
-[*][size=3][color=#D4D4D8]Your server needs [url=https://www.nexusmods.com/enshrouded/mods/301][color=#F9C74F]Kiln[/color][/url] [b]0.2.0-dev.31.33 or later[/b] with its admin part (installed by default on a server).[/color][/size][/*]
+[*][size=3][color=#D4D4D8]Your server needs [url=https://www.nexusmods.com/enshrouded/mods/301][color=#F9C74F]Kiln[/color][/url] [b]0.2.0-dev.31.35 or later[/b] with its admin part (installed by default on a server).[/color][/size][/*]
 [*][size=3][color=#D4D4D8]Stop the server and unzip the file from the Files tab into its [b]kiln/mods/[/b] folder, so that [b]kiln/mods/kilnwarden/kiln.mod.json[/b] exists.[/color][/size][/*]
 [*][size=3][color=#D4D4D8]Start the server. [b]kiln/logs/kiln.log[/b] shows the panel's address ([b]https://127.0.0.1:15737/[/b] with the default ports: the query port + 100) and a one-time [b]setup link[/b].[/color][/size][/*]
 [*][size=3][color=#D4D4D8]On the server's machine, open the setup link and create your owner account. The first certificate is self-signed: check that the fingerprint your browser shows is the one in kiln.log.[/color][/size][/*]

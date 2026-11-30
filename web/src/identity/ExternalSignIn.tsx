@@ -105,15 +105,16 @@ export function LinkedSignInsCard() {
   };
   return (
     <Card title="Linked sign-ins" sub="Sign in with Steam or Discord instead of your password. Linking or unlinking asks you to confirm it is you.">
-      <div className="wa-form">
+      <div className="wa-link-rows">
         {ids.map((id) => {
           const l = linked.get(id);
           const title = PROVIDER_TITLES[id] ?? id;
           const active = data.providers.some((p) => p.id === id);
           return (
-            <div key={id} className="wa-row">
-              <span>{title}</span>
+            <div key={id} className="wa-link-row">
+              <span className="wa-link-name">{title}</span>
               {l ? <Pill tone={l.enabled ? "ok" : "idle"}>{l.enabled ? `linked (${l.subject})` : "linked, switched off"}</Pill> : <Pill tone="idle">not linked</Pill>}
+              <span className="k-spacer" />
               {l ? (
                 <Button kind="ghost" busy={busy === id} disabled={busy !== null} onClick={() => run(id, async () => {
                   await signedInIdentity.unlink(id);
@@ -127,8 +128,10 @@ export function LinkedSignInsCard() {
           );
         })}
       </div>
-      {error && <Banner tone="err" title={error} />}
-      {done && !error && <Banner tone="ok" title={done} />}
+      <div aria-live="polite" className="wa-stack">
+        {error && <Banner tone="err" title={error} />}
+        {done && !error && <Banner tone="ok" title={done} />}
+      </div>
     </Card>
   );
 }

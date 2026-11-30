@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+using System.Security.Cryptography;
 using System.Text.Json;
 using Kilnwarden.Hosting;
 using Kilnwarden.Storage;
@@ -22,13 +23,17 @@ public sealed class SettingsStore<T> : IDisposable where T : class, new()
     private T _current;
 
     public SettingsStore(DataStore data, string file, IWebAdminLog log, Func<T, IReadOnlyList<string>>? validate = null)
+        : this(data, file, log, validate, null) { }
+
+    internal SettingsStore(DataStore data, string file, IWebAdminLog log, Func<T, IReadOnlyList<string>>? validate,
+        Action<T>? configureInvalidFileDefaults)
     {
         _data = data;
         _file = file;
         _log = log;
         _validate = validate ?? (_ => []);
         _current = new T();
-        LoadInitial();
+        LoadInitial(configureInvalidFileDefaults);
     }
 
     public string FilePath => _data.PathOf(_file);
@@ -53,7 +58,14 @@ public sealed class SettingsStore<T> : IDisposable where T : class, new()
 
     /// <summary>Validates, writes atomically, then replaces <see cref="Current"/>. Throws ArgumentException with the
     /// problems when <paramref name="value"/> is invalid.</summary>
-    public void Save(T value)
+    public void Save(T value) => TrySave(value, null);
+
+    public static string RevisionOf(T value) =>
+        Convert.ToHexString(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(value, DataStore.Json)));
+
+    /// <summary>Refuses a stale draft without changing memory or disk. A null revision keeps the unconditional
+    /// save contract for callers that replace all settings.</summary>
+    public bool TrySave(T value, string? expectedRevision)
     {
         var copy = Clone(value);
         var problems = _validate(copy);
@@ -61,6 +73,7 @@ public sealed class SettingsStore<T> : IDisposable where T : class, new()
         T old;
         lock (_gate)
         {
+            if (expectedRevision is not null && (expectedRevision != RevisionOf(_current) || Stamp() != _seen)) return false;
             _data.WriteJson(_file, copy);
             _seen = Stamp();
             old = _current;
@@ -68,6 +81,7 @@ public sealed class SettingsStore<T> : IDisposable where T : class, new()
             Problems = [];
         }
         Raise(old, copy);
+        return true;
     }
 
     /// <summary>Reads the file now if it changed (the poll timer's body; tests call it directly). True when
@@ -96,7 +110,7 @@ public sealed class SettingsStore<T> : IDisposable where T : class, new()
         return true;
     }
 
-    private void LoadInitial()
+    private void LoadInitial(Action<T>? configureInvalidFileDefaults)
     {
         lock (_gate)
         {
@@ -117,6 +131,7 @@ public sealed class SettingsStore<T> : IDisposable where T : class, new()
             if (TryRead(out var read, out var problems)) _current = read!;
             else
             {
+                configureInvalidFileDefaults?.Invoke(_current);
                 Problems = problems;
                 _log.Error($"{_file}: unreadable, using the defaults until it is fixed: {string.Join("; ", problems)}");
             }

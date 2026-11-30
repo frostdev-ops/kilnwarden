@@ -5,7 +5,7 @@ your server from any browser, on a phone or a desktop. Players join with an unmo
 
 ## Quick start
 
-You need [Kiln](https://github.com/frostdev-ops/kiln) 0.2.0-dev.31.33 or later on the server.
+You need [Kiln](https://github.com/frostdev-ops/kiln) 0.2.0-dev.31.35 or later on the server.
 
 1. Stop the server.
 2. Unzip `kilnwarden-<version>.zip` into the server's `kiln/mods/` folder.
@@ -71,7 +71,7 @@ The screenshots use demo data: a test server with made-up players.
 
 ## Requirements
 
-- An Enshrouded **dedicated server** with **Kiln 0.2.0-dev.31.33 or later**, including Kiln's admin part (Kiln.Admin,
+- An Enshrouded **dedicated server** with **Kiln 0.2.0-dev.31.35 or later**, including Kiln's admin part (Kiln.Admin,
   installed by default on a server). An older Kiln refuses to load the mod.
 - Windows, or Linux with Wine or Proton. The panel works the same on both.
 - Players need nothing: Kilnwarden runs only on the server.
@@ -264,6 +264,16 @@ Kilnwarden keeps its data on your server. frostdev.io only takes part if you tur
 What frostdev.io sees and keeps for them is on the Kiln privacy page:
 **[frostdev.io/kiln/privacy](https://frostdev.io/kiln/privacy)**.
 
+**Item and creature pictures.** The admin pages show the game's item icons, creature pictures and names. A dedicated
+server has no game art, so by default admins' browsers load them from Kiln's public asset API, `assets.kiln.nexus`,
+which Cloudflare serves for frostdev. Cloudflare sees each browser's IP address and which pictures it asks for, as
+with any website. The API sets no cookies and keeps no log of who asked: it counts requests, and its rate limit counts
+them per address for a minute only. The panel sends no Referer, so a picture's request does not tell the API your
+panel's address; its JSON requests (whether creature pictures are published, and a page's names file when the page
+shows the game's names) carry your panel's origin, as every cross-origin fetch does. To turn it off:
+Panel settings > Map art > **Load item and creature pictures from frostdev's CDN** (`settings.json`
+`"gameArt": {"cdn": false}`). The pages then show plain tiles and type glyphs, and nothing is fetched.
+
 ## For mod authors: the extension API
 
 If your mod's admin features are commands, they already show up as forms on the Commands page: nothing to do.
@@ -282,10 +292,10 @@ Read [docs/extension-api.md](docs/extension-api.md) and see the sample in `sampl
 ## Building from source
 
 You need .NET 10, [Bun](https://bun.sh), Rust with `cargo-xwin` and LLVM (for the Windows TLS library), and the
-`sdk/` folder of the Kiln release that `global.json` names (0.2.0-dev.31.33).
+`sdk/` folder of the Kiln release that `global.json` names (0.2.0-dev.31.35).
 
 ```sh
-bash tools/link-sdk.sh /path/to/kiln-0.2.0-dev.31.33/sdk
+bash tools/link-sdk.sh /path/to/kiln-0.2.0-dev.31.35/sdk
 bash native/kwtls/build.sh all              # the TLS library: dist/kwtls-1.0.0.dll and a host build for the tests
 (cd web && bun install --frozen-lockfile && bun run build && bun run test)
 dotnet test tests/Offline -c Release
@@ -305,6 +315,8 @@ off in that build.
 Other checks:
 - Browser tests: `cd web && KILN_UI_WORKTREE=<a Kiln checkout> bunx playwright test` (a dev host and a mock Kiln.Admin,
   no game needed).
+- The look's goldens: `cd web && KILN_UI_WORKTREE=<a Kiln checkout> bun run goldens` compares the key screens with the
+  pictures in `web/e2e/goldens/` (`--update-snapshots` takes them again; `web/e2e/goldens.spec.ts` says what they need).
 - Fuzzing: `dotnet run -c Release --project tests/Fuzz -- <target|all> <seconds>`.
 
 How it's built: [DESIGN.md](DESIGN.md). What the mod sends to the relay and the sign-in broker:
@@ -320,7 +332,8 @@ listed in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt):
   and [Leaflet](https://leafletjs.com) (BSD-2);
 - [rustls](https://github.com/rustls/rustls) and its dependencies for TLS;
 - React, TanStack Query and Virtual, React Router, Zustand, Lucide icons and qrcode-generator;
-- the Alegreya Sans, Grenze Gotisch and Inconsolata fonts (SIL Open Font License).
+- the Instrument Sans and Inconsolata fonts (SIL Open Font License); the vendored admin pages' stylesheet in this
+  repository also holds the launcher's Alegreya Sans and Grenze Gotisch, which the built panel no longer ships.
 
 The map's terrain is the game's own art, so it isn't in the zip. Kiln's launcher makes it automatically, in its data
 folder's `admin-assets` (`%LOCALAPPDATA%\Kiln\admin-assets` on Windows, `~/.local/share/kiln/admin-assets` on Linux, or

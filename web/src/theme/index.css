@@ -1,0 +1,13 @@
+/* The panel's theme, in the order the cascade needs: the face, the tokens, the ground rules, the shared components,
+   the pickers, the frame, Kilnwarden's own pages, then what the vendored admin pages need of their own. It loads
+   after the admin pages' stylesheet (main.tsx imports that one first). */
+@import "./fonts.css";
+@import "./tokens.css";
+@import "./base.css";
+@import "./components.css";
+@import "./pick.css";
+@import "./shell.css";
+@import "./pages.css";
+@import "./pages-settings.css";
+@import "./pages-accounts.css";
+@import "./admin.css";
