@@ -31,22 +31,26 @@ internal sealed class RelayComponent : IWebAdminComponent
     private WebAdminBuilder _builder = null!;
     private CancellationTokenSource? _life;
     private Task? _run;
-    private string _state = "waiting";
-    private string? _lastError;
-    private string? _problem;
-    private string? _since;
     private RelayStatus? _status;
+    private sealed record LinkState(RelaySettings Settings, string State, string? Error, string? Problem, string Since);
+    private LinkState? _linkState;
+    /// <summary>kw-claim-flow: cuts the 4 s wait between attempts short (<see cref="HeldAsync"/>).</summary>
+    private readonly SemaphoreSlim _poke = new(0, 1);
+    private readonly Lock _waitLock = new();
+    private readonly List<(RelaySettings Settings, TaskCompletionSource<string> Done, CancellationToken Deadline)> _waiters = [];
+    private static readonly TimeSpan RetryDelay = TimeSpan.FromSeconds(4);
+    private static readonly TimeSpan FastRetryDelay = TimeSpan.FromSeconds(1);
 
-    private void SetState(string state, string? error = null, string? problem = null)
+    private void SetState(RelaySettings settings, string state, string? error = null, string? problem = null)
     {
-        var was = Volatile.Read(ref _state);
-        Volatile.Write(ref _state, state);
-        if (error is not null) Volatile.Write(ref _lastError, error);
-        Volatile.Write(ref _problem, state == "connected" ? null : problem ?? Volatile.Read(ref _problem));
-        Volatile.Write(ref _since, _builder.Environment.Time.GetUtcNow().ToString("O"));
-        if (state == "connected" && was != "connected") _status?.RaiseConnected();
-        else if (state != "connected" && was == "connected") _status?.RaiseDisconnected();
+        var was = Volatile.Read(ref _linkState);
+        Volatile.Write(ref _linkState, new(settings, state, error, problem, _builder.Environment.Time.GetUtcNow().ToString("O")));
+        if (state == "connected" && was?.State != "connected") _status?.RaiseConnected();
+        else if (state != "connected" && was?.State == "connected") _status?.RaiseDisconnected();
     }
+
+    private LinkState? StatusFor(RelaySettings settings) =>
+        Volatile.Read(ref _linkState) is { } state && ReferenceEquals(state.Settings, settings) ? state : null;
 
     public string Name => "relay";
 
@@ -59,10 +63,10 @@ internal sealed class RelayComponent : IWebAdminComponent
         builder.Services.Add(_status = new RelayStatus(() =>
         {
             var s = _settings.Current;
-            var state = !s.Enabled ? "off" : Volatile.Read(ref _state);
-            return new RelayStatus.Info(s.Enabled, s.Host, state, Volatile.Read(ref _lastError), state == "connected" ? null : Volatile.Read(ref _problem));
+            var state = StatusFor(s);
+            return new RelayStatus.Info(s.Enabled, s.Host, s.Enabled ? state?.State ?? "waiting" : "off", state?.Error, state?.Problem);
         }));
-        var claims = new RelayClaims(MakeClaimLink);
+        var claims = new RelayClaims(MakeClaimLink, HeldAsync);
         builder.Services.Add(claims);
         builder.Services.Add(new RelayMoves(() => Upcoming(), () => MovingHere));
         // POST /api/core/relay/move/undo (lane L1b): undo the move or release scheduled for this panel's name, with this
@@ -85,6 +89,7 @@ internal sealed class RelayComponent : IWebAdminComponent
         // POST /api/core/relay/claim: a claim link for relay.json's host (owner, recent proof: core.settings.edit is sensitive)
         new Modules.ModuleRegistration(builder.Modules, CoreComponent.ModuleId).MapPost("/relay/claim", Routing.RouteAccess.Requires(CoreComponent.SettingsEdit), ctx =>
         {
+            Setup.SetupComponent.RequireOwner(ctx);
             var link = claims.Make("settings");
             if (link.Error is { } error) throw new Http.HttpError(409, error);
             ctx.Services.TryGet<Security.IAuditSink>()?.Record(new Security.AuditEntry(DateTimeOffset.UtcNow, ctx.User?.Id ?? "", ctx.User?.Name ?? "",
@@ -99,12 +104,13 @@ internal sealed class RelayComponent : IWebAdminComponent
         new Modules.ModuleRegistration(builder.Modules, CoreComponent.ModuleId).MapGet("/relay", Routing.RouteAccess.Requires(CoreComponent.SettingsView), _ =>
         {
             var s = _settings.Current;
+            var state = StatusFor(s);
             var publicKey = builder.Data.ReadBytes("relay-public.pem") is { } pem ? System.Text.Encoding.ASCII.GetString(pem) : null;
             var waiting = new System.Text.Json.Nodes.JsonArray([.. WaitingFor(s).Select(w => (System.Text.Json.Nodes.JsonNode)w)]);
             return ValueTask.FromResult(Http.HttpResponse.Json(new System.Text.Json.Nodes.JsonObject
             {
-                ["enabled"] = s.Enabled, ["origin"] = s.Origin, ["host"] = s.Host, ["state"] = !s.Enabled ? "off" : Volatile.Read(ref _state),
-                ["lastError"] = Volatile.Read(ref _lastError), ["since"] = Volatile.Read(ref _since), ["waitingFor"] = waiting,
+                ["enabled"] = s.Enabled, ["origin"] = s.Origin, ["host"] = s.Host, ["state"] = s.Enabled ? state?.State ?? "waiting" : "off",
+                ["lastError"] = state?.Error, ["since"] = state?.Since, ["waitingFor"] = waiting,
                 ["publicKey"] = publicKey, ["fingerprint"] = publicKey is null ? null : PemFingerprint(publicKey),
                 ["namesPage"] = ClaimOrigin(s.Host) is { } claimPages ? claimPages + "/" : null,
                 ["scheduled"] = s.Enabled ? ScheduledJson(Upcoming()) : null,
@@ -232,6 +238,68 @@ internal sealed class RelayComponent : IWebAdminComponent
         lock (_keyLock) return _key ??= new RelayKey(_builder.Data);
     }
 
+    /// <summary>kw-claim-flow (<see cref="RelayClaims.HeldAsync"/>): the relay link tried at once for relay.json's host, and
+    /// what came of it. Only that host (the link never signs for another) while hosted access is on and the link may run;
+    /// otherwise <see cref="RelayClaims.Unknown"/> at once. The relay sees one more control attempt, as at a retry.</summary>
+    private async Task<string> HeldAsync(string host, TimeSpan wait, CancellationToken ct)
+    {
+        var s = _settings.Current;
+        if (!s.Enabled || !string.Equals(s.Host, host, StringComparison.Ordinal) || !CanRelay(s)) return RelayClaims.Unknown;
+        using var deadline = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        deadline.CancelAfter(wait);
+        var done = new TaskCompletionSource<string>(TaskCreationOptions.RunContinuationsAsynchronously);
+        lock (_waitLock)
+        {
+            if (StatusFor(s)?.State == "connected") return RelayClaims.Mine;
+            _waiters.Add((s, done, deadline.Token));
+        }
+        try
+        {
+            // poke every second: an attempt may not start at the first (the listener restarting for the new settings)
+            while (!done.Task.IsCompleted && !deadline.IsCancellationRequested && ReferenceEquals(s, _settings.Current))
+            {
+                Poke();
+                try { await done.Task.WaitAsync(FastRetryDelay, deadline.Token).ConfigureAwait(false); }
+                catch (TimeoutException) { }
+                catch (OperationCanceledException) when (!ct.IsCancellationRequested) { }
+            }
+            return ReferenceEquals(s, _settings.Current) && !deadline.IsCancellationRequested && done.Task.IsCompletedSuccessfully
+                ? done.Task.Result : RelayClaims.Unknown;
+        }
+        finally
+        {
+            lock (_waitLock) _waiters.RemoveAll(w => ReferenceEquals(w.Done, done));
+        }
+    }
+
+    private void Poke()
+    {
+        try { if (_poke.CurrentCount == 0) _poke.Release(); }
+        catch (SemaphoreFullException) { }
+    }
+
+    private void Report(RelaySettings settings, string outcome)
+    {
+        lock (_waitLock)
+            foreach (var w in _waiters)
+                if (ReferenceEquals(w.Settings, settings) && !w.Deadline.IsCancellationRequested) w.Done.TrySetResult(outcome);
+    }
+
+    private async Task WaitForRetryAsync(long attemptStarted, CancellationToken ct)
+    {
+        var ended = TimeProvider.System.GetTimestamp();
+        while (RetryDelay - TimeProvider.System.GetElapsedTime(ended) is { Ticks: > 0 } left &&
+               await _poke.WaitAsync(left, ct).ConfigureAwait(false))
+        {
+            if (FastRetryDelay - TimeProvider.System.GetElapsedTime(attemptStarted) is { Ticks: > 0 } delay)
+                await Task.Delay(delay, ct).ConfigureAwait(false);
+            var settings = _settings.Current;
+            lock (_waitLock)
+                if (_waiters.Any(w => ReferenceEquals(w.Settings, settings) && !w.Done.Task.IsCompleted && !w.Deadline.IsCancellationRequested))
+                    return;
+        }
+    }
+
     private RelayClaims.Link MakeClaimLink(string source)
     {
         var s = _settings.Current;
@@ -289,6 +357,7 @@ internal sealed class RelayComponent : IWebAdminComponent
         {
             while (!ct.IsCancellationRequested)
             {
+                var attemptStarted = TimeProvider.System.GetTimestamp();
                 var settings = _settings.Current;
                 if (settings.Enabled)
                 {
@@ -301,7 +370,7 @@ internal sealed class RelayComponent : IWebAdminComponent
                     catch (Exception e) when (key is null && e is ArgumentException or System.Security.Cryptography.CryptographicException)
                     {
                         // relay-key.pem is there but unusable (review S8): say what to do, and keep trying in case it is fixed
-                        SetState("error", "relay-key.pem cannot be read: delete relay-key.pem and relay-public.pem, then register the new public key", "key");
+                        SetState(settings, "error", "relay-key.pem cannot be read: delete relay-key.pem and relay-public.pem, then register the new public key", "key");
                         _builder.Log.Warn($"{Product.Name} relay for {settings.Host}: relay-key.pem cannot be read ({e.GetType().Name}). To make a new key, " +
                                           "delete relay-key.pem and relay-public.pem in the panel's data folder; the new public key then needs registering again.");
                     }
@@ -316,12 +385,21 @@ internal sealed class RelayComponent : IWebAdminComponent
                             : Volatile.Read(ref _scheduled) is { } due && due.At <= _builder.Environment.Time.GetUtcNow() ? due : null;
                         // in plain words, once per change (a retry every 4 s would fill kiln.log with the same line)
                         var why = RelayErrors.Explain(e, settings, past);
-                        var again = Volatile.Read(ref _lastError) == why && Volatile.Read(ref _state) == "error";
-                        SetState("error", why, RelayErrors.Kind(e, past));
+                        var again = StatusFor(settings) is { State: "error" } last && last.Error == why;
+                        var kind = RelayErrors.Kind(e, past);
+                        // the line first: whoever sees the state then finds it in kiln.log
                         if (!again) _builder.Log.Warn($"{Product.Name} relay for {settings.Host}: {why}; retrying every 4 s");
+                        SetState(settings, "error", why, kind);
+                        Report(settings, kind switch
+                        {
+                            "moving" => RelayClaims.Moving,
+                            "unclaimed" or "moved" => RelayClaims.Unclaimed,
+                            _ => RelayClaims.Unknown,
+                        });
                     }
                 }
-                await Task.Delay(TimeSpan.FromSeconds(4), ct).ConfigureAwait(false);
+                // the retry, or at once when HeldAsync asks (kw-claim-flow)
+                await WaitForRetryAsync(attemptStarted, ct).ConfigureAwait(false);
             }
         }
         catch (OperationCanceledException) when (ct.IsCancellationRequested) { }
@@ -345,9 +423,11 @@ internal sealed class RelayComponent : IWebAdminComponent
     {
         using var session = CancellationTokenSource.CreateLinkedTokenSource(ct);
         using var control = await ConnectAsync(http, key, settings, "control", "", session.Token).ConfigureAwait(false);
+        if (!ReferenceEquals(settings, _settings.Current) || !ReferenceEquals(listener, target.Listener()) || !CanRelay(settings)) return;
         Interlocked.Exchange(ref _movingHereUnix, 0);
         Volatile.Write(ref _done, null);
-        SetState("connected");
+        SetState(settings, "connected");
+        Report(settings, RelayClaims.Mine);
         _builder.Log.Info($"{Product.Name} relay connected for {settings.Host}");
         var watch = WatchAsync(settings, listener, target, session);
         var pipes = new Dictionary<string, Task>(StringComparer.Ordinal);
@@ -391,7 +471,7 @@ internal sealed class RelayComponent : IWebAdminComponent
         catch (OperationCanceledException) when (session.IsCancellationRequested) { }
         finally
         {
-            if (Volatile.Read(ref _state) == "connected") SetState("waiting");
+            SetState(settings, "waiting");
             await session.CancelAsync().ConfigureAwait(false);
             await watch.ConfigureAwait(false);
             await Task.WhenAll(pipes.Values).ConfigureAwait(false);

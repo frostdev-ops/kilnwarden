@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.2.2 (2026-11-30)
+
+Kilnwarden 0.2.2 needs Kiln 0.2.0-dev.31.35 or later on the server, as 0.2.1 did. Setting up hosted access again, or
+after a claim link ran out, no longer sends you round in circles. Thanks to JaceTheGrayOne, whose report showed every
+step of it: a chat link typed in too late, then a name that had to be released on another page, then a new claim link,
+then a wait.
+
+- **A name your server already holds is simply used.** After you set a hosted name (the in-game window, the setup
+  wizard, `kilnwarden setup hosted <name>`), the panel tries the relay at once instead of at its next retry. When the
+  name is already this server's (its own key: a name you set again, or used before), there is no claim link and no
+  Discord step: the window and the wizard say it is already yours and in use. A name that moves to this server after
+  its 24 hours is said so too. Only a name the relay does not know for this server gets a claim link, as before.
+- **"Use it".** The in-game window and the wizard's name page offer the name this server's relay link was up for once
+  (for example after you typed another one, or switched hosted access off) with one button, and no claim.
+- **An expired link says so, with a fresh one in one step.** The in-game window says when your claim link has expired
+  and, before the owner exists, has a **Make a fresh claim link** button right there (after, the owner's Make a new
+  claim link). `/kilnwarden setup` in the chat starts its answer with "Your last link expired" when it brings a fresh
+  one, and the setup page tells an expired link from a used one, with where a fresh one comes from (the chat, the
+  window, the console). The checklist's next step points to the window for a fresh claim link.
+- **The claim pages (frostdev.io, 2026-11-30).** Claiming your own name again with your server's key is never refused
+  (a waiting claim is held for another hour). An account that holds another name gives it up in the same step:
+  **Release <old> and claim <new>** right on the claim page, instead of "release it first" and a new link; a name
+  not yet connected is free at once, one in use keeps reaching its server for its 24 hours. A link the pages refused
+  keeps working for the rest of its 15 minutes and is offered again; an expired one says where a fresh one comes from;
+  your server's name under another Discord account is said plainly. Nothing changed in what a name held by another
+  server's key needs: a move still waits 24 hours, and that server can still undo it.
+- `kilnwarden claim` says when the name is already this server's (the link is still given, to manage it on the claim
+  pages), and the same name set again writes no setting (it used to restart a relay link that was up).
+
 ## 0.2.1 (2026-11-29)
 
 Kilnwarden 0.2.1 needs Kiln 0.2.0-dev.31.35 or later on the server (an older Kiln refuses to load this version; 0.2.0

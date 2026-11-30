@@ -360,6 +360,40 @@ public sealed class GameWindowTests
         Assert.Empty(Audit(c, "core.relay.claim_link").Where(e => e.GetProperty("ok").GetBoolean()));
         c.Time.Now += GameWindow.ClaimLife;
         Assert.DoesNotContain(c.W.Page(Alice).Rows, x => x.Id == "claim");
+        // kw-claim-flow: the page says it expired (the owner's Make a new claim link, with the password, is right above)
+        var expired = Assert.Single(c.W.Page(Alice).Rows.OfType<GwText>(), x => x.Id == "claim-expired");
+        Assert.Equal(("Your claim link for mine.kiln.nexus expired: links work for 15 minutes.", GwStyle.Warning), (expired.Text, expired.Style));
+        Assert.DoesNotContain(c.W.Page(Alice).Rows, x => x.Id == "fresh_claim");
+        Assert.DoesNotContain(c.W.Page(Bob).Rows, x => x.Id == "claim-expired");
+        c.Time.Now += TimeSpan.FromSeconds(11);
+        Assert.True((await Submit(c, Alice, "new_claim", null, null, new() { ["owner_password"] = Pw })).Ok);
+        Assert.DoesNotContain(c.W.Page(Alice).Rows, x => x.Id == "claim-expired");
+        Assert.Single(c.W.Page(Alice).Rows.OfType<GwLink>(), l => l.Id == "claim");
+    }
+
+    [Fact]
+    public async Task The_chat_answer_says_the_last_link_expired_when_it_brings_a_fresh_one()
+    {
+        var time = new Kilnwarden.Offline.Auth.ManualTime(DateTimeOffset.UtcNow);
+        await using var h = await AuthHarness.StartAsync(kap: false, time: time);
+        await Eventually.True(() => h.Host.Endpoints.Count > 0, 5000, "listening");
+        var caller = new GameCaller("Alice", Alice.SteamId);
+        var first = ConsoleCommands.GameSetup(h.Host, caller);
+        Assert.DoesNotContain("expired", first);
+        time.Advance(TimeSpan.FromMinutes(5));
+        Assert.DoesNotContain("expired", ConsoleCommands.GameSetup(h.Host, caller));   // the last one still works
+        time.Advance(ConsoleCommands.GameLinkLife + TimeSpan.FromSeconds(1));
+        var again = ConsoleCommands.GameSetup(h.Host, caller);
+        Assert.StartsWith("Your last link expired (links from the game work 15 minutes). Here is a fresh one:\n", again);
+        Assert.Contains("setup#token=", again);
+        Assert.DoesNotContain("expired", ConsoleCommands.GameSetup(h.Host, new GameCaller("Bob", Bob.SteamId)));   // Bob had none
+        // and the web page says an expired link expired (where a fresh one comes from is its text)
+        var token = System.Text.RegularExpressions.Regex.Match(first, @"setup#token=([A-Za-z0-9_-]{43})").Groups[1].Value;
+        using var b = h.NewClient();
+        using var res = await b.PostAsync("/api/auth/setup", new { token, name = "owner", password = AuthHarness.Password });
+        Assert.Equal(System.Net.HttpStatusCode.Unauthorized, res.StatusCode);
+        Assert.Contains("setup_link_expired", await res.Content.ReadAsStringAsync());
+        Assert.False(h.Auth.OwnerExists);
     }
 
     // ---- the chat command ---------------------------------------------------------------------------------------------
@@ -453,9 +487,121 @@ public sealed class GameWindowHostedTests
         Assert.False(w.Visible(Bob));
         Assert.False(w.Visible(Alice));
         Assert.DoesNotContain(w.Page(Bob).Rows, x => x is GwLink or GwButton or GwField);
-        Assert.False((await Hosted(Alice, "beta")).Ok);
+        Assert.False((await Hosted(Alice, "bravo")).Ok);
         Assert.Equal("alpha.kiln.nexus", h.Data.ReadJson<RelaySettings>("relay.json")!.Host);
         Assert.Equal(1, relay.Claims);
+    }
+
+    private sealed class Clock : TimeProvider
+    {
+        public DateTimeOffset Now = DateTimeOffset.UtcNow;
+        public override DateTimeOffset GetUtcNow() => Now;
+    }
+
+    /// <summary>kw-claim-flow (JaceTheGrayOne's report): after Set up hosted access the relay link is tried at once. A name
+    /// this server holds already is used with no claim link; one moving here is said so; only an unclaimed one gets a link.
+    /// The name this server held once is offered as "Use it"; an expired link says so with a button for a fresh one.</summary>
+    [Fact]
+    public async Task A_name_this_server_holds_is_used_without_a_claim_offered_as_use_it_and_an_expired_link_gets_a_fresh_one()
+    {
+        AcmeManager? m = null;
+        using var ca = new MockAcmeIssuer(() => m?.Responder?.Port ?? 0);
+        var relay = new FakeRelay();
+        var setup = new SetupComponent(new SetupOptions { Probe = new SelfProbe { Connect = (_, _, _) => throw new SocketException((int)SocketError.ConnectionRefused) }, ProbeEvery = TimeSpan.FromMilliseconds(200) });
+        await using var h = await LaneHost.StartAsync(() =>
+        [
+            new AcmeComponent(new AcmeOptions { Time = TimeProvider.System, Http = new HttpMessageInvoker(ca, disposeHandler: false), Polling = Fast, FirstCheck = TimeSpan.FromHours(1), Period = TimeSpan.FromHours(1) }),
+            relay, setup,
+        ], (h, s) =>
+        {
+            s.Tls.Mode = TlsMode.SelfSigned;
+            s.Tls.Engine = TlsEngine.SslStream;
+            h.Data.WriteJson("relay.json", new RelaySettings { Enabled = false, Origin = MockAcmeIssuer.Relay });
+            h.Data.WriteJson("acme.json", new AcmeSettings { Directory = MockAcmeIssuer.Directory, Dns01PropagationSeconds = 5 });
+        });
+        m = h.Host.Services.Get<AcmeManager>();
+        var clock = new Clock();
+        var w = new GameWindow(new GameWindowDeps
+        {
+            Auth = () => h.Auth,
+            Settings = () => h.Host.Settings.Current,
+            Setup = () => h.Host.Services.TryGet<SetupComponent>(),
+            Claims = () => h.Host.Services.TryGet<RelayClaims>(),
+            HostedWindow = () => h.Host.Services.TryGet<HostedSetupWindow>(),
+            HostedHost = () => h.Host.Services.TryGet<RelayStatus>()?.Describe() is { Enabled: true, Host.Length: > 0 } r ? r.Host : null,
+            Endpoints = () => h.Host.Endpoints,
+            Log = h.Log,
+            Time = clock,
+        });
+        Task<GwReply> Press(GameViewer v, string button, string? name = null)
+        {
+            clock.Now += TimeSpan.FromSeconds(11);   // the window's 10 s between actions
+            return w.SubmitAsync(new GwSubmit(v, button, r => r == "panel_name" ? name : null, _ => null, _ => null)).AsTask();
+        }
+
+        // the relay says this key holds the name: used as it is, no claim link
+        relay.Held = RelayClaims.Mine;
+        var r = await Press(Bob, "setup_hosted", "alpha");
+        Assert.True(r.Ok, r.Message);
+        Assert.Equal("Hosted access is set up for alpha.kiln.nexus: the relay confirmed this server already holds it. There is nothing to claim.", r.Message);
+        Assert.Equal((0, 1), (relay.Claims, relay.HeldAsks));
+        Assert.DoesNotContain(w.Page(Bob).Rows, x => x.Id == "claim");
+        Assert.True(h.Log.Has("alpha.kiln.nexus is already this server's name: no claim needed"), h.Log.ToString());
+        // moving here after its 24 hours: said so, no link
+        relay.Held = RelayClaims.Moving;
+        r = await Press(Bob, "setup_hosted", "bravo");
+        Assert.Contains("moves to this server once its 24 hours are up", r.Message);
+        Assert.Equal(0, relay.Claims);
+        // not this key's: the claim link, as before
+        relay.Held = RelayClaims.Unclaimed;
+        r = await Press(Bob, "setup_hosted", "gamma");
+        Assert.Equal("Hosted access is set up for gamma.kiln.nexus. Claim the name with the link below.", r.Message);
+        Assert.Equal(1, relay.Claims);
+        Assert.Single(w.Page(Bob).Rows.OfType<GwLink>(), l => l.Id == "claim");
+
+        // the link expires unused: the page says so, with a fresh one in one step (no owner yet: no proof needed)
+        clock.Now += GameWindow.ClaimLife;
+        var page = w.Page(Bob);
+        Assert.DoesNotContain(page.Rows, x => x.Id == "claim");
+        Assert.Contains(page.Rows, x => x is GwText { Id: "claim-expired", Style: GwStyle.Warning } t && t.Text.Contains("gamma.kiln.nexus"));
+        Assert.Contains(page.Rows, x => x is GwButton { Id: "fresh_claim", Sends.Count: 0 });
+        Assert.DoesNotContain(w.Page(Alice).Rows, x => x.Id == "claim-expired");   // Bob's alone
+        r = await Press(Bob, "fresh_claim");
+        Assert.True(r.Ok, r.Message);
+        Assert.Equal(2, relay.Claims);
+        Assert.Single(w.Page(Bob).Rows.OfType<GwLink>(), l => l.Id == "claim");
+        Assert.DoesNotContain(w.Page(Bob).Rows, x => x.Id == "claim-expired");
+
+        // the claim went through: the link came up for gamma (setup.json remembers it); then another name is typed. The
+        // name this server holds is offered as "Use it", which needs no claim even when the relay gives no answer
+        relay.Set("connected");
+        await Eventually.True(() => setup.Progress.ClaimedHost == "gamma.kiln.nexus", 5000, "setup.json's claimed host");
+        relay.Set("error", "unclaimed");
+        r = await Press(Bob, "setup_hosted", "delta");
+        Assert.Equal(3, relay.Claims);
+        var use = Assert.Single(w.Page(Bob).Rows.OfType<GwButton>(), b => b.Id == "use_hosted");
+        Assert.Equal(("Use gamma.kiln.nexus (previously used)", 0), (use.Label, use.Sends.Count));
+        relay.Held = RelayClaims.Unknown;
+        r = await Press(Bob, "use_hosted");
+        Assert.True(r.Ok, r.Message);
+        Assert.Contains("This server used the name before", r.Message);
+        Assert.Equal("gamma.kiln.nexus", h.Data.ReadJson<RelaySettings>("relay.json")!.Host);
+        Assert.Equal(3, relay.Claims);
+        Assert.DoesNotContain(w.Page(Bob).Rows, x => x.Id is "use_hosted" or "claim");
+
+        // An owner can be created while the setup request is waiting for the relay.
+        var checkedName = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var outcome = new TaskCompletionSource<string>(TaskCreationOptions.RunContinuationsAsynchronously);
+        relay.HoldCheck = _ => { checkedName.TrySetResult(); return outcome.Task; };
+        var pending = Press(Alice, "setup_hosted", "echo");
+        try
+        {
+            await checkedName.Task.WaitAsync(TimeSpan.FromSeconds(5));
+            await h.AccountAsync("boss", BuiltinRoles.Owner);
+        }
+        finally { outcome.TrySetResult(RelayClaims.Unclaimed); }
+        Assert.False((await pending).Ok);
+        Assert.Equal(3, relay.Claims);
     }
 }
 

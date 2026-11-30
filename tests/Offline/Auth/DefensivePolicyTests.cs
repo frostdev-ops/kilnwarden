@@ -489,6 +489,37 @@ public class DefensivePolicyTests
         Assert.Throws<HttpError>(() => HttpParser.TryParseHead(bytes, new HttpLimits(bytes.Length - 1, 10, 100), out _, out _));
     }
 
+    [Fact]
+    public async Task A_setup_link_that_expires_while_processing_keeps_its_expired_status()
+    {
+        var clock = new SetupExpiryClock(DateTimeOffset.UtcNow);
+        using var f = new Fixture(createOwner: false, authClock: clock);
+        var token = f.Auth.NewSetupToken(TimeSpan.FromMinutes(15));
+        clock.AdvanceAfterNextRead = true;
+        var client = new ClientInfo(IPAddress.Loopback, "");
+        var ct = TestContext.Current.CancellationToken;
+        var reply = await f.Auth.SetupOwnerAsync(token, "new-owner", "A new owner password", client, ct);
+        Assert.Equal("setup_link_expired", Assert.IsType<SignInResult.Refused>(reply).Code);
+        reply = await f.Auth.SetupOwnerAsync(token, "new-owner", "A new owner password", client, ct);
+        Assert.Equal("setup_link_expired", Assert.IsType<SignInResult.Refused>(reply).Code);
+    }
+
+    private sealed class SetupExpiryClock(DateTimeOffset now) : TimeProvider
+    {
+        public bool AdvanceAfterNextRead;
+
+        public override DateTimeOffset GetUtcNow()
+        {
+            var current = now;
+            if (AdvanceAfterNextRead)
+            {
+                AdvanceAfterNextRead = false;
+                now += TimeSpan.FromMinutes(15);
+            }
+            return current;
+        }
+    }
+
     private sealed class Fixture : IDisposable
     {
         public readonly TempDir Temp = new();
@@ -502,7 +533,7 @@ public class DefensivePolicyTests
         private readonly PasswordHasher _hasher;
         private readonly AuditLog _audit;
         private readonly RequestPipeline _pipeline;
-        public Fixture()
+        public Fixture(bool createOwner = true, TimeProvider? authClock = null)
         {
             var data = new DataStore(Temp.Path);
             var log = new TestLog();
@@ -511,8 +542,8 @@ public class DefensivePolicyTests
             Sessions = new SessionStore(data, () => Settings, log, Time);
             _hasher = new PasswordHasher(1000, 1, null, null, allowWeak: true);
             _audit = new AuditLog(data, log);
-            Auth = new AuthService(accounts, roles, Sessions, _hasher, new SignInLimiter(() => Settings.SignIn, Time), () => Settings, _audit, Registry, log, time: Time);
-            Account = accounts.Add(new Account { Name = "owner1", PasswordHash = _hasher.HashAsync("fixture password", default).GetAwaiter().GetResult(), Roles = ["owner"] });
+            Auth = new AuthService(accounts, roles, Sessions, _hasher, new SignInLimiter(() => Settings.SignIn, Time), () => Settings, _audit, Registry, log, time: authClock ?? Time);
+            Account = accounts.Add(new Account { Name = "owner1", PasswordHash = _hasher.HashAsync("fixture password", default).GetAwaiter().GetResult(), Roles = [createOwner ? "owner" : "viewer"] });
             AuthRoutes.Map(Registry.Register(new ModuleSpec { Id = "auth", Title = "Auth" }, "test"), Auth);
             UserRoutes.Map(Registry.Register(new ModuleSpec { Id = "users", Title = "Users", Permissions = [new PermissionSpec("users.view", "View"), new PermissionSpec("users.manage", "Manage") { Sensitive = true }, new PermissionSpec("users.roles", "Roles") { Sensitive = true }] }, "test"), Auth);
             foreach (var m in KapPolicy.Modules)

@@ -42,14 +42,17 @@ public static class ConsoleCommands
     /// this computer (an hour; the one in kiln.log keeps working), or during the hosted setup its checklist and, once
     /// the name is secure, the link to create the owner there. <c>kilnwarden setup hosted &lt;name&gt;</c>: hosted access
     /// for that name, with the claim link.</summary>
-    public static string Setup(WebAdminHost? host, string what = "", string name = "")
+    public static string Setup(WebAdminHost? host, string what = "", string name = "") =>
+        SetupAsync(host, what, name).GetAwaiter().GetResult();
+
+    public static async Task<string> SetupAsync(WebAdminHost? host, string what, string name)
     {
         try
         {
             return what.Trim().ToLowerInvariant() switch
             {
                 "" => SetupText(host),
-                "hosted" => host?.Services.TryGet<SetupComponent>() is { } setup ? setup.ConsoleHosted(name) : NotRunning,
+                "hosted" => host?.Services.TryGet<SetupComponent>() is { } setup ? await setup.ConsoleHostedAsync(name).ConfigureAwait(false) : NotRunning,
                 _ => SetupTexts.SetupUsage,
             };
         }
@@ -67,8 +70,9 @@ public static class ConsoleCommands
                 ? $"Your owner account exists. Finish the setup in the panel: {Addresses(host)}"
                 : $"Set up. Sign in at {Addresses(host)}. Lost the owner's password? The Kiln Launcher's Open web panel signs you in as the owner (a server on your PC or over SSH).";
         if (host.Endpoints.Count == 0) return $"{Product.Name} is not listening yet; try again in a few seconds.";
-        if (setup?.ConsoleHostedProgress(h => first.NewHostedLink(h) ?? "") is { } hosted) return hosted;
-        return first.NewBlock() is { } block ? string.Join("\n", block) : $"{Product.Name} cannot make a setup link now (see kiln.log).";
+        if (setup?.ConsoleHostedProgress(h => first.NewHostedLink(h)) is { } hosted) return hosted;
+        if (first.NewBlock() is { } block) return string.Join("\n", block);
+        return first.OwnerExists ? SetupText(host) : $"{Product.Name} cannot make a setup link now (see kiln.log).";
     }
 
     /// <summary><c>/kilnwarden setup</c> typed in the game by <paramref name="caller"/>, whom Kiln has checked for the
@@ -106,8 +110,18 @@ public static class ConsoleCommands
             return SetupTexts.GameWait(wait);
         }
         var setup = host.Services.TryGet<SetupComponent>();
-        if (setup?.ConsoleHostedProgress(h => first.NewHostedLink(h, caller) ?? "", game: true) is { } hosted) return hosted;
-        return first.NewGameBlock(caller) is { } block ? string.Join("\n", block) : $"{Product.Name} cannot make a setup link now (see kiln.log).";
+        // kw-claim-flow (JaceTheGrayOne): a link typed in too late; this answer says so when it carries a fresh one
+        var expired = first.LastGameLinkExpired(caller);
+        string? fresh = null;
+        if (setup?.ConsoleHostedProgress(h => fresh = first.NewHostedLink(h, caller), game: true) is { } hosted)
+            return fresh is not null && expired ? SetupTexts.GameLinkExpired + "\n" + hosted : hosted;
+        if (first.NewGameBlock(caller) is not { } block)
+        {
+            if (!first.OwnerExists) return $"{Product.Name} cannot make a setup link now (see kiln.log).";
+            first.AuditGame(caller, "owner_exists");
+            return SetupTexts.GameOwnerExists(PublicAddress(host));
+        }
+        return expired ? SetupTexts.GameLinkExpired + "\n" + string.Join("\n", block) : string.Join("\n", block);
     }
 
     /// <summary>The panel's hosted address (relay.json's host while hosted access is on), or null.</summary>
@@ -130,8 +144,14 @@ public static class ConsoleCommands
         if (link.Error is { } error) return $"No claim link: {error} (kilnwarden setup hosted <name> sets the name).";
         host.Services.TryGet<Security.IAuditSink>()?.Record(new Security.AuditEntry(DateTimeOffset.UtcNow, "", "console", "core.relay.claim_link",
             new System.Text.Json.Nodes.JsonObject { ["host"] = link.Host, ["fingerprint"] = link.Fingerprint, ["source"] = "console" }, true, null, 0, null));
-        var s = new StringBuilder($"Claim {link.Host} for this server: open this link yourself and sign in with the Discord account that should own " +
-                                  $"the name (a member of the Kiln Discord; one name per account). It works once, for 15 minutes: {link.Url}");
+        var s = new StringBuilder();
+        // kw-claim-flow: a name this server holds already needs no claim; the link is still given (to tie the name to a
+        // Discord account, or manage it on the claim pages)
+        if (host.Services.TryGet<SetupComponent>()?.HeldNow(link.Host) == true)
+            s.Append($"{link.Host} is already this server's name: no claim is needed. A link anyway, to manage it on the claim pages: ");
+        s.Append($"Claim {link.Host} for this server: open this link yourself and sign in with the Discord account that should own " +
+                 $"the name (a member of the Kiln Discord; one name per account; a name you hold for another server is given up in the same step). " +
+                 $"It works once, for 15 minutes: {link.Url}");
         s.Append($" -- This server's relay key: SHA-256 {link.Fingerprint}.");
         foreach (var w in link.Warnings) s.Append($" -- Note: {w}.");
         return s.ToString();

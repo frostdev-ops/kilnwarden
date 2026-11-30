@@ -27,6 +27,10 @@ internal sealed class FakeRelay : IWebAdminComponent
     public SettingsStore<RelaySettings> Settings = null!;
     public RelayStatus Status = null!;
     public int Claims;
+    /// <summary>kw-claim-flow: what the relay says of the name this server tries (RelayClaims.HeldAsync), and how often it was asked.</summary>
+    public string Held = RelayClaims.Unknown;
+    public int HeldAsks;
+    public Func<string, Task<string>>? HoldCheck;
 
     public string Name => "fake-relay";
 
@@ -40,6 +44,10 @@ internal sealed class FakeRelay : IWebAdminComponent
             Claims++;
             var host = Settings.Current.Host;
             return new RelayClaims.Link($"https://claim.{PanelNames.ZoneOf(host)}/claim?v=1&host={host}&key=K&time=1&nonce=N&sig=S", host, "ab12", DateTimeOffset.UtcNow.AddMinutes(15), [], null);
+        }, (host, _, _) =>
+        {
+            HeldAsks++;
+            return HoldCheck?.Invoke(host) ?? Task.FromResult(host == Settings.Current.Host && Settings.Current.Enabled ? Held : RelayClaims.Unknown);
         }));
     }
 
@@ -171,6 +179,16 @@ public sealed class SetupTests
         Assert.Equal(HttpStatusCode.Forbidden, (await val.GetAsync("/api/setup/state")).StatusCode);
         Assert.Equal(HttpStatusCode.Forbidden, (await val.PostAsync("/api/setup/hosted", new { name = "alpha" })).StatusCode);
 
+        h.Auth.Roles.Put(new RoleDef { Id = "editor", Name = "Settings editor", Grants = [CoreComponent.SettingsEdit] });
+        await h.AccountAsync("editor", "editor");
+        using var editor = h.NewBrowser();
+        await editor.SignInAsync("editor");
+        await editor.ReauthAsync();
+        Assert.Equal(HttpStatusCode.Forbidden, (await editor.PostAsync("/api/setup/hosted", new { name = "alpha" })).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await editor.PostAsync("/api/setup/hosted/claim", new { })).StatusCode);
+        Assert.Equal(0, rig.Relay.HeldAsks);
+        Assert.Equal(0, rig.Relay.Claims);
+
         using var boss = h.NewBrowser();
         await boss.SignInAsync("boss");
         var st = await Json(await boss.GetAsync("/api/setup/state"));
@@ -210,6 +228,119 @@ public sealed class SetupTests
         Assert.False(server.RemoteSetup);
         Assert.Equal("hosted", rig.Setup.Progress.Route);
         await Eventually.True(() => h.Log.Has("setup.hosted") || true, 100);
+    }
+
+    /// <summary>kw-claim-flow: the wizard's hosted name tries the relay link first. This server's own name comes back as
+    /// alreadyClaimed (no claim link: "Use it"), one moving here as movingHere, an unclaimed one with its link as before;
+    /// the state names the host the link was up for once; the console says so too, and the same name again writes no
+    /// setting (which would restart a link that is up).</summary>
+    [Fact]
+    public async Task A_name_this_server_holds_needs_no_claim_link_in_the_wizard_or_the_console()
+    {
+        await using var rig = await StartAsync();
+        var h = rig.H;
+        await h.AccountAsync("boss", BuiltinRoles.Owner);
+        using var boss = h.NewBrowser();
+        await boss.SignInAsync("boss");
+        await boss.ReauthAsync();
+        // the listener restarts for tls.mode acme after the first name: the next requests may find it closed a moment
+        async Task<JsonNode> Hosted(string name)
+        {
+            for (var i = 0; ; i++)
+            {
+                try { return await Json(await boss.PostAsync("/api/setup/hosted", new { name })); }
+                catch (HttpRequestException) when (i < 20) { await Task.Delay(100); }
+            }
+        }
+        rig.Relay.Held = RelayClaims.Mine;
+        var r = await Hosted("alpha");
+        Assert.Equal(("alpha.kiln.nexus", true), (r["host"]!.GetValue<string>(), r["alreadyClaimed"]!.GetValue<bool>()));
+        Assert.Null(r["claimUrl"]);
+        Assert.Equal((0, 1), (rig.Relay.Claims, rig.Relay.HeldAsks));
+        rig.Relay.Held = RelayClaims.Moving;
+        r = await Hosted("bravo");
+        Assert.True(r["movingHere"]!.GetValue<bool>());
+        Assert.Equal(0, rig.Relay.Claims);
+        rig.Relay.Held = RelayClaims.Unclaimed;
+        r = await Hosted("gamma");
+        Assert.StartsWith("https://claim.kiln.nexus/claim?v=1&host=gamma.kiln.nexus&", r["claimUrl"]!.GetValue<string>());
+        Assert.Equal(1, rig.Relay.Claims);
+
+        // The name page remembers gamma. A disconnected relay cannot confirm it now.
+        rig.Relay.Set("connected");
+        await Eventually.True(() => rig.Setup.Progress.ClaimedHost == "gamma.kiln.nexus", 5000, "setup.json");
+        async Task<JsonNode> State()
+        {
+            for (var i = 0; ; i++)
+            {
+                try { return await Json(await boss.GetAsync("/api/setup/state")); }
+                catch (HttpRequestException) when (i < 20) { await Task.Delay(100); } // the listener restarts for tls.mode acme
+            }
+        }
+        Assert.Equal("gamma.kiln.nexus", (await State())["claimedHost"]!.GetValue<string>());
+        rig.Relay.Set("error", "dns");
+        rig.Relay.Held = RelayClaims.Unknown;
+        var stamp = File.GetLastWriteTimeUtc(Path.Combine(h.DataDir, "relay.json"));
+        r = await Hosted("gamma");
+        Assert.True(r["previouslyClaimed"]!.GetValue<bool>());
+        Assert.Null(r["alreadyClaimed"]);
+        Assert.Equal(stamp, File.GetLastWriteTimeUtc(Path.Combine(h.DataDir, "relay.json")));   // the same name: nothing written
+        Assert.Equal(1, rig.Relay.Claims);
+
+        // the console: no claim link for the name the link is up for
+        rig.Relay.Set("connected");
+        var answer = ConsoleCommands.Setup(h.Host, "hosted", "gamma");
+        Assert.Contains("1. The name is already this server's: nothing to claim, it is used as it is.", answer);
+        Assert.DoesNotContain("claim?v=1", answer);
+        Assert.StartsWith("gamma.kiln.nexus is already this server's name: no claim is needed. A link anyway", ConsoleCommands.Claim(h.Host));
+        rig.Relay.Held = RelayClaims.Mine;
+        var before = rig.Relay.HeldAsks;
+        var newToSetup = ConsoleCommands.Setup(h.Host, "hosted", "fresh");
+        Assert.Equal(before + 1, rig.Relay.HeldAsks);
+        Assert.Contains("The name is already this server's", newToSetup);
+        Assert.DoesNotContain("claim?v=1", newToSetup);
+        // another name: the link, with the note for a name that turns out to be this server's
+        rig.Relay.Held = RelayClaims.Unclaimed;
+        rig.Relay.Set("error", "unclaimed");
+        answer = ConsoleCommands.Setup(h.Host, "hosted", "delta");
+        Assert.Contains("claim?v=1&host=delta.kiln.nexus", answer);
+        Assert.Contains("Already this server's name (its key)? Then no claim is needed", answer);
+    }
+
+    [Fact]
+    public async Task A_superseded_hosted_request_does_not_mint_a_claim_for_the_new_name()
+    {
+        await using var rig = await StartAsync();
+        await rig.H.AccountAsync("boss", BuiltinRoles.Owner);
+        using var boss = rig.H.NewBrowser();
+        await boss.SignInAsync("boss");
+        await boss.ReauthAsync();
+        rig.Setup.ConfigureHosted("alpha");
+        var entered = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var outcome = new TaskCompletionSource<string>(TaskCreationOptions.RunContinuationsAsynchronously);
+        rig.Relay.HoldCheck = _ =>
+        {
+            entered.SetResult();
+            return outcome.Task;
+        };
+        async Task<HttpResponseMessage> Submit()
+        {
+            for (var i = 0; ; i++)
+            {
+                try { return await boss.PostAsync("/api/setup/hosted", new { name = "alpha" }); }
+                catch (HttpRequestException) when (i < 20) { await Task.Delay(100); }
+            }
+        }
+        var pending = Submit();
+        try
+        {
+            await entered.Task.WaitAsync(TimeSpan.FromSeconds(5));
+            rig.Setup.ConfigureHosted("bravo");
+        }
+        finally { outcome.TrySetResult(RelayClaims.Unclaimed); }
+        using var response = await pending;
+        Assert.Equal(HttpStatusCode.Conflict, response.StatusCode);
+        Assert.Equal(0, rig.Relay.Claims);
     }
 
     [Fact]

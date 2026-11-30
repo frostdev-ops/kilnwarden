@@ -23,16 +23,21 @@ public static class SetupTexts
             : "  No browser on this computer (a rented server)? In the server console, type: kilnwarden setup hosted <a name for your panel>",
     ];
 
-    public static string HostedStarted(string host, string? claimUrl, bool ownerExists)
+    public static string HostedStarted(string host, string? claimUrl, bool ownerExists, string? held = null)
     {
         var s = new StringBuilder();
         s.Append($"Hosted access: your panel's address will be https://{host}/").Append('\n');
         if (claimUrl is not null)
-            s.Append($"1. Claim the name with Discord (open it yourself; it works once, for 15 minutes): {claimUrl}").Append('\n');
-        else s.Append("1. The name is already claimed for this server.").Append('\n');
+            s.Append($"1. Claim the name with Discord (open it yourself; it works once, for 15 minutes): {claimUrl}").Append('\n')
+             .Append("   Already this server's name (its key)? Then no claim is needed: it connects by itself within seconds, and kilnwarden status shows it claimed.")
+             .Append('\n');
+        else if (held == Relay.RelayClaims.Moving) s.Append("1. The name is moving to this server after the 24-hour wait. The server will connect automatically.").Append('\n');
+        else if (held == Relay.RelayClaims.PreviouslyClaimed)
+            s.Append("1. This server used the name before. The relay has yet to confirm it. Check kilnwarden status for the next step.").Append('\n');
+        else s.Append("1. The name is already this server's: nothing to claim, it is used as it is.").Append('\n');
         s.Append(ownerExists
-            ? $"2. About 2 minutes after the claim, open https://{host}/ and sign in."
-            : "2. About 2 minutes after the claim, type kilnwarden setup again: it gives you the link to create your account.").Append('\n');
+            ? $"2. Once kilnwarden status shows the address is ready, open https://{host}/ and sign in."
+            : "2. Once the address is ready, type kilnwarden setup again for the link to create your account.").Append('\n');
         s.Append(Terms);
         return s.ToString();
     }
@@ -78,6 +83,10 @@ public static class SetupTexts
         $"{Product.Name} is set up: it has an owner account, so it makes no more setup links. For an account of your own, ask the owner " +
         "to add you in the panel (Users and roles > New account), or to switch on Discord sign-in for helpers." +
         (address is null ? "" : $" The panel: {address}");
+
+    /// <summary>kw-claim-flow: the first line of the game's answer when the player's last link expired before they used it.</summary>
+    public static readonly string GameLinkExpired =
+        $"Your last link expired (links from the game work {(int)Hosting.ConsoleCommands.GameLinkLife.TotalMinutes} minutes). Here is a fresh one:";
 
     /// <summary>The game's <c>/kilnwarden setup</c> asked again too soon.</summary>
     public static string GameWait(TimeSpan wait) =>
@@ -145,8 +154,8 @@ public static class SetupTexts
             return first.Id switch
             {
                 "claimed" when first.Note == "claim" =>
-                    $"open the claim link and sign in with Discord. No link, or it expired? Run kilnwarden setup hosted {PanelNames.LabelOf(host)} in the server console " +
-                    "(or upload it as kiln/control/console/setup.txt).",
+                    "open the claim link and sign in with Discord. No link, or it expired? Open Kiln menu > Server > Kilnwarden in the game for a fresh one in " +
+                    $"one step, or run kilnwarden setup hosted {PanelNames.LabelOf(host)} in the server console (or upload it as kiln/control/console/setup.txt).",
                 "claimed" when first.Note == "moving" => "wait: the name switches to this server by itself.",
                 "secure" or "ready" => "wait about a minute, then type /kilnwarden setup again.",
                 _ => "wait a few seconds, then type /kilnwarden setup again.",

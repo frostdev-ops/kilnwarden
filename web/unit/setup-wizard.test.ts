@@ -4,13 +4,35 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { createApi } from "../src/api/http";
 import {
   RESERVED, allDone, checkLabel, discordProblem, doneRows, firstProblem, nameProblem, nextPage, normalizeName, pagesOf, position, prevPage,
-  reasonText, resumeAt, suggestName, type SetupStep, type StepId,
+  reasonText, resumeAt, setupApi, suggestName, type SetupStep, type StepId,
 } from "../src/setup/wizard";
 
 const step = (id: string, state: SetupStep["state"], note: string | null = null, problem: SetupStep["problem"] = null): SetupStep => ({ id, state, note, problem });
 const TAIL: StepId[] = ["discord", "helpers", "mods", "dashboard", "done"];
+
+test("an interrupted hosted check resumes only for the name already saved", async () => {
+  const name = "alpha";
+  const host = "alpha.kiln.nexus";
+  for (const configured of [host, "bravo.kiln.nexus"]) {
+    const writes: unknown[] = [];
+    const api = setupApi(createApi(async (path, init) => {
+      if (path === "/api/setup/state") return Response.json({ hosted: { host: configured } });
+      writes.push(JSON.parse(String(init.body)));
+      if (writes.length === 1) throw new TypeError("The listener restarted");
+      return Response.json({ host, alreadyClaimed: true });
+    }));
+    if (configured === host) {
+      expect(await api.hosted(name, host)).toEqual({ host, alreadyClaimed: true });
+      expect(writes).toEqual([{ name }, { name, expectedHost: host }]);
+    } else {
+      await expect(api.hosted(name, host)).rejects.toThrow("The panel did not answer");
+      expect(writes).toEqual([{ name }]);
+    }
+  }
+});
 
 describe("the pages of each route", () => {
   test("hosted, launcher and own address: Discord (you, then helpers), mods and the dashboard before the end", () => {
@@ -154,7 +176,7 @@ describe("the checklist in plain words", () => {
     expect(checkLabel(step("ready", "working"))).toBe("Checking…");
     expect(checkLabel(step("ready", "done"))).toBe("Ready");
     expect(checkLabel(step("connected", "failed"))).toBe("Can't connect");
-    expect(checkLabel(step("claimed", "waiting"))).toBe("Claimed");
+    expect(checkLabel(step("claimed", "waiting"))).toBe("Checking the claim…");
   });
   test("no technical words on the main path", () => {
     const words = ["connected", "claimed", "secure", "ready", "found", "reachable"].flatMap((id) =>

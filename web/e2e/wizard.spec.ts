@@ -127,7 +127,7 @@ test('before the account: no link, a used link, the welcome and the account', as
   await page.getByLabel('Password', { exact: true }).fill(password);
   await page.getByLabel('Password again', { exact: true }).fill(password);
   await page.getByRole('button', { name: 'Next' }).click();
-  await expect(page.getByText('This setup link was used or is too old.')).toBeVisible();
+  await expect(page.getByText('This setup link was used already, or is not complete.')).toBeVisible();
   await shot(page, 'desktop-02c-owner-link-used');
 
   await page.goto('about:blank');
@@ -155,6 +155,8 @@ test('before the account: no link, a used link, the welcome and the account', as
 
 test('hosted access: the choice, the name, the claim with Discord, the checklist, Discord sign-in, done', async ({ browser }) => {
   const { ctx, page } = await newPage(browser, DESKTOP, true);
+  // kw-claim-flow: as if this server's relay link was up once for another name (the name page offers it as "Use it")
+  await stubState(page, (s) => ({ ...s, claimedHost: 'oldkeep.kiln.nexus' }));
   await page.goto('/setup');
   await expect(page.getByRole('heading', { name: 'How will you open your panel?' })).toBeVisible();
   const anywhere = page.getByRole('radio', { name: /From anywhere/ });
@@ -165,6 +167,10 @@ test('hosted access: the choice, the name, the claim with Discord, the checklist
 
   // the name, checked as it is typed
   await expect(page.getByRole('heading', { name: 'Pick a name for your panel' })).toBeVisible();
+  await expect(page.locator('.wa-known')).toContainText('This server previously used oldkeep.kiln.nexus.');
+  await expect(page.getByRole('button', { name: 'Use oldkeep.kiln.nexus' })).toBeVisible();
+  await shot(page, 'desktop-04c-name-known');
+  await page.unroute('**/api/setup/state');
   const name = page.getByLabel('Name', { exact: true });
   await name.fill('ab');
   await name.blur();
@@ -212,6 +218,33 @@ test('hosted access: the choice, the name, the claim with Discord, the checklist
   // a reload (or a restart) comes back to the same page
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Claim it with Discord' })).toBeVisible();
+
+  // kw-claim-flow: the name is this server's already (the relay link came up for its key): no claim page, "Use it"
+  await page.route('**/api/setup/hosted', (r) => r.fulfill({ json: { host: 'embervale.kiln.nexus', alreadyClaimed: true } }));
+  const blank = page.waitForEvent('popup');
+  await page.getByRole('button', { name: 'Claim with Discord' }).click();
+  const blankTab = await blank;
+  await expect.poll(() => blankTab.isClosed()).toBe(true);
+  await expect(page.getByRole('heading', { name: 'Already yours' })).toBeVisible();
+  await expect(page.getByText("is already this server's name. There is nothing to claim.")).toBeVisible();
+  await shot(page, 'desktop-06b-claim-already-yours');
+  await page.unroute('**/api/setup/hosted');
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Claim it with Discord' })).toBeVisible();
+
+  // An expired link has a direct renewal action, and a failed renewal stays visible on the claim page.
+  await page.evaluate(() => { window.open = () => null; });
+  await page.route('**/api/setup/hosted', (r) => r.fulfill({ json: {
+    host: 'embervale.kiln.nexus', claimUrl: 'https://claim.kiln.nexus/claim', expires: '2020-01-01T00:00:00Z',
+  } }));
+  await page.getByRole('button', { name: 'Claim with Discord' }).click();
+  await expect(page.getByText('Your claim link expired.')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Open the claim page' })).toBeHidden();
+  await page.unroute('**/api/setup/hosted');
+  await page.route('**/api/setup/hosted', (r) => r.fulfill({ status: 503, json: { error: { message: 'The claim service did not answer.' } } }));
+  await page.getByRole('button', { name: 'Make a fresh claim link' }).click();
+  await expect(page.getByText('The claim service did not answer.')).toBeVisible();
+  await page.unroute('**/api/setup/hosted');
 
   // the claim noticed: the page moves on by itself
   await stubState(page, (s) => hosted(s, steps(['connected', 'done'], ['claimed', 'done'], ['secure', 'working'], ['ready', 'waiting'])));

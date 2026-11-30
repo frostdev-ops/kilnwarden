@@ -19,7 +19,7 @@ import { Details, Frame, PagesContext, say } from "./Frame";
 import { ModsStep } from "./ModsStep";
 import {
   allDone, checkLabel, firstProblem, nameProblem, nextPage, normalizeName, prevPage, reasonText, resumeAt, routeOf, setupApi, suggestName,
-  type PageOptions, type Route, type SetupState, type SetupStep, type StepId,
+  type HostedAnswer, type PageOptions, type Route, type SetupState, type SetupStep, type StepId,
 } from "./wizard";
 
 const setup = setupApi(api);
@@ -104,7 +104,9 @@ function OwnerStep({ token, back }: { token: string; back: () => void }) {
       await ep.reauth({ password }).catch(() => undefined);
       await accept(r);
     } catch (x) {
-      if (isApiError(x) && x.code === "invalid_setup_token") setError(<>This setup link was used or is too old. For a new one, type <code>kilnwarden setup</code> in the server console.</>);
+      // kw-claim-flow (JaceTheGrayOne): an expired link says so, and where a fresh one comes from in one step
+      if (isApiError(x) && x.code === "setup_link_expired") setError(<>This setup link expired (links from the game work 15 minutes). For a fresh one: in the game, type <code>/kilnwarden setup</code> again (or open Kiln menu &gt; Server &gt; Kilnwarden and create the account there); in the server console, type <code>kilnwarden setup</code>.</>);
+      else if (isApiError(x) && x.code === "invalid_setup_token") setError(<>This setup link was used already, or is not complete. For a new one: in the game, type <code>/kilnwarden setup</code>; in the server console, type <code>kilnwarden setup</code>.</>);
       else if (isApiError(x) && x.code === "setup_link_this_machine") setError(<>This link only works on the server's own computer. Over the internet, type <code>kilnwarden setup</code> in the server console for a link that works here.</>);
       else setError(say(x));
     } finally {
@@ -258,13 +260,17 @@ function NameStep({ state, back, next }: { state: SetupState; back: () => void; 
   const problem = typed === "" ? null : nameProblem(name);
   const [touched, setTouched] = useState(false);
   const ok = name !== "" && !nameProblem(name);
+  // kw-claim-flow: the name this server already holds, offered as is (no claim step follows for it)
+  const suffix = `.${state.zone}`;
+  const known = state.claimedHost?.endsWith(suffix) ? state.claimedHost.slice(0, -suffix.length) : null;
+  const use = (n: string) => {
+    sessionStorage.setItem("wa-setup-name", n);
+    next();
+  };
   const submit = (e: FormEvent) => {
     e.preventDefault();
     setTouched(true);
-    if (ok) {
-      sessionStorage.setItem("wa-setup-name", name);
-      next();
-    }
+    if (ok) use(name);
   };
   return (
     <Frame step="name" route="hosted" title="Pick a name for your panel" back={back}>
@@ -283,6 +289,12 @@ function NameStep({ state, back, next }: { state: SetupState; back: () => void; 
         </div>
         <Button kind="primary" type="submit" disabled={!ok}>Next</Button>
       </form>
+      {known && known !== name && !nameProblem(known) && (
+        <div className="wa-known">
+          <p className="wa-note">This server previously used <strong className="k-mono">{state.claimedHost}</strong>.</p>
+          <Button onClick={() => use(known)}>Use {state.claimedHost}</Button>
+        </div>
+      )}
     </Frame>
   );
 }
@@ -293,50 +305,101 @@ function ClaimStep({ state, lost, back, next }: { state: SetupState; lost: React
   const host = state.hosted?.host && state.hosted.name === name ? state.hosted.host : `${name}.${state.zone}`;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [opened, setOpened] = useState<string | null>(null);
-  const [fallback, setFallback] = useState<string | null>(null);
-  const claimed = state.hosted?.host === host && state.hosted.steps?.find((s) => s.id === "claimed")?.state === "done";
+  const [link, setLink] = useState<{ fallback: string | null; expires: string | null } | null>(null);
+  const [expired, setExpired] = useState(false);
+  const [mine, setMine] = useState<"already" | "moving" | "checking" | null>(null);
+  const claimStep = state.hosted?.host === host && !state.hosted.off ? state.hosted.steps?.find((s) => s.id === "claimed") : undefined;
+  const rejected = claimStep?.note === "claim";
+  const known = state.claimedHost === host && !rejected;
+  const claimed = claimStep?.state === "done";
   useEffect(() => {
     if (!name) back(); // came back here after a restart without a name: pick it again
-    else if (claimed) next();
-  }, [claimed, name]); // eslint-disable-line react-hooks/exhaustive-deps
-  const claim = async () => {
+    else if (claimed && !busy) next();
+  }, [busy, claimed, name]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!link?.expires) return;
+    const remaining = Date.parse(link.expires) - Date.now();
+    if (!Number.isFinite(remaining)) return;
+    const timer = setTimeout(() => setExpired(true), Math.max(0, remaining));
+    return () => clearTimeout(timer);
+  }, [link]);
+  const submit = async (openTab: boolean) => {
     setBusy(true);
     setError(null);
     // a tab opened in the click itself (browsers block one opened later); it goes to the claim page once the link is made
-    const tab = window.open("about:blank", "_blank");
+    const tab = openTab ? window.open("about:blank", "_blank") : null;
+    if (tab) tab.opener = null;
     try {
-      const link = state.hosted?.host === host && !state.hosted.off ? await setup.claim() : await setup.hosted(name);
-      if (tab) {
-        tab.opener = null;
-        tab.location.href = link.claimUrl;
-      } else setFallback(link.claimUrl);
-      setOpened(link.claimUrl);
+      const answer: HostedAnswer = await setup.hosted(name, host);
+      if (!("claimUrl" in answer)) {
+        tab?.close();
+        setLink(null);
+        if ("alreadyClaimed" in answer && !openTab) next();
+        else setMine("alreadyClaimed" in answer ? "already" : "movingHere" in answer ? "moving" : "checking");
+        return;
+      }
+      if (tab) tab.location.href = answer.claimUrl;
+      setMine(null);
+      setExpired(false);
+      setLink({ fallback: tab ? null : answer.claimUrl, expires: answer.expires });
     } catch (x) {
       tab?.close();
-      setError(isApiError(x) && x.code === "reauth_required" ? "Confirm it's you in the box that opened, then press Claim with Discord again." : say(x));
+      setError(isApiError(x) && x.code === "reauth_required" ? "Confirm it's you in the box that opened, then try again." : say(x));
     } finally {
       setBusy(false);
     }
   };
+  const result = rejected && mine === "checking" ? null : mine;
+  const title = result === "already" ? "Already yours" : result === "moving" ? "Moving to this server"
+    : result === "checking" ? "Checking your previous name" : link ? "Waiting for your claim" : known ? "Use your previous name" : "Claim it with Discord";
   return (
-    <Frame step="claim" route="hosted" title={opened ? "Waiting for your claim" : "Claim it with Discord"} back={back}>
-      {!opened ? (
+    <Frame step="claim" route="hosted" title={title} back={busy ? undefined : back}>
+      {error && <Banner tone="err" title={error} />}
+      {result === "already" ? (
+        <>
+          <p className="wa-lead" role="status"><strong className="k-mono">{host}</strong> is already this server's name. There is nothing to claim.</p>
+          <Button kind="primary" onClick={next}>Use it</Button>
+        </>
+      ) : result === "moving" ? (
+        <>
+          <p className="wa-lead" role="status"><strong className="k-mono">{host}</strong> moves to this server once its 24 hours are up. The server will connect automatically.</p>
+          <Button kind="primary" onClick={next}>Continue</Button>
+        </>
+      ) : result === "checking" ? (
+        <>
+          <p className="wa-lead" role="status">The relay has yet to confirm <strong className="k-mono">{host}</strong>. The server will keep checking.</p>
+          {lost}
+          <Button kind="primary" busy={busy} onClick={() => void submit(false)}>Check again</Button>
+        </>
+      ) : known && !link ? (
+        <>
+          <p className="wa-lead">This server previously used <strong className="k-mono">{host}</strong>. Check whether it still holds the name.</p>
+          <Button kind="primary" busy={busy} onClick={() => void submit(false)}>Use it</Button>
+        </>
+      ) : !link ? (
         <>
           <p className="wa-lead">Sign in with Discord to make <strong className="k-mono">{host}</strong> yours.</p>
-          {error && <Banner tone="err" title={error} />}
-          <Button kind="primary" busy={busy} onClick={() => void claim()}>Claim with Discord</Button>
+          <Button kind="primary" busy={busy} onClick={() => void submit(true)}>Claim with Discord</Button>
           <p className="wa-fine">You need to be in the <a href={KILN_DISCORD} target="_blank" rel="noopener noreferrer">Kiln Discord</a>. Going on accepts the <a href={LE_TERMS} target="_blank" rel="noopener noreferrer">Let's Encrypt terms</a>.</p>
         </>
       ) : (
         <>
-          <p className="wa-lead" role="status"><span className="k-spin wa-spin" aria-hidden /> Press Claim on the page that opened. This page moves on by itself.</p>
-          {fallback && <p><a className="k-btn k-btn-primary" href={fallback} target="_blank" rel="noopener noreferrer">Open the claim page</a></p>}
+          {expired ? (
+            <>
+              <p className="wa-lead" role="status">Your claim link expired.</p>
+              <Button kind="primary" busy={busy} onClick={() => void submit(true)}>Make a fresh claim link</Button>
+            </>
+          ) : (
+            <>
+              <p className="wa-lead" role="status"><span className="k-spin wa-spin" aria-hidden /> {link.fallback ? "Open the claim page and press Claim." : "Press Claim on the page that opened."} This page moves on by itself.</p>
+              {link.fallback && <p><a className="k-btn k-btn-primary" href={link.fallback} target="_blank" rel="noopener noreferrer">Open the claim page</a></p>}
+            </>
+          )}
           {lost}
           <Details label="It didn't work?">
             <p className="wa-note">The page said the name is taken: <button type="button" className="k-link wa-link-btn" onClick={back}>pick another name</button>.</p>
             <p className="wa-note">"Only for members": <a href={KILN_DISCORD} target="_blank" rel="noopener noreferrer">join the Kiln Discord</a>, then claim again.</p>
-            <p className="wa-note">The link expired or was used: <button type="button" className="k-link wa-link-btn" onClick={() => void claim()}>make a new one</button>.</p>
+            {!expired && <p className="wa-note">The link expired or was used: <button type="button" className="k-link wa-link-btn" disabled={busy} onClick={() => void submit(true)}>make a new one</button>.</p>}
           </Details>
         </>
       )}

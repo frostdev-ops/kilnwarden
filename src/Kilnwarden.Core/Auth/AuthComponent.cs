@@ -38,6 +38,10 @@ public sealed class AuthComponent : IWebAdminComponent
     private string? _setupToken;
     private int _linkLogged;
     private GameSetupLimit? _gameLimit;
+    private TimeProvider _time = TimeProvider.System;
+    /// <summary>kw-claim-flow: when each player's last game setup link stops working (by <see cref="GameCaller.Key"/>), so
+    /// the next answer can say the last one expired. In memory only; at most a few hundred players ask.</summary>
+    private readonly System.Collections.Concurrent.ConcurrentDictionary<string, DateTimeOffset> _gameLinks = new(StringComparer.Ordinal);
 
     public AuthComponent() : this(null)
     {
@@ -78,6 +82,7 @@ public sealed class AuthComponent : IWebAdminComponent
         _relay = () => b.Services.TryGet<SettingsStore<Relay.RelaySettings>>()?.Current;
         _auth.RemoteSetupOn = () => b.Settings.Current.RemoteSetup;
         _gameLimit = new GameSetupLimit(time);
+        _time = time;
         b.Services.Add(new FirstRunSetup(this));
 
         var authMod = b.Modules.Register(new ModuleSpec
@@ -228,8 +233,8 @@ public sealed class AuthComponent : IWebAdminComponent
     /// setup component asks), and only shown in the console's answer, never in kiln.log.</summary>
     internal string? NewHostedSetupLink(string host, GameCaller? caller = null)
     {
-        if (_auth is null || _auth.OwnerExists) return null;
-        var token = _auth.NewSetupToken(caller is null ? Setup.SetupComponent.HostedLinkLife : ConsoleCommands.GameLinkLife, AuthService.SetupScope.Hosted);
+        if (_auth?.TryNewSetupToken(caller is null ? Setup.SetupComponent.HostedLinkLife : ConsoleCommands.GameLinkLife,
+            AuthService.SetupScope.Hosted) is not { } token) return null;
         var args = new JsonObject { ["via"] = caller is null ? "console-hosted" : "game-hosted", ["host"] = host };
         _auth.Audit.Record(AuditLog.Entry("auth.setup_link", null, null, true, args: Caller(args, caller), userName: caller?.Name));
         if (caller is not null) LogGameLink(caller);
@@ -239,8 +244,7 @@ public sealed class AuthComponent : IWebAdminComponent
     /// <summary>The console's first-run block with a new one-hour token (<c>kilnwarden setup</c>).</summary>
     internal IReadOnlyList<string>? NewConsoleBlock()
     {
-        if (_auth is null || _auth.OwnerExists || _server is null) return null;
-        var token = _auth.NewSetupToken(TimeSpan.FromHours(1));
+        if (_server is null || _auth?.TryNewSetupToken(TimeSpan.FromHours(1)) is not { } token) return null;
         _auth.Audit.Record(AuditLog.Entry("auth.setup_link", null, null, true, args: new JsonObject { ["via"] = "console" }));
         return FirstStartBlock(token);
     }
@@ -249,8 +253,7 @@ public sealed class AuthComponent : IWebAdminComponent
     /// machine only, unless settings.json remoteSetup is on), good for <see cref="ConsoleCommands.GameLinkLife"/>.</summary>
     internal IReadOnlyList<string>? NewGameBlock(GameCaller caller)
     {
-        if (_auth is null || _auth.OwnerExists || _server is null) return null;
-        var token = _auth.NewSetupToken(ConsoleCommands.GameLinkLife);
+        if (_server is null || _auth?.TryNewSetupToken(ConsoleCommands.GameLinkLife) is not { } token) return null;
         _auth.Audit.Record(AuditLog.Entry("auth.setup_link", null, null, true, args: Caller(new JsonObject { ["via"] = "game" }, caller), userName: caller.Name));
         LogGameLink(caller);
         var (links, _) = SetupLinks(token);
@@ -275,10 +278,20 @@ public sealed class AuthComponent : IWebAdminComponent
 
     /// <summary>kiln.log says who got a setup link in the game, never the link (logs get shared for support); the player's
     /// name without control characters, so it can't forge a log line.</summary>
-    private void LogGameLink(GameCaller caller) =>
+    private void LogGameLink(GameCaller caller)
+    {
+        if (_gameLinks.Count > 512) _gameLinks.Clear();
+        _gameLinks[caller.Key] = _time.GetUtcNow() + ConsoleCommands.GameLinkLife;
         _log?.Info($"{Product.Name}: a setup link (one use, {(int)ConsoleCommands.GameLinkLife.TotalMinutes} minutes) went to " +
                    $"{string.Concat(caller.Name.Select(c => char.IsControl(c) ? '?' : c))}{(caller.SteamId != 0 ? $" (Steam {caller.SteamId})" : "")} " +
                    "in the game, in a chat line to that player alone");
+    }
+
+    /// <summary>kw-claim-flow: when <paramref name="caller"/>'s last game setup link stops (or stopped) working; null when
+    /// they got none since the server started.</summary>
+    internal DateTimeOffset? LastGameLinkUntil(GameCaller caller) => _gameLinks.TryGetValue(caller.Key, out var u) ? u : null;
+
+    internal DateTimeOffset Now => _time.GetUtcNow();
 
     internal bool OwnerExists => _auth?.OwnerExists == true;
 

@@ -51,7 +51,8 @@ public sealed class GameWindow
 
     private readonly GameWindowDeps _d;
     private readonly GameWindowLimit _limit;
-    private readonly ConcurrentDictionary<ulong, (string Url, string Host, DateTimeOffset Until)> _claims = new();
+    private sealed record PlayerClaim(string? Url, string Host, DateTimeOffset Until);
+    private readonly ConcurrentDictionary<ulong, PlayerClaim> _claims = new();
 
     public GameWindow(GameWindowDeps deps)
     {
@@ -119,7 +120,8 @@ public sealed class GameWindow
             new GwField("panel_name", GameWindowTexts.PanelName, Value: CurrentLabel(), MaxBytes: PanelNameBytes, Hint: GameWindowTexts.PanelNameHint),
             new GwButton("setup_hosted", GameWindowTexts.SetUpHosted, ["panel_name"]),
         };
-        AddClaim(rows, v);
+        if (KnownName() is { } known) rows.Add(new GwButton("use_hosted", string.Format(CultureInfo.InvariantCulture, GameWindowTexts.UseHosted, known), []));
+        AddClaim(rows, v, fresh: true);
         rows.Add(new GwText("this-pc", GameWindowTexts.ThisPcNote, GwStyle.Muted));
         rows.Add(new GwText("owner-head", GameWindowTexts.OwnerHeading, GwStyle.Heading));
         rows.Add(new GwField("name", GameWindowTexts.Name, MaxBytes: NameBytes));
@@ -166,22 +168,40 @@ public sealed class GameWindow
             rows.Add(new GwField("owner_password", GameWindowTexts.YourPassword, GwFieldKind.Secret, MaxBytes: PasswordBytes));
             rows.Add(new GwButton("change_hosted", GameWindowTexts.ChangeHosted, ["panel_name", "owner_password"], Confirm: GameWindowTexts.ChangeHostedConfirm));
             rows.Add(new GwButton("new_claim", GameWindowTexts.NewClaim, ["owner_password"]));
-            AddClaim(rows, v);
+            if (KnownName() is { } known) rows.Add(new GwButton("use_hosted", string.Format(CultureInfo.InvariantCulture, GameWindowTexts.UseHosted, known), ["owner_password"]));
+            AddClaim(rows, v, fresh: false);
             rows.Add(new GwText("undo-note", GameWindowTexts.UndoNote, GwStyle.Muted));
         }
         return new GwPage(rows, notice);
     }
 
-    private void AddClaim(List<GwRow> rows, GameViewer v)
+    /// <param name="fresh">Before the owner exists: an expired link gets a button for a fresh one (no proof, as Set up
+    /// hosted access needs none then); after, the owner's Make a new claim link (with the password) is right above.</param>
+    private void AddClaim(List<GwRow> rows, GameViewer v, bool fresh)
     {
-        if (v.SteamId == 0 || !_claims.TryGetValue(v.SteamId, out var c)) return;
-        if (c.Until <= _d.Time.GetUtcNow())
+        if (CurrentClaim(v) is not { } c) return;
+        if (c.Url is null)
         {
-            _claims.TryRemove(v.SteamId, out _);
+            if (_d.Setup()?.HeldNow(c.Host) != true)
+            {
+                rows.Add(new GwText("claim-expired", string.Format(CultureInfo.InvariantCulture, GameWindowTexts.ClaimExpired, c.Host), GwStyle.Warning));
+                if (fresh) rows.Add(new GwButton("fresh_claim", GameWindowTexts.FreshClaim, []));
+            }
             return;
         }
         rows.Add(new GwLink("claim", string.Format(CultureInfo.InvariantCulture, GameWindowTexts.ClaimLabel, c.Host), c.Url, Sensitive: true));
         rows.Add(new GwText("claim-note", GameWindowTexts.ClaimNote, GwStyle.Muted));
+    }
+
+    private PlayerClaim? CurrentClaim(GameViewer v)
+    {
+        while (_claims.TryGetValue(v.SteamId, out var claim) && claim.Host == _d.HostedHost())
+        {
+            if (claim.Url is null || claim.Until > _d.Time.GetUtcNow()) return claim;
+            var expired = claim with { Url = null };
+            if (_claims.TryUpdate(v.SteamId, expired, claim)) return expired;
+        }
+        return null;
     }
 
     /// <summary>The route's checklist: hosted access's steps while it is on, else this PC's address.</summary>
@@ -202,6 +222,12 @@ public sealed class GameWindow
     }
 
     private string? CurrentLabel() => PanelNames.LabelOf(_d.HostedHost());
+
+    /// <summary>The hosted name this server's relay link was up for once (setup.json), if any.</summary>
+    private string? Claimed() => _d.Setup()?.Progress.ClaimedHost;
+
+    /// <summary>A previously connected name to offer when hosted access is off or points somewhere else.</summary>
+    private string? KnownName() => Claimed() is { Length: > 0 } c && c != _d.HostedHost() && PanelNames.LabelOf(c) is { } l && PanelNames.Problem(l) is null ? c : null;
 
     private string? AddressLink() => _d.HostedHost() is { Length: > 0 } h ? $"https://{h}/" : null;
 
@@ -237,24 +263,29 @@ public sealed class GameWindow
         var needed = s.Button switch
         {
             "create_owner" => ViewerState.Setup,
-            "setup_hosted" => ViewerState.Setup,
+            "setup_hosted" or "fresh_claim" => ViewerState.Setup,
             "add_account" or "change_hosted" or "new_claim" => ViewerState.Manager,
+            // either page: before the owner with no proof, after it the owner's password
+            "use_hosted" => state,
             _ => ViewerState.None,
         };
         if (needed == ViewerState.None || needed != state)
             return Refused(auth, caller, "game.window", $"button {s.Button} in the wrong state", state == ViewerState.Manager && needed == ViewerState.Setup
                 ? GameWindowTexts.OwnerExistsNow : GameWindowTexts.NotForYou);
-        if (s.Button is "change_hosted" or "new_claim" && manager?.IsOwner != true)
+        if ((s.Button is "change_hosted" or "new_claim" || s.Button == "use_hosted" && state == ViewerState.Manager) && manager?.IsOwner != true)
             return Refused(auth, caller, "setup.hosted", "not an owner", GameWindowTexts.OwnerOnly);
         if (_limit.Take(caller.Key) is { } wait)
             return Refused(auth, caller, "game.window", "rate limited", string.Format(CultureInfo.InvariantCulture, GameWindowTexts.Wait, Seconds(wait)));
         return s.Button switch
         {
             "create_owner" => await CreateOwnerAsync(auth, s, secrets).ConfigureAwait(false),
-            "setup_hosted" => SetUpHosted(auth, s, needOwnerProof: false),
+            "setup_hosted" => await SetUpHostedAsync(auth, s, s.Text("panel_name"), null).ConfigureAwait(false),
+            "fresh_claim" => HostedAction(auth, v, null, () => FreshClaim(auth, v)),
+            "use_hosted" when state == ViewerState.Setup => await UseKnownAsync(auth, s, null).ConfigureAwait(false),
+            "use_hosted" => await OwnerProofThen(auth, manager!, s, secrets["owner_password"], "setup.hosted", () => UseKnownAsync(auth, s, manager)).ConfigureAwait(false),
             "add_account" => await AddAccountAsync(auth, manager!, s, secrets).ConfigureAwait(false),
-            "change_hosted" => await OwnerProofThen(auth, manager!, s, secrets["owner_password"], "setup.hosted", () => SetUpHosted(auth, s, needOwnerProof: true)).ConfigureAwait(false),
-            _ => await OwnerProofThen(auth, manager!, s, secrets["owner_password"], "core.relay.claim_link", () => NewClaim(auth, s.Viewer)).ConfigureAwait(false),
+            "change_hosted" => await OwnerProofThen(auth, manager!, s, secrets["owner_password"], "setup.hosted", () => SetUpHostedAsync(auth, s, s.Text("panel_name"), manager)).ConfigureAwait(false),
+            _ => await OwnerProofThen(auth, manager!, s, secrets["owner_password"], "core.relay.claim_link", () => Task.FromResult(NewClaim(auth, s.Viewer))).ConfigureAwait(false),
         };
     }
 
@@ -287,18 +318,26 @@ public sealed class GameWindow
         return new GwPage(rows);
     }
 
-    private GwReply SetUpHosted(AuthService auth, GwSubmit s, bool needOwnerProof)
+    /// <summary>"Use it" (kw-claim-flow): hosted access for the name this server already holds, with no claim step.</summary>
+    private Task<GwReply> UseKnownAsync(AuthService auth, GwSubmit s, WebPrincipal? owner) =>
+        KnownName() is { } known ? SetUpHostedAsync(auth, s, PanelNames.LabelOf(known), owner)
+            : Task.FromResult(Refused(auth, s.Viewer.Caller, "setup.hosted", "no known name", GameWindowTexts.NoKnownName));
+
+    /// <summary>Hosted access for the typed name. kw-claim-flow: then the relay link is tried at once, so a name this server
+    /// holds already (its own key: a name used before, or set again) is simply used, and a name moving here is said so;
+    /// only otherwise does the player get a claim link.</summary>
+    private async Task<GwReply> SetUpHostedAsync(AuthService auth, GwSubmit s, string? typed, WebPrincipal? owner)
     {
         var v = s.Viewer;
         var setup = _d.Setup();
         if (setup is null) return Refused(auth, v.Caller, "setup.hosted", "no setup component", GameWindowTexts.HostedNotInBuild);
-        var label = PanelNames.Normalize(s.Text("panel_name"));
+        var label = PanelNames.Normalize(typed);
         if (label.Length == 0) return Refused(auth, v.Caller, "setup.hosted", "no name", GameWindowTexts.TypePanelName);
         if (PanelNames.Problem(label) is { } problem) return Refused(auth, v.Caller, "setup.hosted", "bad name", problem);
         string host;
         try
         {
-            host = setup.ConfigureHosted(label);
+            host = HostedAction(auth, v, owner, () => setup.ConfigureHosted(label));
         }
         catch (Http.HttpError e)
         {
@@ -308,18 +347,47 @@ public sealed class GameWindow
         setup.MaybeProbe();
         auth.Audit.Record(AuditLog.Entry("setup.hosted", null, null, true, args: AuthService.GameArgs(v.Caller, new JsonObject { ["host"] = host }), userName: v.Name));
         _d.Log.Info($"{Product.Name}: {GameCaller.Clean(v.Name)} (Steam {v.SteamId}) set up hosted access for {host} in the game");
-        var claimed = setup.Progress.ClaimedHost == host;
-        if (claimed) return GwReply.Done(string.Format(CultureInfo.InvariantCulture, GameWindowTexts.HostedSetClaimed, host));
-        var claim = MakeClaim(v);
+        var held = await HostedAction(auth, v, owner, () => setup.HeldAsync(host, CancellationToken.None)).ConfigureAwait(false);
+        return HostedAction(auth, v, owner, () => HostedReply(setup, v, host, held));
+    }
+
+    private T HostedAction<T>(AuthService auth, GameViewer v, WebPrincipal? owner, Func<T> action)
+    {
+        if (owner is null)
+            return auth.BeforeOwner(() => State(v) == ViewerState.Setup ? action() : throw new Http.HttpError(403, GameWindowTexts.NotForYou));
+        if (State(v, out var current) != ViewerState.Manager || current is not { IsOwner: true } || current.Id != owner.Id ||
+            current.Account.CredentialStamp != owner.Account.CredentialStamp)
+            throw new Http.HttpError(403, GameWindowTexts.OwnerOnly);
+        return action();
+    }
+
+    private GwReply HostedReply(SetupComponent setup, GameViewer v, string host, string held)
+    {
+        setup.RequireHosted(host);
+        if (held == RelayClaims.Mine)
+        {
+            if (CurrentClaim(v) is { } previous) _claims.TryRemove(new KeyValuePair<ulong, PlayerClaim>(v.SteamId, previous));
+            _d.Log.Info($"{Product.Name}: {host} is already this server's name: no claim needed");
+            return GwReply.Done(string.Format(CultureInfo.InvariantCulture, GameWindowTexts.HostedSetClaimed, host));
+        }
+        if (held == RelayClaims.PreviouslyClaimed)
+            return GwReply.Done(string.Format(CultureInfo.InvariantCulture, GameWindowTexts.HostedPreviouslyClaimed, host));
+        if (held == RelayClaims.Moving) return GwReply.Done(string.Format(CultureInfo.InvariantCulture, GameWindowTexts.HostedMovingHere, host));
+        var claim = MakeClaim(v, host);
         return claim is null
             ? GwReply.Done(string.Format(CultureInfo.InvariantCulture, GameWindowTexts.HostedSetNoClaim, host))
             : GwReply.Done(string.Format(CultureInfo.InvariantCulture, GameWindowTexts.HostedSet, host));
     }
 
-    private GwReply NewClaim(AuthService auth, GameViewer v)
+    private GwReply FreshClaim(AuthService auth, GameViewer v) =>
+        CurrentClaim(v) is { Url: null } claim && _d.Setup()?.HeldNow(claim.Host) != true
+            ? NewClaim(auth, v, claim.Host)
+            : Refused(auth, v.Caller, "core.relay.claim_link", "no expired link for this name", GameWindowTexts.NoClaimNow);
+
+    private GwReply NewClaim(AuthService auth, GameViewer v, string? expectedHost = null)
     {
-        if (_d.HostedHost() is null) return Refused(auth, v.Caller, "core.relay.claim_link", "hosted access is off", GameWindowTexts.HostedOffForClaim);
-        return MakeClaim(v) is { } host
+        if (_d.HostedHost() is not { } current) return Refused(auth, v.Caller, "core.relay.claim_link", "hosted access is off", GameWindowTexts.HostedOffForClaim);
+        return MakeClaim(v, expectedHost ?? current) is { } host
             ? GwReply.Done(string.Format(CultureInfo.InvariantCulture, GameWindowTexts.ClaimMade, host))
             : GwReply.Refuse(GameWindowTexts.NoClaimNow);
     }
@@ -327,12 +395,14 @@ public sealed class GameWindow
     /// <summary>A one-time claim link for the viewer alone, kept in memory for <see cref="ClaimLife"/> and shown only on
     /// their pages (sealed to their game's key on the wire). Owner, 2026-11-29: the claim needs no audit entry; never in a
     /// log either (kiln.log says a link was made, not the link).</summary>
-    private string? MakeClaim(GameViewer v)
+    private string? MakeClaim(GameViewer v, string expectedHost)
     {
         if (v.SteamId == 0 || _d.Claims() is not { } claims) return null;
+        if (_d.HostedHost() != expectedHost) throw new Http.HttpError(409, SetupComponent.HostedChanged);
         var link = claims.Make("game");
+        if (_d.HostedHost() != expectedHost || link.Host != expectedHost) throw new Http.HttpError(409, SetupComponent.HostedChanged);
         if (link.Error is not null || link.Url is null) return null;
-        _claims[v.SteamId] = (link.Url, link.Host, _d.Time.GetUtcNow() + ClaimLife);
+        _claims[v.SteamId] = new(link.Url, link.Host, _d.Time.GetUtcNow() + ClaimLife);
         _d.Log.Info($"{Product.Name}: a claim link for {link.Host} (one use, 15 minutes) went to {GameCaller.Clean(v.Name)} (Steam {v.SteamId}) in the game window");
         return link.Host;
     }
@@ -371,13 +441,13 @@ public sealed class GameWindow
         return GwReply.Done(string.Format(CultureInfo.InvariantCulture, GameWindowTexts.AccountAdded, a.Name));
     }
 
-    private async Task<GwReply> OwnerProofThen(AuthService auth, WebPrincipal owner, GwSubmit s, SecretBytes? proof, string op, Func<GwReply> then)
+    private async Task<GwReply> OwnerProofThen(AuthService auth, WebPrincipal owner, GwSubmit s, SecretBytes? proof, string op, Func<Task<GwReply>> then)
     {
         if (proof is null) return Refused(auth, s.Viewer.Caller, op, "no proof", GameWindowTexts.TypeYourPassword);
         if (await auth.ConfirmPasswordFromGameAsync(s.Viewer.Caller, owner.Account, proof.Memory, op, CancellationToken.None).ConfigureAwait(false) is { } wrong)
             return GwReply.Refuse(wrong);
         if (Manager(auth, s.Viewer) is not { IsOwner: true } now || now.Id != owner.Id) return Refused(auth, s.Viewer.Caller, op, "rights changed", GameWindowTexts.OwnerOnly);
-        return then();
+        return await then().ConfigureAwait(false);
     }
 
     /// <summary>A refusal: its plain reason to the player, and an audit line (source game) for the panel's owner.</summary>
@@ -448,7 +518,13 @@ internal static class GameWindowTexts
     public const string TypePanelName = "Type a panel name.";
     public const string HostedSet = "Hosted access is set up for {0}. Claim the name with the link below.";
     public const string HostedSetNoClaim = "Hosted access is set up for {0}. No claim link right now: make one in the panel or with kilnwarden claim in the console.";
-    public const string HostedSetClaimed = "Hosted access is set up for {0} (claimed already).";
+    public const string HostedSetClaimed = "Hosted access is set up for {0}: the relay confirmed this server already holds it. There is nothing to claim.";
+    public const string HostedPreviouslyClaimed = "Hosted access is set up for {0}. This server used the name before. Check the hosted access steps for the relay's confirmation.";
+    public const string HostedMovingHere = "Hosted access is set up for {0}: the name moves to this server once its 24 hours are up (asked on the claim pages). Nothing to claim.";
+    public const string UseHosted = "Use {0} (previously used)";
+    public const string NoKnownName = "This server holds no hosted name to use: type a panel name.";
+    public const string ClaimExpired = "Your claim link for {0} expired: links work for 15 minutes.";
+    public const string FreshClaim = "Make a fresh claim link";
     public const string HostedOffForClaim = "Hosted access is off: set a panel name first.";
     public const string ClaimMade = "A new claim link for {0} is below.";
     public const string NoClaimNow = "No claim link right now: try again in a moment.";

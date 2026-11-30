@@ -1,7 +1,7 @@
 // The setup wizard's logic (0.1.2; 0.1.3 adds the owner's Discord sign-in, mods and the dashboard), apart from React so
 // the unit tests can run it: the pages of each route, Back and Next, the panel name's rules (the same as the server's
 // PanelNames and the claim pages'), the checklist and the Discord link's answers in plain words, and the end's list.
-import type { Api } from "../api/http";
+import { isApiError, type Api } from "../api/http";
 
 export type Route = "hosted" | "launcher" | "own";
 export type StepId = "welcome" | "owner" | "route" | "name" | "claim" | "progress" | "own" | "own-progress" | "launcher" | "discord" | "helpers" | "mods"
@@ -23,14 +23,41 @@ export interface SetupState {
   hosted?: { host: string; name: string | null; url?: string; steps?: SetupStep[]; ready?: boolean; off?: boolean };
   own?: { host?: string; port: number; challenge?: string; url?: string; steps?: SetupStep[]; ready?: boolean };
   discord?: { enabled: boolean; guildId: string; available: boolean; ownerOnly?: boolean; kilnGuild?: boolean; linked?: boolean };
+  /** kw-claim-flow: the hosted name this server's relay link was up for once (its own name: "Use it", no claim). */
+  claimedHost?: string | null;
 }
 export interface ClaimLink { claimUrl: string; host: string; expires: string | null }
+/** POST /api/setup/hosted (kw-claim-flow): a claim link, or none because the name is this server's already
+ * (`alreadyClaimed`) or moves here after its 24 hours (`movingHere`). */
+export type HostedAnswer = ClaimLink | { host: string; alreadyClaimed: true } | { host: string; movingHere: true }
+  | { host: string; previouslyClaimed: true };
 
 export function setupApi(api: Api) {
+  const state = () => api.get<SetupState>("/api/setup/state");
+  const interrupted = (e: unknown) => isApiError(e) ? e.code === "network" : e instanceof TypeError;
   return {
-    state: () => api.get<SetupState>("/api/setup/state"),
+    state,
     progress: (p: { route?: Route | ""; step?: StepId }) => api.put<{ ok: true }>("/api/setup/progress", p),
-    hosted: (name: string) => api.post<ClaimLink>("/api/setup/hosted", { name }),
+    hosted: async (name: string, host: string) => {
+      try {
+        return await api.post<HostedAnswer>("/api/setup/hosted", { name });
+      } catch (e) {
+        if (!interrupted(e)) throw e;
+        // Changing TLS can restart the listener before the first check answers.
+        for (let attempt = 0; attempt < 5; attempt++) {
+          let current: SetupState;
+          try { current = await state(); }
+          catch (readError) {
+            if (!interrupted(readError)) throw readError;
+            await new Promise((resolve) => setTimeout(resolve, 400));
+            continue;
+          }
+          if (current.hosted?.off || current.hosted?.host !== host) throw e;
+          return api.post<HostedAnswer>("/api/setup/hosted", { name, expectedHost: host });
+        }
+        throw e;
+      }
+    },
     claim: () => api.post<ClaimLink>("/api/setup/hosted/claim"),
     own: (host: string, port: number, challenge: "http-01" | "tls-alpn-01") => api.post<{ ok: true }>("/api/setup/own", { host, port, challenge }),
     check: () => api.post<{ ok: true }>("/api/setup/check"),
@@ -180,7 +207,7 @@ export function suggestName(serverName: string): string {
 /** The checklist's plain words: what each line says while it happens and once it is done. */
 export const CHECK_LABELS: Record<string, { doing: string; done: string; waiting?: string; failed: string }> = {
   connected: { doing: "Connecting…", done: "Connected", failed: "Can't connect" },
-  claimed: { doing: "Waiting for your claim…", done: "Claimed", waiting: "Claimed", failed: "Not claimed" },
+  claimed: { doing: "Checking the claim…", done: "Claimed", failed: "Not claimed" },
   secure: { doing: "Securing…", done: "Secure", waiting: "Secure", failed: "Not secure yet" },
   ready: { doing: "Checking…", done: "Ready", waiting: "Ready", failed: "Not answering yet" },
   found: { doing: "Looking up your address…", done: "Address found", failed: "Address not found" },
@@ -192,7 +219,7 @@ export function checkLabel(s: SetupStep): string {
   if (s.state === "done") return l.done;
   if (s.state === "failed") return l.failed;
   if (s.state === "working") return l.doing;
-  if (s.state === "waiting" && s.id === "claimed" && s.note === "claim") return l.doing;
+  if (s.state === "waiting" && s.id === "claimed" && s.note === "claim") return "Waiting for your claim…";
   if (s.state === "waiting" && s.note === "moving") return "Moving to this server…";
   return l.waiting ?? l.doing;
 }

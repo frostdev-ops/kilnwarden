@@ -120,6 +120,42 @@ public class RemoteSetupTests
         Assert.Contains($"[!] Connected to hosted access: This server can't reach 127.0.0.1.", ConsoleCommands.Status(h.Host));
     }
 
+    /// <summary>kw-claim-flow: asking whether this server holds its name (RelayClaims.HeldAsync) tries the relay link at once
+    /// instead of at the next 4 s retry, answers what that attempt gave (here a relay nobody listens at: unknown, at once,
+    /// never the whole wait), and asks nothing for a name relay.json does not have.</summary>
+    [Fact]
+    public async Task Asking_whether_this_server_holds_the_name_tries_the_relay_at_once()
+    {
+        var dead = new TcpListener(IPAddress.Loopback, 0);
+        dead.Start();
+        var port = ((IPEndPoint)dead.LocalEndpoint).Port;
+        dead.Stop();
+        await using var h = await AuthHarness.StartAsync(kap: false, beforeHost: h =>
+        {
+            Public(remoteSetup: true, s =>
+            {
+                s.ReverseProxy.Enabled = false;
+                s.Tls.Mode = TlsMode.SelfSigned;
+                s.Tls.Hostnames = ["alpha.kiln.nexus"];
+            })(h);
+            new Kilnwarden.Storage.DataStore(h.DataDir).WriteJson("relay.json",
+                new RelaySettings { Enabled = true, Origin = $"https://127.0.0.1:{port}", Host = "alpha.kiln.nexus" });
+        }, extra: [new RelayComponent(), new Kilnwarden.Setup.SetupComponent()]);
+        var relay = h.Host.Services.Get<RelayStatus>();
+        await Eventually.True(() => relay.Describe().State == "error", 8000, "the first relay attempt");
+        var claims = h.Host.Services.Get<RelayClaims>();
+        var sw = System.Diagnostics.Stopwatch.StartNew();
+        Assert.Equal(RelayClaims.Unknown, await claims.HeldAsync("other.kiln.nexus", TimeSpan.FromSeconds(10)));
+        Assert.True(sw.Elapsed < TimeSpan.FromSeconds(1), $"another name: no attempt, no wait ({sw.Elapsed})");
+        sw.Restart();
+        var concurrent = Enumerable.Range(0, 8)
+            .Select(_ => claims.HeldAsync("alpha.kiln.nexus", TimeSpan.FromSeconds(5))).ToArray();
+        Assert.All(await Task.WhenAll(concurrent), outcome => Assert.Equal(RelayClaims.Unknown, outcome));
+        Assert.True(sw.Elapsed > TimeSpan.FromMilliseconds(500), $"concurrent asks respect the minimum retry interval ({sw.Elapsed})");
+        Assert.True(sw.Elapsed < TimeSpan.FromSeconds(3.5), $"the attempt's answer at once, not the 10 s wait ({sw.Elapsed})");
+        Assert.Single(h.Log.Lines, l => l.Contains("relay for alpha.kiln.nexus: cannot connect")); // the same failure, said once
+    }
+
     [Fact]
     public async Task Without_remoteSetup_the_relay_waits_for_the_owner()
     {

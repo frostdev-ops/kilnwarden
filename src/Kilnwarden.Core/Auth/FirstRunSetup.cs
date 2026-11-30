@@ -31,6 +31,10 @@ public sealed class FirstRunSetup
     /// exists.</summary>
     public IReadOnlyList<string>? NewGameBlock(GameCaller caller) => _auth.NewGameBlock(caller);
 
+    /// <summary>kw-claim-flow: whether <paramref name="caller"/>'s last game setup link has expired (they got one, and its
+    /// minutes are over), so the next answer can say so.</summary>
+    public bool LastGameLinkExpired(GameCaller caller) => _auth.LastGameLinkUntil(caller) is { } u && u <= _auth.Now;
+
     /// <summary>Null when <paramref name="caller"/> may ask in the game now (the ask counts), else how long to wait.</summary>
     public TimeSpan? GameWait(GameCaller caller) => _auth.GameWait(caller);
 

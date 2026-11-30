@@ -84,6 +84,7 @@ internal sealed class CoreComponent : IWebAdminComponent
         m.MapPut("/settings/files/{id}", RouteAccess.Requires(SettingsEdit), ctx =>
         {
             var f = EditableSettings.Of(b.Services).Find(ctx.RouteValue("id")) ?? throw new HttpError(404, "no such settings file");
+            if (f.Id == "relay") Setup.SetupComponent.RequireOwner(ctx);
             var body = ctx.ReadJson<JsonObject>();
             try
             {

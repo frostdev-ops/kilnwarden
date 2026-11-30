@@ -35,7 +35,7 @@ public sealed class RelayStatus(Func<RelayStatus.Info> describe)
 
 /// <summary>Claim links for the relay's Discord claim pages (Panel settings > Hosted access > Claim this name, and the
 /// console's <c>kilnwarden claim</c>): docs/protocol-relay-broker.md §1.1.</summary>
-public sealed class RelayClaims(Func<string, RelayClaims.Link> make)
+public sealed class RelayClaims(Func<string, RelayClaims.Link> make, Func<string, TimeSpan, CancellationToken, Task<string>>? held = null)
 {
     /// <summary>A claim link (or why there is none: <see cref="Error"/>). <see cref="Warnings"/> name what keeps the server
     /// from connecting afterwards (a claim lapses after an hour without it).</summary>
@@ -43,6 +43,17 @@ public sealed class RelayClaims(Func<string, RelayClaims.Link> make)
 
     /// <summary>A new link (<paramref name="source"/>: "settings" or "console"; the caller writes the audit entry).</summary>
     public Link Make(string source) => make(source);
+
+    /// <summary>kw-claim-flow: whether this server's key holds <paramref name="host"/> (relay.json's host, hosted access
+    /// on) on the relay already, found by trying the relay link at once rather than at its next retry: <see cref="Mine"/>
+    /// (it connected: nothing to claim, use it), <see cref="Moving"/> (the name moves to this key after its 24 hours),
+    /// <see cref="Unclaimed"/> (the relay does not know it for this key: claim it), or <see cref="Unknown"/> (no answer
+    /// within <paramref name="wait"/>, another host, or hosted access can't connect yet). Never makes a claim link.</summary>
+    public Task<string> HeldAsync(string host, TimeSpan wait, CancellationToken ct = default) =>
+        held?.Invoke(host, wait, ct) ?? Task.FromResult(Unknown);
+
+    public const string Mine = "mine", Moving = "moving", Unclaimed = "unclaimed", Unknown = "unknown";
+    internal const string PreviouslyClaimed = "previously_claimed";
 }
 
 /// <summary>What the relay told this panel about its name (lane L1b): the move or release scheduled for it, and when

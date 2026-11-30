@@ -121,8 +121,8 @@ public sealed class WebAdminMod : Mod
         Permission = CommandPermission.Console)]
     [Command("webadmin setup hosted", Description = "the old name of kilnwarden setup hosted",
         Permission = CommandPermission.Console)]
-    private string SetupHostedCommand(CommandContext c, string name = "") =>
-        InGame(c.Source) ? Setup.SetupTexts.HostedConsoleOnly : ConsoleCommands.Setup(_host, "hosted", name);
+    private async Task SetupHostedCommand(CommandContext c, string name = "") =>
+        c.Reply(InGame(c.Source) ? Setup.SetupTexts.HostedConsoleOnly : await ConsoleCommands.SetupAsync(_host, "hosted", name));
 
     /// <summary>0.2.0: the player's game shows Kilnwarden's window to them (Kiln 0.2.0-dev.31.33 or later on their game,
     /// and they may use it now): the chat answer then starts by pointing there.</summary>

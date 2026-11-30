@@ -337,6 +337,8 @@ button.k-chip:hover { color: var(--kw-text); background: var(--kw-stone-4); }
 .wa-suffix { display: flex; align-items: stretch; }
 .wa-suffix .k-input { flex: 1; min-width: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; }
 .wa-suffix-zone { display: flex; align-items: center; padding: 0 11px; box-shadow: inset 0 0 0 1px var(--kw-line-2); border-radius: 0 var(--kw-r1) var(--kw-r1) 0; margin-left: -1px; background: var(--kw-stone-3); color: var(--kw-text-2); font-family: var(--kw-mono); font-size: 15px; white-space: nowrap; }
+/* kw-claim-flow: the name this server already holds, offered under the name field ("Use it", no claim step) */
+.wa-known { margin-top: 18px; display: grid; gap: 10px; justify-items: start; padding: 14px 16px; border-radius: var(--kw-r2); background: var(--kw-stone-2); box-shadow: inset 0 0 0 1px var(--kw-line-2); animation: kw-rise var(--kw-t3) var(--kw-ease) backwards; }
 .wa-checklist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
 .wa-checklist .wa-check { font-size: 17px; color: var(--kw-text-3); cursor: default; gap: 12px; transition: color var(--kw-t2); }
 .wa-check.done { color: var(--kw-text); }

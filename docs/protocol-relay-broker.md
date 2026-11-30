@@ -69,7 +69,13 @@ operator's claim pages and relay:
   old key keeps the name until then, its panel is told and can undo the move; the new key's requests are refused with
   `403` and `X-Kwa-Moving-At: <time>`). The account's release of an active name waits the same 24 hours. A link for a
   name registered for this very key without an owner (by the operator, or after an undo) gives it to the account. A
-  link from the key the name has cancels what is scheduled for it.
+  link from the key the name has cancels what is scheduled for it; with nothing scheduled it changes nothing (a pending
+  name is then held for its hour from that claim): claiming one's own name again is never refused. The same key's name
+  held by another Discord account is refused as `other_account` (a link never moves a name to another account).
+  Since the claim pages of 2026-11-30 (kw-claim-flow; no change on the mod's side) an account that holds another name
+  gives it up in the same step as the claim (Release that name and claim this one), by the usual rules: a pending one
+  is free at once, an active one keeps reaching its server for the same 24 hours and stops counting for the account at
+  once. A refused link may be used again for the rest of its 15 minutes.
 
 The mod never logs the link (only the console's answer file and the Settings page show it); whoever opens it first
 may claim the name for this key, so the owner opens it themselves. A Discord account holds one live name; the
@@ -389,6 +395,7 @@ refusal.
 
 | Mod version | Change |
 |---|---|
+| 0.2.2 | No change on the wire. The mod tries the relay link at once (instead of at the next 4 s retry) when a setup surface asks whether this server's key holds a name already, and makes no claim link when it does. The relay and claim pages of 2026-11-30 (hosted side): a re-claim with the name's own key is never refused (§1.1), `other_account`, and the claim that gives up the account's other name in the same step. |
 | 0.1.4 | `launcher-endpoint.json` names the panel's working public address and its certificate (`public`, `publicSha256`, §7); the launcher's login through the relay before the owner exists is refused (`launcher_setup_this_machine`, §7.1). No relay or broker change. |
 | 0.1.1 | Claim links on the claim pages' own origin, `https://claim.<ZONE>/claim?...` (§1.1). The control link asks for notices (`X-Kwa-Notices: 1`) and takes the name notice (§3.1), ignoring notices it does not know; the `move-undo` request (§2, §3.1); the `403` with `X-Kwa-Moving-At` for a key a name moves to. |
 | 0.1.0 | First version: relay `kwa-relay/1` (control, data, dns-add, dns-remove, and claim links, §1.1), broker `v=1`, the launcher handoff. Panel names are `<name>.kiln.nexus`; the relay's API (`ORIGIN`) and the broker are on `https://frostdev.io`. The broker refuses a `return` URL on frostdev.io or its subdomains, at the apex `kiln.nexus`, at a reserved name or deeper than one label under it. |

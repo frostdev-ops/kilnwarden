@@ -281,14 +281,29 @@ public sealed class AuthService
 
     public bool OwnerExists => Accounts.OwnerExists;
 
+    internal T BeforeOwner<T>(Func<T> action)
+    {
+        lock (_setupLock)
+        {
+            if (OwnerExists) throw new Http.HttpError(409, Setup.GameWindowTexts.OwnerExistsNow);
+            return action();
+        }
+    }
+
     /// <summary>A setup token (the link in kiln.log, or one the launcher's login gets while no owner exists). Only its
     /// hash is kept; every token stops working once the owner exists.</summary>
-    public string NewSetupToken(TimeSpan? lifetime = null, SetupScope scope = SetupScope.ThisMachine)
+    public string NewSetupToken(TimeSpan? lifetime = null, SetupScope scope = SetupScope.ThisMachine) =>
+        TryNewSetupToken(lifetime, scope) ?? throw new InvalidOperationException("the owner exists");
+
+    internal string? TryNewSetupToken(TimeSpan? lifetime, SetupScope scope = SetupScope.ThisMachine)
     {
-        if (OwnerExists) throw new InvalidOperationException("the owner exists");
-        var t = SecretToken.New();
-        _setupTokens[SecretToken.Hash(t)] = new SetupGrant(lifetime is { } l ? _time.GetUtcNow() + l : DateTimeOffset.MaxValue, scope);
-        return t;
+        lock (_setupLock)
+        {
+            if (OwnerExists) return null;
+            var t = SecretToken.New();
+            _setupTokens[SecretToken.Hash(t)] = new SetupGrant(lifetime is { } l ? _time.GetUtcNow() + l : DateTimeOffset.MaxValue, scope);
+            return t;
+        }
     }
 
     /// <summary>Creates the owner account from a setup token (DESIGN §3: no default password, ever).</summary>
@@ -296,12 +311,9 @@ public sealed class AuthService
     {
         if (Limiter.Attempt(c.Ip, null) is { } wait) return RateLimited("auth.setup", c, wait, null);
         if (OwnerExists) return new SignInResult.Refused(409, "owner_exists", "the owner account exists already: sign in");
-        if (!SecretToken.IsWellFormed(token) || !_setupTokens.TryGetValue(SecretToken.Hash(token!), out var grant) || grant.Until <= _time.GetUtcNow())
-        {
-            Limiter.Fail(c.Ip, null);
-            Audit.Record(AuditLog.Entry("auth.setup", null, c.Ip, false, "wrong setup token"));
-            return new SignInResult.Refused(401, "invalid_setup_token", "the setup link is wrong or was used");
-        }
+        var tokenHash = SecretToken.IsWellFormed(token) ? SecretToken.Hash(token!) : null;
+        if (tokenHash is null || !_setupTokens.TryGetValue(tokenHash, out var grant)) return BadSetupToken(c);
+        if (grant.Until <= _time.GetUtcNow()) return BadSetupToken(c, expired: true);
         // kiln.log's link (and the launcher's) creates the owner on this machine only: a log pasted somewhere never opens
         // the panel to whoever reads it, even while hosted access is up for the console's setup (0.1.2)
         if (grant.Scope == SetupScope.ThisMachine && c.Relayed && !RemoteSetupOn())
@@ -320,8 +332,9 @@ public sealed class AuthService
         {
             if (OwnerExists) return new SignInResult.Refused(409, "owner_exists", "the owner account exists already: sign in");
             // Password work can queue: expiry must still hold when the grant is consumed, not just before hashing.
-            if (!_setupTokens.TryRemove(SecretToken.Hash(token!), out var consumed) || consumed.Until <= _time.GetUtcNow())
-                return new SignInResult.Refused(401, "invalid_setup_token", "the setup link is wrong or was used");
+            if (!_setupTokens.TryGetValue(tokenHash, out var consumed)) return BadSetupToken(c);
+            if (consumed.Until <= _time.GetUtcNow()) return BadSetupToken(c, expired: true);
+            _setupTokens.TryRemove(tokenHash, out _);
             owner = Accounts.FindByName(name) is { } existing
                 ? Accounts.Update(existing.Id, x => x with { PasswordHash = hash, Roles = [BuiltinRoles.Owner], Disabled = false, Primary = true, CredentialStamp = x.CredentialStamp + 1, PrivilegeStamp = x.PrivilegeStamp + 1 })
                 : Accounts.Add(new Account { Name = name, PasswordHash = hash, Roles = [BuiltinRoles.Owner], Primary = true, CreatedBy = "setup" });
@@ -330,6 +343,15 @@ public sealed class AuthService
         _log.Info($"{Product.Name}: owner account '{owner.Name}' created from {c.Ip}; the setup link no longer works");
         Audit.Record(AuditLog.Entry("auth.setup", null, c.Ip, true, userName: owner.Name) with { User = owner.Id });
         return StartSession(owner, "setup", false, c, null);
+    }
+
+    private SignInResult.Refused BadSetupToken(ClientInfo client, bool expired = false)
+    {
+        Limiter.Fail(client.Ip, null);
+        Audit.Record(AuditLog.Entry("auth.setup", null, client.Ip, false, expired ? "expired setup token" : "wrong setup token"));
+        return expired
+            ? new(401, "setup_link_expired", "the setup link expired: ask for a fresh one")
+            : new(401, "invalid_setup_token", "the setup link is wrong or was used");
     }
 
     // ------------------------------------------------------------------------------------------------ launcher

@@ -176,7 +176,8 @@ public sealed class SetupComponent : IWebAdminComponent, IPublicAddress
     private void OnRelayConnected()
     {
         Interlocked.Increment(ref _linkChanges);
-        if (RelayStore?.Current is { Enabled: true, Host.Length: > 0 } s && Progress.ClaimedHost != s.Host) Save(p => p.ClaimedHost = s.Host);
+        if (Relay?.Describe() is { Enabled: true, State: "connected", Host.Length: > 0 } r && Progress.ClaimedHost != r.Host)
+            Save(p => p.ClaimedHost = r.Host);
         RefreshPublic();
     }
 
@@ -295,13 +296,14 @@ public sealed class SetupComponent : IWebAdminComponent, IPublicAddress
         // what the wizard shows; owner only (core.settings.edit), a GET so no recent proof
         m.MapGet("/state", RouteAccess.Requires(CoreComponent.SettingsEdit), ctx =>
         {
+            RequireOwner(ctx);
             MaybeProbe();
             return ValueTask.FromResult(HttpResponse.Json(State(ctx)));
         });
         // the wizard's place (no setting changes): the owner, without a recent proof
         m.MapPut("/progress", RouteAccess.Requires(CoreComponent.SettingsView), ctx =>
         {
-            Owner(ctx);
+            RequireOwner(ctx);
             var body = ctx.ReadJson<JsonObject>();
             var route = body["route"]?.GetValue<string>();
             var step = body["step"]?.GetValue<string>();
@@ -316,7 +318,7 @@ public sealed class SetupComponent : IWebAdminComponent, IPublicAddress
         }, 1024);
         m.MapPost("/done", RouteAccess.Requires(CoreComponent.SettingsView), ctx =>
         {
-            var p0 = Owner(ctx);
+            var p0 = RequireOwner(ctx);
             Save(p => { p.Done = true; p.DoneAt = Time.GetUtcNow(); p.Step = "done"; });
             Audit(ctx, p0, "setup.done", null);
             return ValueTask.FromResult(HttpResponse.Json(new JsonObject { ["ok"] = true }));
@@ -324,24 +326,39 @@ public sealed class SetupComponent : IWebAdminComponent, IPublicAddress
         // Panel settings > Run the setup again
         m.MapPost("/again", RouteAccess.Requires(CoreComponent.SettingsView), ctx =>
         {
-            var p0 = Owner(ctx);
+            var p0 = RequireOwner(ctx);
             Save(p => { p.Done = false; p.Step = "route"; });
             Audit(ctx, p0, "setup.again", null);
             return ValueTask.FromResult(HttpResponse.Json(new JsonObject { ["ok"] = true }));
         });
-        // hosted access: the name, every setting it needs, and a claim link (owner, recent proof)
-        m.MapPost("/hosted", RouteAccess.Requires(CoreComponent.SettingsEdit), ctx =>
+        // hosted access: the name, every setting it needs, and a claim link (owner, recent proof). kw-claim-flow: the relay
+        // link is tried at once first; a name this server holds already needs no claim (alreadyClaimed: "Use it"), nor
+        // one moving here (movingHere)
+        m.MapPost("/hosted", RouteAccess.Requires(CoreComponent.SettingsEdit), async ctx =>
         {
-            var label = PanelNames.Normalize(ctx.ReadJson<JsonObject>()["name"]?.GetValue<string>());
+            var owner = RequireOwner(ctx);
+            var body = ctx.ReadJson<JsonObject>();
+            var label = PanelNames.Normalize(body["name"]?.GetValue<string>());
             if (PanelNames.Problem(label) is { } problem) throw new HttpError(422, problem);
-            var host = ConfigureHosted(label);
-            Audit(ctx, (WebPrincipal)ctx.User!, "setup.hosted", new JsonObject { ["host"] = host });
-            return ValueTask.FromResult(HttpResponse.Json(ClaimJson(ctx, "wizard")));
+            var host = ConfigureHosted(label, body["expectedHost"]?.GetValue<string>());
+            Audit(ctx, owner, "setup.hosted", new JsonObject { ["host"] = host });
+            var held = await HeldAsync(host, ctx.Aborted).ConfigureAwait(false);
+            ctx.Aborted.ThrowIfCancellationRequested();
+            if (Auth.Resolve(Auth.Sessions.FindByHandle(owner.Session.Handle)) is not { IsOwner: true, Restriction: Restriction.None })
+                throw new HttpError(403, "only the owner runs the setup");
+            RequireHosted(host);
+            return held switch
+            {
+                RelayClaims.Mine => HttpResponse.Json(new JsonObject { ["host"] = host, ["alreadyClaimed"] = true }),
+                RelayClaims.Moving => HttpResponse.Json(new JsonObject { ["host"] = host, ["movingHere"] = true }),
+                RelayClaims.PreviouslyClaimed => HttpResponse.Json(new JsonObject { ["host"] = host, ["previouslyClaimed"] = true }),
+                _ => HttpResponse.Json(ClaimJson(ctx, "wizard", host)),
+            };
         }, 1024);
         m.MapPost("/hosted/claim", RouteAccess.Requires(CoreComponent.SettingsEdit), ctx => ValueTask.FromResult(HttpResponse.Json(ClaimJson(ctx, "wizard"))));
         m.MapPost("/check", RouteAccess.Requires(CoreComponent.SettingsView), ctx =>
         {
-            Owner(ctx);
+            RequireOwner(ctx);
             _probe = null;
             MaybeProbe();
             return ValueTask.FromResult(HttpResponse.Json(new JsonObject { ["ok"] = true }));
@@ -349,6 +366,7 @@ public sealed class SetupComponent : IWebAdminComponent, IPublicAddress
         // an own address: the name, the port people type, how Let's Encrypt checks it (owner, recent proof)
         m.MapPost("/own", RouteAccess.Requires(CoreComponent.SettingsEdit), ctx =>
         {
+            RequireOwner(ctx);
             var body = ctx.ReadJson<JsonObject>();
             var host = (body["host"]?.GetValue<string>() ?? "").Trim().TrimEnd('.').ToLowerInvariant();
             var port = body["port"]?.GetValue<int>() ?? 0;
@@ -368,7 +386,7 @@ public sealed class SetupComponent : IWebAdminComponent, IPublicAddress
         // account per Discord user). First checks that the broker answers, unless the owner goes on anyway.
         m.MapPost("/discord/me", RouteAccess.Requires(CoreComponent.SettingsEdit), async ctx =>
         {
-            var p0 = Owner(ctx);
+            var p0 = RequireOwner(ctx);
             var anyway = ctx.ReadJson<JsonObject>()["anyway"]?.GetValue<bool>() == true;
             var store = _b.Services.TryGet<SettingsStore<IdentitySettings>>() ?? throw new HttpError(409, "Discord sign-in is not available in this build.");
             var id = _b.Services.TryGet<IdentityService>() ?? throw new HttpError(409, "Discord sign-in is not available in this build.");
@@ -407,6 +425,23 @@ public sealed class SetupComponent : IWebAdminComponent, IPublicAddress
 
     private Task<string?> BrokerCheck(string broker, CancellationToken ct) => (_o.BrokerCheck ?? CheckBrokerAsync)(broker, ct);
 
+    /// <summary>How long setup waits for the relay to say whether this server holds a name already.</summary>
+    internal static readonly TimeSpan HeldWait = TimeSpan.FromSeconds(5);
+
+    /// <summary>kw-claim-flow: whether this server holds <paramref name="host"/> already (<see cref="RelayClaims.HeldAsync"/>),
+    /// distinguishing a previously connected name from one the relay confirms now.</summary>
+    internal async Task<string> HeldAsync(string host, CancellationToken ct)
+    {
+        var held = _b.Services.TryGet<RelayClaims>() is { } claims ? await claims.HeldAsync(host, HeldWait, ct).ConfigureAwait(false) : RelayClaims.Unknown;
+        if (held != RelayClaims.Unknown) return held;
+        if (HeldNow(host)) return RelayClaims.Mine;
+        return Progress.ClaimedHost == host ? RelayClaims.PreviouslyClaimed : RelayClaims.Unknown;
+    }
+
+    /// <summary>Whether the link is up for <paramref name="host"/> now.</summary>
+    internal bool HeldNow(string host) =>
+        Relay?.Describe() is { Enabled: true, State: "connected" } r && r.Host == host;
+
     /// <summary>GET {broker}/kiln/auth/discord/health (the broker's own health page): null when it answers 200 within a
     /// few seconds, else what happened, for "Details".</summary>
     internal static async Task<string?> CheckBrokerAsync(string broker, CancellationToken ct)
@@ -434,28 +469,53 @@ public sealed class SetupComponent : IWebAdminComponent, IPublicAddress
         }
     }
 
-    private static WebPrincipal Owner(RequestContext ctx) =>
+    internal static WebPrincipal RequireOwner(RequestContext ctx) =>
         ctx.User is WebPrincipal { IsOwner: true } p ? p : throw new HttpError(403, "only the owner runs the setup");
 
     private static void Audit(RequestContext ctx, WebPrincipal p, string op, JsonObject? args) =>
         ctx.Services.TryGet<Security.IAuditSink>()?.Record(AuditLog.Entry(op, p, ctx.ClientAddress, true, args: args));
 
-    private JsonObject ClaimJson(RequestContext ctx, string source)
+    private JsonObject ClaimJson(RequestContext ctx, string source, string? expectedHost = null)
     {
+        RequireOwner(ctx);
         var claims = _b.Services.TryGet<RelayClaims>() ?? throw new HttpError(409, "hosted access is not part of this build");
         var link = claims.Make(source);
+        if (expectedHost is not null)
+        {
+            RequireHosted(expectedHost);
+            if (link.Host != expectedHost) throw new HttpError(409, HostedChanged);
+        }
         if (link.Error is { } error) throw new HttpError(409, error);
         ctx.Services.TryGet<Security.IAuditSink>()?.Record(new Security.AuditEntry(DateTimeOffset.UtcNow, ctx.User?.Id ?? "", ctx.User?.Name ?? "",
             "core.relay.claim_link", new JsonObject { ["host"] = link.Host, ["fingerprint"] = link.Fingerprint, ["source"] = source }, true, null, 0, ctx.ClientAddress));
         return new JsonObject { ["claimUrl"] = link.Url, ["host"] = link.Host, ["expires"] = link.Expires?.ToString("O") };
     }
 
+    internal const string HostedChanged = "The hosted name changed while it was being checked. Check the current name and try again.";
+
+    internal void RequireHosted(string host)
+    {
+        if (RelayStore?.Current is not { Enabled: true } current || current.Host != host)
+            throw new HttpError(409, HostedChanged);
+    }
+
     // ------------------------------------------------------------------------------------------------ writing the settings
+
+    private readonly Lock _hostingLock = new();
 
     /// <summary>Hosted access for <paramref name="label"/>: relay.json (on, the name), acme.json (the terms, DNS-01 through
     /// the relay, the name) and settings.json (tls.mode acme, the name allowed). The relay's origin and zone, the ACME
     /// directory and every other setting stay as they are. The certificate's order waits for the relay link.</summary>
-    internal string ConfigureHosted(string label)
+    internal string ConfigureHosted(string label, string? expectedHost = null)
+    {
+        lock (_hostingLock)
+        {
+            if (expectedHost is not null) RequireHosted(expectedHost);
+            return ConfigureHostedLocked(label);
+        }
+    }
+
+    private string ConfigureHostedLocked(string label)
     {
         var relayStore = RelayStore ?? throw new HttpError(409, "hosted access is not part of this build");
         var acmeStore = AcmeStore ?? throw new HttpError(409, "Let's Encrypt is not part of this build");
@@ -464,22 +524,29 @@ public sealed class SetupComponent : IWebAdminComponent, IPublicAddress
         var host = PanelNames.Host(label, r.Zone);
         r.Enabled = true;
         r.Host = host;
-        relayStore.Save(r);
+        // kw-claim-flow: the same name again writes nothing (a new relay.json would restart a link that is up)
+        var changeRelay = !Same(r, relayStore.Current);
         var a = Copy(acmeStore.Current);
         a.AcceptTerms = true;
         a.Challenge = "dns-01";
         a.Names = [host];
-        acmeStore.Save(a);
+        if (!Same(a, acmeStore.Current)) acmeStore.Save(a);
         var s = Copy(_b.Settings.Current);
         s.Tls.Mode = TlsMode.Acme;
         if (old.Length > 0 && old != host) s.AllowedHosts.RemoveAll(h => string.Equals(h, old, StringComparison.OrdinalIgnoreCase));
         if (!s.AllowedHosts.Contains(host, StringComparer.OrdinalIgnoreCase)) s.AllowedHosts.Add(host);
         if (!SameServerSettings(s, _b.Settings.Current)) _b.Settings.Save(s);
+        if (changeRelay) relayStore.Save(r);
         Save(p => p.Route = "hosted");
         return host;
     }
 
     private void ConfigureOwn(string host, int port, string challenge)
+    {
+        lock (_hostingLock) ConfigureOwnLocked(host, port, challenge);
+    }
+
+    private void ConfigureOwnLocked(string host, int port, string challenge)
     {
         var acmeStore = AcmeStore ?? throw new HttpError(409, "Let's Encrypt is not part of this build");
         var a = Copy(acmeStore.Current);
@@ -501,8 +568,9 @@ public sealed class SetupComponent : IWebAdminComponent, IPublicAddress
         Save(p => { p.Route = "own"; p.OwnHost = host; p.OwnPort = port; });
     }
 
-    private static bool SameServerSettings(ServerSettings a, ServerSettings b) =>
-        JsonSerializer.Serialize(a, DataStore.Json) == JsonSerializer.Serialize(b, DataStore.Json);
+    private static bool SameServerSettings(ServerSettings a, ServerSettings b) => Same(a, b);
+
+    private static bool Same<T>(T a, T b) => JsonSerializer.Serialize(a, DataStore.Json) == JsonSerializer.Serialize(b, DataStore.Json);
 
     // ------------------------------------------------------------------------------------------------ the checklist
 
@@ -517,18 +585,18 @@ public sealed class SetupComponent : IWebAdminComponent, IPublicAddress
         if (RelayStore?.Current is not { Enabled: true, Host.Length: > 0 } settings) return null;
         host = settings.Host;
         var r = Relay?.Describe() ?? new RelayStatus.Info(true, settings.Host, "waiting", null);
-        var linked = r.State == "connected";
-        var kind = linked ? null : r.Problem;
+        var linked = r.Host == host && r.State == "connected";
+        var kind = r.Host == host && !linked ? r.Problem : null;
         var reached = linked || kind is "unclaimed" or "moving" or "moved" or "clock" or "limited" or "busy";
         var detail = r.LastError;
         SetupStep connected = reached ? new("connected", "done")
             : kind is null ? new("connected", "working")
             : new("connected", "failed", RelayProblem(kind, settings, detail));
-        var claimedBefore = Progress.ClaimedHost == settings.Host && kind is not ("unclaimed" or "moved");
-        SetupStep claimed = linked || claimedBefore ? new("claimed", "done")
+        SetupStep claimed = linked ? new("claimed", "done")
             : kind == "unclaimed" ? new("claimed", "waiting", Note: "claim")
             : kind == "moving" ? new("claimed", "waiting", Note: "moving")
-            : kind is "moved" or "clock" ? new("claimed", "failed", RelayProblem(kind, settings, detail))
+            : kind == "moved" ? new("claimed", "failed", RelayProblem(kind, settings, detail), Note: "claim")
+            : kind == "clock" ? new("claimed", "failed", RelayProblem(kind, settings, detail))
             : new("claimed", connected.State == "done" ? "working" : "waiting");
         var secure = SecureStep(host, linked, dns01: true);
         var ready = ReadyStep($"hosted:{host}", linked && secure.State == "done");
@@ -704,6 +772,8 @@ public sealed class SetupComponent : IWebAdminComponent, IPublicAddress
             ["zone"] = relay?.Zone ?? PanelNames.Zone,
             ["address"] = _b.Server.Endpoints.FirstOrDefault()?.ToString(),
             ["launcher"] = Launcher,
+            // kw-claim-flow: the hosted name this server's relay link was up for once, for the name page's "Use it"
+            ["claimedHost"] = p.ClaimedHost,
         };
         if (HostedSteps(out var host) is { } hs)
             o["hosted"] = new JsonObject
@@ -738,19 +808,23 @@ public sealed class SetupComponent : IWebAdminComponent, IPublicAddress
 
     /// <summary><c>kilnwarden setup hosted &lt;name&gt;</c>: hosted access for the name, the claim link (console only), and
     /// while there is no owner, the hour in which the relay may connect so the owner can then sign up at the name.</summary>
-    internal string ConsoleHosted(string typed)
+    internal async Task<string> ConsoleHostedAsync(string typed)
     {
         var label = PanelNames.Normalize(typed);
         if (label.Length == 0) return SetupTexts.HostedUsage;
         if (PanelNames.Problem(label) is { } problem) return $"{problem} {SetupTexts.HostedUsage}";
         var host = ConfigureHosted(label);
-        var owner = Auth.OwnerExists;
-        if (!owner) _window.Extend();
-        var claimed = Progress.ClaimedHost == host;
+        if (!Auth.OwnerExists) _window.Extend();
+        var held = await HeldAsync(host, CancellationToken.None).ConfigureAwait(false);
+        RequireHosted(host);
         string? url = null;
-        if (!claimed && _b.Services.TryGet<RelayClaims>() is { } claims)
+        if (held is not (RelayClaims.Mine or RelayClaims.Moving or RelayClaims.PreviouslyClaimed))
         {
+            var claims = _b.Services.TryGet<RelayClaims>();
+            if (claims is null) return $"Hosted access is set to {host}, but no claim link is available.";
             var link = claims.Make("console");
+            RequireHosted(host);
+            if (link.Host != host) throw new HttpError(409, HostedChanged);
             if (link.Error is { } e) return $"Hosted access is set to {host}, but no claim link: {e}.";
             url = link.Url;
             _b.Services.TryGet<Security.IAuditSink>()?.Record(new Security.AuditEntry(DateTimeOffset.UtcNow, "", "console", "core.relay.claim_link",
@@ -758,14 +832,14 @@ public sealed class SetupComponent : IWebAdminComponent, IPublicAddress
         }
         _b.Services.TryGet<Security.IAuditSink>()?.Record(new Security.AuditEntry(DateTimeOffset.UtcNow, "", "console", "setup.hosted",
             new JsonObject { ["host"] = host }, true, null, 0, null));
-        return SetupTexts.HostedStarted(host, url, owner);
+        return SetupTexts.HostedStarted(host, url, Auth.OwnerExists, held);
     }
 
     /// <summary><c>kilnwarden setup</c> while hosted access is on and no owner exists: the checklist, and once the name has
     /// its trusted certificate, the one-time link to create the owner there (30 minutes; never in kiln.log).
     /// <paramref name="game"/>: the game's <c>/kilnwarden setup</c> (0.1.5), whose link works for
     /// <see cref="ConsoleCommands.GameLinkLife"/>.</summary>
-    internal string? ConsoleHostedProgress(Func<string, string> hostedLink, bool game = false)
+    internal string? ConsoleHostedProgress(Func<string, string?> hostedLink, bool game = false)
     {
         // settings.json remoteSetup (before 0.1.2): kiln.log's kind of link works from anywhere, so that block stays
         if (Auth.OwnerExists || _b.Settings.Current.RemoteSetup || HostedSteps(out var host) is not { } steps) return null;
@@ -774,7 +848,8 @@ public sealed class SetupComponent : IWebAdminComponent, IPublicAddress
         // The last step validates both the served certificate and trust, just as the owner's browser will.
         var ready = steps.All(s => s.State == "done");
         var life = game ? ConsoleCommands.GameLinkLife : HostedLinkLife;
-        return SetupTexts.HostedProgress(host, steps, ready ? hostedLink(host) : null, game, (int)life.TotalMinutes);
+        var link = ready ? hostedLink(host) : null;
+        return ready && link is null ? null : SetupTexts.HostedProgress(host, steps, link, game, (int)life.TotalMinutes);
     }
 
     /// <summary>The checklist lines for <c>kilnwarden status</c>.</summary>

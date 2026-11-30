@@ -155,8 +155,8 @@ public sealed class GameSetupTests
         SetupStep[] waiting = [new("connected", "done"), new("claimed", "todo", Note: "claim"), new("secure", "todo"), new("ready", "todo")];
         var claim = SetupTexts.HostedProgress("alpha.kiln.nexus", waiting, null, game: true, minutes: 15);
         Assert.Contains("[ ] Name claimed (alpha.kiln.nexus): waiting for your claim", claim);
-        Assert.EndsWith("Next: open the claim link and sign in with Discord. No link, or it expired? Run kilnwarden setup hosted alpha in the server console " +
-                        "(or upload it as kiln/control/console/setup.txt).", claim);
+        Assert.EndsWith("Next: open the claim link and sign in with Discord. No link, or it expired? Open Kiln menu > Server > Kilnwarden in the game for a " +
+                        "fresh one in one step, or run kilnwarden setup hosted alpha in the server console (or upload it as kiln/control/console/setup.txt).", claim);
         SetupStep[] secure = [new("connected", "done"), new("claimed", "done"), new("secure", "working"), new("ready", "todo")];
         Assert.EndsWith("Next: wait about a minute, then type /kilnwarden setup again.", SetupTexts.HostedProgress("alpha.kiln.nexus", secure, null, game: true, minutes: 15));
         var ready = SetupTexts.HostedProgress("alpha.kiln.nexus", secure, "https://alpha.kiln.nexus/setup#token=T", game: true, minutes: 15);
