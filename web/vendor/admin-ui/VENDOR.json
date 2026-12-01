@@ -1,20 +1,14 @@
 {
   "package": "@kiln/admin-ui",
-  "kilnCommit": "edf39af2687e77aaf72f37e92696692ed84e1181",
-  "kilnSubject": "roadmap: dev.32.1 names the Windows frame rate fix for mods made for older Kiln",
+  "kilnCommit": "845ccf71d04f1b9d4c1036dc1ee1e9a2106382b5",
+  "kilnSubject": "Merge commit 'ae9b7c6e' into dev32/int33",
   "built": "bun run build:admin-ui (launcher/)",
-  "patches": [
-    {
-      "file": "scripts/admin-ui-heal-default.patch",
-      "sha256": "efd01aa2c68d671386e558bb0dae8858e6c0548268224aab3f6b76ce04e3e259"
-    }
-  ],
   "files": {
-    "dist/admin-ui.css": "fa43f5b61739d4149f8d996c4c11b2e40f412c14290e64e3d85b3d4ea8fef465",
-    "dist/admin-ui.js": "09c14615330c0b123d1b1f8cb1eb8d3ada9d3fb0ca9b021df6829353fc37bf06",
+    "dist/admin-ui.css": "ffd7dbfc31b05b52c9a0b6af8f732cf07eb599349c34441fd53f7828628380de",
+    "dist/admin-ui.js": "c9faf772e457d4b1a45c4be42a68300e1408cce8fda6182b41ae116d537ec206",
     "dist/types/admin/ConnectionBar.d.ts": "03a11bad2cb8b183db26d4947c95a65ac6348466808d41a89816621c64aa4b90",
     "dist/types/admin/api/creatures-admin.d.ts": "bfcc97f64b3dd7d5d33b7b407c3a1dfcafefecf5e5ff706def40cbda653e8256",
-    "dist/types/admin/api/protect-admin.d.ts": "48527fca0734ad69de527639a3d14b53e5a366fc08fb0dcd0962363290e1942d",
+    "dist/types/admin/api/protect-admin.d.ts": "b826f081cac1c5a91655a15467fad78dff3b652d7d0d0717026f1f686944fe53",
     "dist/types/admin/api/stats-admin.d.ts": "ccc206bdea4561c8ddb7e6e7750d7ec40ea76faa3ff7375189b93474e8c209c6",
     "dist/types/admin/catalog.d.ts": "1571993931b13b4b2b00ffc31e9bab2d0fd0aff8550500ca01a519fcfacc165f",
     "dist/types/admin/index.d.ts": "9ce2c367a42264eecb9311643ce32c45c72a96cf84a887ac3de28ee6db568da6",
@@ -37,7 +31,7 @@
     "dist/types/admin/pages/AdminWorldPage.d.ts": "1083ef87a4930b25d2553be7e3a55538ad7b3ff1fa357a1d5d31264f405a4a13",
     "dist/types/admin/pages/AdminZonesPage.d.ts": "1083ef87a4930b25d2553be7e3a55538ad7b3ff1fa357a1d5d31264f405a4a13",
     "dist/types/admin/pick/MapPick.d.ts": "9ba24f2e778a152bf25d72f51ef13a54c3834fbff0cb4603aa7e552170d8d2ae",
-    "dist/types/admin/types.d.ts": "c3f678da2d01943f1005d0c8d7e6b7424bfe58ceecb95cbc1c4df386f6361355",
+    "dist/types/admin/types.d.ts": "e9af559d0615a9fab49a768b37fa95fda6721af0df80d518bd54266a126d265a",
     "dist/types/admin/ui/index.d.ts": "1f18ab9fc221fe82c35bc850f9f34835fcb07e3cb68b9335dd04735d2554b09b",
     "dist/types/admin/web.d.ts": "e7509deabd39994b76166496388b51fb33b56aa358382575dab6f6a5b99e870e",
     "dist/types/api/admin.d.ts": "1a8ffea2c58cee5337c8f02b5842a393c129d15ac3d7a90401f710817591fa5d",

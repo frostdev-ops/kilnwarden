@@ -1,7 +1,7 @@
 // Kilnwarden 0.2.3: the zone presets of Kiln 0.2.0-dev.32.1's admin pages (AlphaNovaLight asked for them) over the mock
-// Kiln.Admin (kap-mock.py, deckout_mock.py: zones_add, zones_list and gameplay_status as Kiln.Admin 0.2.0-dev.32.1 has
+// Kiln.Admin (kap-mock.py, deckout_mock.py: zones_add, zones_list and gameplay_status as Kiln.Admin 0.2.0-dev.32.3 has
 // them). The map's "New zone here…" offers the PvP zone and Safe zone tiles; a new Safe zone starts with its heal switch
-// OFF and "keep enemies off" ON (web/scripts/admin-ui-heal-default.patch), and sends what the switches say; a change to
+// OFF and "keep enemies off" ON (Kiln's own admin pages since 0.2.0-dev.32.2), and sends what the switches say; a change to
 // one field of a zone keeps the rest; a server whose Kiln.Admin lists no zone effects (older than 0.2.0-dev.32.1: its
 // gameplay_status is rewritten here on the page's KAP socket) gets the tiles without the switches, and no heal or calm
 // key. The tests share the run's mock server and run in this order. Screenshots in KWA_SCREENS (zones-*).
@@ -262,6 +262,51 @@ test('a server without the zone effects (Kiln older than 0.2.0-dev.32.1): the ti
   await form.getByTestId('zone-kind-advanced').click();
   await expect(form.getByRole('checkbox', { name: 'Build', exact: true })).toBeChecked();
   await expect(form.getByText('For players inside')).toHaveCount(0);
+  expect(errors).toEqual([]);
+  await ctx.close();
+});
+
+// Kilnwarden 0.2.4: box zones (Kiln 0.2.0-dev.32.3's admin pages and Kiln.Admin's zone shapes; AlphaNovaLight asked for
+// them): the map's "New zone here…" as a box with a handle on each side and corner, sent as shape and size with no
+// radius; the Zones page's row with its sides; a size change there; "Change the size…" in the map's menu.
+test('box zones: a box from the map with its handles, sent as shape and size; its sides on the Zones page, changed there and on the map', async ({ browser }) => {
+  const { ctx, page, errors, sent } = await owner(browser);
+  const menu = await newZoneHere(page, 0.42, 0.62);
+  await menu.getByTestId('zone-shape-box').click();
+  await expect(page.locator('.ka-box-grip')).toHaveCount(9);
+  await expect(menu.getByTestId('zone-size-readout')).toContainText('60 × 60 m, 60 m high');
+  await menu.getByRole('spinbutton', { name: 'East–west' }).focus();
+  await page.keyboard.press('PageUp');
+  await menu.getByTestId('zone-height-house').click();
+  await expect(menu.getByTestId('zone-size-readout')).toContainText('70 × 60 m, 30 m high');
+  await page.getByTestId('zone-kind-pvp').click();
+  await page.screenshot({ path: resolve(SHOTS, 'zones-map-box.png'), animations: 'disabled' });
+  await menu.getByPlaceholder('Zone name').fill('Gatehouse');
+  await menu.getByRole('button', { name: 'Add zone', exact: true }).click();
+  await expect.poll(() => adds(sent).at(-1)).toMatchObject({ name: 'Gatehouse', shape: 'box', size: { x: 70, y: 30, z: 60 }, pvp: 'arena', deny: [] });
+  expect('radius' in adds(sent).at(-1)!).toBe(false);
+  await expect(page.locator('.ka-zone.ka-zone-pvp span', { hasText: 'Gatehouse' })).toBeVisible();
+
+  await page.goto(ZONES);
+  const row = page.getByRole('row', { name: /Gatehouse/ });
+  await expect(row.locator('.ka-zone-size[data-shape="box"]')).toContainText('70 × 60 × 30 m');
+  await row.click();
+  const form = page.locator('form', { has: page.getByText('Change Gatehouse', { exact: true }) });
+  await expect(form.getByTestId('zone-plan')).toBeVisible();
+  await form.getByRole('spinbutton', { name: 'North–south' }).focus();
+  await page.keyboard.press('Shift+ArrowUp');
+  await page.screenshot({ path: resolve(SHOTS, 'zones-page-box.png'), animations: 'disabled' });
+  await form.getByRole('button', { name: 'Save zone' }).click();
+  await expect.poll(() => adds(sent).at(-1)).toMatchObject({ name: 'Gatehouse', shape: 'box', size: { x: 70, y: 30, z: 70 } });
+  await expect(row.locator('.ka-zone-size')).toContainText('70 × 70 × 30 m');
+
+  await row.click();
+  await form.getByTestId('zone-shape-on-map').click();
+  const sizeMenu = page.locator('.ka-map-menu');
+  await expect(sizeMenu).toContainText('Size of Gatehouse');
+  await sizeMenu.getByTestId('zone-height-tower').click();
+  await sizeMenu.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect.poll(() => adds(sent).at(-1)).toMatchObject({ name: 'Gatehouse', shape: 'box', size: { x: 70, y: 100, z: 70 } });
   expect(errors).toEqual([]);
   await ctx.close();
 });

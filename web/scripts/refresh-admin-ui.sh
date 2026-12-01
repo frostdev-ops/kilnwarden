@@ -19,6 +19,8 @@
 #       commit and the patches. Only with --export: a kiln worktree is never changed.
 #
 #   0.2.3: web/scripts/refresh-admin-ui.sh --export <kiln repo> v0.2.0-dev.32.1 --patch web/scripts/admin-ui-heal-default.patch
+#   0.2.4: web/scripts/refresh-admin-ui.sh --export <kiln repo> <the 0.2.0-dev.32.3 zone shapes commit> (no patch: the heal
+#          default of 0.2.3's patch is in Kiln's own admin pages since 0.2.0-dev.32.2)
 set -euo pipefail
 here=$(cd "$(dirname "$0")/.." && pwd)
 dest="$here/vendor/admin-ui"

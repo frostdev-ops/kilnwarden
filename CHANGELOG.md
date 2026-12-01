@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.2.4 (2026-12-01)
+
+Kilnwarden 0.2.4 needs Kiln 0.2.0-dev.31.35 or later on the server, as 0.2.3 did. It brings the admin pages of Kiln
+0.2.0-dev.32.3: a zone can be a box with its own size per side, not only a sphere. Thanks to AlphaNovaLight, who asked
+for zones shaped like a square or a rectangle.
+
+- **Box zones.** The Zones page and the map's **New zone here…** have two new tiles, **Sphere** and **Box**. A box has a
+  length for each side (east-west, north-south and the height, 1 to 4000 m each) and lines up with the map; it is
+  never turned. Everything a zone does works the same inside a box: refused actions with owners and admins, Safe and PvP
+  zones, healing and keeping enemies off.
+- **Draw it on the map.** A box being made has a handle on each side (that side moves, the opposite one stays), on each
+  corner (hold Shift to keep it square) and in the middle (moves it). Sides snap to whole metres; hold Alt to leave the
+  steps. Each side also has a chip you scroll or drag sideways (Shift: 10 m steps), and the height has a slider with
+  presets from a low wall to **Ground to sky**. The size reads as you go: "120 × 20 m, 30 m high".
+- **On the Zones page** a box shows the box seen from above, with the same handles, and **Shape it on the map** opens
+  a saved box there. The table's **Size** column shows each zone's shape and size. A box zone's menu on the map has
+  **Change the size…** instead of "Change the radius…".
+- **Box zones need Kiln 0.2.0-dev.32.3 on the server.** With an older Kiln the Box tile is off and says so; spheres
+  work as before. The map now draws every box zone as a box (a base's zone too, which was drawn as a circle).
+- **An icon.** The mod now has its own icon in the Kiln Launcher and in Kiln's in-game menu (Kiln 0.2.0-dev.32.2 or
+  newer).
+- **No local patch any more.** 0.2.3's change to the admin pages (a new Safe zone starts with healing off) is part of
+  Kiln's own admin pages since 0.2.0-dev.32.2, so Kilnwarden builds them from Kiln as they are.
+
 ## 0.2.3 (2026-11-30)
 
 Kilnwarden 0.2.3 needs Kiln 0.2.0-dev.31.35 or later on the server, as 0.2.2 did. It brings the admin pages of Kiln

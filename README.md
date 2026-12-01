@@ -32,7 +32,9 @@ updates, player activity, metrics, webhooks, an audit log and an optional public
   combat, creatures, content, game data, saves and backups, configs, permissions and crash reports.
 - **Zones from the map:** right-click, **New zone here…**, and pick a **PvP zone** or a **Safe zone** (no PvP; with
   Kiln 0.2.0-dev.32.1 or later on the server it also keeps enemies off the players inside, and heals them if you switch
-  healing on), or the full form with what the zone refuses and who owns it. The Bases page lists each Flame Altar of a base.
+  healing on), or the full form with what the zone refuses and who owns it. A zone is a **Sphere** or a **Box** with
+  its own size per side, drawn on the map with a handle on each side and corner (boxes need Kiln 0.2.0-dev.32.3 or later
+  on the server). The Bases page lists each Flame Altar of a base.
 - **Every command as a form:** the commands of Kiln and of every mod on your server, with pickers for players and
   items, sliders for numbers, and switches and dropdowns, checked before they run. A console with completion and
   history for the rest. Save the commands you use often and pin them to the overview.

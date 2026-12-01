@@ -292,11 +292,12 @@ class DeckOut:
 
     def op_gameplay_status(self, req):
         # the zone effects this Kiln.Admin has, and calm working (Combat.Shelter there)
-        return {**super().op_gameplay_status(req), "zoneEffects": ["heal", "calm"], "calmActive": True, "calmReason": None}
+        # and (0.2.0-dev.32.3) the zone shapes zones_add takes
+        return {**super().op_gameplay_status(req), "zoneEffects": ["heal", "calm"], "calmActive": True, "calmReason": None, "zoneShapes": ["sphere", "box"]}
 
     @staticmethod
     def _zone_row(z):
-        return {"kinds": None, "pvp": None, "base": None, "baseFound": None, "shape": "sphere", "min": None, "max": None,
+        return {"kinds": None, "pvp": None, "base": None, "baseFound": None, "shape": "sphere", "min": None, "max": None, "size": None,
                 **z, "heal": z.get("heal"), "calm": bool(z.get("calm")), "calmActive": bool(z.get("calm")), "calmReason": None}
 
     def op_zones_list(self, _):
@@ -337,6 +338,15 @@ class DeckOut:
         if not deny and pvp is None and heal is None and not calm:
             raise _err(ma, "a zone refuses at least one action, is a safe or arena zone, heals or is calm")
         base = (had.get("base") if kept("base") else req.get("base")) or None
+        # the zone shapes (Kiln.Admin 0.2.0-dev.32.3): shape left out or null keeps the zone's (a new zone is a sphere); a
+        # box is its centre and size {x, y, z} (each side 1 to 4000 m) and takes no radius but exactly the listed one
+        shape = req.get("shape")
+        if shape not in (None, "sphere", "box"):
+            raise _err(ma, 'shape must be "sphere", "box" or null')
+        if base and (shape == "sphere" or req.get("size") is not None):
+            raise _err(ma, f"zone '{name}' follows a base: its shape and size are the base's box (send base: null to give it a shape of its own)")
+        own = had if had and had.get("shape") == "box" and not had.get("base") else None
+        box = not base and (shape == "box" or (shape is None and own is not None))
         z = {"name": name, "id": had["id"] if had else 100 + len(self.zones), "active": True, "deny": deny, "owners": owners,
              "allowAdmins": allow, "kinds": kinds, "pvp": pvp, "heal": heal, "calm": calm, "base": base}
         if base:
@@ -345,13 +355,33 @@ class DeckOut:
                 raise _err(ma, f"no base has the Flame Altar {base} now")
             mn, mx = b["min"], b["max"]
             z.update(pos={"x": (mn["x"] + mx["x"]) / 2, "y": mn["y"], "z": (mn["z"] + mx["z"]) / 2},
-                     radius=((mx["x"] - mn["x"]) ** 2 + (mx["z"] - mn["z"]) ** 2) ** 0.5 / 2, shape="box", min=dict(mn), max=dict(mx), baseFound=True)
+                     radius=((mx["x"] - mn["x"]) ** 2 + (mx["z"] - mn["z"]) ** 2) ** 0.5 / 2, shape="box", min=dict(mn), max=dict(mx), size={k: mx[k] - mn[k] for k in "xyz"}, baseFound=True)
+        elif box:
+            if req.get("radius") is not None and not (own and req["radius"] == own["radius"]):
+                raise _err(ma, f"zone '{name}' is a box: its size is set per side (size {{x, y, z}}, in a newer Kilnwarden), not with radius"
+                           if own else "a box has a size per side, not a radius: send size {x, y, z} and leave radius out")
+            sz = req.get("size")
+            ok = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and 1 <= v <= 4000
+            if sz is not None and not (isinstance(sz, dict) and all(ok(sz.get(k)) for k in "xyz")):
+                raise _err(ma, "size must be {x, y, z}, each 1 to 4000 metres (the full length of each side)")
+            from_box = {k: had["max"][k] - had["min"][k] for k in "xyz"} if had and had.get("min") and had.get("max") else None
+            size = dict(sz) if sz is not None else dict(own["size"]) if own else from_box
+            if size is None:
+                raise _err(ma, "a box zone needs size {x, y, z} (the full length of each side, 1 to 4000 metres)")
+            # a base's box out of range: Kiln.Admin refuses it as a size out of range, with these words
+            if not all(ok(v) for v in size.values()):
+                raise _err(ma, "size must be {x, y, z}, each 1 to 4000 metres (send an explicit size when leaving this base)")
+            pos = {k: (had["pos"][k] if kept(k) else self._num(req, k)) for k in "xyz"}
+            z.update(pos=pos, size=size, radius=max(1.0, (size["x"] ** 2 + size["z"] ** 2) ** 0.5 / 2), shape="box",
+                     min={k: pos[k] - size[k] / 2 for k in "xyz"}, max={k: pos[k] + size[k] / 2 for k in "xyz"}, baseFound=None)
         else:
+            if req.get("size") is not None:
+                raise _err(ma, 'size is for a box zone (shape "box")')
             # a centre or radius left out: the zone's
             radius = had["radius"] if kept("radius") else self._num(req, "radius")
             if not 1 <= radius <= 2000:
                 raise _err(ma, "radius must be 1 to 2000 metres")
-            z.update(pos={k: (had["pos"][k] if kept(k) else self._num(req, k)) for k in "xyz"}, radius=radius, shape="sphere", min=None, max=None, baseFound=None)
+            z.update(pos={k: (had["pos"][k] if kept(k) else self._num(req, k)) for k in "xyz"}, radius=radius, shape="sphere", min=None, max=None, size=None, baseFound=None)
         self.zones = [x for x in self.zones if x["name"].lower() != name.lower()] + [z]
         self.note(f"zone '{name}' set: deny {','.join(deny) or '-'}" + (f", pvp {pvp}" if pvp else "") + (f", heals {heal:g}%" if heal else "") + (", calm" if calm else ""))
         return self.op_zones_list({})
