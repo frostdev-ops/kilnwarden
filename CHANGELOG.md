@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.2.5 (2026-12-03)
+
+Kilnwarden 0.2.5 needs Kiln 0.2.0-dev.31.35 or later on the server, as 0.2.4 did. It brings the admin pages of Kiln
+0.2.0-dev.32.16: a map that is easier to read.
+
+- **Bigger names and icons on the map.** In the Map page's **Markers** tab, **Label text size** and **Icon size** each
+  have Small, Medium, Large and Extra large, shown as samples, and **Label font** has Original, Sans and System.
+  Medium keeps the original sizes. Original gives place names the launcher's decorative lettering; Sans uses the
+  panel's lettering. The choices work on place names, player names, waypoints, zones and Flame Altars, also without
+  the map art, and the map in **Pick a spot on the map**.
+- **Kept in your browser.** Your choice stays after a reload and the next time you sign in on that browser. Another
+  browser or computer starts with the map as it was. Nothing new is needed on the server.
+- **World settings that fit your server.** The World page lists only the settings your server's game version has. A
+  setting the game no longer has, such as fishing difficulty after a recent game update, no longer shows as a row
+  that cannot be set.
+- **Zone menus with the keyboard.** In a zone's menu on the Zones page, the arrow keys, Home and End move between the
+  items, and Escape goes back to the button that opened the menu.
+
 ## 0.2.4 (2026-12-01)
 
 Kilnwarden 0.2.4 needs Kiln 0.2.0-dev.31.35 or later on the server, as 0.2.3 did. It brings the admin pages of Kiln

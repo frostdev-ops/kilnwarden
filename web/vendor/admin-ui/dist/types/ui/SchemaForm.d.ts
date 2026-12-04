@@ -15,6 +15,7 @@ export interface SchemaFormProps {
     /** Field labels by path, for a card whose key names do not read as words ("graphics.fpsCap": "Frame cap"); an entry
      *  without one is named from its key. */
     labels?: Record<string, string>;
+    optionLabels?: Record<string, Record<string, string>>;
     /** A long comment shows its first clause, with More for the rest (Settings: one line of help per row). */
     clamp?: boolean;
 }
@@ -35,7 +36,7 @@ export declare function hardRange(e: SnapshotEntry): {
 };
 /** Client-side check mirroring Kiln.Api's rules (the backend validates again). */
 export declare function checkValue(e: SnapshotEntry, v: Json): string | null;
-export declare function SchemaForm({ schema, values, onChange, onReset, errors, pending, disabled, filter, labels, clamp }: SchemaFormProps): import("react").JSX.Element;
+export declare function SchemaForm({ schema, values, onChange, onReset, errors, pending, disabled, filter, labels, optionLabels, clamp }: SchemaFormProps): import("react").JSX.Element;
 /** A long comment's line of help (null: the comment is short enough to show whole). The part before the colon is kept
  *  when it says what the entry is ("A small readout in a corner of the game: …"); when it only names the subject
  *  ('With the DLSS render size custom: render width…', "Kiln's frame cap: the game renders…", "Chat history: Up/Down…"),

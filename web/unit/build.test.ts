@@ -31,19 +31,19 @@ describe("unused font faces", () => {
     expect(dropFontFaces(css, [])).toEqual({ css, dropped: 0 });
   });
 
-  test("the vendored admin pages' stylesheet has exactly the launcher's faces the build drops, and Inconsolata", () => {
+  test("the vendored stylesheet keeps the map's display and mono faces while unused UI/label faces go", () => {
     const { readFileSync } = require("node:fs") as typeof import("node:fs");
     const { resolve } = require("node:path") as typeof import("node:path");
     const css = readFileSync(resolve(import.meta.dir, "../vendor/admin-ui/dist/admin-ui.css"), "utf8");
     const families = [...css.matchAll(/@font-face\s*\{\s*font-family\s*:\s*["']?([^;"'}]+)/g)].map((m) => m[1].trim());
     expect([...new Set(families)].sort()).toEqual(["Alegreya Sans", "Alegreya Sans SC", "Grenze Gotisch", "Inconsolata"]);
-    const { css: out, dropped } = dropFontFaces(css, ["Grenze Gotisch", "Alegreya Sans", "Alegreya Sans SC"]);
-    expect(dropped).toBe(7);
+    const { css: out, dropped } = dropFontFaces(css, ["Alegreya Sans", "Alegreya Sans SC"]);
+    expect(dropped).toBe(6);
     expect(out.includes("font-family:Inconsolata")).toBe(true);
-    // no rule names a dropped family itself: they are reached through the three tokens only (--k-font-display, -ui and
-    // -label, which the panel's theme re-points), so nothing asks for a face that is gone
-    expect(/font-family\s*:\s*["']?(Grenze Gotisch|Alegreya Sans)/.test(out)).toBe(false);
-    expect([...out.matchAll(/(Grenze Gotisch|Alegreya Sans)/g)].length).toBe(4); // in the tokens' values: display, ui, label (twice)
+    expect(out.includes("font-family:Grenze Gotisch")).toBe(true);
+    expect(extractInlineFonts(out).fonts).toHaveLength(2);
+    // The dropped UI/label families remain only in the upstream tokens that the panel's theme overrides.
+    expect(/font-family\s*:\s*["']?Alegreya Sans/.test(out)).toBe(false);
   });
 });
 

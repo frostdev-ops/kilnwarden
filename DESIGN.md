@@ -15,7 +15,7 @@ panel over HTTPS from inside the dedicated server process.
 | Public page | Yes, optional |
 | Delivery | Standalone mod (own repo, own releases) |
 | Relay | Encrypted traffic only: SNI passthrough, frostdev.io never decrypts |
-| Kiln-side changes | In Kiln itself (section 9); the mod needs Kiln 0.2.0-dev.31.35 or later (0.2.1 to 0.2.4; 0.2.3's zone presets heal and keep enemies off only with Kiln 0.2.0-dev.32.1 on the server; 0.2.4's box zones need Kiln 0.2.0-dev.32.3 on the server; 0.2.0-dev.31.33 for 0.2.0, 0.2.0-dev.31.31 for 0.1.5 to 0.1.8) |
+| Kiln-side changes | In Kiln itself (section 9); the mod needs Kiln 0.2.0-dev.31.35 or later (0.2.1 to 0.2.5; 0.2.3's zone presets heal and keep enemies off only with Kiln 0.2.0-dev.32.1 on the server; 0.2.4's box zones need Kiln 0.2.0-dev.32.3 on the server; 0.2.0-dev.31.33 for 0.2.0, 0.2.0-dev.31.31 for 0.1.5 to 0.1.8) |
 | TLS engine | Native rustls DLL (`kwtls`, versioned file name, static CRT) behind a `TlsServer` seam; SslStream only as a fallback (Wine's SChannel does RSA + TLS 1.2 only and sends no chains) |
 
 ## 1. Shape

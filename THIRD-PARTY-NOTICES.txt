@@ -55,7 +55,7 @@ SOFTWARE.
 ========================================================================
 AlegreyaSans
 AlegreyaSansSC
-(in the vendored @kiln/admin-ui stylesheet of this repository; since 0.2.1 the built web app no longer carries these two, nor Grenze Gotisch below)
+(in the vendored @kiln/admin-ui stylesheet of this repository; since 0.2.1 the built web app no longer carries these two; 0.2.5 restores Grenze Gotisch below for the map's Original place names)
 
 Copyright 2013 The Alegreya Sans Project Authors (https://github.com/huertatipografica/Alegreya-Sans)
 

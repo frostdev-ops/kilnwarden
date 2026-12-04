@@ -21,6 +21,8 @@
 #   0.2.3: web/scripts/refresh-admin-ui.sh --export <kiln repo> v0.2.0-dev.32.1 --patch web/scripts/admin-ui-heal-default.patch
 #   0.2.4: web/scripts/refresh-admin-ui.sh --export <kiln repo> <the 0.2.0-dev.32.3 zone shapes commit> (no patch: the heal
 #          default of 0.2.3's patch is in Kiln's own admin pages since 0.2.0-dev.32.2)
+#   0.2.5: web/scripts/refresh-admin-ui.sh <a clean detached worktree of Kiln v0.2.0-dev.32.16> (no patch: the map's
+#          readability settings live in the browser, so the panel needs nothing new for them)
 set -euo pipefail
 here=$(cd "$(dirname "$0")/.." && pwd)
 dest="$here/vendor/admin-ui"

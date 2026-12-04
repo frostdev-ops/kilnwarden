@@ -31,8 +31,8 @@ export function extractInlineFonts(css: string, prefix = ""): { css: string; fon
 }
 
 /** `css` without the @font-face rules of `families` (exact names, quoted or not), and how many rules went. The
- * panel's theme replaces the launcher's three text faces (src/theme/tokens.css re-points --k-font-display, -ui and
- * -label), so their files would only be dead weight in the mod: the vendored stylesheet itself is not touched. */
+ * panel's theme replaces the launcher's UI/label faces (src/theme/tokens.css). The display face is kept for the map's
+ * Original place names; unused families add no files to the mod. The vendored stylesheet itself is not touched. */
 export function dropFontFaces(css: string, families: readonly string[]): { css: string; dropped: number } {
   const want = new Set(families.map((f) => f.toLowerCase()));
   let dropped = 0;
