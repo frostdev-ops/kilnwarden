@@ -6,7 +6,7 @@
     <WebAdminModId>kilnwarden</WebAdminModId>
     <WebAdminProductName>Kilnwarden</WebAdminProductName>
     <WebAdminNamespace>Kilnwarden</WebAdminNamespace>
-    <WebAdminVersion>0.2.7</WebAdminVersion>
+    <WebAdminVersion>0.2.8</WebAdminVersion>
     <!-- The Kiln this mod needs (kiln.mod.json "dependencies"). Kiln.Sdk stamps apiVersion 0.2.19 (Kiln 0.2.0-dev.31.9 and
          later), Kiln.Admin 30.9 added the KAP ops it uses, and 0.1.5's server operations and mod removal use Kiln.Admin's
          update_remove, supervisor_get/supervisor_set and backup_delete (Kiln 0.2.0-dev.31.31); 0.2.0's in-game window

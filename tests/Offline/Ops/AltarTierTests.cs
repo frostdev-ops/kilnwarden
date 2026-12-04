@@ -337,6 +337,37 @@ public sealed class AltarTierTests
     }
 
     [Fact]
+    public async Task Undo_that_Kiln_refuses_before_removing_anything_leaves_no_notice()
+    {
+        // (0.2.8) Kiln 0.2.0-dev.32.18's bases_remove_altar answers KAP code `refused` for every error before anything is
+        // removed (op_failed only when the game throws mid-removal): the res frame comes through KapClient as Kiln sent it
+        var w = new AltarWorld();
+        await using var h = await StartAsync(w);
+        using var admin = await h.UserAsync("alice", BuiltinRoles.Admin);
+        await admin.ReauthAsync();
+        var placed = await OpsHarness.Client.JsonAsync(await admin.PostAsync("/api/bases/altars", new { x = 3000, z = 2000, owner = new { player = "76561198000000001" } }));
+        var entity = placed!["entity"]!.GetValue<long>();
+        h.Kap.Answer = req => req["op"]!.GetValue<string>() == "bases_remove_altar"
+            ? AltarWorld.Fail(req, "a mod refused the removal (BuildEditingEvent); nothing changed", "refused") : w.Answer(req);
+        var refused = await admin.DeleteAsync($"/api/bases/altars/{entity}");
+        Assert.Equal(HttpStatusCode.BadGateway, refused.StatusCode);
+        Assert.Equal("kap_refused", await OpsHarness.Client.CodeAsync(refused));
+        Assert.Contains("nothing changed", await refused.Content.ReadAsStringAsync());
+        Assert.Single(h.Kap.Requests("bases_remove_altar"));
+        // no persistent notice: no journal file, none on the spot check, and the altar is still there
+        Assert.False(File.Exists(Path.Combine(h.DataDir, "bases", "altar-pending.json")));
+        var spot = await OpsHarness.Client.JsonAsync(await admin.GetAsync("/api/bases/altars/spot?x=5000&z=5000"));
+        Assert.Null(spot!["pending"]);
+        lock (w.Gate) Assert.Contains(w.Altars, a => a["entity"]!.GetValue<long>() == entity);
+        await Eventually.True(() => h.Audit.Read(80).Any(e => e.GetProperty("op").GetString() == "bases.remove_altar" && !e.GetProperty("ok").GetBoolean()
+            && e.ToString().Contains("kap_refused")), 3000, "the refused Undo in the audit");
+        // the same Undo works once Kiln takes it (a notice would answer placement_pending)
+        h.Kap.Answer = w.Answer;
+        Assert.Equal(HttpStatusCode.OK, (await admin.DeleteAsync($"/api/bases/altars/{entity}")).StatusCode);
+        lock (w.Gate) Assert.DoesNotContain(w.Altars, a => a["entity"]!.GetValue<long>() == entity);
+    }
+
+    [Fact]
     public async Task An_unfinished_placement_is_durable_visible_and_blocks_duplicate_placement_after_restart()
     {
         var w = new AltarWorld { AfterPlace = "op_failed" };

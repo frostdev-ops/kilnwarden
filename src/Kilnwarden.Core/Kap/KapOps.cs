@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: MIT
+using System.Globalization;
+using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
 
@@ -50,6 +52,42 @@ public static partial class KapOps
         _ when op.StartsWith("mod_", StringComparison.Ordinal) => 45,
         _ => 30,
     };
+
+    /// <summary>The wait a <c>bases_place_altar</c> request without <c>timeoutMs</c> gets for each of its three steps
+    /// (Kiln.Admin's AltarPlaceRequest.DefaultTimeoutMs).</summary>
+    internal const long AltarStepDefaultMs = 10_000;
+
+    /// <summary>(0.2.8) How long the client waits for one request's answer: the op's budget plus 5 s for the trip, and on top
+    /// the waits the request names, as Kiln 0.2.0-dev.32.18's Kiln.Admin adds them to its own budget (admin-protocol.md §4):
+    /// a <c>world_ground</c> request's <c>timeoutMs</c> once, a <c>bases_place_altar</c> request's three times (the ground,
+    /// the tiles, the new base; 10 s each when it names none). A <c>timeoutMs</c> Kiln does not take (not a number above 0)
+    /// adds nothing. Never less than <see cref="BudgetS"/> + 5 s, the wait before 0.2.8; an older Kiln answers within that
+    /// anyway, so the longer wait changes nothing there. Milliseconds rather than a TimeSpan: three valid step waits
+    /// can exceed TimeSpan.MaxValue, but their sum still fits in a long. KapClient waits in timer-sized pieces.</summary>
+    public static long RequestTimeoutMs(string op, JsonObject? args) => BudgetS(op) * 1000L + 5000 + op switch
+    {
+        "world_ground" => WaitMs(args, 0),
+        "bases_place_altar" => 3 * WaitMs(args, AltarStepDefaultMs),
+        _ => 0,
+    };
+
+    // A request's timeoutMs as Kiln.Admin takes it (a number above 0 that a TimeSpan holds, whole milliseconds rounded up);
+    // none named: `absent`; anything else: 0.
+    private static long WaitMs(JsonObject? args, long absent)
+    {
+        if (args?["timeoutMs"] is not { } node) return absent;
+        try
+        {
+            if (node is not JsonValue v || v.GetValueKind() != JsonValueKind.Number ||
+                !double.TryParse(v.ToJsonString(), NumberStyles.Float, CultureInfo.InvariantCulture, out var ms))
+                return 0;
+            return ms > 0 && ms <= TimeSpan.MaxValue.TotalMilliseconds ? (long)Math.Ceiling(ms) : 0;
+        }
+        catch (Exception e) when (e is ArgumentException or InvalidOperationException)
+        {
+            return 0;   // a value that cannot be written as JSON (NaN): never sent, so never waited for
+        }
+    }
 
     /// <summary>What an op name may be: lower-case letters, digits and '_', starting with a letter.</summary>
     public static bool IsOpName(string? s) => s is { Length: > 0 and <= 64 } && OpRe().IsMatch(s);

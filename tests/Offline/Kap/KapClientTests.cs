@@ -10,7 +10,7 @@ public class KapClientTests
     private static KapClient Client(string dir, TestLog log, Func<string, TimeSpan>? timeout = null) => new(new KapClientOptions
     {
         AdminDirectory = dir, Log = log, Backoff = [TimeSpan.FromMilliseconds(30), TimeSpan.FromMilliseconds(60)],
-        KeepaliveTick = TimeSpan.FromMilliseconds(50), OpTimeout = timeout ?? (_ => TimeSpan.FromSeconds(5)),
+        KeepaliveTick = TimeSpan.FromMilliseconds(50), OpTimeoutMs = timeout is null ? (_, _) => 5000 : (op, _) => (long)timeout(op).TotalMilliseconds,
     });
 
     private static string Op(JsonObject f) => f["op"]!.GetValue<string>();
@@ -106,6 +106,87 @@ public class KapClientTests
         var r = await c.CallAsync(KapCaller.Panel, "players");
         Assert.Equal("timeout", r.Code);
         Assert.True((await c.CallAsync(KapCaller.Panel, "status")).Ok);
+    }
+
+    [Fact]
+    public async Task The_wait_sees_the_args_as_sent_and_by_default_is_Kilns_budget_for_them()
+    {
+        // (0.2.8) Kiln 0.2.0-dev.32.18 budgets world_ground and bases_place_altar by the request's own timeoutMs
+        using var tmp = new TempDir();
+        using var kap = new FakeKap(tmp.Path) { Ops = [.. FakeKap.DefaultOps, "world_ground", "bases_place_altar"] };
+        var seen = new System.Collections.Concurrent.ConcurrentQueue<(string Op, JsonObject? Args)>();
+        await using var c = new KapClient(new KapClientOptions
+        {
+            AdminDirectory = tmp.Path, Log = new TestLog(), Backoff = [TimeSpan.FromMilliseconds(30)], KeepaliveTick = TimeSpan.FromMilliseconds(50),
+            OpTimeoutMs = (op, args) =>
+            {
+                seen.Enqueue((op, args?.DeepClone() as JsonObject));
+                return 5000;
+            },
+        });
+        c.Start();
+        await c.WaitReadyAsync(TimeSpan.FromSeconds(5));
+        Assert.True((await c.CallAsync(KapCaller.Panel, "world_ground", new JsonObject { ["x"] = 1.5, ["z"] = 2.5, ["timeoutMs"] = 4500 })).Ok);
+        Assert.True((await c.CallAsync(KapCaller.Panel, "bases_place_altar", new JsonObject { ["x"] = 1.5, ["timeoutMs"] = 8000 })).Ok);
+        Assert.Equal(4500, seen.Last(s => s.Op == "world_ground").Args!["timeoutMs"]!.GetValue<int>());
+        Assert.Equal(8000, seen.Last(s => s.Op == "bases_place_altar").Args!["timeoutMs"]!.GetValue<int>());
+        // the default: KapOps.RequestTimeoutMs
+        var d = new KapClientOptions { AdminDirectory = tmp.Path, Log = new TestLog() };
+        Assert.Equal(59_000L, d.OpTimeoutMs("bases_place_altar", new JsonObject { ["timeoutMs"] = 8000 }));
+        Assert.Equal(39_500L, d.OpTimeoutMs("world_ground", new JsonObject { ["timeoutMs"] = 4500 }));
+        Assert.Equal(35_000L, d.OpTimeoutMs("players", null));
+    }
+
+    [Fact]
+    public async Task Dotnet_timers_take_more_than_intMaxValue_but_not_every_KAP_budget()
+    {
+        var answer = new TaskCompletionSource<KapResult>();
+        var waiting = answer.Task.WaitAsync(TimeSpan.FromMilliseconds((long)int.MaxValue + 1));
+        var result = KapResult.Fail("world_ground", "refused", "nothing changed");
+        answer.SetResult(result);
+        Assert.Same(result, await waiting);
+        await Assert.ThrowsAsync<ArgumentOutOfRangeException>(() => answer.Task.WaitAsync(TimeSpan.FromMilliseconds(uint.MaxValue)));
+    }
+
+    [Fact]
+    public async Task Timer_pieces_do_not_shorten_or_restart_the_overall_wait()
+    {
+        var answer = new TaskCompletionSource<KapResult>();
+        var waiting = KapClient.WaitForAnswerAsync(answer.Task, 5000, sliceMs: 10);
+        await Task.Delay(60);
+        Assert.False(waiting.IsCompleted);
+        var result = KapResult.Fail("world_ground", "refused", "nothing changed");
+        answer.SetResult(result);
+        Assert.Same(result, await waiting.WaitAsync(TimeSpan.FromSeconds(3)));
+
+        var silent = new TaskCompletionSource<KapResult>();
+        var expired = KapClient.WaitForAnswerAsync(silent.Task, 60, sliceMs: 10);
+        await Eventually.True(() => expired.IsCompleted, 3000, "the overall timeout, not a fresh budget per piece");
+        await Assert.ThrowsAsync<TimeoutException>(() => expired);
+        using var cancel = new CancellationTokenSource();
+        var canceled = KapClient.WaitForAnswerAsync(silent.Task, long.MaxValue, cancel.Token, sliceMs: 10);
+        cancel.Cancel();
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => canceled);
+    }
+
+    [Fact]
+    public async Task The_largest_valid_steps_do_not_break_waiting_and_connection_loss_ends_them()
+    {
+        using var tmp = new TempDir();
+        using var kap = new FakeKap(tmp.Path) { Ops = [.. FakeKap.DefaultOps, "bases_place_altar"] };
+        await using var c = new KapClient(new KapClientOptions
+        {
+            AdminDirectory = tmp.Path, Log = new TestLog(), Backoff = [TimeSpan.FromMilliseconds(30)], KeepaliveTick = TimeSpan.FromMilliseconds(50),
+        });
+        c.Start();
+        await c.WaitReadyAsync(TimeSpan.FromSeconds(5));
+        var args = new JsonObject { ["timeoutMs"] = TimeSpan.MaxValue.TotalMilliseconds };
+        Assert.True((await c.CallAsync(KapCaller.Panel, "bases_place_altar", args)).Ok);
+        kap.Answer = req => Op(req) == "bases_place_altar" ? null : new JsonObject { ["t"] = "res", ["ok"] = true, ["op"] = Op(req) };
+        var waiting = c.CallAsync(KapCaller.Panel, "bases_place_altar", args);
+        await Eventually.True(() => kap.Requests("bases_place_altar").Count() == 2);
+        kap.DropAll();
+        Assert.Equal("shutting_down", (await waiting.WaitAsync(TimeSpan.FromSeconds(3))).Code);
     }
 
     [Fact]

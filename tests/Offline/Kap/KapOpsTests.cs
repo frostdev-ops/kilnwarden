@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+using System.Globalization;
 using System.Text.Json.Nodes;
 using Kilnwarden.Kap;
 
@@ -285,5 +286,75 @@ public class KapOpsTests
         // code-loading and update ops are the owner's by default
         foreach (var op in new[] { "mod_load", "mod_reload", "update_stage", "config_set", "permissions_player_node", "backup_restore" })
             Assert.Equal(Kilnwarden.Modules.BuiltinRole.Owner, KapPolicy.Rule(op)!.DefaultRole);
+    }
+
+    // (0.2.8) The client's wait for one answer. Kiln 0.2.0-dev.32.18's Kiln.Admin budgets world_ground at 30 s + its
+    // timeoutMs and bases_place_altar at 30 s + 3 x its timeoutMs (TcpAdmin.BudgetMs); the client adds 5 s for the trip.
+    [Theory]
+    [InlineData("bases_place_altar", 8000, 59_000)]   // the web panel's steps (AltarService.StepMs)
+    [InlineData("bases_place_altar", 2500, 42_500)]   // the game map entry's steps
+    [InlineData("bases_place_altar", 30_000, 125_000)]
+    [InlineData("bases_place_altar", 0.5, 35_003)]    // whole milliseconds, rounded up, as Kiln counts them
+    [InlineData("world_ground", 8000, 43_000)]
+    [InlineData("world_ground", 4500, 39_500)]        // the game map entry's ground search
+    [InlineData("world_ground", 1, 35_001)]
+    public void The_altar_and_ground_waits_follow_the_requests_own_timeoutMs(string op, double timeoutMs, long expectedMs)
+    {
+        var forms = new List<JsonObject>
+        {
+            new() { ["timeoutMs"] = timeoutMs },
+            // as a browser's frame arrives through the gateway
+            (JsonObject)JsonNode.Parse($"{{\"timeoutMs\":{timeoutMs.ToString(CultureInfo.InvariantCulture)},\"x\":1}}")!,
+        };
+        if (timeoutMs == Math.Floor(timeoutMs))
+        {
+            // as the panel's own routes build it
+            forms.Add(new JsonObject { ["timeoutMs"] = (int)timeoutMs, ["x"] = 1.5 });
+            forms.Add(new JsonObject { ["timeoutMs"] = (long)timeoutMs });
+        }
+        foreach (var args in forms) Assert.Equal(expectedMs, KapOps.RequestTimeoutMs(op, args));
+    }
+
+    [Fact]
+    public void A_valid_long_wait_is_not_shortened_to_one_timer()
+    {
+        Assert.Equal(1_000_000_035_000L, KapOps.RequestTimeoutMs("world_ground", new JsonObject { ["timeoutMs"] = 1e12 }));
+        Assert.Equal(3_000_000_035_000L, KapOps.RequestTimeoutMs("bases_place_altar", new JsonObject { ["timeoutMs"] = 1e12 }));
+    }
+
+    [Fact]
+    public void A_wait_Kiln_does_not_take_adds_nothing_and_none_is_ever_below_35_seconds()
+    {
+        // none named: bases_place_altar's three waits of 10 s each; world_ground's 10 s default fits in its 30 s
+        Assert.Equal(65_000L, KapOps.RequestTimeoutMs("bases_place_altar", null));
+        Assert.Equal(65_000L, KapOps.RequestTimeoutMs("bases_place_altar", new JsonObject { ["dryRun"] = true }));
+        Assert.Equal(65_000L, KapOps.RequestTimeoutMs("bases_place_altar", new JsonObject { ["timeoutMs"] = null }));
+        Assert.Equal(35_000L, KapOps.RequestTimeoutMs("world_ground", null));
+        Assert.Equal(35_000L, KapOps.RequestTimeoutMs("world_ground", new JsonObject { ["timeoutMs"] = null }));
+        // not a number above 0 (Kiln refuses it at once): nothing on top
+        JsonNode?[] refused = [0, -2500, 0.0, "8000", true, new JsonArray(8000), new JsonObject { ["ms"] = 8000 }, double.NaN, double.PositiveInfinity, double.NegativeInfinity, 1e300, Math.BitIncrement(TimeSpan.MaxValue.TotalMilliseconds)];
+        foreach (var op in new[] { "bases_place_altar", "world_ground" })
+            foreach (var bad in refused)
+                Assert.Equal(35_000L, KapOps.RequestTimeoutMs(op, new JsonObject { ["timeoutMs"] = bad?.DeepClone() }));
+        Assert.Equal(35_000L, KapOps.RequestTimeoutMs("world_ground", (JsonObject)JsonNode.Parse("{\"timeoutMs\":1e400}")!));
+        // Any step wait a TimeSpan holds is Kiln's to take; even three of them fit in a long, without a timer cap.
+        foreach (var op in new[] { "bases_place_altar", "world_ground" })
+        {
+            var steps = op == "bases_place_altar" ? 3L : 1L;
+            Assert.Equal(35_000 + steps * 1_000_000_000_000L, KapOps.RequestTimeoutMs(op, new JsonObject { ["timeoutMs"] = 1e12 }));
+            Assert.Equal(35_000 + steps * (long)Math.Ceiling(TimeSpan.MaxValue.TotalMilliseconds),
+                KapOps.RequestTimeoutMs(op, new JsonObject { ["timeoutMs"] = TimeSpan.MaxValue.TotalMilliseconds }));
+        }
+        // other ops keep their own budget whatever they are sent
+        Assert.Equal(35_000L, KapOps.RequestTimeoutMs("players", new JsonObject { ["timeoutMs"] = 600_000 }));
+        Assert.Equal(35_000L, KapOps.RequestTimeoutMs("bases_remove_altar", new JsonObject { ["timeoutMs"] = 600_000 }));
+        Assert.Equal(185_000L, KapOps.RequestTimeoutMs("mod_test", new JsonObject { ["timeoutMs"] = 600_000 }));
+        Assert.Equal(50_000L, KapOps.RequestTimeoutMs("mod_load", null));
+        // never below the wait before 0.2.8 (the op's budget + 5 s), which is all a 32.17 Kiln.Admin needs
+        foreach (var ms in new[] { 1, 250, 2500, 4500, 8000, 10_000, 60_000 })
+        {
+            Assert.True(KapOps.RequestTimeoutMs("bases_place_altar", new JsonObject { ["timeoutMs"] = ms }) >= 35_000L + 3L * ms);
+            Assert.True(KapOps.RequestTimeoutMs("world_ground", new JsonObject { ["timeoutMs"] = ms }) >= 35_000L + ms);
+        }
     }
 }

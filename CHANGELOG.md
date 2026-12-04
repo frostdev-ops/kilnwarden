@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.8 (2026-12-04)
+
+Kilnwarden 0.2.8 needs Kiln 0.2.0-dev.32.17 or later on the server, as 0.2.7 did. A small fix for Flame Altars on slow
+servers, ready for Kiln 0.2.0-dev.32.18.
+
+- **The panel waits as long as the game does.** Kiln 0.2.0-dev.32.18 gives placing a Flame Altar, and finding the
+  ground at a spot, more time on a slow server. The panel now waits that long too, so it no longer gives up first and
+  asks you to check Bases while the altar is still being placed. With Kiln 0.2.0-dev.32.17 nothing changes.
+- **An Undo the game turns down.** With Kiln 0.2.0-dev.32.18, when the game turns down an Undo before anything is
+  removed, the panel says so and leaves no notice to check Bases. The altar stays, and you can try Undo again.
+- **Note:** Long-running requests from moderators with raw command access can now take up all of the panel's request slots until they finish; give raw command access only to people you trust.
+
 ## 0.2.7 (2026-12-04)
 
 Kilnwarden 0.2.7 needs Kiln 0.2.0-dev.32.17 or later on the server. It brings the admin pages of Kiln 0.2.0-dev.32.17

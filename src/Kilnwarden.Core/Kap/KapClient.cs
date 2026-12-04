@@ -27,8 +27,9 @@ public sealed class KapClientOptions
     /// <summary>Delays between connection attempts; the last one repeats (1, 2, 4 ... 30 s).</summary>
     public IReadOnlyList<TimeSpan> Backoff { get; init; } = [.. new[] { 1, 2, 4, 8, 16, 30 }.Select(s => TimeSpan.FromSeconds(s))];
 
-    /// <summary>How long a request may take: the op's budget (admin-protocol.md §4) plus 5 s for the trip.</summary>
-    public Func<string, TimeSpan> OpTimeout { get; init; } = op => TimeSpan.FromSeconds(KapOps.BudgetS(op) + 5);
+    /// <summary>How many milliseconds a request (its op, the args as sent) may take: the op's budget (admin-protocol.md §4)
+    /// plus 5 s for the trip, with the waits a world_ground or bases_place_altar request names (<see cref="KapOps.RequestTimeoutMs"/>).</summary>
+    public Func<string, JsonObject?, long> OpTimeoutMs { get; init; } = KapOps.RequestTimeoutMs;
 
     /// <summary>How often the keepalive looks at the connection (it pings after limits.pingS without sending and drops a
     /// server silent for limits.idleS).</summary>
@@ -153,20 +154,40 @@ public sealed class KapClient : IAsyncDisposable
             {
                 return KapResult.Unavailable(op);
             }
-            var limit = _o.OpTimeout(op);
+            var limitMs = _o.OpTimeoutMs(op, stamped);
             try
             {
-                return await pending.Result.Task.WaitAsync(limit, ct).ConfigureAwait(false);
+                return await WaitForAnswerAsync(pending.Result.Task, limitMs, ct).ConfigureAwait(false);
             }
             catch (TimeoutException)
             {
-                return KapResult.Fail(op, "timeout", $"{op} did not answer within {limit.TotalSeconds:F0} s");
+                return KapResult.Fail(op, "timeout", $"{op} did not answer within {limitMs / 1000.0:F0} s");
             }
         }
         finally
         {
             c.Pending.TryRemove(id, out _);
             c.Inflight.Release();
+        }
+    }
+
+    // A single .NET timer cannot hold every valid KAP budget. Bound each piece, not the overall wait. The smaller
+    // slice used by tests exercises the same continuation and deadline paths without waiting days.
+    internal static async Task<KapResult> WaitForAnswerAsync(Task<KapResult> answer, long timeoutMs,
+        CancellationToken ct = default, int sliceMs = int.MaxValue)
+    {
+        var start = Environment.TickCount64;
+        while (true)
+        {
+            var left = Math.Max(0, timeoutMs - (Environment.TickCount64 - start));
+            try
+            {
+                return await answer.WaitAsync(TimeSpan.FromMilliseconds(Math.Min(left, sliceMs)), ct).ConfigureAwait(false);
+            }
+            catch (TimeoutException) when (left > sliceMs)
+            {
+                // The piece ended, not the request's budget. Cancellation and connection loss still end it at once.
+            }
         }
     }
 
@@ -327,7 +348,7 @@ public sealed class KapClient : IAsyncDisposable
         try
         {
             await SendAsync(c, new JsonObject { ["t"] = "req", ["id"] = id, ["op"] = op, ["args"] = args }).ConfigureAwait(false);
-            return await pending.Result.Task.WaitAsync(_o.OpTimeout(op)).ConfigureAwait(false);
+            return await WaitForAnswerAsync(pending.Result.Task, _o.OpTimeoutMs(op, args)).ConfigureAwait(false);
         }
         catch (Exception e) when (e is TimeoutException or IOException or SocketException or ObjectDisposedException or OperationCanceledException)
         {
