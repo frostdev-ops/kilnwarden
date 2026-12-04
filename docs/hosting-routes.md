@@ -78,7 +78,7 @@ server's loopback address.
 `kilnwarden status` shows the checklist at any time. The console's setup keeps hosted access open for an hour without
 an owner; type `kilnwarden setup` again if it closed (a restart closes it too).
 
-**Why this is safe.** Until the owner exists, the panel never listens on a public address; only the server console
+**How this is protected.** Until the owner exists, the panel never listens on a public address; only the server console
 opens it through the relay, for an hour at a time. The account link of step 4 is made only once the name has its
 trusted Let's Encrypt certificate, so the browser checks the panel's identity before the password is typed. The link in
 `kiln.log` only works on the server's own machine: it never creates the owner through the relay, so a log shared for
@@ -128,7 +128,7 @@ Asking again waits 30 seconds per player (10 asks every 10 minutes in all), and 
 `kilnwarden setup hosted` and the claim link stay in the console and in console files: the claim link is far too long
 to type from the game's chat. Players without the admin rights get Kiln's "You may not use /kilnwarden".
 
-**Why this is safe.** Apart from the link in `kiln.log`, which works only on the server's own computer, no setup link
+**How this is protected.** Apart from the link in `kiln.log`, which works only on the server's own computer, no setup link
 appears by itself: each one needs an action from someone who runs the server (a file uploaded into the server folder,
 the console, or an admin in the game). A link that works over the internet, written at start-up without one, could be
 taken first by anyone who can read the server folder: a sub-user with read-only file access, the host's support, a

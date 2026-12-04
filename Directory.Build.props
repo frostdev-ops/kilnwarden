@@ -6,21 +6,28 @@
     <WebAdminModId>kilnwarden</WebAdminModId>
     <WebAdminProductName>Kilnwarden</WebAdminProductName>
     <WebAdminNamespace>Kilnwarden</WebAdminNamespace>
-    <WebAdminVersion>0.2.5</WebAdminVersion>
+    <WebAdminVersion>0.2.7</WebAdminVersion>
     <!-- The Kiln this mod needs (kiln.mod.json "dependencies"). Kiln.Sdk stamps apiVersion 0.2.19 (Kiln 0.2.0-dev.31.9 and
          later), Kiln.Admin 30.9 added the KAP ops it uses, and 0.1.5's server operations and mod removal use Kiln.Admin's
          update_remove, supervisor_get/supervisor_set and backup_delete (Kiln 0.2.0-dev.31.31); 0.2.0's in-game window
          needs Kiln.ServerUi and its deck-out pages Kiln.Admin's new ops (Kiln 0.2.0-dev.31.33); 0.2.1's admin pages show the
          game's display names that Kiln.Admin sends since 0.2.0-dev.31.35, and its analyzer no longer flags Kiln.ServerUi
-         (KILN108, fixed in 0.2.0-dev.31.34). -->
-    <WebAdminKilnFloor>0.2.0-dev.31.35</WebAdminKilnFloor>
+         (KILN108, fixed in 0.2.0-dev.31.34); 0.2.7 places Flame Altars with Kiln.Admin's bases_place_altar,
+         bases_remove_altar and world_ground, shows creature_stats, hands its creature browser and altar entry to the
+         admin pages' host seams, and offers its entry on the game's map through Kiln.Map's server offers (all Kiln
+         0.2.0-dev.32.17). -->
+    <WebAdminKilnFloor>0.2.0-dev.32.17</WebAdminKilnFloor>
     <!-- The Kiln SDK the mod builds against: Kiln.TestKit's version here, Kiln.Sdk's in global.json (msbuild-sdks); keep
          both the same. tools/link-sdk.sh links kiln-sdk to that release's sdk/ folder. -->
-    <WebAdminKilnSdk>0.2.0-dev.31.35</WebAdminKilnSdk>
+    <WebAdminKilnSdk>0.2.0-dev.32.17</WebAdminKilnSdk>
     <!-- 0.2.0's in-game window (src/Kilnwarden/GameWindow) is built against Kiln.ServerUi: true once global.json's
          Kiln.Sdk and WebAdminKilnSdk are 0.2.0-dev.31.33 or later (and WebAdminKilnFloor with them). The engine's side
          (Kilnwarden.Core Setup/GameWindow) builds and is tested either way. -->
     <WebAdminServerUi Condition="'$(WebAdminServerUi)' == ''">true</WebAdminServerUi>
+    <!-- 0.2.7's entry on the game's own map (src/Kilnwarden/GameMap: "Place a Flame Altar here") is built against Kiln.Map's
+         server offers: true once global.json's Kiln.Sdk and WebAdminKilnSdk are 0.2.0-dev.32.17 or later. The engine's side
+         (Kilnwarden.Core Ops/AltarMapOffer) builds and is tested either way. -->
+    <WebAdminMapOffers Condition="'$(WebAdminMapOffers)' == ''">true</WebAdminMapOffers>
     <!-- The native TLS library's version = its file name kwtls-<version>.dll (a loaded native DLL cannot be unloaded by a
          hot reload, so every new build needs a new name). Must equal native/kwtls/Cargo.toml's version (a test checks). -->
     <KwtlsVersion>1.0.0</KwtlsVersion>

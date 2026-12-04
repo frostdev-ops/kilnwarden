@@ -2,6 +2,7 @@
 using Kilnwarden.Auth;
 using Kilnwarden.Hosting;
 using Kilnwarden.Kap;
+using Kilnwarden.Modules;
 
 namespace Kilnwarden.Ops;
 
@@ -84,6 +85,14 @@ public sealed class OpsComponent : IWebAdminComponent
         // (0.1.5) what brings the server back: Kiln.Admin's supervisor_get/supervisor_set (Kiln 0.2.0-dev.31.31)
         var supMod = b.Modules.Register(SupervisionRoutes.Spec(), Product.ModId);
         SupervisionRoutes.Map(supMod, auth, kap);
+        // (0.2.6, AlphaNovaLight) the creature tiers (Spawners and raids) and "Place a Flame Altar here" (Bases): routes on
+        // the KAP modules the auth component registered, so their switches and permissions apply. (0.2.7) The altar service
+        // is shared with the game's own map (AltarMapOffer): one placement at a time, one Undo list, one notice.
+        var tiers = new CreatureTierStore(b.Data, b.Log);
+        CreatureTierRoutes.Map(new ModuleRegistration(b.Modules, "spawners"), tiers, auth);
+        var altars = new AltarService(auth, kap, time, new AltarJournal(b.Data, b.Log));
+        AltarRoutes.Map(new ModuleRegistration(b.Modules, "bases"), altars);
+        b.Services.Add(altars);
 
         var settings = b.SettingsFile<UpdateSettings>("updates/updates.json", UpdateSettings.Validate);
         _plans = new PlanStore(b.Data, time);

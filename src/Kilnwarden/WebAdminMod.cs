@@ -17,6 +17,10 @@ public sealed class WebAdminMod : Mod
     // 0.2.0: the in-game window (Kiln menu > Server > Kilnwarden; GameWindow/GameWindowHost.cs)
     private GameWindowHost.GameWindowHost? _gameWindow;
 #endif
+#if KILN_MAP_OFFERS
+    // 0.2.7: "Place a Flame Altar here" on the game's own map (GameMap/MapOfferBinding.cs, Ops/AltarMapOffer.cs)
+    private Ops.AltarMapOffer? _mapOffer;
+#endif
 #if LAB
     private Lab.LabProbe? _lab;
     private PacingHandler? _pacing;
@@ -86,6 +90,9 @@ public sealed class WebAdminMod : Mod
         _host.Start();
 #if KILN_SERVER_UI
         _gameWindow = GameWindowHost.GameWindowHost.Start(() => Volatile.Read(ref _host), Log, Context.Scheduler);
+#endif
+#if KILN_MAP_OFFERS
+        _mapOffer = GameMap.MapOfferBinding.Start(() => Volatile.Read(ref _host), Log);
 #endif
         Log.Info($"{Product.Name} {Context.Info.Version}: starting in the background (OnLoad {sw.Elapsed.TotalMilliseconds:F1} ms)");
     }
@@ -172,6 +179,10 @@ public sealed class WebAdminMod : Mod
 #if KILN_SERVER_UI
         _gameWindow?.Dispose();
         _gameWindow = null;
+#endif
+#if KILN_MAP_OFFERS
+        _mapOffer?.Dispose();
+        _mapOffer = null;
 #endif
         var summary = _host?.Stop() ?? "never started";
         _host = null;

@@ -15,7 +15,7 @@ panel over HTTPS from inside the dedicated server process.
 | Public page | Yes, optional |
 | Delivery | Standalone mod (own repo, own releases) |
 | Relay | Encrypted traffic only: SNI passthrough, frostdev.io never decrypts |
-| Kiln-side changes | In Kiln itself (section 9); the mod needs Kiln 0.2.0-dev.31.35 or later (0.2.1 to 0.2.5; 0.2.3's zone presets heal and keep enemies off only with Kiln 0.2.0-dev.32.1 on the server; 0.2.4's box zones need Kiln 0.2.0-dev.32.3 on the server; 0.2.0-dev.31.33 for 0.2.0, 0.2.0-dev.31.31 for 0.1.5 to 0.1.8) |
+| Kiln-side changes | In Kiln itself (section 9); the mod needs Kiln 0.2.0-dev.32.17 or later (0.2.7; 0.2.0-dev.31.35 for 0.2.1 to 0.2.5; 0.2.3's zone presets heal and keep enemies off only with Kiln 0.2.0-dev.32.1 on the server; 0.2.4's box zones need Kiln 0.2.0-dev.32.3 on the server; 0.2.0-dev.31.33 for 0.2.0, 0.2.0-dev.31.31 for 0.1.5 to 0.1.8) |
 | TLS engine | Native rustls DLL (`kwtls`, versioned file name, static CRT) behind a `TlsServer` seam; SslStream only as a fallback (Wine's SChannel does RSA + TLS 1.2 only and sends no chains) |
 
 ## 1. Shape
@@ -189,6 +189,13 @@ passed check is not run again (a failed one still is, for the wizard) and the fi
   (`web/src/ui/pick/`: segmented switches, chips, searchable lists, steppers and duration pickers, a clock and a
   calendar, swatches, token lists, drop zones, the code in cells, hold to confirm). Text boxes are for free text and
   for the "advanced" raw value where a list cannot know every case. The shell has a command palette (Ctrl or Cmd K).
+- **Additions to the vendored pages** (0.2.7): the creature browser and "Place a Flame Altar
+  here…" are Kilnwarden's own React components (`web/src/creatures/`, `web/src/bases/`), handed to the vendored pages
+  through the host seams Kiln 0.2.0-dev.32.17's admin pages have: `AdminHost.creatureBrowse` (every creature picker
+  gets a Browse button that opens it and takes its answer through the picker, so the page still checks and saves the
+  values) and `AdminHost.mapSpotItems` (entries in the map's "This spot" menu). `web/src/seams/api.ts` gives them to
+  `configureAdmin`; `seams/SeamHosts.tsx`, mounted once in the admin frame, draws what they open. Nothing is patched
+  into the pages.
 - **Branding:** the server name, logo, accent colour and favicon are configurable.
 - It is built into the mod as hashed static files with brotli pre-compressed, served with immutable caching. It makes
   no CDN calls, and all fonts and map tiles are local or served by the server.
@@ -326,4 +333,12 @@ The pieces Kilnwarden relies on live in Kiln (0.2.0-dev.31.10 and later), not in
 4. (0.2.0-dev.31.31, for 0.1.5) `backup_delete`, `supervisor_get` / `supervisor_set`, `server_restart`'s `update`, and
    restart support for servers the Kiln Launcher or `kilnctl supervise` started (their heartbeat in supervisor-state.json);
    `update_remove`, a `kiln/mods` folder's removal at the next start, kept for one rollback (section 5b).
+5. (0.2.0-dev.32.17, for 0.2.7) The creature tiers set `creature_spawn`'s, `spawners_set`'s and `groups_set`'s level,
+   health and damage, which Kiln.Admin no longer caps (a level from 1, factors above 0); `creature_stats` gives a
+   creature's health and damage at a level for the browser. "Place a Flame Altar here" uses `world_ground` (the
+   ground), `bases_place_altar` (the game's placement checks with `dryRun` for the preview, the bases the new build area
+   reaches as `touches`, the owner written in the server step the base shows) and `bases_remove_altar` (Undo), with
+   `altars_list` and `bases_list`. The game's own map gets the same entry through Kiln.Map's server offers
+   (`MapActions.Handle`, `Offer`, `OfferProvider`, `SetMenuTrigger`, `RefreshOffers`; `src/Kilnwarden/GameMap/`), for a
+   player whose SteamID is linked to one Kilnwarden account with `bases.place_altar`.
 None of these is Kiln mod API: they are KAP ops and Kiln internals, and existing launcher callers keep working.

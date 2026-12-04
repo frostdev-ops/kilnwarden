@@ -1,4 +1,4 @@
-<Project Sdk="Kiln.Sdk/0.2.0-dev.31.35">
+<Project Sdk="Kiln.Sdk/0.2.0-dev.32.17">
   <!-- A Kiln mod that adds a module to the Kilnwarden panel (its extension API, Kilnwarden.Api.dll).
          dotnet build                         the mod folder (bin/<cfg>/net10.0)
          dotnet build -t:KilnPack             my-panel-mod-<version>.zip

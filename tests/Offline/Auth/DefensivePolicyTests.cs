@@ -200,6 +200,64 @@ public class DefensivePolicyTests
         Assert.False(KapGate.CheckOp(admin, "combat_tally_reset", null, f.Registry).Allowed);
     }
 
+    /// <summary>(0.2.6) A prop placed with AllowAltars is a Flame Altar, which founds a base: the gate asks for
+    /// bases.place_altar on top of build_prop_place's own permission (an arg rule adds, never replaces), asks again
+    /// (sensitive), and judges any flag it does not know as an altar (Kiln.Admin reads numbers and "A, B" as flags too).</summary>
+    [Fact]
+    public void An_altar_placed_through_build_prop_place_needs_place_altar_as_well_and_a_recent_proof()
+    {
+        using var f = new Fixture();
+        var admin = f.PrincipalAs("admin");
+        var moderator = f.PrincipalAs("moderator");
+        JsonObject Place(JsonNode? flags) => new() { ["template"] = "Prop_X", ["x"] = 1, ["y"] = 2, ["z"] = 3, ["flags"] = flags?.DeepClone() };
+        Assert.True(KapGate.CheckOp(admin, "build_prop_place", Place(new JsonArray("InBases", "DryRun")), f.Registry, requireRecent: false).Allowed);
+        Assert.False(KapGate.CheckOp(admin, "build_prop_place", Place(new JsonArray("InBases")), f.Registry, requireRecent: false).Rule!.Sensitive);
+        foreach (var flags in new JsonNode?[] { new JsonArray("AllowAltars"), JsonValue.Create("allowaltars"), JsonValue.Create("InBases,AllowAltars"),
+                     new JsonArray("InBases, AllowAltars"), new JsonArray("4"), JsonValue.Create(4), new JsonArray(4), new JsonObject() })
+        {
+            var rule = KapPolicy.Rule("build_prop_place", Place(flags))!;
+            Assert.Equal(KapPolicy.PlaceAltar, rule.Permission);
+            Assert.True(rule.Sensitive && rule.Write);
+            Assert.False(KapGate.CheckOp(moderator, "build_prop_place", Place(flags), f.Registry, requireRecent: false).Allowed);
+        }
+        // an admin has both, and is asked again first (a plain prop is not asked again)
+        Assert.True(KapGate.CheckOp(admin, "build_prop_place", Place(new JsonArray("AllowAltars")), f.Registry, requireRecent: false).Allowed);
+        Assert.Equal("reauth_required", KapGate.CheckOp(admin, "build_prop_place", Place(new JsonArray("AllowAltars")), f.Registry, f.Time.GetUtcNow()).Code);
+        Assert.True(KapGate.CheckOp(admin, "build_prop_place", Place(new JsonArray("InBases")), f.Registry, f.Time.GetUtcNow()).Allowed);
+        // a role with only the altar permission never places other props through it
+        f.Auth.Roles.Put(new RoleDef { Id = "keeper", Name = "Base keeper", Grants = [KapPolicy.PlaceAltar] });
+        var keeper = f.PrincipalAs("keeper");
+        var refused = KapGate.CheckOp(keeper, "build_prop_place", Place(new JsonArray("AllowAltars")), f.Registry, requireRecent: false);
+        Assert.False(refused.Allowed);
+        Assert.Contains("build.build_prop_place", refused.Message);
+        // and a role with build_prop_place but not the altar permission places props, never altars
+        f.Auth.Roles.Put(new RoleDef { Id = "builder", Name = "Builder", Grants = ["build.build_prop_place"] });
+        var builder = f.PrincipalAs("builder");
+        Assert.True(KapGate.CheckOp(builder, "build_prop_place", Place(null), f.Registry, requireRecent: false).Allowed);
+        Assert.Contains(KapPolicy.PlaceAltar, KapGate.CheckOp(builder, "build_prop_place", Place(new JsonArray("AllowAltars")), f.Registry, requireRecent: false).Message);
+        // the Roles page lists them with their own titles
+        Assert.Contains(KapPolicy.PermissionsOf("bases"), p => p.Name == KapPolicy.PlaceAltar && p.Sensitive && p.DefaultRole == Kilnwarden.Modules.BuiltinRole.Admin && p.Title.Contains("Flame Altar"));
+        Assert.Contains(KapPolicy.PermissionsOf("combat"), p => p.Name == "combat.combat_tally_reset" && p.Title == "Combat tally (reset)");
+        Assert.Contains(KapPolicy.PermissionsOf("spawners"), p => p.Name == KapPolicy.TiersEdit && !p.Sensitive && p.DefaultRole == Kilnwarden.Modules.BuiltinRole.Admin);
+    }
+
+    [Fact]
+    public void Unknown_prop_flag_bits_are_refused_even_with_altar_permission_but_valid_numeric_and_combined_flags_work()
+    {
+        using var f = new Fixture();
+        var admin = f.PrincipalAs("admin");
+        foreach (var flags in new JsonNode[] { JsonValue.Create("128")!, JsonValue.Create("-1")!, new JsonArray("AllowAltars", "future"), new JsonArray("129"), new JsonArray(4) })
+        {
+            var decision = KapGate.CheckOp(admin, "build_prop_place", new JsonObject { ["flags"] = flags }, f.Registry, requireRecent: false);
+            Assert.False(decision.Allowed);
+            Assert.Equal("invalid", decision.Code);
+        }
+        // (0.2.7) Unloaded: Kiln.Admin takes it for build_prop_place since Kiln 0.2.0-dev.32.17 (a prop where nobody is)
+        foreach (var flags in new JsonNode[] { JsonValue.Create("None")!, JsonValue.Create("0")!, new JsonArray("InBases, RespectZones"), new JsonArray("3"), new JsonArray("33"), JsonValue.Create("GameSave")!, JsonValue.Create("64")!, JsonValue.Create("InBases | DryRun")!,
+                     JsonValue.Create("Unloaded")!, new JsonArray("9"), new JsonArray("AllowAltars", "Unloaded") })
+            Assert.True(KapGate.CheckOp(admin, "build_prop_place", new JsonObject { ["flags"] = flags }, f.Registry, requireRecent: false).Allowed);
+    }
+
     /// <summary>(0.2.0) A topic belongs to the module of its permission, as an op does: with the Spawners and raids module or the
     /// Combat module switched off, their live topics are refused too (and the Kiln Admin's server topics still need "server").</summary>
     [Fact]

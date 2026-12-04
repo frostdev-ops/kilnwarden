@@ -1,12 +1,15 @@
 import { type AdminPlayer } from "../../api/admin";
+import { type CreatureStrength } from "../pick/CreaturePicker";
 import { type Place, type Problem } from "../api/creatures-admin";
 /** A check's message in the current language. */
 export declare function problemText(p: Problem): string | null;
 /** The creature of a spawner, a summon or a group line: the shared picker over the server's catalog, stored by template
- *  name or variant id (pick/CreaturePicker.tsx; the plain text box where the server has no catalog). */
-export declare function WhatInput({ value, onChange, id }: {
+ *  name or variant id (pick/CreaturePicker.tsx; the plain text box where the server has no catalog). `onStrength`: the
+ *  form's level, health and damage, which a host's creature browser (AdminHost.creatureBrowse) may set with the creature. */
+export declare function WhatInput({ value, onChange, onStrength, id }: {
     value: string;
     onChange: (v: string) => void;
+    onStrength?: (v: CreatureStrength) => void;
     id?: string;
 }): import("react").JSX.Element;
 /** Where: a place, a player's position now, or typed coordinates. */
@@ -28,7 +31,9 @@ export declare function useWhereChoice(players: AdminPlayer[], places: Place[], 
         z?: number;
     }) => void;
 };
-/** Level, health and damage of what is spawned: steppers, each empty for the game's own value (a factor starts at 1). */
+/** Level, health and damage of what is spawned: steppers, each empty for the game's own value (a factor starts at 1).
+ *  No ends of Kiln's (since 0.2.0-dev.32.17): a whole level from 1 (the game keeps a creature at its template's
+ *  maximum), any factor above 0. */
 export declare function FactorInputs({ level, health, damage, onChange }: {
     level: number | null;
     health: number | null;

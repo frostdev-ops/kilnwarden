@@ -1,6 +1,7 @@
 // The web app's entry: the admin pages' transport (KAP/1 over the panel's signed-in WebSocket), the session, the app.
 import { configureAdmin, createWebSocketTransport, setProtectFeaturesShown } from "@kiln/admin-ui";
 import "@kiln/admin-ui/style.css";
+import { Flame } from "lucide-react";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { session, useSession } from "./app/context";
@@ -10,6 +11,7 @@ import { kapUrl, trackingWebSocket } from "./api/kapSocket";
 import { App } from "./App";
 import { useMapArtStatus, useMapNoArt } from "./pages/MapArt";
 import { usePlayerActivity } from "./pages/playerActivityHost";
+import { creatureBrowse, mapSpotItems } from "./seams/api";
 import "./theme/index.css";
 
 // the map art and catalogs: the owner's copy of the launcher's admin assets, served by the panel (MapAssetsComponent);
@@ -23,9 +25,14 @@ const useSelfSteamId = () => useSession((s) => s.me?.steamId ?? null);
 // 0.2.1: the game's item icons, creature pictures and names from Kiln's asset API where the panel's owner allows it
 // (settings.json gameArt; api/gameArt.ts): itemIconsRoot and creatureIconsRoot for the pickers, and gameNames (set at
 // every sign-in below) for the pages that name items (an @kiln/admin-ui without a seam ignores it).
+// 0.2.7 (Kiln 0.2.0-dev.32.17's seams): creatureBrowse, the panel's creature browser behind every creature picker's
+// "Browse" button, and mapSpotItems, "Place a Flame Altar here…" in the map's "This spot" menu (seams/api.ts; what they
+// open is drawn by <SeamHosts /> in the admin frame).
+const altarIcon = <Flame size={18} aria-hidden />;
 const HOST = {
   kind: "kilnwarden" as const, assetsRoot: () => "/api/core/map-assets/", useArtStatus: useMapArtStatus, useMapNoArt, useSelfSteamId, usePlayerActivity,
   itemIconsRoot: hostItemIconsRoot, creatureIconsRoot: hostCreatureIconsRoot,
+  creatureBrowse, mapSpotItems: (spot: Parameters<typeof mapSpotItems>[0]) => mapSpotItems(spot, altarIcon),
 };
 
 // the Zones page's kinds, safe and arena zones and base zones (lane B4's fields) are shown only where the host asks: ours does

@@ -91,7 +91,8 @@ test('the patches applied to the admin pages before their build are in the repo,
   const { resolve } = await import('node:path');
   const web = resolve(import.meta.dir, '..');
   const manifest = JSON.parse(readFileSync(resolve(web, 'vendor/admin-ui/VENDOR.json'), 'utf8')) as { kilnCommit: string; patches?: { file: string; sha256: string }[] };
-  // (0.2.4: none; Kiln 0.2.0-dev.32.2 has 0.2.3's heal default itself, so admin-ui-heal-default.patch went)
+  // (0.2.4: none; Kiln 0.2.0-dev.32.2 has 0.2.3's heal default itself, so admin-ui-heal-default.patch went.) 0.2.7: none;
+  // dev32/rel3217 has the host seams and the uncapped creature forms merged (the interim lane patches went)
   expect(manifest.patches?.map((p) => p.file) ?? []).toEqual([]);
   for (const p of manifest.patches ?? []) {
     expect(p.file).toMatch(/^scripts\/admin-ui-[a-z0-9-]+\.patch$/);

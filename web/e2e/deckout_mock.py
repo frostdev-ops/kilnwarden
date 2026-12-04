@@ -18,7 +18,22 @@ DECK_OPS = [
     "powers_get", "powers_set",
     "item_edit_fields", "item_edits_list", "item_edits_set", "item_edits_remove",
     "progression_rules_get", "progression_rules_set",
+    # (Kilnwarden 0.2.6) the creature browser's numbers and Summon now; "Place a Flame Altar here" from the map
+    "creature_spawn", "template_fields", "altars_list", "build_status", "build_read", "build_prop_place", "build_prop_remove",
+    # (Kilnwarden 0.2.7, Kiln 0.2.0-dev.32.17) a creature's health and damage in numbers; the ground at a spot; Flame
+    # Altars placed and removed with the game's own checks
+    "creature_stats", "world_ground", "bases_place_altar", "bases_remove_altar",
 ]
+
+# (0.2.6) what Kiln.Admin's template_fields gives for a creature's strength (the wolf's, read on a lab server; the others
+# made up from the name, the same on every run)
+STAT_FIELDS = {
+    "EnemyScaling": [("EnemyScaling.enemyLevelScaling.healthScaleFactor", 0.35), ("EnemyScaling.playerCountScaling.healthScaling", 0.48),
+                     ("EnemyScaling.playerCountScaling.damageScaling", 0.05)],
+    "DamageMod": [("DamageMod.dataStorage[0]", 1.0), ("DamageMod.dataStorage[1]", 1.0), ("DamageMod.dataStorage[2]", 1.0)],
+}
+ALTAR_TEMPLATE = "Prop_Building_T0_FlameAltar_Small_Build_Base"
+GROUND_Y = 60.0
 DECK_TOPICS = ["spawners", "raids"]
 
 ITEM_FIELDS = [
@@ -64,6 +79,11 @@ class DeckOut:
             "team": None, "players": [], "founder": None, "zone": None,
             "protect": {"on": False, "build": True, "kinds": ["door", "station", "altar", "container", "bed"], "transfer": True, "altar": True, "allowAdmins": True},
         }]
+        # (0.2.6) the Flame Altars as kiln's mock-admin.py has them (5101, 5102 of Brannoc's hall, 5103 abandoned), and a
+        # world whose Flame level allows 4: one more is placed, the next asks to go past the limit
+        self.altars = copy.deepcopy((getattr(self, "r", {}) or {}).get("altars_list", {}).get("altars") or [])
+        self.altar_limit = 4
+        self.next_entity = 6814
         self.objects = []
         self.powers = {}
         self.item_edits = []
@@ -390,13 +410,24 @@ class DeckOut:
         return copy.deepcopy(self.bases)
 
     def op_bases_set(self, req):
-        b = next((b for b in self.bases if b["key"] == req.get("altar")), None)
+        b = next((b for b in self.bases if b["key"] == req.get("altar")
+                  or any(a.get("id") == req.get("altar") for a in b["altars"])), None)
         if b is None:
-            raise _err(self._ma, "no such base")
+            raise _err(self._ma, f"no base has the Flame Altar {req.get('altar')} now")
+        if req.get("team") and req.get("players"):
+            raise _err(self._ma, "a base belongs to a team or to players, not both")
+        if req.get("team") and not any(t["id"].lower() == str(req["team"]).lower() for t in self.teams):
+            raise _err(self._ma, f"no team '{req['team']}'")
         if "team" in req:
             b["team"] = req["team"] or None
+            if b["team"]:
+                b["players"] = []
         if "players" in req:
             b["players"] = list(req["players"] or [])
+            if b["players"]:
+                b["team"] = None
+        if "founder" in req:
+            b["founder"] = req["founder"] or None
         if isinstance(req.get("protect"), dict):
             b["protect"].update(req["protect"])
         self.note(f"base {b['name']} protection {'on' if b['protect']['on'] else 'off'}")
@@ -468,3 +499,207 @@ class DeckOut:
                 self.progression[k] = req[k]
         self.note(f"progression rules saved by {req.get('by') or 'the panel'}")
         return self.op_progression_rules_get(req)
+
+    # -------------------------------------------------------------------------------- (0.2.6) creatures and altars
+    def op_creature_spawn(self, req):
+        """Kiln.Admin's creature_spawn (Ops.Creatures.cs): {what, count?, x/y/z or place or near, level?, health?, damage?}.
+        Kiln 0.2.0-dev.32.17 has no ends: a whole level from 1, factors above 0; 1 is kept as none."""
+        what = req.get("what")
+        if not isinstance(what, str) or not what.strip():
+            raise _err(self._ma, "what required (a variant id or template name)")
+        out = {"what": what}
+        for k in ("level", "health", "damage"):
+            v = req.get(k)
+            if v is None:
+                out[k] = None
+                continue
+            if isinstance(v, bool) or not isinstance(v, (int, float)) or (k == "level" and (v < 1 or v != int(v))) or (k != "level" and not v > 0):
+                raise _err(self._ma, "level: a whole number from 1" if k == "level" else f"{k}: a number above 0")
+            out[k] = None if k != "level" and v == 1 else v
+        n = int(req.get("count") or 1)
+        out["entities"] = [90000 + i for i in range(n)]
+        self.note(f"summoned {n} {what}" + "".join(f", {k} {out[k]:g}" for k in ("level", "health", "damage") if out[k] is not None))
+        return out
+
+    def op_template_fields(self, req):
+        entry, prefix = req.get("entry"), req.get("prefix") or ""
+        if not isinstance(entry, str) or not entry:
+            raise _err(self._ma, "entry required")
+        rows = []
+        for group, fields in STAT_FIELDS.items():
+            for path, value in fields:
+                if path.startswith(prefix):
+                    # a boss hits harder in this mock
+                    v = 1.6 if path == "DamageMod.dataStorage[2]" and ("Boss" in entry or "Queen" in entry) else value
+                    rows.append({"path": path, "type": "keen::float32", "value": v, "writable": True, "original": v})
+        return rows
+
+    def op_creature_stats(self, req):
+        """Kiln.Admin's creature_stats (Ops.CreatureStats.cs, Kiln 0.2.0-dev.32.17): {template (name or GUID), level, players?}
+        -> the template's health and a hit's damage at that level, kept at its highest level. Here made up from the level
+        (the same on every run; the wolf at 12: 963 health)."""
+        t = req.get("template")
+        if not isinstance(t, str) or not t:
+            raise _err(self._ma, "template required (a name or GUID)")
+        row = next((r for r in self.op_creature_catalog({}) if t in (r["name"], r["guid"], r.get("displayName"))), None)
+        if row is None:
+            raise _err(self._ma, f"no creature template '{t}'")
+        lv = req.get("level")
+        if isinstance(lv, bool) or not isinstance(lv, (int, float)) or lv < 1 or lv != int(lv):
+            raise _err(self._ma, "level: a whole number, at least 1")
+        level = min(int(lv), row["levelMax"]) if row.get("levelMax") else int(lv)
+        players = max(1, int(req.get("players") or 1))
+        boss = bool(row.get("boss"))
+        health = round(30 * (1 + 0.115 * level) ** 4 * (2.5 if boss else 1))
+        damage = round((8 + 2.75 * level) * (1.6 if boss else 1), 1)
+        return {"template": row["guid"], "templateName": row["name"], "displayName": row.get("displayName") or row["name"], "boss": boss,
+                "level": level, "levelMax": row.get("levelMax"), "players": players, "scaled": True, "health": health, "damage": damage,
+                "damageFactor": 1.6 if boss else 1.0, "worldHealthFactor": 1.0, "worldDamageFactor": 1.0}
+
+    def op_world_ground(self, req):
+        """Kiln.Admin's world_ground (Ops.Ground.cs): the ground at (x, z); the mock's is 60 m everywhere."""
+        x, z = self._num(req, "x"), self._num(req, "z")
+        return {"x": x, "z": z, "y": GROUND_Y, "loaded": True, "material": 3}
+
+    def _touches(self, x, z, half=20.0):
+        out = []
+        for b in self.bases:
+            if not b.get("present", True):
+                continue
+            lo, hi = b["min"], b["max"]
+            if x + half < lo["x"] or x - half > hi["x"] or z + half < lo["z"] or z - half > hi["z"]:
+                continue
+            out.append({"base": b["id"], "altars": [a["id"] for a in b["altars"]], "owned": bool(b.get("team") or b.get("players"))})
+        return out
+
+    def op_bases_place_altar(self, req):
+        """Kiln.Admin's bases_place_altar (Ops.Altars.cs, Kiln 0.2.0-dev.32.17): the game's checks in Kiln's order (here: the
+        ground, the altar limit unless pastLimit, the game's 16), dryRun, the bases the new build area reaches (touches;
+        never a refusal: the game makes them one base), the owner written with the base."""
+        x, z = self._num(req, "x"), self._num(req, "z")
+        y = GROUND_Y if req.get("y") is None else self._num(req, "y")
+        past, dry = bool(req.get("pastLimit")), bool(req.get("dryRun"))
+        owner = req.get("owner")
+        if owner is not None:
+            players, team = owner.get("players") or [], owner.get("team")
+            if bool(players) == bool(team):
+                raise _err(self._ma, "owner: players or a team")
+            if team and not any(t["id"] == team for t in self.teams):
+                raise _err(self._ma, f"no team {team}")
+        # the game's altar count (here every altar the list has, as the panel's map counts them)
+        count = len(self.altars)
+        touches = self._touches(x, z)
+
+        def answer(refusal=None, reason=None, entity=None, altar=None, record=None):
+            count = len(self.altars)
+            return {"ok": refusal is None, "refusal": refusal, "reason": reason, "dryRun": dry, "entity": entity, "altar": altar, "base": altar,
+                    "pos": {"x": x, "y": y, "z": z}, "yaw": req.get("yaw") or 0, "half": {"x": 20.0, "y": 20.0, "z": 20.0},
+                    "count": count, "limit": self.altar_limit, "hard": 16, "world": len(self.altars), "pastLimit": past,
+                    "item": "Home_Base_FlameAltar", "displayName": "Flame Altar", "zones": [], "touches": touches, "owner": record,
+                    "unchecked": ["slope", "shroud", "player"]}
+        if not past and count >= self.altar_limit:
+            return answer("limit", f"the world has {count} altars counted, the limit at its Flame level is {self.altar_limit} (pastLimit: true places past it)")
+        if len(self.altars) >= 16:
+            return answer("game_limit", f"the world has {len(self.altars)} altars, the game keeps 16 bases at most")
+        if dry:
+            return answer()
+        e = self.next_entity
+        self.next_entity += 1
+        aid = f"6f1c2a90-0000-4000-8000-{e:012d}"
+        at = {"x": x, "y": y, "z": z}
+        self.altars.append({"entity": e, "id": aid, "base": aid, "pos": at, "center": dict(at), "half": {"x": 20.0, "y": 20.0, "z": 20.0},
+                            "level": 1, "abandoned": False})
+        record = None if owner is None else {"team": owner.get("team"), "players": list(owner.get("players") or []), "founder": owner.get("founder")}
+        line = {"entity": e, "id": aid, "pos": at, "level": 1, "name": None}
+        joined = next((b for b in self.bases if touches and b["id"] == touches[0]["base"]), None)
+        if joined is not None:
+            # the game makes them one base: the altar joins it, its owners stay
+            joined["altars"].append(line)
+            joined["min"] = {k: min(joined["min"][k], at[k] - 20) for k in ("x", "y", "z")}
+            joined["max"] = {k: max(joined["max"][k], at[k] + 20) for k in ("x", "y", "z")}
+            record = None
+        else:
+            self.bases.append({
+                "id": aid, "present": True, "key": aid, "name": None, "altars": [line],
+                "min": {"x": x - 20, "y": y - 20, "z": z - 20}, "max": {"x": x + 20, "y": y + 20, "z": z + 20},
+                "team": (record or {}).get("team"), "players": (record or {}).get("players") or [], "founder": (record or {}).get("founder"), "zone": None,
+                "protect": {"on": False, "build": True, "kinds": ["door", "station", "altar", "container", "bed"], "transfer": True, "altar": True, "allowAdmins": True},
+            })
+        self.note(f"Flame Altar placed at {x:g}, {y:g}, {z:g}: entity {e}" + (" (past the altar limit)" if past else ""))
+        return answer(entity=e, altar=aid, record=record)
+
+    def op_bases_remove_altar(self, req):
+        """Kiln.Admin's bases_remove_altar (Ops.Altars.cs): {altar: id or entity} -> {removed, altar, entity, record, movedTo}."""
+        key = req.get("altar")
+        a = next((a for a in self.altars if key in (a["id"], a["entity"])), None)
+        if a is None:
+            raise _err(self._ma, f"no base has the Flame Altar {key} now")
+        self.altars = [x for x in self.altars if x is not a]
+        record = False
+        for b in self.bases:
+            if any(l.get("id") == a["id"] for l in b["altars"]):
+                b["altars"] = [l for l in b["altars"] if l.get("id") != a["id"]]
+                record = b["id"] == a["id"]
+        self.bases = [b for b in self.bases if b["altars"]]
+        self.note(f"Flame Altar {a['id']} removed")
+        return {"removed": True, "altar": a["id"], "entity": a["entity"], "record": record, "movedTo": None}
+
+    def op_altars_list(self, _):
+        return {"altars": copy.deepcopy(self.altars), "flameLevel": 4, "limit": self.altar_limit}
+
+    def op_build_status(self, _):
+        return {"read": True, "write": True, "props": True, "world": "mock",
+                "grid": {"cellSize": 0.5, "origin": {"x": 0.0, "y": 0.0, "z": 0.0}, "cellsX": 20480, "cellsZ": 20480}}
+
+    def op_build_read(self, req):
+        """One column of the world: solid up to the mock's ground (60 m) everywhere."""
+        import base64
+        sx, sy, sz = (int(req.get(k) or 0) for k in ("sx", "sy", "sz"))
+        if sx * sy * sz > 65536 or min(sx, sy, sz) < 1:
+            raise _err(self._ma, "at most 65536 cells per read")
+        top = int(GROUND_Y / 0.5) - 1 - int(req.get("y") or 0)
+        cells = bytearray(sx * sy * sz * 2)
+        for z in range(sz):
+            for y in range(min(sy, max(0, top + 1))):
+                for x in range(sx):
+                    i = (z * sy + y) * sx + x
+                    cells[i * 2], cells[i * 2 + 1] = 3, 255
+        return {"box": {"x": req.get("x"), "y": req.get("y"), "z": req.get("z"), "sx": sx, "sy": sy, "sz": sz}, "cells": sx * sy * sz,
+                "solid": sum(1 for i in range(0, len(cells), 2) if cells[i + 1]), "data": base64.b64encode(bytes(cells)).decode()}
+
+    def op_build_prop_place(self, req):
+        flags = req.get("flags") or []
+        flags = flags.split(",") if isinstance(flags, str) else flags
+        x, y, z = (self._num(req, k) for k in ("x", "y", "z"))
+        if req.get("template") != ALTAR_TEMPLATE:
+            raise _err(self._ma, "the prop was not placed")
+        if not any(str(f).strip().lower() == "allowaltars" for f in flags):
+            raise _err(self._ma, "the prop was not placed")
+        if any(abs(x - a["center"]["x"]) <= a["half"]["x"] and abs(z - a["center"]["z"]) <= a["half"]["z"] for a in self.altars):
+            raise _err(self._ma, "the prop was not placed")
+        e = self.next_entity
+        self.next_entity += 1
+        aid = f"6f1c2a90-0000-4000-8000-{e:012d}"
+        at = {"x": x, "y": y, "z": z}
+        self.altars.append({"entity": e, "id": aid, "base": aid, "pos": at, "center": dict(at), "half": {"x": 20.0, "y": 20.0, "z": 20.0},
+                            "level": 1, "abandoned": False})
+        self.bases.append({
+            "id": aid, "present": True, "key": aid, "name": None,
+            "altars": [{"entity": e, "id": aid, "pos": at, "level": 1, "name": None}],
+            "min": {"x": x - 20, "y": y - 20, "z": z - 20}, "max": {"x": x + 20, "y": y + 20, "z": z + 20},
+            "team": None, "players": [], "founder": None, "zone": None,
+            "protect": {"on": False, "build": True, "kinds": ["door", "station", "altar", "container", "bed"], "transfer": True, "altar": True, "allowAdmins": True},
+        })
+        self.note(f"placed a Flame Altar at {x:g}, {y:g}, {z:g}: entity {e}")
+        return {"entity": e, "template": "5bcf6d3e-6067-4e25-a0f9-dab49aed4ae3", "templateName": "Home_Base_FlameAltar", "pos": at,
+                "item": 3954785428, "kind": "Building", "flags": "Placed, Altar, Saved"}
+
+    def op_build_prop_remove(self, req):
+        e = req.get("entity")
+        gone = [a for a in self.altars if a["entity"] == e]
+        self.altars = [a for a in self.altars if a["entity"] != e]
+        ids = {a["id"] for a in gone}
+        self.bases = [b for b in self.bases if not any(a.get("id") in ids for a in b["altars"])]
+        if gone:
+            self.note(f"removed the Flame Altar {e}")
+        return {"removed": bool(gone)}

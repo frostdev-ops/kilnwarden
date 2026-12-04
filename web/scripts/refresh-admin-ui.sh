@@ -23,6 +23,10 @@
 #          default of 0.2.3's patch is in Kiln's own admin pages since 0.2.0-dev.32.2)
 #   0.2.5: web/scripts/refresh-admin-ui.sh <a clean detached worktree of Kiln v0.2.0-dev.32.16> (no patch: the map's
 #          readability settings live in the browser, so the panel needs nothing new for them)
+#   0.2.7: web/scripts/refresh-admin-ui.sh --export <kiln repo> <the 0.2.0-dev.32.17 commit> (no patch: the host seams,
+#          creatureBrowse and mapSpotItems, and the uncapped creature forms are Kiln's own. Until 32.17 was built, its
+#          dev32/rel3217 branch: first ebcb1b8e with those two lanes as patches, then 0f7b96d9 with them merged; the
+#          release is dev32/rel3217r 365bd628, whose launcher/ is 0f7b96d9's)
 set -euo pipefail
 here=$(cd "$(dirname "$0")/.." && pwd)
 dest="$here/vendor/admin-ui"

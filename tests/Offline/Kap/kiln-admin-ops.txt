@@ -8,6 +8,8 @@
 # chest_label; lane B5's powers_*, item_edit_fields, item_edits_*, progression_rules_* (Kiln 0.2.0-dev.31.33).
 # 0.2.3: Kiln 0.2.0-dev.32.1's Kiln.Admin registers the same ops as 0.2.0-dev.31.35's (zones_add and zones_list gained
 # heal and calm, gameplay_status zoneEffects, bases_list's altar lines pos, level and name: fields, not ops).
+# 0.2.7: bases_place_altar, bases_remove_altar (Kiln 0.2.0-dev.32.17, Kiln.Admin Ops.Altars.cs, dev32/kap-altar d9a2100f),
+# world_ground and creature_stats (Ops.Ground.cs / Ops.CreatureStats.cs, dev32/kap-world b40be037).
 admin_info
 altars_list
 arsenal_get
@@ -19,6 +21,8 @@ backup_delete
 backup_list
 backup_restore
 bases_list
+bases_place_altar
+bases_remove_altar
 bases_set
 broadcast
 build_bases
@@ -71,6 +75,7 @@ creature_near
 creature_reset
 creature_set
 creature_spawn
+creature_stats
 creature_status
 creature_variants
 damage
@@ -211,6 +216,7 @@ update_rollback
 update_stage
 weather_reset
 world_chests
+world_ground
 world_status
 world_status_player
 zones_add

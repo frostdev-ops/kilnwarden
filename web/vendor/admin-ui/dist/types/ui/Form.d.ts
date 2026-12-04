@@ -34,11 +34,13 @@ export interface NumberInputProps extends Omit<InputHTMLAttributes<HTMLInputElem
     integer?: boolean;
     min?: number;
     max?: number;
+    /** The number must be more than this (a factor above 0); not sent to the input element. */
+    above?: number;
     step?: number;
     invalid?: boolean;
 }
 /** A number box that commits on blur or Enter; keeps the text while typing. */
-export declare function NumberInput({ value, onCommit, integer, min, max, step, invalid, className, ...rest }: NumberInputProps): import("react").JSX.Element;
+export declare function NumberInput({ value, onCommit, integer, min, max, above, step, invalid, className, ...rest }: NumberInputProps): import("react").JSX.Element;
 export interface SliderProps {
     value: number;
     min: number;

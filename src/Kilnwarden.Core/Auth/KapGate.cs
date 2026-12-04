@@ -24,6 +24,14 @@ public static class KapGate
         if (KapPolicy.Rule(op, args) is not { } rule) return KapDecision.Deny("forbidden", $"{op} is not available in the web panel");
         if (!registry.IsEnabled(rule.Module)) return KapDecision.Deny("forbidden", $"the {rule.Module} module is switched off", rule);
         if (rule.Permission is { } perm && !p.Has(perm)) return KapDecision.Deny("forbidden", $"needs permission {perm}", rule);
+        // (0.2.6) an arg rule (KapPolicy.ArgRules) adds to the op's own rule, never replaces it: both modules on, both permissions
+        if (KapPolicy.Rule(op) is { } plain && !ReferenceEquals(plain, rule))
+        {
+            if (!registry.IsEnabled(plain.Module)) return KapDecision.Deny("forbidden", $"the {plain.Module} module is switched off", rule);
+            if (plain.Permission is { } own && !p.Has(own)) return KapDecision.Deny("forbidden", $"needs permission {own}", rule);
+        }
+        if (op == "build_prop_place" && !KapPolicy.ValidPropFlags(args?["flags"]))
+            return KapDecision.Deny("invalid", "flags: only None, InBases, RespectZones, AllowAltars, Unloaded, DryRun, Transient and GameSave (or their numeric combinations)", rule);
         if (requireRecent && (rule.Sensitive || op == "command_run" && p.CommandLevel == CommandLevel.Console) &&
             (p.Session.PrivilegeStamp != p.Account.PrivilegeStamp || !p.Session.HasRecentAuthentication(now ?? DateTimeOffset.UtcNow)))
             return KapDecision.Deny("reauth_required", "re-authenticate with your password or enrolled two-factor code, then retry", rule);

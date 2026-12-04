@@ -23,17 +23,11 @@ export declare const LIMITS: {
         readonly min: 1;
         readonly max: 50;
     };
+    /** A creature's level: a whole number from 1, with no upper end of Kiln's (since 0.2.0-dev.32.17; the game keeps a
+     *  creature at most at its template's Level_Max, Kiln.Admin CreatureOrders.Level). Health and damage are factors
+     *  above 0 (1 = the game's), with no ends of Kiln's either: only 0, below and not-a-number mean nothing. */
     readonly level: {
         readonly min: 1;
-        readonly max: 100;
-    };
-    readonly health: {
-        readonly min: 0.25;
-        readonly max: 10;
-    };
-    readonly damage: {
-        readonly min: 0.1;
-        readonly max: 10;
     };
     readonly respawnSeconds: {
         readonly min: 10;
@@ -238,13 +232,22 @@ export declare function creaturesAdmin(call: AdminCall): {
 };
 export type CreaturesAdmin = ReturnType<typeof creaturesAdmin>;
 export declare function useCreaturesAdmin(serverId?: ServerId): CreaturesAdmin;
+/** `min`/`max`: the range (either end may be missing); `above`: the value must be more than this. */
 export type Problem = {
     field: string;
     min?: number;
     max?: number;
+    above?: number;
 } | null;
 /** The first field of a name that is out of the rules (1-48 characters, no control characters). */
 export declare function nameProblem(name: string, field?: string): Problem;
+/** Level, health and damage: only what means nothing (a level that is not a whole number from 1, a factor of 0 or
+ *  below, not a number); Kiln.Admin refuses the same and takes any other value (since 0.2.0-dev.32.17). */
+export declare function factorsProblem(o: {
+    level?: number | null;
+    health?: number | null;
+    damage?: number | null;
+}): Problem;
 export declare function spawnerProblem(s: SpawnerInput): Problem;
 export declare function groupProblem(g: Group): Problem;
 export declare function raidProblem(r: RaidInput): Problem;

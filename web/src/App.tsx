@@ -23,6 +23,7 @@ import { SetupWizard } from "./setup/SetupWizard";
 import { SetupPending } from "./setup/SetupPending";
 import { ModsPage } from "./pages/Mods";
 import { MapArtNotice, useNoMapArt } from "./pages/MapArt";
+import { SeamHosts } from "./seams/SeamHosts";
 import { SavedCommandsPage } from "./pages/SavedCommands";
 import { SchedulesPage } from "./pages/Schedules";
 import { SupervisionPage } from "./pages/Supervision";
@@ -32,10 +33,11 @@ import { useSession } from "./app/context";
 import { Reauth } from "./shell/Reauth";
 import { Shell } from "./shell/Shell";
 
-/** The admin pages' frame: on the Map page without map art, the panel's own notice above it (0.1.3). */
+/** The admin pages' frame: on the Map page without map art, the panel's own notice above it (0.1.3); (0.2.6) the creature
+ *  browser beside the pages' creature pickers, and "Place a Flame Altar here" in the map's spot menu. */
 function AdminFrame({ children }: { children: ReactNode }) {
   const noArt = useNoMapArt();
-  return <div className={"wa-admin" + (noArt ? " wa-map-noart" : "")}><MapArtNotice />{children}</div>;
+  return <div className={"wa-admin" + (noArt ? " wa-map-noart" : "")}><MapArtNotice />{children}<SeamHosts /></div>;
 }
 
 /** The panel administers one server: another id in the URL goes to the overview. */

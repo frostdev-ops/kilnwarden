@@ -5,7 +5,7 @@ your server from any browser, on a phone or a desktop. Players join with an unmo
 
 ## Quick start
 
-You need [Kiln](https://github.com/frostdev-ops/kiln) 0.2.0-dev.31.35 or later on the server.
+You need [Kiln](https://github.com/frostdev-ops/kiln) 0.2.0-dev.32.17 or later on the server.
 
 1. Stop the server.
 2. Unzip `kilnwarden-<version>.zip` into the server's `kiln/mods/` folder.
@@ -37,6 +37,15 @@ updates, player activity, metrics, webhooks, an audit log and an optional public
   on the server). The Bases page lists each Flame Altar of a base.
 - **A map you can read:** pick the label text size, the icon size and the label font in the Map page's Markers tab.
   Your browser keeps the choice.
+- **Creatures by their picture:** **Browse** beside every creature box (Spawners, Raids, Spawn) shows every creature
+  as a picture, with a search, kinds, and its health and damage at the level you pick. Pick a tier (Tough ×3/×1.5,
+  Elite ×10/×2.5, Champion ×40/×5 or your own, with no top end) to set its level, health and damage in one go.
+- **A Flame Altar from the map:** right-click a spot, **Place a Flame Altar here…**, and pick a player, a team or another
+  base's owners, or nobody. The game's own placement checks run on the spot first (ground, no-build areas, water, the
+  altar limit), the panel names any base the altar would join, and Undo takes it back. An unfinished placement leaves a
+  notice through restarts: check Bases before placing again. Admins in the game get the same entry on the game's map
+  (Shift+right-click) once their Steam account is linked to their Kilnwarden account. Thanks to AlphaNovaLight for
+  these ideas.
 - **Every command as a form:** the commands of Kiln and of every mod on your server, with pickers for players and
   items, sliders for numbers, and switches and dropdowns, checked before they run. A console with completion and
   history for the rest. Save the commands you use often and pin them to the overview.
@@ -78,10 +87,11 @@ The screenshots use demo data: a test server with made-up players.
 
 ## Requirements
 
-- An Enshrouded **dedicated server** with **Kiln 0.2.0-dev.31.35 or later**, including Kiln's admin part (Kiln.Admin,
+- An Enshrouded **dedicated server** with **Kiln 0.2.0-dev.32.17 or later**, including Kiln's admin part (Kiln.Admin,
   installed by default on a server). An older Kiln refuses to load the mod.
 - Windows, or Linux with Wine or Proton. The panel works the same on both.
-- Players need nothing: Kilnwarden runs only on the server.
+- Players need nothing: Kilnwarden runs only on the server. Only the entry on the game's own map needs Kiln
+  0.2.0-dev.32.17 or later in that admin's game.
 - A current browser (Chrome, Edge, Firefox or Safari) on whatever device you use to run the server.
 
 ## Install and setup, in detail
@@ -150,7 +160,7 @@ becomes the owner. Afterwards the owner (or an account allowed to manage account
 account) adds accounts from the same window. The passwords are sealed to the server on the wire and never logged.
 `"gameSetup": false` in `settings.json` turns the window off. Thanks to AlphaNovaLight and Felup for asking for it.
 
-How the console-only setup stays safe: until the owner exists, only the server console can open the panel to the
+How the console-only setup is protected: until the owner exists, only the server console can open the panel to the
 internet, for an hour at a time, through the relay only (no port opens). The account link it gives works once, for 30
 minutes, and only once the name has its trusted certificate. The link in `kiln.log` never creates the account over the
 internet, so a log you share for help opens nothing. Every other setup link needs the console, a file you upload into
@@ -299,10 +309,10 @@ Read [docs/extension-api.md](docs/extension-api.md) and see the sample in `sampl
 ## Building from source
 
 You need .NET 10, [Bun](https://bun.sh), Rust with `cargo-xwin` and LLVM (for the Windows TLS library), and the
-`sdk/` folder of the Kiln release that `global.json` names (0.2.0-dev.31.35).
+`sdk/` folder of the Kiln release that `global.json` names (0.2.0-dev.32.17).
 
 ```sh
-bash tools/link-sdk.sh /path/to/kiln-0.2.0-dev.31.35/sdk
+bash tools/link-sdk.sh /path/to/kiln-0.2.0-dev.32.17/sdk
 bash native/kwtls/build.sh all              # the TLS library: dist/kwtls-1.0.0.dll and a host build for the tests
 (cd web && bun install --frozen-lockfile && bun run build && bun run test)
 dotnet test tests/Offline -c Release

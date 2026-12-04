@@ -23,6 +23,16 @@ public static class KapPolicy
     /// user's level).</summary>
     public const string RunAs = "commands.run_as";
 
+    /// <summary>(0.2.6) Placing a Flame Altar: build_prop_place with Kiln.Admin's AllowAltars flag (the gate's
+    /// <see cref="ArgRules"/>), and the panel's own route that places one from the map (POST /api/bases/altars). An
+    /// altar founds a base, so it is a base owner's matter: an admin's, asked again (sensitive). (0.2.7) Also Kiln.Admin's
+    /// own <c>bases_place_altar</c> (Kiln 0.2.0-dev.32.17), which the route now uses, and the in-game map's entry.</summary>
+    public const string PlaceAltar = "bases.place_altar";
+
+    /// <summary>(0.2.6) Changing the server's creature tiers (named presets of level, health and damage for spawns,
+    /// spawners and raids; GET /api/spawners/tiers is any signed-in user's).</summary>
+    public const string TiersEdit = "spawners.tiers_edit";
+
     public sealed record ModuleInfo(string Id, string Title, string Icon, IReadOnlyList<(string Id, string Title, string Permission, int Order)> Pages);
 
     /// <summary>The KAP-backed modules (their ids are the admin-ui page names where there is a page).</summary>
@@ -121,6 +131,11 @@ public static class KapPolicy
         Add("bases", R.Moderator, false, "bases_list", "objects_list");
         Add("bases", R.Admin, true, "chest_label");
         Add("bases", R.Admin, true, true, "bases_set", "objects_protect", "objects_remove");
+        // (0.2.7, Kiln 0.2.0-dev.32.17) Kiln.Admin places a Flame Altar with the game's own checks and founds its base with its
+        // owner in one step: the same permission as the panel's route (sensitive). Removing any altar with its owner record
+        // is its own permission (the route's Undo takes back only what this panel placed in the last minutes)
+        Table.Add(new KapOpRule("bases_place_altar", "bases", PlaceAltar, R.Admin, true, true));
+        Add("bases", R.Admin, true, true, "bases_remove_altar");
         // (0.2.0, lane B5) per-player powers (they end when the player leaves), kept item stat edits and the progression rules
         // (item edits live in "items", the rules in "progression"); setting an item edit or a rule is sensitive
         Add("powers", R.Moderator, false, "powers_get");
@@ -138,6 +153,8 @@ public static class KapPolicy
         Add("rules", R.Admin, true, "creative", "creative_cycle", "creative_give");
         // creatures
         Add("creatures", R.Moderator, false, "creature_status", "creature_catalog", "creature_near", "creature_inspect", "creature_variants");
+        // (0.2.7, Kiln 0.2.0-dev.32.17) the game's own health and damage of a template at a level: a read, as the catalog
+        Add("creatures", R.Moderator, false, "creature_stats");
         Add("creatures", R.Admin, true, "creature_set", "creature_ai", "creature_reset", "creature_spawn", "creature_command");
         // content, game data
         Add("content", R.Moderator, false, "content_status", "content_get", "content_fields", "content_search", "content_entry", "content_recipe",
@@ -150,6 +167,8 @@ public static class KapPolicy
         // world editing
         Add("build", R.Moderator, false, "build_status", "build_bases", "build_regions", "build_props", "build_schematics", "build_history",
             "build_placeonce_list", "build_read");
+        // (0.2.7, Kiln 0.2.0-dev.32.17) the ground's height at a map spot, also where nobody is (it may load that column)
+        Add("build", R.Moderator, false, "world_ground");
         Add("build", R.Admin, true, "build_release", "build_shape", "build_prop_place", "build_prop_remove", "build_capture", "build_paste",
             "build_undo", "build_placeonce_forget");
         // progression
@@ -219,30 +238,84 @@ public static class KapPolicy
 
     /// <summary>Calls that a plain op rule cannot tell apart: <c>combat_tally {reset}</c> reads the tally, with reset it
     /// clears it for everyone (a write: audited, an admin's). The permission is its own, so a role may read the tally
-    /// without being able to reset it.</summary>
+    /// without being able to reset it. (0.2.6) <c>build_prop_place</c> with the AllowAltars flag places a Flame Altar,
+    /// which founds a base: <see cref="PlaceAltar"/>, sensitive. An arg rule only ever adds to the op's own rule: the gate
+    /// asks for both (KapGate.CheckOp), so <see cref="PlaceAltar"/> alone never places other props.</summary>
     public static readonly IReadOnlyList<KapOpRule> ArgRules =
     [
         new KapOpRule("combat_tally", "combat", "combat.combat_tally_reset", R.Admin, true, false),
+        new KapOpRule("build_prop_place", "bases", PlaceAltar, R.Admin, true, true),
     ];
+
+    /// <summary>The arg rules' titles on the Roles page.</summary>
+    private static readonly IReadOnlyDictionary<string, string> ArgRuleTitles = new Dictionary<string, string>(StringComparer.Ordinal)
+    {
+        ["combat.combat_tally_reset"] = "Combat tally (reset)",
+        [PlaceAltar] = "Place a Flame Altar for a player or team (from the map)",
+    };
+
+    // Kiln.Build's public bits. (0.2.7) Unloaded too: Kiln.Admin takes it for build_prop_place since 0.2.0-dev.32.17 (a prop
+    // where nobody is). Keep numeric and comma-combined representations working too: the upstream reader uses
+    // Enum.TryParse, not just a list of individual names.
+    [Flags]
+    private enum PropFlags { None = 0, RespectZones = 1, InBases = 2, AllowAltars = 4, Unloaded = 8, DryRun = 16, Transient = 32, GameSave = 64 }
+
+    internal static bool ValidPropFlags(JsonNode? flags) => ReadPropFlags(flags, out _);
+
+    private static bool ReadPropFlags(JsonNode? flags, out PropFlags bits)
+    {
+        bits = PropFlags.None;
+        if (flags is null) return true;
+        IEnumerable<string> names;
+        if (flags is JsonArray a)
+        {
+            var strings = new List<string>();
+            foreach (var n in a)
+            {
+                if (n is not JsonValue v || !v.TryGetValue<string>(out var s)) return false;
+                strings.Add(s);
+            }
+            names = strings;
+        }
+        else if (flags is JsonValue v && v.TryGetValue<string>(out var s))
+            names = s.Split([',', ' ', '|'], StringSplitOptions.RemoveEmptyEntries);
+        else return false;
+        foreach (var name in names)
+        {
+            if (!Enum.TryParse<PropFlags>(name, true, out var value) || ((int)value & ~127) != 0) return false;
+            bits |= value;
+        }
+        return true;
+    }
 
     private static KapOpRule? ArgRule(string op, JsonObject args)
     {
         // fails closed: any value of `reset` but a plain false counts as a reset (Kiln.Admin resets only on true)
         if (op == "combat_tally" && args.ContainsKey("reset") && !(args["reset"] is JsonValue v && v.TryGetValue<bool>(out var b) && !b))
             return ArgRules[0];
+        if (op == "build_prop_place" && MayPlaceAltar(args["flags"])) return ArgRules[1];
         return null;
     }
+
+    /// <summary>Unknown flags fail closed; every supported representation of AllowAltars needs the altar permission.</summary>
+    internal static bool MayPlaceAltar(JsonNode? flags) =>
+        !ReadPropFlags(flags, out var bits) || (bits & PropFlags.AllowAltars) != 0;
 
     /// <summary>The permission specs each KAP module declares (registered by the auth component).</summary>
     public static IReadOnlyList<PermissionSpec> PermissionsOf(string module)
     {
-        var list = Table.Where(r => r.Module == module && r.Permission is not null)
+        // a permission an arg rule names is listed once, with the arg rule's title (bases.place_altar: build_prop_place with
+        // AllowAltars and, since 0.2.7, bases_place_altar)
+        var list = Table.Where(r => r.Module == module && r.Permission is not null && !ArgRules.Any(a => a.Permission == r.Permission))
             .Select(r => new PermissionSpec(r.Permission!, Title(r.Op)) { DefaultRole = r.DefaultRole, Sensitive = r.Sensitive })
             .ToList();
         list.AddRange(ArgRules.Where(r => r.Module == module).Select(r =>
-            new PermissionSpec(r.Permission!, Title(r.Op) + " (reset)") { DefaultRole = r.DefaultRole, Sensitive = r.Sensitive }));
+            new PermissionSpec(r.Permission!, ArgRuleTitles.GetValueOrDefault(r.Permission!, Title(r.Op))) { DefaultRole = r.DefaultRole, Sensitive = r.Sensitive }));
         switch (module)
         {
+            case "spawners":
+                list.Add(new PermissionSpec(TiersEdit, "Change the creature tiers (named level, health and damage presets)") { DefaultRole = R.Admin });
+                break;
             case "server":
                 list.Add(new PermissionSpec("server.state", "Live server state (players, clock, mods)") { DefaultRole = R.Viewer });
                 list.Add(new PermissionSpec("server.metrics", "Live metrics (tick time, memory, CPU)") { DefaultRole = R.Viewer });

@@ -3,7 +3,7 @@
 
 [size=3][b][url=https://www.nexusmods.com/enshrouded/mods/301][color=#FF6A1A]Kiln[/color][/url]  [color=#71717A]◆[/color]  [url=https://github.com/frostdev-ops/kilnwarden][color=#FF6A1A]Source on GitHub[/color][/url]  [color=#71717A]◆[/color]  [url=https://discord.gg/7pjr8SMTfU][color=#FF6A1A]Discord[/color][/url][/b][/size]
 
-[size=2][b][color=#F9C74F]NEEDS KILN 0.2.0-dev.31.35+[/color]  [color=#71717A]◆[/color]  [color=#F9C74F]DEDICATED SERVER ONLY[/color]  [color=#71717A]◆[/color]  [color=#F9C74F]PLAYERS NEED NOTHING[/color]  [color=#71717A]◆[/color]  [color=#F9C74F]MIT[/color][/b][/size][/center]
+[size=2][b][color=#F9C74F]NEEDS KILN 0.2.0-dev.32.17+[/color]  [color=#71717A]◆[/color]  [color=#F9C74F]DEDICATED SERVER ONLY[/color]  [color=#71717A]◆[/color]  [color=#F9C74F]PLAYERS NEED NOTHING[/color]  [color=#71717A]◆[/color]  [color=#F9C74F]MIT[/color][/b][/size][/center]
 
 [center][img]https://raw.githubusercontent.com/frostdev-ops/kilnwarden/main/art/nexus_main_1280x720.png[/img][/center]
 
@@ -11,7 +11,7 @@
 [size=2][color=#A1A1AA]Questions, bug reports and ideas: the Kiln Discord.[/color][/size][/center]
 
 [size=5][b][color=#FF6A1A]Quick start[/color][/b][/size]
-[size=3][color=#D4D4D8]Your server needs [url=https://www.nexusmods.com/enshrouded/mods/301][color=#F9C74F]Kiln[/color][/url] [b]0.2.0-dev.31.35 or later[/b].[/color][/size]
+[size=3][color=#D4D4D8]Your server needs [url=https://www.nexusmods.com/enshrouded/mods/301][color=#F9C74F]Kiln[/color][/url] [b]0.2.0-dev.32.17 or later[/b].[/color][/size]
 [list=1]
 [*][size=3][color=#D4D4D8]Stop the server.[/color][/size][/*]
 [*][size=3][color=#D4D4D8]Unzip the file from the Files tab into the server's [b]kiln/mods/[/b] folder.[/color][/size][/*]
@@ -34,6 +34,8 @@
 
 [size=2][color=#A1A1AA]Every route in detail (home PC, VPS, Docker, your own reverse proxy): [url=https://github.com/frostdev-ops/kilnwarden/blob/main/docs/hosting-routes.md][color=#F9C74F]docs/hosting-routes.md[/color][/url].[/color][/size]
 
+[size=3][color=#D4D4D8][b]New in 0.2.7:[/b] [b]Browse[/b] beside every creature box (Spawners, Raids, Spawn): pictures, search, kinds, and the creature's health and damage at the level you pick. Pick [b]Tough[/b] (health ×3, damage ×1.5), [b]Elite[/b] (×10, ×2.5), [b]Champion[/b] (×40, ×5) or your own tier, with no top end; owners and admins can edit them. On the web Map, right-click, [b]Place a Flame Altar here…[/b], and choose a player, a team, another base's owners or nobody. The game's own placement checks run first (ground, no-build areas, water, the altar limit), the panel names any base the altar would join, asks you to confirm it's you, and logs it. Undo works for 15 minutes. An unfinished placement leaves a notice through restarts: check Bases before placing again. Admins in the game get the same entry on the game's own map (Shift+right-click) once their Steam account is linked to their Kilnwarden account; that needs Kiln 0.2.0-dev.32.17 or later in their game too. Thank you, AlphaNovaLight, for these ideas. Needs Kiln 0.2.0-dev.32.17 or later on the server.[/color][/size]
+
 [size=3][color=#D4D4D8][b]New in 0.2.5:[/b] an [b]easier-to-read map[/b]. In the Map page's [b]Markers[/b] tab, pick the [b]label text size[/b] and the [b]icon size[/b] (Small to Extra large, shown as samples) and the [b]label font[/b] (Original, Sans or System) for place names, player names, waypoints, zones and Flame Altars. Your choice stays in your browser; Medium keeps the original sizes. Original gives place names the launcher's decorative lettering; Sans uses the panel's lettering. The World page now lists only the settings your server's game version has. Needs Kiln 0.2.0-dev.31.35 or later.[/color][/size]
 
 [size=3][color=#D4D4D8][b]New in 0.2.4:[/b] [b]box zones[/b]. A zone can now be a [b]Box[/b] with its own size per side (east-west, north-south and height, 1 to 4000 m), not only a sphere. Pick Box in the Zones page or in [b]New zone here…[/b] on the map, then drag its sides and corners on the map (Shift keeps it square), scroll the size chips, or pick a height from Low to [b]Ground to sky[/b]. The Zones table shows each zone's shape and size. Box zones need Kiln 0.2.0-dev.32.3 on the server; spheres work as before. Thank you, AlphaNovaLight, for asking for it. The mod now has its own icon in the Kiln Launcher and in Kiln's in-game menu (Kiln 0.2.0-dev.32.2 or newer). Needs Kiln 0.2.0-dev.31.35 or later.[/color][/size]
@@ -55,7 +57,7 @@
 [size=3][color=#D4D4D8][b]New in 0.1.5:[/b] drop a mod's zip on the Mods page to install or update it, and remove mods, from any browser (handy on rented hosts where FTP won't take DLLs). Backup schedules can keep only their newest backups, restart schedules can update the game first, and the new [b]Supervision[/b] page shows what brings your server back after a restart or a crash (thank you, Genshi). The first setup works on rented servers without a console, with a [b].txt[/b] file over FTP or [b]/kilnwarden setup[/b] in the game (thank you, JaceTheGrayOne).[/color][/size]
 
 [quote][size=3][b][color=#F9C74F]First release: tell us how it goes[/color][/b]
-[color=#D4D4D8]0.2.0 passed our offline tests and the web panel's unit tests on Linux, and its new pages ran in a browser against a stand-in server. Not seen on a real server yet: the in-game setup window, the Spawners, Raids, Teams & PvP and Bases pages, Powers, item Edits, Progression, the server stats and the combat tally, and the panel itself did not run on Windows this time. 0.2.3's zone presets and altar lists ran against a stand-in server too; a safe zone healing and keeping enemies off has not been seen inside Kilnwarden on a real server yet. Back up [b]kiln/data/kilnwarden/[/b] with your save, and tell us what you find on [url=https://discord.gg/7pjr8SMTfU][color=#F9C74F]Discord[/color][/url] (#bug-reports), in the Bugs tab here, or on [url=https://github.com/frostdev-ops/kilnwarden/issues][color=#F9C74F]GitHub[/color][/url], with [b]kiln/logs/kiln.log[/b].[/color][/size][/quote][line]
+[color=#D4D4D8]0.2.0 passed our offline tests and the web panel's unit tests on Linux, and its new pages ran in a browser against a stand-in server. Not seen on a real server yet: the in-game setup window, the Spawners, Raids, Teams & PvP and Bases pages, Powers, item Edits, Progression, the server stats and the combat tally, and the panel itself did not run on Windows this time. 0.2.3's zone presets and altar lists ran against a stand-in server too; a safe zone healing and keeping enemies off has not been seen inside Kilnwarden on a real server yet. 0.2.7's entry on the game's own map has not been tried in a real game yet; the panel's map places altars the same way. Back up [b]kiln/data/kilnwarden/[/b] with your save, and tell us what you find on [url=https://discord.gg/7pjr8SMTfU][color=#F9C74F]Discord[/color][/url] (#bug-reports), in the Bugs tab here, or on [url=https://github.com/frostdev-ops/kilnwarden/issues][color=#F9C74F]GitHub[/color][/url], with [b]kiln/logs/kiln.log[/b].[/color][/size][/quote][line]
 [size=5][b][color=#FF6A1A]What you get[/color][/b][/size]
 [list]
 [*][size=3][color=#D4D4D8][b]The Kiln Launcher's admin pages, in any browser:[/b] players, the live map, zones, items, spawning, world and weather, combat, creatures, content, game data, saves and backups, configs, permissions and crash reports.[/color][/size][/*]
@@ -74,7 +76,7 @@
 [line]
 [size=5][b][color=#FF6A1A]Installation[/color][/b][/size]
 [list=1]
-[*][size=3][color=#D4D4D8]Your server needs [url=https://www.nexusmods.com/enshrouded/mods/301][color=#F9C74F]Kiln[/color][/url] [b]0.2.0-dev.31.35 or later[/b] with its admin part (installed by default on a server).[/color][/size][/*]
+[*][size=3][color=#D4D4D8]Your server needs [url=https://www.nexusmods.com/enshrouded/mods/301][color=#F9C74F]Kiln[/color][/url] [b]0.2.0-dev.32.17 or later[/b] with its admin part (installed by default on a server).[/color][/size][/*]
 [*][size=3][color=#D4D4D8]Stop the server and unzip the file from the Files tab into its [b]kiln/mods/[/b] folder, so that [b]kiln/mods/kilnwarden/kiln.mod.json[/b] exists.[/color][/size][/*]
 [*][size=3][color=#D4D4D8]Start the server. [b]kiln/logs/kiln.log[/b] shows the panel's address ([b]https://127.0.0.1:15737/[/b] with the default ports: the query port + 100) and a one-time [b]setup link[/b].[/color][/size][/*]
 [*][size=3][color=#D4D4D8]On the server's machine, open the setup link and create your owner account. The first certificate is self-signed: check that the fingerprint your browser shows is the one in kiln.log.[/color][/size][/*]
@@ -112,7 +114,7 @@
 [color=#F9C74F][b]Does it work on Linux?[/b][/color]
 [color=#D4D4D8]Yes: on a Windows server and on Linux under Wine or Proton, the same way.[/color]
 
-[color=#F9C74F][b]Is it safe to open to the internet?[/b][/color]
+[color=#F9C74F][b]Can I open it to the internet?[/b][/color]
 [color=#D4D4D8]It's built for it: HTTPS, no default password, two-factor sign-in, a second password check before sensitive changes, rate limits and lockouts, a strict content policy, and an IP allowlist if you want one. Anyone who can reach the port sees the sign-in page, so use a strong password, turn on two-factor, and limit the port with the allowlist or your firewall where you can.[/color]
 
 [color=#F9C74F][b]Can frostdev see my panel?[/b][/color]

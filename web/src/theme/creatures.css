@@ -1,0 +1,121 @@
+/* (0.2.6, AlphaNovaLight) The creature browser (creatures/CreatureBrowser.tsx), its tier editor, the Browse button beside
+   the admin pages' creature pickers, and the Flame Altar dialog from the map (bases/AltarDialog.tsx). Pictures first; on a
+   phone one thing at a time (the grid, then the chosen creature). */
+
+/* ---------------------------------------------------------------- Browse beside a picker */
+.kw-browse { margin-top: 6px; }
+
+/* ---------------------------------------------------------------- the browser */
+.wa-modal:has(.kw-cb) { --w: 1040px; }
+.kw-cb { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 18px; min-height: min(62dvh, 620px); }
+.kw-cb-list { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.kw-cb-search { display: flex; align-items: center; gap: 8px; color: var(--kw-text-3); }
+.kw-cb-search .k-input { flex: 1; min-width: 0; }
+.kw-cb-kinds { gap: 6px; }
+.kw-cb-n { color: var(--kw-text-3); font-variant-numeric: tabular-nums; }
+.kw-chip.on .kw-cb-n { color: var(--kw-ember-text); }
+.kw-cb-count { margin: 0; font-size: 14.5px; }
+.kw-cb-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; align-content: start;
+  max-height: min(56dvh, 560px); overflow: auto; overscroll-behavior: contain; padding: 2px 4px 2px 2px;
+}
+.kw-cb-tile {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; padding: 8px 6px 9px; border: 0; border-radius: var(--kw-r2);
+  background: var(--kw-stone-1); box-shadow: inset 0 0 0 1px var(--kw-line); color: var(--kw-text); font: inherit; cursor: pointer;
+  content-visibility: auto; contain-intrinsic-size: 118px 156px; transition: box-shadow var(--kw-t1), background-color var(--kw-t1);
+}
+.kw-cb-tile:hover { background: var(--kw-hover); box-shadow: inset 0 0 0 1px var(--kw-line-3); }
+.kw-cb-tile.on { background: var(--kw-ember-soft); box-shadow: inset 0 0 0 2px var(--kw-ember-line); }
+.kw-cb-tile:focus-visible { outline: 2px solid var(--kw-focus); outline-offset: 2px; }
+.kw-cb-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 500; }
+.kw-cb-name.guess, .kw-cb-who h3.guess { font-style: italic; }
+.kw-cb-sub { color: var(--kw-text-3); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+
+/* a picture, or its kind's glyph */
+.kw-cb-pic {
+  display: grid; place-items: center; flex: none; width: 96px; height: 96px; border-radius: var(--kw-r2); overflow: hidden;
+  background: radial-gradient(circle at 50% 38%, var(--kw-stone-3), var(--kw-stone-0) 75%); color: var(--kw-text-3);
+}
+.kw-cb-pic img { width: 100%; height: 100%; object-fit: contain; }
+.kw-cb-pic[data-kind="enemy"] { color: color-mix(in srgb, var(--kw-err) 70%, var(--kw-text-3)); }
+.kw-cb-pic[data-kind="villager"] { color: var(--kw-info); }
+.kw-cb-pic.boss { box-shadow: inset 0 0 0 2px var(--kw-ember-line); }
+.kw-cb-pic.big { width: 180px; height: 180px; }
+
+/* the chosen creature */
+.kw-cb-one-pane { min-width: 0; border-left: 1px solid var(--kw-line); padding-left: 18px; }
+.kw-cb-hint { margin-top: 40px; text-align: center; }
+.kw-cb-detail { display: flex; flex-direction: column; gap: 14px; }
+.kw-cb-back { display: none; align-self: flex-start; }
+.kw-cb-hero { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.kw-cb-who h3 { margin: 0; color: var(--kw-text); font-size: 22px; font-weight: 600; }
+.kw-cb-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 6px; }
+.kw-cb-label { color: var(--kw-text-3); font-size: 14.5px; font-weight: 500; }
+.kw-cb-strength { display: flex; flex-direction: column; gap: 8px; }
+.kw-cb-tiers { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.kw-cb-tier {
+  display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 8px 10px; border: 0; border-radius: var(--kw-r2); text-align: left;
+  background: none; box-shadow: inset 0 0 0 1px var(--kw-line-2); color: var(--kw-text-2); font: inherit; cursor: pointer;
+}
+.kw-cb-tier b { color: var(--kw-text); font-weight: 600; font-size: 15.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kw-cb-tier span { font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.kw-cb-tier:hover { background: var(--kw-hover); }
+.kw-cb-tier.on { background: var(--kw-ember-soft); box-shadow: inset 0 0 0 2px var(--kw-ember-line); }
+.kw-cb-tier:focus-visible { outline: 2px solid var(--kw-focus); outline-offset: 2px; }
+.kw-cb-tier .kw-cb-tier-n { color: var(--kw-text); font-weight: 500; }
+.kw-cb-strength-now { margin: 8px 0 0; font-size: 15.5px; font-variant-numeric: tabular-nums; }
+.kw-cb-strength-now b { color: var(--kw-text); font-weight: 600; }
+.kw-cb-level { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.kw-cb-stats { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 8px 0 0; font-size: 15px; }
+.kw-cb-stats dt { color: var(--kw-text-3); }
+.kw-cb-stats dd { margin: 0; color: var(--kw-text); overflow-wrap: anywhere; }
+.kw-cb-note { margin: 8px 0 0; font-size: 14px; }
+
+@media (max-width: 760px) {
+  .kw-cb { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .kw-cb-one-pane { display: none; border: 0; padding: 0; }
+  .kw-cb.kw-cb-one .kw-cb-list { display: none; }
+  .kw-cb.kw-cb-one .kw-cb-one-pane { display: block; }
+  .kw-cb-back { display: inline-flex; }
+  .kw-cb-grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); max-height: none; overflow: visible; }
+  .kw-cb-pic { width: 76px; height: 76px; }
+  .kw-cb-pic.big { width: 150px; height: 150px; }
+}
+
+/* ---------------------------------------------------------------- tier editor */
+.kw-tiers { display: flex; flex-direction: column; gap: 8px; }
+.kw-tier-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 8px 10px; border-radius: var(--kw-r2); box-shadow: inset 0 0 0 1px var(--kw-line); }
+.kw-tier-name { flex: 1 1 160px; min-width: 0; }
+.kw-tier-num { display: inline-flex; align-items: center; gap: 6px; color: var(--kw-text-3); font-size: 14.5px; }
+.kw-tier-problem { margin: 6px 0 0; }
+
+/* ---------------------------------------------------------------- the altar dialog (the map's "This spot" menu draws its entry) */
+.ka-map-menu [data-host-item="kilnwarden.place-altar"] svg { color: var(--kw-ember); }
+.kw-altar-join { display: flex; align-items: center; gap: 8px; margin-top: 6px; cursor: pointer; }
+.kw-altar-unchecked { margin: 0; font-size: 13.5px; }
+.kw-altar { display: flex; flex-direction: column; gap: 12px; }
+.kw-altar-where { margin: 0; font-size: 17px; font-variant-numeric: tabular-nums; }
+.kw-altar-where b { color: var(--kw-text); font-weight: 600; }
+.kw-altar-label { color: var(--kw-text-3); font-size: 14.5px; font-weight: 500; }
+.kw-altar-past { display: flex; align-items: center; gap: 8px; margin-top: 6px; cursor: pointer; }
+.kw-altar-owners { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 8px; max-height: 300px; overflow: auto; padding: 2px; }
+.kw-owner {
+  display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; padding: 10px 8px; border: 0; border-radius: var(--kw-r2);
+  background: var(--kw-stone-1); box-shadow: inset 0 0 0 1px var(--kw-line); color: var(--kw-text); font: inherit; cursor: pointer;
+}
+.kw-owner:hover { background: var(--kw-hover); }
+.kw-owner.on { background: var(--kw-ember-soft); box-shadow: inset 0 0 0 2px var(--kw-ember-line); }
+.kw-owner:focus-visible { outline: 2px solid var(--kw-focus); outline-offset: 2px; }
+.kw-owner-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--kw-stone-3); color: var(--kw-text-2); }
+.kw-owner.online .kw-owner-icon { box-shadow: 0 0 0 2px color-mix(in srgb, var(--kw-ok) 70%, transparent); }
+.kw-owner-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; font-size: 15px; }
+.kw-owner-sub { color: var(--kw-text-3); font-size: 13px; }
+.kw-altar-adv { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px 14px; margin-top: 8px; }
+.kw-altar-adv > :not(.kw-altar-label) { justify-self: start; }
+.kw-altar-done { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.kw-altar-done p { margin: 0; }
+.kw-altar-flame { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; color: var(--kw-ember-hi); background: var(--kw-ember-soft); box-shadow: 0 0 24px var(--kw-ember-soft); }
+@media (max-width: 520px) {
+  .kw-altar-owners { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+  .kw-altar-adv { grid-template-columns: 1fr; }
+}

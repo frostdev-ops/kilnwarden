@@ -1,5 +1,49 @@
 # Changelog
 
+## 0.2.7 (2026-12-04)
+
+Kilnwarden 0.2.7 needs Kiln 0.2.0-dev.32.17 or later on the server. It brings the admin pages of Kiln 0.2.0-dev.32.17
+and uses what that Kiln adds: the game's own checks for placing a Flame Altar, the ground's height, a creature's health
+and damage, and entries on the game's map. 0.2.6 was not published; everything it had is in 0.2.7. Thanks to
+AlphaNovaLight, who asked for the creature pictures, the tiers and the altars.
+
+- **Choose creatures by their picture.** Every creature box in the admin pages (Spawners, Raids, Spawn) has a
+  **Browse** button. It opens every creature the server knows as a grid of pictures, with a search and chips for
+  Enemies, Bosses, Wildlife, Animals, Villagers and Other. Pick one to see it bigger with its level; **Details** shows
+  the game's own numbers for it. **Use** puts it in the form. On a phone the grid and the chosen creature take turns.
+- **Its health and damage, as numbers.** The browser shows what the creature has at the level you pick, for one
+  player (a Wolf at level 12: "281 health · 120 damage a hit"), and what each tier makes of that. Damage is one hit before armour. A creature
+  has a top level; past it the game keeps it there, and the browser says so.
+- **Tiers: Tough, Elite and Champion.** In a spawner, **Summon now** and a raid group, pick how strong the creature is:
+  **Tough** (health ×3, damage ×1.5), **Elite** (×10, ×2.5), **Champion** (×40, ×5) or **As the game has it**, and a
+  level if you like. The tier fills the form's Level, Health and Damage, which the page saves as before. The Spawn page
+  takes the creature only.
+- **Your own tiers, with no top end.** Owners and admins add, rename and remove tiers (up to 12) under **Advanced >
+  Edit tiers…**, or go back to the defaults. The server keeps them, so everyone sees the same ones. Health and damage
+  take any number above 0 and the level any whole number from 1, as Kiln 0.2.0-dev.32.17 does; the admin pages' own
+  forms have no top end any more either.
+- **Place a Flame Altar from the map.** Right-click a spot on the Map page, **Place a Flame Altar here…**, and choose
+  whose it is: a player, a team, the owners of another base, or nobody yet. You don't need to be near it. Before you
+  place it, the game's own checks run on the spot: the ground, no-build areas (such as around villagers), water, the
+  edge of the world and the altars this world's Flame level allows (you may go past that on purpose, never past the
+  game's 16 bases). The dialog also says what is not checked, as the game would for a player: how steep the ground is,
+  the Shroud, and a player's own limits. The height and which way it faces are under Advanced. **Undo** takes it back
+  for 15 minutes. If the owner could not be recorded, or the game reports an error after a placement or Undo was sent,
+  a notice stays through restarts: the change may already have happened. Check Bases before placing again.
+- **Next to another base.** In the game, altars whose build areas (20 m each way) touch are one base. When the new
+  altar would reach a base, the dialog names it, and you place it only by ticking **Join** that base; it then keeps
+  that base's owners. A spot that would join two or more bases is refused.
+- **On the game's own map too.** An admin playing on the server can Shift+right-click the game's map and choose
+  **Place a Flame Altar here**: for themselves, with no owner yet, or for a player who is online. It needs Kiln
+  0.2.0-dev.32.17 or later in the admin's game, and shows only to a player whose Steam account is linked to their
+  Kilnwarden account (**My account** on the panel), whose account may place altars and has signed in on the panel.
+  It runs the same checks, and goes in the audit log as the panel's do. If its reply window runs out, check Bases before
+  trying again: a placement already sent may still finish. Joining another base or going past the altar limit stays on
+  the panel's map. This entry has not been tried in a real game yet.
+- **Who may place one.** A new permission, **Place a Flame Altar for a player or team**, for owners and admins (you can
+  give it to other roles). On the panel you confirm it's you first. The World editing and Bases modules must be on, and
+  every placement and undo is in the audit log.
+
 ## 0.2.5 (2026-12-03)
 
 Kilnwarden 0.2.5 needs Kiln 0.2.0-dev.31.35 or later on the server, as 0.2.4 did. It brings the admin pages of Kiln

@@ -149,6 +149,11 @@ class World30(deck.DeckOut, ma.World):
             rows.append({"guid": c["guid"], "name": t, "display": c.get("name") or "", "kind": "wildlife" if wild else "enemy",
                          "faction": "Wildlife" if wild else "Enemy", "level": 4 + (i * 7) % 29, "levelMax": 4 + (i * 7) % 29 + (3 if i % 3 == 0 else 0),
                          "boss": "Boss" in t or "Queen" in (c.get("name") or "")})
+        # Opt-in full-catalog browser gate; normal tours and goldens retain their small, stable fixture.
+        for i in range(max(0, int(os.environ.get("KWA_MOCK_CREATURES", "0")) - len(rows))):
+            rows.append({"guid": f"00000000-0000-4000-8000-{10000+i:012x}", "name": f"Review_Creature_{i:04d}",
+                         "display": f"Review creature {i:04d}", "kind": ("enemy", "wildlife", "animal", "villager")[i % 4],
+                         "faction": "Review", "level": 12, "levelMax": 12, "boss": False})
         for r in rows:
             r.update({"arsenal": None, "runtime": False, "loaded": True, "displayName": r["display"] or r["name"]})
         f, kind = req.get("filter"), req.get("kind")

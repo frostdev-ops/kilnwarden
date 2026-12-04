@@ -27,6 +27,9 @@
     <KilnExports>$(WebAdminNamespace).Api.dll</KilnExports>
     <!-- the mod folder gets the engine DLL, not its XML docs -->
     <AllowedReferenceRelatedFileExtensions>.pdb</AllowedReferenceRelatedFileExtensions>
+    <!-- KilnPack's zip in the repository's bin/<Configuration>/, as README and tools/release/repro.sh say (Kiln.Sdk
+         0.2.0-dev.32.17 would put it under src/Kilnwarden/bin/ by default) -->
+    <KilnPackageOutputPath>$(MSBuildThisFileDirectory)../../bin/$(Configuration)/</KilnPackageOutputPath>
   </PropertyGroup>
   <ItemGroup>
     <KilnDependency Include="kiln" Version="&gt;=$(WebAdminKilnFloor)" />
@@ -48,6 +51,12 @@
   <!-- 0.2.0: the in-game window needs Kiln.ServerUi (Kiln.Sdk 0.2.0-dev.31.33 or later; Directory.Build.props WebAdminServerUi) -->
   <PropertyGroup Condition="'$(WebAdminServerUi)' == 'true'">
     <DefineConstants>$(DefineConstants);KILN_SERVER_UI</DefineConstants>
+  </PropertyGroup>
+  <!-- 0.2.7: the entry on the game's own map needs Kiln.Map's server offers and Kiln.Ui's KeyMods (Kiln.Sdk 0.2.0-dev.32.17 or
+       later; Directory.Build.props WebAdminMapOffers) -->
+  <PropertyGroup Condition="'$(WebAdminMapOffers)' == 'true'">
+    <KilnServices>$(KilnServices);Map;Ui</KilnServices>
+    <DefineConstants>$(DefineConstants);KILN_MAP_OFFERS</DefineConstants>
   </PropertyGroup>
 
   <!-- the native TLS engine (Windows build) and the web app -->
@@ -117,6 +126,28 @@
       ]]></Code>
     </Task>
   </UsingTask>
+  <!-- (0.2.7) Kiln.Sdk 0.2.0-dev.32.17 writes "built" into kiln.mod.json: the time of the mod's assembly ($(TargetPath)).
+       With SOURCE_DATE_EPOCH set, that assembly gets the source's time first, so "built" is the commit's time and the same
+       commit still packs to the same bytes. -->
+  <UsingTask TaskName="WebAdminSourceTime" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <File ParameterType="System.String" Required="true" />
+      <Epoch ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        long s;
+        if (!long.TryParse(Epoch, out s)) { Log.LogError("SOURCE_DATE_EPOCH is not a number: " + Epoch); return false; }
+        var time = DateTimeOffset.FromUnixTimeSeconds(Math.Max(315532800, s)).UtcDateTime;
+        System.IO.File.SetLastWriteTimeUtc(File, time);
+        Log.LogMessage(MessageImportance.Normal, File + ": time " + time.ToString("u") + " (SOURCE_DATE_EPOCH)");
+      ]]></Code>
+    </Task>
+  </UsingTask>
+  <Target Name="_WebAdminSourceTime" AfterTargets="CopyFilesToOutputDirectory" BeforeTargets="KilnManifest"
+          Condition="'$(SOURCE_DATE_EPOCH)' != '' and Exists('$(TargetPath)')">
+    <WebAdminSourceTime File="$(TargetPath)" Epoch="$(SOURCE_DATE_EPOCH)" />
+  </Target>
   <Target Name="_WebAdminReproducibleZip" AfterTargets="KilnPack">
     <WebAdminNormalizeZip Zip="$(_KilnPackFile)" Epoch="$(SOURCE_DATE_EPOCH)" />
     <GetFileHash Files="$(_KilnPackFile)" Algorithm="SHA256" HashEncoding="hex">
