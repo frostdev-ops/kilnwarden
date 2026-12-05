@@ -41,6 +41,15 @@ public class PackageTests : IDisposable
         Assert.Equal(("kiln", "0.2.0-dev.30.10"), (info.Kind, info.Version));
     }
 
+    [Fact]
+    public void The_runtime_inventory_can_be_larger_than_a_mod_manifest()
+    {
+        // dev.32.17's shipped runtime has a 200,783-byte inventory (one hash per installed file).
+        var inventory = "{\"version\":\"0.2.0-dev.32.17\"}".PadRight(200783);
+        Assert.Equal("kiln", PackageArchive.Inspect(Zip(Zips.Make(("kiln-runtime.json", inventory))), ArchiveLimits.Default).Kind);
+        Assert.Throws<ArchiveRefusedException>(() => PackageArchive.Inspect(Zip(Zips.Make(("kiln.mod.json", Zips.Mod().PadRight(200783)))), ArchiveLimits.Default));
+    }
+
     [Theory]
     [InlineData("../evil.dll")]
     [InlineData("/abs.dll")]
@@ -119,6 +128,16 @@ public class PackageTests : IDisposable
     }
 
     private static HttpResponseMessage Redirect(string to) => new(HttpStatusCode.Found) { Headers = { Location = new Uri(to, UriKind.RelativeOrAbsolute) } };
+
+    [Fact]
+    public async Task A_nonpublic_connection_is_a_policy_refusal_not_a_mirror_failure()
+    {
+        using var downloader = new HttpPackageDownloader();
+        var why = await Assert.ThrowsAsync<DownloadRefusedException>(() => downloader.DownloadAsync(
+            new Uri("https://127.0.0.1/"), Path.Combine(_dir, "never-created"), 100, ["https://127.0.0.1"], default));
+        Assert.False(why.TransportFailure);
+        Assert.Null(why.StatusCode);
+    }
 
     [Fact]
     public async Task The_downloader_checks_every_redirect_and_counts_bytes()

@@ -73,10 +73,19 @@ public static class UrlPolicy
         return (u.IdnHost.ToLowerInvariant(), u.Port);
     }
 
+#if KILNWARDEN_NEXUS
+    public const string NexusManual = "Update Kiln from Nexus Mods";
+#endif
+
     /// <summary>Why <paramref name="url"/> may not be fetched, or null.</summary>
     public static string? Problem(Uri url, IEnumerable<string> allowed)
     {
         if (!url.IsAbsoluteUri || url.Scheme != Uri.UriSchemeHttps) return "only https URLs";
+#if KILNWARDEN_NEXUS
+        var name = Uri.UnescapeDataString(url.Segments[^1]);
+        if (name.StartsWith("kiln-runtime-", StringComparison.OrdinalIgnoreCase) && name.Length > 13 && char.IsAsciiDigit(name[13])
+            && name.EndsWith(".zip", StringComparison.OrdinalIgnoreCase)) return NexusManual;
+#endif
         if (url.UserInfo.Length > 0) return "no user name or password in the URL";
         var host = url.IdnHost.ToLowerInvariant();
         if (!allowed.Select(ParseOrigin).Any(o => o is { } x && x.Host == host && x.Port == url.Port))
@@ -124,7 +133,11 @@ public interface IPackageDownloader
     Task<Uri> DownloadAsync(Uri url, string file, long maxBytes, IReadOnlyList<string> allowedOrigins, CancellationToken ct);
 }
 
-public sealed class DownloadRefusedException(string message) : Exception(message);
+public sealed class DownloadRefusedException(string message, int? statusCode = null, bool transportFailure = false) : Exception(message)
+{
+    public int? StatusCode { get; } = statusCode;
+    public bool TransportFailure { get; } = transportFailure;
+}
 
 /// <summary>The real downloader: no automatic redirects (each hop is checked here against the allowlist), no proxy, no
 /// cookies, no decompression, public addresses only (checked on the addresses the connection actually uses), a byte cap
@@ -155,7 +168,7 @@ public sealed class HttpPackageDownloader : IPackageDownloader, IDisposable
             var addrs = await Dns.GetHostAddressesAsync(ctx.DnsEndPoint.Host, ct).ConfigureAwait(false);
             // every address must be public: a name that resolves to both is refused (DNS rebinding)
             if (addrs.Length == 0 || addrs.Any(a => !UrlPolicy.IsPublic(a)))
-                throw new HttpRequestException($"{ctx.DnsEndPoint.Host} resolves to an address that is not public");
+                throw new DownloadRefusedException($"{ctx.DnsEndPoint.Host} resolves to an address that is not public");
             var s = new Socket(SocketType.Stream, ProtocolType.Tcp) { NoDelay = true };
             try
             {
@@ -192,7 +205,7 @@ public sealed class HttpPackageDownloader : IPackageDownloader, IDisposable
                     current = loc.IsAbsoluteUri ? loc : new Uri(current, loc);
                     continue;
                 }
-                if (code != 200) throw new DownloadRefusedException($"{OpsHttp.SafeUrl(current)} answered {code}");
+                if (code != 200) throw new DownloadRefusedException($"{OpsHttp.SafeUrl(current)} answered {code}", statusCode: code);
                 if (res.Content.Headers.ContentLength is { } len && len > maxBytes) throw new DownloadRefusedException($"larger than {maxBytes} bytes");
                 await using var body = await res.Content.ReadAsStreamAsync(cts.Token).ConfigureAwait(false);
                 await using var dst = new FileStream(file, FileMode.CreateNew, FileAccess.Write, FileShare.None);
@@ -210,11 +223,19 @@ public sealed class HttpPackageDownloader : IPackageDownloader, IDisposable
         }
         catch (OperationCanceledException) when (!ct.IsCancellationRequested)
         {
-            throw new DownloadRefusedException($"the download took longer than {Total.TotalSeconds:F0} s");
+            throw new DownloadRefusedException($"the download took longer than {Total.TotalSeconds:F0} s", transportFailure: true);
+        }
+        catch (HttpRequestException e) when (e.GetBaseException() is DownloadRefusedException refusal)
+        {
+            throw new DownloadRefusedException(refusal.Message);
         }
         catch (HttpRequestException e)
         {
-            throw new DownloadRefusedException($"the download failed: {e.Message}");
+            throw new DownloadRefusedException($"the download failed: {e.Message}", transportFailure: true);
+        }
+        catch (HttpIOException e)
+        {
+            throw new DownloadRefusedException($"the response was interrupted: {e.Message}", transportFailure: true);
         }
     }
 

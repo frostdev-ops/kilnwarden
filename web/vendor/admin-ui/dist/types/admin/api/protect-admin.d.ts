@@ -15,9 +15,9 @@ export declare function setProtectFeaturesShown(on: boolean): void;
 export declare function useProtectFeatures(serverId?: ServerId): boolean;
 export declare const LIMITS: {
     readonly nameMax: 48;
-    readonly teams: 32;
+    readonly teams: number;
     readonly members: 64;
-    readonly objects: 256;
+    readonly objects: number;
     readonly labelMax: 64;
     /** chest_label: the game's Rename field (Items.ContainerNameMaxChars) */
     readonly chestLabelMax: 64;

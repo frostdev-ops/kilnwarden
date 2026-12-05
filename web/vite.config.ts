@@ -7,12 +7,18 @@ import { defineConfig } from "vite";
 import { inlineFonts } from "./build/inlineFonts.ts";
 
 const here = fileURLToPath(new URL(".", import.meta.url));
+const edition = process.env.VITE_KW_EDITION ?? "github";
+if (edition !== "github" && edition !== "nexus") throw new Error("VITE_KW_EDITION must be github or nexus");
 
 export default defineConfig({
   root: here,
   base: "/",
   // Keep the launcher's display face for the map's Original place names. The panel uses its own UI/label face.
-  plugins: [react(), inlineFonts({ drop: ["Alegreya Sans", "Alegreya Sans SC"] })],
+  define: { "import.meta.env.VITE_KW_EDITION": JSON.stringify(edition) },
+  plugins: [react(), inlineFonts({ drop: ["Alegreya Sans", "Alegreya Sans SC"] }), {
+    name: "kilnwarden-edition",
+    generateBundle() { this.emitFile({ type: "asset", fileName: "edition.txt", source: edition }); },
+  }],
   resolve: {
     alias: [
       { find: /^@kiln\/admin-ui\/style\.css$/, replacement: `${here}vendor/admin-ui/dist/admin-ui.css` },

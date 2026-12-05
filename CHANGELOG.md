@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.2.9 (2026-12-05)
+
+Kilnwarden 0.2.9 needs Kiln 0.2.0-dev.32.17 or later on the server, as 0.2.8 did.
+
+- **Kiln Shaper, in the panel.** A new page for Shaper permissions, group limits, tuning and server-wide settings.
+  Needs Kiln Shaper 1.2.0 or newer; without Shaper, the page says it isn't installed.
+- **Update Kiln from the Overview (GitHub download only).** Owners can check for a newer Kiln on the server's channel.
+  After one confirmation, the panel downloads it, checks Kiln's published checksums, stages it and restarts the server.
+  Kiln installs it at that start and goes back to the old version if the new one fails to start. Where the panel can't
+  restart the server, it says to restart from the host panel. Under Nexus rules, the Nexus Mods download shows the
+  version and a link to Kiln on Nexus instead of the update button.
+- **Security fix: only owners stage Kiln updates.** A trusted account with mod-install rights could previously stage
+  a Kiln update through another route. Every route now requires an owner account.
+- **Clearer admin pages, from Kiln 0.2.0-dev.32.21.** Nested settings show their full path, such as
+  **Tuning · Admin · Dig Radius**, so Shaper's four tiers read apart. Spawn's **Seen near players** list no longer
+  blinks while a player moves, and a creature chosen through **Browse** no longer shows **Pick a creature**.
+
 ## 0.2.8 (2026-12-04)
 
 Kilnwarden 0.2.8 needs Kiln 0.2.0-dev.32.17 or later on the server, as 0.2.7 did. A small fix for Flame Altars on slow

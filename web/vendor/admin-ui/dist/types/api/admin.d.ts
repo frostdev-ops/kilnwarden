@@ -3,7 +3,7 @@ import { type ReactNode } from "react";
 import { type Json, type KilnError, type ServerId } from "./shared";
 import type { AdminInfo, LoginMintResult, LoginRedeemResult, RestartRequest, ServerRestartArgs, UpdateCancelResult, UpdateList, UpdateRollbackResult, UpdateStageArgs, UpdateStageResult } from "../admin/types";
 export declare const KAP_PROTOCOL = "kap/1";
-export type KapErrorCode = "bad_frame" | "too_large" | "auth_required" | "auth_failed" | "version" | "unknown_op" | "op_failed" | "busy" | "unknown_topic" | "timeout" | "shutting_down" | "internal";
+export type KapErrorCode = "bad_frame" | "too_large" | "auth_required" | "auth_failed" | "version" | "unknown_op" | "op_failed" | "busy" | "unknown_topic" | "timeout" | "shutting_down" | "internal" | "refused";
 export interface KapLimits {
     maxFrame: number;
     maxClientFrame: number;

@@ -30,6 +30,10 @@ public static class KapGate
             if (!registry.IsEnabled(plain.Module)) return KapDecision.Deny("forbidden", $"the {plain.Module} module is switched off", rule);
             if (plain.Permission is { } own && !p.Has(own)) return KapDecision.Deny("forbidden", $"needs permission {own}", rule);
         }
+        // Staging the runtime is reserved for owner accounts, including on the raw KAP transport.
+        if (!p.IsOwner && args is not null && (op == "update_stage" && KapFrames.Str(args, "kind") == "kiln"
+            || op is "update_cancel" or "update_rollback" && KapFrames.Str(args, "unit") == "kiln"))
+            return KapDecision.Deny("owner_only", "only an owner account may change a Kiln update", rule);
         if (op == "build_prop_place" && !KapPolicy.ValidPropFlags(args?["flags"]))
             return KapDecision.Deny("invalid", "flags: only None, InBases, RespectZones, AllowAltars, Unloaded, DryRun, Transient and GameSave (or their numeric combinations)", rule);
         if (requireRecent && (rule.Sensitive || op == "command_run" && p.CommandLevel == CommandLevel.Console) &&

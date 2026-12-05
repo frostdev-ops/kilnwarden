@@ -117,7 +117,7 @@ export interface PackagePlan {
   files: number;
   bytes: number;
   sha256: string;
-  source: { type: "upload"; name: string } | { type: "url"; url: string };
+  source: { type: "upload" | "official"; name: string } | { type: "url"; url: string };
   warnings: string[];
   /** minisign: verified (a trusted key, `key` its name), unsigned, unknown_key (`keyId`), invalid (never a plan: 422 bad_signature) */
   signature?: { state: "verified" | "unsigned" | "unknown_key" | "invalid"; key: string | null; keyId: string | null; trustedComment: string | null };

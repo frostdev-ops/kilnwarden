@@ -153,7 +153,8 @@ public static partial class PackageArchive
                 {
                     if (!byPath.TryGetValue(path, out var e)) return null;
                     // Kiln's own manifests must be readable; another engine's that is not just says "not recognised"
-                    if (path.Equals(ModManifest, StringComparison.OrdinalIgnoreCase) || path.Equals(KilnManifest, StringComparison.OrdinalIgnoreCase)) return Manifest(e);
+                    if (path.Equals(KilnManifest, StringComparison.OrdinalIgnoreCase)) return Manifest(e, 1 << 20); // full runtime file inventory
+                    if (path.Equals(ModManifest, StringComparison.OrdinalIgnoreCase)) return Manifest(e);
                     try
                     {
                         return Manifest(e);
@@ -335,15 +336,15 @@ public static partial class PackageArchive
         return at + tops[0] + "/";
     }
 
-    private static JsonObject Manifest(ZipArchiveEntry e)
+    private static JsonObject Manifest(ZipArchiveEntry e, int limit = MaxManifestBytes)
     {
-        if (e.Length > MaxManifestBytes) throw new ArchiveRefusedException($"{e.Name}: larger than {MaxManifestBytes} bytes");
+        if (e.Length > limit) throw new ArchiveRefusedException($"{e.Name}: larger than {limit} bytes");
         using var s = e.Open();
-        var buf = new byte[MaxManifestBytes + 1];
+        var buf = new byte[(int)e.Length + 1];
         var len = 0;
         int n;
         while (len < buf.Length && (n = s.Read(buf, len, buf.Length - len)) > 0) len += n;
-        if (len > MaxManifestBytes) throw new ArchiveRefusedException($"{e.Name}: larger than {MaxManifestBytes} bytes");
+        if (len > e.Length) throw new ArchiveRefusedException($"{e.Name}: larger than the declared size");
         try
         {
             return JsonNode.Parse(buf.AsSpan(0, len), documentOptions: new JsonDocumentOptions { MaxDepth = 32, CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true })

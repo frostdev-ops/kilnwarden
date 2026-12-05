@@ -11,17 +11,17 @@ export declare const LIMITS: {
     readonly nameMax: 48;
     readonly noteMax: 256;
     readonly places: 128;
-    readonly spawners: 64;
-    readonly groups: 32;
-    readonly groupLines: 16;
-    readonly raids: 64;
+    readonly spawners: number;
+    readonly groups: number;
+    readonly groupLines: number;
+    readonly raids: number;
     readonly count: {
         readonly min: 1;
-        readonly max: 20;
+        readonly max: number;
     };
     readonly summonCount: {
         readonly min: 1;
-        readonly max: 50;
+        readonly max: number;
     };
     /** A creature's level: a whole number from 1, with no upper end of Kiln's (since 0.2.0-dev.32.17; the game keeps a
      *  creature at most at its template's Level_Max, Kiln.Admin CreatureOrders.Level). Health and damage are factors
@@ -30,30 +30,29 @@ export declare const LIMITS: {
         readonly min: 1;
     };
     readonly respawnSeconds: {
-        readonly min: 10;
-        readonly max: 86400;
+        readonly min: 0;
+        readonly max: number;
         readonly default: 300;
     };
     readonly radius: {
-        readonly min: 32;
-        readonly max: 512;
+        readonly min: 0;
+        readonly max: number;
         readonly default: 128;
     };
     readonly spread: {
         readonly min: 0;
-        readonly max: 64;
+        readonly max: number;
         readonly default: 4;
     };
     readonly everyMinutes: {
-        readonly min: 15;
-        readonly max: 1440;
+        readonly min: 0;
+        readonly max: number;
     };
     readonly warnSeconds: {
         readonly min: 0;
-        readonly max: 300;
+        readonly max: number;
         readonly default: 30;
     };
-    readonly aliveInAll: 256;
     readonly raidMinutes: 15;
 };
 export interface Place {

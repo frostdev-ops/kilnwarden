@@ -3,10 +3,16 @@
        A rename = these properties + the C# namespaces + the project folders. Code reads the names at run
        time from Product (src/Kilnwarden.Core/Product.cs), which gets them from the assembly metadata below. -->
   <PropertyGroup>
+    <KilnwardenEdition Condition="'$(KilnwardenEdition)' == ''">github</KilnwardenEdition>
+    <DefineConstants Condition="'$(KilnwardenEdition)' == 'nexus'">$(DefineConstants);KILNWARDEN_NEXUS</DefineConstants>
+    <!-- Isolate editions, including restore/compiler caches, so one cannot reuse the other's engine. -->
+    <BaseIntermediateOutputPath>obj/$(KilnwardenEdition)/</BaseIntermediateOutputPath>
+    <BaseOutputPath Condition="'$(KilnwardenEdition)' != 'github'">bin/$(KilnwardenEdition)/</BaseOutputPath>
+    <DefaultItemExcludes>$(DefaultItemExcludes);obj/**;bin/**</DefaultItemExcludes>
     <WebAdminModId>kilnwarden</WebAdminModId>
     <WebAdminProductName>Kilnwarden</WebAdminProductName>
     <WebAdminNamespace>Kilnwarden</WebAdminNamespace>
-    <WebAdminVersion>0.2.8</WebAdminVersion>
+    <WebAdminVersion>0.2.9</WebAdminVersion>
     <!-- The Kiln this mod needs (kiln.mod.json "dependencies"). Kiln.Sdk stamps apiVersion 0.2.19 (Kiln 0.2.0-dev.31.9 and
          later), Kiln.Admin 30.9 added the KAP ops it uses, and 0.1.5's server operations and mod removal use Kiln.Admin's
          update_remove, supervisor_get/supervisor_set and backup_delete (Kiln 0.2.0-dev.31.31); 0.2.0's in-game window
@@ -64,4 +70,8 @@
     <AssemblyMetadata Include="WebAdmin.KwtlsVersion" Value="$(KwtlsVersion)" />
     <AssemblyMetadata Include="WebAdmin.KilnFloor" Value="$(WebAdminKilnFloor)" />
   </ItemGroup>
+  <Target Name="_ValidateKilnwardenEdition" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(KilnwardenEdition)' != 'github' and '$(KilnwardenEdition)' != 'nexus'"
+           Text="KilnwardenEdition must be github or nexus" />
+  </Target>
 </Project>

@@ -53,6 +53,10 @@ public sealed class PackagePlan
 
     /// <summary>The .minisig text given with the upload (or at its finish).</summary>
     internal string? SignatureText { get; set; }
+
+    // Only the official updater sets this, after checking the published SHA256SUMS (checksum-only owner decision).
+    internal volatile bool RuntimeChecksumVerified = false;
+    internal bool VisibleTo(WebPrincipal p) => SourceType != "official" || (p.IsOwner && RuntimeChecksumVerified);
     internal string Owner { get; init; } = "";
     internal readonly SemaphoreSlim Lock = new(1, 1);
 
@@ -231,16 +235,19 @@ internal static partial class UpdateRoutes
         return null;
     }
 
-    public static void Map(ModuleRegistration m, Deps d)
+    public static void Map(ModuleRegistration m, Deps d, SettingsStore<KilnUpdateSettings>? kilnSettings = null)
     {
-        // one download at a time per panel
+        // one download at a time per panel, including official runtime downloads
         var downloads = new SemaphoreSlim(1, 1);
+#if !KILNWARDEN_NEXUS
+        if (kilnSettings is not null) MapKiln(m, d, kilnSettings, downloads);
+#endif
         m.MapGet("", RouteAccess.Requires(View), async ctx =>
         {
             var p = OpsHttp.User(ctx);
             var o = new JsonObject
             {
-                ["plans"] = new JsonArray([.. d.Plans.All.Select(x => (JsonNode)x.Describe())]),
+                ["plans"] = new JsonArray([.. d.Plans.All.Where(x => x.VisibleTo(p)).Select(x => (JsonNode)x.Describe())]),
                 ["restart"] = d.Kap.Session?.Restart?.DeepClone(),
                 ["limits"] = new JsonObject
                 {
@@ -267,13 +274,13 @@ internal static partial class UpdateRoutes
             return HttpResponse.Json(o);
         });
         m.MapGet("/plans/{id}", RouteAccess.Requires(View), ctx =>
-            ValueTask.FromResult(d.Plans.Find(ctx.RouteValue("id")) is { Receiving: false } plan ? HttpResponse.Json(plan.Describe()) : HttpResponse.NotFound()));
+            ValueTask.FromResult(d.Plans.Find(ctx.RouteValue("id")) is { Receiving: false } plan && plan.VisibleTo(OpsHttp.User(ctx)) ? HttpResponse.Json(plan.Describe()) : HttpResponse.NotFound()));
         m.MapDelete("/plans/{id}", RouteAccess.Requires(View), ctx =>
         {
             var p = OpsHttp.User(ctx);
             if (!CanInstall(p)) return ValueTask.FromResult(OwnerOnly());
             var plan = d.Plans.Find(ctx.RouteValue("id"));
-            if (plan is null) return ValueTask.FromResult(HttpResponse.NotFound());
+            if (plan is null || !plan.VisibleTo(p)) return ValueTask.FromResult(HttpResponse.NotFound());
             d.Plans.Remove(plan.Id);
             OpsHttp.Audit(d.Auth.Audit, "updates.plan_remove", p, ctx.ClientAddress, true, null, new JsonObject { ["plan"] = plan.Id });
             return ValueTask.FromResult(HttpResponse.Empty());
@@ -381,6 +388,9 @@ internal static partial class UpdateRoutes
             if (UrlPolicy.Problem(url, settings.AllowedOrigins) is { } why)
             {
                 OpsHttp.Audit(d.Auth.Audit, "updates.fetch", p, ctx.ClientAddress, false, "source_refused", new JsonObject { ["url"] = shown });
+#if KILNWARDEN_NEXUS
+                if (why == UrlPolicy.NexusManual) return OpsHttp.Fail(422, "nexus_manual", why);
+#endif
                 return OpsHttp.Fail(422, "source_refused", why);
             }
             PackagePlan plan;
@@ -429,7 +439,7 @@ internal static partial class UpdateRoutes
             var p = OpsHttp.User(ctx);
             if (InstallRefused(p, d) is { } refused) return refused;
             var plan = d.Plans.Find(ctx.RouteValue("id"));
-            if (plan is not { Receiving: false }) return HttpResponse.NotFound();
+            if (plan is not { Receiving: false } || !plan.VisibleTo(p)) return HttpResponse.NotFound();
             if (plan.Kind == "kiln" && !p.IsOwner) return OpsHttp.Fail(403, "owner_only", "only an owner account may stage a Kiln update");
             if (plan.Detected is { Installable: false } no) return OpsHttp.Fail(422, no.Refusal!, no.Message ?? "the panel does not stage this package");
             var b = OpsHttp.Body(ctx);
@@ -437,7 +447,7 @@ internal static partial class UpdateRoutes
                 return OpsHttp.Fail(422, "checksum", "sha256: send the plan's SHA-256 to confirm what you checked");
             var label = OpsHttp.Str(b, "label");
             if (label is not null && !OpsHttp.IsOneLine(label, 120)) return OpsHttp.Fail(422, "invalid", "label: at most 120 characters, one line");
-            if (d.Settings.Current.RequireSignature && plan.Signature.State != "verified")
+            if (d.Settings.Current.RequireSignature && plan.Signature.State != "verified" && !plan.RuntimeChecksumVerified)
                 return OpsHttp.Fail(409, "signature_required", "this server stages only packages a trusted key signed (updates.json requireSignature)");
             var args = new JsonObject { ["kind"] = plan.Kind };
             if (!await plan.Lock.WaitAsync(0, ctx.Aborted).ConfigureAwait(false)) return OpsHttp.Fail(409, "busy", "this plan is being staged");
@@ -685,6 +695,9 @@ internal static partial class UpdateRoutes
         {
             return Refuse(422, "archive", e.Message);
         }
+#if KILNWARDEN_NEXUS
+        if (info.Kind == "kiln" && plan.SourceType == "url") return Refuse(422, "nexus_manual", "Update Kiln from Nexus Mods");
+#endif
         if (expectId is not null && info.Id != expectId) return Refuse(422, "wrong_package", $"the package is '{info.Id ?? info.Kind}', not '{expectId}'");
         // a signature that does not match is never accepted; unsigned or an unknown key is the owner's call (or refused
         // at staging while updates.json requireSignature is on)
@@ -693,7 +706,7 @@ internal static partial class UpdateRoutes
         if (check.Key is not null) audit["signedBy"] = check.Key;
         if (check.State == "invalid") return Refuse(422, "bad_signature", "the signature does not match this package: " + check.Problem);
         plan.Signature = check;
-        if (check.State == "unsigned")
+        if (check.State == "unsigned" && plan.SourceType != "official")
             plan.Warnings.Add(d.Settings.Current.RequireSignature ? "not signed: this server stages signed packages only (updates.json requireSignature)" : "not signed");
         if (check.State == "unknown_key")
             plan.Warnings.Add($"signed by key {check.KeyId}, which is not one of the trusted keys (Mods > Sources)");

@@ -30,6 +30,14 @@ updates, player activity, metrics, webhooks, an audit log and an optional public
 
 - **The Kiln Launcher's admin pages, in a browser:** players, the live map, zones, items, spawning, world and weather,
   combat, creatures, content, game data, saves and backups, configs, permissions and crash reports.
+- **Kiln Shaper:** Shaper permissions, group limits, tuning and server-wide settings in one page. Needs Kiln Shaper
+  1.2.0 or newer; without it, the page says Shaper isn't installed.
+- **Update Kiln (GitHub download only):** owners check for a newer Kiln on the server's channel from the Overview.
+  After one confirmation, the panel downloads it, checks Kiln's published checksums, stages it and restarts the server.
+  Kiln installs it at that start and goes back to the old version if the new one fails to start. Where the panel can't
+  restart the server, it says to restart from the host panel. Under Nexus rules, the Nexus Mods download shows the
+  version and a link to Kiln on Nexus instead of the update button. Only owners can stage Kiln updates by any route;
+  giving an account permission to install mods does not let it update Kiln.
 - **Zones from the map:** right-click, **New zone here…**, and pick a **PvP zone** or a **Safe zone** (no PvP; with
   Kiln 0.2.0-dev.32.1 or later on the server it also keeps enemies off the players inside, and heals them if you switch
   healing on), or the full form with what the zone refuses and who owns it. A zone is a **Sphere** or a **Box** with
@@ -316,13 +324,21 @@ bash tools/link-sdk.sh /path/to/kiln-0.2.0-dev.32.17/sdk
 bash native/kwtls/build.sh all              # the TLS library: dist/kwtls-1.0.0.dll and a host build for the tests
 (cd web && bun install --frozen-lockfile && bun run build && bun run test)
 dotnet test tests/Offline -c Release
-dotnet build src/Kilnwarden -c Release -t:KilnPack
+bash tools/release/pack.sh
 ```
 
-The pack writes `bin/Release/kilnwarden-<version>.zip` and prints its SHA-256. It refuses a build without the web app
-or the TLS library, or with a TLS library that isn't the recorded build of its source
-(`native/kwtls/windows-build.sha256`). The zip is reproducible: `tools/release/repro.sh [commit]` builds a commit twice
-from clean exports and compares the bytes. Set `SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)` to get the same zip.
+The release script builds both editions and writes `dist/kilnwarden-<version>.zip` (GitHub) and
+`dist/kilnwarden-<version>-nexus.zip`, with sizes and SHA-256 hashes. `KilnwardenEdition=github` is the MSBuild default;
+`-p:KilnwardenEdition=nexus` defines `KILNWARDEN_NEXUS`, compiling out the official Kiln updater's routes and downloads.
+Build the matching web app with `VITE_KW_EDITION=github` or `VITE_KW_EDITION=nexus`; packing refuses mismatched editions.
+The Nexus card links to Nexus Mods instead of checking for releases; runtime links in Add mods are refused, while
+owner-picked runtime ZIP uploads remain available. The GitHub card checks the owner's selected channel and verifies
+the official runtime ZIP against SHA256SUMS before using Kiln's existing stage/restart operations (checksums, not signatures).
+
+`KilnPack` writes intermediate packages under `bin/Release/<edition>/`. It refuses a build without the web app or the
+TLS library, or with a TLS library that doesn't match its build manifest. The zip is reproducible:
+`tools/release/repro.sh [commit]` builds both editions twice from clean exports and compares each edition's bytes.
+The release script sets `SOURCE_DATE_EPOCH` to the source commit's time (a fixed epoch for an export); you can override it.
 
 Discord sign-in needs the broker's public keys built in: release zips from 0.1.1 on pin frostdev.io's broker. For
 your own build, save `https://frostdev.io/kiln/auth/discord/keys` as a file and add

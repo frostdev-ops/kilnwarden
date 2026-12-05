@@ -158,13 +158,15 @@ public sealed class OpsHarness : IAsyncDisposable
 public sealed class FakeDownloader : IPackageDownloader
 {
     public readonly Dictionary<string, byte[]> Files = [];
+    public readonly Dictionary<string, DownloadRefusedException> Failures = [];
     public readonly List<Uri> Asked = [];
 
     public Task<Uri> DownloadAsync(Uri url, string file, long maxBytes, IReadOnlyList<string> allowedOrigins, CancellationToken ct)
     {
         Asked.Add(url);
         if (UrlPolicy.Problem(url, allowedOrigins) is { } why) throw new DownloadRefusedException(why);
-        if (!Files.TryGetValue(url.ToString(), out var bytes)) throw new DownloadRefusedException("404");
+        if (Failures.TryGetValue(url.ToString(), out var failure)) throw failure;
+        if (!Files.TryGetValue(url.ToString(), out var bytes)) throw new DownloadRefusedException("404", statusCode: 404);
         if (bytes.Length > maxBytes) throw new DownloadRefusedException("too large");
         File.WriteAllBytes(file, bytes);
         return Task.FromResult(url);

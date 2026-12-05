@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 using Kilnwarden.Auth;
+using Kilnwarden.Config;
 using Kilnwarden.Hosting;
 using Kilnwarden.Kap;
 using Kilnwarden.Modules;
@@ -102,7 +103,11 @@ public sealed class OpsComponent : IWebAdminComponent
         events.Declare(new Events.EventKind(UpdateRoutes.StagedTopic, "A mod install, update, removal or rollback was staged for the next start",
             ["by", "change", "mod", "version", "from", "sha256", "file"], UpdateRoutes.ModuleId));
         var updMod = b.Modules.Register(UpdateRoutes.Spec(), Product.ModId);
-        UpdateRoutes.Map(updMod, new UpdateRoutes.Deps(_plans, settings, b.Settings, auth, kap, downloader, b.Environment, time, b.Log, _o.Incoming, events));
+        SettingsStore<KilnUpdateSettings>? kilnSettings = null;
+#if !KILNWARDEN_NEXUS
+        kilnSettings = b.SettingsFile<KilnUpdateSettings>("updates/kiln.json", KilnUpdateSettings.Validate);
+#endif
+        UpdateRoutes.Map(updMod, new UpdateRoutes.Deps(_plans, settings, b.Settings, auth, kap, downloader, b.Environment, time, b.Log, _o.Incoming, events), kilnSettings);
 
         b.Services.Add(_schedules);
         b.Services.Add(saved);

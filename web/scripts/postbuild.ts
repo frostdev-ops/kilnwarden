@@ -15,6 +15,8 @@ const dist = process.argv[2] ?? join(import.meta.dir, "..", "dist");
 const walk = (d: string): string[] => readdirSync(d).flatMap((n) => (statSync(join(d, n)).isDirectory() ? walk(join(d, n)) : [join(d, n)]));
 const files = walk(dist).filter((f) => !f.endsWith(".br"));
 const problems = checkDist(files.map((f) => ({ path: relative(dist, f).replaceAll("\\", "/"), text: /\.(html|css|js|svg|json|webmanifest)$/.test(f) ? readFileSync(f, "utf8") : null })));
+if (readFileSync(join(dist, "edition.txt"), "utf8") === "nexus" && files.some(f => f.endsWith(".js") && readFileSync(f, "utf8").includes("/api/updates/kiln")))
+  problems.push("Nexus edition contains official updater endpoints");
 if (problems.length) {
   console.error(`web/dist: ${problems.length} problem(s):`);
   for (const p of problems) console.error(`  ${p}`);

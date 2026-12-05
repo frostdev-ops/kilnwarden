@@ -18,6 +18,19 @@ namespace Kilnwarden.Offline.Auth;
 /// <summary>Pure service/pipeline checks: no listener, upstream connection or game.</summary>
 public class DefensivePolicyTests
 {
+    [Theory]
+    [InlineData("update_stage", "kind")]
+    [InlineData("update_rollback", "unit")]
+    [InlineData("update_cancel", "unit")]
+    public void Raw_kiln_staging_is_owner_only_even_with_a_delegated_op(string op, string field)
+    {
+        using var f = new Fixture();
+        f.Auth.Roles.Put(new RoleDef { Id = "installer", Name = "Installer", Grants = ["mods." + op] });
+        var installer = f.PrincipalAs("installer");
+        Assert.False(KapGate.CheckOp(installer, op, new JsonObject { [field] = "kiln" }, f.Registry, requireRecent: false).Allowed);
+        Assert.True(KapGate.CheckOp(installer, op, new JsonObject { [field] = field == "kind" ? "mod" : "mod.example" }, f.Registry, requireRecent: false).Allowed);
+    }
+
     [Fact]
     public void Unknown_ops_and_topics_fail_closed_even_for_owner()
     {

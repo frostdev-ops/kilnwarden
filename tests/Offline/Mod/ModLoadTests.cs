@@ -19,8 +19,9 @@ public sealed class ModLoadTests
     /// without the kiln-admin dependency (the kit has no Kiln.Admin).</summary>
     private static string ModFolder(TempDir dir)
     {
-        var cfg = new DirectoryInfo(Path.TrimEndingDirectorySeparator(AppContext.BaseDirectory)).Parent!.Name; // bin/<cfg>/net10.0
-        var built = Path.Combine(Native.RepoRoot, "src", "Kilnwarden", "bin", cfg, "net10.0");
+        // The mod and tests use the same edition/configuration/framework layout under their bin folders.
+        var output = Path.GetRelativePath(Path.Combine(Native.RepoRoot, "tests", "Offline", "bin"), AppContext.BaseDirectory);
+        var built = Path.Combine(Native.RepoRoot, "src", "Kilnwarden", "bin", output);
         var dst = Path.Combine(dir.Path, "kilnwarden");
         Directory.CreateDirectory(dst);
         foreach (var f in Directory.GetFiles(built)) File.Copy(f, Path.Combine(dst, Path.GetFileName(f)));

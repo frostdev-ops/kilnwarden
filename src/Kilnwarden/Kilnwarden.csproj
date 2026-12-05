@@ -15,7 +15,8 @@
     <AssemblyName>$(WebAdminNamespace)</AssemblyName>
     <RootNamespace>$(WebAdminNamespace)</RootNamespace>
     <KilnSide>server</KilnSide>
-    <KilnUpdatesRepository>frostdev-ops/kilnwarden</KilnUpdatesRepository>
+    <KilnUpdatesRepository Condition="'$(KilnwardenEdition)' == 'github'">frostdev-ops/kilnwarden</KilnUpdatesRepository>
+    <KilnUpdatesAsset Condition="'$(KilnwardenEdition)' == 'github'">kilnwarden-{version}.zip</KilnUpdatesAsset>
     <KilnClients>none</KilnClients>
     <KilnGameIds>None</KilnGameIds>
     <!-- Kiln.Chat: the console-only commands kilnwarden setup and kilnwarden status (Kiln's console folder works over FTP).
@@ -29,7 +30,7 @@
     <AllowedReferenceRelatedFileExtensions>.pdb</AllowedReferenceRelatedFileExtensions>
     <!-- KilnPack's zip in the repository's bin/<Configuration>/, as README and tools/release/repro.sh say (Kiln.Sdk
          0.2.0-dev.32.17 would put it under src/Kilnwarden/bin/ by default) -->
-    <KilnPackageOutputPath>$(MSBuildThisFileDirectory)../../bin/$(Configuration)/</KilnPackageOutputPath>
+    <KilnPackageOutputPath>$(MSBuildThisFileDirectory)../../bin/$(Configuration)/$(KilnwardenEdition)/</KilnPackageOutputPath>
   </PropertyGroup>
   <ItemGroup>
     <KilnDependency Include="kiln" Version="&gt;=$(WebAdminKilnFloor)" />
@@ -88,6 +89,12 @@
            Text="KilnPack needs the built web app: run bun install --frozen-lockfile and bun run build in web/." />
     <Error Condition="!Exists('$(_KwtlsDll)')" Code="KWA002"
            Text="KilnPack needs native/kwtls/dist/kwtls-$(KwtlsVersion).dll: build it with native/kwtls/build.sh windows" />
+    <Error Condition="!Exists('$(_WebDist)edition.txt')" Code="KWA008" Text="Rebuild the web app with VITE_KW_EDITION=$(KilnwardenEdition)" />
+    <PropertyGroup Condition="Exists('$(_WebDist)edition.txt')">
+      <_WebAdminWebEdition>$([System.IO.File]::ReadAllText('$(_WebDist)edition.txt').Trim())</_WebAdminWebEdition>
+    </PropertyGroup>
+    <Error Condition="'$(_WebAdminWebEdition)' != '$(KilnwardenEdition)'"
+           Code="KWA008" Text="The web app and engine editions differ: rebuild with VITE_KW_EDITION=$(KilnwardenEdition)" />
   </Target>
   <!-- A reproducible zip: KilnPack's ZipDirectory takes each file's time and the file system's order, so the archive is
        written again with the entries in ordinal order, one fixed time (SOURCE_DATE_EPOCH, else 2026-01-01) and the same
@@ -149,6 +156,13 @@
     <WebAdminSourceTime File="$(TargetPath)" Epoch="$(SOURCE_DATE_EPOCH)" />
   </Target>
   <Target Name="_WebAdminReproducibleZip" AfterTargets="KilnPack">
+    <PropertyGroup Condition="'$(KilnwardenEdition)' == 'nexus'">
+      <_WebAdminNexusZip>$(_KilnPackDir)$(KilnResolvedModId)-$(KilnResolvedModVersion)-nexus.zip</_WebAdminNexusZip>
+    </PropertyGroup>
+    <Move Condition="'$(KilnwardenEdition)' == 'nexus'" SourceFiles="$(_KilnPackFile)" DestinationFiles="$(_WebAdminNexusZip)" />
+    <PropertyGroup Condition="'$(KilnwardenEdition)' == 'nexus'">
+      <_KilnPackFile>$(_WebAdminNexusZip)</_KilnPackFile>
+    </PropertyGroup>
     <WebAdminNormalizeZip Zip="$(_KilnPackFile)" Epoch="$(SOURCE_DATE_EPOCH)" />
     <GetFileHash Files="$(_KilnPackFile)" Algorithm="SHA256" HashEncoding="hex">
       <Output TaskParameter="Hash" PropertyName="_WebAdminZipSha256" />

@@ -487,7 +487,7 @@ function PlanCard({ plan, owner, installer, onDone }: { plan: PackagePlan; owner
   const [label, setLabel] = useState("");
   const [checked, setChecked] = useState(false);
   const sources = useQuery({ queryKey: [...KEY, "sources"], queryFn: ops.sources, enabled: owner });
-  const needsSig = !!sources.data?.settings.requireSignature && plan.signature?.state !== "verified";
+  const needsSig = plan.source.type !== "official" && !!sources.data?.settings.requireSignature && plan.signature?.state !== "verified";
   const mayStage = installer && (plan.kind !== "kiln" || owner);
   const stage = useMutation({
     mutationFn: () => ops.stage(plan.id, plan.sha256, label || undefined),
@@ -512,7 +512,7 @@ function PlanCard({ plan, owner, installer, onDone }: { plan: PackagePlan; owner
         <SignatureLine plan={plan} />
         <div className="wa-stack">
           <span className="k-label">SHA-256</span><Copyable text={plan.sha256} name="the SHA-256" />
-          <span className="k-muted wa-break">From {plan.source.type === "url" ? plan.source.url : `upload ${plan.source.name}`}{plan.folder ? ` · folder kiln/mods/${plan.folder}` : ""}</span>
+          <span className="k-muted wa-break">From {plan.source.type === "url" ? plan.source.url : `${plan.source.type === "official" ? "official download" : "upload"} ${plan.source.name}`}{plan.folder ? ` · folder kiln/mods/${plan.folder}` : ""}</span>
         </div>
         {warnings.map((w) => <Banner key={w} tone="warn" title={sentence(w)} />)}
         {needsSig && <Banner tone="warn" title="This server stages signed packages only">A trusted key must sign this package (Sources below). Check it again with its .minisig file.</Banner>}

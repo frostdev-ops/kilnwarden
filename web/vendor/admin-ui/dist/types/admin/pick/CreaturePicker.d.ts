@@ -27,8 +27,11 @@ export interface CreatureStrength {
 /** What a host browser's answer (AdminHost.creatureBrowse) puts into a picker: the id it stores (`by`: the template
  *  name or variant id, or the GUID; where the answer has the other one only, looked up in `rows`; null: neither, and the
  *  creature stays), its row where the list has it, and the strength the answer sets where the form has one
- *  (`hasStrength`; else null). A value that is not a finite number or null is no value (left out): the only check
- *  here, the form checks the rest when it saves, as it checks a typed value. */
+ *  (`hasStrength`; else null). A GUID picker takes a GUID answer as it is; else it looks the answer's template (or,
+ *  where no row has that, the name in its GUID field) up in the rows' template names: written exactly so first,
+ *  then in any case, and only where that name is one creature's (two GUIDs: no guess). It never stores a name as a
+ *  GUID. Strength that is not a finite number or null is left out; the form checks the rest when it saves, as it
+ *  checks a typed value. */
 export declare function browseAnswer(a: AdminCreatureBrowseResult, by: "name" | "guid", rows: readonly CreatureRow[], hasStrength: boolean): {
     id: string | null;
     row?: CreatureRow;

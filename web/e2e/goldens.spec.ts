@@ -27,6 +27,17 @@ test.skip(!process.env.KWA_GOLDENS, 'goldens only (bun run goldens: KWA_GOLDENS=
 
 let state: Awaited<ReturnType<BrowserContext['storageState']>> | null = null;
 
+// Keep these existing screen baselines on 0.2.8's presentation: 0.2.9's release refresh changes only the version.
+// The new Shaper page has its own spec, and the runtime updater has its own card/flow tests.
+async function legacyPresentation(ctx: BrowserContext) {
+  await ctx.route('**/api/core/modules', async route => {
+    const response = await route.fetch();
+    const modules = await response.json() as { pages: { entry: string }[] }[];
+    await route.fulfill({ response, json: modules.map(m => ({ ...m, pages: m.pages.filter(p => p.entry !== 'shaper') })) });
+  });
+  await ctx.route('**/api/core/dashboard', route => route.fulfill({ json: { order: [], hidden: ['panel/kiln'] } }));
+}
+
 async function call(page: Page, path: string, method: string, body?: unknown) {
   return page.evaluate(async ({ path, method, body }) => {
     const r = await fetch(path, { method, headers: body === undefined ? {} : { 'Content-Type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) });
@@ -37,6 +48,7 @@ async function call(page: Page, path: string, method: string, body?: unknown) {
 async function ownerState(browser: Browser) {
   if (state) return state;
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  await legacyPresentation(ctx);
   const page = await ctx.newPage();
   const secret = execFileSync(process.env.KWA_PYTHON ?? 'python3', ['-I', resolve('e2e/kap-mock.py'), 'mint', '--dir', dir], { encoding: 'utf8' }).trim();
   await page.goto(`/launcher#secret=${secret}`);
@@ -61,6 +73,7 @@ async function ownerState(browser: Browser) {
 async function open(browser: Browser, viewport: { width: number; height: number }, signedIn = true) {
   // one time zone and locale on every computer: the pages write dates and numbers in the browser's
   const ctx = await browser.newContext({ viewport, storageState: signedIn ? await ownerState(browser) : undefined, reducedMotion: 'reduce', timezoneId: 'UTC', locale: 'en-US' });
+  await legacyPresentation(ctx);
   const page = await ctx.newPage();
   return { ctx, page };
 }

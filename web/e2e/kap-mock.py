@@ -288,7 +288,7 @@ class World30(deck.DeckOut, ma.World):
         return {"canceled": True}
 
     def op_update_list(self, _):
-        return {"staged": [], "history": [], "kiln": self.kiln}
+        return {"units": [], "results": [], "kiln": self.kiln}
 
     def op_update_stage(self, _):
         raise ma.AdminError("the mock does not stage updates")

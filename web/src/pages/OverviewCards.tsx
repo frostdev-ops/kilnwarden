@@ -21,8 +21,9 @@ import { DurationPicker, HoldToConfirm } from "../ui/pick";
 import { SortableList } from "../ui/Sortable";
 import { Button, Card, LoadError, Loading, Modal, Pill, TextField, Toggle, when } from "../ui/kit";
 import { StatsCard } from "./StatsCard";
+import { KilnRuntimeCard } from "./KilnRuntimeCard";
 
-export const CARDS: Record<string, string> = { "panel/stats": "Server stats", "panel/server": "Server", "panel/links": "Quick links", "panel/info": "Panel" };
+export const CARDS: Record<string, string> = { "panel/stats": "Server stats", "panel/server": "Server", "panel/kiln": "Kiln runtime", "panel/links": "Quick links", "panel/info": "Panel" };
 
 /** The cards this account may see, their titles, how each draws, and the saved layout. */
 export function useOverview() {
@@ -35,10 +36,11 @@ export function useOverview() {
   const showInfo = can(me, "core.settings.view");
   // (0.2.0) the stats card is Kiln.Admin's server_stats, a moderator read (permission stats.server_stats)
   const showStats = can(me, "stats.server_stats");
-  const available = useMemo(() => [...Object.keys(CARDS).filter((k) => (k !== "panel/info" || showInfo) && (k !== "panel/stats" || showStats)), ...widgets.map((w) => w.key)], [widgets, showInfo, showStats]);
+  const available = useMemo(() => [...Object.keys(CARDS).filter((k) => (k !== "panel/info" || showInfo) && (k !== "panel/stats" || showStats) && (k !== "panel/kiln" || me.owner)), ...widgets.map((w) => w.key)], [widgets, showInfo, showStats, me.owner]);
   const titleOf = (k: string) => CARDS[k] ?? widgets.find((w) => w.key === k)?.w.title ?? k;
   const render = (key: string): ReactNode => {
     if (key === "panel/server") return <ServerCard />;
+    if (key === "panel/kiln" && me.owner) return <KilnRuntimeCard />;
     if (key === "panel/stats") return <StatsCard />;
     if (key === "panel/links") return <LinksCard />;
     if (key === "panel/info") return <PanelCard />;

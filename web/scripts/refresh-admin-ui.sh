@@ -27,6 +27,8 @@
 #          creatureBrowse and mapSpotItems, and the uncapped creature forms are Kiln's own. Until 32.17 was built, its
 #          dev32/rel3217 branch: first ebcb1b8e with those two lanes as patches, then 0f7b96d9 with them merged; the
 #          release is dev32/rel3217r 365bd628, whose launcher/ is 0f7b96d9's)
+#   0.2.9: web/scripts/refresh-admin-ui.sh --export <kiln repo> <the 0.2.0-dev.32.21 commit, dev32/rel3221r b375d99e> (no patch: nested config
+#          sections show their full path, "Tuning · Admin · Dig Radius"; first vendored from dev32/rel3221 4c993a7e)
 set -euo pipefail
 here=$(cd "$(dirname "$0")/.." && pwd)
 dest="$here/vendor/admin-ui"

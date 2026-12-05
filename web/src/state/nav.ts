@@ -37,6 +37,7 @@ export const ENTRIES: Record<string, { path: string; group: NavItem["group"]; or
   saves: { path: admin("saves"), group: "server", order: 50 },
   configs: { path: `/servers/${SERVER_ID}/configs`, group: "server", order: 60 },
   permissions: { path: admin("permissions"), group: "server", order: 61 },
+  shaper: { path: "/shaper", group: "server", order: 62 },
   console: { path: "/commands", group: "server", order: 70 },
   commands: { path: "/commands", group: "server", order: 70 },
   mods: { path: "/mods", group: "server", order: 80 },

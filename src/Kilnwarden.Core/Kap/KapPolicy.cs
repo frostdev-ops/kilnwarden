@@ -53,7 +53,7 @@ public static class KapPolicy
         new("progression", "Progression", "trending-up", []),
         new("knowledge", "Knowledge and quests", "scroll", []),
         new("saves", "Saves", "save", [("saves", "Saves", "saves.backup_list", 50)]),
-        new("configs", "Configs", "sliders", [("configs", "Configs", "configs.config_list", 60)]),
+        new("configs", "Configs", "sliders", [("configs", "Configs", "configs.config_list", 60), ("shaper", "Kiln Shaper", "configs.config_list", 62)]),
         new("permissions", "Permissions", "key", [("permissions", "Permissions", "permissions.permissions_get", 61)]),
         new("commands", "Commands", "terminal", [("console", "Console", "commands.command_run", 70)]),
         new("mods", "Mods", "puzzle", [("mods", "Mods", "mods.mods", 80), ("crashes", "Crashes", "mods.crash_reports", 81)]),

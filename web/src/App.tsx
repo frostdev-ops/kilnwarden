@@ -27,6 +27,7 @@ import { SeamHosts } from "./seams/SeamHosts";
 import { SavedCommandsPage } from "./pages/SavedCommands";
 import { SchedulesPage } from "./pages/Schedules";
 import { SupervisionPage } from "./pages/Supervision";
+import { ShaperPage } from "./pages/Shaper";
 import { UsersPage } from "./pages/Users";
 import { AdminArea, RequireSignIn } from "./shell/Gate";
 import { useSession } from "./app/context";
@@ -75,6 +76,7 @@ export function App() {
             <Route path="mods" element={<ModsPage />} />
             <Route path="schedules" element={<SchedulesPage />} />
             <Route path="supervision" element={<SupervisionPage />} />
+            <Route path="shaper" element={<AdminArea><ShaperPage /></AdminArea>} />
             <Route path="saved-commands" element={<SavedCommandsPage />} />
             <Route path="metrics" element={<MetricsPage />} />
             <Route path="webhooks" element={<WebhooksPage />} />
