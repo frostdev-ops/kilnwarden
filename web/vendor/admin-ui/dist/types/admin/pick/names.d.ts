@@ -61,13 +61,13 @@ export declare function Name({ label, rawId }: {
 }): ReactNode;
 /** A UI language ("de", "pt-BR", "zh-cn") as the game art's names file keys it ("de-de", "pt-br", "zh-cn"); English
  *  for a language the game has no texts in. */
-export declare function gameNamesKey(language: string): string;
+export declare function gameNamesKey(language: string, available?: readonly string[]): string;
 /** The item names of one UI language from the launcher's game art names file (`names/names.json`:
  *  `{format: 1, languages: {"en-us": {items: {"<item number>": name}}}}`, docs/kiln/launcher/gameart.md), with the
  *  game's English where that language has no name. Null for anything that is not that file, or has no names. */
 export declare function pickGameNames(file: unknown, language: string): GameNames | null;
 /** The host's game names for a UI language (null: this host has none, or it failed). Read once per language; none is
  *  asked again on the next call. */
-export declare function loadGameNames(language: string): Promise<GameNames | null>;
-/** A hook: the host's game names in the UI language; null until they are read, and where the host has none. */
+export declare function loadGameNames(language: string, revision?: string): Promise<GameNames | null>;
+/** The current language's names; refresh an open picker when the host replaces the game's extracted names. */
 export declare function useGameNames(): GameNames | null;

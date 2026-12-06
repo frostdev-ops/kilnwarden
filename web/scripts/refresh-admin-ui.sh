@@ -29,6 +29,9 @@
 #          release is dev32/rel3217r 365bd628, whose launcher/ is 0f7b96d9's)
 #   0.2.9: web/scripts/refresh-admin-ui.sh --export <kiln repo> <the 0.2.0-dev.32.21 commit, dev32/rel3221r b375d99e> (no patch: nested config
 #          sections show their full path, "Tuning · Admin · Dig Radius"; first vendored from dev32/rel3221 4c993a7e)
+#   next release: web/scripts/refresh-admin-ui.sh --export <kiln repo> <main 4265cf98, the merge of kiln#188 on 0.2.0-dev.32.23> (no
+#          patch: item_search sends up to 50 item ids its picker matched in the game's names, which Kilnwarden passes through
+#          as it does every arg; an older Kiln.Admin ignores them and searches by q alone)
 set -euo pipefail
 here=$(cd "$(dirname "$0")/.." && pwd)
 dest="$here/vendor/admin-ui"

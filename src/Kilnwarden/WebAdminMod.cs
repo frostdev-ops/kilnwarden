@@ -51,7 +51,7 @@ public sealed class WebAdminMod : Mod
             ConsoleCommands.Off = Setup.SetupTexts.OldCopy(where);
             Log.Error($"{Product.Name}: {ConsoleCommands.Off}");
             _notice = LegacyNotice.TryStart(Context.DataDirectory,
-                WebAdminEnvironment.QueryPortOf(Path.GetFullPath(Path.Combine(Context.Info.Directory, "..", "..", ".."))), ConsoleCommands.Off,
+                WebAdminEnvironment.QueryPortOf(ServerFolder()), ConsoleCommands.Off,
                 m => Log.Info($"{Product.Name}: {m}"));
             return;
         }
@@ -68,7 +68,9 @@ public sealed class WebAdminMod : Mod
         {
             DataDirectory = Context.DataDirectory,
             ModDirectory = Context.Info.Directory,
-            ServerDirectory = Path.GetFullPath(Path.Combine(Context.Info.Directory, "..", "..", "..")),
+            // 0.3.0: the web app and kwtls through Context.Files (a .kiln package's files are not on disk)
+            ModFiles = new KilnModFiles(Context.Files),
+            ServerDirectory = ServerFolder(),
             ModVersion = Context.Info.Version,
             KilnVersion = Game.KilnVersion,
             Log = new KilnLog(Log),
@@ -98,6 +100,23 @@ public sealed class WebAdminMod : Mod
     }
 
     private void OnPre(in TickInfo tick) => _game?.Drain();
+
+    /// <summary>The server's folder (enshrouded_server.json, kiln/). 0.3.0: found as Kiln finds it (KILN_ROOT, else the
+    /// folder above kiln/host/, where Kiln.Api is), since the mod is no longer always a folder in kiln/mods: a .kiln
+    /// package is a file there, or in the launcher's library. Else from the mod's place in kiln/mods (the test harness).</summary>
+    private string ServerFolder()
+    {
+        var root = Environment.GetEnvironmentVariable("KILN_ROOT");
+        if (!string.IsNullOrEmpty(root) && Path.GetDirectoryName(Path.TrimEndingDirectorySeparator(Path.GetFullPath(root))) is { } server)
+            return server;
+        var host = Path.GetDirectoryName(typeof(Mod).Assembly.Location);
+        if (!string.IsNullOrEmpty(host) && string.Equals(Path.GetFileName(host), "host", StringComparison.OrdinalIgnoreCase) &&
+            Path.GetDirectoryName(Path.GetDirectoryName(host)) is { } fromHost)
+            return fromHost;
+        // kiln/mods/kilnwarden (a folder) or kiln/mods/kilnwarden.kiln (a package): two folders up from kiln/mods
+        var mods = Path.GetDirectoryName(Path.TrimEndingDirectorySeparator(Path.GetFullPath(Context.Info.Directory)))!;
+        return Path.GetFullPath(Path.Combine(mods, "..", ".."));
+    }
 
     // Each command also answers to its old first word, webadmin (Kiln Web Admin's name; the claim page and older notes
     // say "webadmin claim").
@@ -196,6 +215,14 @@ public sealed class WebAdminMod : Mod
         _lab = null;
 #endif
         Log.Info($"{Product.Name}: {summary}; OnUnload {sw.Elapsed.TotalMilliseconds:F1} ms");
+    }
+
+    /// <summary>Kiln's Context.Files (a mod folder or a .kiln package) for the engine, which has no Kiln reference.</summary>
+    private sealed class KilnModFiles(ModFiles files) : IModFiles
+    {
+        public bool Exists(string path) => files.Exists(path);
+        public Stream Open(string path) => files.Open(path);
+        public IReadOnlyList<string> Enumerate(string directory = "") => files.Enumerate(directory);
     }
 
     private sealed class KilnLog(Logger log) : IWebAdminLog

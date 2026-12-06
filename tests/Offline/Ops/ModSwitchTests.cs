@@ -110,4 +110,62 @@ public class ModSwitchTests
         File.Delete(Path.Combine(ModsDir(h), "old-test-build", ".disabled"));
         Assert.Equal(HttpStatusCode.OK, (await owner.PostAsync("/api/updates/mods/switch", new { folder = "old-test-build", enabled = false })).StatusCode);
     }
+    private static void Package(OpsHarness h, string file, string id, string version = "1.0.0", bool off = false)
+    {
+        var dir = off ? Path.Combine(h.Tmp.Path, "kiln", "disabled", "kiln") : ModsDir(h);
+        Directory.CreateDirectory(dir);
+        File.WriteAllBytes(Path.Combine(dir, file), Zips.Make(("kiln.mod.json", $$"""{"id":"{{id}}","name":"{{id}} mod","version":"{{version}}"}"""), ("Mod.dll", "MZ")));
+    }
+
+    /// <summary>0.3.0: .kiln packages are listed with the folders (marked package), and switched by moving the file between
+    /// kiln/mods and kiln/disabled/kiln, as the Kiln Launcher does; the panel's own package stays on.</summary>
+    [Fact]
+    public async Task Kiln_packages_are_listed_and_switched_by_moving_them_to_kiln_disabled_kiln()
+    {
+        await using var h = await OpsHarness.StartAsync(k => k.Ops = [.. FakeKap.DefaultOps, "mod_unload"]);
+        Mod(h, "hello", "hello");
+        Package(h, "cool-mod-1.2.0.kiln", "cool-mod", "1.2.0");
+        Package(h, "sleepy.kiln", "sleepy", off: true);
+        Package(h, "kilnwarden-0.3.0.kiln", "kilnwarden", "0.3.0");
+        var on = Path.Combine(ModsDir(h), "cool-mod-1.2.0.kiln");
+        var off = Path.Combine(h.Tmp.Path, "kiln", "disabled", "kiln", "cool-mod-1.2.0.kiln");
+        using var owner = await h.UserAsync("olive", BuiltinRoles.Owner);
+
+        var list = (await OpsHarness.Client.JsonAsync(await owner.GetAsync("/api/updates")))!["folders"]!.AsArray();
+        Assert.Equal(["cool-mod-1.2.0.kiln", "hello", "kilnwarden-0.3.0.kiln", "sleepy.kiln"], list.Select(f => f!["folder"]!.GetValue<string>()));
+        var cool = list[0]!;
+        Assert.Equal(("cool-mod", "1.2.0", false, true), (cool["id"]!.GetValue<string>(), cool["version"]!.GetValue<string>(), cool["disabled"]!.GetValue<bool>(),
+            cool["package"]!.GetValue<bool>()));
+        Assert.Null(list[1]!["package"]);
+        Assert.Equal("needed by the panel", list[2]!["locked"]!.GetValue<string>());
+        Assert.True(list[3]!["disabled"]!.GetValue<bool>());
+
+        Assert.Equal(HttpStatusCode.OK, (await owner.PostAsync("/api/auth/reauth", new { password = OpsHarness.Password })).StatusCode);
+        var r = await owner.PostAsync("/api/updates/mods/switch", new { folder = "cool-mod-1.2.0.kiln", enabled = false, now = true });
+        Assert.Equal(HttpStatusCode.OK, r.StatusCode);
+        var done = (await OpsHarness.Client.JsonAsync(r))!;
+        Assert.Equal(("cool-mod", true), (done["id"]!.GetValue<string>(), done["changed"]!.GetValue<bool>()));
+        Assert.False(File.Exists(on));
+        Assert.True(File.Exists(off));
+        Assert.Equal("cool-mod", Assert.Single(h.Kap.Requests("mod_unload"))["args"]!["id"]!.GetValue<string>());
+        list = (await OpsHarness.Client.JsonAsync(await owner.GetAsync("/api/updates")))!["folders"]!.AsArray();
+        Assert.True(list.Single(f => f!["folder"]!.GetValue<string>() == "cool-mod-1.2.0.kiln")!["disabled"]!.GetValue<bool>());
+        // off again: nothing to do
+        Assert.False((await OpsHarness.Client.JsonAsync(await owner.PostAsync("/api/updates/mods/switch", new { folder = "cool-mod-1.2.0.kiln", enabled = false })))!["changed"]!.GetValue<bool>());
+
+        // on: back in kiln/mods, and loaded now by its file name
+        r = await owner.PostAsync("/api/updates/mods/switch", new { folder = "cool-mod-1.2.0.kiln", enabled = true, now = true });
+        Assert.Equal(HttpStatusCode.OK, r.StatusCode);
+        Assert.True(File.Exists(on));
+        Assert.False(File.Exists(off));
+        Assert.Equal("cool-mod-1.2.0.kiln", Assert.Single(h.Kap.Requests("mod_load"))["args"]!["folder"]!.GetValue<string>());
+
+        // never the panel's own package; both copies: left to the owner
+        r = await owner.PostAsync("/api/updates/mods/switch", new { folder = "kilnwarden-0.3.0.kiln", enabled = false });
+        Assert.Equal("needed_by_the_panel", await CodeAsync(r));
+        Assert.True(File.Exists(Path.Combine(ModsDir(h), "kilnwarden-0.3.0.kiln")));
+        Package(h, "cool-mod-1.2.0.kiln", "cool-mod", "1.1.0", off: true);
+        Assert.Equal("both", await CodeAsync(await owner.PostAsync("/api/updates/mods/switch", new { folder = "cool-mod-1.2.0.kiln", enabled = false })));
+        Assert.Equal(HttpStatusCode.NotFound, (await owner.PostAsync("/api/updates/mods/switch", new { folder = "nope.kiln", enabled = false })).StatusCode);
+    }
 }

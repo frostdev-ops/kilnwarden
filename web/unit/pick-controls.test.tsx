@@ -205,6 +205,7 @@ describe("small rules of the controls", () => {
     expect(accepts(".zip,application/zip", "Mod.ZIP", "")).toBe(true);
     expect(accepts(".zip,application/zip", "mod", "application/zip")).toBe(true);
     expect(accepts(".zip", "mod.dll", "application/octet-stream")).toBe(false);
+    expect(accepts(".zip,.kiln,application/zip", "cool-mod-1.2.0.kiln", "")).toBe(true); // 0.3.0: a mod's .kiln package
     expect(accepts("image/*", "logo.png", "image/png")).toBe(true);
     expect(accepts(undefined, "anything", "")).toBe(true);
   });

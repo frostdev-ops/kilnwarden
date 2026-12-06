@@ -156,12 +156,17 @@ internal sealed class ListenerManager
         KwtlsLibrary? lib = null;
         if (s.Tls.Engine != TlsEngine.SslStream)
         {
-            var path = Path.Combine(_env.ModDirectory, KwtlsLibrary.FileName(Product.KwtlsVersion));
+            var name = KwtlsLibrary.FileName(Product.KwtlsVersion);
             try
             {
+                // 0.3.0: a native library loads from a real file, and a .kiln package's files are not on disk: the mod's
+                // copy goes to kiln/data/kilnwarden/native/ first (NativeFiles)
+                var path = _env.ModFiles is { } files ? NativeFiles.Prepare(files, name, Path.Combine(_env.DataDirectory, "native"))
+                    : Path.Combine(_env.ModDirectory, name);
                 lib = KwtlsLibrary.Load(path);
             }
-            catch (Exception e) when (e is DllNotFoundException or BadImageFormatException or EntryPointNotFoundException or InvalidOperationException or IOException)
+            catch (Exception e) when (e is DllNotFoundException or BadImageFormatException or EntryPointNotFoundException or InvalidOperationException or IOException
+                                          or UnauthorizedAccessException)
             {
                 var text = $"TLS: kwtls not available ({e.Message}); falling back to SslStream (RSA, TLS 1.2)";
                 if (s.Tls.Engine == TlsEngine.Kwtls) _log.Error(text);

@@ -46,6 +46,29 @@ public sealed class StaticFiles
         return new StaticFiles(files, placeholder: false);
     }
 
+    /// <summary>(0.3.0) The same table from the mod's own files (<see cref="IModFiles"/>: Kiln's Context.Files, a mod
+    /// folder or a .kiln package), under <paramref name="directory"/> (web).</summary>
+    public static StaticFiles Load(IModFiles source, string directory, IWebAdminLog log)
+    {
+        var prefix = directory.Trim('/') is { Length: > 0 } d ? d + "/" : "";
+        if (!source.Exists(prefix + "index.html")) return Placeholder();
+        var names = source.Enumerate(prefix.TrimEnd('/'));
+        var present = new HashSet<string>(names, StringComparer.Ordinal);
+        var files = new Dictionary<string, Entry>(StringComparer.Ordinal);
+        long budget = MemoryBudget;
+        foreach (var name in names)
+        {
+            if (!name.StartsWith(prefix, StringComparison.Ordinal)) continue;
+            var rel = name[prefix.Length..];
+            if (rel.Length == 0 || rel.EndsWith(".br", StringComparison.Ordinal) || rel.Split('/').Any(s => s.StartsWith('.'))) continue;
+            var br = present.Contains(name + ".br") ? name + ".br" : null;
+            files[rel] = Entry.From(source, name, br, rel.StartsWith("assets/", StringComparison.Ordinal), ref budget);
+        }
+        log.Info($"web app: {files.Count} files from the mod's {(prefix.Length > 0 ? prefix : "root")}" +
+                 (budget < 0 ? " (some read from the mod on each request: over the memory budget)" : ""));
+        return new StaticFiles(files, placeholder: false);
+    }
+
     private static bool SafeFile(string root, string path)
     {
         root = Path.GetFullPath(root);
@@ -103,6 +126,7 @@ public sealed class StaticFiles
         public required string ETag { get; init; }
         public byte[]? Body { get; init; }
         public byte[]? Brotli { get; init; }
+        public IModFiles? Source { get; init; }
         public string? Root { get; init; }
         public string? Path { get; init; }
         public string? BrotliPath { get; init; }
@@ -135,6 +159,32 @@ public sealed class StaticFiles
             };
         }
 
+        public static Entry From(IModFiles source, string path, string? brPath, bool immutable, ref long budget)
+        {
+            var type = ContentTypes.For(path);
+            var body = ReadAll(source, path);
+            var br = brPath is null ? null : ReadAll(source, brPath);
+            if (body.Length + (br?.Length ?? 0) <= budget)
+            {
+                budget -= body.Length + (br?.Length ?? 0);
+                return Memory(body, br, type, immutable);
+            }
+            budget = -1;
+            return new Entry
+            {
+                ContentType = type, Immutable = immutable, Source = source, Path = path, BrotliPath = brPath, Length = body.Length, BrotliLength = br?.Length ?? 0,
+                ETag = "\"" + Convert.ToHexString(SHA256.HashData(body))[..16].ToLowerInvariant() + "\"",
+            };
+        }
+
+        private static byte[] ReadAll(IModFiles source, string path)
+        {
+            using var input = source.Open(path);
+            using var output = new MemoryStream();
+            input.CopyTo(output);
+            return output.ToArray();
+        }
+
         public HttpResponse Respond(HttpRequest req)
         {
             var r = new HttpResponse { Status = 200 };
@@ -159,9 +209,16 @@ public sealed class StaticFiles
             r.BodyLength = br ? BrotliLength : Length;
             r.BodyWriter = async (s, ct) =>
             {
-                if (!SafeFile(Root!, file)) throw new IOException("static file is no longer inside its root");
-                await using var fs = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.Read, 64 * 1024, useAsync: true);
-                if (fs.Length != r.BodyLength) throw new IOException("static file changed: reload the panel");
+                Stream fs;
+                if (Source is { } source)
+                    fs = source.Open(file);  // the mod's files (a .kiln package's are not on disk): checked by length below
+                else
+                {
+                    if (!SafeFile(Root!, file)) throw new IOException("static file is no longer inside its root");
+                    fs = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.Read, 64 * 1024, useAsync: true);
+                    if (fs.Length != r.BodyLength) { await fs.DisposeAsync().ConfigureAwait(false); throw new IOException("static file changed: reload the panel"); }
+                }
+                await using var _ = fs;
                 var buffer = new byte[64 * 1024];
                 for (var left = r.BodyLength; left > 0;)
                 {

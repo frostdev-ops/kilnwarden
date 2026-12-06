@@ -154,6 +154,10 @@ public static class ModKinds
             return Refused("several", $"a zip with {mods.Count} mods in it ({string.Join(", ", mods.Take(8))}{(mods.Count > 8 ? ", ..." : "")})", null, null,
                 "Add one mod at a time: zip each mod's own folder (the one with its kiln.mod.json), or drop each mod's download on its own.");
 
+        // 0.3.0: a .kiln package with other files beside it (a zip that holds only the .kiln is read as that package)
+        if (top.FirstOrDefault(f => f.EndsWith(".kiln", StringComparison.OrdinalIgnoreCase)) is { } kiln)
+            return Refused("unknown", $"a zip with a .kiln package ({kiln}) and other files", null, null,
+                "Add the .kiln file on its own, or a zip that holds only it.");
         if (top.FirstOrDefault(f => f.EndsWith(".asi", StringComparison.OrdinalIgnoreCase)) is { } asi)
             return Refused("not_stageable", $"an .asi plugin for Ultimate ASI Loader ({asi})", null, null,
                 "Kiln places .asi plugins next to the game, for the game client; a dedicated server does not load them.", kind: "asi");

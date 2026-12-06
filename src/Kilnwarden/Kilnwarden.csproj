@@ -2,7 +2,7 @@
   <!-- The Kiln mod: wires the engine (src/Kilnwarden.Core) to the server (data folder, log, tick thread).
          dotnet build                                                  build (output folder = the mod folder)
          dotnet build -t:KilnDeploy -p:KilnServer=<lab> [-p:KilnReload=true]
-         dotnet build -t:KilnPack                                      kilnwarden-<version>.zip
+         dotnet build -t:KilnPack                                      kilnwarden-<version>.kiln (+ a zip holding it)
        The mod folder gets kwtls-<KwtlsVersion>.dll and web/ (the web app's build, web/dist). The DLL comes from this repo's
        own cross-build, native/kwtls/build.sh windows (cargo xwin, static CRT), which writes it with its build manifest
        kwtls-<KwtlsVersion>.dll.json; KilnDeploy and KilnPack refuse to run without both or when the DLL's sha256 is not
@@ -28,8 +28,8 @@
     <KilnExports>$(WebAdminNamespace).Api.dll</KilnExports>
     <!-- the mod folder gets the engine DLL, not its XML docs -->
     <AllowedReferenceRelatedFileExtensions>.pdb</AllowedReferenceRelatedFileExtensions>
-    <!-- KilnPack's zip in the repository's bin/<Configuration>/, as README and tools/release/repro.sh say (Kiln.Sdk
-         0.2.0-dev.32.17 would put it under src/Kilnwarden/bin/ by default) -->
+    <!-- KilnPack's .kiln and zip in the repository's bin/<Configuration>/, as README and tools/release/repro.sh say (Kiln.Sdk
+         would put them under src/Kilnwarden/bin/ by default) -->
     <KilnPackageOutputPath>$(MSBuildThisFileDirectory)../../bin/$(Configuration)/$(KilnwardenEdition)/</KilnPackageOutputPath>
   </PropertyGroup>
   <ItemGroup>
@@ -155,19 +155,33 @@
           Condition="'$(SOURCE_DATE_EPOCH)' != '' and Exists('$(TargetPath)')">
     <WebAdminSourceTime File="$(TargetPath)" Epoch="$(SOURCE_DATE_EPOCH)" />
   </Target>
+  <!-- 0.3.0 (Kiln.Sdk 0.2.0-dev.32.24): KilnPack writes the mod as one .kiln package and a release zip holding only that
+       .kiln. Both are written again reproducibly (the .kiln first, then the zip around it); the Nexus edition's pair is
+       named -nexus. -->
   <Target Name="_WebAdminReproducibleZip" AfterTargets="KilnPack">
-    <PropertyGroup Condition="'$(KilnwardenEdition)' == 'nexus'">
-      <_WebAdminNexusZip>$(_KilnPackDir)$(KilnResolvedModId)-$(KilnResolvedModVersion)-nexus.zip</_WebAdminNexusZip>
+    <PropertyGroup>
+      <_WebAdminKiln>$(_KilnPackFile)</_WebAdminKiln>
+      <_WebAdminZip>$(_KilnReleaseFile)</_WebAdminZip>
+      <_WebAdminKiln Condition="'$(KilnwardenEdition)' == 'nexus'">$(_KilnPackDir)$(KilnResolvedModId)-$(KilnResolvedModVersion)-nexus.kiln</_WebAdminKiln>
+      <_WebAdminZip Condition="'$(KilnwardenEdition)' == 'nexus'">$(_KilnPackDir)$(KilnResolvedModId)-$(KilnResolvedModVersion)-nexus.zip</_WebAdminZip>
+      <_WebAdminZipStage>$(IntermediateOutputPath)kilnwarden-release/</_WebAdminZipStage>
     </PropertyGroup>
-    <Move Condition="'$(KilnwardenEdition)' == 'nexus'" SourceFiles="$(_KilnPackFile)" DestinationFiles="$(_WebAdminNexusZip)" />
-    <PropertyGroup Condition="'$(KilnwardenEdition)' == 'nexus'">
-      <_KilnPackFile>$(_WebAdminNexusZip)</_KilnPackFile>
-    </PropertyGroup>
-    <WebAdminNormalizeZip Zip="$(_KilnPackFile)" Epoch="$(SOURCE_DATE_EPOCH)" />
-    <GetFileHash Files="$(_KilnPackFile)" Algorithm="SHA256" HashEncoding="hex">
+    <Move Condition="'$(KilnwardenEdition)' == 'nexus'" SourceFiles="$(_KilnPackFile)" DestinationFiles="$(_WebAdminKiln)" />
+    <Delete Files="$(_KilnReleaseFile)" />
+    <WebAdminNormalizeZip Zip="$(_WebAdminKiln)" Epoch="$(SOURCE_DATE_EPOCH)" />
+    <RemoveDir Directories="$(_WebAdminZipStage)" />
+    <Copy SourceFiles="$(_WebAdminKiln)" DestinationFolder="$(_WebAdminZipStage)" />
+    <ZipDirectory SourceDirectory="$(_WebAdminZipStage)" DestinationFile="$(_WebAdminZip)" Overwrite="true" />
+    <RemoveDir Directories="$(_WebAdminZipStage)" />
+    <WebAdminNormalizeZip Zip="$(_WebAdminZip)" Epoch="$(SOURCE_DATE_EPOCH)" />
+    <GetFileHash Files="$(_WebAdminKiln)" Algorithm="SHA256" HashEncoding="hex">
+      <Output TaskParameter="Hash" PropertyName="_WebAdminKilnSha256" />
+    </GetFileHash>
+    <GetFileHash Files="$(_WebAdminZip)" Algorithm="SHA256" HashEncoding="hex">
       <Output TaskParameter="Hash" PropertyName="_WebAdminZipSha256" />
     </GetFileHash>
-    <Message Importance="high" Text="$(_KilnPackFile) sha256 $(_WebAdminZipSha256.ToLowerInvariant())" />
+    <Message Importance="high" Text="$(_WebAdminKiln) sha256 $(_WebAdminKilnSha256.ToLowerInvariant())" />
+    <Message Importance="high" Text="$(_WebAdminZip) sha256 $(_WebAdminZipSha256.ToLowerInvariant())" />
   </Target>
 
   <!-- The shipped DLL must be the one native/kwtls/build.sh windows made: its manifest's sha256 must match. -->

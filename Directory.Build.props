@@ -12,7 +12,7 @@
     <WebAdminModId>kilnwarden</WebAdminModId>
     <WebAdminProductName>Kilnwarden</WebAdminProductName>
     <WebAdminNamespace>Kilnwarden</WebAdminNamespace>
-    <WebAdminVersion>0.2.9</WebAdminVersion>
+    <WebAdminVersion>0.3.0</WebAdminVersion>
     <!-- The Kiln this mod needs (kiln.mod.json "dependencies"). Kiln.Sdk stamps apiVersion 0.2.19 (Kiln 0.2.0-dev.31.9 and
          later), Kiln.Admin 30.9 added the KAP ops it uses, and 0.1.5's server operations and mod removal use Kiln.Admin's
          update_remove, supervisor_get/supervisor_set and backup_delete (Kiln 0.2.0-dev.31.31); 0.2.0's in-game window
@@ -21,11 +21,12 @@
          (KILN108, fixed in 0.2.0-dev.31.34); 0.2.7 places Flame Altars with Kiln.Admin's bases_place_altar,
          bases_remove_altar and world_ground, shows creature_stats, hands its creature browser and altar entry to the
          admin pages' host seams, and offers its entry on the game's map through Kiln.Map's server offers (all Kiln
-         0.2.0-dev.32.17). -->
-    <WebAdminKilnFloor>0.2.0-dev.32.17</WebAdminKilnFloor>
+         0.2.0-dev.32.17); 0.3.0 ships as a single .kiln package and reads its own files through Context.Files (Kiln
+         0.2.0-dev.32.24). -->
+    <WebAdminKilnFloor>0.2.0-dev.32.24</WebAdminKilnFloor>
     <!-- The Kiln SDK the mod builds against: Kiln.TestKit's version here, Kiln.Sdk's in global.json (msbuild-sdks); keep
-         both the same. tools/link-sdk.sh links kiln-sdk to that release's sdk/ folder. -->
-    <WebAdminKilnSdk>0.2.0-dev.32.17</WebAdminKilnSdk>
+         both the same. nuget.config takes them from that release's public SDK feed. -->
+    <WebAdminKilnSdk>0.2.0-dev.32.24</WebAdminKilnSdk>
     <!-- 0.2.0's in-game window (src/Kilnwarden/GameWindow) is built against Kiln.ServerUi: true once global.json's
          Kiln.Sdk and WebAdminKilnSdk are 0.2.0-dev.31.33 or later (and WebAdminKilnFloor with them). The engine's side
          (Kilnwarden.Core Setup/GameWindow) builds and is tested either way. -->
@@ -61,6 +62,8 @@
          version, no Source Link data that depends on the clone's remote) -->
     <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
     <EnableSourceLink>false</EnableSourceLink>
+    <!-- no local paths in the DLLs and PDBs of a release build -->
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
   </PropertyGroup>
 
   <ItemGroup>

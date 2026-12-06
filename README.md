@@ -5,10 +5,12 @@ your server from any browser, on a phone or a desktop. Players join with an unmo
 
 ## Quick start
 
-You need [Kiln](https://github.com/frostdev-ops/kiln) 0.2.0-dev.32.17 or later on the server.
+You need [Kiln](https://github.com/frostdev-ops/kiln) 0.2.0-dev.32.24 or newer on the server.
 
 1. Stop the server.
-2. Unzip `kilnwarden-<version>.zip` into the server's `kiln/mods/` folder.
+2. Add `kilnwarden-<version>.kiln` (it is inside the release zip): double-click it, drag it onto the Kiln launcher, or
+   copy it into the server's `kiln/mods/` folder. Your settings are kept. If you copied an older version in by hand,
+   delete its old folder (`kiln/mods/kilnwarden/`) first.
 3. Start the server.
 4. Open the setup link from `kiln/logs/kiln.log` (it ends in `/setup#token=…`).
    No browser on the server, such as a rented one? Type `kilnwarden setup hosted <a name>` in its console instead.
@@ -60,7 +62,7 @@ updates, player activity, metrics, webhooks, an audit log and an optional public
 - **Player activity:** who is on and for how long, joins, leaves and deaths, and playtime per player over 7 and 30 days.
 - **Schedules:** restarts with an in-game countdown, backups, announcements and saved commands. Every day at set times,
   every few hours, or once, and skipped when nobody is on if you like.
-- **Mods:** drop a mod's zip on the Mods page (or press **Add mods**) to install or update it, remove a mod, switch one
+- **Mods:** drop a mod's .kiln or zip on the Mods page (or press **Add mods**) to install or update it, remove a mod, switch one
   off or on, load and reload mods, or install from a release URL. The panel tells you what each package is and where it
   goes before anything changes, and refuses the ones that can't run on a server (client-only mods, with the reason).
   Every change is checked (SHA-256, and minisign signatures from publishers you trust), applied at the next start (the
@@ -95,7 +97,7 @@ The screenshots use demo data: a test server with made-up players.
 
 ## Requirements
 
-- An Enshrouded **dedicated server** with **Kiln 0.2.0-dev.32.17 or later**, including Kiln's admin part (Kiln.Admin,
+- An Enshrouded **dedicated server** with **Kiln 0.2.0-dev.32.24 or newer**, including Kiln's admin part (Kiln.Admin,
   installed by default on a server). An older Kiln refuses to load the mod.
 - Windows, or Linux with Wine or Proton. The panel works the same on both.
 - Players need nothing: Kilnwarden runs only on the server. Only the entry on the game's own map needs Kiln
@@ -104,11 +106,13 @@ The screenshots use demo data: a test server with made-up players.
 
 ## Install and setup, in detail
 
-**Install.** The zip holds one folder, `kilnwarden/`: unzipped into the server's `kiln/mods/`, it is
-`kiln/mods/kilnwarden/kiln.mod.json`. That is the whole install. Neither the Kiln Launcher nor `kilnctl` installs a
-mod from a release URL (as of Kiln 0.2.0-dev.31.15: `kilnctl library import` takes a downloaded file, and the
-launcher's catalog is Nexus Mods), so download the zip from the GitHub release or Nexus Mods and unzip it. Once
-Kilnwarden runs, its own Mods page updates it (and other mods) from a release URL.
+**Install.** Since 0.3.0 Kilnwarden ships as a single .kiln file: double-click it, drag it onto the Kiln launcher, or
+copy it into kiln/mods/ (`kiln/mods/kilnwarden-<version>.kiln`). That is the whole install. The release zip (GitHub or
+Nexus Mods) holds just that file. Your settings are kept: they live in `kiln/data/kilnwarden/`, not in the mod. If you
+copied an older version in by hand, delete its old folder (`kiln/mods/kilnwarden/`) first: while it is there, Kiln
+loads the folder instead of the .kiln. To update, replace the old .kiln with the new one. Updating from 0.2.9: update
+Kiln to 0.2.0-dev.32.24 first; the 0.2.9 panel can't open the release zip, but you can drop the .kiln from it on that
+panel's Mods page, which installs it as the `kiln/mods/kilnwarden/` folder.
 
 **Setup.** At its first start, `kiln/logs/kiln.log` and the server console say one thing, in three lines:
 
@@ -177,7 +181,7 @@ a backup, a shared support zip) can't take your panel first; and none of them is
 
 ## Adding mods from the panel
 
-Open **Mods** and drop a mod's zip anywhere on the page, or press **Add mods** and pick one or more files. For each, the
+Open **Mods** and drop a mod's .kiln or zip anywhere on the page, or press **Add mods** and pick one or more files. For each, the
 panel reads it, uploads it in pieces (with progress; Cancel stops it), and says what it is:
 
 - **A Kiln mod for the server** (`kiln.mod.json`, `"side"` server or both): it shows where it goes (`kiln/mods/<id>`),
@@ -185,6 +189,10 @@ panel reads it, uploads it in pieces (with progress; Cancel stops it), and says 
   everyone who joins needs the same mod in their own game). Tick that you trust where it comes from, then **Stage the
   install**. It is put in place at the next start of the server, before any mod loads; **Restart now** appears where the
   panel can restart the server (Supervision says who brings it back).
+- **A .kiln file**, or the release zip that holds only one, is read the same way and installed as the mod's folder,
+  `kiln/mods/<id>`, which Kiln loads like the package. A mod that is already a .kiln file in `kiln/mods` (or switched
+  off in `kiln/disabled/kiln`) is refused: a folder next to it would load instead and leave two versions. Replace that
+  file while the server is stopped, or use the Kiln Launcher.
 - **A client-only mod** (`"side": "client"`) is refused with the reason: players add it to their own game.
 - **Another kind** (a native mod, a Kiln plugin, EMF, EML, ShroudForge, an XHL companion, a DLL, a modpack) is refused
   with what it is and where it would go on a server: the panel stages Kiln mods only. Use the Kiln Launcher's Servers page
@@ -193,7 +201,9 @@ panel reads it, uploads it in pieces (with progress; Cancel stops it), and says 
 **Remove** on a mod folder takes the mod off at the next start (it needs Kiln 0.2.0-dev.31.31 or later on the server);
 until then, **Cancel** under Next start keeps it, and after it, one rollback brings it back. A zip is fine as the mod's
 own folder zipped, a folder with the mod in it (a readme next to it is left out), or laid out from the server folder
-(`kiln/mods/<id>/...`). Several mods in one zip are refused: add each mod's zip.
+(`kiln/mods/<id>/...`). Several mods in one zip are refused: add each mod's zip. A .kiln file is switched off by moving
+it to `kiln/disabled/kiln/` (where the Kiln Launcher keeps switched-off mods) and on by moving it back; Remove takes
+mod folders only, so delete a .kiln file while the server is stopped.
 
 Only an owner account adds, updates and removes mods, or a role you name the permission `updates.install` in (Users &
 Roles, with `updates.view` to see the page; a wildcard like `updates.*` doesn't count, and only an owner can hand it
@@ -316,18 +326,19 @@ Read [docs/extension-api.md](docs/extension-api.md) and see the sample in `sampl
 
 ## Building from source
 
-You need .NET 10, [Bun](https://bun.sh), Rust with `cargo-xwin` and LLVM (for the Windows TLS library), and the
-`sdk/` folder of the Kiln release that `global.json` names (0.2.0-dev.32.17).
+You need .NET 10, [Bun](https://bun.sh), and Rust with `cargo-xwin` and LLVM (for the Windows TLS library). The Kiln
+SDK (`Kiln.Sdk` and `Kiln.TestKit`, the version `global.json` names: 0.2.0-dev.32.24) comes from that Kiln release's
+public NuGet feed (`nuget.config`).
 
 ```sh
-bash tools/link-sdk.sh /path/to/kiln-0.2.0-dev.32.17/sdk
 bash native/kwtls/build.sh all              # the TLS library: dist/kwtls-1.0.0.dll and a host build for the tests
 (cd web && bun install --frozen-lockfile && bun run build && bun run test)
 dotnet test tests/Offline -c Release
 bash tools/release/pack.sh
 ```
 
-The release script builds both editions and writes `dist/kilnwarden-<version>.zip` (GitHub) and
+The release script builds both editions and writes `dist/kilnwarden-<version>.kiln` with the release zip that holds it,
+`dist/kilnwarden-<version>.zip` (GitHub), and `dist/kilnwarden-<version>-nexus.kiln` with
 `dist/kilnwarden-<version>-nexus.zip`, with sizes and SHA-256 hashes. `KilnwardenEdition=github` is the MSBuild default;
 `-p:KilnwardenEdition=nexus` defines `KILNWARDEN_NEXUS`, compiling out the official Kiln updater's routes and downloads.
 Build the matching web app with `VITE_KW_EDITION=github` or `VITE_KW_EDITION=nexus`; packing refuses mismatched editions.

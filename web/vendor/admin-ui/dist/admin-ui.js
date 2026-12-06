@@ -1,13 +1,13 @@
 import { Navigate as e, Outlet as t, Route as n, Routes as r, useNavigate as i, useParams as a } from "react-router-dom";
 import { keepPreviousData as o, useMutation as s, useQuery as c, useQueryClient as l } from "@tanstack/react-query";
-import { Fragment as u, cloneElement as d, createContext as f, createElement as p, forwardRef as m, isValidElement as h, useCallback as g, useContext as _, useEffect as v, useId as y, useLayoutEffect as b, useMemo as x, useRef as S, useState as C, useSyncExternalStore as w } from "react";
-import { create as T } from "zustand";
-import { Anvil as E, Archive as ee, Box as D, Castle as O, Check as te, ChevronRight as ne, Circle as re, Coins as ie, Dices as ae, Fish as oe, Flame as se, FlaskConical as ce, Gem as le, Ghost as ue, GitBranch as de, Hammer as fe, Hash as pe, Inbox as me, KeyRound as he, LayoutGrid as ge, List as _e, ListOrdered as ve, MapPin as ye, Minus as be, MoreHorizontal as xe, Music as Se, Package as Ce, Palette as we, PawPrint as Te, Pickaxe as Ee, Plus as De, Rabbit as Oe, ScrollText as ke, Search as Ae, SearchX as je, Shield as Me, ShieldCheck as Ne, Shirt as Pe, Skull as Fe, SlidersHorizontal as Ie, Sparkles as Le, Star as Re, Sword as ze, Swords as Be, Target as Ve, User as He, Wheat as Ue, X as We } from "lucide-react";
+import { Fragment as u, cloneElement as d, createContext as f, createElement as p, forwardRef as m, isValidElement as h, useCallback as g, useContext as _, useEffect as v, useId as y, useLayoutEffect as b, useMemo as x, useReducer as S, useRef as C, useState as w, useSyncExternalStore as T } from "react";
+import { create as E } from "zustand";
+import { Anvil as ee, Archive as D, Box as O, Castle as te, Check as ne, ChevronRight as re, Circle as ie, Coins as ae, Dices as oe, Fish as se, Flame as ce, FlaskConical as le, Gem as ue, Ghost as de, GitBranch as fe, Hammer as pe, Hash as me, Inbox as he, KeyRound as ge, LayoutGrid as _e, List as ve, ListOrdered as ye, MapPin as be, Minus as xe, MoreHorizontal as Se, Music as Ce, Package as we, Palette as Te, PawPrint as Ee, Pickaxe as De, Plus as Oe, Rabbit as ke, ScrollText as Ae, Search as je, SearchX as Me, Shield as Ne, ShieldCheck as Pe, Shirt as Fe, Skull as Ie, SlidersHorizontal as Le, Sparkles as Re, Star as ze, Sword as Be, Swords as Ve, Target as He, User as Ue, Wheat as We, X as Ge } from "lucide-react";
 import { Fragment as k, jsx as A, jsxs as j } from "react/jsx-runtime";
-import { createPortal as Ge } from "react-dom";
-import { useVirtualizer as Ke } from "@tanstack/react-virtual";
+import { createPortal as Ke } from "react-dom";
+import { useVirtualizer as qe } from "@tanstack/react-virtual";
 import M from "leaflet";
-var qe = {
+var Je = {
 	buildFeatures: {
 		title: "Build & features",
 		verified: "Verified",
@@ -1517,7 +1517,7 @@ var qe = {
 		about: "About",
 		mods: "Mods"
 	},
-	shell: /* @__PURE__ */ JSON.parse("{\"serverNav\":{\"groupRun\":\"Run\",\"overview\":\"Overview\",\"logs\":\"Logs\",\"tickStats\":\"Tick stats\",\"groupWorld\":\"World\",\"players\":\"Players\",\"map\":\"Map\",\"zones\":\"Zones\",\"spawn\":\"Spawn\",\"creatures\":\"Creatures\",\"combat\":\"Combat\",\"world\":\"World\",\"groupData\":\"Data\",\"items\":\"Items\",\"gameData\":\"Game data\",\"content\":\"Content\",\"permissions\":\"Permissions\",\"groupFiles\":\"Files\",\"settings\":\"Settings\",\"configs\":\"Configs\",\"mods\":\"Mods\",\"backups\":\"Backups\",\"saves\":\"Saves\",\"modpack\":\"Modpack\",\"crashes\":\"Crashes\",\"console\":\"Console\",\"worldRules\":\"World rules\"},\"notices\":{\"keptTitle\":\"Some mod folders were kept\",\"keptDetail\":\"{folders} Kiln left these folders as they are. With the game closed, move a folder out of the game folder to stop a mod that is off; your files have not been deleted.\",\"settingsKept\":\"Mod settings kept\",\"modNotes\":\"Notes on your mods\",\"listChanges\":\"Changes in your mod list\",\"runtimeKeptTitle\":\"Changed runtime files kept\",\"runtimeKeptDetail\":\"These files changed outside Kiln and were left in the game folder: {files}. With the game closed, review them before removing or replacing them.\",\"backedUpTitle\":\"Changed runtime files backed up\",\"backedUpDetailIn\":\"The install replaced these changed files: {files}. Their previous copies were kept in {backup}.\",\"backedUpDetail\":\"The install replaced these changed files: {files}. Their previous copies were kept in the game's kiln/backups folder.\",\"filesKept\":\"Some files were kept\",\"installNotes\":\"Install notes\"},\"dataFolderText\":{\"listAnd\":\"{list} and {last}\",\"envWhy\":\"Set by KILN_DATA_DIR.\",\"cannotMove\":\"This launcher cannot move its data folder.\",\"files.one\":\"{count:N0} file\",\"files.other\":\"{count:N0} files\",\"refuseTitle\":\"Kiln cannot use this folder\",\"folder\":\"Folder\",\"refuseReason\":\"This folder cannot hold the data folder.\",\"chooseAnother\":\"Choose another\",\"useTitle\":\"Use this data folder?\",\"useLine\":\"It already holds Kiln data. The current folder stays where it is.\",\"useIt\":\"Use it\",\"intoNewFolder\":\"That folder has other files in it, so the data goes into a new folder inside it.\",\"copyMode\":\"From there, mods are copied into the game folder of {games}.\",\"stays\":\"These stay in the old folder too, Kiln copies them and does not remove them: {list}.\",\"moveTitle\":\"Move the data folder?\",\"to\":\"To\",\"moves\":\"Moves\",\"movesValue.one\":\"{size}, {count:N0} file\",\"movesValue.other\":\"{size}, {count:N0} files\",\"freeThere\":\"Free there\",\"move\":\"Move\",\"removingOldCopy\":\"Removing the old copy. Cancel leaves the rest for the next start.\",\"restNextStart\":\"The data has moved. The rest of the old copy goes at the next start.\",\"moveCanceled\":\"Move canceled\",\"moveFailed\":\"Move failed\",\"staysIn\":\"Nothing changed. The data stays in\",\"undoneLine\":\"The last move did not finish. Kiln uses {folder} as before.\",\"undoneUnfinished\":\"Kiln stopped removing the unfinished copy: the rest goes at the next start.\",\"undoneKept\":\"Kiln could not remove these from the unfinished copy:\",\"undoneTitle\":\"Move not finished\",\"dataFolder\":\"Data folder\",\"unfinishedCopy\":\"Unfinished copy\",\"openUnfinished\":\"Open unfinished copy\",\"unclearTitle\":\"Kiln did not finish a move\",\"oldFolder\":\"Old folder\",\"newFolder\":\"New folder\",\"openOld\":\"Open old folder\",\"removing\":\"Kiln is removing the old copy.\",\"partStill\":\"Part of the old copy is still there: Kiln removes the rest at the next start.\",\"unknownLeft.one\":\"Kiln did not remove this, it does not know it:\",\"unknownLeft.other\":\"Kiln did not remove these, it does not know them:\",\"couldNotRemove.one\":\"Kiln could not remove this:\",\"couldNotRemove.other\":\"Kiln could not remove these:\",\"stayedOld.one\":\"This stayed in the old folder:\",\"stayedOld.other\":\"These stayed in the old folder:\",\"movedTitle\":\"Data folder moved\",\"nowIn\":\"Now in\",\"undoingTitle\":\"Removing an unfinished copy\",\"undoingCancelLine\":\"Cancel leaves the rest for the next start; Kiln opens as usual.\",\"elsewhereTitle\":\"Kiln is moving its data in another window\",\"otherFolderProfile\":\"Another data folder's profile is loaded in this game\",\"otherFolderTitleRoot\":\"Profile \\\"{id}\\\" of the data folder {root}. Loading a profile here replaces it.\",\"otherFolderTitle\":\"Profile \\\"{id}\\\" of another data folder. Loading a profile here replaces it.\",\"brokenTitle\":\"Kiln cannot open its data folder\"},\"dataFolderGate\":{\"starting\":\"Starting…\",\"restarting\":\"Restarting\",\"quit\":\"Quit\",\"startFresh\":\"Start fresh\",\"startFreshTip\":\"An empty data folder in {path}\",\"chooseFolder\":\"Choose folder\"},\"dataFolder\":{\"restartToUse\":\"Restart Kiln to use the new folder.\",\"restartFailed\":\"{error} Restart Kiln to use the new folder.\",\"checkFailed\":\"Could not check this folder\",\"cancelFailed\":\"Could not cancel the move\"},\"gameState\":{\"vanilla\":\"Vanilla\",\"startedWithoutKiln\":\"Started without Kiln\",\"noKiln\":\"No Kiln\",\"noKilnDetail\":\"The game runs without Kiln: Steam did not load it\",\"noKilnDetailDirect\":\"The game runs without Kiln: it did not load Kiln's proxy this start\",\"checking\":\"Checking\",\"noGame\":\"No game\",\"updating\":\"Updating\",\"steamUpdating\":\"Steam is updating the game\",\"stopped\":\"Stopped\",\"starting\":\"Starting\",\"waitingBoot\":\"Waiting for Kiln to boot\",\"running\":\"Running\",\"pid\":\"pid {pid}\",\"safeIdle\":\"Safe idle\",\"whatSafeIdle\":\"safe idle\",\"whatDropIns\":\"drop-ins\",\"kiln\":\"Kiln {version}\",\"kilnWhat\":\"Kiln {version} · {what}\"},\"play\":{\"applyingProfile\":\"Applying profile…\",\"installingKiln\":\"Installing Kiln…\",\"removingKiln\":\"Removing Kiln…\",\"applyingAria\":\"{what} ({title})\",\"stoppedStart\":\"Kiln stopped the start\",\"waitingForKiln\":\"Waiting for Kiln\",\"stopWaiting\":\"Stop waiting\",\"stopWaitingTip\":\"Steam has not started the game. Stop waiting and show Play again, for example after you cancelled the launch in Steam. Nothing is closed.\",\"noWord\":\"No word from Kiln\",\"hookedNothing\":\"Kiln hooked nothing\",\"kilnStopped\":\"Kiln stopped\",\"couldNotGoOn\":\"Kiln could not go on\",\"startingVanilla\":\"Starting vanilla\",\"startingNoMods\":\"Starting without mods\",\"savesBackedUp\":\"Saves backed up first.\",\"throughSteam\":\"Through Steam.\",\"kilnInstalled\":\"Kiln {version} installed\",\"switchBackDetail\":\"This game had Kiln {from} from the beta; the release's goes with this launcher.\",\"profileNotReady\":\"The game did not start. Check your profile in Settings and try again. {reason}\",\"switchBackFailed\":\"Kiln {to} could not be installed: the game starts with Kiln {from} from the beta\",\"directly\":\"Started directly.\"},\"startProgress\":{\"quietMods\":\"The game is waiting at its menu: Kiln loads the mods when the game asks for them (on some PCs only once a world loads).\",\"quietGame\":\"Kiln has loaded the mods. The game is still loading, or it is at its menu and Kiln did not see the menu appear; this goes away once you load a world.\",\"quietLast\":\"Kiln has said nothing for {secs} s (last: {last}). A step can be slow on a busy PC; if the game does not move, close it and save a support report on the Logs page.\",\"quiet\":\"Kiln has said nothing for {secs} s. A step can be slow on a busy PC; if the game does not move, close it and save a support report on the Logs page.\",\"fewSeconds\":\"a few seconds\",\"aboutMinSec\":\"about {min} min {sec} s\",\"aboutMin\":\"about {min} min\",\"aboutSec\":\"about {sec} s\",\"sec\":\"{sec} s\",\"minSec\":\"{min} min {sec} s\",\"min\":\"{min} min\",\"basisSame.one\":\"From your last start with these mods\",\"basisSame.other\":\"From your last {count} starts with these mods\",\"basisOther.one\":\"From your last start of this game, with other mods or another Kiln\",\"basisOther.other\":\"From your last {count} starts of this game, with other mods or another Kiln\",\"stepDetailCount\":\"{label}: {detail} ({done} of {total})\",\"stepDetail\":\"{label}: {detail}\",\"stepCount\":\"{label} ({done} of {total})\",\"stepOf\":\"Step {n} of {total}\",\"stepOfShort\":\"step {n} of {total}\",\"steamSlow\":\"Steam is still preparing the game: this can take minutes the first time.\",\"steamSlowShort\":\"Steam is preparing\",\"firstStart\":\"First start with these mods on this PC: Kiln is timing it. {stepOf}.\",\"thisStep\":\"This step\",\"slow\":\"{step}: taking longer than usual (usually {usual}).\",\"slowThen\":\"{step}: taking longer than usual (usually {usual}). Then {about}.\",\"slowShort\":\"longer than usual\",\"left\":\"{about} left.\",\"leftShort\":\"{about} left\",\"valueFirst\":\"{stepOf}: {line}\",\"value\":\"{pct} percent, {short}: {line}\",\"done\":\"done\",\"usually\":\"usually {took}\",\"now\":\"now\",\"notNeeded\":\"not needed\",\"directSlow\":\"The game is still starting: a first direct start makes its prefix, which can take minutes.\",\"directSlowShort\":\"Preparing the prefix\",\"sfStartup\":\"Preparing ShroudForge mods for Kiln's interpreter.\",\"sfStartupStep\":\"Preparing ShroudForge mods for Kiln's interpreter: {step} ({n} of {total}).\",\"sfStartupStepOnly\":\"Preparing ShroudForge mods for Kiln's interpreter: {step}.\",\"sfStepChecking\":\"checking the game files\",\"sfStepMods\":\"running the mods\",\"sfStepVerify\":\"checking the prepared game data\",\"sfStepWrite\":\"writing the game data\",\"sfStepSave\":\"saving the result\"},\"appShell\":{\"thanksgiving\":\"Happy Thanksgiving\",\"festive\":\"Warm wishes for the season\",\"headStart\":\"{progress} · {step}\",\"pct\":\"{pct}%\",\"labelTime\":\"{label} {time}\",\"logoAria\":\"Kiln: Play\",\"logoTitle\":\"Kiln Launcher {version}\",\"navAria\":\"Main\",\"browserMock\":\"Browser mock\",\"mockFor\":\"Mock data for: {list}\",\"mock\":\"Mock\",\"lineLeft\":\"{line}. {left}\",\"looking\":\"Looking\",\"lookingSub\":\"for Enshrouded\",\"lookingAria\":\"Looking for Enshrouded in your Steam libraries\",\"addGame\":\"Add game\",\"addGameSub\":\"Kiln looks in every Steam library\",\"addGameAria\":\"Add game: find Enshrouded in your Steam libraries\",\"checkingGame\":\"Checking the game\",\"installing\":\"Installing\",\"installSub\":\"Kiln goes into the game folder\",\"installingAria\":\"Installing Kiln\",\"installKiln\":\"Install Kiln\",\"startingAria\":\"Starting: {line}. {left}\",\"labelFor\":\"{label} for {time}\",\"playName\":\"Play {name}\",\"docTitle\":\"{page} · Kiln\"},\"bootSnapshot\":{\"notMade\":\"The game data for OnBoot mods was not made ({reason}). The game starts without it: a mod that reads the game's data in OnBoot is told it is unavailable.\",\"noReason\":\"no reason given\",\"empty\":\"The game data for OnBoot mods has no {kinds} (the game's archive could not give them): an OnBoot read of them finds nothing.\"},\"cook\":{\"reasonNotCooked\":\"it was not cooked for this game yet\",\"reasonModChanged\":\"the mod changed since its last cook\",\"reasonGameChanged\":\"the game was updated since its last cook\",\"reasonLastFailed\":\"its last cook failed\",\"reasonFilesGone\":\"its cooked files are gone or were changed\",\"reasonAsked\":\"you asked\",\"notCookedText\":\"{name}:\\n{error}\",\"noWord\":\"the cook failed without a word\",\"oneCooked\":\"{name} cooked\",\"manyCooked\":\"{count} mods cooked\",\"cookedDetail\":\"Their models, animations and sounds are made for this game.\",\"oneNotCooked\":\"{name} was not cooked\",\"manyNotCooked\":\"{count} mods were not cooked\",\"failedRestOthers.one\":\"{count} other mod was cooked. The game starts all the same, and a mod that could not be cooked keeps running on the files it has: those of its last cook, or none if it was never cooked here. \\\"Cook again\\\" in the mod's menu tries again.\",\"failedRestOthers.other\":\"{count} other mods were cooked. The game starts all the same, and a mod that could not be cooked keeps running on the files it has: those of its last cook, or none if it was never cooked here. \\\"Cook again\\\" in the mod's menu tries again.\",\"failedRest\":\"The game starts all the same, and a mod that could not be cooked keeps running on the files it has: those of its last cook, or none if it was never cooked here. \\\"Cook again\\\" in the mod's menu tries again.\",\"cookingOne\":\"Cooking {name}\",\"cookingMany\":\"Cooking {count} mods\",\"cookingDetail\":\"Making their models, animations and sounds from your game, then the game starts.\",\"bootData\":\"Game data for OnBoot mods\",\"notCookedTitle\":\"Mods were not cooked\",\"startsAnyway\":\"{error} The game starts all the same.\",\"bootDataNotMade\":\"Game data for OnBoot mods was not made\"},\"catalogInstall\":{\"findGameFirst\":\"Find Enshrouded on Play first.\",\"installKilnFirst\":\"Install Kiln first.\",\"removed\":\"Removed {name}\",\"undoFailed\":\"Undo failed\",\"notAdded\":\"Not added\",\"needs\":\"Needs {list}.\",\"nextStart\":\"Applies at the next start.\",\"noProfile\":\"No profile is loaded: it is in your list, off.\",\"get\":\"Get {name}\",\"updated\":\"Updated {name}\",\"added\":\"Added {name}\",\"onAlready\":\"{name} is on already\",\"inListOff\":\"{name} is in your list, off\",\"downloadWaiting\":\"A Nexus Mods download is waiting\"},\"channelSwitch\":{\"openPageFailed\":\"Could not open the page\",\"nothingToSwitch\":\"Nothing to switch to\",\"switchFailed\":\"Switch failed\",\"restartFailed\":\"Restart failed\",\"later\":\"Later\",\"restartNow\":\"Restart now\",\"openDownloadPage\":\"Open the download page\",\"readyTitle\":\"Ready: {build}\",\"noCompleteCopy\":\"No complete copy from before the beta: {list}\",\"readyLine\":\"{state} {restart} {then}\",\"releaseInPlace\":\"The release is in place.\",\"testInPlace\":\"The test build is in place.\",\"verified\":\"The build is verified and ready to install.\",\"restartToRun\":\"Restart now to run it.\",\"restartRestore\":\"Restart now to run it; your profiles and settings from before the beta go back first.\",\"installTestKiln\":\"Install the test build’s Kiln on the Runtime page to use it in your game.\",\"thisIsTest\":\"This is test build {beta} of {current}.\",\"notInPlace\":\"{reason} The download page has the build; the launcher follows its channel from now on.\",\"betaTitle\":\"Test build {beta} of {current}. Click to switch back to the release.\",\"betaAria\":\"Beta {beta}: switch back to the release\",\"beta\":\"Beta {beta}\"},\"drop\":{\"undoKept\":\"Undo kept later changes\",\"undoKeptDetail.one\":\"{count} mod was changed since this add.\",\"undoKeptDetail.other\":\"{count} mods were changed since this add.\",\"oldRemoved.one\":\"Removed the old version from your Library. Undo cannot restore it.\",\"oldRemoved.other\":\"Removed {count} old versions from your Library. Undo cannot restore them.\",\"undoGone.one\":\"{count} mod stays updated: its old version is no longer in your Library.\",\"undoGone.other\":\"{count} mods stay updated: their old versions are no longer in your Library.\",\"undone\":\"Undone\",\"updatedFromTo\":\"Updated {name}: {from} → {to}\",\"addedAndUpdated\":\"Added {added}, updated {updated}\",\"noGame\":\"No game yet\",\"noGameModpack\":\"Find Enshrouded on Play before installing a modpack.\",\"headingAddedOff\":\"Added, switched off\",\"addedOff\":\"Added {names}, switched off\",\"switchOnHint\":\"Switch it on in the list on Play.\",\"nothingToImport\":\"Nothing to import\",\"importFailed\":\"Import failed\",\"loaded\":\"{name} is loaded\",\"loadedProfile\":\"The profile is loaded\",\"loadedDetail\":\"The main screen's switches show it. Steam's Play button uses it too.\",\"loadedDetailDirect\":\"The main screen's switches show it.\",\"loadFailed\":\"Could not load {name}\",\"loadFailedProfile\":\"Could not load the profile\",\"loadIt\":\"Load it\",\"notLoadedLoad\":\"{name} is not the loaded profile: Load it switches them on in this game.\",\"notLoaded\":\"{name} is not the loaded profile.\",\"itNotLoadedLoad\":\"It is not the loaded profile: Load it switches them on in this game.\",\"itNotLoaded\":\"It is not the loaded profile.\",\"addedTo\":\"Added {names} to {profile}\",\"addedToProfile\":\"Added {names} to the profile\",\"alreadyIn\":\"Already in {profile}\",\"alreadyInProfile\":\"Already in the profile\",\"notInGame\":\"Kiln is not in this game\",\"installFirst\":\"Install Kiln first\",\"resumed\":\"Your mod list is loaded again.\",\"headingAddedOn\":\"Added and switched on\",\"onNextPlay\":\"On at the next Play.\",\"headingAlreadyOn\":\"Already on\",\"alreadyOn.one\":\"{names} is on already\",\"alreadyOn.other\":\"{names} are on already\",\"noProfileLoaded\":\"No profile is loaded in this game, so nothing is switched on.\",\"addToProfile\":\"Add to a profile\",\"headingNothing\":\"Nothing was added\",\"nothingToAdd\":\"Nothing to add\",\"dropsUnavailable\":\"File drops unavailable\",\"veilOff\":\"Added switched off\",\"dropToAdd\":\"Drop to add\",\"modpackInstalled\":\"Modpack installed\",\"installModpack\":\"Install this modpack?\",\"isActive\":\"{name} is active.\",\"file\":\"File\",\"server\":\"Server\",\"modpack\":\"Modpack\",\"cantRead\":\"Can't read it\",\"newMods\":\"New: {list}.\",\"allInLibrary\":\"Everything in it is in your library already.\",\"nativeCode\":\"It contains native code (DLLs).\",\"runsCode\":\"This runs code on your PC\",\"trustOnly\":\"Install only modpacks you trust.\",\"trustToggle\":\"I trust it and want its mods\",\"closeGame\":\"Close the game first.\"},\"errorBoundary\":{\"title\":\"This page failed\",\"tryAgain\":\"Try again\"},\"firstRun\":{\"noneFound\":\"No Enshrouded found\",\"addByHand\":\"Add its folder by hand.\",\"listNotPrepared\":\"Your mod list could not be prepared\",\"dropsWaiting\":\"Dropped mods are still waiting\",\"installedNotPrepared\":\"Kiln installed, but your mod list could not be prepared\",\"noRuntime\":\"No Kiln runtime in this launcher.\"},\"importResult\":{\"namesTwo\":\"{a} and {b}\",\"namesMany\":\"{count} mods\",\"fileWhy\":\"{file}: {why}\",\"fileLeftOut\":\"{file} was left out.\",\"filesLeftOut\":\"{count} files were left out.\",\"notNeededCount\":\"{count} things in it are not needed.\",\"details\":\"Details\",\"lastAddsTip\":\"What your last adds took, and what they left out and why\",\"lastAdds\":\"Last adds\",\"lastAddsHint\":\"The last {count} times you added mods, newest first. Kiln's launcher.log has the same lines.\",\"headingList\":\"{heading}: {list}\",\"nLeftOut\":\"{count} left out\",\"nNotNeeded\":\"{count} not needed\",\"whatAdded\":\"What was added\",\"nothing\":\"Nothing.\",\"leftOut\":\"Left out\",\"notNeeded\":\"Not needed\",\"noProfileMade\":\"No profile made\",\"madeWithout\":\"{profile} was made, without {label}\",\"madeWithoutDetail\":\"{label} is in your Library. Pick {profile} here to add it again, or switch it on in the list.\",\"whichProfile\":\"Add to which profile?\",\"makeAndAdd\":\"Make and add\",\"notNow\":\"Not now\",\"newName\":\"Name of the new profile\",\"newNameHint\":\"An empty profile with {label} in it, on.\",\"inListOff\":\"{label} is in your list, off. It loads once it is on in the profile you play.\",\"loaded\":\"loaded\",\"newProfile\":\"New profile…\"},\"libraryChanged\":{\"useChanged\":\"Use the changed files\",\"uses\":\"{name} uses the changed files\",\"nowVersion\":\"Now version {version}.\",\"changedAgain\":\"{name} changed again\",\"failed\":\"Could not use the changed files of {name}\",\"title\":\"{name} was changed in its folder\",\"detail\":\"Its files are not the ones Kiln imported, so Kiln does not load it as it is. Use the changed files, or put the old files back.\"},\"modFiles\":{\"filterName\":\"Mods\",\"words\":\"zip, 7z, rar, folder or DLL\"},\"mods\":{\"emberNoAbi\":\"Ember has published no mod ABI yet\",\"notInLibraryWhy\":\"it is not in the library any more\",\"notInLibrary\":\"Not in the library\",\"notInLibraryTip\":\"Its files are gone from the Library. Add it again, or remove it.\",\"loaderCannot\":\"its loader cannot start it yet\",\"notYet\":\"Does not run yet\",\"notYetTip\":\"{why}. It stays in your list.\",\"xhlWhy\":\"it runs only with XHL-Core, installed separately\",\"needsXhl\":\"Needs XHL-Core\",\"xhlTip\":\"XHL companions run only through XHL-Core. Kiln never loads their DLLs.\",\"withWorld\":\"Starts with your world\",\"offHere\":\"Off in this game\",\"itNeeds\":\"it needs {dep}\",\"needs\":\"Needs {dep}\",\"willNotRun\":\"Will not run\",\"fromGameFolder\":\"Runs from the game folder\",\"failedLast\":\"Failed at the last start\",\"leftInFolder\":\"Left in the game folder\",\"partly\":\"Only partly runs\",\"changed\":\"Changed on disk\",\"changedTip\":\"Its files were changed in its folder since Kiln imported them. Use the changed files to load them, with the name and info they give now.\",\"olderGame\":\"Built before the game update\",\"olderGameLikely\":\"Likely built before the game update\",\"olderGameTip\":\"Built before the current game update. It may not work until its author updates it.\",\"olderGameLikelyTip\":\"Likely built before the current game update. It may not work until its author updates it.\",\"olderGameBuilt\":\"Built on {date}.\",\"olderGameFiles\":\"Its files are from {date}.\",\"olderGameSigs\":\"It was made for the game version of {date}.\",\"olderGameBuilds\":\"It was made for older game versions.\",\"olderGameUpdate\":\"Game build: {date}.\",\"olderGameUpdateBuild\":\"Game build: {date} (build {build}).\",\"foundLoads\":\"Loads from the game folder\",\"foundOff\":\"Does not load\",\"foundInProfile\":\"A copy is in your list\",\"foundCannotRun\":\"Can't run\",\"namesTwo\":\"{a} and {b}\",\"namesMore\":\"{a}, {b} and {more} more\",\"countOn.one\":\"{count} mod on.\",\"countOn.other\":\"{count} mods on.\",\"countOnOff.one\":\"{count} mod on, {off} off.\",\"countOnOff.other\":\"{count} mods on, {off} off.\",\"countWorld.one\":\"{names} starts with your world.\",\"countWorld.other\":\"{names} start with your world.\",\"countStays.one\":\"{names} stays off in this game.\",\"countStays.other\":\"{names} stay off in this game.\",\"countYet.one\":\"{names} does not run yet: {why}.\",\"countYet.other\":\"{names} do not run yet: {why}.\",\"countWontOne\":\"{name} will not run: {why}.\",\"countWontMany\":\"{names} will not run in this game.\",\"bulkNoSwitch\":\"in the game folder, it has no switch\",\"bulkOnlyKept\":\"only kept versions are in the Library; pick a version explicitly\",\"bulkNoVersion\":\"no version of it is in the Library\",\"emfMissing\":\"Needs {dep}, which isn't installed.\",\"emfOff\":\"Needs {dep}, which is switched off.\",\"emfNotLoading\":\"Needs {dep}, which won't load.\",\"emfTooOld\":\"Needs {dep}; you have {found}, which is too old.\",\"emfTooNew\":\"Needs {dep}; you have {found}, which is too new.\",\"emfWithEmf\":\"It comes with EMF's release: add EMF's zip with Add mods.\",\"emfUpdateWithEmf\":\"A newer one comes with EMF's release: add EMF's zip with Add mods.\",\"emfSwitchOn\":\"Switch it on in this list.\",\"emfNotLoadingTip\":\"Its own row says why.\",\"emfTooNewTip\":\"Look for an update of this mod.\",\"emfSays\":\"EMF says: {reason}.\",\"emfWhyMissing\":\"it needs {dep}, which isn't installed\",\"emfWhyOff\":\"it needs {dep}, which is switched off\",\"emfWhyNotLoading\":\"it needs {dep}, which won't load\",\"emfWhyVersion\":\"it needs {dep} and you have {found}\",\"emfWhyWithEmf\":\"{why} (it comes with EMF's release: add EMF's zip with Add mods)\",\"emfLua\":\"EMF's lua mod\",\"emfGet\":\"Get EMF\",\"emfGetTip\":\"Opens EMF's page, where its release zip is\",\"emfModPage\":\"Mod page\",\"emfModPageTip\":\"Opens the page the mod gives for {dep}\",\"emfRejectedLast\":\"Did not load at the last start\"},\"modUpdates\":{\"found.one\":\"{count} mod has an update\",\"found.other\":\"{count} mods have an update\",\"foundDetail\":\"Each one's page is a click away in the list. Nothing was downloaded.\",\"none\":\"No updates found\",\"unchecked.one\":\"{count} mod could not be checked.\",\"unchecked.other\":\"{count} mods could not be checked.\",\"checkFailed\":\"The update check failed\",\"stale\":\"Update check is stale\",\"unknown\":\"Update unknown\",\"badgeTip\":\"{detail} Opens its page; nothing is downloaded.\",\"badgeAria\":\"{word} for {name}: open its page\",\"checkedThere\":\"{name} is checked there now\",\"title\":\"Updates of {name}\",\"openPage\":\"Open page\",\"sourceRemoved\":\"Your source is removed\",\"removeSource\":\"Remove my source\",\"saveCheck\":\"Save and check\",\"state\":\"State\",\"installed\":\"Installed\",\"published\":\"Published\",\"source\":\"Source\",\"sourceValue\":\"{provider}: {destination} ({origin}, {auth})\",\"originManual\":\"set by you\",\"originReceipt\":\"from its install\",\"originManifest\":\"from its manifest\",\"withAccount\":\"with your account\",\"anonymous\":\"anonymous\",\"noSource\":\"None\",\"lastAnswer\":\"Last answer\",\"sourceChanged\":\"Its update source changed\",\"sourceAccepted\":\"The new source is accepted\",\"useNewSource\":\"Use the new source\",\"sourceChangedBody\":\"This version names {destination}. Kiln checks it there only after you say so: a copy of a mod can point at someone else's releases.\",\"changeWhere\":\"Change where this mod is checked?\",\"keepOld\":\"Keep the old source\",\"changeIt\":\"Change it\",\"notSaved\":\"Not saved\",\"where\":\"Where it is published\",\"whereHint\":\"Kiln only reads there and shows a notice with a link. It never downloads or installs a version.\",\"githubReleases\":\"GitHub releases\",\"nexusFile\":\"A file on Nexus Mods\",\"nexusOff\":\"Nexus Mods is switched off in this build\",\"nexusOffBody\":\"This mod's saved source is the Nexus Mods file {destination}. Kiln keeps it, but does not check it in this build. Save a GitHub source here to check there instead.\",\"repository\":\"Repository\",\"repositoryHint\":\"owner/repo, as in github.com/owner/repo.\",\"releaseTag\":\"Release tag\",\"releaseTagHint\":\"With {{version}} where the version stands. Empty: v{{version}}.\",\"fileName\":\"File name\",\"fileNameHint\":\"The mod's zip in a release, {{version}} allowed. Empty: a link and a version only.\",\"versions\":\"Versions\",\"stableOnly\":\"Stable only\",\"preToo\":\"Pre-releases too\",\"modPage\":\"Mod page number\",\"modPageHint\":\"The number in nexusmods.com/enshrouded/mods/<number>.\",\"fileId\":\"File id\",\"fileIdHint\":\"The id of the file whose versions are followed. Checked with your Nexus Mods sign-in, for mods installed from the Catalog.\"},\"notFound\":{\"title\":\"Nothing here\",\"hint\":\"This page does not exist.\",\"back\":\"Back to Play\"},\"placeholder\":{\"notBuilt\":\"Not built yet\"},\"serversIndex\":{\"none\":\"No servers\",\"hint\":\"Local and remote dedicated servers show here.\"},\"replaceDll\":{\"label\":\"replaced DLL, {date}\"},\"removeMod\":{\"userLoaded\":\"{name} (loaded in {game})\",\"userPlayOnce\":\"{name} (play-once in {game})\",\"goneAlready\":\"Its files are gone from the Library already; it leaves your list.\",\"checkFailed\":\"Kiln could not check what else uses it ({error}). Remove stops if something does.\",\"checking\":\"Checking what uses it.\",\"leavesListed.one\":\"Its files leave the Library. {others} lists it too and will show it as missing.\",\"leavesListed.other\":\"Its files leave the Library. {others} list it too and will show it as missing.\",\"leaves\":\"Its files leave the Library.\",\"notSaved\":\"Your mod list could not be saved; nothing was removed.\",\"notRemovable\":\"in the game folder, Kiln did not place it: remove it there\",\"settingsToo\":\"Remove its settings too\",\"settingsTooHint\":\"Its settings in this game and your profiles go too. Kiln keeps a copy in backups.\",\"settingsTooMany\":\"Remove their settings too\",\"settingsTooManyHint\":\"Their settings in this game and your profiles go too. Kiln keeps a copy in backups.\",\"settingsLeft\":\"Some settings stayed\"},\"rollback\":{\"settingsBack.one\":\"Its settings from before the update come back with it ({count} file).\",\"settingsBack.other\":\"Its settings from before the update come back with it ({count} files).\",\"kept\":\"{version} is kept: roll back again to return to it.\",\"backOn\":\"{name} is back on {version}\",\"failed\":\"Could not roll back {name}\",\"onAgain\":\"{name} is on {version} again\",\"changedSince\":\"{name} was changed since the roll back.\"},\"ownFiles\":{\"title\":{\"one\":\"A file of the launcher is missing\",\"other\":\"Files of the launcher are missing\"},\"text\":{\"one\":\"{files} is gone from the launcher's folder. An antivirus may have quarantined it. Restore it from the quarantine and add an exclusion, or install the launcher again.\",\"other\":\"{files} are gone from the launcher's folder. An antivirus may have quarantined them. Restore them from the quarantine and add an exclusion, or install the launcher again.\"}},\"runtimeBlocked\":{\"file\":\"Windows did not let Kiln write {file}.\",\"why\":\"An antivirus or another program may be blocking it.\",\"fix\":\"Add an exclusion for the game folder in your antivirus, then try again.\",\"raw\":\"Details: {error}\"},\"runtimeChange\":{\"alreadyRunning\":\"A runtime change is already running\",\"installOf\":\"Install of {version}\",\"rollbackTo\":\"Rollback to {version}\",\"updateTo\":\"Update to {version}\"},\"selection\":{\"dropped\":\"{count} not shown any more left the selection\"},\"sfSelfHosted\":{\"text\":\"ShroudForge's own loader is installed ({file}). If it loads, Kiln's adapter steps aside and ShroudForge reads its own mods folder. Profile switches still update copies Kiln manages. Folders you installed yourself keep their own switches. Remove that loader or let Kiln manage ShroudForge to use Kiln's adapter.\"},\"foreignClash\":{\"needs\":\"{a} changes game code that {b} looks for when it starts ({place}). This may stop part of {b} from working: {feature}.\",\"needsNoFeature\":\"{a} changes game code that {b} looks for when it starts ({place}). This may stop part of {b} from working.\",\"bytes\":\"{a} and {b} both change the same bytes of {place}: their changes may overwrite each other, though mods that chain their hooks can still work together.\",\"function\":\"{a} and {b} both change {place}. Their changes may affect each other, though they can still work together.\",\"placeArea\":\"the game's {area} code ({symbol})\",\"placeSymbol\":\"the game function {symbol}\",\"placeNone\":\"the same game code\",\"area\":{\"ui\":\"menu and on-screen text\",\"chatui\":\"chat window\",\"chat\":\"chat\",\"items\":\"item and inventory\",\"rules\":\"game rules\",\"combat\":\"combat\",\"build\":\"building\",\"players\":\"player\",\"stations\":\"crafting station\",\"gameplay\":\"gameplay\",\"net\":\"network\",\"repl\":\"network sync\",\"creatures\":\"creature\",\"gems\":\"gem\",\"speed\":\"game speed\",\"quests\":\"quest\",\"world\":\"world\",\"content\":\"game content\",\"tools\":\"tool\",\"skills\":\"skill\",\"time\":\"time of day\",\"dyes\":\"dye\",\"saves\":\"saving\",\"taming\":\"taming\",\"audio\":\"sound\",\"vfx\":\"visual effects\",\"camera\":\"camera\",\"weather\":\"weather\",\"pins\":\"map\",\"markers\":\"map marker\",\"characters\":\"character\",\"abilities\":\"ability\",\"respec\":\"respec\"}},\"shroudlinkNotice\":{\"notice\":\"Shroudlink's MODS tab comes from its client addon, which this profile does not load. Your Shroudlink mods still run; switch the addon on to get the tab.\",\"noticeDownload\":\"Shroudlink's MODS tab comes from its client addon, which this profile does not load. Your Shroudlink mods still run; switch the addon on to get the tab. Get the client addon from the Shroudlink download and add it to the Library.\"},\"alreadyRunning\":{\"title\":\"Kiln Launcher is already running\",\"titleVersion\":\"Kiln Launcher {version} is already running\",\"text\":\"Another Kiln Launcher is using your settings, profiles and mods, so this one waits. Its window may be hidden or minimised.\",\"older\":\"It is an older launcher, so it cannot be brought forward from here.\",\"unknown\":\"Kiln cannot tell which program it is. Close the other Kiln Launcher (or Kiln tool) yourself, then choose Try again.\",\"show\":\"Show it\",\"close\":\"Close it and continue\",\"tryAgain\":\"Try again\",\"quit\":\"Quit\",\"back\":\"Back\",\"closing\":\"Asking the other launcher to close…\",\"ending\":\"Ending the other launcher…\",\"noAnswer\":\"The other launcher does not answer. It may be an older version, or stuck.\",\"endText\":\"Kiln can end it the way your system ends a program. Anything it was doing stops; your saved settings, profiles and mods stay as they are.\",\"endIt\":\"End it and continue\",\"cannotEnd\":\"Close it yourself (look for it in your taskbar or tray), then choose Try again.\",\"stillRunning\":\"The other launcher is still open. It may be asking you something in its window: answer it there, then choose Try again.\",\"notShown\":\"The other launcher did not come forward. Look for it in your taskbar, or close it here.\",\"errGone\":\"The other launcher closed or changed in the meantime. Kiln looks again.\",\"errNotWaiting\":\"This launcher no longer waits for another one.\",\"errUnreachable\":\"Kiln could not reach the other launcher. Close it yourself, then choose Try again.\",\"errEndFailed\":\"Kiln could not end the other launcher. Close it yourself, then choose Try again.\",\"errStillHeld\":\"The other launcher still uses your settings, profiles and mods. Close it, then choose Try again.\",\"errFailed\":\"This launcher could not go on. The details are in the launcher's log.\"},\"snapshotGate\":{\"title\":\"The copy from before the beta could not be completed\",\"goOn\":\"Go on without a way back\",\"held\":\"Settings and profiles are held until you decide. Going on records that this beta has no complete copy to restore.\"},\"startPanel\":{\"barAria\":\"Starting the game\",\"stepsAria\":\"Steps of the start\",\"cookingMods\":\"Cooking mods\"},\"stoppedStart\":{\"rosterNames\":\"These mods add more NPCs to the Survivors roster than the game can hold: {names}\",\"roster\":\"These mods add more NPCs to the Survivors roster than the game can hold.\",\"contentNames\":\"Kiln could not build the NPCs and quests of these mods, so no world was loaded: {names}\",\"content\":\"Kiln could not build the NPCs and quests of the mods, so no world was loaded.\",\"reasonNames\":\"{reason} ({names})\",\"review\":\"Review these mods\"},\"closeGuard\":{\"title\":\"Close Kiln?\",\"busy\":\"The save editor is writing a save right now. Wait until it is done before you close Kiln.\",\"studio\":\"Pack Studio has unsaved changes. Closing Kiln now throws them away.\",\"editor\":\"An editor has unsaved changes. Closing Kiln now throws them away.\",\"saveEditor\":\"Your changes to the character in the save editor are not saved. Closing Kiln now throws them away.\",\"saveEditorNamed\":\"Your changes to {name} in the save editor are not saved. Closing Kiln now throws them away.\",\"close\":\"Close anyway\",\"stay\":\"Keep Kiln open\"},\"leaveGuard\":{\"title\":\"Leave without saving?\",\"text\":\"Not saved yet: {what}.\",\"cannotSave\":\"It cannot be saved right now. Stay to keep the changes, or discard them.\",\"stay\":\"Stay\",\"discard\":\"Discard changes\",\"save\":\"Save and leave\"},\"updateNotice\":{\"updated\":\"Updated\",\"restart\":\"Restart\",\"trayAria\":\"Launcher update: {word}\",\"updating\":\"Updating…\",\"upToDate\":\"Up to date\",\"updateFailed\":\"Update failed\",\"skipFailed\":\"Skip failed\",\"offerTitle\":\"Kiln {build}\",\"skip\":\"Skip\",\"download\":\"Download\",\"readyTitle\":\"Ready to restart\",\"waitingFor\":\"Waiting for {task}\",\"updatedTo\":\"Updated to {build}\",\"switchBack\":\"This game has Kiln {from} from the test build; this installs Kiln {to}.\",\"closeGame\":\"Close the game first\",\"updateGame\":\"Update game\",\"restartingIn\":\"Restarting by itself in {seconds} s\",\"holdGame\":\"The game is running, so the launcher does not restart by itself. Restart when you like: the new Kiln goes into the game once it closes.\",\"holdLaunch\":\"The game is starting, so the launcher waits.\",\"holdWriting\":\"The save editor is writing a save, so the launcher waits.\",\"holdStudio\":\"Pack Studio has unsaved changes, so the launcher waits. Save them, then restart.\",\"holdEditor\":\"An editor has unsaved changes, so the launcher waits. Save them, then restart.\",\"lookingAtGame\":\"Looking at the game's Kiln…\",\"applying\":\"Putting Kiln {version} into the game…\",\"afterGame\":\"The game is running: Kiln {version} goes into the game when it closes.\",\"afterSteam\":\"Steam is updating the game: Kiln {version} goes in when it is done.\",\"appliedLead\":\"It came with the launcher update to {build}.\"},\"useMods\":{\"notLoadedNow\":\"{name} is not the loaded profile now\",\"stillSaving\":\"the profile is still being saved\",\"saveFailed\":\"the save before it failed\",\"changedElsewhere\":\"{name} changed elsewhere since\",\"undoneAlready\":\"it was undone already\"},\"parts\":{\"unavailable\":\"component {name} is unavailable for the {side} side\"},\"tray\":{\"menu\":{\"open\":\"Open Kiln Launcher\",\"play\":\"Play\",\"check\":\"Check for updates\",\"quit\":\"Quit\"},\"notify\":{\"updateTitle\":\"Kiln update available\",\"updateBody\":\"Kiln {build} is ready to install.\",\"readyTitle\":\"Kiln update ready\",\"readyBody\":\"Kiln {build} is downloaded. Restart the launcher to finish.\",\"modsTitle\":{\"one\":\"New version for {count} mod\",\"other\":\"New versions for {count} mods\"},\"more\":{\"one\":\"{count} more\",\"other\":\"{count} more\"},\"buildTitle\":\"Enshrouded was updated\",\"buildBody\":\"Kiln has not verified this game version yet. Open Kiln Launcher before you play.\"}}}"),
+	shell: /* @__PURE__ */ JSON.parse("{\"serverNav\":{\"groupRun\":\"Run\",\"overview\":\"Overview\",\"logs\":\"Logs\",\"tickStats\":\"Tick stats\",\"groupWorld\":\"World\",\"players\":\"Players\",\"map\":\"Map\",\"zones\":\"Zones\",\"spawn\":\"Spawn\",\"creatures\":\"Creatures\",\"combat\":\"Combat\",\"world\":\"World\",\"groupData\":\"Data\",\"items\":\"Items\",\"gameData\":\"Game data\",\"content\":\"Content\",\"permissions\":\"Permissions\",\"groupFiles\":\"Files\",\"settings\":\"Settings\",\"configs\":\"Configs\",\"mods\":\"Mods\",\"backups\":\"Backups\",\"saves\":\"Saves\",\"modpack\":\"Modpack\",\"crashes\":\"Crashes\",\"console\":\"Console\",\"worldRules\":\"World rules\"},\"notices\":{\"keptTitle\":\"Some mod folders were kept\",\"keptDetail\":\"{folders} Kiln left these folders as they are. With the game closed, move a folder out of the game folder to stop a mod that is off; your files have not been deleted.\",\"settingsKept\":\"Mod settings kept\",\"modNotes\":\"Notes on your mods\",\"listChanges\":\"Changes in your mod list\",\"runtimeKeptTitle\":\"Changed runtime files kept\",\"runtimeKeptDetail\":\"These files changed outside Kiln and were left in the game folder: {files}. With the game closed, review them before removing or replacing them.\",\"backedUpTitle\":\"Changed runtime files backed up\",\"backedUpDetailIn\":\"The install replaced these changed files: {files}. Their previous copies were kept in {backup}.\",\"backedUpDetail\":\"The install replaced these changed files: {files}. Their previous copies were kept in the game's kiln/backups folder.\",\"filesKept\":\"Some files were kept\",\"installNotes\":\"Install notes\",\"emfLoaderReplacedKiln\":\"EMF replaced Kiln's loader. Choose Repair to put Kiln back. Kiln runs EMF mods itself and keeps a backup of EMF's loader.\",\"emfLoaderNotNeeded\":\"Kiln skips EMF's loader because it runs EMF mods itself.\",\"emfBackedUp\":\"Kiln kept a backup of EMF's loader. Your EMF mods and settings stay where they are.\",\"emfListDisabled\":\"Kiln turned off EMF's loader in {file} and kept its files. To restore the entry for another loader, remove the added comment at the start of the line.\",\"emfListFull\":\"Kiln left {file} unchanged so your other mods can still load. It skips EMF's loader when the game starts.\"},\"dataFolderText\":{\"listAnd\":\"{list} and {last}\",\"envWhy\":\"Set by KILN_DATA_DIR.\",\"cannotMove\":\"This launcher cannot move its data folder.\",\"files.one\":\"{count:N0} file\",\"files.other\":\"{count:N0} files\",\"refuseTitle\":\"Kiln cannot use this folder\",\"folder\":\"Folder\",\"refuseReason\":\"This folder cannot hold the data folder.\",\"chooseAnother\":\"Choose another\",\"useTitle\":\"Use this data folder?\",\"useLine\":\"It already holds Kiln data. The current folder stays where it is.\",\"useIt\":\"Use it\",\"intoNewFolder\":\"That folder has other files in it, so the data goes into a new folder inside it.\",\"copyMode\":\"From there, mods are copied into the game folder of {games}.\",\"stays\":\"These stay in the old folder too, Kiln copies them and does not remove them: {list}.\",\"moveTitle\":\"Move the data folder?\",\"to\":\"To\",\"moves\":\"Moves\",\"movesValue.one\":\"{size}, {count:N0} file\",\"movesValue.other\":\"{size}, {count:N0} files\",\"freeThere\":\"Free there\",\"move\":\"Move\",\"removingOldCopy\":\"Removing the old copy. Cancel leaves the rest for the next start.\",\"restNextStart\":\"The data has moved. The rest of the old copy goes at the next start.\",\"moveCanceled\":\"Move canceled\",\"moveFailed\":\"Move failed\",\"staysIn\":\"Nothing changed. The data stays in\",\"undoneLine\":\"The last move did not finish. Kiln uses {folder} as before.\",\"undoneUnfinished\":\"Kiln stopped removing the unfinished copy: the rest goes at the next start.\",\"undoneKept\":\"Kiln could not remove these from the unfinished copy:\",\"undoneTitle\":\"Move not finished\",\"dataFolder\":\"Data folder\",\"unfinishedCopy\":\"Unfinished copy\",\"openUnfinished\":\"Open unfinished copy\",\"unclearTitle\":\"Kiln did not finish a move\",\"oldFolder\":\"Old folder\",\"newFolder\":\"New folder\",\"openOld\":\"Open old folder\",\"removing\":\"Kiln is removing the old copy.\",\"partStill\":\"Part of the old copy is still there: Kiln removes the rest at the next start.\",\"unknownLeft.one\":\"Kiln did not remove this, it does not know it:\",\"unknownLeft.other\":\"Kiln did not remove these, it does not know them:\",\"couldNotRemove.one\":\"Kiln could not remove this:\",\"couldNotRemove.other\":\"Kiln could not remove these:\",\"stayedOld.one\":\"This stayed in the old folder:\",\"stayedOld.other\":\"These stayed in the old folder:\",\"movedTitle\":\"Data folder moved\",\"nowIn\":\"Now in\",\"undoingTitle\":\"Removing an unfinished copy\",\"undoingCancelLine\":\"Cancel leaves the rest for the next start; Kiln opens as usual.\",\"elsewhereTitle\":\"Kiln is moving its data in another window\",\"otherFolderProfile\":\"Another data folder's profile is loaded in this game\",\"otherFolderTitleRoot\":\"Profile \\\"{id}\\\" of the data folder {root}. Loading a profile here replaces it.\",\"otherFolderTitle\":\"Profile \\\"{id}\\\" of another data folder. Loading a profile here replaces it.\",\"brokenTitle\":\"Kiln cannot open its data folder\"},\"dataFolderGate\":{\"starting\":\"Starting…\",\"restarting\":\"Restarting\",\"quit\":\"Quit\",\"startFresh\":\"Start fresh\",\"startFreshTip\":\"An empty data folder in {path}\",\"chooseFolder\":\"Choose folder\"},\"dataFolder\":{\"restartToUse\":\"Restart Kiln to use the new folder.\",\"restartFailed\":\"{error} Restart Kiln to use the new folder.\",\"checkFailed\":\"Could not check this folder\",\"cancelFailed\":\"Could not cancel the move\"},\"gameState\":{\"vanilla\":\"Vanilla\",\"startedWithoutKiln\":\"Started without Kiln\",\"noKiln\":\"No Kiln\",\"noKilnDetail\":\"The game runs without Kiln: Steam did not load it\",\"noKilnDetailDirect\":\"The game runs without Kiln: it did not load Kiln's proxy this start\",\"checking\":\"Checking\",\"noGame\":\"No game\",\"updating\":\"Updating\",\"steamUpdating\":\"Steam is updating the game\",\"stopped\":\"Stopped\",\"starting\":\"Starting\",\"waitingBoot\":\"Waiting for Kiln to boot\",\"running\":\"Running\",\"pid\":\"pid {pid}\",\"safeIdle\":\"Safe idle\",\"whatSafeIdle\":\"safe idle\",\"whatDropIns\":\"drop-ins\",\"kiln\":\"Kiln {version}\",\"kilnWhat\":\"Kiln {version} · {what}\"},\"play\":{\"applyingProfile\":\"Applying profile…\",\"installingKiln\":\"Installing Kiln…\",\"removingKiln\":\"Removing Kiln…\",\"applyingAria\":\"{what} ({title})\",\"stoppedStart\":\"Kiln stopped the start\",\"waitingForKiln\":\"Waiting for Kiln\",\"stopWaiting\":\"Stop waiting\",\"stopWaitingTip\":\"Steam has not started the game. Stop waiting and show Play again, for example after you cancelled the launch in Steam. Nothing is closed.\",\"noWord\":\"No word from Kiln\",\"hookedNothing\":\"Kiln hooked nothing\",\"kilnStopped\":\"Kiln stopped\",\"couldNotGoOn\":\"Kiln could not go on\",\"startingVanilla\":\"Starting vanilla\",\"startingNoMods\":\"Starting without mods\",\"savesBackedUp\":\"Saves backed up first.\",\"throughSteam\":\"Through Steam.\",\"kilnInstalled\":\"Kiln {version} installed\",\"switchBackDetail\":\"This game had Kiln {from} from the beta; the release's goes with this launcher.\",\"profileNotReady\":\"The game did not start. Check your profile in Settings and try again. {reason}\",\"switchBackFailed\":\"Kiln {to} could not be installed: the game starts with Kiln {from} from the beta\",\"directly\":\"Started directly.\"},\"startProgress\":{\"quietMods\":\"The game is waiting at its menu: Kiln loads the mods when the game asks for them (on some PCs only once a world loads).\",\"quietGame\":\"Kiln has loaded the mods. The game is still loading, or it is at its menu and Kiln did not see the menu appear; this goes away once you load a world.\",\"quietLast\":\"Kiln has said nothing for {secs} s (last: {last}). A step can be slow on a busy PC; if the game does not move, close it and save a support report on the Logs page.\",\"quiet\":\"Kiln has said nothing for {secs} s. A step can be slow on a busy PC; if the game does not move, close it and save a support report on the Logs page.\",\"fewSeconds\":\"a few seconds\",\"aboutMinSec\":\"about {min} min {sec} s\",\"aboutMin\":\"about {min} min\",\"aboutSec\":\"about {sec} s\",\"sec\":\"{sec} s\",\"minSec\":\"{min} min {sec} s\",\"min\":\"{min} min\",\"basisSame.one\":\"From your last start with these mods\",\"basisSame.other\":\"From your last {count} starts with these mods\",\"basisOther.one\":\"From your last start of this game, with other mods or another Kiln\",\"basisOther.other\":\"From your last {count} starts of this game, with other mods or another Kiln\",\"stepDetailCount\":\"{label}: {detail} ({done} of {total})\",\"stepDetail\":\"{label}: {detail}\",\"stepCount\":\"{label} ({done} of {total})\",\"stepOf\":\"Step {n} of {total}\",\"stepOfShort\":\"step {n} of {total}\",\"steamSlow\":\"Steam is still preparing the game: this can take minutes the first time.\",\"steamSlowShort\":\"Steam is preparing\",\"firstStart\":\"First start with these mods on this PC: Kiln is timing it. {stepOf}.\",\"thisStep\":\"This step\",\"slow\":\"{step}: taking longer than usual (usually {usual}).\",\"slowThen\":\"{step}: taking longer than usual (usually {usual}). Then {about}.\",\"slowShort\":\"longer than usual\",\"left\":\"{about} left.\",\"leftShort\":\"{about} left\",\"valueFirst\":\"{stepOf}: {line}\",\"value\":\"{pct} percent, {short}: {line}\",\"done\":\"done\",\"usually\":\"usually {took}\",\"now\":\"now\",\"notNeeded\":\"not needed\",\"directSlow\":\"The game is still starting: a first direct start makes its prefix, which can take minutes.\",\"directSlowShort\":\"Preparing the prefix\",\"sfStartup\":\"Preparing ShroudForge mods for Kiln's interpreter.\",\"sfStartupStep\":\"Preparing ShroudForge mods for Kiln's interpreter: {step} ({n} of {total}).\",\"sfStartupStepOnly\":\"Preparing ShroudForge mods for Kiln's interpreter: {step}.\",\"sfStepChecking\":\"checking the game files\",\"sfStepMods\":\"running the mods\",\"sfStepVerify\":\"checking the prepared game data\",\"sfStepWrite\":\"writing the game data\",\"sfStepSave\":\"saving the result\"},\"appShell\":{\"thanksgiving\":\"Happy Thanksgiving\",\"festive\":\"Warm wishes for the season\",\"headStart\":\"{progress} · {step}\",\"pct\":\"{pct}%\",\"labelTime\":\"{label} {time}\",\"logoAria\":\"Kiln: Play\",\"logoTitle\":\"Kiln Launcher {version}\",\"navAria\":\"Main\",\"browserMock\":\"Browser mock\",\"mockFor\":\"Mock data for: {list}\",\"mock\":\"Mock\",\"lineLeft\":\"{line}. {left}\",\"looking\":\"Looking\",\"lookingSub\":\"for Enshrouded\",\"lookingAria\":\"Looking for Enshrouded in your Steam libraries\",\"addGame\":\"Add game\",\"addGameSub\":\"Kiln looks in every Steam library\",\"addGameAria\":\"Add game: find Enshrouded in your Steam libraries\",\"checkingGame\":\"Checking the game\",\"installing\":\"Installing\",\"installSub\":\"Kiln goes into the game folder\",\"installingAria\":\"Installing Kiln\",\"installKiln\":\"Install Kiln\",\"startingAria\":\"Starting: {line}. {left}\",\"labelFor\":\"{label} for {time}\",\"playName\":\"Play {name}\",\"docTitle\":\"{page} · Kiln\"},\"bootSnapshot\":{\"notMade\":\"The game data for OnBoot mods was not made ({reason}). The game starts without it: a mod that reads the game's data in OnBoot is told it is unavailable.\",\"noReason\":\"no reason given\",\"empty\":\"The game data for OnBoot mods has no {kinds} (the game's archive could not give them): an OnBoot read of them finds nothing.\"},\"cook\":{\"reasonNotCooked\":\"it was not cooked for this game yet\",\"reasonModChanged\":\"the mod changed since its last cook\",\"reasonGameChanged\":\"the game was updated since its last cook\",\"reasonLastFailed\":\"its last cook failed\",\"reasonFilesGone\":\"its cooked files are gone or were changed\",\"reasonAsked\":\"you asked\",\"notCookedText\":\"{name}:\\n{error}\",\"noWord\":\"the cook failed without a word\",\"oneCooked\":\"{name} cooked\",\"manyCooked\":\"{count} mods cooked\",\"cookedDetail\":\"Their models, animations and sounds are made for this game.\",\"oneNotCooked\":\"{name} was not cooked\",\"manyNotCooked\":\"{count} mods were not cooked\",\"failedRestOthers.one\":\"{count} other mod was cooked. The game starts all the same, and a mod that could not be cooked keeps running on the files it has: those of its last cook, or none if it was never cooked here. \\\"Cook again\\\" in the mod's menu tries again.\",\"failedRestOthers.other\":\"{count} other mods were cooked. The game starts all the same, and a mod that could not be cooked keeps running on the files it has: those of its last cook, or none if it was never cooked here. \\\"Cook again\\\" in the mod's menu tries again.\",\"failedRest\":\"The game starts all the same, and a mod that could not be cooked keeps running on the files it has: those of its last cook, or none if it was never cooked here. \\\"Cook again\\\" in the mod's menu tries again.\",\"cookingOne\":\"Cooking {name}\",\"cookingMany\":\"Cooking {count} mods\",\"cookingDetail\":\"Making their models, animations and sounds from your game, then the game starts.\",\"bootData\":\"Game data for OnBoot mods\",\"notCookedTitle\":\"Mods were not cooked\",\"startsAnyway\":\"{error} The game starts all the same.\",\"bootDataNotMade\":\"Game data for OnBoot mods was not made\"},\"catalogInstall\":{\"findGameFirst\":\"Find Enshrouded on Play first.\",\"installKilnFirst\":\"Install Kiln first.\",\"removed\":\"Removed {name}\",\"undoFailed\":\"Undo failed\",\"notAdded\":\"Not added\",\"needs\":\"Needs {list}.\",\"nextStart\":\"Applies at the next start.\",\"noProfile\":\"No profile is loaded: it is in your list, off.\",\"get\":\"Get {name}\",\"updated\":\"Updated {name}\",\"added\":\"Added {name}\",\"onAlready\":\"{name} is on already\",\"inListOff\":\"{name} is in your list, off\",\"downloadWaiting\":\"A Nexus Mods download is waiting\"},\"channelSwitch\":{\"openPageFailed\":\"Could not open the page\",\"nothingToSwitch\":\"Nothing to switch to\",\"switchFailed\":\"Switch failed\",\"restartFailed\":\"Restart failed\",\"later\":\"Later\",\"restartNow\":\"Restart now\",\"openDownloadPage\":\"Open the download page\",\"readyTitle\":\"Ready: {build}\",\"noCompleteCopy\":\"No complete copy from before the beta: {list}\",\"readyLine\":\"{state} {restart} {then}\",\"releaseInPlace\":\"The release is in place.\",\"testInPlace\":\"The test build is in place.\",\"verified\":\"The build is verified and ready to install.\",\"restartToRun\":\"Restart now to run it.\",\"restartRestore\":\"Restart now to run it; your profiles and settings from before the beta go back first.\",\"installTestKiln\":\"Install the test build’s Kiln on the Runtime page to use it in your game.\",\"thisIsTest\":\"This is test build {beta} of {current}.\",\"notInPlace\":\"{reason} The download page has the build; the launcher follows its channel from now on.\",\"betaTitle\":\"Test build {beta} of {current}. Click to switch back to the release.\",\"betaAria\":\"Beta {beta}: switch back to the release\",\"beta\":\"Beta {beta}\"},\"drop\":{\"undoKept\":\"Undo kept later changes\",\"undoKeptDetail.one\":\"{count} mod was changed since this add.\",\"undoKeptDetail.other\":\"{count} mods were changed since this add.\",\"oldRemoved.one\":\"Removed the old version from your Library. Undo cannot restore it.\",\"oldRemoved.other\":\"Removed {count} old versions from your Library. Undo cannot restore them.\",\"undoGone.one\":\"{count} mod stays updated: its old version is no longer in your Library.\",\"undoGone.other\":\"{count} mods stay updated: their old versions are no longer in your Library.\",\"undone\":\"Undone\",\"updatedFromTo\":\"Updated {name}: {from} → {to}\",\"addedAndUpdated\":\"Added {added}, updated {updated}\",\"noGame\":\"No game yet\",\"noGameModpack\":\"Find Enshrouded on Play before installing a modpack.\",\"headingAddedOff\":\"Added, switched off\",\"addedOff\":\"Added {names}, switched off\",\"switchOnHint\":\"Switch it on in the list on Play.\",\"nothingToImport\":\"Nothing to import\",\"importFailed\":\"Import failed\",\"loaded\":\"{name} is loaded\",\"loadedProfile\":\"The profile is loaded\",\"loadedDetail\":\"The main screen's switches show it. Steam's Play button uses it too.\",\"loadedDetailDirect\":\"The main screen's switches show it.\",\"loadFailed\":\"Could not load {name}\",\"loadFailedProfile\":\"Could not load the profile\",\"loadIt\":\"Load it\",\"notLoadedLoad\":\"{name} is not the loaded profile: Load it switches them on in this game.\",\"notLoaded\":\"{name} is not the loaded profile.\",\"itNotLoadedLoad\":\"It is not the loaded profile: Load it switches them on in this game.\",\"itNotLoaded\":\"It is not the loaded profile.\",\"addedTo\":\"Added {names} to {profile}\",\"addedToProfile\":\"Added {names} to the profile\",\"alreadyIn\":\"Already in {profile}\",\"alreadyInProfile\":\"Already in the profile\",\"notInGame\":\"Kiln is not in this game\",\"installFirst\":\"Install Kiln first\",\"resumed\":\"Your mod list is loaded again.\",\"headingAddedOn\":\"Added and switched on\",\"onNextPlay\":\"On at the next Play.\",\"headingAlreadyOn\":\"Already on\",\"alreadyOn.one\":\"{names} is on already\",\"alreadyOn.other\":\"{names} are on already\",\"noProfileLoaded\":\"No profile is loaded in this game, so nothing is switched on.\",\"addToProfile\":\"Add to a profile\",\"headingNothing\":\"Nothing was added\",\"nothingToAdd\":\"Nothing to add\",\"dropsUnavailable\":\"File drops unavailable\",\"veilOff\":\"Added switched off\",\"dropToAdd\":\"Drop to add\",\"modpackInstalled\":\"Modpack installed\",\"installModpack\":\"Install this modpack?\",\"isActive\":\"{name} is active.\",\"file\":\"File\",\"server\":\"Server\",\"modpack\":\"Modpack\",\"cantRead\":\"Can't read it\",\"newMods\":\"New: {list}.\",\"allInLibrary\":\"Everything in it is in your library already.\",\"nativeCode\":\"It contains native code (DLLs).\",\"runsCode\":\"This runs code on your PC\",\"trustOnly\":\"Install only modpacks you trust.\",\"trustToggle\":\"I trust it and want its mods\",\"closeGame\":\"Close the game first.\"},\"errorBoundary\":{\"title\":\"This page failed\",\"tryAgain\":\"Try again\"},\"firstRun\":{\"noneFound\":\"No Enshrouded found\",\"addByHand\":\"Add its folder by hand.\",\"listNotPrepared\":\"Your mod list could not be prepared\",\"dropsWaiting\":\"Dropped mods are still waiting\",\"installedNotPrepared\":\"Kiln installed, but your mod list could not be prepared\",\"noRuntime\":\"No Kiln runtime in this launcher.\"},\"importResult\":{\"namesTwo\":\"{a} and {b}\",\"namesMany\":\"{count} mods\",\"fileWhy\":\"{file}: {why}\",\"fileLeftOut\":\"{file} was left out.\",\"filesLeftOut\":\"{count} files were left out.\",\"notNeededCount\":\"{count} things in it are not needed.\",\"details\":\"Details\",\"lastAddsTip\":\"What your last adds took, and what they left out and why\",\"lastAdds\":\"Last adds\",\"lastAddsHint\":\"The last {count} times you added mods, newest first. Kiln's launcher.log has the same lines.\",\"headingList\":\"{heading}: {list}\",\"nLeftOut\":\"{count} left out\",\"nNotNeeded\":\"{count} not needed\",\"whatAdded\":\"What was added\",\"nothing\":\"Nothing.\",\"leftOut\":\"Left out\",\"notNeeded\":\"Not needed\",\"noProfileMade\":\"No profile made\",\"madeWithout\":\"{profile} was made, without {label}\",\"madeWithoutDetail\":\"{label} is in your Library. Pick {profile} here to add it again, or switch it on in the list.\",\"whichProfile\":\"Add to which profile?\",\"makeAndAdd\":\"Make and add\",\"notNow\":\"Not now\",\"newName\":\"Name of the new profile\",\"newNameHint\":\"An empty profile with {label} in it, on.\",\"inListOff\":\"{label} is in your list, off. It loads once it is on in the profile you play.\",\"loaded\":\"loaded\",\"newProfile\":\"New profile…\"},\"libraryChanged\":{\"useChanged\":\"Use the changed files\",\"uses\":\"{name} uses the changed files\",\"nowVersion\":\"Now version {version}.\",\"changedAgain\":\"{name} changed again\",\"failed\":\"Could not use the changed files of {name}\",\"title\":\"{name} was changed in its folder\",\"detail\":\"Its files are not the ones Kiln imported, so Kiln does not load it as it is. Use the changed files, or put the old files back.\"},\"modFiles\":{\"filterName\":\"Mods\",\"words\":\".kiln, zip, 7z, rar, folder or DLL\"},\"mods\":{\"emberNoAbi\":\"Ember has published no mod ABI yet\",\"notInLibraryWhy\":\"it is not in the library any more\",\"notInLibrary\":\"Not in the library\",\"notInLibraryTip\":\"Its files are gone from the Library. Add it again, or remove it.\",\"loaderCannot\":\"its loader cannot start it yet\",\"notYet\":\"Does not run yet\",\"notYetTip\":\"{why}. It stays in your list.\",\"xhlWhy\":\"it runs only with XHL-Core, installed separately\",\"needsXhl\":\"Needs XHL-Core\",\"xhlTip\":\"XHL companions run only through XHL-Core. Kiln never loads their DLLs.\",\"withWorld\":\"Starts with your world\",\"offHere\":\"Off in this game\",\"itNeeds\":\"it needs {dep}\",\"needs\":\"Needs {dep}\",\"willNotRun\":\"Will not run\",\"fromGameFolder\":\"Runs from the game folder\",\"failedLast\":\"Failed at the last start\",\"leftInFolder\":\"Left in the game folder\",\"partly\":\"Only partly runs\",\"changed\":\"Changed on disk\",\"changedTip\":\"Its files were changed in its folder since Kiln imported them. Use the changed files to load them, with the name and info they give now.\",\"olderGame\":\"Built before the game update\",\"olderGameLikely\":\"Likely built before the game update\",\"olderGameTip\":\"Built before the current game update. It may not work until its author updates it.\",\"olderGameLikelyTip\":\"Likely built before the current game update. It may not work until its author updates it.\",\"olderGameBuilt\":\"Built on {date}.\",\"olderGameFiles\":\"Its files are from {date}.\",\"olderGameSigs\":\"It was made for the game version of {date}.\",\"olderGameBuilds\":\"It was made for older game versions.\",\"olderGameUpdate\":\"Game build: {date}.\",\"olderGameUpdateBuild\":\"Game build: {date} (build {build}).\",\"folderWins\":\"The folder wins over this .kiln package\",\"foundLoads\":\"Loads from the game folder\",\"foundOff\":\"Does not load\",\"foundInProfile\":\"A copy is in your list\",\"foundCannotRun\":\"Can't run\",\"namesTwo\":\"{a} and {b}\",\"namesMore\":\"{a}, {b} and {more} more\",\"countOn.one\":\"{count} mod on.\",\"countOn.other\":\"{count} mods on.\",\"countOnOff.one\":\"{count} mod on, {off} off.\",\"countOnOff.other\":\"{count} mods on, {off} off.\",\"countWorld.one\":\"{names} starts with your world.\",\"countWorld.other\":\"{names} start with your world.\",\"countStays.one\":\"{names} stays off in this game.\",\"countStays.other\":\"{names} stay off in this game.\",\"countYet.one\":\"{names} does not run yet: {why}.\",\"countYet.other\":\"{names} do not run yet: {why}.\",\"countWontOne\":\"{name} will not run: {why}.\",\"countWontMany\":\"{names} will not run in this game.\",\"bulkNoSwitch\":\"in the game folder, it has no switch\",\"bulkOnlyKept\":\"only kept versions are in the Library; pick a version explicitly\",\"bulkNoVersion\":\"no version of it is in the Library\",\"emfMissing\":\"Needs {dep}, which isn't installed.\",\"emfOff\":\"Needs {dep}, which is switched off.\",\"emfNotLoading\":\"Needs {dep}, which won't load.\",\"emfTooOld\":\"Needs {dep}; you have {found}, which is too old.\",\"emfTooNew\":\"Needs {dep}; you have {found}, which is too new.\",\"emfWithEmf\":\"It comes with EMF's release: add EMF's zip with Add mods.\",\"emfUpdateWithEmf\":\"A newer one comes with EMF's release: add EMF's zip with Add mods.\",\"emfSwitchOn\":\"Switch it on in this list.\",\"emfNotLoadingTip\":\"Its own row says why.\",\"emfTooNewTip\":\"Look for an update of this mod.\",\"emfSays\":\"EMF says: {reason}.\",\"emfWhyMissing\":\"it needs {dep}, which isn't installed\",\"emfWhyOff\":\"it needs {dep}, which is switched off\",\"emfWhyNotLoading\":\"it needs {dep}, which won't load\",\"emfWhyVersion\":\"it needs {dep} and you have {found}\",\"emfWhyWithEmf\":\"{why} (it comes with EMF's release: add EMF's zip with Add mods)\",\"emfLua\":\"EMF's lua mod\",\"emfGet\":\"Get EMF\",\"emfGetTip\":\"Opens EMF's page, where its release zip is\",\"emfModPage\":\"Mod page\",\"emfModPageTip\":\"Opens the page the mod gives for {dep}\",\"emfRejectedLast\":\"Did not load at the last start\",\"emfLimitedLast\":\"Some features are not available yet\",\"emfLimitedReason\":\"This mod called functions Kiln does not have yet: {functions}. The rest of the mod can still run.\"},\"modUpdates\":{\"found.one\":\"{count} mod has an update\",\"found.other\":\"{count} mods have an update\",\"foundDetail\":\"Each one's page is a click away in the list. Nothing was downloaded.\",\"none\":\"No updates found\",\"unchecked.one\":\"{count} mod could not be checked.\",\"unchecked.other\":\"{count} mods could not be checked.\",\"checkFailed\":\"The update check failed\",\"stale\":\"Update check is stale\",\"unknown\":\"Update unknown\",\"badgeTip\":\"{detail} Opens its page; nothing is downloaded.\",\"badgeAria\":\"{word} for {name}: open its page\",\"checkedThere\":\"{name} is checked there now\",\"title\":\"Updates of {name}\",\"openPage\":\"Open page\",\"sourceRemoved\":\"Your source is removed\",\"removeSource\":\"Remove my source\",\"saveCheck\":\"Save and check\",\"state\":\"State\",\"installed\":\"Installed\",\"published\":\"Published\",\"source\":\"Source\",\"sourceValue\":\"{provider}: {destination} ({origin}, {auth})\",\"originManual\":\"set by you\",\"originReceipt\":\"from its install\",\"originManifest\":\"from its manifest\",\"withAccount\":\"with your account\",\"anonymous\":\"anonymous\",\"noSource\":\"None\",\"lastAnswer\":\"Last answer\",\"sourceChanged\":\"Its update source changed\",\"sourceAccepted\":\"The new source is accepted\",\"useNewSource\":\"Use the new source\",\"sourceChangedBody\":\"This version names {destination}. Kiln checks it there only after you say so: a copy of a mod can point at someone else's releases.\",\"changeWhere\":\"Change where this mod is checked?\",\"keepOld\":\"Keep the old source\",\"changeIt\":\"Change it\",\"notSaved\":\"Not saved\",\"where\":\"Where it is published\",\"whereHint\":\"Kiln only reads there and shows a notice with a link. It never downloads or installs a version.\",\"githubReleases\":\"GitHub releases\",\"nexusFile\":\"A file on Nexus Mods\",\"nexusOff\":\"Nexus Mods is switched off in this build\",\"nexusOffBody\":\"This mod's saved source is the Nexus Mods file {destination}. Kiln keeps it, but does not check it in this build. Save a GitHub source here to check there instead.\",\"repository\":\"Repository\",\"repositoryHint\":\"owner/repo, as in github.com/owner/repo.\",\"releaseTag\":\"Release tag\",\"releaseTagHint\":\"With {{version}} where the version stands. Empty: v{{version}}.\",\"fileName\":\"File name\",\"fileNameHint\":\"The mod's zip in a release, {{version}} allowed. Empty: a link and a version only.\",\"versions\":\"Versions\",\"stableOnly\":\"Stable only\",\"preToo\":\"Pre-releases too\",\"modPage\":\"Mod page number\",\"modPageHint\":\"The number in nexusmods.com/enshrouded/mods/<number>.\",\"fileId\":\"File id\",\"fileIdHint\":\"The id of the file whose versions are followed. Checked with your Nexus Mods sign-in, for mods installed from the Catalog.\"},\"notFound\":{\"title\":\"Nothing here\",\"hint\":\"This page does not exist.\",\"back\":\"Back to Play\"},\"placeholder\":{\"notBuilt\":\"Not built yet\"},\"serversIndex\":{\"none\":\"No servers\",\"hint\":\"Local and remote dedicated servers show here.\"},\"replaceDll\":{\"label\":\"replaced DLL, {date}\"},\"removeMod\":{\"userLoaded\":\"{name} (loaded in {game})\",\"userPlayOnce\":\"{name} (play-once in {game})\",\"goneAlready\":\"Its files are gone from the Library already; it leaves your list.\",\"checkFailed\":\"Kiln could not check what else uses it ({error}). Remove stops if something does.\",\"checking\":\"Checking what uses it.\",\"leavesListed.one\":\"Its files leave the Library. {others} lists it too and will show it as missing.\",\"leavesListed.other\":\"Its files leave the Library. {others} list it too and will show it as missing.\",\"leaves\":\"Its files leave the Library.\",\"notSaved\":\"Your mod list could not be saved; nothing was removed.\",\"notRemovable\":\"in the game folder, Kiln did not place it: remove it there\",\"settingsToo\":\"Remove its settings too\",\"settingsTooHint\":\"Its settings in this game and your profiles go too. Kiln keeps a copy in backups.\",\"settingsTooMany\":\"Remove their settings too\",\"settingsTooManyHint\":\"Their settings in this game and your profiles go too. Kiln keeps a copy in backups.\",\"settingsLeft\":\"Some settings stayed\"},\"rollback\":{\"settingsBack.one\":\"Its settings from before the update come back with it ({count} file).\",\"settingsBack.other\":\"Its settings from before the update come back with it ({count} files).\",\"kept\":\"{version} is kept: roll back again to return to it.\",\"backOn\":\"{name} is back on {version}\",\"failed\":\"Could not roll back {name}\",\"onAgain\":\"{name} is on {version} again\",\"changedSince\":\"{name} was changed since the roll back.\"},\"ownFiles\":{\"title\":{\"one\":\"A file of the launcher is missing\",\"other\":\"Files of the launcher are missing\"},\"text\":{\"one\":\"{files} is gone from the launcher's folder. An antivirus may have quarantined it. Restore it from the quarantine and add an exclusion, or install the launcher again.\",\"other\":\"{files} are gone from the launcher's folder. An antivirus may have quarantined them. Restore them from the quarantine and add an exclusion, or install the launcher again.\"}},\"runtimeBlocked\":{\"file\":\"Windows did not let Kiln write {file}.\",\"why\":\"An antivirus or another program may be blocking it.\",\"fix\":\"Add an exclusion for the game folder in your antivirus, then try again.\",\"raw\":\"Details: {error}\"},\"runtimeChange\":{\"alreadyRunning\":\"A runtime change is already running\",\"installOf\":\"Install of {version}\",\"rollbackTo\":\"Rollback to {version}\",\"updateTo\":\"Update to {version}\"},\"selection\":{\"dropped\":\"{count} not shown any more left the selection\"},\"sfSelfHosted\":{\"text\":\"ShroudForge's own loader is installed ({file}). If it loads, Kiln's adapter steps aside and ShroudForge reads its own mods folder. Profile switches still update copies Kiln manages. Folders you installed yourself keep their own switches. Remove that loader or let Kiln manage ShroudForge to use Kiln's adapter.\"},\"foreignClash\":{\"needs\":\"{a} changes game code that {b} looks for when it starts ({place}). This may stop part of {b} from working: {feature}.\",\"needsNoFeature\":\"{a} changes game code that {b} looks for when it starts ({place}). This may stop part of {b} from working.\",\"bytes\":\"{a} and {b} both change the same bytes of {place}: their changes may overwrite each other, though mods that chain their hooks can still work together.\",\"function\":\"{a} and {b} both change {place}. Their changes may affect each other, though they can still work together.\",\"placeArea\":\"the game's {area} code ({symbol})\",\"placeSymbol\":\"the game function {symbol}\",\"placeNone\":\"the same game code\",\"area\":{\"ui\":\"menu and on-screen text\",\"chatui\":\"chat window\",\"chat\":\"chat\",\"items\":\"item and inventory\",\"rules\":\"game rules\",\"combat\":\"combat\",\"build\":\"building\",\"players\":\"player\",\"stations\":\"crafting station\",\"gameplay\":\"gameplay\",\"net\":\"network\",\"repl\":\"network sync\",\"creatures\":\"creature\",\"gems\":\"gem\",\"speed\":\"game speed\",\"quests\":\"quest\",\"world\":\"world\",\"content\":\"game content\",\"tools\":\"tool\",\"skills\":\"skill\",\"time\":\"time of day\",\"dyes\":\"dye\",\"saves\":\"saving\",\"taming\":\"taming\",\"audio\":\"sound\",\"vfx\":\"visual effects\",\"camera\":\"camera\",\"weather\":\"weather\",\"pins\":\"map\",\"markers\":\"map marker\",\"characters\":\"character\",\"abilities\":\"ability\",\"respec\":\"respec\"}},\"shroudlinkNotice\":{\"notice\":\"Shroudlink's MODS tab comes from its client addon, which this profile does not load. Your Shroudlink mods still run; switch the addon on to get the tab.\",\"noticeDownload\":\"Shroudlink's MODS tab comes from its client addon, which this profile does not load. Your Shroudlink mods still run; switch the addon on to get the tab. Get the client addon from the Shroudlink download and add it to the Library.\"},\"alreadyRunning\":{\"title\":\"Kiln Launcher is already running\",\"titleVersion\":\"Kiln Launcher {version} is already running\",\"text\":\"Another Kiln Launcher is using your settings, profiles and mods, so this one waits. Its window may be hidden or minimised.\",\"older\":\"It is an older launcher, so it cannot be brought forward from here.\",\"unknown\":\"Kiln cannot tell which program it is. Close the other Kiln Launcher (or Kiln tool) yourself, then choose Try again.\",\"show\":\"Show it\",\"close\":\"Close it and continue\",\"tryAgain\":\"Try again\",\"quit\":\"Quit\",\"back\":\"Back\",\"closing\":\"Asking the other launcher to close…\",\"ending\":\"Ending the other launcher…\",\"noAnswer\":\"The other launcher does not answer. It may be an older version, or stuck.\",\"endText\":\"Kiln can end it the way your system ends a program. Anything it was doing stops; your saved settings, profiles and mods stay as they are.\",\"endIt\":\"End it and continue\",\"cannotEnd\":\"Close it yourself (look for it in your taskbar or tray), then choose Try again.\",\"stillRunning\":\"The other launcher is still open. It may be asking you something in its window: answer it there, then choose Try again.\",\"notShown\":\"The other launcher did not come forward. Look for it in your taskbar, or close it here.\",\"errGone\":\"The other launcher closed or changed in the meantime. Kiln looks again.\",\"errNotWaiting\":\"This launcher no longer waits for another one.\",\"errUnreachable\":\"Kiln could not reach the other launcher. Close it yourself, then choose Try again.\",\"errEndFailed\":\"Kiln could not end the other launcher. Close it yourself, then choose Try again.\",\"errStillHeld\":\"The other launcher still uses your settings, profiles and mods. Close it, then choose Try again.\",\"errFailed\":\"This launcher could not go on. The details are in the launcher's log.\"},\"snapshotGate\":{\"title\":\"The copy from before the beta could not be completed\",\"goOn\":\"Go on without a way back\",\"held\":\"Settings and profiles are held until you decide. Going on records that this beta has no complete copy to restore.\"},\"startPanel\":{\"barAria\":\"Starting the game\",\"stepsAria\":\"Steps of the start\",\"cookingMods\":\"Cooking mods\"},\"stoppedStart\":{\"rosterNames\":\"These mods add more NPCs to the Survivors roster than the game can hold: {names}\",\"roster\":\"These mods add more NPCs to the Survivors roster than the game can hold.\",\"contentNames\":\"Kiln could not build the NPCs and quests of these mods, so no world was loaded: {names}\",\"content\":\"Kiln could not build the NPCs and quests of the mods, so no world was loaded.\",\"reasonNames\":\"{reason} ({names})\",\"review\":\"Review these mods\"},\"closeGuard\":{\"title\":\"Close Kiln?\",\"busy\":\"The save editor is writing a save right now. Wait until it is done before you close Kiln.\",\"studio\":\"Pack Studio has unsaved changes. Closing Kiln now throws them away.\",\"editor\":\"An editor has unsaved changes. Closing Kiln now throws them away.\",\"saveEditor\":\"Your changes to the character in the save editor are not saved. Closing Kiln now throws them away.\",\"saveEditorNamed\":\"Your changes to {name} in the save editor are not saved. Closing Kiln now throws them away.\",\"close\":\"Close anyway\",\"stay\":\"Keep Kiln open\"},\"leaveGuard\":{\"title\":\"Leave without saving?\",\"text\":\"Not saved yet: {what}.\",\"cannotSave\":\"It cannot be saved right now. Stay to keep the changes, or discard them.\",\"stay\":\"Stay\",\"discard\":\"Discard changes\",\"save\":\"Save and leave\"},\"updateNotice\":{\"updated\":\"Updated\",\"restart\":\"Restart\",\"trayAria\":\"Launcher update: {word}\",\"updating\":\"Updating…\",\"upToDate\":\"Up to date\",\"updateFailed\":\"Update failed\",\"skipFailed\":\"Skip failed\",\"offerTitle\":\"Kiln {build}\",\"skip\":\"Skip\",\"download\":\"Download\",\"readyTitle\":\"Ready to restart\",\"waitingFor\":\"Waiting for {task}\",\"updatedTo\":\"Updated to {build}\",\"switchBack\":\"This game has Kiln {from} from the test build; this installs Kiln {to}.\",\"closeGame\":\"Close the game first\",\"updateGame\":\"Update game\",\"restartingIn\":\"Restarting by itself in {seconds} s\",\"holdGame\":\"The game is running, so the launcher does not restart by itself. Restart when you like: the new Kiln goes into the game once it closes.\",\"holdLaunch\":\"The game is starting, so the launcher waits.\",\"holdWriting\":\"The save editor is writing a save, so the launcher waits.\",\"holdStudio\":\"Pack Studio has unsaved changes, so the launcher waits. Save them, then restart.\",\"holdEditor\":\"An editor has unsaved changes, so the launcher waits. Save them, then restart.\",\"lookingAtGame\":\"Looking at the game's Kiln…\",\"applying\":\"Putting Kiln {version} into the game…\",\"afterGame\":\"The game is running: Kiln {version} goes into the game when it closes.\",\"afterSteam\":\"Steam is updating the game: Kiln {version} goes in when it is done.\",\"appliedLead\":\"It came with the launcher update to {build}.\"},\"useMods\":{\"notLoadedNow\":\"{name} is not the loaded profile now\",\"stillSaving\":\"the profile is still being saved\",\"saveFailed\":\"the save before it failed\",\"changedElsewhere\":\"{name} changed elsewhere since\",\"undoneAlready\":\"it was undone already\"},\"parts\":{\"unavailable\":\"component {name} is unavailable for the {side} side\"},\"tray\":{\"menu\":{\"open\":\"Open Kiln Launcher\",\"play\":\"Play\",\"check\":\"Check for updates\",\"quit\":\"Quit\"},\"notify\":{\"updateTitle\":\"Kiln update available\",\"updateBody\":\"Kiln {build} is ready to install.\",\"readyTitle\":\"Kiln update ready\",\"readyBody\":\"Kiln {build} is downloaded. Restart the launcher to finish.\",\"modsTitle\":{\"one\":\"New version for {count} mod\",\"other\":\"New versions for {count} mods\"},\"more\":{\"one\":\"{count} more\",\"other\":\"{count} more\"},\"buildTitle\":\"Enshrouded was updated\",\"buildBody\":\"Kiln has not verified this game version yet. Open Kiln Launcher before you play.\"}}}"),
 	format: {
 		ago: {
 			justNow: "just now",
@@ -2096,27 +2096,27 @@ var qe = {
 		modItems: "{count} stacks of mod items stay in storage: they need their mod."
 	}
 };
-function Je(e) {
+function Ye(e) {
 	let t = (e ?? "").trim().replace(/_/g, "-").toLowerCase();
 	return t.length === 0 ? "en" : t;
 }
-function Ye(e) {
-	let t = Je(e), n = [], r = (e) => {
+function Xe(e) {
+	let t = Ye(e), n = [], r = (e) => {
 		n.includes(e) || n.push(e);
 	};
 	r(t), (/^zh-hans(-|$)/.test(t) || t === "zh-sg") && r("zh-cn"), (/^zh-hant(-|$)/.test(t) || t === "zh-hk" || t === "zh-mo") && r("zh-tw");
 	let i = t.split("-")[0];
 	return t === "es-mx" && r("es-419"), r(i), i === "nb" ? r("no") : i === "no" && r("nb"), r("en"), n;
 }
-function Xe(e, t = "", n = {}, r = []) {
+function Ze(e, t = "", n = {}, r = []) {
 	if (typeof e != "object" || !e || Array.isArray(e)) return n;
 	for (let [i, a] of Object.entries(e)) {
 		let e = t ? `${t}.${i}` : i;
-		typeof a == "string" ? n[e] = a : typeof a == "object" && a && !Array.isArray(a) ? Xe(a, e, n, r) : r.push(e);
+		typeof a == "string" ? n[e] = a : typeof a == "object" && a && !Array.isArray(a) ? Ze(a, e, n, r) : r.push(e);
 	}
 	return n;
 }
-function Ze(e, t) {
+function Qe(e, t) {
 	let n = "";
 	for (let r = 0; r < e.length; r++) {
 		let i = e[r];
@@ -2134,47 +2134,47 @@ function Ze(e, t) {
 	}
 	return n;
 }
-function Qe(e) {
+function $e(e) {
 	if (e.length !== 1) return !1;
 	let t = e[0];
 	return typeof t == "object" && !!t && Object.getPrototypeOf(t) === Object.prototype;
 }
-function $e(e, t) {
+function et(e, t) {
 	if (/^\d+$/.test(e)) {
 		let n = Number(e);
-		return Qe(t) || n >= t.length ? void 0 : { v: t[n] };
+		return $e(t) || n >= t.length ? void 0 : { v: t[n] };
 	}
-	if (Qe(t) && Object.prototype.hasOwnProperty.call(t[0], e)) return { v: t[0][e] };
+	if ($e(t) && Object.prototype.hasOwnProperty.call(t[0], e)) return { v: t[0][e] };
 }
-var et = /* @__PURE__ */ new Map();
-function tt(e, t) {
-	let n = `${e}|${JSON.stringify(t)}`, r = et.get(n);
+var tt = /* @__PURE__ */ new Map();
+function nt(e, t) {
+	let n = `${e}|${JSON.stringify(t)}`, r = tt.get(n);
 	if (!r) {
 		try {
 			r = new Intl.NumberFormat(e, t);
 		} catch {
 			r = new Intl.NumberFormat("en", t);
 		}
-		et.set(n, r);
+		tt.set(n, r);
 	}
 	return r;
 }
-function nt(e, t, n) {
+function rt(e, t, n) {
 	let r = /^([NnFfDdPp])(\d{0,2})$/.exec(t.trim());
 	if (!r || !Number.isFinite(e)) return null;
 	let i = r[2] === "" ? null : Number(r[2]);
 	switch (r[1].toUpperCase()) {
-		case "N": return tt(n, {
+		case "N": return nt(n, {
 			minimumFractionDigits: i ?? 2,
 			maximumFractionDigits: i ?? 2
 		}).format(e);
-		case "F": return tt(n, {
+		case "F": return nt(n, {
 			minimumFractionDigits: i ?? 2,
 			maximumFractionDigits: i ?? 2,
 			useGrouping: !1
 		}).format(e);
 		case "D": return Number.isInteger(e) ? (e < 0 ? "-" : "") + String(Math.abs(e)).padStart(i ?? 1, "0") : null;
-		case "P": return tt(n, {
+		case "P": return nt(n, {
 			style: "percent",
 			minimumFractionDigits: i ?? 2,
 			maximumFractionDigits: i ?? 2
@@ -2182,143 +2182,143 @@ function nt(e, t, n) {
 	}
 	return null;
 }
-function rt(e, t, n) {
-	return e == null ? "" : t !== null && typeof e == "number" ? nt(e, t, n) ?? String(e) : String(e);
+function it(e, t, n) {
+	return e == null ? "" : t !== null && typeof e == "number" ? rt(e, t, n) ?? String(e) : String(e);
 }
-function it(e, t, n = "en") {
-	return e.indexOf("{") < 0 && e.indexOf("}") < 0 ? e : Ze(e, (e) => {
+function at(e, t, n = "en") {
+	return e.indexOf("{") < 0 && e.indexOf("}") < 0 ? e : Qe(e, (e) => {
 		let r = e.indexOf(":"), i = (r >= 0 ? e.slice(0, r) : e).trim(), a = r >= 0 ? e.slice(r + 1) : null;
 		if (!i) return;
-		let o = $e(i, t);
-		return o ? rt(o.v, a, n) : void 0;
+		let o = et(i, t);
+		return o ? it(o.v, a, n) : void 0;
 	});
 }
-function at(e) {
-	if (Qe(e)) {
+function ot(e) {
+	if ($e(e)) {
 		let t = e[0].count;
 		return typeof t == "number" ? t : null;
 	}
 	return typeof e[0] == "number" ? e[0] : null;
 }
-var ot = /* @__PURE__ */ new Map();
-function st(e, t) {
-	let n = ot.get(t);
+var st = /* @__PURE__ */ new Map();
+function ct(e, t) {
+	let n = st.get(t);
 	if (!n) {
 		try {
 			n = new Intl.PluralRules(t);
 		} catch {
 			n = new Intl.PluralRules("en");
 		}
-		ot.set(t, n);
+		st.set(t, n);
 	}
 	return n.select(e);
 }
-function ct(e, t, n, r) {
+function lt(e, t, n, r) {
 	if (!e) return;
 	let i = e[t];
-	return i === void 0 ? n === null ? e[`${t}.other`] : e[`${t}.${st(n, r)}`] ?? e[`${t}.other`] : i;
+	return i === void 0 ? n === null ? e[`${t}.other`] : e[`${t}.${ct(n, r)}`] ?? e[`${t}.other`] : i;
 }
 // src/i18n/index.ts
-var lt = /* @__PURE__ */ new Map([["en", {
+var ut = /* @__PURE__ */ new Map([["en", {
 	tag: "en",
-	table: Xe(qe)
-}]]), ut = /* @__PURE__ */ new Map(), dt = new Map(lt), ft = "system", pt = "en", mt = ["en"], ht = 0, gt = /* @__PURE__ */ new Set(), _t = /* @__PURE__ */ new Set(), vt = (() => {
+	table: Ze(Je)
+}]]), dt = /* @__PURE__ */ new Map(), ft = new Map(ut), pt = "system", mt = "en", ht = ["en"], gt = 0, _t = /* @__PURE__ */ new Set(), vt = /* @__PURE__ */ new Set(), yt = (() => {
 	try {
 		return !1;
 	} catch {
 		return !1;
 	}
 })();
-function yt() {
-	dt.clear();
-	for (let [e, t] of lt) dt.set(e, t);
-	for (let [e, t] of ut) e !== "en" && dt.set(e, t);
-	_t.clear(), Et(!0);
+function bt() {
+	ft.clear();
+	for (let [e, t] of ut) ft.set(e, t);
+	for (let [e, t] of dt) e !== "en" && ft.set(e, t);
+	vt.clear(), Dt(!0);
 }
-function bt(e, t) {
-	Je(e) !== "en" && (lt.set(Je(e), {
+function xt(e, t) {
+	Ye(e) !== "en" && (ut.set(Ye(e), {
 		tag: e,
-		table: Xe(t)
-	}), yt());
+		table: Ze(t)
+	}), bt());
 }
-function xt() {
-	return [...dt.values()].sort((e, t) => e.tag === "en" ? -1 : t.tag === "en" ? 1 : e.tag.localeCompare(t.tag)).map((e) => ({
+function St() {
+	return [...ft.values()].sort((e, t) => e.tag === "en" ? -1 : t.tag === "en" ? 1 : e.tag.localeCompare(t.tag)).map((e) => ({
 		tag: e.tag,
-		name: Ct(e.tag)
+		name: wt(e.tag)
 	}));
 }
-var St = {
+var Ct = {
 	"zh-cn": "简体中文",
 	"zh-tw": "繁體中文",
 	"zh-hans": "简体中文",
 	"zh-hant": "繁體中文"
 };
-function Ct(e) {
-	let t = dt.get(Je(e))?.table["language.name"];
+function wt(e) {
+	let t = ft.get(Ye(e))?.table["language.name"];
 	if (t) return t;
-	if (St[Je(e)]) return St[Je(e)];
+	if (Ct[Ye(e)]) return Ct[Ye(e)];
 	try {
 		return new Intl.DisplayNames([e], { type: "language" }).of(e) ?? e;
 	} catch {
 		return e;
 	}
 }
-function wt() {
+function Tt() {
 	let e = typeof navigator > "u" ? void 0 : navigator;
 	return [...e?.languages?.length ? e.languages : e?.language ? [e.language] : []];
 }
-function Tt(e, t = wt()) {
-	if (e !== "system") return Je(e);
-	for (let e of t) if (Ye(e).find((e) => e !== "en" && dt.has(e))) return Je(e);
+function Et(e, t = Tt()) {
+	if (e !== "system") return Ye(e);
+	for (let e of t) if (Xe(e).find((e) => e !== "en" && ft.has(e))) return Ye(e);
 	return "en";
 }
-function Et(e = !1) {
-	let t = Tt(ft), n = Ye(t).filter((e) => dt.has(e));
-	if (e || t !== pt || n.join() !== mt.join()) {
-		pt = t, mt = n, ht++, typeof document < "u" && (document.documentElement.lang = dt.get(mt[0])?.tag ?? t);
-		for (let e of gt) e();
+function Dt(e = !1) {
+	let t = Et(pt), n = Xe(t).filter((e) => ft.has(e));
+	if (e || t !== mt || n.join() !== ht.join()) {
+		mt = t, ht = n, gt++, typeof document < "u" && (document.documentElement.lang = ft.get(ht[0])?.tag ?? t);
+		for (let e of _t) e();
 	}
 }
-function Dt(e) {
-	ft = !e || e === "system" ? "system" : e, Et();
+function Ot(e) {
+	pt = !e || e === "system" ? "system" : e, Dt();
 }
-var Ot = () => mt[0] ?? "en", kt = () => dt.get(Ot())?.tag ?? "en", At = () => Ot() === "en" ? void 0 : kt();
-function jt(e, t) {
-	vt && !_t.has(`${t}|${e}`) && (_t.add(`${t}|${e}`), t === "en" ? console.error(`[i18n] no text for "${e}" in en.json`) : console.warn(`[i18n] "${e}" is not in ${t}: shown in English`));
+var kt = () => ht[0] ?? "en", At = () => ft.get(kt())?.tag ?? "en", jt = () => kt() === "en" ? void 0 : At();
+function Mt(e, t) {
+	yt && !vt.has(`${t}|${e}`) && (vt.add(`${t}|${e}`), t === "en" ? console.error(`[i18n] no text for "${e}" in en.json`) : console.warn(`[i18n] "${e}" is not in ${t}: shown in English`));
 }
 function N(e, ...t) {
-	let n = at(t);
-	for (let r of mt) {
-		let i = dt.get(r), a = ct(i.table, e, n, i.tag);
-		if (a !== void 0) return r === "en" && mt[0] !== "en" && jt(e, dt.get(mt[0]).tag), it(a, t, kt());
+	let n = ot(t);
+	for (let r of ht) {
+		let i = ft.get(r), a = lt(i.table, e, n, i.tag);
+		if (a !== void 0) return r === "en" && ht[0] !== "en" && Mt(e, ft.get(ht[0]).tag), at(a, t, At());
 	}
-	return jt(e, "en"), e;
+	return Mt(e, "en"), e;
 }
-function Mt(e, ...t) {
+function Nt(e, ...t) {
 	let n = [], r = (e) => h(e) ? (n.push(e), `\u0000${n.length - 1}\u0000`) : e, i = N(e, ...t.length === 1 && t[0] !== null && typeof t[0] == "object" && Object.getPrototypeOf(t[0]) === Object.prototype ? [Object.fromEntries(Object.entries(t[0]).map(([e, t]) => [e, r(t)]))] : t.map(r));
 	if (n.length === 0) return i;
 	let a = i.split(/\u0000(\d+)\u0000/);
 	return p(u, null, ...a.map((e, t) => t % 2 == 1 ? p(u, { key: t }, n[Number(e)]) : e));
 }
-function Nt(e) {
-	return gt.add(e), () => {
-		gt.delete(e);
+function Pt(e) {
+	return _t.add(e), () => {
+		_t.delete(e);
 	};
 }
-var Pt = () => ht;
-function Ft() {
-	return w(Nt, Pt, Pt), Ot();
+var Ft = () => gt;
+function It() {
+	return T(Pt, Ft, Ft), kt();
 }
 function P() {
-	let e = w(Nt, Pt, Pt);
+	let e = T(Pt, Ft, Ft);
 	return x(() => (e, ...t) => N(e, ...t), [e]);
 }
 // src/api/shared.ts
-function It(e) {
+function Lt(e) {
 	return typeof e == "object" && !!e && "code" in e && "message" in e;
 }
-function Lt(e) {
-	return It(e) ? e : typeof e == "object" && e && !(e instanceof Error) && typeof e.message == "string" ? {
+function Rt(e) {
+	return Lt(e) ? e : typeof e == "object" && e && !(e instanceof Error) && typeof e.message == "string" ? {
 		code: "internal",
 		message: e.message
 	} : {
@@ -2327,35 +2327,35 @@ function Lt(e) {
 	};
 }
 // src/api/admin.ts
-var Rt = "kap/1", zt = () => void 0, Bt = () => void 0, Vt = null, Ht = {
-	useArtStatus: zt,
-	useMapNoArt: Bt
+var zt = "kap/1", Bt = () => void 0, Vt = () => void 0, Ht = null, Ut = {
+	useArtStatus: Bt,
+	useMapNoArt: Vt
 };
-function Ut(e) {
-	if (e.transport !== Vt) {
-		for (let e of en.values()) e.retry && clearTimeout(e.retry), e.release && clearTimeout(e.release);
-		en.clear(), Jt.setState({ conns: {} });
-		let t = on;
-		on = null, t?.then((e) => e()).catch(() => void 0), Vt = e.transport;
+function Wt(e) {
+	if (e.transport !== Ht) {
+		for (let e of tn.values()) e.retry && clearTimeout(e.retry), e.release && clearTimeout(e.release);
+		tn.clear(), Yt.setState({ conns: {} });
+		let t = sn;
+		sn = null, t?.then((e) => e()).catch(() => void 0), Ht = e.transport;
 	}
-	Ht = {
+	Ut = {
 		...e.host,
-		useArtStatus: e.host?.useArtStatus ?? zt,
-		useMapNoArt: e.host?.useMapNoArt ?? Bt
+		useArtStatus: e.host?.useArtStatus ?? Bt,
+		useMapNoArt: e.host?.useMapNoArt ?? Vt
 	};
 }
-function Wt() {
-	if (!Vt) throw {
+function Gt() {
+	if (!Ht) throw {
 		code: "admin_unavailable",
 		message: N("api.admin.noTransport")
 	};
-	return Vt;
+	return Ht;
 }
-var Gt = () => Vt, Kt = () => Ht, qt = (e) => ({
+var Kt = () => Ht, qt = () => Ut, Jt = (e) => ({
 	serverId: e,
 	status: "idle",
 	session: null,
-	want: nn(e),
+	want: rn(e),
 	error: null,
 	state: null,
 	stateSeq: 0,
@@ -2364,29 +2364,29 @@ var Gt = () => Vt, Kt = () => Ht, qt = (e) => ({
 	attempt: 0,
 	retryAt: null,
 	gaps: 0
-}), Jt = T(() => ({ conns: {} })), Yt = (e) => Jt.getState().conns[e] ?? qt(e), Xt = (e, t) => Jt.setState((n) => ({ conns: {
+}), Yt = E(() => ({ conns: {} })), Xt = (e) => Yt.getState().conns[e] ?? Jt(e), Zt = (e, t) => Yt.setState((n) => ({ conns: {
 	...n.conns,
 	[e]: {
-		...n.conns[e] ?? qt(e),
+		...n.conns[e] ?? Jt(e),
 		...t
 	}
-} })), Zt = [
+} })), Qt = [
 	1,
 	2,
 	4,
 	8,
 	15,
 	30
-], Qt = 3e4, $t = 6e3, en = /* @__PURE__ */ new Map(), tn = (e) => {
-	let t = en.get(e);
-	return t || en.set(e, t = {
+], $t = 3e4, en = 6e3, tn = /* @__PURE__ */ new Map(), nn = (e) => {
+	let t = tn.get(e);
+	return t || tn.set(e, t = {
 		refs: 0,
 		gen: 0,
 		retry: null,
 		release: null
 	}), t;
 };
-function nn(e) {
+function rn(e) {
 	try {
 		let t = localStorage.getItem(`kiln.admin.transport.${e}`);
 		return t === "tcp" || t === "file" || t === "ssh" ? t : "auto";
@@ -2394,54 +2394,54 @@ function nn(e) {
 		return "auto";
 	}
 }
-var rn = [
+var an = [
 	"players",
 	"deaths",
 	"combatDeaths"
 ];
-function an(e) {
+function on(e) {
 	let t = e;
-	for (let n of rn) {
+	for (let n of an) {
 		let r = e[n];
 		r === void 0 || Array.isArray(r) || (t === e && (t = { ...e }), t[n] = r && typeof r == "object" ? Object.values(r) : []);
 	}
 	return t;
 }
-var on = null;
-function sn() {
-	return on ??= Wt().listen(({ session: e, serverId: t, event: n }) => {
-		let r = Jt.getState().conns[t];
+var sn = null;
+function cn() {
+	return sn ??= Gt().listen(({ session: e, serverId: t, event: n }) => {
+		let r = Yt.getState().conns[t];
 		if (r?.session && r.session.session === e) {
 			if (n.kind === "push") {
 				if (n.topic === "state" && n.data && typeof n.data == "object" && !Array.isArray(n.data)) {
-					let e = an(n.data), i = +(r.stateSeq > 0 && n.seq > r.stateSeq + 1);
-					Xt(t, {
+					let e = on(n.data), i = +(r.stateSeq > 0 && n.seq > r.stateSeq + 1);
+					Zt(t, {
 						state: e,
 						stateSeq: n.seq,
 						stateAt: Date.now(),
 						gaps: r.gaps + i
 					});
-					for (let n of dn) try {
+					for (let n of fn) try {
 						n(t, e);
 					} catch (e) {
 						console.error("admin state listener", e);
 					}
-				} else for (let e of fn) e(t, n.topic, n.data);
+				} else for (let e of pn) e(t, n.topic, n.data);
 			} else if (n.kind === "closed") {
-				if (hn.delete(e)) return;
-				ln(t, n.reason, n.retry);
-			} else n.kind === "error" ? Xt(t, { error: {
+				if (gn.delete(e)) return;
+				un(t, n.reason, n.retry);
+			} else n.kind === "error" ? Zt(t, { error: {
 				code: "internal",
 				message: n.message
-			} }) : n.kind === "ready" && un(t, n);
+			} }) : n.kind === "ready" && dn(t, n);
 		}
-	}), on;
+	}), sn;
 }
-var cn = 1e4;
-function ln(e, t, n) {
-	let r = tn(e);
-	if (Yt(e).session) {
-		if (r.retry && clearTimeout(r.retry), r.retry = null, n === !1) r.gen++, Xt(e, {
+var ln = 1e4;
+function un(e, t, n) {
+	let r = nn(e);
+	if (Xt(e).session) {
+		if (r.retry && clearTimeout(r.retry), r.retry = null, n === !1) r.gen++, Zt(e, {
 			status: "error",
 			session: null,
 			retryAt: null,
@@ -2450,7 +2450,7 @@ function ln(e, t, n) {
 				message: N("api.admin.sessionClosed", { reason: t })
 			}
 		});
-		else if (Xt(e, {
+		else if (Zt(e, {
 			status: "reconnecting",
 			error: {
 				code: "admin_unavailable",
@@ -2459,17 +2459,17 @@ function ln(e, t, n) {
 		}), n === void 0) {
 			let n = r.gen;
 			r.retry = setTimeout(() => {
-				r.retry = null, n === r.gen && Yt(e).status === "reconnecting" && vn(e, {
+				r.retry = null, n === r.gen && Xt(e).status === "reconnecting" && yn(e, {
 					code: "admin_unavailable",
 					message: N("api.admin.sessionClosed", { reason: t })
 				});
-			}, cn);
+			}, ln);
 		}
 	}
 }
-function un(e, t) {
-	let n = tn(e), r = Yt(e);
-	r.session && (n.retry && clearTimeout(n.retry), n.retry = null, Xt(e, {
+function dn(e, t) {
+	let n = nn(e), r = Xt(e);
+	r.session && (n.retry && clearTimeout(n.retry), n.retry = null, Zt(e, {
 		status: "ready",
 		session: {
 			...r.session,
@@ -2484,38 +2484,38 @@ function un(e, t) {
 		stateSeq: 0
 	}));
 }
-var dn = /* @__PURE__ */ new Set(), fn = /* @__PURE__ */ new Set();
-function pn(e) {
-	return dn.add(e), () => dn.delete(e);
-}
+var fn = /* @__PURE__ */ new Set(), pn = /* @__PURE__ */ new Set();
 function mn(e) {
 	return fn.add(e), () => fn.delete(e);
 }
-var hn = /* @__PURE__ */ new Set();
-function gn(e) {
-	hn.add(e), setTimeout(() => hn.delete(e), 6e4);
+function hn(e) {
+	return pn.add(e), () => pn.delete(e);
+}
+var gn = /* @__PURE__ */ new Set();
+function _n(e) {
+	gn.add(e), setTimeout(() => gn.delete(e), 6e4);
 	try {
-		return Wt().disconnect(e).catch(() => void 0);
+		return Gt().disconnect(e).catch(() => void 0);
 	} catch {
 		return Promise.resolve();
 	}
 }
-async function _n(e) {
-	let t = tn(e);
+async function vn(e) {
+	let t = nn(e);
 	t.retry && clearTimeout(t.retry), t.retry = null;
-	let n = ++t.gen, r = Yt(e);
-	Xt(e, {
+	let n = ++t.gen, r = Xt(e);
+	Zt(e, {
 		status: r.status === "ready" || r.attempt > 0 || r.session ? "reconnecting" : "connecting",
 		retryAt: null
-	}), r.session && await gn(r.session.session);
+	}), r.session && await _n(r.session.session);
 	try {
-		await sn();
-		let r = await Wt().connect(e, Yt(e).want);
+		await cn();
+		let r = await Gt().connect(e, Xt(e).want);
 		if (n !== t.gen) {
-			gn(r.session);
+			_n(r.session);
 			return;
 		}
-		Xt(e, {
+		Zt(e, {
 			status: "ready",
 			session: r,
 			error: null,
@@ -2523,106 +2523,106 @@ async function _n(e) {
 			connectedAt: Date.now(),
 			stateSeq: 0,
 			gaps: 0
-		}), r.topics.includes("state") && await Wt().subscribe(r.session, "state").catch((t) => Xt(e, { error: Lt(t) }));
+		}), r.topics.includes("state") && await Gt().subscribe(r.session, "state").catch((t) => Zt(e, { error: Rt(t) }));
 	} catch (r) {
 		if (n !== t.gen) return;
-		vn(e, Lt(r));
+		yn(e, Rt(r));
 	}
 }
-function vn(e, t) {
-	let n = tn(e), r = Yt(e), i = r.attempt + 1, a = Zt[Math.min(Zt.length - 1, i - 1)] * 1e3;
-	n.gen++, r.session && gn(r.session.session);
+function yn(e, t) {
+	let n = nn(e), r = Xt(e), i = r.attempt + 1, a = Qt[Math.min(Qt.length - 1, i - 1)] * 1e3;
+	n.gen++, r.session && _n(r.session.session);
 	let o = n.refs > 0 && t.code !== "auth_failed";
-	Xt(e, {
+	Zt(e, {
 		status: "error",
 		session: null,
 		error: t,
 		attempt: i,
 		retryAt: o ? Date.now() + a : null
-	}), n.retry && clearTimeout(n.retry), n.retry = o ? setTimeout(() => _n(e), a) : null;
-}
-function yn(e) {
-	let t = tn(e);
-	t.refs++, t.release && clearTimeout(t.release), t.release = null;
-	let n = Yt(e);
-	(n.status === "idle" || n.status === "error" && !t.retry && n.error?.code !== "auth_failed") && _n(e);
+	}), n.retry && clearTimeout(n.retry), n.retry = o ? setTimeout(() => vn(e), a) : null;
 }
 function bn(e) {
-	let t = tn(e);
+	let t = nn(e);
+	t.refs++, t.release && clearTimeout(t.release), t.release = null;
+	let n = Xt(e);
+	(n.status === "idle" || n.status === "error" && !t.retry && n.error?.code !== "auth_failed") && vn(e);
+}
+function xn(e) {
+	let t = nn(e);
 	t.refs = Math.max(0, t.refs - 1), t.refs > 0 || (t.release && clearTimeout(t.release), t.release = setTimeout(() => {
 		if (t.refs > 0) return;
 		t.gen++, t.retry && clearTimeout(t.retry), t.retry = null;
-		let n = Yt(e);
-		n.session && gn(n.session.session), Xt(e, {
-			...qt(e),
+		let n = Xt(e);
+		n.session && _n(n.session.session), Zt(e, {
+			...Jt(e),
 			want: n.want
 		});
-	}, Qt));
+	}, $t));
 }
-function xn(e, t) {
+function Sn(e, t) {
 	if (t) {
-		Xt(e, { want: t });
+		Zt(e, { want: t });
 		try {
 			localStorage.setItem(`kiln.admin.transport.${e}`, t);
 		} catch {}
 	}
-	Xt(e, { attempt: 0 }), _n(e);
+	Zt(e, { attempt: 0 }), vn(e);
 }
-var Sn = (e, t) => new Promise((n, r) => {
-	let i = Yt(e);
+var Cn = (e, t) => new Promise((n, r) => {
+	let i = Xt(e);
 	if (i.status === "ready") return n(i);
 	let a = setTimeout(() => {
-		o(), r(Yt(e).error ?? {
+		o(), r(Xt(e).error ?? {
 			code: "admin_unavailable",
 			message: N("api.admin.notConnected")
 		});
-	}, t), o = Jt.subscribe((t) => {
+	}, t), o = Yt.subscribe((t) => {
 		let r = t.conns[e];
 		r?.status === "ready" && (clearTimeout(a), o(), n(r));
 	});
-}), Cn = (e) => ({
+}), wn = (e) => ({
 	code: "unsupported",
 	message: N("api.admin.needsNewer", { op: e })
 });
-async function wn(e, t, n = {}) {
-	let r = (Yt(e).status === "ready" ? Yt(e) : await Sn(e, 8e3)).session;
-	if (!r.ops.includes(t)) throw Cn(t);
+async function Tn(e, t, n = {}) {
+	let r = (Xt(e).status === "ready" ? Xt(e) : await Cn(e, 8e3)).session;
+	if (!r.ops.includes(t)) throw wn(t);
 	try {
-		return await Wt().call(r.session, t, n);
+		return await Gt().call(r.session, t, n);
 	} catch (t) {
-		let n = Lt(t);
-		throw Yt(e).session?.session === r.session && (n.code === "not_found" ? vn(e, n) : n.code === "admin_unavailable" && Yt(e).status === "ready" && Xt(e, {
+		let n = Rt(t);
+		throw Xt(e).session?.session === r.session && (n.code === "not_found" ? yn(e, n) : n.code === "admin_unavailable" && Xt(e).status === "ready" && Zt(e, {
 			status: "reconnecting",
 			error: n
 		})), n;
 	}
 }
-var Tn = f(null);
-function En({ serverId: e, children: t }) {
-	return v(() => (yn(e), () => bn(e)), [e]), p(Tn.Provider, { value: e }, t);
+var En = f(null);
+function Dn({ serverId: e, children: t }) {
+	return v(() => (bn(e), () => xn(e)), [e]), p(En.Provider, { value: e }, t);
 }
-function Dn(e) {
-	let t = _(Tn), n = e ?? t;
+function On(e) {
+	let t = _(En), n = e ?? t;
 	if (!n) throw Error("admin hooks need a serverId or an <AdminProvider>");
 	return n;
 }
-var On = () => _(Tn) !== null;
-function kn(e, t) {
-	let n = _(Tn) === e;
+var kn = () => _(En) !== null;
+function An(e, t) {
+	let n = _(En) === e;
 	v(() => {
-		if (t && !n) return yn(e), () => bn(e);
+		if (t && !n) return bn(e), () => xn(e);
 	}, [
 		e,
 		t,
 		n
 	]);
 }
-function An(e) {
-	let t = Dn(e);
-	kn(t, e !== void 0);
-	let n = Jt((e) => e.conns[t]);
+function jn(e) {
+	let t = On(e);
+	An(t, e !== void 0);
+	let n = Yt((e) => e.conns[t]);
 	return x(() => {
-		let e = n ?? qt(t);
+		let e = n ?? Jt(t);
 		return {
 			...e,
 			transport: e.session?.transport ?? null,
@@ -2633,28 +2633,28 @@ function An(e) {
 	}, [n, t]);
 }
 function F(e, t) {
-	let n = t !== void 0, r = Dn(n ? e : void 0), i = n ? t : e;
-	return Jt((e) => !!e.conns[r]?.session?.ops.includes(i));
+	let n = t !== void 0, r = On(n ? e : void 0), i = n ? t : e;
+	return Yt((e) => !!e.conns[r]?.session?.ops.includes(i));
 }
-function jn(e) {
-	let t = Dn(e);
-	return kn(t, e !== void 0), x(() => (e, n) => wn(t, e, n ?? {}), [t]);
+function Mn(e) {
+	let t = On(e);
+	return An(t, e !== void 0), x(() => (e, n) => Tn(t, e, n ?? {}), [t]);
 }
 function I(e, t = {}) {
-	let { invalidates: n, serverId: r, onSuccess: i, ...a } = t, o = Dn(r), c = l();
+	let { invalidates: n, serverId: r, onSuccess: i, ...a } = t, o = On(r), c = l();
 	return s({
 		mutationKey: [
 			"admin",
 			o,
 			e
 		],
-		mutationFn: (t) => wn(o, e, t ?? {}),
-		onSuccess: (...e) => (n?.length && Mn(c, o, n), i?.(...e)),
+		mutationFn: (t) => Tn(o, e, t ?? {}),
+		onSuccess: (...e) => (n?.length && Nn(c, o, n), i?.(...e)),
 		...a
 	});
 }
 function L(e, t = {}, n = {}) {
-	let { serverId: r, enabled: i, ...a } = n, o = Dn(r), s = Jt((e) => e.conns[o]?.status === "ready" ? e.conns[o]?.session : null), l = !!s?.ops.includes(e);
+	let { serverId: r, enabled: i, ...a } = n, o = On(r), s = Yt((e) => e.conns[o]?.status === "ready" ? e.conns[o]?.session : null), l = !!s?.ops.includes(e);
 	return c({
 		queryKey: [
 			"admin",
@@ -2663,17 +2663,17 @@ function L(e, t = {}, n = {}) {
 			t,
 			s?.session ?? null
 		],
-		queryFn: () => wn(o, e, t),
+		queryFn: () => Tn(o, e, t),
 		enabled: l && (i ?? !0),
 		retry: !1,
 		...a
 	});
 }
-function Mn(e, t, n) {
+function Nn(e, t, n) {
 	let r = new Set(n);
 	return e.invalidateQueries({ predicate: (e) => e.queryKey[0] === "admin" && e.queryKey[1] === t && r.has(String(e.queryKey[2])) });
 }
-function Nn(e) {
+function Pn(e) {
 	return {
 		adminInfo: () => e("admin_info"),
 		serverRestart: (t = {}) => e("server_restart", { ...t }),
@@ -2686,60 +2686,60 @@ function Nn(e) {
 		updateRollback: (t) => e("update_rollback", { ...t })
 	};
 }
-function Pn(e) {
-	let t = jn(e);
-	return x(() => Nn(t), [t]);
+function Fn(e) {
+	let t = Mn(e);
+	return x(() => Pn(t), [t]);
 }
 // src/admin/history.ts
-var Fn = () => ({
+var In = () => ({
 	players: {},
 	deaths: [],
 	graves: [],
 	waypoints: [],
 	enemyLabels: {}
-}), In = (e) => `kiln.admin.history.v1.${e}`;
-function Ln(e) {
+}), Ln = (e) => `kiln.admin.history.v1.${e}`;
+function Rn(e) {
 	try {
-		let t = localStorage.getItem(In(e));
+		let t = localStorage.getItem(Ln(e));
 		return t ? {
-			...Fn(),
+			...In(),
 			...JSON.parse(t)
-		} : Fn();
+		} : In();
 	} catch {
-		return Fn();
+		return In();
 	}
 }
-var Rn = /* @__PURE__ */ new Map();
-function zn(e, t) {
-	clearTimeout(Rn.get(e)), Rn.set(e, setTimeout(() => {
+var zn = /* @__PURE__ */ new Map();
+function Bn(e, t) {
+	clearTimeout(zn.get(e)), zn.set(e, setTimeout(() => {
 		try {
-			localStorage.setItem(In(e), JSON.stringify(t));
+			localStorage.setItem(Ln(e), JSON.stringify(t));
 		} catch {}
 	}, 400));
 }
-var Bn = T(() => ({ by: {} }));
-function Vn(e) {
-	let t = Bn.getState().by[e];
+var Vn = E(() => ({ by: {} }));
+function Hn(e) {
+	let t = Vn.getState().by[e];
 	if (t) return t;
-	let n = Ln(e);
-	return Bn.setState((t) => ({ by: {
+	let n = Rn(e);
+	return Vn.setState((t) => ({ by: {
 		...t.by,
 		[e]: n
 	} })), n;
 }
-function Hn(e, t) {
-	let n = Vn(e), r = t(n);
-	r && r !== n && (Bn.setState((t) => ({ by: {
+function Un(e, t) {
+	let n = Hn(e), r = t(n);
+	r && r !== n && (Vn.setState((t) => ({ by: {
 		...t.by,
 		[e]: r
-	} })), zn(e, r));
+	} })), Bn(e, r));
 }
-function Un(e) {
-	return Vn(e), Bn((t) => t.by[e] ?? Fn());
+function Wn(e) {
+	return Hn(e), Vn((t) => t.by[e] ?? In());
 }
-var Wn = /* @__PURE__ */ new Map();
-function Gn(e, t) {
-	Hn(e, (n) => {
+var Gn = /* @__PURE__ */ new Map();
+function Kn(e, t) {
+	Un(e, (n) => {
 		let r = Date.now() / 1e3, i = !1, a = { ...n.players };
 		for (let e of t.players ?? []) {
 			let t = String(e.steamId ?? "");
@@ -2753,8 +2753,8 @@ function Gn(e, t) {
 			}, i = !0);
 		}
 		let o = n.deaths, s = t.combatDeaths ?? [], c = s.length ? `${s.length}|${JSON.stringify(s[s.length - 1])}` : "";
-		if (c && Wn.get(e) !== c) {
-			Wn.set(e, c);
+		if (c && Gn.get(e) !== c) {
+			Gn.set(e, c);
 			let r = new Set(n.deaths.map((e) => e.key)), a = new Map((t.players ?? []).map((e) => [e.entity, e.name])), l = [];
 			for (let e of s) {
 				let t = `${e.entity}|${e.time}`;
@@ -2792,17 +2792,17 @@ function Gn(e, t) {
 		} : null;
 	});
 }
-var Kn = !1;
-function qn() {
-	Kn || (Kn = !0, pn(Gn));
+var qn = !1;
+function Jn() {
+	qn || (qn = !0, mn(Kn));
 }
-function Jn(e, t, n) {
+function Yn(e, t, n) {
 	let r = t.trim();
 	return r.length < 1 || r.length > 40 ? N("admin.history.waypointName") : [
 		n.x,
 		n.y,
 		n.z
-	].every((e) => typeof e == "number" && Number.isFinite(e)) ? (Hn(e, (e) => ({
+	].every((e) => typeof e == "number" && Number.isFinite(e)) ? (Un(e, (e) => ({
 		...e,
 		waypoints: [...e.waypoints.filter((e) => e.name.toLowerCase() !== r.toLowerCase()), {
 			name: r,
@@ -2815,14 +2815,14 @@ function Jn(e, t, n) {
 		}]
 	})), null) : N("admin.history.waypointNoPos");
 }
-function Yn(e, t) {
-	Hn(e, (e) => ({
+function Xn(e, t) {
+	Un(e, (e) => ({
 		...e,
 		waypoints: e.waypoints.filter((e) => e.name !== t)
 	}));
 }
-function Xn(e, t, n) {
-	Hn(e, (e) => ({
+function Zn(e, t, n) {
+	Un(e, (e) => ({
 		...e,
 		enemyLabels: {
 			...e.enemyLabels,
@@ -2830,7 +2830,7 @@ function Xn(e, t, n) {
 		}
 	}));
 }
-function Zn(e, t = {}) {
+function Qn(e, t = {}) {
 	let n = new Map(Object.entries(e.players));
 	for (let [e, r] of Object.entries(t)) !n.has(e) && /^\d{17}$/.test(e) && n.set(e, {
 		steamId: e,
@@ -2841,11 +2841,11 @@ function Zn(e, t = {}) {
 	return [...n.values()].sort((e, t) => t.lastSeen - e.lastSeen || e.name.localeCompare(t.name));
 }
 // src/shell/serverNav.ts
-var Qn = [
+var $n = [
 	["configs", "configs"],
 	["mods", "mods"],
 	["console", "console"]
-], $n = ["spawners", "raids"], er = [
+], er = ["spawners", "raids"], tr = [
 	"places_list",
 	"places_set",
 	"places_remove",
@@ -2861,26 +2861,26 @@ var Qn = [
 	"raids_remove",
 	"raid_launch",
 	"raid_stop"
-], tr = ["spawners", "raids"], nr = 2 ** 31 - 1, R = {
+], nr = ["spawners", "raids"], rr = 2 ** 31 - 1, R = {
 	nameMax: 48,
 	noteMax: 256,
 	places: 128,
-	spawners: nr,
-	groups: nr,
-	groupLines: nr,
-	raids: nr,
+	spawners: rr,
+	groups: rr,
+	groupLines: rr,
+	raids: rr,
 	count: {
 		min: 1,
-		max: nr
+		max: rr
 	},
 	summonCount: {
 		min: 1,
-		max: nr
+		max: rr
 	},
 	level: { min: 1 },
 	respawnSeconds: {
 		min: 0,
-		max: nr,
+		max: rr,
 		default: 300
 	},
 	radius: {
@@ -2895,62 +2895,62 @@ var Qn = [
 	},
 	everyMinutes: {
 		min: 0,
-		max: nr
+		max: rr
 	},
 	warnSeconds: {
 		min: 0,
-		max: nr,
+		max: rr,
 		default: 30
 	},
 	raidMinutes: 15
-}, rr = (e) => e;
-function ir(e) {
+}, ir = (e) => e;
+function ar(e) {
 	return {
 		placesList: () => e("places_list"),
-		placesSet: (t) => e("places_set", rr(t)),
+		placesSet: (t) => e("places_set", ir(t)),
 		placesRemove: (t) => e("places_remove", { name: t }),
 		spawnersList: () => e("spawners_list"),
-		spawnersSet: (t) => e("spawners_set", rr(or(t))),
+		spawnersSet: (t) => e("spawners_set", ir(sr(t))),
 		spawnersRemove: (t) => e("spawners_remove", { id: t }),
 		spawnersReset: (t) => e("spawners_reset", t ? { id: t } : {}),
 		groupsList: () => e("groups_list"),
-		groupsSet: (t) => e("groups_set", rr({
+		groupsSet: (t) => e("groups_set", ir({
 			name: t.name,
-			lines: t.lines.map(or)
+			lines: t.lines.map(sr)
 		})),
 		groupsRemove: (t) => e("groups_remove", { name: t }),
 		raidsList: () => e("raids_list"),
-		raidsSet: (t) => e("raids_set", rr(or(t))),
+		raidsSet: (t) => e("raids_set", ir(sr(t))),
 		raidsRemove: (t) => e("raids_remove", { id: t }),
-		raidLaunch: (t) => e("raid_launch", rr(t)),
+		raidLaunch: (t) => e("raid_launch", ir(t)),
 		raidStop: (t) => e("raid_stop", t ? { id: t } : {}),
-		creatureSpawn: (t) => e("creature_spawn", rr(or(t)))
+		creatureSpawn: (t) => e("creature_spawn", ir(sr(t)))
 	};
 }
-function ar(e) {
-	let t = jn(e);
-	return x(() => ir(t), [t]);
-}
 function or(e) {
+	let t = Mn(e);
+	return x(() => ar(t), [t]);
+}
+function sr(e) {
 	return Object.fromEntries(Object.entries(e).filter(([, e]) => e != null));
 }
-var sr = (e, t) => e == null || Number.isFinite(e) && e >= t.min && e <= t.max, cr = (e) => e == null || Number.isInteger(e);
-function lr(e, t = "name") {
+var cr = (e, t) => e == null || Number.isFinite(e) && e >= t.min && e <= t.max, lr = (e) => e == null || Number.isInteger(e);
+function ur(e, t = "name") {
 	let n = e.trim();
 	return n.length < 1 || n.length > R.nameMax || /[\u0000-\u001f\u007f]/.test(n) ? {
 		field: t,
 		max: R.nameMax
 	} : null;
 }
-var ur = (e) => e == null || Number.isFinite(e) && e > 0;
-function dr(e) {
-	return !sr(e.level, {
+var dr = (e) => e == null || Number.isFinite(e) && e > 0;
+function fr(e) {
+	return !cr(e.level, {
 		min: R.level.min,
 		max: Infinity
-	}) || !cr(e.level) ? {
+	}) || !lr(e.level) ? {
 		field: "level",
 		...R.level
-	} : ur(e.health) ? ur(e.damage) ? null : {
+	} : dr(e.health) ? dr(e.damage) ? null : {
 		field: "damage",
 		above: 0
 	} : {
@@ -2958,27 +2958,27 @@ function dr(e) {
 		above: 0
 	};
 }
-function fr(e) {
-	return lr(e.name) ?? (e.what.trim() ? null : { field: "what" }) ?? (e.place ? lr(e.place, "place") : [
+function pr(e) {
+	return ur(e.name) ?? (e.what.trim() ? null : { field: "what" }) ?? (e.place ? ur(e.place, "place") : [
 		e.x,
 		e.y,
 		e.z
-	].every((e) => typeof e == "number" && Number.isFinite(e)) ? null : { field: "where" }) ?? (sr(e.count, R.count) && cr(e.count) ? null : {
+	].every((e) => typeof e == "number" && Number.isFinite(e)) ? null : { field: "where" }) ?? (cr(e.count, R.count) && lr(e.count) ? null : {
 		field: "count",
 		...R.count
-	}) ?? dr(e) ?? (sr(e.respawnSeconds, R.respawnSeconds) && cr(e.respawnSeconds) ? null : {
+	}) ?? fr(e) ?? (cr(e.respawnSeconds, R.respawnSeconds) && lr(e.respawnSeconds) ? null : {
 		field: "respawnSeconds",
 		...R.respawnSeconds
-	}) ?? (sr(e.radius, R.radius) ? null : {
+	}) ?? (cr(e.radius, R.radius) ? null : {
 		field: "radius",
 		...R.radius
-	}) ?? (sr(e.spread, R.spread) ? null : {
+	}) ?? (cr(e.spread, R.spread) ? null : {
 		field: "spread",
 		...R.spread
 	});
 }
-function pr(e) {
-	let t = lr(e.name);
+function mr(e) {
+	let t = ur(e.name);
 	if (t) return t;
 	if (e.lines.length < 1 || e.lines.length > R.groupLines) return {
 		field: "lines",
@@ -2987,41 +2987,41 @@ function pr(e) {
 	};
 	for (let t of e.lines) {
 		if (!t.what.trim()) return { field: "what" };
-		if (!sr(t.count, R.count) || !cr(t.count)) return {
+		if (!cr(t.count, R.count) || !lr(t.count)) return {
 			field: "count",
 			...R.count
 		};
-		let e = dr(t);
+		let e = fr(t);
 		if (e) return e;
 		if (t.loot !== "game" && t.loot !== "none" && !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(t.loot)) return { field: "loot" };
 	}
 	return null;
 }
-function mr(e) {
-	return lr(e.name) ?? lr(e.group, "group") ?? (!!e.zone == !!e.place ? { field: "target" } : null) ?? (e.everyMinutes == null || sr(e.everyMinutes, R.everyMinutes) && cr(e.everyMinutes) ? null : {
+function hr(e) {
+	return ur(e.name) ?? ur(e.group, "group") ?? (!!e.zone == !!e.place ? { field: "target" } : null) ?? (e.everyMinutes == null || cr(e.everyMinutes, R.everyMinutes) && lr(e.everyMinutes) ? null : {
 		field: "everyMinutes",
 		...R.everyMinutes
-	}) ?? (sr(e.warnSeconds, R.warnSeconds) && cr(e.warnSeconds) ? null : {
+	}) ?? (cr(e.warnSeconds, R.warnSeconds) && lr(e.warnSeconds) ? null : {
 		field: "warnSeconds",
 		...R.warnSeconds
 	});
 }
-var hr = /* @__PURE__ */ new Map();
-function gr(e, t) {
-	let n = Dn(t), r = An(n), i = r.status === "ready" ? r.session : null, a = !!i?.topics.includes(e), [o, s] = C(null);
+var gr = /* @__PURE__ */ new Map();
+function _r(e, t) {
+	let n = On(t), r = jn(n), i = r.status === "ready" ? r.session : null, a = !!i?.topics.includes(e), [o, s] = w(null);
 	return v(() => {
 		if (s(null), !i || !a) return;
-		let t = Gt();
+		let t = Kt();
 		if (!t) return;
-		let r = `${i.session}\u0000${e}`, o = hr.get(r) ?? 0;
-		hr.set(r, o + 1), o === 0 && t.subscribe(i.session, e).catch(() => hr.delete(r));
-		let c = mn((t, r, i) => {
+		let r = `${i.session}\u0000${e}`, o = gr.get(r) ?? 0;
+		gr.set(r, o + 1), o === 0 && t.subscribe(i.session, e).catch(() => gr.delete(r));
+		let c = hn((t, r, i) => {
 			t === n && r === e && i && typeof i == "object" && s(i);
 		});
 		return () => {
 			c();
-			let n = (hr.get(r) ?? 1) - 1;
-			n > 0 ? hr.set(r, n) : (hr.delete(r), t.unsubscribe(i.session, e).catch(() => void 0));
+			let n = (gr.get(r) ?? 1) - 1;
+			n > 0 ? gr.set(r, n) : (gr.delete(r), t.unsubscribe(i.session, e).catch(() => void 0));
 		};
 	}, [
 		n,
@@ -3030,7 +3030,7 @@ function gr(e, t) {
 		e
 	]), o;
 }
-function _r(e, t) {
+function vr(e, t) {
 	if (!e) return [];
 	if (!t) return e;
 	let n = new Map(t.spawners.map((e) => [e.id, e]));
@@ -3040,7 +3040,7 @@ function _r(e, t) {
 	} : e);
 }
 // src/admin/api/protect-admin.ts
-var vr = ["teams", "bases"], yr = [
+var yr = ["teams", "bases"], br = [
 	"teams_list",
 	"teams_set",
 	"teams_remove",
@@ -3053,20 +3053,20 @@ var vr = ["teams", "bases"], yr = [
 	"objects_protect",
 	"objects_remove",
 	"chest_label"
-], br = [
+], xr = [
 	"pvp_set",
 	"bases_set",
 	"objects_protect",
 	"objects_remove"
-], xr = !1;
-function Sr(e) {
-	xr = e;
-}
+], Sr = !1;
 function Cr(e) {
-	let t = F(e ?? "bases_list", e ? "bases_list" : void 0);
-	return xr && t;
+	Sr = e;
 }
-var wr = {
+function wr(e) {
+	let t = F(e ?? "bases_list", e ? "bases_list" : void 0);
+	return Sr && t;
+}
+var Tr = {
 	nameMax: 48,
 	teams: 2 ** 31 - 1,
 	members: 64,
@@ -3075,11 +3075,11 @@ var wr = {
 	chestLabelMax: 64,
 	inviteMinutes: 5,
 	zoneOwners: 64
-}, Tr = [
+}, Er = [
 	"off",
 	"everywhere",
 	"arenas"
-], Er = [
+], Dr = [
 	"container",
 	"door",
 	"station",
@@ -3090,13 +3090,13 @@ var wr = {
 	"npc",
 	"creature",
 	"other"
-], Dr = [
+], Or = [
 	"door",
 	"station",
 	"altar",
 	"container",
 	"bed"
-], Or = [
+], kr = [
 	"door",
 	"station",
 	"altar",
@@ -3104,23 +3104,23 @@ var wr = {
 	"bed",
 	"switch",
 	"portal"
-], kr = [
+], Ar = [
 	"interact",
 	"loot",
 	"transfer",
 	"break",
 	"altar",
 	"craft"
-], Ar = [
+], jr = [
 	"interact",
 	"loot",
 	"transfer",
 	"break"
-], jr = (e) => e;
-function Mr(e) {
+], Mr = (e) => e;
+function Nr(e) {
 	return {
 		teamsList: () => e("teams_list"),
-		teamsSet: (t) => e("teams_set", jr(Pr(t))),
+		teamsSet: (t) => e("teams_set", Mr(Fr(t))),
 		teamsRemove: (t) => e("teams_remove", { id: t }),
 		teamsMember: (t, n, r) => e("teams_member", {
 			team: t,
@@ -3128,11 +3128,11 @@ function Mr(e) {
 			action: r
 		}),
 		pvpGet: () => e("pvp_get"),
-		pvpSet: (t) => e("pvp_set", jr(Pr(t))),
+		pvpSet: (t) => e("pvp_set", Mr(Fr(t))),
 		basesList: () => e("bases_list"),
-		basesSet: (t) => e("bases_set", jr(t)),
+		basesSet: (t) => e("bases_set", Mr(t)),
 		objectsList: () => e("objects_list"),
-		objectsProtect: (t) => e("objects_protect", jr(Pr(t))),
+		objectsProtect: (t) => e("objects_protect", Mr(Fr(t))),
 		objectsRemove: (t) => e("objects_remove", { id: t }),
 		chestLabel: (t, n) => e("chest_label", {
 			entity: t,
@@ -3140,31 +3140,31 @@ function Mr(e) {
 		})
 	};
 }
-function Nr(e) {
-	let t = jn(e);
-	return x(() => Mr(t), [t]);
-}
 function Pr(e) {
+	let t = Mn(e);
+	return x(() => Nr(t), [t]);
+}
+function Fr(e) {
 	return Object.fromEntries(Object.entries(e).filter(([, e]) => e != null));
 }
-var Fr = /^7656119\d{10}$/, Ir = (e) => Fr.test(e.trim()), Lr = (e) => typeof e == "string" && /^#[0-9a-f]{6}$/i.test(e) ? e : null;
-function Rr(e) {
-	let t = e.name.trim();
-	return t.length < 1 || t.length > wr.nameMax || /[\u0000-\u001f\u007f]/.test(t) ? {
-		field: "name",
-		max: wr.nameMax
-	} : e.color != null && !Lr(e.color) ? { field: "color" } : (e.members?.length ?? 0) > wr.members ? {
-		field: "members",
-		max: wr.members
-	} : e.members?.some((e) => !Ir(e)) ? { field: "members" } : e.leaders?.some((t) => !e.members?.includes(t)) ? { field: "leaders" } : null;
-}
+var Ir = /^7656119\d{10}$/, Lr = (e) => Ir.test(e.trim()), Rr = (e) => typeof e == "string" && /^#[0-9a-f]{6}$/i.test(e) ? e : null;
 function zr(e) {
-	return e.deny && (!e.deny.length || e.deny.some((e) => !kr.includes(e))) ? { field: "deny" } : e.team && e.players?.length ? { field: "owners" } : e.players?.some((e) => !Ir(e)) ? { field: "players" } : e.slots?.some((e) => !Number.isInteger(e) || e < 0 || e > 1023) ? { field: "slots" } : (e.label?.length ?? 0) > wr.labelMax ? {
-		field: "label",
-		max: wr.labelMax
-	} : null;
+	let t = e.name.trim();
+	return t.length < 1 || t.length > Tr.nameMax || /[\u0000-\u001f\u007f]/.test(t) ? {
+		field: "name",
+		max: Tr.nameMax
+	} : e.color != null && !Rr(e.color) ? { field: "color" } : (e.members?.length ?? 0) > Tr.members ? {
+		field: "members",
+		max: Tr.members
+	} : e.members?.some((e) => !Lr(e)) ? { field: "members" } : e.leaders?.some((t) => !e.members?.includes(t)) ? { field: "leaders" } : null;
 }
 function Br(e) {
+	return e.deny && (!e.deny.length || e.deny.some((e) => !Ar.includes(e))) ? { field: "deny" } : e.team && e.players?.length ? { field: "owners" } : e.players?.some((e) => !Lr(e)) ? { field: "players" } : e.slots?.some((e) => !Number.isInteger(e) || e < 0 || e > 1023) ? { field: "slots" } : (e.label?.length ?? 0) > Tr.labelMax ? {
+		field: "label",
+		max: Tr.labelMax
+	} : null;
+}
+function Vr(e) {
 	let t = e.trim();
 	if (!t) return null;
 	let n = /* @__PURE__ */ new Set();
@@ -3177,7 +3177,7 @@ function Br(e) {
 	}
 	return [...n].sort((e, t) => e - t);
 }
-function Vr(e) {
+function Hr(e) {
 	if (!e?.length) return "";
 	let t = [];
 	for (let n = 0; n < e.length; n++) {
@@ -3187,22 +3187,22 @@ function Vr(e) {
 	}
 	return t.join(", ");
 }
-function Hr(e, t, n) {
+function Ur(e, t, n) {
 	for (let n of t ?? []) if (n.names[e]) return n.names[e];
 	return n?.get(e) ?? e;
 }
 // src/admin/catalog.ts
-function Ur() {
-	let e = Kt().assetsRoot?.();
+function Wr() {
+	let e = qt().assetsRoot?.();
 	return e ? e.endsWith("/") ? e : `${e}/` : "/assets-local/";
 }
-function Wr() {
+function Gr() {
 	return c({
 		queryKey: ["assets-local", "creature-templates"],
 		staleTime: Infinity,
 		retry: !1,
 		queryFn: async () => {
-			let e = await fetch(`${Ur()}data/creature-templates.json`);
+			let e = await fetch(`${Wr()}data/creature-templates.json`);
 			if (!e.ok || !(e.headers.get("content-type") ?? "").includes("json")) return [];
 			let t = await e.json();
 			return Object.entries(t).filter(([, e]) => e.name).map(([e, t]) => ({
@@ -3213,46 +3213,46 @@ function Wr() {
 		}
 	});
 }
-var Gr = (e) => e ? e.replace(/^(Base_)?(Enemy|Animal)_(Wildlife_|Wildbeast_)?/, "").replace(/_(T\d|AG2|Dungeon|Patrol)$/g, "").replace(/_/g, " ") : N("admin.catalog.creature"), Kr = ["powers_get", "powers_set"], qr = [
+var Kr = (e) => e ? e.replace(/^(Base_)?(Enemy|Animal)_(Wildlife_|Wildbeast_)?/, "").replace(/_(T\d|AG2|Dungeon|Patrol)$/g, "").replace(/_/g, " ") : N("admin.catalog.creature"), qr = ["powers_get", "powers_set"], Jr = [
 	"item_edit_fields",
 	"item_edits_list",
 	"item_edits_set",
 	"item_edits_remove"
-], Jr = ["progression_rules_get", "progression_rules_set"], Yr = (e, t) => e.map((e) => [e, t]), Xr = Object.fromEntries([
-	...Yr(["server_stats"], "stats"),
-	...Yr(["combat_tally"], "tally"),
-	...Yr(er, "creatures"),
-	...Yr(yr, "protect"),
-	...Yr(Kr, "powers"),
-	...Yr(qr, "itemEdits"),
-	...Yr(Jr, "progression")
-]), Zr = Object.fromEntries([...Yr(["tally"], "tally"), ...Yr(tr, "creatures")]), Qr = [...$n, ...vr], $r = () => Kt().kind === "kilnwarden", ei = (e) => $r(), ti = (e) => !(e in Xr) || $r(), ni = (e) => !(e in Zr) || $r(), ri = (e) => !Qr.includes(e) || $r();
+], Yr = ["progression_rules_get", "progression_rules_set"], Xr = (e, t) => e.map((e) => [e, t]), Zr = Object.fromEntries([
+	...Xr(["server_stats"], "stats"),
+	...Xr(["combat_tally"], "tally"),
+	...Xr(tr, "creatures"),
+	...Xr(br, "protect"),
+	...Xr(qr, "powers"),
+	...Xr(Jr, "itemEdits"),
+	...Xr(Yr, "progression")
+]), Qr = Object.fromEntries([...Xr(["tally"], "tally"), ...Xr(nr, "creatures")]), $r = [...er, ...yr], ei = () => qt().kind === "kilnwarden", ti = (e) => ei(), ni = (e) => !(e in Zr) || ei(), ri = (e) => !(e in Qr) || ei(), ii = (e) => !$r.includes(e) || ei();
 function z(e) {
-	return F(e) && ti(e);
+	return F(e) && ni(e);
 }
 // src/admin/pick/spot.ts
-var ii = T(() => ({
+var ai = E(() => ({
 	req: null,
 	hosted: 0
 }));
-function ai() {
-	return ii.setState((e) => ({ hosted: e.hosted + 1 })), () => {
-		let e = Math.max(0, ii.getState().hosted - 1);
-		e === 0 && ii.getState().req?.resolve(null), ii.setState((t) => ({
+function oi() {
+	return ai.setState((e) => ({ hosted: e.hosted + 1 })), () => {
+		let e = Math.max(0, ai.getState().hosted - 1);
+		e === 0 && ai.getState().req?.resolve(null), ai.setState((t) => ({
 			hosted: e,
 			req: e === 0 ? null : t.req
 		}));
 	};
 }
-function oi(e) {
-	let t = ii.getState();
-	return t.hosted <= 0 ? Promise.resolve(null) : (t.req?.resolve(null), new Promise((t) => ii.setState({ req: {
+function si(e) {
+	let t = ai.getState();
+	return t.hosted <= 0 ? Promise.resolve(null) : (t.req?.resolve(null), new Promise((t) => ai.setState({ req: {
 		title: e,
 		resolve: t
 	} })));
 }
-function si(e, t) {
-	e && ii.getState().req === e && (ii.setState({ req: null }), e.resolve(t));
+function ci(e, t) {
+	e && ai.getState().req === e && (ai.setState({ req: null }), e.resolve(t));
 }
 // src/ui/Button.tsx
 var B = m(function({ variant: e = "secondary", size: t = "m", icon: n, loading: r, disabled: i, className: a, children: o, type: s = "button", ...c }, l) {
@@ -3269,9 +3269,9 @@ var B = m(function({ variant: e = "secondary", size: t = "m", icon: n, loading: 
 		disabled: i || r,
 		"aria-busy": r || void 0,
 		...c,
-		children: [r ? /* @__PURE__ */ A(li, {}) : f ? null : n, o]
+		children: [r ? /* @__PURE__ */ A(ui, {}) : f ? null : n, o]
 	});
-}), ci = m(function({ label: e, variant: t = "ghost", className: n, ...r }, i) {
+}), li = m(function({ label: e, variant: t = "ghost", className: n, ...r }, i) {
 	return /* @__PURE__ */ A(B, {
 		ref: i,
 		variant: t,
@@ -3281,7 +3281,7 @@ var B = m(function({ variant: e = "secondary", size: t = "m", icon: n, loading: 
 		...r
 	});
 });
-function li({ size: e }) {
+function ui({ size: e }) {
 	let t = P();
 	return /* @__PURE__ */ A("span", {
 		className: "k-spin",
@@ -3294,9 +3294,9 @@ function li({ size: e }) {
 	});
 }
 // src/ui/Card.tsx
-var ui = f(2);
+var di = f(2);
 function V({ title: e, sub: t, actions: n, footer: r, glow: i, flush: a, className: o, children: s, ...c }) {
-	let l = _(ui) === 3 ? "h3" : "h2";
+	let l = _(di) === 3 ? "h3" : "h2";
 	return /* @__PURE__ */ j("section", {
 		className: ["k-card", o].filter(Boolean).join(" "),
 		...c,
@@ -3328,7 +3328,7 @@ function V({ title: e, sub: t, actions: n, footer: r, glow: i, flush: a, classNa
 		]
 	});
 }
-function di({ title: e, sub: t, actions: n, meta: r }) {
+function fi({ title: e, sub: t, actions: n, meta: r }) {
 	return /* @__PURE__ */ j("header", {
 		className: "k-page-head",
 		children: [/* @__PURE__ */ j("div", { children: [/* @__PURE__ */ j("div", {
@@ -3349,7 +3349,7 @@ function di({ title: e, sub: t, actions: n, meta: r }) {
 		})]
 	});
 }
-function fi({ wide: e, fill: t, className: n, children: r }) {
+function pi({ wide: e, fill: t, className: n, children: r }) {
 	return /* @__PURE__ */ A("div", {
 		className: [
 			"k-page",
@@ -3360,7 +3360,7 @@ function fi({ wide: e, fill: t, className: n, children: r }) {
 		children: r
 	});
 }
-function pi({ children: e, aside: t, form: n }) {
+function mi({ children: e, aside: t, form: n }) {
 	return /* @__PURE__ */ j("div", {
 		className: "k-split-page",
 		children: [/* @__PURE__ */ A("div", {
@@ -3372,7 +3372,7 @@ function pi({ children: e, aside: t, form: n }) {
 		})]
 	});
 }
-function mi({ rows: e }) {
+function hi({ rows: e }) {
 	return /* @__PURE__ */ A("dl", {
 		className: "k-kv",
 		children: e.filter(Boolean).map((e, t) => {
@@ -3433,7 +3433,7 @@ m(function({ invalid: e, className: t, ...n }, r) {
 		...n
 	});
 });
-var hi = m(function({ options: e, onChange: t, invalid: n, className: r, ...i }, a) {
+var gi = m(function({ options: e, onChange: t, invalid: n, className: r, ...i }, a) {
 	return /* @__PURE__ */ A("select", {
 		ref: a,
 		className: [
@@ -3452,8 +3452,8 @@ var hi = m(function({ options: e, onChange: t, invalid: n, className: r, ...i },
 		}, e.value))
 	});
 });
-function gi({ value: e, onCommit: t, integer: n, min: r, max: i, above: a, step: o, invalid: s, className: c, ...l }) {
-	let [u, d] = C(e == null ? "" : String(e)), f = S(e);
+function _i({ value: e, onCommit: t, integer: n, min: r, max: i, above: a, step: o, invalid: s, className: c, ...l }) {
+	let [u, d] = w(e == null ? "" : String(e)), f = C(e);
 	v(() => {
 		d(e == null ? "" : String(e)), f.current = e;
 	}, [e]);
@@ -3480,8 +3480,8 @@ function gi({ value: e, onCommit: t, integer: n, min: r, max: i, above: a, step:
 		...l
 	});
 }
-function _i({ value: e, min: t, max: n, step: r, softMin: i, softMax: a, integer: o, onCommit: s, disabled: c, id: l, ...u }) {
-	let [d, f] = C(e), p = S(e);
+function vi({ value: e, min: t, max: n, step: r, softMin: i, softMax: a, integer: o, onCommit: s, disabled: c, id: l, ...u }) {
+	let [d, f] = w(e), p = C(e);
 	v(() => {
 		f(e), p.current = e;
 	}, [e]);
@@ -3506,7 +3506,7 @@ function _i({ value: e, min: t, max: n, step: r, softMin: i, softMax: a, integer
 			onPointerUp: g,
 			onKeyUp: g,
 			onBlur: g
-		}), /* @__PURE__ */ A(gi, {
+		}), /* @__PURE__ */ A(_i, {
 			value: e,
 			onCommit: s,
 			integer: o,
@@ -3549,19 +3549,19 @@ function W({ checked: e, onChange: t, label: n, hint: r, disabled: i, id: a, ...
 		]
 	});
 }
-function vi(e) {
+function yi(e) {
 	if (e.key !== "Escape" || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey || e.isComposing) return !1;
 	let t = e.target;
 	return !!t && typeof t.getAttribute == "function" && t.getAttribute("data-esc-clears") !== null && typeof t.value == "string" && t.value !== "";
 }
-var yi = (e, t) => typeof t == "string" ? e("ui.form.clearNamed", { label: t.toLowerCase() }) : e("ui.form.clear"), bi = m(function({ label: e, note: t, compact: n, wellStyle: r, id: i, className: a, onClear: o, clearLabel: s, onKeyDown: c, ...l }, u) {
-	let d = P(), f = y(), p = i ?? f, m = S(null), h = (e) => {
+var bi = (e, t) => typeof t == "string" ? e("ui.form.clearNamed", { label: t.toLowerCase() }) : e("ui.form.clear"), xi = m(function({ label: e, note: t, compact: n, wellStyle: r, id: i, className: a, onClear: o, clearLabel: s, onKeyDown: c, ...l }, u) {
+	let d = P(), f = y(), p = i ?? f, m = C(null), h = (e) => {
 		m.current = e, typeof u == "function" ? u(e) : u && (u.current = e);
 	}, g = o !== void 0 && l.value !== void 0 && l.value !== null && String(l.value) !== "", _ = () => {
 		o?.(), m.current?.focus();
 	}, v = (e) => {
-		c?.(e), !e.defaultPrevented && o && vi(e.nativeEvent) && (e.preventDefault(), e.stopPropagation(), o());
-	}, b = s ?? yi(d, e);
+		c?.(e), !e.defaultPrevented && o && yi(e.nativeEvent) && (e.preventDefault(), e.stopPropagation(), o());
+	}, b = s ?? bi(d, e);
 	return /* @__PURE__ */ j("div", {
 		className: [
 			"k-well",
@@ -3595,27 +3595,27 @@ var yi = (e, t) => typeof t == "string" ? e("ui.form.clearNamed", { label: t.toL
 				title: d("ui.form.clearTitle", { word: b }),
 				"aria-controls": p,
 				onClick: _,
-				children: /* @__PURE__ */ A(We, { "aria-hidden": !0 })
+				children: /* @__PURE__ */ A(Ge, { "aria-hidden": !0 })
 			})
 		]
 	});
-}), xi = "button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex=\"-1\"])", Si = 0, Ci = "k-covered", wi = typeof navigator < "u" && /Windows/i.test(navigator.userAgent);
-function Ti(e) {
+}), Si = "button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex=\"-1\"])", Ci = 0, wi = "k-covered", Ti = typeof navigator < "u" && /Windows/i.test(navigator.userAgent);
+function Ei(e) {
 	v(() => {
-		if (e && (window.dispatchEvent(new Event(Ci)), !wi)) return Si++, document.documentElement.setAttribute("data-covered", ""), () => {
-			Si = Math.max(0, Si - 1), Si === 0 && document.documentElement.removeAttribute("data-covered");
+		if (e && (window.dispatchEvent(new Event(wi)), !Ti)) return Ci++, document.documentElement.setAttribute("data-covered", ""), () => {
+			Ci = Math.max(0, Ci - 1), Ci === 0 && document.documentElement.removeAttribute("data-covered");
 		};
 	}, [e]);
 }
-function Ei({ open: e, onClose: t, title: n, children: r, footer: i, width: a, locked: o, arch: s }) {
-	let c = P(), l = S(null), u = y(), d = S(t);
-	if (d.current = t, Ti(e), v(() => {
+function Di({ open: e, onClose: t, title: n, children: r, footer: i, width: a, locked: o, arch: s }) {
+	let c = P(), l = C(null), u = y(), d = C(t);
+	if (d.current = t, Ei(e), v(() => {
 		if (!e) return;
 		let t = document.activeElement;
-		(l.current?.querySelector("[data-autofocus]") ?? l.current?.querySelector(xi))?.focus();
+		(l.current?.querySelector("[data-autofocus]") ?? l.current?.querySelector(Si))?.focus();
 		let n = (e) => {
-			if (e.key === "Escape" && !o && !vi(e) && (e.stopPropagation(), d.current()), e.key === "Tab" && l.current) {
-				let t = [...l.current.querySelectorAll(xi)];
+			if (e.key === "Escape" && !o && !yi(e) && (e.stopPropagation(), d.current()), e.key === "Tab" && l.current) {
+				let t = [...l.current.querySelectorAll(Si)];
 				if (!t.length) return;
 				let [n, r] = [t[0], t[t.length - 1]];
 				e.shiftKey && document.activeElement === n ? (e.preventDefault(), r.focus()) : !e.shiftKey && document.activeElement === r && (e.preventDefault(), n.focus());
@@ -3628,7 +3628,7 @@ function Ei({ open: e, onClose: t, title: n, children: r, footer: i, width: a, l
 	let f = (e) => {
 		e.target === e.currentTarget && !o && t();
 	};
-	return Ge(s ? /* @__PURE__ */ A("div", {
+	return Ke(s ? /* @__PURE__ */ A("div", {
 		className: "k-modal-backdrop",
 		onMouseDown: f,
 		children: /* @__PURE__ */ j("div", {
@@ -3678,9 +3678,9 @@ function Ei({ open: e, onClose: t, title: n, children: r, footer: i, width: a, l
 							children: n
 						}),
 						/* @__PURE__ */ A("span", { className: "k-spacer" }),
-						!o && !i && /* @__PURE__ */ A(ci, {
+						!o && !i && /* @__PURE__ */ A(li, {
 							label: c("common.close"),
-							icon: /* @__PURE__ */ A(We, {}),
+							icon: /* @__PURE__ */ A(Ge, {}),
 							size: "s",
 							onClick: t
 						})
@@ -3698,24 +3698,24 @@ function Ei({ open: e, onClose: t, title: n, children: r, footer: i, width: a, l
 		})
 	}), document.body);
 }
-function Di({ children: e }) {
+function Oi({ children: e }) {
 	return /* @__PURE__ */ A("div", {
 		className: "k-arch-body",
 		children: e
 	});
 }
-var Oi = "kiln.confirm.typeNames";
-function ki() {
+var ki = "kiln.confirm.typeNames";
+function Ai() {
 	try {
-		return localStorage.getItem(Oi) === "1";
+		return localStorage.getItem(ki) === "1";
 	} catch {
 		return !1;
 	}
 }
-function Ai({ open: e, onClose: t, title: n, message: r, word: i, action: a, onConfirm: o, disabled: s, relaxable: c }) {
-	let l = P(), [u, d] = C(""), [f, p] = C(!1), [m, h] = C(!0);
+function ji({ open: e, onClose: t, title: n, message: r, word: i, action: a, onConfirm: o, disabled: s, relaxable: c }) {
+	let l = P(), [u, d] = w(""), [f, p] = w(!1), [m, h] = w(!0);
 	v(() => {
-		e && (d(""), p(!1), h(!c || ki()));
+		e && (d(""), p(!1), h(!c || Ai()));
 	}, [e, c]);
 	let g = (!m || u.trim() === i) && !s, _ = async () => {
 		if (g && !f) {
@@ -3730,7 +3730,7 @@ function Ai({ open: e, onClose: t, title: n, message: r, word: i, action: a, onC
 			t();
 		}
 	};
-	return /* @__PURE__ */ j(Ei, {
+	return /* @__PURE__ */ j(Di, {
 		arch: !0,
 		open: e,
 		onClose: t,
@@ -3747,11 +3747,11 @@ function Ai({ open: e, onClose: t, title: n, message: r, word: i, action: a, onC
 			onClick: _,
 			children: a
 		})] }),
-		children: [r && /* @__PURE__ */ A(Di, { children: r }), m && /* @__PURE__ */ j("div", {
+		children: [r && /* @__PURE__ */ A(Oi, { children: r }), m && /* @__PURE__ */ j("div", {
 			className: "k-arch-typed",
 			children: [/* @__PURE__ */ A("label", {
 				htmlFor: "k-confirm-word",
-				children: Mt("ui.modal.typeToConfirm", { word: /* @__PURE__ */ A("span", {
+				children: Nt("ui.modal.typeToConfirm", { word: /* @__PURE__ */ A("span", {
 					className: "k-danger-word",
 					children: i
 				}) })
@@ -3775,24 +3775,24 @@ function G({ tone: e = "idle", title: t, children: n }) {
 	return /* @__PURE__ */ A("span", {
 		className: `k-badge k-tone-${e}`,
 		title: t,
-		children: ji(n)
+		children: Mi(n)
 	});
 }
-function ji(e) {
+function Mi(e) {
 	return typeof e == "string" && e.length ? e.charAt(0).toUpperCase() + e.slice(1) : e;
 }
-var Mi = "kiln.banner.folded.";
-function Ni(e) {
+var Ni = "kiln.banner.folded.";
+function Pi(e) {
 	if (!e) return !1;
 	try {
-		return localStorage.getItem(Mi + e) === "1";
+		return localStorage.getItem(Ni + e) === "1";
 	} catch {
 		return !1;
 	}
 }
-function Pi({ tone: e = "info", title: t, actions: n, children: r, fold: i }) {
-	let a = P(), [o, s] = C(() => Ni(i));
-	return v(() => s(Ni(i)), [i]), /* @__PURE__ */ j("div", {
+function Fi({ tone: e = "info", title: t, actions: n, children: r, fold: i }) {
+	let a = P(), [o, s] = w(() => Pi(i));
+	return v(() => s(Pi(i)), [i]), /* @__PURE__ */ j("div", {
 		className: "k-banner" + (o ? " folded" : ""),
 		role: e === "err" ? "alert" : "status",
 		children: [/* @__PURE__ */ j("div", {
@@ -3814,7 +3814,7 @@ function Pi({ tone: e = "info", title: t, actions: n, children: r, fold: i }) {
 					let e = !o;
 					s(e);
 					try {
-						e ? localStorage.setItem(Mi + i, "1") : localStorage.removeItem(Mi + i);
+						e ? localStorage.setItem(Ni + i, "1") : localStorage.removeItem(Ni + i);
 					} catch {}
 				},
 				children: a(o ? "ui.banner.show" : "ui.banner.hide")
@@ -3823,18 +3823,18 @@ function Pi({ tone: e = "info", title: t, actions: n, children: r, fold: i }) {
 	});
 }
 // src/ui/Toast.tsx
-var Fi = 8, Ii = (e) => e == null || e === !1 ? "" : typeof e == "string" || typeof e == "number" ? String(e) : null, Li = (e, t) => {
-	let n = Ii(e.title), r = Ii(e.detail);
-	return e.kind === t.kind && n !== null && r !== null && n === Ii(t.title) && r === Ii(t.detail);
-}, Ri = (e) => (e.count ?? 1) > 1 ? N("ui.toast.times", { count: e.count }) : "";
-function zi({ items: e }) {
+var Ii = 8, Li = (e) => e == null || e === !1 ? "" : typeof e == "string" || typeof e == "number" ? String(e) : null, Ri = (e, t) => {
+	let n = Li(e.title), r = Li(e.detail);
+	return e.kind === t.kind && n !== null && r !== null && n === Li(t.title) && r === Li(t.detail);
+}, zi = (e) => (e.count ?? 1) > 1 ? N("ui.toast.times", { count: e.count }) : "";
+function Bi({ items: e }) {
 	return P(), /* @__PURE__ */ A(k, { children: e.map((e) => /* @__PURE__ */ j("div", {
 		className: "k-toast-earlier",
 		"data-kind": e.kind,
 		children: [
 			/* @__PURE__ */ j("span", {
 				className: "k-toast-earlier-title",
-				children: [e.title, Ri(e)]
+				children: [e.title, zi(e)]
 			}),
 			!!e.detail && /* @__PURE__ */ j(k, { children: [" ", e.detail] }),
 			!!e.actions?.length && /* @__PURE__ */ A("span", {
@@ -3843,7 +3843,7 @@ function zi({ items: e }) {
 					type: "button",
 					className: "k-btn k-btn-s",
 					onClick: () => {
-						Ui.getState().close(e.id), t.onClick();
+						Wi.getState().close(e.id), t.onClick();
 					},
 					children: t.label
 				}, t.label))
@@ -3851,26 +3851,26 @@ function zi({ items: e }) {
 		]
 	}, e.id)) });
 }
-var Bi = (e, t) => ({
+var Vi = (e, t) => ({
 	id: t,
 	kind: e.some((e) => e.kind === "err") ? "err" : "info",
 	persistent: !0,
 	folded: e,
 	title: N("ui.toast.earlier", { count: e.length }),
-	detail: /* @__PURE__ */ A(zi, { items: e })
+	detail: /* @__PURE__ */ A(Bi, { items: e })
 });
-function Vi(e, t, n = []) {
+function Hi(e, t, n = []) {
 	return e.flatMap((e) => {
 		if (!e.folded) return t(e) ? (n.push(e), []) : [e];
 		if (t(e)) return n.push(e), [];
 		let r = e.folded.filter((e) => !t(e) || (n.push(e), !1));
-		return r.length === e.folded.length ? [e] : r.length ? [Bi(r, e.id)] : [];
+		return r.length === e.folded.length ? [e] : r.length ? [Vi(r, e.id)] : [];
 	});
 }
-var Hi = 0, Ui = T((e, t) => ({
+var Ui = 0, Wi = E((e, t) => ({
 	items: [],
 	push: (n, r) => {
-		let i = ++Hi, a = r ?? (n.kind === "err" ? 0 : n.actions?.length ? 8e3 : 2600), o = a === 0, s = [], c = o ? Vi(t().items, (e) => !!e.persistent && !e.folded && Li(e, n), s) : t().items, l = s.reduce((e, t) => e + (t.count ?? 1), 1), u = [...s.map((e) => e.onClosed), n.onClosed].filter((e) => !!e), d = [.../* @__PURE__ */ new Set([...s.flatMap((e) => e.lines ?? []), ...n.lines ?? []])], f = {
+		let i = ++Ui, a = r ?? (n.kind === "err" ? 0 : n.actions?.length ? 8e3 : 2600), o = a === 0, s = [], c = o ? Hi(t().items, (e) => !!e.persistent && !e.folded && Ri(e, n), s) : t().items, l = s.reduce((e, t) => e + (t.count ?? 1), 1), u = [...s.map((e) => e.onClosed), n.onClosed].filter((e) => !!e), d = [.../* @__PURE__ */ new Set([...s.flatMap((e) => e.lines ?? []), ...n.lines ?? []])], f = {
 			onClosed: u.length ? () => u.forEach((e) => e()) : void 0,
 			lines: d.length ? d : void 0
 		};
@@ -3882,21 +3882,21 @@ var Hi = 0, Ui = T((e, t) => ({
 			...l > 1 ? { count: l } : {}
 		}];
 		let p = c.find((e) => e.folded), m = c.filter((e) => e.persistent && !e.folded);
-		if (m.length + +!!p > Fi) {
+		if (m.length + +!!p > Ii) {
 			let e = new Set(m.slice(0, m.length - 7).map((e) => e.id));
-			c = [Bi([...p?.folded ?? [], ...m.filter((t) => e.has(t.id))], p?.id ?? ++Hi), ...c.filter((t) => t !== p && !e.has(t.id))];
+			c = [Vi([...p?.folded ?? [], ...m.filter((t) => e.has(t.id))], p?.id ?? ++Ui), ...c.filter((t) => t !== p && !e.has(t.id))];
 		}
 		let h = new Set(c.filter((e) => !e.persistent).slice(-4).map((e) => e.id));
 		return e({ items: c.filter((e) => e.persistent || h.has(e.id)) }), a > 0 && setTimeout(() => t().dismiss(i), a), i;
 	},
-	dismiss: (n) => e({ items: Vi(t().items, (e) => e.id === n) }),
+	dismiss: (n) => e({ items: Hi(t().items, (e) => e.id === n) }),
 	close: (n) => {
 		let r = [];
-		e({ items: Vi(t().items, (e) => e.id === n, r) });
+		e({ items: Hi(t().items, (e) => e.id === n, r) });
 		for (let e of r) for (let t of [e, ...e.folded ?? []]) t.onClosed?.();
 	}
-})), Wi = {
-	ok: (e, t, n = {}) => Ui.getState().push({
+})), Gi = {
+	ok: (e, t, n = {}) => Wi.getState().push({
 		kind: "ok",
 		title: e,
 		detail: t,
@@ -3904,7 +3904,7 @@ var Hi = 0, Ui = T((e, t) => ({
 		onClosed: n.onClosed,
 		lines: n.lines
 	}, n.ms),
-	info: (e, t, n = {}) => Ui.getState().push({
+	info: (e, t, n = {}) => Wi.getState().push({
 		kind: "info",
 		title: e,
 		detail: t,
@@ -3913,17 +3913,17 @@ var Hi = 0, Ui = T((e, t) => ({
 		lines: n.lines
 	}, n.ms),
 	error: (e, t) => {
-		let n = Lt(e);
-		return Ui.getState().push({
+		let n = Rt(e);
+		return Wi.getState().push({
 			kind: "err",
 			title: t ?? n.message,
 			detail: t ? n.message : n.code === "internal" ? void 0 : n.code
 		});
 	},
-	dismiss: (e) => Ui.getState().dismiss(e)
+	dismiss: (e) => Wi.getState().dismiss(e)
 };
-function Gi({ children: e }) {
-	let t = P(), n = S(null), [r, i] = C(!1), [a, o] = C(!1);
+function Ki({ children: e }) {
+	let t = P(), n = C(null), [r, i] = w(!1), [a, o] = w(!1);
 	return b(() => {
 		let e = n.current;
 		e && !a && i(e.scrollHeight > e.clientHeight + 1);
@@ -3941,8 +3941,8 @@ function Gi({ children: e }) {
 		children: t(a ? "ui.toast.showLess" : "ui.toast.showAll")
 	})] });
 }
-function Ki() {
-	let e = P(), { items: t, close: n } = Ui(), r = S(null), i = t.reduce((e, t) => Math.max(e, t.id), 0);
+function qi() {
+	let e = P(), { items: t, close: n } = Wi(), r = C(null), i = t.reduce((e, t) => Math.max(e, t.id), 0);
 	return b(() => {
 		r.current && (r.current.scrollTop = r.current.scrollHeight);
 	}, [i]), /* @__PURE__ */ A("div", {
@@ -3957,8 +3957,8 @@ function Ki() {
 					className: "k-toast-body",
 					children: [/* @__PURE__ */ j("div", {
 						className: "k-toast-title",
-						children: [t.title, Ri(t)]
-					}), t.detail && /* @__PURE__ */ A(Gi, { children: t.detail })]
+						children: [t.title, zi(t)]
+					}), t.detail && /* @__PURE__ */ A(Ki, { children: t.detail })]
 				}),
 				!!t.actions?.length && /* @__PURE__ */ A("div", {
 					className: "k-toast-actions",
@@ -3977,7 +3977,7 @@ function Ki() {
 					"aria-label": e("common.dismiss"),
 					title: e("common.dismiss"),
 					onClick: () => n(t.id),
-					children: /* @__PURE__ */ A(We, { size: 14 })
+					children: /* @__PURE__ */ A(Ge, { size: 14 })
 				})
 			]
 		}, t.id))
@@ -4010,8 +4010,8 @@ function K({ title: e, hint: t, action: n, page: r }) {
 	});
 }
 // src/ui/Tabs.tsx
-function qi({ items: e, value: t, onChange: n, ...r }) {
-	let i = S(null), a = (r) => {
+function Ji({ items: e, value: t, onChange: n, ...r }) {
+	let i = C(null), a = (r) => {
 		let a = e.filter((e) => !e.disabled), o = a[(a.findIndex((e) => e.id === t) + r + a.length) % a.length];
 		o && (n(o.id), requestAnimationFrame(() => i.current?.querySelector("[aria-selected=\"true\"]")?.focus()));
 	};
@@ -4038,8 +4038,8 @@ function qi({ items: e, value: t, onChange: n, ...r }) {
 		}, e.id))
 	});
 }
-function Ji({ options: e, value: t, onChange: n, variant: r = "line", ...i }) {
-	let a = S(null), [o, s] = C(null);
+function Yi({ options: e, value: t, onChange: n, variant: r = "line", ...i }) {
+	let a = C(null), [o, s] = w(null);
 	return b(() => {
 		if (r !== "side") return;
 		let e = () => {
@@ -4080,15 +4080,15 @@ function Ji({ options: e, value: t, onChange: n, variant: r = "line", ...i }) {
 	});
 }
 // src/ui/Table.tsx
-function Yi({ columns: e, rows: t, rowKey: n, rowHeight: r = 46, height: i, maxHeight: a = 520, fill: o, onRowClick: s, selectedKey: c, rowClass: l, empty: u, ...d }) {
-	let f = P(), p = S(null), [m, h] = C(null), g = x(() => {
+function Xi({ columns: e, rows: t, rowKey: n, rowHeight: r = 46, height: i, maxHeight: a = 520, fill: o, onRowClick: s, selectedKey: c, rowClass: l, empty: u, ...d }) {
+	let f = P(), p = C(null), [m, h] = w(null), g = x(() => {
 		let n = m && e.find((e) => e.key === m.key);
 		return n?.sort ? [...t].sort((e, t) => n.sort(e, t) * m.dir) : t;
 	}, [
 		t,
 		m,
 		e
-	]), _ = Ke({
+	]), _ = qe({
 		count: g.length,
 		getScrollElement: () => p.current,
 		estimateSize: () => r,
@@ -4166,7 +4166,7 @@ function Yi({ columns: e, rows: t, rowKey: n, rowHeight: r = 46, height: i, maxH
 		})]
 	});
 }
-function Xi({ name: e, id: t, dim: n }) {
+function Zi({ name: e, id: t, dim: n }) {
 	return /* @__PURE__ */ j("span", {
 		className: "k-name-id",
 		style: n ? { opacity: .6 } : void 0,
@@ -4177,18 +4177,18 @@ function Xi({ name: e, id: t, dim: n }) {
 	});
 }
 // src/ui/JsonView.tsx
-function Zi({ value: e, open: t = 1, maxHeight: n = 420 }) {
+function Qi({ value: e, open: t = 1, maxHeight: n = 420 }) {
 	return /* @__PURE__ */ A("div", {
 		className: "k-json",
 		style: { maxHeight: n },
-		children: /* @__PURE__ */ A($i, {
+		children: /* @__PURE__ */ A(ea, {
 			value: e,
 			depth: 0,
 			open: t
 		})
 	});
 }
-function Qi({ value: e }) {
+function $i({ value: e }) {
 	return e == null ? /* @__PURE__ */ A("span", {
 		className: "nul",
 		children: "null"
@@ -4207,9 +4207,9 @@ function Qi({ value: e }) {
 		children: String(e)
 	}) : /* @__PURE__ */ A("span", { children: String(e) });
 }
-function $i({ value: e, depth: t, open: n, label: r }) {
+function ea({ value: e, depth: t, open: n, label: r }) {
 	let i = P(), a = Array.isArray(e);
-	if (typeof e != "object" || !e) return /* @__PURE__ */ j("div", { children: [r, /* @__PURE__ */ A(Qi, { value: e })] });
+	if (typeof e != "object" || !e) return /* @__PURE__ */ j("div", { children: [r, /* @__PURE__ */ A($i, { value: e })] });
 	let o = a ? e.map((e, t) => [String(t), e]) : Object.entries(e), [s, c] = a ? ["[", "]"] : ["{", "}"];
 	return o.length === 0 ? /* @__PURE__ */ j("div", { children: [r, /* @__PURE__ */ j("span", {
 		className: "meta",
@@ -4227,7 +4227,7 @@ function $i({ value: e, depth: t, open: n, label: r }) {
 			]
 		})] }), /* @__PURE__ */ A("div", {
 			className: "ind",
-			children: o.map(([e, r]) => /* @__PURE__ */ A($i, {
+			children: o.map(([e, r]) => /* @__PURE__ */ A(ea, {
 				value: r,
 				depth: t + 1,
 				open: n,
@@ -4240,21 +4240,21 @@ function $i({ value: e, depth: t, open: n, label: r }) {
 	});
 }
 // src/ui/SchemaForm.tsx
-var ea = /^(\d+(\.\d+)?(ms|s|m|h|d))+$/, ta = {
+var ta = /^(\d+(\.\d+)?(ms|s|m|h|d))+$/, na = {
 	ms: .001,
 	s: 1,
 	m: 60,
 	h: 3600,
 	d: 86400
 };
-function na(e) {
+function ra(e) {
 	let t = e.trim();
-	if (!ea.test(t)) return null;
+	if (!ta.test(t)) return null;
 	let n = 0;
-	for (let e of t.matchAll(/(\d+(?:\.\d+)?)(ms|s|m|h|d)/g)) n += Number(e[1]) * ta[e[2]];
+	for (let e of t.matchAll(/(\d+(?:\.\d+)?)(ms|s|m|h|d)/g)) n += Number(e[1]) * na[e[2]];
 	return n;
 }
-function ra(e, t) {
+function ia(e, t) {
 	let n = e;
 	for (let e of t.split(".")) {
 		let [t, ...r] = e.split("[");
@@ -4264,32 +4264,32 @@ function ra(e, t) {
 	}
 	return n;
 }
-function ia(e) {
+function aa(e) {
 	let t = e.step, { min: n, max: r } = e;
 	if (!(e.type !== "int" && e.type !== "float" || typeof t != "number" || typeof n != "number" || typeof r != "number") && !(!Number.isFinite(t) || !Number.isFinite(n) || !Number.isFinite(r) || t <= 0 || r <= n || t > r - n) && n + t !== n && r - t !== r && (e.type !== "int" || Number.isInteger(t) && Number.isInteger(n))) return t;
 }
-function aa(e) {
+function oa(e) {
 	return {
 		min: e.softMin === !0 ? void 0 : e.min,
 		max: e.softMax === !0 ? void 0 : e.max
 	};
 }
-function oa(e, t) {
+function sa(e, t) {
 	let n = e.type;
 	if (n === "bool") return typeof t == "boolean" ? null : N("ui.schemaForm.notOnOff");
 	if (n === "int" || n === "float") {
 		if (typeof t != "number" || Number.isNaN(t)) return N("ui.schemaForm.notNumber");
 		if (n === "int" && !Number.isInteger(t)) return N("ui.schemaForm.wholeOnly");
-		let { min: r, max: i } = aa(e);
+		let { min: r, max: i } = oa(e);
 		return r !== void 0 && t < r ? N("ui.schemaForm.min", { min: r }) : i !== void 0 && t > i ? N("ui.schemaForm.max", { max: i }) : null;
 	}
-	return n === "enum" ? typeof t == "string" && (!e.options || e.options.includes(t)) ? null : N("ui.schemaForm.notOption") : n === "duration" ? typeof t == "string" && na(t) !== null ? null : N("ui.schemaForm.durationLike") : n.startsWith("list<") ? Array.isArray(t) ? null : N("ui.schemaForm.notList") : typeof t == "string" ? null : N("ui.schemaForm.notText");
+	return n === "enum" ? typeof t == "string" && (!e.options || e.options.includes(t)) ? null : N("ui.schemaForm.notOption") : n === "duration" ? typeof t == "string" && ra(t) !== null ? null : N("ui.schemaForm.durationLike") : n.startsWith("list<") ? Array.isArray(t) ? null : N("ui.schemaForm.notList") : typeof t == "string" ? null : N("ui.schemaForm.notText");
 }
-var sa = (e, t) => JSON.stringify(e) === JSON.stringify(t), ca = (e) => {
+var ca = (e, t) => JSON.stringify(e) === JSON.stringify(t), la = (e) => {
 	let t = (e.split(".").pop() ?? e).replace(/([a-z0-9])([A-Z])/g, "$1 $2").replace(/[_-]+/g, " ").trim();
 	return t.charAt(0).toUpperCase() + t.slice(1);
 };
-function la({ schema: e, values: t, onChange: n, onReset: r, errors: i = [], pending: a = [], disabled: o, filter: s, labels: c, optionLabels: l, clamp: u }) {
+function ua({ schema: e, values: t, onChange: n, onReset: r, errors: i = [], pending: a = [], disabled: o, filter: s, labels: c, optionLabels: l, clamp: u }) {
 	let d = P(), f = x(() => {
 		let t = [...e.sections ?? []].sort((e, t) => t.path.length - e.path.length), n = s?.trim().toLowerCase(), r = e.entries.filter((e) => !n || e.path.toLowerCase().includes(n) || (e.comment ?? "").toLowerCase().includes(n)), i = /* @__PURE__ */ new Map();
 		for (let e of r) {
@@ -4314,7 +4314,7 @@ function la({ schema: e, values: t, onChange: n, onReset: r, errors: i = [], pen
 				children: [
 					/* @__PURE__ */ A("span", {
 						className: "k-sform-section-title",
-						children: e.section.path.split(".").map(ca).join(" · ")
+						children: e.section.path.split(".").map(la).join(" · ")
 					}),
 					e.section.synced && /* @__PURE__ */ A("span", {
 						className: "k-word-sm k-tone-info",
@@ -4326,9 +4326,9 @@ function la({ schema: e, values: t, onChange: n, onReset: r, errors: i = [], pen
 						children: e.section.comment
 					})
 				]
-			}), e.entries.map((e) => /* @__PURE__ */ A(ua, {
+			}), e.entries.map((e) => /* @__PURE__ */ A(da, {
 				entry: e,
-				value: ra(t, e.path),
+				value: ia(t, e.path),
 				onChange: n,
 				onReset: r,
 				disabled: o,
@@ -4341,10 +4341,10 @@ function la({ schema: e, values: t, onChange: n, onReset: r, errors: i = [], pen
 		}, e.section?.path ?? "_"))
 	});
 }
-function ua({ entry: e, value: t, onChange: n, onReset: r, error: i, pending: a, disabled: o, name: s, optionLabels: c, clamp: l }) {
-	let u = P(), d = s ?? ca(e.path), f = t === void 0 ? e.default : t, p = t !== void 0 && !sa(t, e.default), m = oa(e, f), h = i ?? (p ? m : null), g = `sf-${e.path.replace(/[^a-z0-9]/gi, "-")}`, _ = (t) => {
-		sa(t, f) || n(e.path, t);
-	}, y = S(null), b = e.comment ? `${g}-help` : null;
+function da({ entry: e, value: t, onChange: n, onReset: r, error: i, pending: a, disabled: o, name: s, optionLabels: c, clamp: l }) {
+	let u = P(), d = s ?? la(e.path), f = t === void 0 ? e.default : t, p = t !== void 0 && !ca(t, e.default), m = sa(e, f), h = i ?? (p ? m : null), g = `sf-${e.path.replace(/[^a-z0-9]/gi, "-")}`, _ = (t) => {
+		ca(t, f) || n(e.path, t);
+	}, y = C(null), b = e.comment ? `${g}-help` : null;
 	return v(() => {
 		let e = y.current?.querySelector(`#${CSS.escape(g)}`);
 		e && (b ? e.setAttribute("aria-describedby", b) : e.getAttribute("aria-describedby")?.endsWith("-help") && e.removeAttribute("aria-describedby"));
@@ -4378,7 +4378,7 @@ function ua({ entry: e, value: t, onChange: n, onReset: r, error: i, pending: a,
 						})
 					]
 				}),
-				e.comment && /* @__PURE__ */ A(ya, {
+				e.comment && /* @__PURE__ */ A(ba, {
 					id: `${g}-help`,
 					text: e.comment,
 					clamp: l,
@@ -4392,7 +4392,7 @@ function ua({ entry: e, value: t, onChange: n, onReset: r, error: i, pending: a,
 		}), /* @__PURE__ */ j("div", {
 			className: "k-sform-control",
 			children: [
-				/* @__PURE__ */ A(xa, {
+				/* @__PURE__ */ A(Sa, {
 					id: g,
 					entry: e,
 					value: f,
@@ -4407,9 +4407,9 @@ function ua({ entry: e, value: t, onChange: n, onReset: r, error: i, pending: a,
 				}),
 				p && /* @__PURE__ */ j("span", {
 					className: "k-sform-default",
-					children: [Mt("ui.schemaForm.default", { value: /* @__PURE__ */ A("span", {
+					children: [Nt("ui.schemaForm.default", { value: /* @__PURE__ */ A("span", {
 						className: "k-mono",
-						children: ba(e.default)
+						children: xa(e.default)
 					}) }), r && /* @__PURE__ */ j(k, { children: [" · ", /* @__PURE__ */ A("button", {
 						type: "button",
 						className: "k-link",
@@ -4423,8 +4423,8 @@ function ua({ entry: e, value: t, onChange: n, onReset: r, error: i, pending: a,
 		})]
 	});
 }
-var da = 90, fa = (e) => e.normalize("NFD").replace(/\p{M}+/gu, "").toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim(), pa = (e) => e.charAt(0).toLocaleUpperCase() + e.slice(1);
-function ma(e, t, n = 0) {
+var fa = 90, pa = (e) => e.normalize("NFD").replace(/\p{M}+/gu, "").toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim(), ma = (e) => e.charAt(0).toLocaleUpperCase() + e.slice(1);
+function ha(e, t, n = 0) {
 	let r = 0;
 	for (let i = 0; i < e.length; i++) {
 		let a = e[i];
@@ -4432,41 +4432,41 @@ function ma(e, t, n = 0) {
 	}
 	return -1;
 }
-var ha = (e) => {
+var ga = (e) => {
 	let t = "", n = 0;
 	for (let r of e) r === "(" ? n++ : r === ")" ? n = Math.max(0, n - 1) : n === 0 && (t += r);
 	return t.replace(/\s+([,.;:])/g, "$1").replace(/\s{2,}/g, " ").trim();
 };
-function ga(e, t) {
-	let n = fa(e);
+function _a(e, t) {
+	let n = pa(e);
 	if (/^with\b/.test(n) || e.trim().split(/\s+/).length <= 3) return !0;
-	let r = t ? fa(t) : "";
+	let r = t ? pa(t) : "";
 	return !!r && (n === r || n.endsWith(` ${r}`));
 }
-function _a(e, t) {
-	if (e.length <= da) return e;
-	let n = ha(e), r = (e) => fa(e).replace(/^the /, "");
-	if (n.length <= da && (!t || r(n) !== r(t))) return n;
+function va(e, t) {
+	if (e.length <= fa) return e;
+	let n = ga(e), r = (e) => pa(e).replace(/^the /, "");
+	if (n.length <= fa && (!t || r(n) !== r(t))) return n;
 	let i = -1;
 	for (let e of [
 		": ",
 		". ",
 		"; "
 	]) {
-		let t = ma(n, e, 12);
-		t >= 12 && t <= da && (i < 0 || t < i) && (i = t);
+		let t = ha(n, e, 12);
+		t >= 12 && t <= fa && (i < 0 || t < i) && (i = t);
 	}
 	if (i > 0) return n.slice(0, i) + (n[i] === "." ? "." : "");
 	let a = n.lastIndexOf(" ", 80);
 	return `${n.slice(0, a > 20 ? a : 80)}…`;
 }
-function va(e, t) {
-	if (e.length <= da) return null;
-	let n = ma(e, ": "), r = _a(n > 0 && ga(e.slice(0, n), t) ? pa(e.slice(n + 2).trim()) : e, t);
+function ya(e, t) {
+	if (e.length <= fa) return null;
+	let n = ha(e, ": "), r = va(n > 0 && _a(e.slice(0, n), t) ? ma(e.slice(n + 2).trim()) : e, t);
 	return r === e ? null : r;
 }
-function ya({ id: e, text: t, clamp: n, label: r }) {
-	let i = P(), [a, o] = C(!1), s = n ? va(t, r) : null;
+function ba({ id: e, text: t, clamp: n, label: r }) {
+	let i = P(), [a, o] = w(!1), s = n ? ya(t, r) : null;
 	return s ? /* @__PURE__ */ j("span", {
 		className: "k-hint",
 		children: [/* @__PURE__ */ A("span", {
@@ -4485,10 +4485,10 @@ function ya({ id: e, text: t, clamp: n, label: r }) {
 		children: t
 	});
 }
-function ba(e) {
+function xa(e) {
 	return typeof e == "string" ? `"${e}"` : JSON.stringify(e);
 }
-function xa({ id: e, entry: t, value: n, set: r, disabled: i, invalid: a, optionLabels: o }) {
+function Sa({ id: e, entry: t, value: n, set: r, disabled: i, invalid: a, optionLabels: o }) {
 	let s = t.type;
 	if (s === "bool") return /* @__PURE__ */ A(W, {
 		id: e,
@@ -4499,12 +4499,12 @@ function xa({ id: e, entry: t, value: n, set: r, disabled: i, invalid: a, option
 	});
 	if (s === "int" || s === "float") {
 		let o = typeof n == "number" ? n : Number(n);
-		if (t.min !== void 0 && t.max !== void 0 && t.max > t.min && t.max - t.min <= 1e5) return /* @__PURE__ */ A(_i, {
+		if (t.min !== void 0 && t.max !== void 0 && t.max > t.min && t.max - t.min <= 1e5) return /* @__PURE__ */ A(vi, {
 			id: e,
 			value: o,
 			min: t.min,
 			max: t.max,
-			step: ia(t),
+			step: aa(t),
 			softMin: t.softMin === !0,
 			softMax: t.softMax === !0,
 			integer: s === "int",
@@ -4512,8 +4512,8 @@ function xa({ id: e, entry: t, value: n, set: r, disabled: i, invalid: a, option
 			disabled: i,
 			"aria-label": t.path
 		});
-		let c = aa(t);
-		return /* @__PURE__ */ A(gi, {
+		let c = oa(t);
+		return /* @__PURE__ */ A(_i, {
 			id: e,
 			value: Number.isNaN(o) ? null : o,
 			integer: s === "int",
@@ -4529,7 +4529,7 @@ function xa({ id: e, entry: t, value: n, set: r, disabled: i, invalid: a, option
 			value: e,
 			label: o?.[e] ?? e
 		}));
-		return /* @__PURE__ */ A(hi, {
+		return /* @__PURE__ */ A(gi, {
 			id: e,
 			value: c,
 			options: l,
@@ -4538,7 +4538,7 @@ function xa({ id: e, entry: t, value: n, set: r, disabled: i, invalid: a, option
 			invalid: a
 		});
 	}
-	return s === "duration" ? /* @__PURE__ */ A(Sa, {
+	return s === "duration" ? /* @__PURE__ */ A(Ca, {
 		id: e,
 		value: typeof n == "string" ? n : String(n ?? ""),
 		onCommit: r,
@@ -4546,13 +4546,13 @@ function xa({ id: e, entry: t, value: n, set: r, disabled: i, invalid: a, option
 		invalid: a,
 		placeholder: "5m",
 		mono: !0
-	}) : s.startsWith("list<") ? /* @__PURE__ */ A(wa, {
+	}) : s.startsWith("list<") ? /* @__PURE__ */ A(Ta, {
 		id: e,
 		inner: s.slice(5, -1),
 		value: Array.isArray(n) ? n : [],
 		onCommit: r,
 		disabled: i
-	}) : /* @__PURE__ */ A(Sa, {
+	}) : /* @__PURE__ */ A(Ca, {
 		id: e,
 		value: typeof n == "string" ? n : n === null ? "" : String(n),
 		onCommit: r,
@@ -4560,8 +4560,8 @@ function xa({ id: e, entry: t, value: n, set: r, disabled: i, invalid: a, option
 		invalid: a
 	});
 }
-function Sa({ value: e, onCommit: t, ...n }) {
-	let [r, i] = C(e), [a, o] = C(e);
+function Ca({ value: e, onCommit: t, ...n }) {
+	let [r, i] = w(e), [a, o] = w(e);
 	return a !== e && (o(e), i(e)), /* @__PURE__ */ A(U, {
 		...n,
 		value: r,
@@ -4573,12 +4573,12 @@ function Sa({ value: e, onCommit: t, ...n }) {
 		spellCheck: !1
 	});
 }
-function Ca(e, t) {
+function wa(e, t) {
 	let n = t.trim();
-	if (n) return e === "int" ? /^-?\d+$/.test(n) ? Number(n) : void 0 : e === "float" ? Number.isNaN(Number(n)) ? void 0 : Number(n) : e === "bool" ? n === "true" || n !== "false" && void 0 : e === "duration" && na(n) === null ? void 0 : n;
+	if (n) return e === "int" ? /^-?\d+$/.test(n) ? Number(n) : void 0 : e === "float" ? Number.isNaN(Number(n)) ? void 0 : Number(n) : e === "bool" ? n === "true" || n !== "false" && void 0 : e === "duration" && ra(n) === null ? void 0 : n;
 }
-function wa({ id: e, inner: t, value: n, onCommit: r, disabled: i }) {
-	let a = P(), [o, s] = C(""), c = Ca(t, o), l = () => {
+function Ta({ id: e, inner: t, value: n, onCommit: r, disabled: i }) {
+	let a = P(), [o, s] = w(""), c = wa(t, o), l = () => {
 		c !== void 0 && (r([...n, c]), s(""));
 	};
 	return /* @__PURE__ */ j("div", {
@@ -4592,7 +4592,7 @@ function wa({ id: e, inner: t, value: n, onCommit: r, disabled: i }) {
 					"aria-label": a("ui.schemaForm.removeItem", { item: String(e) }),
 					disabled: i,
 					onClick: () => r(n.filter((e, n) => n !== t)),
-					children: /* @__PURE__ */ A(We, { size: 12 })
+					children: /* @__PURE__ */ A(Ge, { size: 12 })
 				})]
 			}, t))
 		}), /* @__PURE__ */ j("div", {
@@ -4608,9 +4608,9 @@ function wa({ id: e, inner: t, value: n, onCommit: r, disabled: i }) {
 				onKeyDown: (e) => {
 					e.key === "Enter" && (e.preventDefault(), l());
 				}
-			}), /* @__PURE__ */ A(ci, {
+			}), /* @__PURE__ */ A(li, {
 				label: a("common.add"),
-				icon: /* @__PURE__ */ A(De, {}),
+				icon: /* @__PURE__ */ A(Oe, {}),
 				variant: "secondary",
 				onClick: l,
 				disabled: i || c === void 0
@@ -4619,8 +4619,8 @@ function wa({ id: e, inner: t, value: n, onCommit: r, disabled: i }) {
 	});
 }
 // src/ui/Menu.tsx
-function Ta({ label: e, icon: t, items: n, align: r = "right", variant: i, size: a, buttonClass: o }) {
-	let [s, c] = C(!1), [l, d] = C({}), f = S(null), p = S(null);
+function Ea({ label: e, icon: t, items: n, align: r = "right", variant: i, size: a, buttonClass: o }) {
+	let [s, c] = w(!1), [l, d] = w({}), f = C(null), p = C(null);
 	return v(() => {
 		if (!s) return;
 		let e = (e) => {
@@ -4631,8 +4631,8 @@ function Ta({ label: e, icon: t, items: n, align: r = "right", variant: i, size:
 		}, n = () => c(!1), r = performance.now(), i = (e) => {
 			performance.now() - r < 300 || (e.target === window || e.target instanceof Node && f.current && e.target.contains(f.current)) && n();
 		};
-		return document.addEventListener("mousedown", e), document.addEventListener("keydown", t), window.addEventListener("resize", n), window.addEventListener(Ci, n), window.addEventListener("scroll", i, !0), p.current?.querySelector(".k-menu-item:not(:disabled)")?.focus(), () => {
-			document.removeEventListener("mousedown", e), document.removeEventListener("keydown", t), window.removeEventListener("resize", n), window.removeEventListener(Ci, n), window.removeEventListener("scroll", i, !0);
+		return document.addEventListener("mousedown", e), document.addEventListener("keydown", t), window.addEventListener("resize", n), window.addEventListener(wi, n), window.addEventListener("scroll", i, !0), p.current?.querySelector(".k-menu-item:not(:disabled)")?.focus(), () => {
+			document.removeEventListener("mousedown", e), document.removeEventListener("keydown", t), window.removeEventListener("resize", n), window.removeEventListener(wi, n), window.removeEventListener("scroll", i, !0);
 		};
 	}, [s]), v(() => {
 		let e = f.current;
@@ -4652,7 +4652,7 @@ function Ta({ label: e, icon: t, items: n, align: r = "right", variant: i, size:
 		ref: f,
 		style: { position: "relative" },
 		"data-k-menu": "",
-		children: [/* @__PURE__ */ A(ci, {
+		children: [/* @__PURE__ */ A(li, {
 			label: e,
 			icon: t,
 			variant: i,
@@ -4674,7 +4674,7 @@ function Ta({ label: e, icon: t, items: n, align: r = "right", variant: i, size:
 			},
 			"aria-haspopup": "menu",
 			"aria-expanded": s
-		}), s && Ge(/* @__PURE__ */ A("div", {
+		}), s && Ke(/* @__PURE__ */ A("div", {
 			ref: p,
 			className: "k-popover",
 			role: "menu",
@@ -4704,7 +4704,7 @@ function Ta({ label: e, icon: t, items: n, align: r = "right", variant: i, size:
 	});
 }
 // src/ui/format.ts
-function Ea(e) {
+function Da(e) {
 	if (e == null) return "-";
 	if (e < 1024) return `${e} B`;
 	let t = [
@@ -4716,49 +4716,49 @@ function Ea(e) {
 	for (; n >= 1024 && r < t.length - 1;) n /= 1024, r++;
 	return `${n < 10 ? n.toFixed(1) : Math.round(n)} ${t[r]}`;
 }
-function Da(e, t = Date.now()) {
+function Oa(e, t = Date.now()) {
 	if (e == null || e === "") return "-";
 	let n = typeof e == "number" ? e : Date.parse(e);
 	if (Number.isNaN(n)) return String(e);
 	let r = Math.round((t - n) / 1e3);
-	return r < 0 ? Oa(n) : r < 45 ? N("format.ago.justNow") : r < 3600 ? N("format.ago.minutes", { n: Math.round(r / 60) }) : r < 86400 ? N("format.ago.hours", { n: Math.round(r / 3600) }) : r < 172800 ? N("format.ago.yesterday") : new Date(n).toLocaleDateString(At());
+	return r < 0 ? ka(n) : r < 45 ? N("format.ago.justNow") : r < 3600 ? N("format.ago.minutes", { n: Math.round(r / 60) }) : r < 86400 ? N("format.ago.hours", { n: Math.round(r / 3600) }) : r < 172800 ? N("format.ago.yesterday") : new Date(n).toLocaleDateString(jt());
 }
-function Oa(e) {
+function ka(e) {
 	if (e == null || e === "") return "-";
 	let t = new Date(typeof e == "number" ? e : Date.parse(e));
-	return Number.isNaN(t.getTime()) ? String(e) : t.toLocaleString(At(), {
+	return Number.isNaN(t.getTime()) ? String(e) : t.toLocaleString(jt(), {
 		dateStyle: "medium",
 		timeStyle: "short"
 	});
 }
 // src/admin/ui/index.tsx
 var q = (...e) => e.filter(Boolean).join(" ");
-function ka({ className: e, ...t }) {
-	return /* @__PURE__ */ A(fi, {
+function Aa({ className: e, ...t }) {
+	return /* @__PURE__ */ A(pi, {
 		...t,
 		className: q("ka-page", e)
 	});
 }
-var J = (e, t) => Wi.ok(e, t), Y = (e, t) => Wi.error(e, t), Aa = T(() => ({ req: null }));
+var J = (e, t) => Gi.ok(e, t), Y = (e, t) => Gi.error(e, t), ja = E(() => ({ req: null }));
 function X(e) {
-	return new Promise((t) => Aa.setState({ req: {
+	return new Promise((t) => ja.setState({ req: {
 		...e,
 		resolve: (e) => t(e !== !1)
 	} }));
 }
-function ja(e) {
-	return new Promise((t) => Aa.setState({ req: {
+function Ma(e) {
+	return new Promise((t) => ja.setState({ req: {
 		...e,
 		resolve: (e) => t(e === !1 ? null : e)
 	} }));
 }
-function Ma() {
-	let e = P(), t = Aa((e) => e.req), [n, r] = C("");
+function Na() {
+	let e = P(), t = ja((e) => e.req), [n, r] = w("");
 	v(() => r(t?.prompt?.initial ?? ""), [t]);
 	let i = (e) => {
-		t?.resolve(e), Aa.setState({ req: null });
+		t?.resolve(e), ja.setState({ req: null });
 	};
-	if (t?.typed) return /* @__PURE__ */ A(Ai, {
+	if (t?.typed) return /* @__PURE__ */ A(ji, {
 		open: !0,
 		title: t.title,
 		message: t.body,
@@ -4768,7 +4768,7 @@ function Ma() {
 		onConfirm: () => i("ok")
 	});
 	let a = !!t && (!t.prompt || n.trim().length > 0), o = () => a && i(t?.prompt ? n.trim() : "ok");
-	return /* @__PURE__ */ A(Ei, {
+	return /* @__PURE__ */ A(Di, {
 		open: !!t,
 		title: t?.title,
 		onClose: () => i(!1),
@@ -4798,7 +4798,7 @@ function Ma() {
 		})
 	});
 }
-function Na({ health: e, max: t, wide: n }) {
+function Pa({ health: e, max: t, wide: n }) {
 	let r = P();
 	if (!t) return null;
 	let i = Math.max(0, Math.min(100, Math.round((e ?? 0) / t * 100)));
@@ -4815,7 +4815,7 @@ function Na({ health: e, max: t, wide: n }) {
 		children: /* @__PURE__ */ A("i", { style: { width: `${i}%` } })
 	});
 }
-function Pa({ k: e, v: t, s: n }) {
+function Fa({ k: e, v: t, s: n }) {
 	return /* @__PURE__ */ j("div", {
 		className: "ka-stat",
 		children: [
@@ -4834,21 +4834,21 @@ function Pa({ k: e, v: t, s: n }) {
 		]
 	});
 }
-var Fa = ({ children: e }) => /* @__PURE__ */ A("div", {
+var Ia = ({ children: e }) => /* @__PURE__ */ A("div", {
 	className: "ka-stats",
 	children: e
-}), Ia = (e) => String(e).replace(/[^\p{L}\p{N}]/gu, "").slice(0, 2) || "?";
-function La({ name: e, online: t }) {
+}), La = (e) => String(e).replace(/[^\p{L}\p{N}]/gu, "").slice(0, 2) || "?";
+function Ra({ name: e, online: t }) {
 	let n = P();
 	return /* @__PURE__ */ j("span", {
 		className: "ka-avatar",
-		children: [Ia(e), t ? /* @__PURE__ */ A("i", {
+		children: [La(e), t ? /* @__PURE__ */ A("i", {
 			className: "ka-online",
 			title: n("admin.ui.online")
 		}) : null]
 	});
 }
-function Ra(e) {
+function za(e) {
 	if (e = Math.max(0, Math.round(e)), e < 60) return N("admin.ui.durS", { s: e });
 	let t = Math.floor(e / 60), n = Math.floor(t / 60), r = Math.floor(n / 24);
 	return r ? N("admin.ui.durDH", {
@@ -4859,60 +4859,60 @@ function Ra(e) {
 		m: t % 60
 	}) : N("admin.ui.durM", { m: t });
 }
-var za = (e) => e ? Ba(e * 1e3) : "-", Ba = (e) => {
+var Ba = (e) => e ? Va(e * 1e3) : "-", Va = (e) => {
 	let t = Math.round((Date.now() - e) / 1e3);
-	return t < 45 ? N("admin.ui.justNow") : t < 172800 ? N("admin.ui.ago", { dur: Ra(t) }) : new Date(e).toLocaleDateString(At(), {
+	return t < 45 ? N("admin.ui.justNow") : t < 172800 ? N("admin.ui.ago", { dur: za(t) }) : new Date(e).toLocaleDateString(jt(), {
 		month: "short",
 		day: "numeric"
 	});
-}, Va = (e) => e ? (/* @__PURE__ */ new Date(e * 1e3)).toLocaleString(At(), {
+}, Ha = (e) => e ? (/* @__PURE__ */ new Date(e * 1e3)).toLocaleString(jt(), {
 	month: "short",
 	day: "numeric",
 	hour: "2-digit",
 	minute: "2-digit"
-}) : "-", Ha = (e) => e ? `${Math.round(e.x)}, ${Math.round(e.y)}, ${Math.round(e.z)}` : "-", Ua = (e) => String(e).replace(/([a-z])([A-Z])/g, "$1 $2").replace(/^./, (e) => e.toUpperCase());
-function Wa(e, t) {
-	let [n, r] = C(e);
+}) : "-", Ua = (e) => e ? `${Math.round(e.x)}, ${Math.round(e.y)}, ${Math.round(e.z)}` : "-", Wa = (e) => String(e).replace(/([a-z])([A-Z])/g, "$1 $2").replace(/^./, (e) => e.toUpperCase());
+function Ga(e, t) {
+	let [n, r] = w(e);
 	return v(() => {
 		let n = setTimeout(() => r(e), t);
 		return () => clearTimeout(n);
 	}, [e, t]), n;
 }
-function Ga(e) {
-	let [t, n] = C(() => Date.now());
+function Ka(e) {
+	let [t, n] = w(() => Date.now());
 	return v(() => {
 		let t = setInterval(() => n(Date.now()), e);
 		return () => clearInterval(t);
 	}, [e]), t;
 }
 // src/admin/common.tsx
-function Ka(e) {
+function qa(e) {
 	return function(t) {
-		let n = On(), { id: r } = a();
-		return n || !r ? /* @__PURE__ */ A(e, { ...t }) : /* @__PURE__ */ A(En, {
+		let n = kn(), { id: r } = a();
+		return n || !r ? /* @__PURE__ */ A(e, { ...t }) : /* @__PURE__ */ A(Dn, {
 			serverId: r,
 			children: /* @__PURE__ */ A(e, { ...t })
 		});
 	};
 }
-function qa({ ops: e, children: t, what: n }) {
-	let r = P(), i = An(), a = (Array.isArray(e) ? e : [e]).filter((e) => !i.ops.has(e));
-	return i.session ? a.length ? /* @__PURE__ */ A(Pi, {
+function Ja({ ops: e, children: t, what: n }) {
+	let r = P(), i = jn(), a = (Array.isArray(e) ? e : [e]).filter((e) => !i.ops.has(e));
+	return i.session ? a.length ? /* @__PURE__ */ A(Fi, {
 		tone: "ember",
 		title: n ? r("admin.common.whatNeedsNewer", { what: n }) : r("admin.common.needsNewer"),
 		children: r("admin.common.noOpYet", { ops: a.map((e) => `'${e}'`).join(", ") })
 	}) : /* @__PURE__ */ A(k, { children: t }) : null;
 }
-function Ja() {
-	return An().state?.players ?? [];
+function Ya() {
+	return jn().state?.players ?? [];
 }
 var Z = (e) => e?.name || (e?.entity == null ? N("admin.common.someone") : N("admin.common.playerEntity", { entity: e.entity }));
-function Ya({ value: e, onChange: t, players: n, placeholder: r, exclude: i, id: a }) {
+function Xa({ value: e, onChange: t, players: n, placeholder: r, exclude: i, id: a }) {
 	let o = P(), s = n.filter((e) => e.entity !== i).map((e) => ({
 		value: String(e.entity),
 		label: Z(e)
 	}));
-	return /* @__PURE__ */ A(hi, {
+	return /* @__PURE__ */ A(gi, {
 		id: a,
 		value: e == null ? "" : String(e),
 		onChange: (e) => t(e ? Number(e) : null),
@@ -4922,7 +4922,7 @@ function Ya({ value: e, onChange: t, players: n, placeholder: r, exclude: i, id:
 		}, ...s]
 	});
 }
-function Xa(e) {
+function Za(e) {
 	switch (e) {
 		case "Common": return N("admin.players.rarities.common");
 		case "Uncommon": return N("admin.players.rarities.uncommon");
@@ -4932,14 +4932,14 @@ function Xa(e) {
 		default: return e;
 	}
 }
-var Za = (e) => typeof e == "string" && e.length > 0 ? e : null;
-function Qa(e, t) {
-	let n = e.definition ?? {}, r = Za(e.displayName) ?? Za(n.texts?.en?.name) ?? Za(n.texts?.["*"]?.name);
+var Qa = (e) => typeof e == "string" && e.length > 0 ? e : null;
+function $a(e, t) {
+	let n = e.definition ?? {}, r = Qa(e.displayName) ?? Qa(n.texts?.en?.name) ?? Qa(n.texts?.["*"]?.name);
 	if (r || e.kind !== "recipe") return r;
-	let i = Za(n.outputs?.[0]?.item);
+	let i = Qa(n.outputs?.[0]?.item);
 	return i ? t?.get(i) ?? null : null;
 }
-function $a() {
+function eo() {
 	let e = L("content_definitions", {}, {
 		enabled: F("content_definitions"),
 		staleTime: 3e4
@@ -4947,22 +4947,22 @@ function $a() {
 	return x(() => {
 		let t = /* @__PURE__ */ new Map();
 		for (let n of e.data ?? []) {
-			let e = n.kind === "item" ? Qa(n) : null;
+			let e = n.kind === "item" ? $a(n) : null;
 			e && t.set(n.name, e);
 		}
 		return t;
 	}, [e.data]);
 }
-var eo = (e) => e ? {
-	x: String(to(e.x)),
-	y: String(to(e.y)),
-	z: String(to(e.z))
+var to = (e) => e ? {
+	x: String(no(e.x)),
+	y: String(no(e.y)),
+	z: String(no(e.z))
 } : {
 	x: "",
 	y: "",
 	z: ""
-}, to = (e) => Math.round(e * 10) / 10;
-function no(e) {
+}, no = (e) => Math.round(e * 10) / 10;
+function ro(e) {
 	let t = {
 		x: Number(e.x),
 		y: Number(e.y),
@@ -4991,8 +4991,8 @@ function no(e) {
 		error: N("admin.common.coordsRange")
 	};
 }
-function ro({ value: e, onChange: t, idPrefix: n, what: r }) {
-	let i = P(), a = ii((e) => e.hosted > 0);
+function io({ value: e, onChange: t, idPrefix: n, what: r }) {
+	let i = P(), a = ai((e) => e.hosted > 0);
 	return /* @__PURE__ */ j("div", {
 		className: "ka-coords-box",
 		children: [/* @__PURE__ */ A("div", {
@@ -5017,31 +5017,31 @@ function ro({ value: e, onChange: t, idPrefix: n, what: r }) {
 			size: "s",
 			className: "ka-mapbtn",
 			onClick: async () => {
-				let n = await oi(r ? i("admin.pick.spot.titleFor", { what: r }) : i("admin.pick.spot.title"));
+				let n = await si(r ? i("admin.pick.spot.titleFor", { what: r }) : i("admin.pick.spot.title"));
 				n && (n.y === null ? (t({
-					x: String(to(n.x)),
+					x: String(no(n.x)),
 					y: e.y,
-					z: String(to(n.z))
-				}), e.y.trim() === "" && Y({ message: N("admin.pick.spot.noHeight") })) : t(eo({
+					z: String(no(n.z))
+				}), e.y.trim() === "" && Y({ message: N("admin.pick.spot.noHeight") })) : t(to({
 					x: n.x,
 					y: n.y,
 					z: n.z
 				})));
 			},
-			children: [/* @__PURE__ */ A(ye, { "aria-hidden": !0 }), i("admin.pick.spot.button")]
+			children: [/* @__PURE__ */ A(be, { "aria-hidden": !0 }), i("admin.pick.spot.button")]
 		}) : null]
 	});
 }
-var io = /^\d{17}$/, ao = /^(\*|[a-z0-9_:-]+(\.[a-z0-9_:-]+)*(\.\*)?)$/, oo = /^[A-Za-z0-9_:-]{1,40}$/, so = /^(?!\.)[A-Za-z0-9._-]{1,64}$/, co = /^(\[\d{1,4}\]\.)?[A-Za-z_][A-Za-z0-9_]*(\[\d{1,4}\])?(\.[A-Za-z_][A-Za-z0-9_]*(\[\d{1,4}\])?){0,8}$/;
-function lo(e, t = !1) {
+var ao = /^\d{17}$/, oo = /^(\*|[a-z0-9_:-]+(\.[a-z0-9_:-]+)*(\.\*)?)$/, so = /^[A-Za-z0-9_:-]{1,40}$/, co = /^(?!\.)[A-Za-z0-9._-]{1,64}$/, lo = /^(\[\d{1,4}\]\.)?[A-Za-z_][A-Za-z0-9_]*(\[\d{1,4}\])?(\.[A-Za-z_][A-Za-z0-9_]*(\[\d{1,4}\])?){0,8}$/;
+function uo(e, t = !1) {
 	let n = e.trim();
-	return !io.test(n) || !n.startsWith("765611") || t && BigInt(n) <= 76561197960265728n ? N("admin.common.steamIdFormat") : null;
+	return !ao.test(n) || !n.startsWith("765611") || t && BigInt(n) <= 76561197960265728n ? N("admin.common.steamIdFormat") : null;
 }
-function uo(e) {
+function fo(e) {
 	let t = e.trim().toLowerCase();
-	return t.startsWith("-") ? N("admin.common.nodeNoMinus") : !t || t.length > 128 || !ao.test(t) ? N("admin.common.nodeFormat") : null;
+	return t.startsWith("-") ? N("admin.common.nodeNoMinus") : !t || t.length > 128 || !oo.test(t) ? N("admin.common.nodeFormat") : null;
 }
-var fo = () => Dn(), po = 4e3, mo = [
+var po = () => On(), mo = 4e3, ho = [
 	"e",
 	"w",
 	"n",
@@ -5050,19 +5050,19 @@ var fo = () => Dn(), po = 4e3, mo = [
 	"nw",
 	"se",
 	"sw"
-], ho = (e) => Math.max(1, Math.min(po, e)), go = (e) => Math.round(e * 10) / 10;
-function _o(e, t = !1) {
-	return Number.isFinite(e) ? ho(t ? go(e) : Math.round(e)) : 1;
+], go = (e) => Math.max(1, Math.min(mo, e)), _o = (e) => Math.round(e * 10) / 10;
+function vo(e, t = !1) {
+	return Number.isFinite(e) ? go(t ? _o(e) : Math.round(e)) : 1;
 }
-function vo(e) {
-	let t = _o(2 * (Number.isFinite(e) && e > 0 ? e : 30));
+function yo(e) {
+	let t = vo(2 * (Number.isFinite(e) && e > 0 ? e : 30));
 	return {
 		x: t,
 		y: t,
 		z: t
 	};
 }
-function yo(e) {
+function bo(e) {
 	return {
 		min: {
 			x: e.cx - e.sx / 2,
@@ -5074,47 +5074,47 @@ function yo(e) {
 		}
 	};
 }
-function bo(e, t) {
+function xo(e, t) {
 	if (t === "move") return {
 		x: e.cx,
 		z: e.cz
 	};
-	let { min: n, max: r } = yo(e);
+	let { min: n, max: r } = bo(e);
 	return {
 		x: t.includes("e") ? r.x : t.includes("w") ? n.x : e.cx,
 		z: t.includes("n") ? r.z : t.includes("s") ? n.z : e.cz
 	};
 }
-function xo(e, t, n, r = {}) {
+function So(e, t, n, r = {}) {
 	let i = !!r.free;
 	if (t === "move") {
 		let t = r.from ?? {
 			x: e.cx,
 			z: e.cz
-		}, a = (e) => i ? go(e) : Math.round(e);
+		}, a = (e) => i ? _o(e) : Math.round(e);
 		return {
 			...e,
 			cx: e.cx + a(n.x - t.x),
 			cz: e.cz + a(n.z - t.z)
 		};
 	}
-	let { min: a, max: o } = yo(e), { sx: s, sz: c } = e, l = t.includes("e"), u = t.includes("w"), d = t.includes("n"), f = t.includes("s");
-	return l ? s = _o(n.x - a.x, i) : u && (s = _o(o.x - n.x, i)), d ? c = _o(n.z - a.z, i) : f && (c = _o(o.z - n.z, i)), r.square && (l || u) && (d || f) && (s = c = Math.max(s, c)), {
+	let { min: a, max: o } = bo(e), { sx: s, sz: c } = e, l = t.includes("e"), u = t.includes("w"), d = t.includes("n"), f = t.includes("s");
+	return l ? s = vo(n.x - a.x, i) : u && (s = vo(o.x - n.x, i)), d ? c = vo(n.z - a.z, i) : f && (c = vo(o.z - n.z, i)), r.square && (l || u) && (d || f) && (s = c = Math.max(s, c)), {
 		cx: l ? a.x + s / 2 : u ? o.x - s / 2 : e.cx,
 		cz: d ? a.z + c / 2 : f ? o.z - c / 2 : e.cz,
 		sx: s,
 		sz: c
 	};
 }
-var So = 1e3, Co = Math.log(po);
-function wo(e) {
-	return Math.round(Math.log(ho(Number.isFinite(e) ? e : 1)) / Co * So);
-}
+var Co = 1e3, wo = Math.log(mo);
 function To(e) {
-	let t = Math.exp(Math.max(0, Math.min(So, e)) / So * Co), n = t < 50 ? 1 : t < 200 ? 5 : t < 1e3 ? 10 : 50;
-	return ho(Math.round(t / n) * n);
+	return Math.round(Math.log(go(Number.isFinite(e) ? e : 1)) / wo * Co);
 }
-var Eo = [
+function Eo(e) {
+	let t = Math.exp(Math.max(0, Math.min(Co, e)) / Co * wo), n = t < 50 ? 1 : t < 200 ? 5 : t < 1e3 ? 10 : 50;
+	return go(Math.round(t / n) * n);
+}
+var Do = [
 	{
 		key: "low",
 		h: 10
@@ -5129,25 +5129,25 @@ var Eo = [
 	},
 	{
 		key: "sky",
-		h: po
+		h: mo
 	}
-], Do = (e) => Number.isInteger(e) ? String(e) : e.toFixed(1);
-function Oo(e) {
-	return N("admin.zones.shape.boxSize", {
-		x: Do(e.x),
-		z: Do(e.z),
-		y: Do(e.y)
-	});
-}
+], Oo = (e) => Number.isInteger(e) ? String(e) : e.toFixed(1);
 function ko(e) {
-	return N("admin.zones.shape.boxShort", {
-		x: Do(e.x),
-		z: Do(e.z),
-		y: Do(e.y)
+	return N("admin.zones.shape.boxSize", {
+		x: Oo(e.x),
+		z: Oo(e.z),
+		y: Oo(e.y)
 	});
 }
-var Ao = (e) => Math.round(e.x * e.z);
-function jo(e) {
+function Ao(e) {
+	return N("admin.zones.shape.boxShort", {
+		x: Oo(e.x),
+		z: Oo(e.z),
+		y: Oo(e.y)
+	});
+}
+var jo = (e) => Math.round(e.x * e.z);
+function Mo(e) {
 	let t = e;
 	return !!t && [
 		t.x,
@@ -5155,11 +5155,11 @@ function jo(e) {
 		t.z
 	].every((e) => typeof e == "number" && Number.isFinite(e) && e >= 1 && e <= 4e3);
 }
-function Mo(e, t, n, r, i = .62) {
+function No(e, t, n, r, i = .62) {
 	return Math.min(n * i / Math.max(e, 1), r * i / Math.max(t, 1));
 }
 // src/admin/zones.ts
-var No = [
+var Po = [
 	"build",
 	"break",
 	"terraform",
@@ -5167,14 +5167,14 @@ var No = [
 	"loot",
 	"craft",
 	"spawn"
-], Po = ["transfer", "altar"], Fo = [
+], Fo = ["transfer", "altar"], Io = [
 	"build",
 	"break",
 	"terraform",
 	"interact",
 	"loot"
 ];
-function Io(e) {
+function Lo(e) {
 	switch (e) {
 		case "build": return N("admin.zones.action.build");
 		case "break": return N("admin.zones.action.break");
@@ -5188,7 +5188,7 @@ function Io(e) {
 		default: return e;
 	}
 }
-function Lo(e) {
+function Ro(e) {
 	switch (e) {
 		case "build": return N("admin.zones.actionHint.build");
 		case "break": return N("admin.zones.actionHint.break");
@@ -5202,22 +5202,22 @@ function Lo(e) {
 		default: return;
 	}
 }
-var Ro = () => ({
+var zo = () => ({
 	name: "",
 	x: "",
 	y: "",
 	z: "",
 	radius: "30",
-	deny: [...Fo],
+	deny: [...Io],
 	owners: [],
 	allowAdmins: !0,
 	editing: !1
 });
-function zo(e) {
+function Bo(e) {
 	return (e?.zoneShapes ?? []).filter((e) => e === "sphere" || e === "box");
 }
-function Bo(e) {
-	return e.shape === "box" ? !e.base && jo(e.size) && e.pos ? {
+function Vo(e) {
+	return e.shape === "box" ? !e.base && Mo(e.size) && e.pos ? {
 		min: {
 			x: e.pos.x - e.size.x / 2,
 			z: e.pos.z - e.size.z / 2
@@ -5235,7 +5235,7 @@ function Bo(e) {
 			x: Math.max(e.min.x, e.max.x),
 			z: Math.max(e.min.z, e.max.z)
 		}
-	} : jo(e.size) && e.pos ? {
+	} : Mo(e.size) && e.pos ? {
 		min: {
 			x: e.pos.x - e.size.x / 2,
 			z: e.pos.z - e.size.z / 2
@@ -5246,8 +5246,8 @@ function Bo(e) {
 		}
 	} : null : null;
 }
-function Vo(e) {
-	let t = (e) => Number.isFinite(e) ? Math.max(1, Math.min(po, e)) : 1, n = e.size ? {
+function Ho(e) {
+	let t = (e) => Number.isFinite(e) ? Math.max(1, Math.min(mo, e)) : 1, n = e.size ? {
 		x: t(e.size.x),
 		y: t(e.size.y),
 		z: t(e.size.z)
@@ -5257,10 +5257,10 @@ function Vo(e) {
 		size: n
 	};
 }
-function Ho(e) {
-	return e.base ? N("admin.zones.fx.followsBase") : e.shape === "box" && jo(e.size) ? Oo(e.size) : N("admin.map.metres", { n: Math.round(e.radius) });
+function Uo(e) {
+	return e.base ? N("admin.zones.fx.followsBase") : e.shape === "box" && Mo(e.size) ? ko(e.size) : N("admin.map.metres", { n: Math.round(e.radius) });
 }
-function Uo(e, t, n = 4) {
+function Wo(e, t, n = 4) {
 	let r = e === "safe";
 	return {
 		deny: [],
@@ -5273,22 +5273,22 @@ function Uo(e, t, n = 4) {
 		calm: r && t.calm
 	};
 }
-function Wo(e) {
+function Go(e) {
 	let t = !e.deny.length && !e.owners.length && e.allowAdmins && !e.kinds?.length && !e.base;
 	return t && e.pvp === "safe" ? "safe" : t && e.pvp === "arena" && e.heal == null && !e.calm ? "pvp" : "custom";
 }
-var Go = (e) => e.pvp === "arena" ? "pvp" : e.pvp === "safe" ? "safe" : "plain";
-function Ko(e) {
+var Ko = (e) => e.pvp === "arena" ? "pvp" : e.pvp === "safe" ? "safe" : "plain";
+function qo(e) {
 	return !e.calm || e.calmActive !== !1 ? null : e.calmReason ? N("admin.zones.fx.calmOffWhy", { reason: e.calmReason }) : N("admin.zones.fx.calmOff");
 }
-function qo(e) {
+function Jo(e) {
 	let t = [];
-	return e.pvp && t.push(N(`admin.zones.pvp.${e.pvp}`)), e.heal != null && t.push(N("admin.zones.fx.heals")), e.calm && t.push(e.calmActive === !1 ? N("admin.zones.fx.calmIdle") : N("admin.zones.fx.calms")), t.push(Ho(e)), e.deny.length && t.push(N("admin.zones.fx.refuses", { deny: e.deny.map((e) => Io(e)).join(", ") })), t.join(" · ");
+	return e.pvp && t.push(N(`admin.zones.pvp.${e.pvp}`)), e.heal != null && t.push(N("admin.zones.fx.heals")), e.calm && t.push(e.calmActive === !1 ? N("admin.zones.fx.calmIdle") : N("admin.zones.fx.calms")), t.push(Uo(e)), e.deny.length && t.push(N("admin.zones.fx.refuses", { deny: e.deny.map((e) => Lo(e)).join(", ") })), t.join(" · ");
 }
-function Jo(e, t = !1, n = [], r = []) {
+function Yo(e, t = !1, n = [], r = []) {
 	let i = e.name.trim();
 	if (!i || i.length > 64) return { error: N("admin.zones.nameRange") };
-	let a = t ? [...No, ...Po] : No, o = t && e.base ? e.base : null, s = t && e.pvp ? e.pvp : null, c = t && n.includes("heal"), l = t && n.includes("calm"), u = c && e.heal != null ? e.heal : null;
+	let a = t ? [...Po, ...Fo] : Po, o = t && e.base ? e.base : null, s = t && e.pvp ? e.pvp : null, c = t && n.includes("heal"), l = t && n.includes("calm"), u = c && e.heal != null ? e.heal : null;
 	if (u !== null && !(u >= 1 && u <= 25)) return { error: N("admin.zones.healRange", {
 		min: 1,
 		max: 25
@@ -5311,9 +5311,9 @@ function Jo(e, t = !1, n = [], r = []) {
 			i.z
 		].every((e) => e >= -1e6 && e <= 1e6)) return { error: N("admin.zones.centreRange") };
 		let a = t && r.includes("box");
-		if (e.shape === "box" && (a || !e.editing || jo(e.size))) {
+		if (e.shape === "box" && (a || !e.editing || Mo(e.size))) {
 			if (a) {
-				if (!jo(e.size)) return { error: N("admin.zones.shape.sizeRange") };
+				if (!Mo(e.size)) return { error: N("admin.zones.shape.sizeRange") };
 				f = {
 					x: i.x,
 					y: i.y,
@@ -5343,10 +5343,10 @@ function Jo(e, t = !1, n = [], r = []) {
 			};
 		}
 	}
-	if (!e.deny.length && !s && u === null && !d || e.deny.some((e) => !a.includes(e))) return { error: N("admin.zones.pickDeny", { actions: (t ? a.map((e) => Io(e)) : a).join(", ") }) };
+	if (!e.deny.length && !s && u === null && !d || e.deny.some((e) => !a.includes(e))) return { error: N("admin.zones.pickDeny", { actions: (t ? a.map((e) => Lo(e)) : a).join(", ") }) };
 	if (e.owners.length > 64) return { error: N("admin.zones.ownersMax") };
 	for (let t of e.owners) {
-		let e = lo(t, !0);
+		let e = uo(t, !0);
 		if (e) return { error: e };
 	}
 	let p = [...new Set(e.deny)].sort((e, t) => a.indexOf(e) - a.indexOf(t)), m = {};
@@ -5359,40 +5359,40 @@ function Jo(e, t = !1, n = [], r = []) {
 		...m
 	} };
 }
-var Yo = T((e) => ({
+var Xo = E((e) => ({
 	name: null,
 	set: (t) => e({ name: t })
-})), Xo = T((e) => ({
+})), Zo = E((e) => ({
 	draft: null,
 	set: (t) => e({ draft: t })
-})), Zo = T((e) => ({
+})), Qo = E((e) => ({
 	focus: null,
 	set: (t) => e({ focus: t })
 }));
 // src/admin/pick/logic.ts
-function Qo(e) {
+function $o(e) {
 	return e.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 }
-var $o = (e) => e.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
-function es(e, t, n) {
-	let r = Qo(e.name), i = Qo(e.id), a = `${r} ${i} ${Qo(e.sub ?? "")} ${Qo(e.ref ?? "")}`, o = Qo(e.keywords ?? "");
-	return n.every((e) => a.includes(e) || e.length >= 3 && o.includes(e)) ? r.startsWith(t) ? 0 : $o(r).some((e) => e.startsWith(n[0])) ? 1 : i.startsWith(t) || $o(`${i} ${o} ${Qo(e.sub ?? "")} ${Qo(e.ref ?? "")}`).some((e) => e.startsWith(n[0])) ? 2 : r.includes(n[0]) ? 3 : 4 : -1;
+var es = (e) => e.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+function ts(e, t, n) {
+	let r = $o(e.name), i = $o(e.id), a = `${r} ${i} ${$o(e.sub ?? "")} ${$o(e.ref ?? "")}`, o = $o(e.keywords ?? "");
+	return n.every((e) => a.includes(e) || e.length >= 3 && o.includes(e)) ? r.startsWith(t) ? 0 : es(r).some((e) => e.startsWith(n[0])) ? 1 : i.startsWith(t) || es(`${i} ${o} ${$o(e.sub ?? "")} ${$o(e.ref ?? "")}`).some((e) => e.startsWith(n[0])) ? 2 : r.includes(n[0]) ? 3 : 4 : -1;
 }
-function ts(e) {
+function ns(e) {
 	let t = (e.ref ?? (e.id === e.name ? "" : e.id)).trim();
 	return t && t !== e.name ? t : null;
 }
-function ns(e, t) {
-	let n = Qo(t).trim().replace(/\s+/g, " ");
+function rs(e, t) {
+	let n = $o(t).trim().replace(/\s+/g, " ");
 	if (!n) return [...e];
 	let r = n.split(" ");
 	return e.map((e, t) => ({
 		o: e,
 		i: t,
-		s: es(e, n, r)
+		s: ts(e, n, r)
 	})).filter((e) => e.s >= 0).sort((e, t) => e.s - t.s || e.i - t.i).map((e) => e.o);
 }
-function rs(e, t = 80) {
+function is(e, t = 80) {
 	let n = e.slice(0, t), r = [];
 	for (let e of n) {
 		let t = e.group ?? "", n = r.find((e) => e.name === t);
@@ -5406,22 +5406,22 @@ function rs(e, t = 80) {
 		more: e.length - n.length
 	};
 }
-function is(e, t) {
+function as(e, t) {
 	let n = (t ?? "").trim().toLowerCase();
 	return n ? e.find((e) => e.id.toLowerCase() === n) ?? null : null;
 }
-function as(e, t) {
-	let n = is(e, t);
+function os(e, t) {
+	let n = as(e, t);
 	if (n) return n;
-	let r = Qo(t), i = e.filter((e) => Qo(e.name) === r);
+	let r = $o(t), i = e.filter((e) => $o(e.name) === r);
 	if (i.length) return i.length > 1 ? "ambiguous" : i[0];
 	let a = t.trim().toLowerCase(), o = a ? e.filter((e) => e.aliases?.some((e) => e.toLowerCase() === a)) : [];
 	return o.length > 1 ? "ambiguous" : o[0] ?? null;
 }
-function os(e, t) {
-	return as(e, t) !== null;
+function ss(e, t) {
+	return os(e, t) !== null;
 }
-function ss(e, t, n) {
+function cs(e, t, n) {
 	let r = {
 		open: !1,
 		at: -1
@@ -5482,7 +5482,7 @@ function ss(e, t, n) {
 		};
 	}
 }
-function cs(e, t) {
+function ls(e, t) {
 	let n = t.width <= 640, r = n ? 6 : 4, i = n ? t.width : Math.min(Math.max(e.right - e.left, 360), t.width - 16), a = n ? 0 : Math.max(8, Math.min(e.left, t.width - 8 - i)), o = t.height - e.bottom - r - (n ? 0 : 8), s = e.top - r - 8, c = o < 220 && s > o, l = Math.max(96, c ? s : o), u = n ? l : Math.min(360, l);
 	return c ? {
 		sheet: n,
@@ -5500,41 +5500,41 @@ function cs(e, t) {
 		maxHeight: u
 	};
 }
-function ls(e, t) {
+function us(e, t) {
 	return t.every((t) => e.right > t.left && e.left < t.right && e.bottom > t.top && e.top < t.bottom);
 }
-function us(e) {
+function ds(e) {
 	for (let t = e; t; t = t.parentNode) if (typeof t.getAttribute == "function" && t.getAttribute("aria-modal") === "true") return t;
 	return null;
 }
-var ds = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-function fs(e) {
+var fs = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+function ps(e) {
 	let t = e.trim();
-	return t.length < 3 || /\s/.test(t) ? !1 : ds.test(t) || /^#?\d{3,}$/.test(t) || /^0x[0-9a-f]+$/i.test(t) || /[_:]/.test(t) ? !0 : /^[a-z0-9_:-]+(\.[a-z0-9_:*-]+)+$/.test(t);
+	return t.length < 3 || /\s/.test(t) ? !1 : fs.test(t) || /^#?\d{3,}$/.test(t) || /^0x[0-9a-f]+$/i.test(t) || /[_:]/.test(t) ? !0 : /^[a-z0-9_:-]+(\.[a-z0-9_:*-]+)+$/.test(t);
 }
-function ps(e, t, n) {
+function ms(e, t, n) {
 	let r = t.trim();
 	if (!r) return n ? { kind: "clear" } : { kind: "revert" };
-	let i = (e) => e.id.toLowerCase() === n.trim().toLowerCase(), a = as(e, r);
+	let i = (e) => e.id.toLowerCase() === n.trim().toLowerCase(), a = os(e, r);
 	return a === "ambiguous" ? { kind: "revert" } : a ? i(a) ? { kind: "revert" } : {
 		kind: "pick",
 		option: a
-	} : fs(r) ? r === n ? { kind: "revert" } : {
+	} : ps(r) ? r === n ? { kind: "revert" } : {
 		kind: "raw",
 		id: r
 	} : { kind: "revert" };
 }
-var ms = (e) => {
+var hs = (e) => {
 	let t = String(e), n = t.indexOf(".");
 	return t.includes("e") ? 6 : n < 0 ? 0 : t.length - n - 1;
 };
-function hs(e, t, n) {
+function gs(e, t, n) {
 	let r = (e) => Math.min(n.max ?? Infinity, Math.max(n.min ?? -Infinity, e)), i = n.step && n.step > 0 ? n.step : 1;
 	if (e == null || !Number.isFinite(e)) return r(n.start ?? n.min ?? (n.above === void 0 ? 0 : n.above + i));
-	let a = e / i, o = Math.round(a), s = (Math.abs(a - o) < 1e-6 ? o + t : t > 0 ? Math.ceil(a) : Math.floor(a)) * i, c = Math.max(ms(i), ms(n.min ?? 0)), l = r(n.integer ? Math.round(s) : Number(s.toFixed(c)));
+	let a = e / i, o = Math.round(a), s = (Math.abs(a - o) < 1e-6 ? o + t : t > 0 ? Math.ceil(a) : Math.floor(a)) * i, c = Math.max(hs(i), hs(n.min ?? 0)), l = r(n.integer ? Math.round(s) : Number(s.toFixed(c)));
 	return n.above !== void 0 && l <= n.above ? e : l;
 }
-var gs = class {
+var _s = class {
 	o;
 	want = null;
 	busy = !1;
@@ -5565,23 +5565,23 @@ var gs = class {
 // src/admin/pick/controls.tsx
 function Q({ value: e, onCommit: t, label: n, unit: r, nullable: i, placeholder: a, disabled: o, id: s, width: c, ...l }) {
 	let u = P(), d = (n) => {
-		let r = hs(e, n, l);
+		let r = gs(e, n, l);
 		r !== e && t(r);
-	}, f = e !== null && (l.min !== void 0 && e <= l.min || l.above !== void 0 && hs(e, -1, l) === e), p = e !== null && l.max !== void 0 && e >= l.max, m = c ?? Math.min(110, 46 + 9 * String(l.max ?? 9999).length + (l.integer ? 0 : 14));
+	}, f = e !== null && (l.min !== void 0 && e <= l.min || l.above !== void 0 && gs(e, -1, l) === e), p = e !== null && l.max !== void 0 && e >= l.max, m = c ?? Math.min(110, 46 + 9 * String(l.max ?? 9999).length + (l.integer ? 0 : 14));
 	return /* @__PURE__ */ j("span", {
 		className: "ka-stepper",
 		role: "group",
 		"aria-label": n,
 		children: [
-			/* @__PURE__ */ A(ci, {
+			/* @__PURE__ */ A(li, {
 				size: "s",
 				className: "ka-step",
 				label: u("admin.pick.stepLess", { label: n }),
-				icon: /* @__PURE__ */ A(be, { "aria-hidden": !0 }),
+				icon: /* @__PURE__ */ A(xe, { "aria-hidden": !0 }),
 				disabled: o || f,
 				onClick: () => d(-1)
 			}),
-			/* @__PURE__ */ A(gi, {
+			/* @__PURE__ */ A(_i, {
 				id: s,
 				"aria-label": n,
 				value: e,
@@ -5595,11 +5595,11 @@ function Q({ value: e, onCommit: t, label: n, unit: r, nullable: i, placeholder:
 				onCommit: (e) => t(Number.isFinite(e) ? e : null),
 				style: { width: m }
 			}),
-			/* @__PURE__ */ A(ci, {
+			/* @__PURE__ */ A(li, {
 				size: "s",
 				className: "ka-step",
 				label: u("admin.pick.stepMore", { label: n }),
-				icon: /* @__PURE__ */ A(De, { "aria-hidden": !0 }),
+				icon: /* @__PURE__ */ A(Oe, { "aria-hidden": !0 }),
 				disabled: o || p,
 				onClick: () => d(1)
 			}),
@@ -5607,19 +5607,19 @@ function Q({ value: e, onCommit: t, label: n, unit: r, nullable: i, placeholder:
 				className: "ka-unit",
 				children: r
 			}) : null,
-			i && e !== null ? /* @__PURE__ */ A(ci, {
+			i && e !== null ? /* @__PURE__ */ A(li, {
 				size: "s",
 				className: "ka-step",
 				label: u("admin.pick.stepClear", { label: n }),
-				icon: /* @__PURE__ */ A(We, { "aria-hidden": !0 }),
+				icon: /* @__PURE__ */ A(Ge, { "aria-hidden": !0 }),
 				disabled: o,
 				onClick: () => t(null)
 			}) : null
 		]
 	});
 }
-function _s({ value: e, onChange: t, options: n, "aria-label": r, disabled: i, id: a, segmentedMax: o = 5, placeholder: s }) {
-	let c = P(), l = S(null), u = n.map((e) => typeof e == "string" ? {
+function vs({ value: e, onChange: t, options: n, "aria-label": r, disabled: i, id: a, segmentedMax: o = 5, placeholder: s }) {
+	let c = P(), l = C(null), u = n.map((e) => typeof e == "string" ? {
 		value: e,
 		label: e
 	} : e), d = u.some((t) => t.value === e), f = d || e === "" ? u : [{
@@ -5631,7 +5631,7 @@ function _s({ value: e, onChange: t, options: n, "aria-label": r, disabled: i, i
 			value: "",
 			label: s ?? c("admin.pick.choose")
 		}];
-		return /* @__PURE__ */ A(hi, {
+		return /* @__PURE__ */ A(gi, {
 			id: a,
 			"aria-label": r,
 			value: e,
@@ -5664,7 +5664,7 @@ function _s({ value: e, onChange: t, options: n, "aria-label": r, disabled: i, i
 		}, n.value))
 	});
 }
-function vs({ value: e, onChange: t, options: n, "aria-label": r, disabled: i }) {
+function ys({ value: e, onChange: t, options: n, "aria-label": r, disabled: i }) {
 	let a = n.map((e) => typeof e == "string" ? {
 		value: e,
 		label: e
@@ -5686,7 +5686,7 @@ function vs({ value: e, onChange: t, options: n, "aria-label": r, disabled: i })
 		}, n.value))
 	});
 }
-var ys = [
+var bs = [
 	"#e5484d",
 	"#f76b15",
 	"#ffc53d",
@@ -5698,7 +5698,7 @@ var ys = [
 	"#978365",
 	"#8b8d98"
 ];
-function bs({ value: e, onChange: t, "aria-label": n, colors: r = ys, disabled: i }) {
+function xs({ value: e, onChange: t, "aria-label": n, colors: r = bs, disabled: i }) {
 	let a = P(), o = e.toLowerCase(), s = !r.some((e) => e.toLowerCase() === o), c = r.length + 1, l = Math.ceil(c / Math.ceil(c / 6));
 	return /* @__PURE__ */ j("span", {
 		className: "ka-swatches",
@@ -5730,7 +5730,7 @@ function bs({ value: e, onChange: t, "aria-label": n, colors: r = ys, disabled: 
 	});
 }
 // src/admin/pages/zones/ZoneKinds.tsx
-function xs(e) {
+function Ss(e) {
 	let t = (e?.zoneEffects ?? []).filter((e) => e === "heal" || e === "calm"), n = t.includes("calm");
 	return {
 		heal: t.includes("heal"),
@@ -5739,24 +5739,24 @@ function xs(e) {
 		calmOff: n && e?.calmActive === !1 ? e.calmReason ?? "" : null
 	};
 }
-function Ss() {
-	return xs(L("gameplay_status", {}, { refetchInterval: 1e4 }).data);
+function Cs() {
+	return Ss(L("gameplay_status", {}, { refetchInterval: 1e4 }).data);
 }
-var Cs = {
+var ws = {
 	heal: !1,
 	calm: !0
-}, ws = [
+}, Ts = [
 	"pvp",
 	"safe",
 	"custom"
 ];
-function Ts({ value: e, onChange: t, fx: n, onFx: r, healRate: i = 4, effects: a, last: o }) {
-	let s = P(), c = S(null), l = e ? ws.indexOf(e) : -1, u = (e) => {
+function Es({ value: e, onChange: t, fx: n, onFx: r, healRate: i = 4, effects: a, last: o }) {
+	let s = P(), c = C(null), l = e ? Ts.indexOf(e) : -1, u = (e) => {
 		if (e.target.getAttribute("role") !== "radio") return;
 		let n = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
 		if (!n) return;
 		e.preventDefault();
-		let r = ws[l < 0 ? n > 0 ? 0 : ws.length - 1 : (l + n + ws.length) % ws.length];
+		let r = Ts[l < 0 ? n > 0 ? 0 : Ts.length - 1 : (l + n + Ts.length) % Ts.length];
 		t(r), requestAnimationFrame(() => c.current?.querySelector(`[data-kind="${r}"]`)?.focus());
 	}, d = (n, r) => ({
 		type: "button",
@@ -5785,7 +5785,7 @@ function Ts({ value: e, onChange: t, fx: n, onFx: r, healRate: i = 4, effects: a
 				/* @__PURE__ */ A("span", {
 					className: "ka-zkind-mark",
 					"aria-hidden": !0,
-					children: e === t ? /* @__PURE__ */ A(te, {}) : null
+					children: e === t ? /* @__PURE__ */ A(ne, {}) : null
 				})
 			]
 		}), e === t && o ? /* @__PURE__ */ A("div", {
@@ -5832,17 +5832,17 @@ function Ts({ value: e, onChange: t, fx: n, onFx: r, healRate: i = 4, effects: a
 		"aria-label": s("admin.zones.kind.label"),
 		onKeyDown: u,
 		children: [
-			h("pvp", 0, /* @__PURE__ */ A(Be, {}), s("admin.zones.pvp.arena"), s("admin.zones.kind.pvpText"), /* @__PURE__ */ A(Es, {})),
-			h("safe", 1, /* @__PURE__ */ A(Ne, {}), s("admin.zones.pvp.safe"), m, g),
-			o === "tile" ? h("custom", 2, /* @__PURE__ */ A(Ie, {}), s("admin.zones.kind.custom"), s("admin.zones.kind.customText")) : /* @__PURE__ */ j("button", {
+			h("pvp", 0, /* @__PURE__ */ A(Ve, {}), s("admin.zones.pvp.arena"), s("admin.zones.kind.pvpText"), /* @__PURE__ */ A(Ds, {})),
+			h("safe", 1, /* @__PURE__ */ A(Pe, {}), s("admin.zones.pvp.safe"), m, g),
+			o === "tile" ? h("custom", 2, /* @__PURE__ */ A(Le, {}), s("admin.zones.kind.custom"), s("admin.zones.kind.customText")) : /* @__PURE__ */ j("button", {
 				className: q("ka-zkind-link", e === "custom" && "on"),
 				...d("custom", 2),
-				children: [/* @__PURE__ */ A(Ie, { "aria-hidden": !0 }), s("admin.zones.kind.advanced")]
+				children: [/* @__PURE__ */ A(Le, { "aria-hidden": !0 }), s("admin.zones.kind.advanced")]
 			})
 		]
 	});
 }
-function Es() {
+function Ds() {
 	let e = P(), t = z("pvp_get"), n = z("pvp_set"), r = L("pvp_get", {}, {
 		enabled: t,
 		refetchInterval: 1e4
@@ -5882,11 +5882,11 @@ function Es() {
 	});
 }
 // src/admin/pages/zones/ZoneShape.tsx
-function Ds() {
-	return zo(L("gameplay_status", {}, { refetchInterval: 1e4 }).data);
+function Os() {
+	return Bo(L("gameplay_status", {}, { refetchInterval: 1e4 }).data);
 }
-function Os({ value: e, onChange: t, boxes: n }) {
-	let r = P(), i = S(null), a = (r) => {
+function ks({ value: e, onChange: t, boxes: n }) {
+	let r = P(), i = C(null), a = (r) => {
 		if (![
 			"ArrowLeft",
 			"ArrowRight",
@@ -5922,12 +5922,12 @@ function Os({ value: e, onChange: t, boxes: n }) {
 		role: "radiogroup",
 		"aria-label": r("admin.zones.shape.label"),
 		onKeyDown: a,
-		children: [o("sphere", /* @__PURE__ */ A(re, {}), r("admin.zones.shape.sphere"), r("admin.zones.shape.sphereText")), o("box", /* @__PURE__ */ A(D, {}), r("admin.zones.shape.box"), r("admin.zones.shape.boxText"), !n)]
+		children: [o("sphere", /* @__PURE__ */ A(ie, {}), r("admin.zones.shape.sphere"), r("admin.zones.shape.sphereText")), o("box", /* @__PURE__ */ A(O, {}), r("admin.zones.shape.box"), r("admin.zones.shape.boxText"), !n)]
 	});
 }
-var ks = (e) => Number.isInteger(e) ? String(e) : e.toFixed(1), As = (e, t, n) => Math.max(t, Math.min(n, Math.round(e * 10) / 10)), js = (e) => e.shiftKey ? 10 : e.altKey ? .1 : 1;
-function Ms({ label: e, value: t, onChange: n, min: r = 1, max: i = po, testid: a }) {
-	let o = P(), s = S(null), c = S(null), [l, u] = C(!1), d = S({
+var As = (e) => Number.isInteger(e) ? String(e) : e.toFixed(1), js = (e, t, n) => Math.max(t, Math.min(n, Math.round(e * 10) / 10)), Ms = (e) => e.shiftKey ? 10 : e.altKey ? .1 : 1;
+function Ns({ label: e, value: t, onChange: n, min: r = 1, max: i = mo, testid: a }) {
+	let o = P(), s = C(null), c = C(null), [l, u] = w(!1), d = C({
 		value: t,
 		onChange: n,
 		min: r,
@@ -5945,13 +5945,13 @@ function Ms({ label: e, value: t, onChange: n, min: r = 1, max: i = po, testid: 
 			let t = e.deltaY || e.deltaX;
 			if (!t) return;
 			e.preventDefault();
-			let { value: n, onChange: r, min: i, max: a } = d.current, o = As(n + (t < 0 ? 1 : -1) * js(e), i, a);
+			let { value: n, onChange: r, min: i, max: a } = d.current, o = js(n + (t < 0 ? 1 : -1) * Ms(e), i, a);
 			o !== n && r(o);
 		};
 		return e.addEventListener("wheel", t, { passive: !1 }), () => e.removeEventListener("wheel", t);
 	}, []);
 	let f = (e) => {
-		let a = As(e, r, i);
+		let a = js(e, r, i);
 		a !== t && n(a);
 	}, p = (e) => {
 		e.button === 0 && (e.currentTarget.setPointerCapture(e.pointerId), c.current = {
@@ -5960,7 +5960,7 @@ function Ms({ label: e, value: t, onChange: n, min: r = 1, max: i = po, testid: 
 		}, u(!0));
 	}, m = (e) => {
 		let t = c.current;
-		t && f(t.v + Math.trunc((e.clientX - t.x) / 4) * js(e));
+		t && f(t.v + Math.trunc((e.clientX - t.x) / 4) * Ms(e));
 	}, h = () => {
 		c.current = null, u(!1);
 	};
@@ -5973,7 +5973,7 @@ function Ms({ label: e, value: t, onChange: n, min: r = 1, max: i = po, testid: 
 		"aria-valuenow": t,
 		"aria-valuemin": r,
 		"aria-valuemax": i,
-		"aria-valuetext": o("admin.zones.metres", { n: ks(t) }),
+		"aria-valuetext": o("admin.zones.metres", { n: As(t) }),
 		title: o("admin.zones.shape.chipHint"),
 		"data-testid": a,
 		onPointerDown: p,
@@ -5981,16 +5981,16 @@ function Ms({ label: e, value: t, onChange: n, min: r = 1, max: i = po, testid: 
 		onPointerUp: h,
 		onPointerCancel: h,
 		onKeyDown: (e) => {
-			let n = js(e), a = e.key === "ArrowUp" || e.key === "ArrowRight" ? t + n : e.key === "ArrowDown" || e.key === "ArrowLeft" ? t - n : e.key === "PageUp" ? t + 10 : e.key === "PageDown" ? t - 10 : e.key === "Home" ? r : e.key === "End" ? i : null;
+			let n = Ms(e), a = e.key === "ArrowUp" || e.key === "ArrowRight" ? t + n : e.key === "ArrowDown" || e.key === "ArrowLeft" ? t - n : e.key === "PageUp" ? t + 10 : e.key === "PageDown" ? t - 10 : e.key === "Home" ? r : e.key === "End" ? i : null;
 			a !== null && (e.preventDefault(), f(a));
 		},
 		children: [/* @__PURE__ */ A("small", { children: e }), /* @__PURE__ */ j("b", { children: [/* @__PURE__ */ A("span", {
 			className: "ka-chip-n",
-			children: ks(t)
+			children: As(t)
 		}, t), " m"] })]
 	});
 }
-function Ns({ value: e, onChange: t }) {
+function Ps({ value: e, onChange: t }) {
 	let n = P();
 	return /* @__PURE__ */ j("div", {
 		className: "ka-zheight",
@@ -5999,19 +5999,19 @@ function Ns({ value: e, onChange: t }) {
 			type: "range",
 			className: "ka-zheight-range",
 			min: 0,
-			max: So,
+			max: Co,
 			step: 1,
-			value: wo(e),
+			value: To(e),
 			"aria-label": n("admin.zones.shape.height"),
-			"aria-valuetext": n("admin.zones.metres", { n: ks(e) }),
+			"aria-valuetext": n("admin.zones.metres", { n: As(e) }),
 			onChange: (n) => {
-				let r = To(Number(n.target.value));
+				let r = Eo(Number(n.target.value));
 				r !== e && t(r);
 			}
 		}), /* @__PURE__ */ j("div", {
 			className: "ka-zheight-side",
 			children: [
-				/* @__PURE__ */ A(Ms, {
+				/* @__PURE__ */ A(Ns, {
 					label: n("admin.zones.shape.height"),
 					value: e,
 					onChange: t,
@@ -6019,7 +6019,7 @@ function Ns({ value: e, onChange: t }) {
 				}),
 				/* @__PURE__ */ A("div", {
 					className: "ka-zheight-presets",
-					children: Eo.map((r) => /* @__PURE__ */ A("button", {
+					children: Do.map((r) => /* @__PURE__ */ A("button", {
 						type: "button",
 						className: q("ka-zpreset", e === r.h && "on"),
 						"aria-pressed": e === r.h,
@@ -6037,7 +6037,7 @@ function Ns({ value: e, onChange: t }) {
 		})]
 	});
 }
-var Ps = 280, Fs = 176, Is = 14, Ls = {
+var Fs = 280, Is = 176, Ls = 14, Rs = {
 	e: "ew-resize",
 	w: "ew-resize",
 	n: "ns-resize",
@@ -6048,17 +6048,17 @@ var Ps = 280, Fs = 176, Is = 14, Ls = {
 	se: "nwse-resize",
 	move: "move"
 };
-function Rs({ size: e, onChange: t }) {
-	let n = P(), r = S(null), i = S(null), [a, o] = C(null), s = a?.scale ?? Mo(e.x, e.z, Ps, Fs), c = a?.plan ?? {
+function zs({ size: e, onChange: t }) {
+	let n = P(), r = C(null), i = C(null), [a, o] = w(null), s = a?.scale ?? No(e.x, e.z, Fs, Is), c = a?.plan ?? {
 		cx: 0,
 		cz: 0,
 		sx: e.x,
 		sz: e.z
-	}, l = (e) => Ps / 2 + e * s, u = (e) => Fs / 2 - e * s, d = (e, t) => {
+	}, l = (e) => Fs / 2 + e * s, u = (e) => Is / 2 - e * s, d = (e, t) => {
 		let n = r.current.getBoundingClientRect();
 		return {
-			x: ((e.clientX - n.left) * Ps / n.width - Ps / 2) / t,
-			z: -((e.clientY - n.top) * Fs / n.height - Fs / 2) / t
+			x: ((e.clientX - n.left) * Fs / n.width - Fs / 2) / t,
+			z: -((e.clientY - n.top) * Is / n.height - Is / 2) / t
 		};
 	}, f = (t) => (n) => {
 		if (n.button !== 0) return;
@@ -6082,10 +6082,10 @@ function Rs({ size: e, onChange: t }) {
 	}, p = (e) => {
 		let n = i.current;
 		if (!n) return;
-		let r = d(e, n.scale), a = bo(n.start, n.grip), s = n.grip === "move" ? r : {
+		let r = d(e, n.scale), a = xo(n.start, n.grip), s = n.grip === "move" ? r : {
 			x: a.x + r.x - n.from.x,
 			z: a.z + r.z - n.from.z
-		}, c = xo(n.start, n.grip, s, {
+		}, c = So(n.start, n.grip, s, {
 			square: e.shiftKey,
 			free: e.altKey,
 			from: n.from
@@ -6101,13 +6101,13 @@ function Rs({ size: e, onChange: t }) {
 		}));
 	}, m = () => {
 		i.current = null, o(null);
-	}, h = l(c.cx - c.sx / 2), g = l(c.cx + c.sx / 2), _ = u(c.cz + c.sz / 2), v = u(c.cz - c.sz / 2), y = s * (Math.max(c.sx, c.sz) > 300 ? 100 : 10), b = l(c.cx), x = u(c.cz), w = g - h < 28 || v - _ < 28;
+	}, h = l(c.cx - c.sx / 2), g = l(c.cx + c.sx / 2), _ = u(c.cz + c.sz / 2), v = u(c.cz - c.sz / 2), y = s * (Math.max(c.sx, c.sz) > 300 ? 100 : 10), b = l(c.cx), x = u(c.cz), S = g - h < 28 || v - _ < 28;
 	return /* @__PURE__ */ A("figure", {
 		className: "ka-zplan",
 		"data-testid": "zone-plan",
 		children: /* @__PURE__ */ j("svg", {
 			ref: r,
-			viewBox: `0 0 ${Ps} ${Fs}`,
+			viewBox: `0 0 ${Fs} ${Is}`,
 			className: q(a && "drag"),
 			onPointerMove: p,
 			onPointerUp: m,
@@ -6120,16 +6120,16 @@ function Rs({ size: e, onChange: t }) {
 					width: y,
 					height: y,
 					patternUnits: "userSpaceOnUse",
-					x: Ps / 2,
-					y: Fs / 2,
+					x: Fs / 2,
+					y: Is / 2,
 					children: /* @__PURE__ */ A("path", {
 						d: `M ${y} 0 L 0 0 0 ${y}`,
 						className: "ka-zplan-gridline"
 					})
 				}) }),
 				y >= 6 ? /* @__PURE__ */ A("rect", {
-					width: Ps,
-					height: Fs,
+					width: Fs,
+					height: Is,
 					fill: "url(#ka-zplan-grid)"
 				}) : null,
 				/* @__PURE__ */ j("g", {
@@ -6156,24 +6156,24 @@ function Rs({ size: e, onChange: t }) {
 					x: (h + g) / 2,
 					y: Math.min(172, v + 15),
 					textAnchor: "middle",
-					children: n("admin.zones.metres", { n: ks(c.sx) })
+					children: n("admin.zones.metres", { n: As(c.sx) })
 				}),
 				/* @__PURE__ */ A("text", {
 					className: "ka-zplan-dim",
 					x: Math.min(276, g + 8),
 					y: (_ + v) / 2 + 5,
 					textAnchor: "start",
-					children: n("admin.zones.metres", { n: ks(c.sz) })
+					children: n("admin.zones.metres", { n: As(c.sz) })
 				}),
-				mo.map((e) => {
+				ho.map((e) => {
 					let t = e.length === 1;
-					if (w && !t) return null;
-					let r = bo(c, e), i = l(r.x), a = u(r.z);
-					return e === "e" ? i = Math.max(i, b + Is) : e === "w" ? i = Math.min(i, b - Is) : e === "n" ? a = Math.min(a, x - Is) : e === "s" && (a = Math.max(a, x + Is)), /* @__PURE__ */ j("g", {
+					if (S && !t) return null;
+					let r = xo(c, e), i = l(r.x), a = u(r.z);
+					return e === "e" ? i = Math.max(i, b + Ls) : e === "w" ? i = Math.min(i, b - Ls) : e === "n" ? a = Math.min(a, x - Ls) : e === "s" && (a = Math.max(a, x + Ls)), /* @__PURE__ */ j("g", {
 						className: q("ka-zplan-grip", t ? "side" : "corner"),
 						style: {
 							transform: `translate(${i}px, ${a}px)`,
-							cursor: Ls[e]
+							cursor: Rs[e]
 						},
 						onPointerDown: f(e),
 						"data-grip": e,
@@ -6197,23 +6197,23 @@ function Rs({ size: e, onChange: t }) {
 		})
 	});
 }
-function zs({ size: e }) {
+function Bs({ size: e }) {
 	let t = P();
 	return /* @__PURE__ */ j("p", {
 		className: "ka-zreadout",
 		"data-testid": "zone-size-readout",
 		"aria-live": "polite",
-		children: [/* @__PURE__ */ A("b", { children: Oo(e) }), /* @__PURE__ */ A("span", { children: t("admin.zones.shape.area", { n: Ao(e).toLocaleString() }) })]
+		children: [/* @__PURE__ */ A("b", { children: ko(e) }), /* @__PURE__ */ A("span", { children: t("admin.zones.shape.area", { n: jo(e).toLocaleString() }) })]
 	});
 }
-function Bs({ size: e, onSize: t, plan: n = !0 }) {
+function Vs({ size: e, onSize: t, plan: n = !0 }) {
 	let r = P();
 	return /* @__PURE__ */ j("div", {
 		className: "ka-zbox",
 		"data-testid": "zone-box-editor",
 		children: [
-			/* @__PURE__ */ A(zs, { size: e }),
-			n ? /* @__PURE__ */ A(Rs, {
+			/* @__PURE__ */ A(Bs, { size: e }),
+			n ? /* @__PURE__ */ A(zs, {
 				size: e,
 				onChange: (n) => t({
 					...e,
@@ -6227,7 +6227,7 @@ function Bs({ size: e, onSize: t, plan: n = !0 }) {
 			/* @__PURE__ */ j("div", {
 				className: "ka-zbox-sides",
 				children: [
-					/* @__PURE__ */ A(Ms, {
+					/* @__PURE__ */ A(Ns, {
 						label: r("admin.zones.shape.ew"),
 						value: e.x,
 						onChange: (n) => t({
@@ -6241,7 +6241,7 @@ function Bs({ size: e, onSize: t, plan: n = !0 }) {
 						"aria-hidden": !0,
 						children: "×"
 					}),
-					/* @__PURE__ */ A(Ms, {
+					/* @__PURE__ */ A(Ns, {
 						label: r("admin.zones.shape.ns"),
 						value: e.z,
 						onChange: (n) => t({
@@ -6252,7 +6252,7 @@ function Bs({ size: e, onSize: t, plan: n = !0 }) {
 					})
 				]
 			}),
-			/* @__PURE__ */ A(Ns, {
+			/* @__PURE__ */ A(Ps, {
 				value: e.y,
 				onChange: (n) => t({
 					...e,
@@ -6263,8 +6263,8 @@ function Bs({ size: e, onSize: t, plan: n = !0 }) {
 	});
 }
 // src/admin/map/altars.ts
-var Vs = "0.2.0-dev.31.32", Hs = /^#[0-9a-fA-F]{6}$/;
-function Us(e, t, n) {
+var Hs = "0.2.0-dev.31.32", Us = /^#[0-9a-fA-F]{6}$/;
+function Ws(e, t, n) {
 	return t?.length ? e.map((e) => {
 		let r = t.find((t) => t.present && t.altars.some((t) => t.entity === e.entity));
 		if (!r) return e;
@@ -6281,7 +6281,7 @@ function Us(e, t, n) {
 			...e,
 			title: l,
 			more: a,
-			color: i && Hs.test(i.color) ? i.color : e.color,
+			color: i && Us.test(i.color) ? i.color : e.color,
 			guarded: r.protect.on,
 			...r.key ? { base: {
 				key: r.key,
@@ -6291,8 +6291,8 @@ function Us(e, t, n) {
 		};
 	}) : e;
 }
-function Ws(e, t) {
-	if (Js(e.min) && Js(e.max)) return {
+function Gs(e, t) {
+	if (Ys(e.min) && Ys(e.max)) return {
 		min: {
 			x: Math.min(e.min.x, e.max.x),
 			z: Math.min(e.min.z, e.max.z)
@@ -6314,7 +6314,7 @@ function Ws(e, t) {
 		}
 	} : null;
 }
-function Gs(e, t) {
+function Ks(e, t) {
 	let n = [], r = /* @__PURE__ */ new Set();
 	for (let i of t ?? []) {
 		if (!i.present || !i.key) continue;
@@ -6324,7 +6324,7 @@ function Gs(e, t) {
 			n.push({
 				key: i.key,
 				name: i.name?.trim() || null,
-				box: Ws(i, e),
+				box: Gs(i, e),
 				altars: t
 			});
 		}
@@ -6337,10 +6337,10 @@ function Gs(e, t) {
 		altars: i
 	}), n;
 }
-function Ks(e, t) {
+function qs(e, t) {
 	let n = e.altars.length;
 	return e.altars.map((e, r) => {
-		let i = e.entity == null ? void 0 : t?.altars?.find((t) => t && t.entity === e.entity), a = (i?.name ?? e.name)?.trim(), o = Js(i?.pos) ? i.pos : Js(e.pos) ? e.pos : null, s = i ? i.level : e.level;
+		let i = e.entity == null ? void 0 : t?.altars?.find((t) => t && t.entity === e.entity), a = (i?.name ?? e.name)?.trim(), o = Ys(i?.pos) ? i.pos : Ys(e.pos) ? e.pos : null, s = i ? i.level : e.level;
 		return {
 			entity: e.entity,
 			id: e.id ?? "",
@@ -6349,22 +6349,22 @@ function Ks(e, t) {
 				of: n
 			}) : N("admin.map.altar")),
 			named: !!a,
-			level: qs(s) && s > 0 ? s : null,
+			level: Js(s) && s > 0 ? s : null,
 			pos: o ? {
 				x: o.x,
-				y: qs(o.y) ? o.y : 0,
+				y: Js(o.y) ? o.y : 0,
 				z: o.z
 			} : null,
 			abandoned: !!i?.abandoned
 		};
 	});
 }
-var qs = (e) => typeof e == "number" && Number.isFinite(e), Js = (e) => !!e && qs(e.x) && qs(e.z);
-function Ys(e) {
-	let t = (e?.altars ?? []).filter((e) => e && Js(e.pos ?? e.center)), n = /* @__PURE__ */ new Map();
+var Js = (e) => typeof e == "number" && Number.isFinite(e), Ys = (e) => !!e && Js(e.x) && Js(e.z);
+function Xs(e) {
+	let t = (e?.altars ?? []).filter((e) => e && Ys(e.pos ?? e.center)), n = /* @__PURE__ */ new Map();
 	for (let e of t) e.base && n.set(e.base, (n.get(e.base) ?? 0) + 1);
 	return t.map((e) => {
-		let t = Js(e.pos) ? e.pos : e.center, r = Js(e.center) ? e.center : t, i = qs(e.half?.x) ? Math.abs(e.half.x) : 0, a = qs(e.half?.z) ? Math.abs(e.half.z) : 0, o = N("admin.map.altarZone", {
+		let t = Ys(e.pos) ? e.pos : e.center, r = Ys(e.center) ? e.center : t, i = Js(e.half?.x) ? Math.abs(e.half.x) : 0, a = Js(e.half?.z) ? Math.abs(e.half.z) : 0, o = N("admin.map.altarZone", {
 			x: Math.round(i * 2),
 			z: Math.round(a * 2)
 		}), s = e.level ? N("admin.map.altarLevelZone", {
@@ -6373,13 +6373,13 @@ function Ys(e) {
 		}) : o, c = [N("admin.map.posXZH", {
 			x: Math.round(t.x),
 			z: Math.round(t.z),
-			h: Math.round(qs(t.y) ? t.y : 0)
+			h: Math.round(Js(t.y) ? t.y : 0)
 		})], l = e.base ? n.get(e.base) ?? 1 : 1;
 		return l > 1 && c.push(N("admin.map.altarBaseOf", { count: l })), e.abandoned && c.push(N("admin.map.altarAbandoned")), {
 			entity: e.entity,
 			x: t.x,
 			z: t.z,
-			y: qs(t.y) ? t.y : 0,
+			y: Js(t.y) ? t.y : 0,
 			cx: r.x,
 			cz: r.z,
 			hx: i,
@@ -6392,15 +6392,15 @@ function Ys(e) {
 		};
 	});
 }
-function Xs(e) {
+function Zs(e) {
 	let t = e?.altars?.length ?? 0;
-	return qs(e?.flameLevel) && qs(e?.limit) ? N("admin.map.altarsCountLimit", {
+	return Js(e?.flameLevel) && Js(e?.limit) ? N("admin.map.altarsCountLimit", {
 		count: t,
 		level: e.flameLevel,
 		limit: e.limit
 	}) : N("admin.map.altarsCount", { count: t });
 }
-function Zs(e, t) {
+function Qs(e, t) {
 	let n = /^v?(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?(?:\+.*)?$/, r = n.exec(e.trim()), i = n.exec(t.trim());
 	if (!r || !i) return null;
 	let a = (e) => e < 0 ? -1 : +(e > 0);
@@ -6417,43 +6417,43 @@ function Zs(e, t) {
 	}
 	return a(o.length - s.length);
 }
-function Qs(e) {
+function $s(e) {
 	if (!e.ready) return null;
 	if (!e.hasOp) {
-		let t = e.kiln ? Zs(e.kiln, Vs) : null;
+		let t = e.kiln ? Qs(e.kiln, Hs) : null;
 		return t === -1 ? N("admin.map.altarsNeedKilnRuns", {
-			version: Vs,
+			version: Hs,
 			kiln: e.kiln
-		}) : t === null ? N("admin.map.altarsNeedKiln", { version: Vs }) : null;
+		}) : t === null ? N("admin.map.altarsNeedKiln", { version: Hs }) : null;
 	}
 	return e.error ? N("admin.map.altarsError", { message: e.error }) : null;
 }
-function $s(e) {
+function ec(e) {
 	if (!e.ready || e.hasOp || !e.kiln) return !1;
-	let t = Zs(e.kiln, Vs);
+	let t = Qs(e.kiln, Hs);
 	return t === 0 || t === 1;
 }
-function ec(e, t) {
+function tc(e, t) {
 	let n = Math.hypot(t.x - e.x, t.z - e.z);
 	return Math.max(1, Math.min(2e3, Math.round(Number.isFinite(n) ? n : 1)));
 }
 // src/admin/map/reliefShader.ts
-var tc = "#version 300 es\nvoid main() {\n  gl_Position = vec4(gl_VertexID == 1 ? 3.0 : -1.0, gl_VertexID == 2 ? 3.0 : -1.0, 0.0, 1.0);\n}", nc = "#version 300 es\nprecision highp float;\nprecision highp int;\nprecision highp sampler2D;\nprecision highp sampler2DArray;\n\nuniform sampler2D u_nodes;        // coarse height, a node every 8 m, 0..1 = 0..4096 m\nuniform sampler2D u_cells;        // means over coarse cells: level 0 = 8 m, level 1 = 16 m\nuniform sampler2DArray u_fine;    // height offset, 1 m lattice, one layer per 1024 m tile, row by row from the north-west\nuniform sampler2DArray u_zones;   // R depth inside a zone, G zone level; 2 m lattice, same layers; see buildZonePyramid\n\nuniform vec2 u_origin;            // world position of the canvas's top-left corner: metres east and south of the north-west corner\nuniform float u_metresPerPixel;\nuniform float u_canvasHeight;\nuniform float u_pixelRatio;\nuniform int u_smoothLevel;        // lattice level for height, contours and broad shading (cell = 2^level m)\nuniform int u_fineLevel;          // lattice level for the shading's small features; at most u_smoothLevel\nuniform int u_zoneLevel;          // lattice level for the zones (cell = 2 * 2^level m)\nuniform float u_reliefGain;       // keeps the hillshade's contrast when a coarser level flattens the slopes\nuniform float u_contourStep;      // metres between the finest contour lines\nuniform float u_flame;            // zones above this level are dangerous\nuniform bool u_showZones;\nuniform float u_clock;            // seconds\n\nout vec4 o_colour;\n\nconst float WORLD_METRES = 10240.0;\nconst float NODE_METRES = 8.0;\nconst float NODE_RANGE = 4096.0;\nconst float FINE_RANGE = 255.0;\nconst float OUTER_LEVEL = 15.5;   // the Shroud beyond the playable land is level 16\nconst float STAIR_SLOPE = 0.44;   // how steep one 8-bit stair still looks on the 1 m lattice (half that a level up)\n\n// ---- lattice access -----------------------------------------------------------------------------------------------\n\n// 10 x 10 tiles of 2^bits samples: the texel and layer of one sample of the whole lattice, clamped to the world.\nivec3 inTile(ivec2 p, int bits) {\n  ivec2 q = clamp(p, ivec2(0), ivec2((10 << bits) - 1));\n  ivec2 tile = q >> bits;\n  return ivec3(q - (tile << bits), tile.y * 10 + tile.x);\n}\n\n// A quadratic B-spline along one axis at lattice position t: the first of its three samples, their weights and the\n// weights of the slope (per lattice cell). The result has a continuous slope.\nstruct Spline { int first; vec3 value; vec3 slope; };\n\nSpline splineAt(float t) {\n  float centre = floor(t + 0.5), f = t - centre;\n  float a = 0.5 - f, b = 0.5 + f;\n  return Spline(int(centre) - 1, vec3(0.5 * a * a, 0.75 - f * f, 0.5 * b * b), vec3(-a, -2.0 * f, b));\n}\n\n// Rewrites a spline over lattice samples as one over coarse nodes: each sample is bilinear between two nodes. A cell of\n// up to 4 m spans at most three nodes. nudge lines the axis up: a node sits on lattice sample 8i across, 8i - 1 down.\nSpline onNodes(Spline s, float cell, float nudge) {\n  Spline n = Spline(0, vec3(0.0), vec3(0.0));\n  for (int i = 0; i < 3; i++) {\n    float at = ((float(s.first + i) + 0.5) * cell - 0.5 + nudge) / NODE_METRES;\n    float whole = floor(at), part = at - whole;\n    if (i == 0) n.first = int(whole);\n    int k = int(whole) - n.first;\n    n.value[k] += s.value[i] * (1.0 - part);\n    n.value[k + 1] += s.value[i] * part;\n    n.slope[k] += s.slope[i] * (1.0 - part);\n    n.slope[k + 1] += s.slope[i] * part;\n  }\n  return n;\n}\n\n// ---- ground ---------------------------------------------------------------------------------------------------------\n\nstruct Ground { float metres; vec2 slope; };\n\nGround groundAt(vec2 world, int level) {\n  float cell = float(1 << level);\n  vec2 t = world / cell - 0.5;\n  Spline sx = splineAt(t.x), sy = splineAt(t.y);\n  float metres = 0.0;\n  vec2 rise = vec2(0.0);\n  bool coarse = level >= 3;\n  int cellLevel = level - 3;\n  ivec2 cellLast = ivec2((1280 >> max(cellLevel, 0)) - 1);\n  for (int j = 0; j < 3; j++) {\n    for (int i = 0; i < 3; i++) {\n      ivec2 p = ivec2(sx.first + i, sy.first + j);\n      float h = (texelFetch(u_fine, inTile(p, 10 - level), level).r - 0.5) * FINE_RANGE;\n      if (coarse) h += texelFetch(u_cells, clamp(p, ivec2(0), cellLast), cellLevel).r * NODE_RANGE;\n      metres += sx.value[i] * sy.value[j] * h;\n      rise += vec2(sx.slope[i] * sy.value[j], sx.value[i] * sy.slope[j]) * h;\n    }\n  }\n  if (!coarse) {\n    Spline nx = onNodes(sx, cell, 0.0), ny = onNodes(sy, cell, 1.0);\n    for (int j = 0; j < 3; j++) {\n      for (int i = 0; i < 3; i++) {\n        float h = texelFetch(u_nodes, clamp(ivec2(nx.first + i, ny.first + j), ivec2(0), ivec2(1279)), 0).r * NODE_RANGE;\n        metres += nx.value[i] * ny.value[j] * h;\n        rise += vec2(nx.slope[i] * ny.value[j], nx.value[i] * ny.slope[j]) * h;\n      }\n    }\n  }\n  return Ground(metres, rise / cell);\n}\n\n// The fine offsets are 8-bit, a metre per step, so a gentle slope is stored as a staircase, and the texture compression\n// adds blocks on top. Up close that would be all you see. So close-ups keep a smooth ground from a coarser level for the\n// height and the contours, and the shading adds back only the part of the fine slope that stands out from the smooth one\n// by more than a stair could: walls and cliffs stay, the stairs go.\nvec2 withoutStairs(vec2 fine, vec2 smoothed) {\n  vec2 extra = fine - smoothed;\n  float size = length(extra);\n  float stair = STAIR_SLOPE / float(1 << u_fineLevel);\n  return smoothed + extra * (max(0.0, size - stair) / max(size, 1e-4));\n}\n\n// ---- colour ---------------------------------------------------------------------------------------------------------\n\nconst int RAMP_STOPS = 9;\nconst float RAMP_METRES[RAMP_STOPS] = float[RAMP_STOPS](530.0, 610.0, 720.0, 860.0, 1040.0, 1300.0, 1650.0, 2050.0, 2420.0);\nconst vec3 RAMP_COLOUR[RAMP_STOPS] = vec3[RAMP_STOPS](\n  vec3(0.098, 0.094, 0.096), vec3(0.150, 0.134, 0.118), vec3(0.238, 0.203, 0.154), vec3(0.340, 0.272, 0.192),\n  vec3(0.425, 0.315, 0.208), vec3(0.505, 0.362, 0.245), vec3(0.625, 0.508, 0.398), vec3(0.792, 0.742, 0.668),\n  vec3(0.930, 0.908, 0.858));\n\nvec3 landColour(float metres) {\n  for (int i = 1; i < RAMP_STOPS; i++) {\n    if (metres < RAMP_METRES[i]) {\n      float a = clamp((metres - RAMP_METRES[i - 1]) / (RAMP_METRES[i] - RAMP_METRES[i - 1]), 0.0, 1.0);\n      return mix(RAMP_COLOUR[i - 1], RAMP_COLOUR[i], a);\n    }\n  }\n  return RAMP_COLOUR[RAMP_STOPS - 1];\n}\n\n// Light on a slope, 1 on flat ground: a sun in the north-west and a weaker fill on either side of it. The light wraps\n// past the point where a slope turns away from the sun, so steep shaded ground keeps its form instead of going flat.\nfloat sunlight(vec2 slope) {\n  vec3 normal = normalize(vec3(-slope, 1.0));\n  float key = dot(normal, vec3(-0.5417, -0.5417, 0.6428));\n  float west = dot(normal, vec3(-0.7077, 0.2932, 0.6428));\n  float north = dot(normal, vec3(0.2932, -0.7077, 0.6428));\n  float raw = 0.62 * key + 0.19 * west + 0.19 * north;\n  return max(0.0, raw + 0.42) / (0.6428 + 0.42);\n}\n\nvec3 shadeLand(vec3 colour, vec2 slope) {\n  float light = sunlight(slope * u_reliefGain);\n  vec3 lit = light < 1.0 ? mix(vec3(0.30, 0.26, 0.32), vec3(1.0), light) : mix(vec3(1.0), vec3(1.36, 1.28, 1.14), min(1.0, (light - 1.0) * 2.0));\n  return colour * lit;\n}\n\n// ---- contours -------------------------------------------------------------------------------------------------------\n\n// Coverage of the nearest line of one class. climb = metres of height per pixel, so metres / climb = pixels. minApart\n// and fullApart: how far apart, in CSS pixels, the class's lines must be to start showing and to show fully.\nfloat contourClass(float metres, float climb, float interval, float halfWidth, float minApart, float fullApart) {\n  float nearest = abs(metres / interval - floor(metres / interval + 0.5)) * interval;\n  float line = 1.0 - smoothstep(halfWidth - 0.6, halfWidth + 0.6, nearest / climb);\n  return line * smoothstep(minApart, fullApart, interval / climb / u_pixelRatio);\n}\n\nvec3 drawContours(vec3 colour, Ground g) {\n  float grade = length(g.slope);\n  float climb = max(grade * u_metresPerPixel, 1e-4);\n  float visible = smoothstep(0.003, 0.012, grade);\n  float hair = contourClass(g.metres, climb, u_contourStep * 0.25, 0.26 * u_pixelRatio, 26.0, 60.0);\n  float fine = contourClass(g.metres, climb, u_contourStep, 0.30 * u_pixelRatio, 5.0, 11.0);\n  float major = contourClass(g.metres, climb, u_contourStep * 5.0, 0.50 * u_pixelRatio, 5.0, 11.0);\n  float index = contourClass(g.metres, climb, u_contourStep * 25.0, 0.68 * u_pixelRatio, 5.0, 11.0);\n  colour = mix(colour, vec3(1.00, 0.94, 0.86), 0.10 * hair * visible);\n  colour = mix(colour, vec3(1.00, 0.93, 0.82), 0.20 * fine * visible);\n  colour = mix(colour, vec3(1.00, 0.90, 0.76), 0.36 * major * visible);\n  colour = mix(colour, vec3(1.00, 0.70, 0.42), 0.50 * index * visible);\n  return colour;\n}\n\n// ---- Shroud ---------------------------------------------------------------------------------------------------------\n\nstruct Veil { float depth; float danger; float outer; };\n\n// depth = mean distance signal; danger and outer = shares of the zone samples under this pixel. Samples outside every\n// zone do not vote, so a zone keeps its class right up to its border.\nVeil veilAt(vec2 world) {\n  float cell = 2.0 * float(1 << u_zoneLevel);\n  vec2 t = world / cell - 0.5;\n  Spline sx = splineAt(t.x), sy = splineAt(t.y);\n  Veil v = Veil(0.0, 0.0, 0.0);\n  float votes = 0.0;\n  for (int j = 0; j < 3; j++) {\n    for (int i = 0; i < 3; i++) {\n      vec2 z = texelFetch(u_zones, inTile(ivec2(sx.first + i, sy.first + j), 9 - u_zoneLevel), u_zoneLevel).rg;\n      float w = sx.value[i] * sy.value[j];\n      v.depth += w * z.r;\n      if (z.r > 0.004) {\n        float level = z.g * 255.0;\n        votes += w;\n        if (level > OUTER_LEVEL) v.outer += w;\n        else if (level > u_flame + 0.5) v.danger += w;\n      }\n    }\n  }\n  float total = max(votes, 1e-4);\n  v.danger /= total;\n  v.outer /= total;\n  return v;\n}\n\nfloat scatter(ivec2 p) {\n  uvec2 q = uvec2(p) * uvec2(1597334677u, 3812015801u);\n  uint h = (q.x ^ q.y) * 1597334677u;\n  return float(h >> 8) / 16777215.0;\n}\n\nfloat softNoise(vec2 q) {\n  vec2 whole = floor(q), f = q - whole;\n  f = f * f * (3.0 - 2.0 * f);\n  ivec2 p = ivec2(whole);\n  return mix(mix(scatter(p), scatter(p + ivec2(1, 0)), f.x), mix(scatter(p + ivec2(0, 1)), scatter(p + ivec2(1, 1)), f.x), f.y);\n}\n\n// Drifting cloud, about 300 pixels across at every zoom: two neighbouring scales cross-fade as the zoom changes.\nfloat mist(vec2 world) {\n  float scale = log2(u_metresPerPixel * 180.0), whole = floor(scale), between = scale - whole;\n  float size = exp2(whole);\n  vec2 wind = u_clock * vec2(0.016, 0.009);\n  float near = softNoise(world / size + wind) * 0.65 + softNoise(world / (size * 0.5) - wind * 1.7) * 0.35;\n  float far = softNoise(world / (size * 2.0) + wind * 0.6) * 0.65 + softNoise(world / size + wind) * 0.35;\n  return mix(near, far, between);\n}\n\n// Diagonal lines about 14-28 pixels apart. They stay on fixed world positions: every doubling of the zoom fades in a\n// line between each pair, so nothing jumps.\nfloat hatch(vec2 world) {\n  float scale = log2(u_metresPerPixel * 14.0 * u_pixelRatio), whole = ceil(scale);\n  float apart = exp2(whole), wide = smoothstep(0.55, 1.0, whole - scale);\n  float along = (world.x + world.y) * 0.7071 / apart;\n  float halfWidth = 0.7 * u_pixelRatio;\n  float toLine = abs(along - floor(along + 0.5)) * apart / u_metresPerPixel;\n  float toMiddle = (0.5 - abs(along - floor(along + 0.5))) * apart / u_metresPerPixel;\n  return max(1.0 - smoothstep(halfWidth - 0.6, halfWidth + 0.6, toLine), wide * (1.0 - smoothstep(halfWidth - 0.6, halfWidth + 0.6, toMiddle)));\n}\n\nvec3 drawVeil(vec3 colour, vec2 world, Veil v) {\n  float cover = smoothstep(0.0, 0.5, v.depth);\n  if (cover <= 0.0) return colour;\n  float edge = cover * (1.0 - smoothstep(0.12, 0.62, v.depth));\n  float cloud = mist(world);\n\n  float mistAlpha = cover * (0.20 + 0.26 * cloud);\n  vec3 cold = mix(colour, vec3(0.40, 0.55, 0.78), mistAlpha);\n  cold = mix(cold, vec3(0.62, 0.78, 0.95), 0.32 * edge);\n\n  float breath = 0.94 + 0.06 * sin(u_clock * 0.9);\n  float redAlpha = cover * (0.26 + 0.20 * cloud) * breath;\n  vec3 hot = mix(colour, vec3(0.86, 0.20, 0.08), redAlpha);\n  hot = mix(hot, vec3(1.00, 0.46, 0.16), cover * 0.34 * hatch(world));\n  hot = mix(hot, vec3(1.00, 0.52, 0.18), 0.62 * edge);\n\n  float darkAlpha = cover * (0.84 + 0.05 * cloud);\n  vec3 dark = mix(colour, vec3(0.040, 0.034, 0.032), darkAlpha);\n  dark = mix(dark, vec3(0.20, 0.17, 0.15), 0.30 * edge);\n\n  vec3 inside = mix(cold, hot, v.danger);\n  return mix(inside, dark, v.outer);\n}\n\n// ---- the picture ----------------------------------------------------------------------------------------------------\n\nvoid main() {\n  vec2 world = u_origin + vec2(gl_FragCoord.x, u_canvasHeight - gl_FragCoord.y) * u_metresPerPixel;\n  if (any(lessThan(world, vec2(0.0))) || any(greaterThanEqual(world, vec2(WORLD_METRES)))) {\n    o_colour = vec4(0.0);\n    return;\n  }\n  Ground ground = groundAt(world, u_smoothLevel);\n  vec2 slope = u_fineLevel < u_smoothLevel ? withoutStairs(groundAt(world, u_fineLevel).slope, ground.slope) : ground.slope;\n  vec3 colour = shadeLand(landColour(ground.metres), slope);\n  colour = drawContours(colour, ground);\n  if (u_showZones) colour = drawVeil(colour, world, veilAt(world));\n  // half a step of 8-bit dither keeps the dark gradients from banding\n  colour += (scatter(ivec2(gl_FragCoord.xy)) - 0.5) / 255.0;\n  o_colour = vec4(colour, 1.0);\n}", rc = "#version 300 es\nprecision highp float;\nprecision highp int;\nprecision highp sampler2DArray;\nuniform sampler2DArray u_source;\nuniform int u_layer;\nout vec4 o_colour;\nvoid main() {\n  ivec3 p = ivec3(ivec2(gl_FragCoord.xy) * 2, u_layer);\n  vec2 a = texelFetch(u_source, p, 0).rg;\n  vec2 b = texelFetch(u_source, p + ivec3(1, 0, 0), 0).rg;\n  vec2 c = texelFetch(u_source, p + ivec3(0, 1, 0), 0).rg;\n  vec2 d = texelFetch(u_source, p + ivec3(1, 1, 0), 0).rg;\n  o_colour = vec4((a.r + b.r + c.r + d.r) * 0.25, max(max(a.g, b.g), max(c.g, d.g)), 0.0, 1.0);\n}", ic = 10, ac = 10240, oc = 5, sc = 512, cc = 4;
-function lc(e, t, n) {
+var nc = "#version 300 es\nvoid main() {\n  gl_Position = vec4(gl_VertexID == 1 ? 3.0 : -1.0, gl_VertexID == 2 ? 3.0 : -1.0, 0.0, 1.0);\n}", rc = "#version 300 es\nprecision highp float;\nprecision highp int;\nprecision highp sampler2D;\nprecision highp sampler2DArray;\n\nuniform sampler2D u_nodes;        // coarse height, a node every 8 m, 0..1 = 0..4096 m\nuniform sampler2D u_cells;        // means over coarse cells: level 0 = 8 m, level 1 = 16 m\nuniform sampler2DArray u_fine;    // height offset, 1 m lattice, one layer per 1024 m tile, row by row from the north-west\nuniform sampler2DArray u_zones;   // R depth inside a zone, G zone level; 2 m lattice, same layers; see buildZonePyramid\n\nuniform vec2 u_origin;            // world position of the canvas's top-left corner: metres east and south of the north-west corner\nuniform float u_metresPerPixel;\nuniform float u_canvasHeight;\nuniform float u_pixelRatio;\nuniform int u_smoothLevel;        // lattice level for height, contours and broad shading (cell = 2^level m)\nuniform int u_fineLevel;          // lattice level for the shading's small features; at most u_smoothLevel\nuniform int u_zoneLevel;          // lattice level for the zones (cell = 2 * 2^level m)\nuniform float u_reliefGain;       // keeps the hillshade's contrast when a coarser level flattens the slopes\nuniform float u_contourStep;      // metres between the finest contour lines\nuniform float u_flame;            // zones above this level are dangerous\nuniform bool u_showZones;\nuniform float u_clock;            // seconds\n\nout vec4 o_colour;\n\nconst float WORLD_METRES = 10240.0;\nconst float NODE_METRES = 8.0;\nconst float NODE_RANGE = 4096.0;\nconst float FINE_RANGE = 255.0;\nconst float OUTER_LEVEL = 15.5;   // the Shroud beyond the playable land is level 16\nconst float STAIR_SLOPE = 0.44;   // how steep one 8-bit stair still looks on the 1 m lattice (half that a level up)\n\n// ---- lattice access -----------------------------------------------------------------------------------------------\n\n// 10 x 10 tiles of 2^bits samples: the texel and layer of one sample of the whole lattice, clamped to the world.\nivec3 inTile(ivec2 p, int bits) {\n  ivec2 q = clamp(p, ivec2(0), ivec2((10 << bits) - 1));\n  ivec2 tile = q >> bits;\n  return ivec3(q - (tile << bits), tile.y * 10 + tile.x);\n}\n\n// A quadratic B-spline along one axis at lattice position t: the first of its three samples, their weights and the\n// weights of the slope (per lattice cell). The result has a continuous slope.\nstruct Spline { int first; vec3 value; vec3 slope; };\n\nSpline splineAt(float t) {\n  float centre = floor(t + 0.5), f = t - centre;\n  float a = 0.5 - f, b = 0.5 + f;\n  return Spline(int(centre) - 1, vec3(0.5 * a * a, 0.75 - f * f, 0.5 * b * b), vec3(-a, -2.0 * f, b));\n}\n\n// Rewrites a spline over lattice samples as one over coarse nodes: each sample is bilinear between two nodes. A cell of\n// up to 4 m spans at most three nodes. nudge lines the axis up: a node sits on lattice sample 8i across, 8i - 1 down.\nSpline onNodes(Spline s, float cell, float nudge) {\n  Spline n = Spline(0, vec3(0.0), vec3(0.0));\n  for (int i = 0; i < 3; i++) {\n    float at = ((float(s.first + i) + 0.5) * cell - 0.5 + nudge) / NODE_METRES;\n    float whole = floor(at), part = at - whole;\n    if (i == 0) n.first = int(whole);\n    int k = int(whole) - n.first;\n    n.value[k] += s.value[i] * (1.0 - part);\n    n.value[k + 1] += s.value[i] * part;\n    n.slope[k] += s.slope[i] * (1.0 - part);\n    n.slope[k + 1] += s.slope[i] * part;\n  }\n  return n;\n}\n\n// ---- ground ---------------------------------------------------------------------------------------------------------\n\nstruct Ground { float metres; vec2 slope; };\n\nGround groundAt(vec2 world, int level) {\n  float cell = float(1 << level);\n  vec2 t = world / cell - 0.5;\n  Spline sx = splineAt(t.x), sy = splineAt(t.y);\n  float metres = 0.0;\n  vec2 rise = vec2(0.0);\n  bool coarse = level >= 3;\n  int cellLevel = level - 3;\n  ivec2 cellLast = ivec2((1280 >> max(cellLevel, 0)) - 1);\n  for (int j = 0; j < 3; j++) {\n    for (int i = 0; i < 3; i++) {\n      ivec2 p = ivec2(sx.first + i, sy.first + j);\n      float h = (texelFetch(u_fine, inTile(p, 10 - level), level).r - 0.5) * FINE_RANGE;\n      if (coarse) h += texelFetch(u_cells, clamp(p, ivec2(0), cellLast), cellLevel).r * NODE_RANGE;\n      metres += sx.value[i] * sy.value[j] * h;\n      rise += vec2(sx.slope[i] * sy.value[j], sx.value[i] * sy.slope[j]) * h;\n    }\n  }\n  if (!coarse) {\n    Spline nx = onNodes(sx, cell, 0.0), ny = onNodes(sy, cell, 1.0);\n    for (int j = 0; j < 3; j++) {\n      for (int i = 0; i < 3; i++) {\n        float h = texelFetch(u_nodes, clamp(ivec2(nx.first + i, ny.first + j), ivec2(0), ivec2(1279)), 0).r * NODE_RANGE;\n        metres += nx.value[i] * ny.value[j] * h;\n        rise += vec2(nx.slope[i] * ny.value[j], nx.value[i] * ny.slope[j]) * h;\n      }\n    }\n  }\n  return Ground(metres, rise / cell);\n}\n\n// The fine offsets are 8-bit, a metre per step, so a gentle slope is stored as a staircase, and the texture compression\n// adds blocks on top. Up close that would be all you see. So close-ups keep a smooth ground from a coarser level for the\n// height and the contours, and the shading adds back only the part of the fine slope that stands out from the smooth one\n// by more than a stair could: walls and cliffs stay, the stairs go.\nvec2 withoutStairs(vec2 fine, vec2 smoothed) {\n  vec2 extra = fine - smoothed;\n  float size = length(extra);\n  float stair = STAIR_SLOPE / float(1 << u_fineLevel);\n  return smoothed + extra * (max(0.0, size - stair) / max(size, 1e-4));\n}\n\n// ---- colour ---------------------------------------------------------------------------------------------------------\n\nconst int RAMP_STOPS = 9;\nconst float RAMP_METRES[RAMP_STOPS] = float[RAMP_STOPS](530.0, 610.0, 720.0, 860.0, 1040.0, 1300.0, 1650.0, 2050.0, 2420.0);\nconst vec3 RAMP_COLOUR[RAMP_STOPS] = vec3[RAMP_STOPS](\n  vec3(0.098, 0.094, 0.096), vec3(0.150, 0.134, 0.118), vec3(0.238, 0.203, 0.154), vec3(0.340, 0.272, 0.192),\n  vec3(0.425, 0.315, 0.208), vec3(0.505, 0.362, 0.245), vec3(0.625, 0.508, 0.398), vec3(0.792, 0.742, 0.668),\n  vec3(0.930, 0.908, 0.858));\n\nvec3 landColour(float metres) {\n  for (int i = 1; i < RAMP_STOPS; i++) {\n    if (metres < RAMP_METRES[i]) {\n      float a = clamp((metres - RAMP_METRES[i - 1]) / (RAMP_METRES[i] - RAMP_METRES[i - 1]), 0.0, 1.0);\n      return mix(RAMP_COLOUR[i - 1], RAMP_COLOUR[i], a);\n    }\n  }\n  return RAMP_COLOUR[RAMP_STOPS - 1];\n}\n\n// Light on a slope, 1 on flat ground: a sun in the north-west and a weaker fill on either side of it. The light wraps\n// past the point where a slope turns away from the sun, so steep shaded ground keeps its form instead of going flat.\nfloat sunlight(vec2 slope) {\n  vec3 normal = normalize(vec3(-slope, 1.0));\n  float key = dot(normal, vec3(-0.5417, -0.5417, 0.6428));\n  float west = dot(normal, vec3(-0.7077, 0.2932, 0.6428));\n  float north = dot(normal, vec3(0.2932, -0.7077, 0.6428));\n  float raw = 0.62 * key + 0.19 * west + 0.19 * north;\n  return max(0.0, raw + 0.42) / (0.6428 + 0.42);\n}\n\nvec3 shadeLand(vec3 colour, vec2 slope) {\n  float light = sunlight(slope * u_reliefGain);\n  vec3 lit = light < 1.0 ? mix(vec3(0.30, 0.26, 0.32), vec3(1.0), light) : mix(vec3(1.0), vec3(1.36, 1.28, 1.14), min(1.0, (light - 1.0) * 2.0));\n  return colour * lit;\n}\n\n// ---- contours -------------------------------------------------------------------------------------------------------\n\n// Coverage of the nearest line of one class. climb = metres of height per pixel, so metres / climb = pixels. minApart\n// and fullApart: how far apart, in CSS pixels, the class's lines must be to start showing and to show fully.\nfloat contourClass(float metres, float climb, float interval, float halfWidth, float minApart, float fullApart) {\n  float nearest = abs(metres / interval - floor(metres / interval + 0.5)) * interval;\n  float line = 1.0 - smoothstep(halfWidth - 0.6, halfWidth + 0.6, nearest / climb);\n  return line * smoothstep(minApart, fullApart, interval / climb / u_pixelRatio);\n}\n\nvec3 drawContours(vec3 colour, Ground g) {\n  float grade = length(g.slope);\n  float climb = max(grade * u_metresPerPixel, 1e-4);\n  float visible = smoothstep(0.003, 0.012, grade);\n  float hair = contourClass(g.metres, climb, u_contourStep * 0.25, 0.26 * u_pixelRatio, 26.0, 60.0);\n  float fine = contourClass(g.metres, climb, u_contourStep, 0.30 * u_pixelRatio, 5.0, 11.0);\n  float major = contourClass(g.metres, climb, u_contourStep * 5.0, 0.50 * u_pixelRatio, 5.0, 11.0);\n  float index = contourClass(g.metres, climb, u_contourStep * 25.0, 0.68 * u_pixelRatio, 5.0, 11.0);\n  colour = mix(colour, vec3(1.00, 0.94, 0.86), 0.10 * hair * visible);\n  colour = mix(colour, vec3(1.00, 0.93, 0.82), 0.20 * fine * visible);\n  colour = mix(colour, vec3(1.00, 0.90, 0.76), 0.36 * major * visible);\n  colour = mix(colour, vec3(1.00, 0.70, 0.42), 0.50 * index * visible);\n  return colour;\n}\n\n// ---- Shroud ---------------------------------------------------------------------------------------------------------\n\nstruct Veil { float depth; float danger; float outer; };\n\n// depth = mean distance signal; danger and outer = shares of the zone samples under this pixel. Samples outside every\n// zone do not vote, so a zone keeps its class right up to its border.\nVeil veilAt(vec2 world) {\n  float cell = 2.0 * float(1 << u_zoneLevel);\n  vec2 t = world / cell - 0.5;\n  Spline sx = splineAt(t.x), sy = splineAt(t.y);\n  Veil v = Veil(0.0, 0.0, 0.0);\n  float votes = 0.0;\n  for (int j = 0; j < 3; j++) {\n    for (int i = 0; i < 3; i++) {\n      vec2 z = texelFetch(u_zones, inTile(ivec2(sx.first + i, sy.first + j), 9 - u_zoneLevel), u_zoneLevel).rg;\n      float w = sx.value[i] * sy.value[j];\n      v.depth += w * z.r;\n      if (z.r > 0.004) {\n        float level = z.g * 255.0;\n        votes += w;\n        if (level > OUTER_LEVEL) v.outer += w;\n        else if (level > u_flame + 0.5) v.danger += w;\n      }\n    }\n  }\n  float total = max(votes, 1e-4);\n  v.danger /= total;\n  v.outer /= total;\n  return v;\n}\n\nfloat scatter(ivec2 p) {\n  uvec2 q = uvec2(p) * uvec2(1597334677u, 3812015801u);\n  uint h = (q.x ^ q.y) * 1597334677u;\n  return float(h >> 8) / 16777215.0;\n}\n\nfloat softNoise(vec2 q) {\n  vec2 whole = floor(q), f = q - whole;\n  f = f * f * (3.0 - 2.0 * f);\n  ivec2 p = ivec2(whole);\n  return mix(mix(scatter(p), scatter(p + ivec2(1, 0)), f.x), mix(scatter(p + ivec2(0, 1)), scatter(p + ivec2(1, 1)), f.x), f.y);\n}\n\n// Drifting cloud, about 300 pixels across at every zoom: two neighbouring scales cross-fade as the zoom changes.\nfloat mist(vec2 world) {\n  float scale = log2(u_metresPerPixel * 180.0), whole = floor(scale), between = scale - whole;\n  float size = exp2(whole);\n  vec2 wind = u_clock * vec2(0.016, 0.009);\n  float near = softNoise(world / size + wind) * 0.65 + softNoise(world / (size * 0.5) - wind * 1.7) * 0.35;\n  float far = softNoise(world / (size * 2.0) + wind * 0.6) * 0.65 + softNoise(world / size + wind) * 0.35;\n  return mix(near, far, between);\n}\n\n// Diagonal lines about 14-28 pixels apart. They stay on fixed world positions: every doubling of the zoom fades in a\n// line between each pair, so nothing jumps.\nfloat hatch(vec2 world) {\n  float scale = log2(u_metresPerPixel * 14.0 * u_pixelRatio), whole = ceil(scale);\n  float apart = exp2(whole), wide = smoothstep(0.55, 1.0, whole - scale);\n  float along = (world.x + world.y) * 0.7071 / apart;\n  float halfWidth = 0.7 * u_pixelRatio;\n  float toLine = abs(along - floor(along + 0.5)) * apart / u_metresPerPixel;\n  float toMiddle = (0.5 - abs(along - floor(along + 0.5))) * apart / u_metresPerPixel;\n  return max(1.0 - smoothstep(halfWidth - 0.6, halfWidth + 0.6, toLine), wide * (1.0 - smoothstep(halfWidth - 0.6, halfWidth + 0.6, toMiddle)));\n}\n\nvec3 drawVeil(vec3 colour, vec2 world, Veil v) {\n  float cover = smoothstep(0.0, 0.5, v.depth);\n  if (cover <= 0.0) return colour;\n  float edge = cover * (1.0 - smoothstep(0.12, 0.62, v.depth));\n  float cloud = mist(world);\n\n  float mistAlpha = cover * (0.20 + 0.26 * cloud);\n  vec3 cold = mix(colour, vec3(0.40, 0.55, 0.78), mistAlpha);\n  cold = mix(cold, vec3(0.62, 0.78, 0.95), 0.32 * edge);\n\n  float breath = 0.94 + 0.06 * sin(u_clock * 0.9);\n  float redAlpha = cover * (0.26 + 0.20 * cloud) * breath;\n  vec3 hot = mix(colour, vec3(0.86, 0.20, 0.08), redAlpha);\n  hot = mix(hot, vec3(1.00, 0.46, 0.16), cover * 0.34 * hatch(world));\n  hot = mix(hot, vec3(1.00, 0.52, 0.18), 0.62 * edge);\n\n  float darkAlpha = cover * (0.84 + 0.05 * cloud);\n  vec3 dark = mix(colour, vec3(0.040, 0.034, 0.032), darkAlpha);\n  dark = mix(dark, vec3(0.20, 0.17, 0.15), 0.30 * edge);\n\n  vec3 inside = mix(cold, hot, v.danger);\n  return mix(inside, dark, v.outer);\n}\n\n// ---- the picture ----------------------------------------------------------------------------------------------------\n\nvoid main() {\n  vec2 world = u_origin + vec2(gl_FragCoord.x, u_canvasHeight - gl_FragCoord.y) * u_metresPerPixel;\n  if (any(lessThan(world, vec2(0.0))) || any(greaterThanEqual(world, vec2(WORLD_METRES)))) {\n    o_colour = vec4(0.0);\n    return;\n  }\n  Ground ground = groundAt(world, u_smoothLevel);\n  vec2 slope = u_fineLevel < u_smoothLevel ? withoutStairs(groundAt(world, u_fineLevel).slope, ground.slope) : ground.slope;\n  vec3 colour = shadeLand(landColour(ground.metres), slope);\n  colour = drawContours(colour, ground);\n  if (u_showZones) colour = drawVeil(colour, world, veilAt(world));\n  // half a step of 8-bit dither keeps the dark gradients from banding\n  colour += (scatter(ivec2(gl_FragCoord.xy)) - 0.5) / 255.0;\n  o_colour = vec4(colour, 1.0);\n}", ic = "#version 300 es\nprecision highp float;\nprecision highp int;\nprecision highp sampler2DArray;\nuniform sampler2DArray u_source;\nuniform int u_layer;\nout vec4 o_colour;\nvoid main() {\n  ivec3 p = ivec3(ivec2(gl_FragCoord.xy) * 2, u_layer);\n  vec2 a = texelFetch(u_source, p, 0).rg;\n  vec2 b = texelFetch(u_source, p + ivec3(1, 0, 0), 0).rg;\n  vec2 c = texelFetch(u_source, p + ivec3(0, 1, 0), 0).rg;\n  vec2 d = texelFetch(u_source, p + ivec3(1, 1, 0), 0).rg;\n  o_colour = vec4((a.r + b.r + c.r + d.r) * 0.25, max(max(a.g, b.g), max(c.g, d.g)), 0.0, 1.0);\n}", ac = 10, oc = 10240, sc = 5, cc = 512, lc = 4;
+function uc(e, t, n) {
 	let r = e.createShader(t);
 	e.shaderSource(r, n), e.compileShader(r);
 	let i = e.getShaderInfoLog(r)?.trim();
 	if (!e.getShaderParameter(r, e.COMPILE_STATUS)) throw Error(i || "shader");
 	return i && console.warn(`relief shader: ${i}`), r;
 }
-function uc(e, t) {
+function dc(e, t) {
 	let n = e.createProgram();
-	e.attachShader(n, lc(e, e.VERTEX_SHADER, tc)), e.attachShader(n, lc(e, e.FRAGMENT_SHADER, t)), e.linkProgram(n);
+	e.attachShader(n, uc(e, e.VERTEX_SHADER, nc)), e.attachShader(n, uc(e, e.FRAGMENT_SHADER, t)), e.linkProgram(n);
 	let r = e.getProgramInfoLog(n)?.trim();
 	if (!e.getProgramParameter(n, e.LINK_STATUS)) throw Error(r || "link");
 	return r && console.warn(`relief shader: ${r}`), n;
 }
-function dc(e, t, n) {
+function fc(e, t, n) {
 	let r = e.createTexture();
 	e.bindTexture(e.TEXTURE_2D, r), e.texStorage2D(e.TEXTURE_2D, 2, e.R32F, n, n);
 	let i = n - 1, a = new Float32Array(n * n);
@@ -6471,18 +6471,18 @@ function dc(e, t, n) {
 	}
 	e.texSubImage2D(e.TEXTURE_2D, 0, 0, 0, n, n, e.RED, e.FLOAT, a), e.texSubImage2D(e.TEXTURE_2D, 1, 0, 0, o, o, e.RED, e.FLOAT, s), e.texParameteri(e.TEXTURE_2D, e.TEXTURE_MIN_FILTER, e.NEAREST_MIPMAP_NEAREST), e.texParameteri(e.TEXTURE_2D, e.TEXTURE_MAG_FILTER, e.NEAREST);
 }
-function fc(e, t, n) {
-	let r = uc(e, rc), i = e.createFramebuffer();
+function pc(e, t, n) {
+	let r = dc(e, ic), i = e.createFramebuffer();
 	e.useProgram(r), e.uniform1i(e.getUniformLocation(r, "u_source"), n);
 	let a = e.getUniformLocation(r, "u_layer");
 	e.bindFramebuffer(e.FRAMEBUFFER, i);
-	for (let n = 1; n < cc; n++) {
-		e.texParameteri(e.TEXTURE_2D_ARRAY, e.TEXTURE_BASE_LEVEL, n - 1), e.texParameteri(e.TEXTURE_2D_ARRAY, e.TEXTURE_MAX_LEVEL, n - 1), e.viewport(0, 0, sc >> n, sc >> n);
+	for (let n = 1; n < lc; n++) {
+		e.texParameteri(e.TEXTURE_2D_ARRAY, e.TEXTURE_BASE_LEVEL, n - 1), e.texParameteri(e.TEXTURE_2D_ARRAY, e.TEXTURE_MAX_LEVEL, n - 1), e.viewport(0, 0, cc >> n, cc >> n);
 		for (let r = 0; r < 100; r++) e.framebufferTextureLayer(e.FRAMEBUFFER, e.COLOR_ATTACHMENT0, t, n, r), e.uniform1i(a, r), e.drawArrays(e.TRIANGLES, 0, 3);
 	}
 	e.texParameteri(e.TEXTURE_2D_ARRAY, e.TEXTURE_BASE_LEVEL, 0), e.texParameteri(e.TEXTURE_2D_ARRAY, e.TEXTURE_MAX_LEVEL, 3), e.bindFramebuffer(e.FRAMEBUFFER, null), e.deleteFramebuffer(i), e.deleteProgram(r);
 }
-async function pc(e) {
+async function mc(e) {
 	let t = await fetch(e);
 	if (!t.ok) throw Error(`${e}: ${t.status}`);
 	return createImageBitmap(await t.blob(), {
@@ -6490,16 +6490,16 @@ async function pc(e) {
 		colorSpaceConversion: "none"
 	});
 }
-var mc = {
+var hc = {
 	base: null,
 	tiles: /* @__PURE__ */ new Map(),
 	root: "",
 	tileKey(e, t) {
-		let n = e / ac, r = (ac - t) / ac, i = Math.min(9, Math.max(0, Math.floor(n * ic))), a = Math.min(9, Math.max(0, Math.floor(r * ic)));
+		let n = e / oc, r = (oc - t) / oc, i = Math.min(9, Math.max(0, Math.floor(n * ac))), a = Math.min(9, Math.max(0, Math.floor(r * ac)));
 		return {
 			key: `${i}_${9 - a}`,
-			lx: n * ic - i,
-			ly: r * ic - a
+			lx: n * ac - i,
+			ly: r * ac - a
 		};
 	},
 	baseAt(e, t) {
@@ -6510,7 +6510,7 @@ var mc = {
 	},
 	quick(e, t) {
 		if (!this.base || e < 0 || t < 0 || e > 10240 || t > 10240) return null;
-		let n = e / ac, r = (ac - t) / ac, i = this.baseAt(n + .00390625 / ic, r + .00390625 / ic), a = this.tileKey(e, t), o = this.tiles.get(a.key);
+		let n = e / oc, r = (oc - t) / oc, i = this.baseAt(n + .00390625 / ac, r + .00390625 / ac), a = this.tileKey(e, t), o = this.tiles.get(a.key);
 		return o?.data && (i += (o.data[Math.min(1023, Math.floor(a.ly * 1024)) * 1024 + Math.min(1023, Math.floor(a.lx * 1024))] / 255 - .5) * 255), i;
 	},
 	async exact(e, t) {
@@ -6519,7 +6519,7 @@ var mc = {
 		if (!r) {
 			let e;
 			e = (async () => {
-				let t = await pc(`${this.root}gpu/d/${n.key}.webp`), r = new OffscreenCanvas(1024, 1024).getContext("2d", { willReadFrequently: !0 });
+				let t = await mc(`${this.root}gpu/d/${n.key}.webp`), r = new OffscreenCanvas(1024, 1024).getContext("2d", { willReadFrequently: !0 });
 				r.drawImage(t, 0, 0);
 				let i = r.getImageData(0, 0, 1024, 1024).data, a = /* @__PURE__ */ new Uint8Array(1048576);
 				for (let e = 0, t = 0; e < i.length; e += 4) a[t++] = i[e];
@@ -6533,7 +6533,7 @@ var mc = {
 		}
 		return this.quick(e, t);
 	}
-}, hc = class extends M.Layer {
+}, gc = class extends M.Layer {
 	canvas;
 	gl;
 	prog;
@@ -6563,13 +6563,13 @@ var mc = {
 		});
 		let r;
 		try {
-			r = uc(n, nc);
+			r = dc(n, rc);
 		} catch (e) {
 			return console.error(e), this.options.onError?.(String(e.message ?? e)), this;
 		}
 		this.prog = r, n.useProgram(r);
 		let i = /* @__PURE__ */ new Map();
-		return this.u = (e) => (i.has(e) || i.set(e, n.getUniformLocation(r, e)), i.get(e)), mc.root = this.options.root, this.load().then(() => {
+		return this.u = (e) => (i.has(e) || i.set(e, n.getUniformLocation(r, e)), i.get(e)), hc.root = this.options.root, this.load().then(() => {
 			this.ready = !0, t.style.visibility = "", this.redraw(), this.options.onReady?.();
 		}).catch((e) => {
 			console.error(e), this.options.onError?.(String(e?.message ?? e));
@@ -6605,17 +6605,17 @@ var mc = {
 		r();
 		let a = new Uint16Array(await new Response(i.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer()), o = new Float32Array(a.length);
 		for (let e = 0; e < a.length; e++) o[e] = a[e] / 65535;
-		mc.base = o, e.activeTexture(e.TEXTURE0), e.bindTexture(e.TEXTURE_2D, e.createTexture()), e.texImage2D(e.TEXTURE_2D, 0, e.R32F, 1280, 1280, 0, e.RED, e.FLOAT, o), e.texParameteri(e.TEXTURE_2D, e.TEXTURE_MIN_FILTER, e.NEAREST), e.texParameteri(e.TEXTURE_2D, e.TEXTURE_MAG_FILTER, e.NEAREST), e.activeTexture(e.TEXTURE1), dc(e, o, 1280), r();
+		hc.base = o, e.activeTexture(e.TEXTURE0), e.bindTexture(e.TEXTURE_2D, e.createTexture()), e.texImage2D(e.TEXTURE_2D, 0, e.R32F, 1280, 1280, 0, e.RED, e.FLOAT, o), e.texParameteri(e.TEXTURE_2D, e.TEXTURE_MIN_FILTER, e.NEAREST), e.texParameteri(e.TEXTURE_2D, e.TEXTURE_MAG_FILTER, e.NEAREST), e.activeTexture(e.TEXTURE1), fc(e, o, 1280), r();
 		let s = async (n, i, a, o, s, c) => {
 			e.activeTexture(e.TEXTURE0 + n);
 			let l = e.createTexture();
 			e.bindTexture(e.TEXTURE_2D_ARRAY, l), e.texStorage3D(e.TEXTURE_2D_ARRAY, o, s, a, a, 100), e.texParameteri(e.TEXTURE_2D_ARRAY, e.TEXTURE_MIN_FILTER, e.NEAREST_MIPMAP_NEAREST), e.texParameteri(e.TEXTURE_2D_ARRAY, e.TEXTURE_MAG_FILTER, e.NEAREST);
 			let u = [];
-			for (let e = 0; e < ic; e++) for (let t = 0; t < ic; t++) u.push([e, t]);
+			for (let e = 0; e < ac; e++) for (let t = 0; t < ac; t++) u.push([e, t]);
 			let d = 0, f = async () => {
 				for (; d < u.length;) {
-					let [o, s] = u[d++], f = await pc(`${t}gpu/${i}/${o}_${s}.webp`);
-					e.activeTexture(e.TEXTURE0 + n), e.bindTexture(e.TEXTURE_2D_ARRAY, l), e.texSubImage3D(e.TEXTURE_2D_ARRAY, 0, 0, 0, (9 - s) * ic + o, a, a, 1, c, e.UNSIGNED_BYTE, f), f.close?.(), r();
+					let [o, s] = u[d++], f = await mc(`${t}gpu/${i}/${o}_${s}.webp`);
+					e.activeTexture(e.TEXTURE0 + n), e.bindTexture(e.TEXTURE_2D_ARRAY, l), e.texSubImage3D(e.TEXTURE_2D_ARRAY, 0, 0, 0, (9 - s) * ac + o, a, a, 1, c, e.UNSIGNED_BYTE, f), f.close?.(), r();
 				}
 			};
 			return await Promise.all([
@@ -6627,7 +6627,7 @@ var mc = {
 				f()
 			]), l;
 		};
-		await s(2, "d", 1024, oc, e.R8, e.RED), e.activeTexture(e.TEXTURE2), e.generateMipmap(e.TEXTURE_2D_ARRAY), r(), fc(e, await s(3, "f", sc, cc, e.RG8, e.RG), 3), r(), e.useProgram(this.prog), [
+		await s(2, "d", 1024, sc, e.R8, e.RED), e.activeTexture(e.TEXTURE2), e.generateMipmap(e.TEXTURE_2D_ARRAY), r(), pc(e, await s(3, "f", cc, lc, e.RG8, e.RG), 3), r(), e.useProgram(this.prog), [
 			"u_nodes",
 			"u_cells",
 			"u_fine",
@@ -6653,45 +6653,45 @@ var mc = {
 		let u = this.u;
 		n.uniform2f(u("u_origin"), a.x, a.y), n.uniform1f(u("u_metresPerPixel"), o), n.uniform1f(u("u_canvasHeight"), t.height), n.uniform1f(u("u_pixelRatio"), i), n.uniform1i(u("u_smoothLevel"), c), n.uniform1i(u("u_fineLevel"), l), n.uniform1i(u("u_zoneLevel"), Math.max(0, Math.min(3, Math.round(s - 1)))), n.uniform1f(u("u_reliefGain"), 1.22 ** (c - 2) * 1.5), n.uniform1f(u("u_contourStep"), this.options.isolineSpacing), n.uniform1f(u("u_flame"), this.options.playerFogLevel), n.uniform1i(u("u_showZones"), +!!this.options.showFog), n.uniform1f(u("u_clock"), this.t / 1e3), n.drawArrays(n.TRIANGLES, 0, 3), this.fence || (this.fence = n.fenceSync(n.SYNC_GPU_COMMANDS_COMPLETE, 0), n.flush());
 	}
-}, gc = "kiln.admin.map.readability.v1", _c = {
+}, _c = "kiln.admin.map.readability.v1", vc = {
 	s: .8,
 	m: 1,
 	l: 1.3,
 	xl: 1.6
-}, vc = {
+}, yc = {
 	labelSize: "m",
 	iconSize: "m",
 	font: "original"
-}, yc = [
+}, bc = [
 	"original",
 	"sans",
 	"system"
-], bc = (e) => typeof e == "string" && Object.hasOwn(_c, e), xc = (e) => typeof e == "string" && yc.includes(e);
-function Sc(e) {
+], xc = (e) => typeof e == "string" && Object.hasOwn(vc, e), Sc = (e) => typeof e == "string" && bc.includes(e);
+function Cc(e) {
 	try {
 		let t = JSON.parse((e ?? localStorage).getItem("kiln.admin.map.readability.v1") ?? "null");
 		if (t && typeof t == "object" && !Array.isArray(t)) {
 			let e = t;
 			return {
-				labelSize: bc(e.labelSize) ? e.labelSize : vc.labelSize,
-				iconSize: bc(e.iconSize) ? e.iconSize : vc.iconSize,
-				font: xc(e.font) ? e.font : vc.font
+				labelSize: xc(e.labelSize) ? e.labelSize : yc.labelSize,
+				iconSize: xc(e.iconSize) ? e.iconSize : yc.iconSize,
+				font: Sc(e.font) ? e.font : yc.font
 			};
 		}
 	} catch {}
-	return { ...vc };
+	return { ...yc };
 }
-function Cc(e, t) {
+function wc(e, t) {
 	try {
-		(t ?? localStorage).setItem(gc, JSON.stringify(e));
+		(t ?? localStorage).setItem(_c, JSON.stringify(e));
 	} catch {}
 }
-function wc(e, t, n) {
-	return Math.max(12, Math.min(40, 6 + e * 5)) * t * _c[n] / 2;
+function Tc(e, t, n) {
+	return Math.max(12, Math.min(40, 6 + e * 5)) * t * vc[n] / 2;
 }
 // src/admin/map/engine.ts
-var Tc = 5;
-function Ec(e, t) {
+var Ec = 5;
+function Dc(e, t) {
 	let n = (e.langs ?? []).map((e) => e.code);
 	if (t && n.includes(t)) return t;
 	let r = typeof navigator < "u" ? [...navigator.languages ?? [], navigator.language].filter(Boolean) : [];
@@ -6703,15 +6703,15 @@ function Ec(e, t) {
 	}
 	return e.lang;
 }
-var Dc = (e) => e.source === "game" ? `game:${e.build ?? ""}` : "copy", Oc = {
+var Oc = (e) => e.source === "game" ? `game:${e.build ?? ""}` : "copy", kc = {
 	pvp: "#ff7f3c",
 	safe: "#7fd99a",
 	plain: "#8cbbe3"
-}, kc = {
+}, Ac = {
 	pvp: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 4l11 11M20 4L9 15M6.5 13.5l4 4M17.5 13.5l-4 4M5 19l2.5-2.5M19 19l-2.5-2.5\" /></svg>",
 	safe: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3l7 2.8v5.4c0 4.4-2.9 7.9-7 9.8-4.1-1.9-7-5.4-7-9.8V5.8z\" /><path d=\"M9 11.8l2.2 2.2 3.9-4.2\" /></svg>",
 	plain: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3l7 2.8v5.4c0 4.4-2.9 7.9-7 9.8-4.1-1.9-7-5.4-7-9.8V5.8z\" /></svg>"
-}, Ac = [
+}, jc = [
 	"e",
 	"w",
 	"n",
@@ -6721,17 +6721,17 @@ var Dc = (e) => e.source === "game" ? `game:${e.build ?? ""}` : "copy", Oc = {
 	"se",
 	"sw",
 	"move"
-], jc = "#f9c74f", Mc = {
+], Mc = "#f9c74f", Nc = {
 	spawns: "#e0533a",
 	gather: "#f2c14e",
 	ore: "#5fd3c4",
 	chests: "#f2c14e"
-}, Nc = {
+}, Pc = {
 	1: "p-chest-gold.webp",
 	2: "p-chest-silver.webp",
 	3: "p-chest-wood.webp"
 };
-function Pc(e) {
+function Fc(e) {
 	switch (e) {
 		case 1: return N("admin.map.chestGold");
 		case 2: return N("admin.map.chestSilver");
@@ -6745,17 +6745,17 @@ var $ = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 	">": "&gt;",
 	"\"": "&quot;",
 	"'": "&#39;"
-})[e]), Fc = (e) => e.y == null ? N("admin.map.posXZ", {
+})[e]), Ic = (e) => e.y == null ? N("admin.map.posXZ", {
 	x: Math.round(e.x),
 	z: Math.round(e.z)
 }) : N("admin.map.posXZH", {
 	x: Math.round(e.x),
 	z: Math.round(e.z),
 	h: Math.round(e.y)
-}), Ic = (e, t) => t ? N("admin.map.withLevel", {
+}), Lc = (e, t) => t ? N("admin.map.withLevel", {
 	label: e,
 	level: t
-}) : e, Lc = (e, t = "", n = "") => `<b>${$(e)}</b>${t ? `<span>${t}</span>` : ""}${n}`, Rc = class extends M.DivIcon {
+}) : e, Rc = (e, t = "", n = "") => `<b>${$(e)}</b>${t ? `<span>${t}</span>` : ""}${n}`, zc = class extends M.DivIcon {
 	hp;
 	team;
 	constructor(e, t, n = null) {
@@ -6765,7 +6765,7 @@ var $ = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 		let t = super.createIcon(e);
 		return this.hp != null && t.querySelector("em")?.style.setProperty("--hp", this.hp), this.team != null && (t.style.setProperty("--tc", this.team), t.dataset.team = "1"), t;
 	}
-}, zc = M.CircleMarker.extend({
+}, Bc = M.CircleMarker.extend({
 	options: {
 		scale: 1,
 		stroke: !1,
@@ -6776,7 +6776,7 @@ var $ = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 		dot: null
 	},
 	_project() {
-		this._radius = wc(this._map.getZoom(), this.options.scale ?? 1, this.options.size?.() ?? "m"), M.CircleMarker.prototype._project.call(this);
+		this._radius = Tc(this._map.getZoom(), this.options.scale ?? 1, this.options.size?.() ?? "m"), M.CircleMarker.prototype._project.call(this);
 	},
 	_clickTolerance() {
 		return M.CircleMarker.prototype._clickTolerance.call(this) + ((this.options.size?.() ?? "m") !== "m" && (this.options.item || this.options.ring) ? this._radius * .1 : 0);
@@ -6801,7 +6801,7 @@ var $ = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 		let a = e.item || e.ring ? .82 : 1;
 		n.drawImage(i, t.x - r * a / 2, t.y - r * a / 2, r * a, r * a), n.restore();
 	}
-}), Bc = class {
+}), Vc = class {
 	map;
 	root;
 	cb;
@@ -6829,7 +6829,7 @@ var $ = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 	draftHandle = null;
 	draftAt = null;
 	draftDragging = !1;
-	draftTint = jc;
+	draftTint = Mc;
 	boxRect = null;
 	boxGrips = /* @__PURE__ */ new Map();
 	boxPlan = null;
@@ -6847,7 +6847,7 @@ var $ = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 	active = !0;
 	chestLv = [5, 50];
 	surfaceOnly = !1;
-	readability = { ...vc };
+	readability = { ...yc };
 	constructor(e, t, n, r) {
 		this.root = t, this.cb = n;
 		let i = this.map = M.map(e, {
@@ -6877,7 +6877,7 @@ var $ = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 			weight: 1,
 			fill: !1,
 			interactive: !1
-		}).addTo(i), r.relief && document.createElement("canvas").getContext("webgl2") && (n.loading(N("admin.map.loadingRelief")), this.game = new hc({
+		}).addTo(i), r.relief && document.createElement("canvas").getContext("webgl2") && (n.loading(N("admin.map.loadingRelief")), this.game = new gc({
 			root: t,
 			isolineSpacing: r.look.spacing,
 			playerFogLevel: r.look.flame,
@@ -6909,22 +6909,22 @@ var $ = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 		};
 		i.on("zoomend", o), o(), i.on("layeradd", (e) => {
 			e.layer instanceof M.Marker && this.sizeMarker(e.layer);
-		}), this.setReadability(r.readability ?? vc);
+		}), this.setReadability(r.readability ?? yc);
 	}
 	destroy() {
 		this.active = !1, cancelAnimationFrame(this.raf), this.game?.pause(), this.map.remove();
 	}
 	bounds() {
-		return M.latLngBounds(this.map.unproject([0, ac], Tc), this.map.unproject([ac, 0], Tc));
+		return M.latLngBounds(this.map.unproject([0, oc], Ec), this.map.unproject([oc, 0], Ec));
 	}
 	toLL(e, t) {
-		return this.map.unproject([e, ac - t], Tc);
+		return this.map.unproject([e, oc - t], Ec);
 	}
 	fromLL(e) {
-		let t = this.map.project(e, Tc);
+		let t = this.map.project(e, Ec);
 		return {
 			x: t.x,
-			z: ac - t.y
+			z: oc - t.y
 		};
 	}
 	stop(e) {
@@ -6944,11 +6944,11 @@ var $ = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 		if (e.x < 0 || e.z < 0 || e.x > 10240 || e.z > 10240) return this.cb.coords(null);
 		this.cb.coords({
 			...e,
-			y: mc.quick(e.x, e.z)
+			y: hc.quick(e.x, e.z)
 		});
 		let t = ++this.coordReq;
-		mc.base && setTimeout(() => {
-			t === this.coordReq && mc.exact(e.x, e.z);
+		hc.base && setTimeout(() => {
+			t === this.coordReq && hc.exact(e.x, e.z);
 		}, 250);
 	}
 	spot(e) {
@@ -6959,7 +6959,7 @@ var $ = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 			pos: {
 				x: Math.round(t.x * 10) / 10,
 				z: Math.round(t.z * 10) / 10,
-				y: mc.quick(t.x, t.z)
+				y: hc.quick(t.x, t.z)
 			}
 		}, this.point(e));
 	}
@@ -6974,8 +6974,8 @@ var $ = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 	setReadability(e) {
 		this.readability = { ...e };
 		let t = this.map.getContainer();
-		t.style.setProperty("--map-text-scale", String(_c[e.labelSize])), t.style.setProperty("--map-icon-scale", String(_c[e.iconSize])), e.labelSize === "m" ? delete t.dataset.labelSize : t.dataset.labelSize = e.labelSize, e.iconSize === "m" ? delete t.dataset.iconSize : t.dataset.iconSize = e.iconSize, e.font === "original" ? delete t.dataset.labelFont : t.dataset.labelFont = e.font, this.map.eachLayer((t) => {
-			t instanceof M.Marker ? this.sizeMarker(t) : t instanceof M.CircleMarker && (t.options.className === "ka-enemy" ? t.setRadius(5 * _c[e.iconSize]) : t.redraw());
+		t.style.setProperty("--map-text-scale", String(vc[e.labelSize])), t.style.setProperty("--map-icon-scale", String(vc[e.iconSize])), e.labelSize === "m" ? delete t.dataset.labelSize : t.dataset.labelSize = e.labelSize, e.iconSize === "m" ? delete t.dataset.iconSize : t.dataset.iconSize = e.iconSize, e.font === "original" ? delete t.dataset.labelFont : t.dataset.labelFont = e.font, this.map.eachLayer((t) => {
+			t instanceof M.Marker ? this.sizeMarker(t) : t instanceof M.CircleMarker && (t.options.className === "ka-enemy" ? t.setRadius(5 * vc[e.iconSize]) : t.redraw());
 		}), this.layoutLabels();
 	}
 	sizeMarker(e) {
@@ -6983,7 +6983,7 @@ var $ = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 		if (!t || !n || !/^(ka-player|ka-wp|ka-grave|ka-altar)(?: |$)/.test(t.options.className ?? "")) return;
 		let r = t.options.iconSize, i = t.options.iconAnchor;
 		if (!r || !i) return;
-		let a = M.point(r), o = M.point(i), s = _c[this.readability.iconSize];
+		let a = M.point(r), o = M.point(i), s = vc[this.readability.iconSize];
 		n.style.width = `${a.x * s}px`, n.style.height = `${a.y * s}px`, n.style.marginLeft = `${-o.x * s}px`, n.style.marginTop = `${-o.y * s}px`;
 	}
 	pause() {
@@ -7020,7 +7020,7 @@ var $ = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 		};
 		for (let e of t.cats) this.catLayers[e.id] = M.layerGroup();
 		t.points.forEach((e, n) => {
-			let [r, i, a, o, , , , s] = e, c = t.cats[r], l = new zc(this.toLL(i, a), {
+			let [r, i, a, o, , , , s] = e, c = t.cats[r], l = new Bc(this.toLL(i, a), {
 				renderer: this.icons,
 				size: () => this.readability.iconSize,
 				img: this.img(s || c.icon),
@@ -7028,7 +7028,7 @@ var $ = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 			});
 			l.bindTooltip(() => {
 				let [, , , , e, s, c] = t.points[n];
-				return Lc(e, `${$(Ic(t.cats[r].label, c))}${s ? ` · ${$(s)}` : ""}`, `<em>${$(Fc({
+				return Rc(e, `${$(Lc(t.cats[r].label, c))}${s ? ` · ${$(s)}` : ""}`, `<em>${$(Ic({
 					x: i,
 					z: a,
 					y: o
@@ -7053,7 +7053,7 @@ var $ = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 			};
 			l.on("click", u), l.on("contextmenu", u), this.pointMk[n] = l;
 		}), this.buildLabels();
-		let n = Ec(t, e);
+		let n = Dc(t, e);
 		return n && n !== t.lang && await this.setLang(n), t;
 	}
 	english = null;
@@ -7147,8 +7147,8 @@ var $ = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 		for (let n of e) {
 			let e = r[n.kind]?.[n.slug];
 			if (!e) continue;
-			let a = e.img ? this.img(e.img) : null, o = e.color || Mc[n.kind], s = (t, n, r, s) => {
-				let c = new zc(this.toLL(t, n), {
+			let a = e.img ? this.img(e.img) : null, o = e.color || Nc[n.kind], s = (t, n, r, s) => {
+				let c = new Bc(this.toLL(t, n), {
 					renderer: this.icons,
 					size: () => this.readability.iconSize,
 					img: a,
@@ -7175,7 +7175,7 @@ var $ = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 				c.on("click", l), c.on("contextmenu", l), i.addLayer(c);
 			};
 			if ((n.kind === "spawns" || n.kind === "gather") && this.PTS && e.o) {
-				let [t, r] = e.o, i = n.kind === "spawns" ? this.dropsBy[n.slug] ?? [] : [], a = n.kind === "spawns" ? e.boss ? N("admin.map.boss") : N("admin.map.creatureSpawn") : e.g ?? "", o = () => Lc(e.n, $(a), i.length ? `<em>${$(N("admin.map.drops", { list: `${i.slice(0, 8).join(", ")}${i.length > 8 ? "…" : ""}` }))}</em>` : "");
+				let [t, r] = e.o, i = n.kind === "spawns" ? this.dropsBy[n.slug] ?? [] : [], a = n.kind === "spawns" ? e.boss ? N("admin.map.boss") : N("admin.map.creatureSpawn") : e.g ?? "", o = () => Rc(e.n, $(a), i.length ? `<em>${$(N("admin.map.drops", { list: `${i.slice(0, 8).join(", ")}${i.length > 8 ? "…" : ""}` }))}</em>` : "");
 				for (let i = t; i < t + r; i++) s(this.PTS[2 * i] / 6, this.PTS[2 * i + 1] / 6, {
 					item: n.kind === "gather",
 					scale: e.boss ? 1.2 : .9,
@@ -7184,13 +7184,13 @@ var $ = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 			} else if (n.kind === "chests" && this.CH) for (let t of this.CH.items[n.slug] ?? []) {
 				let [n, r, a, o, s] = this.CH.chests[t];
 				if (this.lvOut(s)) continue;
-				let c = new zc(this.toLL(n, r), {
+				let c = new Bc(this.toLL(n, r), {
 					renderer: this.icons,
 					size: () => this.readability.iconSize,
-					img: this.img(Nc[o] ?? "p-chest-wood.webp"),
+					img: this.img(Pc[o] ?? "p-chest-wood.webp"),
 					scale: .9
 				});
-				c.bindTooltip(() => `${e.img ? `<img class="ka-tipimg" src="${this.root}i/${e.img}" alt="">` : ""}${Lc(e.n, $(Ic(Pc(o), s)), `<em>${$(Fc({
+				c.bindTooltip(() => `${e.img ? `<img class="ka-tipimg" src="${this.root}i/${e.img}" alt="">` : ""}${Rc(e.n, $(Lc(Fc(o), s)), `<em>${$(Ic({
 					x: n,
 					z: r,
 					y: a
@@ -7208,7 +7208,7 @@ var $ = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 							y: a
 						},
 						name: N("admin.map.chestOf", {
-							chest: Pc(o),
+							chest: Fc(o),
 							item: e.n
 						}),
 						sub: ""
@@ -7222,8 +7222,8 @@ var $ = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 				ring: n.slug.startsWith("archaic-essence") ? "#ff5ad8" : null,
 				sub: N("admin.map.ore")
 			}, () => {
-				let t = a.toLocaleString(At() ?? "en-US");
-				return Lc(e.n, $(c > 0 ? N(o ? "admin.map.oreDepth" : "admin.map.oreBuriedDepth", {
+				let t = a.toLocaleString(jt() ?? "en-US");
+				return Rc(e.n, $(c > 0 ? N(o ? "admin.map.oreDepth" : "admin.map.oreBuriedDepth", {
 					vol: t,
 					depth: c
 				}) : N(o ? "admin.map.oreVolume" : "admin.map.oreBuried", { vol: t })));
@@ -7261,12 +7261,12 @@ var $ = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 	}
 	playerIcon(e) {
 		let t = e.healthMax ? Math.max(0, Math.min(1, (e.health ?? 0) / e.healthMax)) : null;
-		return new Rc({
+		return new zc({
 			className: "ka-player",
 			iconSize: [16, 16],
 			iconAnchor: [8, 8],
 			html: `<i></i><span>${$(e.name || N("admin.common.playerEntity", { entity: e.entity }))}${t == null ? "" : "<em></em>"}</span>`
-		}, t == null ? null : `${Math.round(t * 100)}%`, Lr(e.team?.color));
+		}, t == null ? null : `${Math.round(t * 100)}%`, Rr(e.team?.color));
 	}
 	setPlayers(e) {
 		let t = e.filter((e) => e.pos && Number.isFinite(e.pos.x)), n = /* @__PURE__ */ new Set(), r = performance.now();
@@ -7281,7 +7281,7 @@ var $ = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 					keyboard: !1
 				}).bindTooltip(() => {
 					let t = this.players.get(e.entity)?.p ?? e;
-					return Lc(t.name || N("admin.common.playerEntity", { entity: t.entity }), $(Fc(t.pos)), t.healthMax ? `<em>${$(N("admin.map.healthTip", {
+					return Rc(t.name || N("admin.common.playerEntity", { entity: t.entity }), $(Ic(t.pos)), t.healthMax ? `<em>${$(N("admin.map.healthTip", {
 						health: Math.round(t.health ?? 0),
 						max: Math.round(t.healthMax)
 					}))}</em>` : "");
@@ -7306,7 +7306,7 @@ var $ = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 				}, this.players.set(e.entity, t);
 			}
 			t.p = e;
-			let i = `${e.name}|${e.healthMax ? Math.round((e.health ?? 0) / e.healthMax * 20) : ""}|${Lr(e.team?.color) ?? ""}`;
+			let i = `${e.name}|${e.healthMax ? Math.round((e.health ?? 0) / e.healthMax * 20) : ""}|${Rr(e.team?.color) ?? ""}`;
 			i !== t.key && (t.key = i, t.mk.setIcon(this.playerIcon(e)), this.sizeMarker(t.mk)), (e.pos.x !== t.to.x || e.pos.z !== t.to.z) && (t.from = { ...t.cur }, t.to = { ...e.pos }, t.t0 = r);
 		}
 		for (let [e, t] of this.players) n.has(e) || (t.mk.remove(), this.players.delete(e));
@@ -7369,7 +7369,7 @@ var $ = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 					iconAnchor: [13, 24],
 					html: `<img src="${this.root}i/g-mapmarker_waypoint.webp" alt=""><span>${$(t.name)}</span>`
 				})
-			}).bindTooltip(() => Lc(t.name, $(N("admin.map.waypoint")), `<em>${$(Fc(t.pos))}</em>`), {
+			}).bindTooltip(() => Rc(t.name, $(N("admin.map.waypoint")), `<em>${$(Ic(t.pos))}</em>`), {
 				direction: "top",
 				offset: [0, -24],
 				className: "ka-tip"
@@ -7393,7 +7393,7 @@ var $ = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 					iconAnchor: [11, 11],
 					html: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M7 21V9a5 5 0 0 1 10 0v12z\" /><path d=\"M12 9v6M9.5 11.5h5\" /></svg>"
 				})
-			}).bindTooltip(() => Lc(e.name == null ? N("admin.map.graveSomeone") : N("admin.map.graveOf", { name: e.name }), "", `<em>${$(Fc(e.pos))}</em>`), {
+			}).bindTooltip(() => Rc(e.name == null ? N("admin.map.graveSomeone") : N("admin.map.graveOf", { name: e.name }), "", `<em>${$(Ic(e.pos))}</em>`), {
 				direction: "top",
 				offset: [0, -10],
 				className: "ka-tip"
@@ -7410,7 +7410,7 @@ var $ = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 		this.zoneLayer.clearLayers();
 		for (let t of e) {
 			if (!t.pos) continue;
-			let e = t.look ? Oc[t.look] : null, n = {
+			let e = t.look ? kc[t.look] : null, n = {
 				color: t.active === !1 ? "#94857a" : e ?? "#ff8540",
 				weight: 2,
 				dashArray: "6 4",
@@ -7422,7 +7422,7 @@ var $ = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 			};
 			(t.box ? M.rectangle(M.latLngBounds(this.toLL(t.box.min.x, t.box.min.z), this.toLL(t.box.max.x, t.box.max.z)), n) : M.circle(this.toLL(t.pos.x, t.pos.z), {
 				...n,
-				radius: t.radius / 2 ** Tc
+				radius: t.radius / 2 ** Ec
 			})).addTo(this.zoneLayer);
 			let r = M.marker(this.toLL(t.pos.x, t.pos.z), {
 				pane: "live",
@@ -7430,7 +7430,7 @@ var $ = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 				icon: M.divIcon(t.look ? {
 					className: `ka-zone ka-zone-${t.look}${t.active === !1 ? " off" : ""}`,
 					iconSize: [0, 0],
-					html: `<span>${kc[t.look]}${$(t.name)}</span>`
+					html: `<span>${Ac[t.look]}${$(t.name)}</span>`
 				} : {
 					className: "ka-zone",
 					iconSize: [0, 0],
@@ -7447,7 +7447,7 @@ var $ = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 	}
 	setDraft(e) {
 		let t = e?.shape === "box" && e.size ? e.size : null;
-		if ((!e || (t ? this.draftCircle : this.boxRect)) && (cancelAnimationFrame(this.boxAnim), this.draftLayer.clearLayers(), this.draftCircle = this.draftHandle = this.draftAt = null, this.draftDragging = !1, this.boxRect = this.boxPlan = this.boxDragging = null, this.boxGrips.clear(), this.draftTint = jc), !e) return;
+		if ((!e || (t ? this.draftCircle : this.boxRect)) && (cancelAnimationFrame(this.boxAnim), this.draftLayer.clearLayers(), this.draftCircle = this.draftHandle = this.draftAt = null, this.draftDragging = !1, this.boxRect = this.boxPlan = this.boxDragging = null, this.boxGrips.clear(), this.draftTint = Mc), !e) return;
 		if (t) return this.setBoxDraft({
 			cx: e.pos.x,
 			cz: e.pos.z,
@@ -7457,9 +7457,9 @@ var $ = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 		let n = {
 			x: e.pos.x,
 			z: e.pos.z
-		}, r = (e) => this.toLL(n.x - e, n.z), i = e.look ? Oc[e.look] : jc;
+		}, r = (e) => this.toLL(n.x - e, n.z), i = e.look ? kc[e.look] : Mc;
 		if (this.draftCircle && this.draftHandle && this.draftAt && this.draftAt.x === n.x && this.draftAt.z === n.z) {
-			this.draftCircle.setRadius(e.radius / 2 ** Tc), this.draftDragging || this.draftHandle.setLatLng(r(e.radius)), i !== this.draftTint && (this.draftTint = i, this.draftCircle.setStyle({
+			this.draftCircle.setRadius(e.radius / 2 ** Ec), this.draftDragging || this.draftHandle.setLatLng(r(e.radius)), i !== this.draftTint && (this.draftTint = i, this.draftCircle.setStyle({
 				color: i,
 				fillColor: i
 			}), this.tintHandle(this.draftHandle, e.look ?? null));
@@ -7467,7 +7467,7 @@ var $ = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 		}
 		this.draftLayer.clearLayers(), this.draftAt = n, this.draftTint = i;
 		let a = this.draftCircle = M.circle(this.toLL(n.x, n.z), {
-			radius: e.radius / 2 ** Tc,
+			radius: e.radius / 2 ** Ec,
 			color: i,
 			weight: 2,
 			dashArray: "2 4",
@@ -7496,14 +7496,14 @@ var $ = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 		this.tintHandle(o, e.look ?? null), o.on("dragstart", () => {
 			this.draftDragging = !0;
 		}), o.on("drag", () => {
-			let e = ec(n, this.fromLL(o.getLatLng()));
-			a.setRadius(e / 2 ** Tc), this.cb.draftRadius?.(e);
+			let e = tc(n, this.fromLL(o.getLatLng()));
+			a.setRadius(e / 2 ** Ec), this.cb.draftRadius?.(e);
 		}), o.on("dragend", () => {
-			this.draftDragging = !1, o.setLatLng(r(a.getRadius() * 2 ** Tc));
+			this.draftDragging = !1, o.setLatLng(r(a.getRadius() * 2 ** Ec));
 		}), o.on("click contextmenu", (e) => this.stop(e));
 	}
 	setBoxDraft(e, t) {
-		let n = t ? Oc[t] : jc;
+		let n = t ? kc[t] : Mc;
 		if (this.boxRect && this.boxPlan) {
 			if (n !== this.draftTint) {
 				this.draftTint = n, this.boxRect.setStyle({
@@ -7519,7 +7519,7 @@ var $ = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 		}
 		this.draftTint = n, this.boxPlan = e;
 		let r = (e) => {
-			let t = yo(e);
+			let t = bo(e);
 			return M.latLngBounds(this.toLL(t.min.x, t.min.z), this.toLL(t.max.x, t.max.z));
 		};
 		this.boxRect = M.rectangle(r(e), {
@@ -7532,8 +7532,8 @@ var $ = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 			renderer: this.decor,
 			interactive: !1
 		}).addTo(this.draftLayer);
-		for (let n of Ac) {
-			let r = n.length === 1, i = M.marker(this.toLL(bo(e, n).x, bo(e, n).z), {
+		for (let n of jc) {
+			let r = n.length === 1, i = M.marker(this.toLL(xo(e, n).x, xo(e, n).z), {
 				pane: "live",
 				zIndexOffset: n === "move" ? 9400 : 9500,
 				keyboard: !1,
@@ -7559,9 +7559,9 @@ var $ = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 				z: 0
 			};
 			i.on("dragstart", () => {
-				cancelAnimationFrame(this.boxAnim), this.boxDragging = n, a = this.boxPlan, o = bo(a, n), s = this.fromLL(i.getLatLng());
+				cancelAnimationFrame(this.boxAnim), this.boxDragging = n, a = this.boxPlan, o = xo(a, n), s = this.fromLL(i.getLatLng());
 			}), i.on("drag", (e) => {
-				let t = e.originalEvent, r = this.fromLL(i.getLatLng()), c = xo(a, n, {
+				let t = e.originalEvent, r = this.fromLL(i.getLatLng()), c = So(a, n, {
 					x: o.x + r.x - s.x,
 					z: o.z + r.z - s.z
 				}, {
@@ -7578,13 +7578,13 @@ var $ = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 	}
 	placeBox(e, t) {
 		this.boxPlan = e;
-		let n = yo(e);
+		let n = bo(e);
 		this.boxRect?.setBounds(M.latLngBounds(this.toLL(n.min.x, n.min.z), this.toLL(n.max.x, n.max.z)));
 		let r = this.map.latLngToLayerPoint(this.toLL(e.cx, e.cz)), i = this.map.latLngToLayerPoint(this.toLL(n.min.x, n.min.z)), a = this.map.latLngToLayerPoint(this.toLL(n.max.x, n.max.z)), o = Math.abs(a.x - i.x) < 44 || Math.abs(a.y - i.y) < 44;
 		for (let [n, i] of this.boxGrips) {
 			let a = i.getElement();
 			if (a && a.classList.toggle("tiny", o && n.length === 2), n === t) continue;
-			let s = bo(e, n), c = this.map.latLngToLayerPoint(this.toLL(s.x, s.z));
+			let s = xo(e, n), c = this.map.latLngToLayerPoint(this.toLL(s.x, s.z));
 			n === "e" ? c.x = Math.max(c.x, r.x + 18) : n === "w" ? c.x = Math.min(c.x, r.x - 18) : n === "n" ? c.y = Math.min(c.y, r.y - 18) : n === "s" && (c.y = Math.max(c.y, r.y + 18)), i.setLatLng(this.map.layerPointToLatLng(c));
 		}
 	}
@@ -7604,7 +7604,7 @@ var $ = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 	}
 	tintHandle(e, t) {
 		let n = e.getElement();
-		n && (t ? (n.dataset.look = t, n.style.setProperty("--zc", Oc[t])) : (delete n.dataset.look, n.style.removeProperty("--zc")));
+		n && (t ? (n.dataset.look = t, n.style.setProperty("--zc", kc[t])) : (delete n.dataset.look, n.style.removeProperty("--zc")));
 	}
 	setAltars(e) {
 		this.altarLayer.clearLayers(), this.altarMarks.clear();
@@ -7629,7 +7629,7 @@ var $ = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 					iconAnchor: [10, 12],
 					html: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 2 3 3 3-1-3 0-6 0-8z" /></svg><span>${$(t.title)}</span>`
 				})
-			}).bindTooltip(() => Lc(t.title, $(t.sub), t.more.map((e) => `<em>${$(e)}</em>`).join("")), {
+			}).bindTooltip(() => Rc(t.title, $(t.sub), t.more.map((e) => `<em>${$(e)}</em>`).join("")), {
 				direction: "top",
 				offset: [0, -12],
 				className: "ka-tip"
@@ -7649,12 +7649,12 @@ var $ = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 		for (let t of e) M.circleMarker(this.toLL(t.pos.x, t.pos.z), {
 			renderer: this.icons,
 			className: "ka-enemy",
-			radius: 5 * _c[this.readability.iconSize],
+			radius: 5 * vc[this.readability.iconSize],
 			color: "#1a0805",
 			weight: 1.5,
 			fillColor: "#e0533a",
 			fillOpacity: .95
-		}).bindTooltip(() => Lc(t.label ?? t.name ?? N("admin.map.enemy"), $(N("admin.map.entity", { entity: t.entity })), `<em>${$(Fc(t.pos))}</em>`), {
+		}).bindTooltip(() => Rc(t.label ?? t.name ?? N("admin.map.enemy"), $(N("admin.map.entity", { entity: t.entity })), `<em>${$(Ic(t.pos))}</em>`), {
 			direction: "top",
 			className: "ka-tip"
 		}).addTo(this.enemyLayer);
@@ -7703,7 +7703,7 @@ var $ = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 	}
 };
 // src/admin/map/hostSpot.ts
-function Vc(e) {
+function Hc(e) {
 	return typeof e.y == "number" && Number.isFinite(e.y) ? {
 		x: e.x,
 		z: e.z,
@@ -7713,9 +7713,9 @@ function Vc(e) {
 		z: e.z
 	};
 }
-function Hc(e, t, n = Uc) {
+function Uc(e, t, n = Wc) {
 	if (!e) return [];
-	let r = Vc(t), i;
+	let r = Hc(t), i;
 	try {
 		i = e({ ...r });
 	} catch (e) {
@@ -7742,22 +7742,22 @@ function Hc(e, t, n = Uc) {
 	}
 	return a;
 }
-function Uc(e, t) {
+function Wc(e, t) {
 	console.error(`[admin map] ${e}`, t);
 }
 // src/admin/map/MapView.tsx
-var Wc = () => `${Ur()}map/`, Gc = "kiln.admin.map.v1", Kc = T((e) => ({
+var Gc = () => `${Wr()}map/`, Kc = "kiln.admin.map.v1", qc = E((e) => ({
 	d: null,
 	set: (t) => e({ d: t })
-})), qc = (e) => {
-	let t = Kc.getState().d;
-	t && t.radius !== e && Kc.getState().set({
+})), Jc = (e) => {
+	let t = qc.getState().d;
+	t && t.radius !== e && qc.getState().set({
 		...t,
 		radius: e
 	});
-}, Jc = (e) => {
-	let t = Kc.getState().d;
-	t?.size && Kc.getState().set({
+}, Yc = (e) => {
+	let t = qc.getState().d;
+	t?.size && qc.getState().set({
 		...t,
 		pos: {
 			...t.pos,
@@ -7770,26 +7770,26 @@ var Wc = () => `${Ur()}map/`, Gc = "kiln.admin.map.v1", Kc = T((e) => ({
 			z: e.sz
 		}
 	});
-}, Yc = (e) => {
-	let t = Kc.getState().d;
-	t && Kc.getState().set({
+}, Xc = (e) => {
+	let t = qc.getState().d;
+	t && qc.getState().set({
 		...t,
 		size: e
 	});
-}, Xc = (e) => {
-	let t = Kc.getState().d;
-	t && (t.shape ?? "sphere") !== e && Kc.getState().set({
+}, Zc = (e) => {
+	let t = qc.getState().d;
+	t && (t.shape ?? "sphere") !== e && qc.getState().set({
 		...t,
 		shape: e,
-		size: t.size ?? vo(t.radius)
+		size: t.size ?? yo(t.radius)
 	});
-}, Zc = (e) => {
-	let t = Kc.getState().d;
-	t && (t.look ?? null) !== e && Kc.getState().set({
+}, Qc = (e) => {
+	let t = qc.getState().d;
+	t && (t.look ?? null) !== e && qc.getState().set({
 		...t,
 		look: e
 	});
-}, Qc = () => null, $c = {
+}, $c = () => null, el = {
 	vis: null,
 	names: !0,
 	hideFound: !1,
@@ -7813,34 +7813,34 @@ var Wc = () => `${Ur()}map/`, Gc = "kiln.admin.map.v1", Kc = T((e) => ({
 	open: {},
 	lang: null,
 	foundKey: null
-}, el = () => {
+}, tl = () => {
 	try {
 		return {
-			...$c,
-			...JSON.parse(localStorage.getItem(Gc) ?? "{}")
+			...el,
+			...JSON.parse(localStorage.getItem(Kc) ?? "{}")
 		};
 	} catch {
-		return { ...$c };
+		return { ...el };
 	}
-}, tl = (e) => (e || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(), nl = (e) => tl(e).split(/[^a-z0-9]+/).filter(Boolean), rl = (e, t) => {
+}, nl = (e) => (e || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(), rl = (e) => nl(e).split(/[^a-z0-9]+/).filter(Boolean), il = (e, t) => {
 	let n = 0;
 	for (; n < e.length && n < t.length && e[n] === t[n];) n++;
 	return n;
-}, il = (e, t) => t.startsWith(e) || e.length >= 4 && rl(e, t) >= Math.max(4, Math.min(e.length, t.length) - 2);
-function al(e, ...t) {
-	let n = tl(e).trim();
+}, al = (e, t) => t.startsWith(e) || e.length >= 4 && il(e, t) >= Math.max(4, Math.min(e.length, t.length) - 2);
+function ol(e, ...t) {
+	let n = nl(e).trim();
 	if (!n) return !0;
-	let r = nl(e);
+	let r = rl(e);
 	for (let e of t) {
 		if (!e) continue;
-		if (tl(e).includes(n)) return !0;
-		let t = nl(e);
-		if (r.every((e) => t.some((t) => il(e, t)))) return !0;
+		if (nl(e).includes(n)) return !0;
+		let t = rl(e);
+		if (r.every((e) => t.some((t) => al(e, t)))) return !0;
 	}
 	return !1;
 }
-var ol = (e) => Number(e).toLocaleString(At() ?? "en-US"), sl = (e) => e >= 1e3 ? N("admin.map.km", { n: (e / 1e3).toFixed(2) }) : N("admin.map.metres", { n: Math.round(e) });
-function cl(e, t) {
+var sl = (e) => Number(e).toLocaleString(jt() ?? "en-US"), cl = (e) => e >= 1e3 ? N("admin.map.km", { n: (e / 1e3).toFixed(2) }) : N("admin.map.metres", { n: Math.round(e) });
+function ll(e, t) {
 	switch (Math.round((Math.atan2(t.x - e.x, t.z - e.z) * 180 / Math.PI + 360) % 360 / 45) % 8) {
 		case 0: return N("admin.map.dir.n");
 		case 1: return N("admin.map.dir.ne");
@@ -7852,21 +7852,21 @@ function cl(e, t) {
 		default: return N("admin.map.dir.nw");
 	}
 }
-function ll(e, t) {
+function ul(e, t) {
 	switch (e) {
-		case "spawns": return N("admin.map.countSpawns", { n: ol(t) });
-		case "gather": return N("admin.map.countGather", { n: ol(t) });
-		case "ore": return N("admin.map.countOre", { n: ol(t) });
-		default: return N("admin.map.countChests", { n: ol(t) });
+		case "spawns": return N("admin.map.countSpawns", { n: sl(t) });
+		case "gather": return N("admin.map.countGather", { n: sl(t) });
+		case "ore": return N("admin.map.countOre", { n: sl(t) });
+		default: return N("admin.map.countChests", { n: sl(t) });
 	}
 }
-var ul = (e, t) => t.kind === "here" ? N("admin.map.tpItemHere", { who: e }) : t.kind === "grave" ? N("admin.map.tpItemGrave", { who: e }) : N("admin.map.tpItemTo", {
+var dl = (e, t) => t.kind === "here" ? N("admin.map.tpItemHere", { who: e }) : t.kind === "grave" ? N("admin.map.tpItemGrave", { who: e }) : N("admin.map.tpItemTo", {
 	who: e,
 	name: t.name
-}), dl = (e, t) => t.kind === "here" ? N("admin.map.moveHere", { who: e }) : t.kind === "grave" ? N("admin.map.moveGrave", { who: e }) : N("admin.map.moveTo", {
+}), fl = (e, t) => t.kind === "here" ? N("admin.map.moveHere", { who: e }) : t.kind === "grave" ? N("admin.map.moveGrave", { who: e }) : N("admin.map.moveTo", {
 	who: e,
 	name: t.name
-}), fl = (e, t, n, r, i) => t.kind === "here" ? N("admin.map.moveAtHere", {
+}), pl = (e, t, n, r, i) => t.kind === "here" ? N("admin.map.moveAtHere", {
 	who: e,
 	x: n,
 	z: r,
@@ -7882,16 +7882,16 @@ var ul = (e, t) => t.kind === "here" ? N("admin.map.tpItemHere", { who: e }) : t
 	x: n,
 	z: r,
 	h: i
-}), pl = (e, t) => t.kind === "here" ? N("admin.map.teleportedHere", { who: e }) : t.kind === "grave" ? N("admin.map.teleportedGrave", { who: e }) : N("admin.map.teleportedTo", {
+}), ml = (e, t) => t.kind === "here" ? N("admin.map.teleportedHere", { who: e }) : t.kind === "grave" ? N("admin.map.teleportedGrave", { who: e }) : N("admin.map.teleportedTo", {
 	who: e,
 	name: t.name
 });
-function ml({ height: e, pick: t }) {
-	let n = P(), r = fo(), a = i(), o = l(), s = An(), c = Un(r), u = x(() => (s.state?.players ?? []).filter((e) => e.pos), [s.state]), [d, f] = C(el), [p, m] = C(Sc), h = S(p);
+function hl({ height: e, pick: t }) {
+	let n = P(), r = po(), a = i(), o = l(), s = jn(), c = Wn(r), u = x(() => (s.state?.players ?? []).filter((e) => e.pos), [s.state]), [d, f] = w(tl), [p, m] = w(Cc), h = C(p);
 	h.current = p;
 	let _ = (e) => {
-		m(e), Cc(e);
-	}, y = S(d);
+		m(e), wc(e);
+	}, y = C(d);
 	y.current = d;
 	let b = g((e) => f((t) => ({
 		...t,
@@ -7900,12 +7900,12 @@ function ml({ height: e, pick: t }) {
 	v(() => {
 		let e = setTimeout(() => {
 			try {
-				localStorage.setItem(Gc, JSON.stringify(d));
+				localStorage.setItem(Kc, JSON.stringify(d));
 			} catch {}
 		}, 200);
 		return () => clearTimeout(e);
 	}, [d]);
-	let w = S(null), T = S(null), [E, ee] = C(null), D = Kt().useArtStatus(), O = Kt().useMapNoArt(D), te = `${D?.extracted ?? ""}|${D?.map ?? ""}`, [ne, re] = C(null), [ie, ae] = C(null), [oe, se] = C(!1), [ce, le] = C(null), [ue, de] = C(""), [fe, pe] = C(null), [me, he] = C(null), [ge, _e] = C(""), [ve, ye] = C(""), [be, xe] = C(!1), [Se, Ce] = C([]), [we, Te] = C(""), Ee = Kc((e) => e.d), De = Kc((e) => e.set), Oe = L("zones_list", {}, { refetchInterval: 6e3 }), ke = F("altars_list"), Ae = L("altars_list", {}, {
+	let S = C(null), T = C(null), [E, ee] = w(null), D = qt().useArtStatus(), O = qt().useMapNoArt(D), te = `${D?.extracted ?? ""}|${D?.map ?? ""}`, [ne, re] = w(null), [ie, ae] = w(null), [oe, se] = w(!1), [ce, le] = w(null), [ue, de] = w(""), [fe, pe] = w(null), [me, he] = w(null), [ge, _e] = w(""), [ve, ye] = w(""), [be, xe] = w(!1), [Se, Ce] = w([]), [we, Te] = w(""), Ee = qc((e) => e.d), De = qc((e) => e.set), Oe = L("zones_list", {}, { refetchInterval: 6e3 }), ke = F("altars_list"), Ae = L("altars_list", {}, {
 		refetchInterval: 15e3,
 		enabled: d.altars
 	}), je = z("bases_list"), Me = z("teams_list"), Ne = je && Me, Pe = L("bases_list", {}, {
@@ -7915,29 +7915,29 @@ function ml({ height: e, pick: t }) {
 		refetchInterval: 15e3,
 		enabled: Ne && d.altars
 	}), Ie = x(() => {
-		let e = ke ? Ys(Ae.data) : [];
-		return Ne ? Us(e, Pe.data, Fe.data) : e;
+		let e = ke ? Xs(Ae.data) : [];
+		return Ne ? Ws(e, Pe.data, Fe.data) : e;
 	}, [
 		Ae.data,
 		ke,
 		Ne,
 		Pe.data,
 		Fe.data
-	]), Le = x(() => Gs(Ie, Ne ? Pe.data : null), [
+	]), Le = x(() => Ks(Ie, Ne ? Pe.data : null), [
 		Ie,
 		Ne,
 		Pe.data
-	]), Re = Cr(), ze = z("places_list"), Be = z("places_set"), Ve = L("places_list", {}, {
+	]), Re = wr(), ze = z("places_list"), Be = z("places_set"), Ve = L("places_list", {}, {
 		refetchInterval: 2e4,
 		enabled: ze
-	}), He = I("places_set", { invalidates: ["places_list"] }), Ue = ei("protect"), We = S(Ie);
+	}), He = I("places_set", { invalidates: ["places_list"] }), Ue = ti("protect"), We = C(Ie);
 	We.current = Ie;
 	let Ge = {
 		ready: s.ready,
 		hasOp: ke,
 		kiln: s.session?.kiln,
 		error: Ae.error?.message
-	}, Ke = Qs(Ge), M = $s(Ge), qe = (Kt().useSelfSteamId ?? Qc)(), Je = F("zones_add"), Ye = F("teleport"), Xe = I("teleport"), Ze = I("teleport_to_player"), Qe = (e) => o.setQueriesData({ queryKey: [
+	}, Ke = $s(Ge), qe = ec(Ge), M = (qt().useSelfSteamId ?? $c)(), Je = F("zones_add"), Ye = F("teleport"), Xe = I("teleport"), Ze = I("teleport_to_player"), Qe = (e) => o.setQueriesData({ queryKey: [
 		"admin",
 		r,
 		"zones_list"
@@ -7954,20 +7954,20 @@ function ml({ height: e, pick: t }) {
 	}, [De]);
 	v(() => {
 		let e = !0;
-		return fetch(`${Wc()}gpu/d/0_0.webp`, { method: "HEAD" }).then((t) => e && ee(t.ok && (t.headers.get("content-type") ?? "").startsWith("image"))).catch(() => e && ee(!1)), () => {
+		return fetch(`${Gc()}gpu/d/0_0.webp`, { method: "HEAD" }).then((t) => e && ee(t.ok && (t.headers.get("content-type") ?? "").startsWith("image"))).catch(() => e && ee(!1)), () => {
 			e = !1;
 		};
 	}, [te]);
-	let nt = S(() => void 0);
+	let nt = C(() => void 0);
 	v(() => {
-		if (E === null || !w.current) return;
-		let e = new Bc(w.current, Wc(), {
+		if (E === null || !S.current) return;
+		let e = new Vc(S.current, Gc(), {
 			menu: (e, t) => nt.current(e, t),
 			closeMenu: () => {
-				he(null), Kc.getState().set(null);
+				he(null), qc.getState().set(null);
 			},
-			draftRadius: qc,
-			draftBox: Jc,
+			draftRadius: Jc,
+			draftBox: Yc,
 			coords: pe,
 			loading: de,
 			view: (e) => b({ view: e }),
@@ -7985,11 +7985,11 @@ function ml({ height: e, pick: t }) {
 		let t = new ResizeObserver(() => {
 			e.map.invalidateSize(), e.game?.redraw();
 		});
-		return t.observe(w.current), E && e.loadMarkers(y.current.lang).then((t) => {
+		return t.observe(S.current), E && e.loadMarkers(y.current.lang).then((t) => {
 			re(t), le(e.lang ?? null);
 			let n = y.current, r = { ...n.vis ?? {} };
 			for (let e of t.cats) e.id in r || (r[e.id] = e.on);
-			let i = Dc(t), a = n.foundKey === i || n.foundKey == null && i === "copy";
+			let i = Oc(t), a = n.foundKey === i || n.foundKey == null && i === "copy";
 			b({
 				vis: r,
 				foundKey: i,
@@ -8050,8 +8050,8 @@ function ml({ height: e, pick: t }) {
 	]), v(() => {
 		T.current?.setZones((Oe.data ?? []).map((e) => ({
 			...e,
-			box: Bo(e),
-			...Re ? { look: Go(e) } : {}
+			box: Vo(e),
+			...Re ? { look: Ko(e) } : {}
 		})));
 	}, [
 		Oe.data,
@@ -8059,7 +8059,7 @@ function ml({ height: e, pick: t }) {
 		E
 	]), v(() => {
 		T.current?.setDraft(Ee);
-	}, [Ee, E]), v(() => () => Kc.getState().set(null), []), v(() => {
+	}, [Ee, E]), v(() => () => qc.getState().set(null), []), v(() => {
 		T.current?.setAltars(d.altars && ke ? Ie : []);
 	}, [
 		Ie,
@@ -8071,7 +8071,7 @@ function ml({ height: e, pick: t }) {
 	}, [d.route, E]), v(() => {
 		T.current?.setEnemies(d.enemies ? Se.map((e) => ({
 			...e,
-			label: c.enemyLabels[e.guid ?? ""] || Gr(e.name)
+			label: c.enemyLabels[e.guid ?? ""] || Kr(e.name)
 		})) : []);
 	}, [
 		Se,
@@ -8079,7 +8079,7 @@ function ml({ height: e, pick: t }) {
 		c.enemyLabels,
 		E
 	]);
-	let it = Zo(), [at, ot] = C(null);
+	let it = Qo(), [at, ot] = w(null);
 	v(() => {
 		it.focus && T.current && (T.current.flyTo(it.focus.x, it.focus.z, it.focus.zoom ?? 5.5), it.focus.altar != null && (ot(it.focus.altar), d.altars || b({ altars: !0 })), it.set(null));
 	}, [it, E]), v(() => {
@@ -8095,7 +8095,7 @@ function ml({ height: e, pick: t }) {
 		let e = !1, t = async () => {
 			let t = /* @__PURE__ */ new Map(), n = "";
 			for (let e of u) try {
-				let n = await wn(r, "enemies", {
+				let n = await Tn(r, "enemies", {
 					near: {
 						x: e.pos.x,
 						y: e.pos.y,
@@ -8122,19 +8122,19 @@ function ml({ height: e, pick: t }) {
 	]);
 	let ct = async (e, t) => {
 		if (e.y != null) return e.y;
-		let n = await mc.exact(e.x, e.z);
+		let n = await hc.exact(e.x, e.z);
 		return n == null ? null : n + t;
 	}, lt = async (e, t, r) => {
 		let i = Z(e);
 		if ("player" in t) return await X({
 			title: n("admin.map.teleportTitle", { who: i }),
-			body: /* @__PURE__ */ A("p", { children: dl(i, r) }),
+			body: /* @__PURE__ */ A("p", { children: fl(i, r) }),
 			ok: n("admin.map.teleport")
 		}) ? Ze.mutate({
 			entity: e.entity,
 			target: t.player
 		}, {
-			onSuccess: () => J(pl(i, r)),
+			onSuccess: () => J(ml(i, r)),
 			onError: (e) => Y(e)
 		}) : void 0;
 		let a = await ct(t, 3);
@@ -8146,14 +8146,14 @@ function ml({ height: e, pick: t }) {
 		};
 		await X({
 			title: n("admin.map.teleportTitle", { who: i }),
-			body: /* @__PURE__ */ A("p", { children: fl(i, r, Math.round(o.x), Math.round(o.z), Math.round(o.y)) }),
+			body: /* @__PURE__ */ A("p", { children: pl(i, r, Math.round(o.x), Math.round(o.z), Math.round(o.y)) }),
 			ok: n("admin.map.teleport")
 		}) && Xe.mutate({
 			entity: e.entity,
 			...o,
 			safe: !0
 		}, {
-			onSuccess: () => J(pl(i, r)),
+			onSuccess: () => J(ml(i, r)),
 			onError: (e) => Y(e)
 		});
 	}, ut = (e) => b({ route: e }), dt = (e) => {
@@ -8191,27 +8191,27 @@ function ml({ height: e, pick: t }) {
 		}), t;
 	}, ft = (e, t, r) => {
 		if (!Ye) return [];
-		let i = u.filter((e) => e.entity !== r), a = qe ? i.find((e) => e.steamId === qe) : void 0;
+		let i = u.filter((e) => e.entity !== r), a = M ? i.find((e) => e.steamId === M) : void 0;
 		return [...a ? [{
-			t: t.kind === "here" ? n("admin.map.tpItemMe") : t.kind === "to" ? n("admin.map.tpItemMeTo", { name: t.name }) : ul(Z(a), t),
+			t: t.kind === "here" ? n("admin.map.tpItemMe") : t.kind === "to" ? n("admin.map.tpItemMeTo", { name: t.name }) : dl(Z(a), t),
 			fn: () => lt(a, e, t)
 		}] : [], ...i.filter((e) => e !== a).map((n) => ({
-			t: ul(Z(n), t),
+			t: dl(Z(n), t),
 			fn: () => lt(n, e, t)
 		}))];
 	}, pt = (e, t, i) => {
 		he({
 			title: n("admin.map.saveWaypoint"),
-			sub: Fc(e),
+			sub: Ic(e),
 			point: i,
 			items: [],
-			form: /* @__PURE__ */ A(gl, {
+			form: /* @__PURE__ */ A(_l, {
 				initial: t,
 				onCancel: tt,
 				onSave: async (t) => {
 					let i = await ct(e, 1);
 					if (i == null) return Y({ message: n("admin.map.noHeight") });
-					let a = Jn(r, t, {
+					let a = Yn(r, t, {
 						x: e.x,
 						y: i,
 						z: e.z
@@ -8224,10 +8224,10 @@ function ml({ height: e, pick: t }) {
 	}, mt = (e, t) => {
 		he({
 			title: n("kwDeck.map.savePlace"),
-			sub: Fc(e),
+			sub: Ic(e),
 			point: t,
 			items: [],
-			form: /* @__PURE__ */ A(gl, {
+			form: /* @__PURE__ */ A(_l, {
 				initial: "",
 				onCancel: tt,
 				onSave: async (t) => {
@@ -8252,7 +8252,7 @@ function ml({ height: e, pick: t }) {
 			radius: 30
 		});
 		let i = async (t, r) => {
-			let i = Kc.getState().d, a = r && i?.shape === "box" && i.size ? i : null, o = a ? a.pos : e, s = await ct(o, 0), c = Jo({
+			let i = qc.getState().d, a = r && i?.shape === "box" && i.size ? i : null, o = a ? a.pos : e, s = await ct(o, 0), c = Yo({
 				owners: [],
 				allowAdmins: !0,
 				...t,
@@ -8271,7 +8271,7 @@ function ml({ height: e, pick: t }) {
 			} });
 		}, o = async () => {
 			let t = await ct(e, 0);
-			Xo.getState().set({
+			Zo.getState().set({
 				x: e.x,
 				y: t ?? 0,
 				z: e.z
@@ -8279,16 +8279,16 @@ function ml({ height: e, pick: t }) {
 		};
 		he({
 			title: n("admin.map.protectHere"),
-			sub: Fc(e),
+			sub: Ic(e),
 			point: t,
 			items: [],
-			form: Re ? /* @__PURE__ */ A(yl, {
+			form: Re ? /* @__PURE__ */ A(bl, {
 				initial: r,
-				onRadius: qc,
+				onRadius: Jc,
 				onCancel: tt,
 				onSave: i,
 				onMore: o
-			}) : /* @__PURE__ */ A(vl, {
+			}) : /* @__PURE__ */ A(yl, {
 				initial: r,
 				onRadius: (t) => De({
 					pos: e,
@@ -8325,7 +8325,7 @@ function ml({ height: e, pick: t }) {
 				x: Math.round(r.x),
 				z: Math.round(r.z),
 				h: Math.round(e)
-			}), s = (e) => t ? [] : Hc(Kt().mapSpotItems, {
+			}), s = (e) => t ? [] : Uc(qt().mapSpotItems, {
 				...r,
 				y: e
 			}).map((e) => ({
@@ -8368,7 +8368,7 @@ function ml({ height: e, pick: t }) {
 				sub: o(r.y),
 				point: i,
 				items: c(r.y)
-			}), mc.exact(r.x, r.z).then((e) => {
+			}), hc.exact(r.x, r.z).then((e) => {
 				e != null && he((t) => t && t.spot && t.point === i ? {
 					...t,
 					sub: o(e),
@@ -8413,7 +8413,7 @@ function ml({ height: e, pick: t }) {
 			}
 			he({
 				title: e.name,
-				sub: `${e.sub ? e.sub + " · " : ""}${Fc(t)}`,
+				sub: `${e.sub ? e.sub + " · " : ""}${Ic(t)}`,
 				point: i,
 				items: r
 			});
@@ -8424,10 +8424,10 @@ function ml({ height: e, pick: t }) {
 			he({
 				title: r,
 				sub: t.healthMax ? n("admin.map.playerSubHealth", {
-					pos: Fc(t.pos),
+					pos: Ic(t.pos),
 					health: Math.round(t.health ?? 0),
 					max: Math.round(t.healthMax)
-				}) : Fc(t.pos),
+				}) : Ic(t.pos),
 				point: i,
 				items: [
 					...gt(t.pos),
@@ -8490,7 +8490,7 @@ function ml({ height: e, pick: t }) {
 			});
 		} else if (e.kind === "waypoint") he({
 			title: e.name,
-			sub: n("admin.map.waypointSub", { pos: Fc(e.pos) }),
+			sub: n("admin.map.waypointSub", { pos: Ic(e.pos) }),
 			point: i,
 			items: [
 				...gt(e.pos),
@@ -8514,7 +8514,7 @@ function ml({ height: e, pick: t }) {
 							body: /* @__PURE__ */ A("p", { children: e.name }),
 							ok: n("common.delete"),
 							danger: !0
-						}) && Yn(r, e.name);
+						}) && Xn(r, e.name);
 					}
 				}
 			]
@@ -8523,7 +8523,7 @@ function ml({ height: e, pick: t }) {
 			let t = e.name == null ? n("admin.map.graveSomeone") : n("admin.map.graveOf", { name: e.name });
 			he({
 				title: t,
-				sub: `${za(e.at)} · ${Fc(e.pos)}`,
+				sub: `${Ba(e.at)} · ${Ic(e.pos)}`,
 				point: i,
 				items: [
 					...gt(e.pos),
@@ -8552,7 +8552,7 @@ function ml({ height: e, pick: t }) {
 			};
 			he({
 				title: t.title,
-				sub: `${t.sub} · ${Fc(r)}`,
+				sub: `${t.sub} · ${Ic(r)}`,
 				point: i,
 				items: [
 					...gt(r),
@@ -8586,20 +8586,20 @@ function ml({ height: e, pick: t }) {
 		} else if (e.kind === "zone") {
 			let t = (Oe.data ?? []).find((t) => t.name === e.name);
 			if (!t) return;
-			let r = Re ? Go(t) : null, o = t.shape === "box" && !t.base;
+			let r = Re ? Ko(t) : null, o = t.shape === "box" && !t.base;
 			he({
 				title: `⛉ ${t.name}`,
-				sub: Re ? qo(t) : o ? n("admin.map.zoneSubSize", {
-					size: Ho(t),
-					deny: t.deny.map((e) => Io(e)).join(", ")
+				sub: Re ? Jo(t) : o ? n("admin.map.zoneSubSize", {
+					size: Uo(t),
+					deny: t.deny.map((e) => Lo(e)).join(", ")
 				}) : n("admin.map.zoneSub", {
 					radius: Math.round(t.radius),
-					deny: t.deny.map((e) => Io(e)).join(", ")
+					deny: t.deny.map((e) => Lo(e)).join(", ")
 				}),
 				point: i,
 				items: [
 					...gt(t.pos),
-					...o ? Re && jo(t.size) ? [{
+					...o ? Re && Mo(t.size) ? [{
 						t: n("admin.map.changeSize"),
 						keep: !0,
 						fn: () => _t(t, i)
@@ -8613,10 +8613,10 @@ function ml({ height: e, pick: t }) {
 								look: r
 							}), he({
 								title: n("admin.map.radiusOf", { name: t.name }),
-								sub: Fc(t.pos),
+								sub: Ic(t.pos),
 								point: i,
 								items: [],
-								form: /* @__PURE__ */ A(xl, {
+								form: /* @__PURE__ */ A(Sl, {
 									initial: t.radius,
 									onRadius: (e) => De({
 										pos: t.pos,
@@ -8671,8 +8671,8 @@ function ml({ height: e, pick: t }) {
 		}
 	};
 	let _t = (e, t) => {
-		if (!jo(e.size)) return;
-		let r = Go(e);
+		if (!Mo(e.size)) return;
+		let r = Ko(e);
 		De({
 			pos: e.pos,
 			radius: e.radius,
@@ -8685,14 +8685,14 @@ function ml({ height: e, pick: t }) {
 			}
 		}), he({
 			title: n("admin.map.sizeOf", { name: e.name }),
-			sub: Fc(e.pos),
+			sub: Ic(e.pos),
 			point: t,
 			items: [],
-			form: /* @__PURE__ */ A(bl, {
+			form: /* @__PURE__ */ A(xl, {
 				onCancel: tt,
 				onSave: () => {
-					let t = Kc.getState().d;
-					if (!t?.size || !jo(t.size)) return;
+					let t = qc.getState().d;
+					if (!t?.size || !Mo(t.size)) return;
 					let r = {
 						x: t.size.x,
 						y: t.size.y,
@@ -8708,19 +8708,19 @@ function ml({ height: e, pick: t }) {
 					}, { onSuccess: () => {
 						J(n("admin.map.zoneSizeSet", {
 							name: e.name,
-							size: Oo(r)
+							size: ko(r)
 						})), tt();
 					} });
 				}
 			})
 		});
-	}, vt = Yo();
+	}, vt = Xo();
 	v(() => {
 		if (!vt.name || !Oe.data || !T.current) return;
 		let e = Oe.data.find((e) => e.name === vt.name);
 		if (vt.set(null), !e || !Re || e.shape !== "box" || e.base) return;
 		T.current.flyTo(e.pos.x, e.pos.z, 5);
-		let t = w.current;
+		let t = S.current;
 		_t(e, {
 			x: Math.round((t?.clientWidth ?? 600) / 2),
 			y: Math.round((t?.clientHeight ?? 400) / 3)
@@ -8746,7 +8746,7 @@ function ml({ height: e, pick: t }) {
 				items: n
 			});
 		};
-		if (ie && t.length >= 3 && r(n("admin.map.secDropped"), Object.entries(ie.drops).filter(([e]) => al(t, e)).slice(0, 5).map(([e, t]) => ({
+		if (ie && t.length >= 3 && r(n("admin.map.secDropped"), Object.entries(ie.drops).filter(([e]) => ol(t, e)).slice(0, 5).map(([e, t]) => ({
 			img: t.img,
 			t: e,
 			s: n("admin.map.droppedBy", { list: `${t.by.slice(0, 4).map((e) => ie.spawns[e]?.n ?? e).join(", ")}${t.by.length > 4 ? ` +${t.by.length - 4}` : ""}` }),
@@ -8763,52 +8763,52 @@ function ml({ height: e, pick: t }) {
 				"gather",
 				"ore",
 				"chests"
-			]) for (let [r, i] of Object.entries(ie[n])) al(t, i.n) && e.push({
+			]) for (let [r, i] of Object.entries(ie[n])) ol(t, i.n) && e.push({
 				...i,
 				kind: n,
 				slug: r
 			});
 			e.sort((e, t) => Number(!!t.boss) - Number(!!e.boss) || t.c - e.c), r(n("admin.map.secWhere"), e.slice(0, 8).map((e) => ({
 				img: e.img,
-				color: e.color || Mc[e.kind],
+				color: e.color || Nc[e.kind],
 				t: e.n,
 				on: yt(e.kind, e.slug),
 				s: (() => {
-					let t = `${e.kind === "chests" ? n("admin.map.chestsHold", { n: ol(e.c) }) : ll(e.kind, e.c)}${e.boss ? n("admin.map.bossTag") : ""}`;
+					let t = `${e.kind === "chests" ? n("admin.map.chestsHold", { n: sl(e.c) }) : ul(e.kind, e.c)}${e.boss ? n("admin.map.bossTag") : ""}`;
 					return yt(e.kind, e.slug) ? n("admin.map.hitOn", { what: t }) : n("admin.map.hitOff", { what: t });
 				})(),
 				act: () => bt(e.kind, e.slug)
 			})));
 		}
 		let i = [];
-		for (let e of u) al(t, e.name) && i.push({
+		for (let e of u) ol(t, e.name) && i.push({
 			t: Z(e),
-			s: n("admin.map.playerSub", { pos: Fc(e.pos) }),
+			s: n("admin.map.playerSub", { pos: Ic(e.pos) }),
 			color: "#7dff9b",
 			act: () => T.current?.flyTo(e.pos.x, e.pos.z, 5)
 		});
-		for (let e of c.waypoints) al(t, e.name) && i.push({
+		for (let e of c.waypoints) ol(t, e.name) && i.push({
 			t: e.name,
-			s: n("admin.map.waypointSub", { pos: Fc(e.pos) }),
+			s: n("admin.map.waypointSub", { pos: Ic(e.pos) }),
 			img: "g-mapmarker_waypoint.webp",
 			act: () => T.current?.flyTo(e.pos.x, e.pos.z, 5)
 		});
-		for (let e of Oe.data ?? []) al(t, e.name) && i.push({
+		for (let e of Oe.data ?? []) ol(t, e.name) && i.push({
 			t: e.name,
-			s: Re ? qo(e) : e.shape === "box" && !e.base ? n("admin.map.zoneSearchSubSize", { size: Ho(e) }) : n("admin.map.zoneSearchSub", { radius: Math.round(e.radius) }),
-			color: Re ? Oc[Go(e)] : "#ff8540",
+			s: Re ? Jo(e) : e.shape === "box" && !e.base ? n("admin.map.zoneSearchSubSize", { size: Uo(e) }) : n("admin.map.zoneSearchSub", { radius: Math.round(e.radius) }),
+			color: Re ? kc[Ko(e)] : "#ff8540",
 			act: () => T.current?.flyTo(e.pos.x, e.pos.z, 5)
 		});
-		if (d.altars) for (let e of Ie) al(t, e.title) && i.push({
+		if (d.altars) for (let e of Ie) ol(t, e.title) && i.push({
 			t: e.title,
-			s: n("admin.map.altarSearchSub", { pos: Fc(e) }),
+			s: n("admin.map.altarSearchSub", { pos: Ic(e) }),
 			color: "#7cc6ff",
 			act: () => T.current?.flyTo(e.x, e.z, 5)
 		});
 		if (r(n("admin.map.secLive"), i.slice(0, 8)), ne) {
-			r(n("admin.map.secPlaces"), ne.labels.filter((e) => al(t, e[0])).slice(0, 6).map((e) => ({
+			r(n("admin.map.secPlaces"), ne.labels.filter((e) => ol(t, e[0])).slice(0, 6).map((e) => ({
 				t: e[0],
-				s: n("admin.map.placeSub", { pos: Fc({
+				s: n("admin.map.placeSub", { pos: Ic({
 					x: e[1],
 					z: e[2]
 				}) }),
@@ -8818,10 +8818,10 @@ function ml({ height: e, pick: t }) {
 			let e = [];
 			for (let n = 0; n < ne.points.length && e.length < 10; n++) {
 				let r = ne.points[n], i = ne.cats[r[0]];
-				al(t, r[4], i.label) && e.push({
+				ol(t, r[4], i.label) && e.push({
 					img: r[7] || i.icon,
 					t: r[4],
-					s: `${Ic(i.label, r[6])} · ${Fc({
+					s: `${Lc(i.label, r[6])} · ${Ic({
 						x: r[1],
 						z: r[2]
 					})}`,
@@ -8892,7 +8892,7 @@ function ml({ height: e, pick: t }) {
 							},
 							children: [
 								e.img ? /* @__PURE__ */ A("img", {
-									src: `${Wc()}i/${e.img}`,
+									src: `${Gc()}i/${e.img}`,
 									alt: ""
 								}) : /* @__PURE__ */ A("i", {
 									className: "ka-dot",
@@ -8925,7 +8925,7 @@ function ml({ height: e, pick: t }) {
 					className: "ka-map-panel",
 					onClick: () => xe(!1),
 					children: [
-						d.tab === "layers" ? /* @__PURE__ */ A(Cl, {
+						d.tab === "layers" ? /* @__PURE__ */ A(wl, {
 							D: ne,
 							ui: d,
 							setUi: b,
@@ -8936,7 +8936,7 @@ function ml({ height: e, pick: t }) {
 							readability: p,
 							onReadability: _
 						}) : null,
-						d.tab === "find" ? /* @__PURE__ */ A(wl, {
+						d.tab === "find" ? /* @__PURE__ */ A(Tl, {
 							F: ie,
 							missing: oe,
 							ui: d,
@@ -8948,7 +8948,7 @@ function ml({ height: e, pick: t }) {
 							clear: () => b({ finders: [] }),
 							setUi: b
 						}) : null,
-						d.tab === "live" ? /* @__PURE__ */ A(Tl, {
+						d.tab === "live" ? /* @__PURE__ */ A(El, {
 							players: u,
 							connected: s.ready,
 							reason: s.error?.message,
@@ -8962,9 +8962,9 @@ function ml({ height: e, pick: t }) {
 							altars: Ie,
 							altarGroups: Le,
 							showBox: (e) => T.current?.fitBox(e),
-							altarCount: ke && Ae.data ? Xs(Ae.data) : null,
+							altarCount: ke && Ae.data ? Zs(Ae.data) : null,
 							altarLine: Ke,
-							hideAltars: M,
+							hideAltars: qe,
 							enemies: Se.length,
 							enemyErr: we,
 							hasEnemies: st,
@@ -8981,7 +8981,7 @@ function ml({ height: e, pick: t }) {
 				}),
 				/* @__PURE__ */ A("div", {
 					className: "ka-map-credit",
-					children: Mt("admin.map.credit", { map: /* @__PURE__ */ A("b", { children: n("admin.map.creditMap") }) })
+					children: Nt("admin.map.credit", { map: /* @__PURE__ */ A("b", { children: n("admin.map.creditMap") }) })
 				})
 			]
 		}), /* @__PURE__ */ j("div", {
@@ -8989,12 +8989,12 @@ function ml({ height: e, pick: t }) {
 			children: [
 				/* @__PURE__ */ A("div", {
 					className: "ka-map",
-					ref: w
+					ref: S
 				}),
 				E === !1 && O?.title !== null ? /* @__PURE__ */ A("div", {
 					className: "ka-map-noart",
 					style: { zIndex: 1001 },
-					children: O ? /* @__PURE__ */ A(Pi, {
+					children: O ? /* @__PURE__ */ A(Fi, {
 						tone: "info",
 						title: O.title,
 						actions: O.action ? /* @__PURE__ */ A(B, {
@@ -9004,7 +9004,7 @@ function ml({ height: e, pick: t }) {
 							children: O.action.label
 						}) : void 0,
 						children: O.body
-					}) : /* @__PURE__ */ A(Pi, {
+					}) : /* @__PURE__ */ A(Fi, {
 						tone: "info",
 						title: D?.canExtract === !1 ? n("admin.map.artNeedsClient") : n("admin.map.artPreparing")
 					})
@@ -9025,9 +9025,9 @@ function ml({ height: e, pick: t }) {
 						] }),
 						/* @__PURE__ */ A("span", {
 							className: "big",
-							children: sl(Math.hypot(Ct.to.x - wt.x, Ct.to.z - wt.z))
+							children: cl(Math.hypot(Ct.to.x - wt.x, Ct.to.z - wt.z))
 						}),
-						/* @__PURE__ */ A("span", { children: cl(wt, Ct.to) }),
+						/* @__PURE__ */ A("span", { children: ll(wt, Ct.to) }),
 						Ct.to.y != null && wt.y != null ? (() => {
 							let e = Ct.to.y - wt.y;
 							return /* @__PURE__ */ j("span", {
@@ -9071,14 +9071,14 @@ function ml({ height: e, pick: t }) {
 					children: [
 						/* @__PURE__ */ j("span", { children: ["X ", /* @__PURE__ */ A("b", { children: Math.round(fe.x) })] }),
 						/* @__PURE__ */ j("span", { children: ["Z ", /* @__PURE__ */ A("b", { children: Math.round(fe.z) })] }),
-						fe.y == null ? null : /* @__PURE__ */ A("span", { children: Mt("admin.map.heightReadout", { h: /* @__PURE__ */ j("b", { children: ["≈", Math.round(fe.y)] }) }) })
+						fe.y == null ? null : /* @__PURE__ */ A("span", { children: Nt("admin.map.heightReadout", { h: /* @__PURE__ */ j("b", { children: ["≈", Math.round(fe.y)] }) }) })
 					]
 				}) : null,
 				ue ? /* @__PURE__ */ A("div", {
 					className: "ka-map-loading",
 					children: ue
 				}) : null,
-				me ? /* @__PURE__ */ A(hl, {
+				me ? /* @__PURE__ */ A(gl, {
 					menu: me,
 					close: tt
 				}) : null
@@ -9086,8 +9086,8 @@ function ml({ height: e, pick: t }) {
 		})]
 	});
 }
-function hl({ menu: e, close: t }) {
-	let n = S(null), [r, i] = C({
+function gl({ menu: e, close: t }) {
+	let n = C(null), [r, i] = w({
 		left: e.point.x + 6,
 		top: e.point.y + 6
 	});
@@ -9139,8 +9139,8 @@ function hl({ menu: e, close: t }) {
 		]
 	});
 }
-function gl({ initial: e, onSave: t, onCancel: n }) {
-	let r = P(), [i, a] = C(e);
+function _l({ initial: e, onSave: t, onCancel: n }) {
+	let r = P(), [i, a] = w(e);
 	return /* @__PURE__ */ A("form", {
 		className: "ka-map-form",
 		onSubmit: (e) => {
@@ -9166,14 +9166,14 @@ function gl({ initial: e, onSave: t, onCancel: n }) {
 		})
 	});
 }
-function _l(e) {
-	let t = Kc((e) => e.d?.radius), [n, r] = C(e);
+function vl(e) {
+	let t = qc((e) => e.d?.radius), [n, r] = w(e);
 	return v(() => {
 		t != null && Number(n) !== t && r(String(t));
 	}, [t]), [n, r];
 }
-function vl({ initial: e, onSave: t, onCancel: n, onRadius: r, onMore: i }) {
-	let a = P(), [o, s] = C(e), [c, l] = _l("30"), [u, d] = C(Fo);
+function yl({ initial: e, onSave: t, onCancel: n, onRadius: r, onMore: i }) {
+	let a = P(), [o, s] = w(e), [c, l] = vl("30"), [u, d] = w(Io);
 	return /* @__PURE__ */ j("form", {
 		className: "ka-map-form",
 		onSubmit: (e) => {
@@ -9223,14 +9223,14 @@ function vl({ initial: e, onSave: t, onCancel: n, onRadius: r, onMore: i }) {
 			}),
 			/* @__PURE__ */ A("div", {
 				className: "ka-flags",
-				children: No.map((e) => /* @__PURE__ */ j("label", { children: [
+				children: Po.map((e) => /* @__PURE__ */ j("label", { children: [
 					/* @__PURE__ */ A("input", {
 						type: "checkbox",
 						checked: u.includes(e),
 						onChange: (t) => d(t.target.checked ? [...u, e] : u.filter((t) => t !== e))
 					}),
 					" ",
-					Io(e)
+					Lo(e)
 				] }, e))
 			}),
 			/* @__PURE__ */ j("div", {
@@ -9250,20 +9250,20 @@ function vl({ initial: e, onSave: t, onCancel: n, onRadius: r, onMore: i }) {
 		]
 	});
 }
-function yl({ initial: e, onSave: t, onCancel: n, onRadius: r, onMore: i }) {
-	let a = P(), [o, s] = C(e), [c, l] = _l("30"), [u, d] = C(null), [f, p] = C(Cs), [m, h] = C(Fo), g = Ss(), _ = Ds(), y = Kc((e) => e.d?.shape ?? "sphere"), b = Kc((e) => e.d?.size ?? null), x = y === "box" && b ? b : null;
+function bl({ initial: e, onSave: t, onCancel: n, onRadius: r, onMore: i }) {
+	let a = P(), [o, s] = w(e), [c, l] = vl("30"), [u, d] = w(null), [f, p] = w(ws), [m, h] = w(Io), g = Cs(), _ = Os(), y = qc((e) => e.d?.shape ?? "sphere"), b = qc((e) => e.d?.size ?? null), x = y === "box" && b ? b : null;
 	v(() => {
-		Zc(u === "pvp" || u === "safe" ? u : null);
+		Qc(u === "pvp" || u === "safe" ? u : null);
 	}, [u]);
 	let S = (e) => ({
 		preset: e,
 		effects: g.list,
 		shapes: _
-	}), w = () => {
+	}), C = () => {
 		u === "pvp" || u === "safe" ? t({
 			name: o,
 			radius: c,
-			...Uo(u, f)
+			...Wo(u, f)
 		}, S(!0)) : u === "custom" && t({
 			name: o,
 			radius: c,
@@ -9273,7 +9273,7 @@ function yl({ initial: e, onSave: t, onCancel: n, onRadius: r, onMore: i }) {
 	return /* @__PURE__ */ j("form", {
 		className: "ka-map-form ka-map-zoneform",
 		onSubmit: (e) => {
-			e.preventDefault(), w();
+			e.preventDefault(), C();
 		},
 		onKeyDown: (e) => {
 			e.key === "Escape" && n(), e.stopPropagation();
@@ -9286,14 +9286,14 @@ function yl({ initial: e, onSave: t, onCancel: n, onRadius: r, onMore: i }) {
 				value: o,
 				onChange: (e) => s(e.target.value)
 			}),
-			/* @__PURE__ */ A(Os, {
+			/* @__PURE__ */ A(ks, {
 				value: y,
-				onChange: Xc,
+				onChange: Zc,
 				boxes: _.includes("box")
 			}),
-			x ? /* @__PURE__ */ A(Bs, {
+			x ? /* @__PURE__ */ A(Vs, {
 				size: x,
-				onSize: Yc,
+				onSize: Xc,
 				plan: !1
 			}) : /* @__PURE__ */ j("div", {
 				className: "ka-inline",
@@ -9322,7 +9322,7 @@ function yl({ initial: e, onSave: t, onCancel: n, onRadius: r, onMore: i }) {
 				className: "k-hint ka-map-draghint",
 				children: a(x ? "admin.map.dragBox" : "admin.map.dragHandle")
 			}),
-			/* @__PURE__ */ A(Ts, {
+			/* @__PURE__ */ A(Es, {
 				value: u,
 				onChange: d,
 				fx: f,
@@ -9332,14 +9332,14 @@ function yl({ initial: e, onSave: t, onCancel: n, onRadius: r, onMore: i }) {
 			}),
 			u === "custom" ? /* @__PURE__ */ A("div", {
 				className: "ka-flags ka-map-advanced",
-				children: No.map((e) => /* @__PURE__ */ j("label", { children: [
+				children: Po.map((e) => /* @__PURE__ */ j("label", { children: [
 					/* @__PURE__ */ A("input", {
 						type: "checkbox",
 						checked: m.includes(e),
 						onChange: (t) => h(t.target.checked ? [...m, e] : m.filter((t) => t !== e))
 					}),
 					" ",
-					Io(e)
+					Lo(e)
 				] }, e))
 			}) : null,
 			u ? /* @__PURE__ */ j("div", {
@@ -9359,8 +9359,8 @@ function yl({ initial: e, onSave: t, onCancel: n, onRadius: r, onMore: i }) {
 		]
 	});
 }
-function bl({ onSave: e, onCancel: t }) {
-	let n = P(), r = Kc((e) => e.d?.size ?? null);
+function xl({ onSave: e, onCancel: t }) {
+	let n = P(), r = qc((e) => e.d?.size ?? null);
 	return r ? /* @__PURE__ */ j("form", {
 		className: "ka-map-form ka-map-zoneform",
 		onSubmit: (t) => {
@@ -9370,9 +9370,9 @@ function bl({ onSave: e, onCancel: t }) {
 			e.key === "Escape" && t(), e.stopPropagation();
 		},
 		children: [
-			/* @__PURE__ */ A(Bs, {
+			/* @__PURE__ */ A(Vs, {
 				size: r,
-				onSize: Yc,
+				onSize: Xc,
 				plan: !1
 			}),
 			/* @__PURE__ */ A("p", {
@@ -9396,8 +9396,8 @@ function bl({ onSave: e, onCancel: t }) {
 		]
 	}) : null;
 }
-function xl({ initial: e, onSave: t, onCancel: n, onRadius: r }) {
-	let i = P(), [a, o] = _l(String(Math.round(e))), s = Number(a);
+function Sl({ initial: e, onSave: t, onCancel: n, onRadius: r }) {
+	let i = P(), [a, o] = vl(String(Math.round(e))), s = Number(a);
 	return /* @__PURE__ */ j("form", {
 		className: "ka-map-form",
 		onSubmit: (e) => {
@@ -9450,7 +9450,7 @@ function xl({ initial: e, onSave: t, onCancel: n, onRadius: r }) {
 		]
 	});
 }
-function Sl({ value: e, onChange: t }) {
+function Cl({ value: e, onChange: t }) {
 	let n = P(), r = [
 		"s",
 		"m",
@@ -9461,7 +9461,7 @@ function Sl({ value: e, onChange: t }) {
 		className: "ka-map-look ka-map-readability",
 		children: [
 			/* @__PURE__ */ A("div", { children: n("admin.map.labelSize") }),
-			/* @__PURE__ */ A(_s, {
+			/* @__PURE__ */ A(vs, {
 				"aria-label": n("admin.map.labelSize"),
 				value: e.labelSize,
 				onChange: (n) => t({
@@ -9474,14 +9474,14 @@ function Sl({ value: e, onChange: t }) {
 						className: "ka-map-size-sample",
 						children: [/* @__PURE__ */ A("span", {
 							"aria-hidden": !0,
-							style: { fontSize: 15 * _c[e] },
+							style: { fontSize: 15 * vc[e] },
 							children: "Aa"
 						}), /* @__PURE__ */ A("small", { children: n(`admin.map.size.${e}`) })]
 					})
 				}))
 			}),
 			/* @__PURE__ */ A("div", { children: n("admin.map.iconSize") }),
-			/* @__PURE__ */ A(_s, {
+			/* @__PURE__ */ A(vs, {
 				"aria-label": n("admin.map.iconSize"),
 				value: e.iconSize,
 				onChange: (n) => t({
@@ -9497,8 +9497,8 @@ function Sl({ value: e, onChange: t }) {
 							viewBox: "0 0 24 24",
 							"aria-hidden": !0,
 							style: {
-								width: 20 * _c[e],
-								height: 20 * _c[e]
+								width: 20 * vc[e],
+								height: 20 * vc[e]
 							},
 							children: /* @__PURE__ */ A("path", { d: "M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 2 3 3 3-1-3 0-6 0-8z" })
 						}), /* @__PURE__ */ A("small", { children: n(`admin.map.size.${e}`) })]
@@ -9506,7 +9506,7 @@ function Sl({ value: e, onChange: t }) {
 				}))
 			}),
 			/* @__PURE__ */ A("div", { children: n("admin.map.labelFont") }),
-			/* @__PURE__ */ A(_s, {
+			/* @__PURE__ */ A(vs, {
 				"aria-label": n("admin.map.labelFont"),
 				value: e.font,
 				onChange: (n) => t({
@@ -9528,12 +9528,12 @@ function Sl({ value: e, onChange: t }) {
 		]
 	});
 }
-function Cl({ D: e, ui: t, setUi: n, assets: r, noArt: i, lang: a, onLang: o, readability: s, onReadability: c }) {
+function wl({ D: e, ui: t, setUi: n, assets: r, noArt: i, lang: a, onLang: o, readability: s, onReadability: c }) {
 	let l = P();
 	if (r === !1) return /* @__PURE__ */ j(k, { children: [/* @__PURE__ */ A("p", {
 		className: "ka-map-muted",
 		children: i ?? l("admin.map.noMapData")
-	}), /* @__PURE__ */ A(Sl, {
+	}), /* @__PURE__ */ A(Cl, {
 		value: s,
 		onChange: c
 	})] });
@@ -9661,11 +9661,11 @@ function Cl({ D: e, ui: t, setUi: n, assets: r, noArt: i, lang: a, onLang: o, re
 						} }),
 						children: [
 							/* @__PURE__ */ A("img", {
-								src: `${Wc()}i/${e.icon}`,
+								src: `${Gc()}i/${e.icon}`,
 								alt: ""
 							}),
 							/* @__PURE__ */ A("span", { children: e.label }),
-							/* @__PURE__ */ A("small", { children: ol(e.count) })
+							/* @__PURE__ */ A("small", { children: sl(e.count) })
 						]
 					}, e.id))
 				}) : null]
@@ -9675,7 +9675,7 @@ function Cl({ D: e, ui: t, setUi: n, assets: r, noArt: i, lang: a, onLang: o, re
 			className: "ka-map-group ka-map-look",
 			children: [
 				/* @__PURE__ */ A("h3", { children: /* @__PURE__ */ A("span", { children: l("admin.map.mapLook") }) }),
-				/* @__PURE__ */ A(Sl, {
+				/* @__PURE__ */ A(Cl, {
 					value: s,
 					onChange: c
 				}),
@@ -9684,7 +9684,7 @@ function Cl({ D: e, ui: t, setUi: n, assets: r, noArt: i, lang: a, onLang: o, re
 					children: [
 						l("admin.map.contourEvery"),
 						" ",
-						/* @__PURE__ */ A(_s, {
+						/* @__PURE__ */ A(vs, {
 							"aria-label": l("admin.map.contourEvery"),
 							value: String(t.look.spacing),
 							onChange: (e) => m({ spacing: +e }),
@@ -9755,9 +9755,9 @@ function Cl({ D: e, ui: t, setUi: n, assets: r, noArt: i, lang: a, onLang: o, re
 		/* @__PURE__ */ A("p", {
 			className: "ka-map-muted",
 			children: l("admin.map.markersOn", {
-				shown: ol(p),
-				total: ol(e.points.length),
-				found: ol(t.found.length)
+				shown: sl(p),
+				total: sl(e.points.length),
+				found: sl(t.found.length)
 			})
 		}),
 		/* @__PURE__ */ A("p", {
@@ -9767,7 +9767,7 @@ function Cl({ D: e, ui: t, setUi: n, assets: r, noArt: i, lang: a, onLang: o, re
 		})
 	] });
 }
-function wl({ F: e, missing: t, ui: n, findQ: r, setFindQ: i, toggle: a, addAll: o, dropsBy: s, clear: c, setUi: l }) {
+function Tl({ F: e, missing: t, ui: n, findQ: r, setFindQ: i, toggle: a, addAll: o, dropsBy: s, clear: c, setUi: l }) {
 	let u = P();
 	if (!e) return /* @__PURE__ */ A("p", {
 		className: "ka-map-muted",
@@ -9781,9 +9781,9 @@ function wl({ F: e, missing: t, ui: n, findQ: r, setFindQ: i, toggle: a, addAll:
 		...n,
 		kind: t,
 		slug: e
-	})).filter((e) => p.length < 2 || al(p, e.n)), h = (e, t) => e.n.localeCompare(t.n), g = [];
+	})).filter((e) => p.length < 2 || ol(p, e.n)), h = (e, t) => e.n.localeCompare(t.n), g = [];
 	if (p.length >= 3) for (let [t, n] of Object.entries(e.drops)) {
-		if (!al(p, t)) continue;
+		if (!ol(p, t)) continue;
 		let r = n.by.map((t) => e.spawns[t] ? {
 			...e.spawns[t],
 			kind: "spawns",
@@ -9853,13 +9853,13 @@ function wl({ F: e, missing: t, ui: n, findQ: r, setFindQ: i, toggle: a, addAll:
 				className: "ka-map-mrow",
 				children: [
 					/* @__PURE__ */ j("span", { children: [e.img ? /* @__PURE__ */ A("img", {
-						src: `${Wc()}i/${e.img}`,
+						src: `${Gc()}i/${e.img}`,
 						alt: ""
 					}) : /* @__PURE__ */ A("i", {
 						className: "ka-dot",
-						style: { background: e.color ?? Mc[e.kind] }
+						style: { background: e.color ?? Nc[e.kind] }
 					}), e.n] }),
-					/* @__PURE__ */ A("small", { children: ll(e.kind, e.c) }),
+					/* @__PURE__ */ A("small", { children: ul(e.kind, e.c) }),
 					/* @__PURE__ */ A("button", {
 						className: "ka-map-x",
 						title: u("common.remove"),
@@ -9890,7 +9890,7 @@ function wl({ F: e, missing: t, ui: n, findQ: r, setFindQ: i, toggle: a, addAll:
 							[`f:${e.id}`]: !n.open[`f:${e.id}`]
 						} }),
 						children: [e.img ? /* @__PURE__ */ A("img", {
-							src: `${Wc()}i/${e.img}`,
+							src: `${Gc()}i/${e.img}`,
 							alt: "",
 							style: {
 								width: 20,
@@ -9911,7 +9911,7 @@ function wl({ F: e, missing: t, ui: n, findQ: r, setFindQ: i, toggle: a, addAll:
 						} }),
 						children: [
 							r ? u("admin.map.nOn", { n: r }) : "",
-							ol(e.list.length),
+							sl(e.list.length),
 							" ",
 							t ? "▾" : "▸"
 						]
@@ -9927,28 +9927,28 @@ function wl({ F: e, missing: t, ui: n, findQ: r, setFindQ: i, toggle: a, addAll:
 							title: e.kind === "spawns" && s[e.slug] ? `${e.n}\n${u("admin.map.drops", { list: s[e.slug].join(", ") })}` : e.n,
 							children: [
 								e.img ? /* @__PURE__ */ A("img", {
-									src: `${Wc()}i/${e.img}`,
+									src: `${Gc()}i/${e.img}`,
 									alt: "",
 									loading: "lazy"
 								}) : /* @__PURE__ */ A("i", {
 									className: "ka-dot",
-									style: { background: e.color ?? Mc[e.kind] }
+									style: { background: e.color ?? Nc[e.kind] }
 								}),
 								/* @__PURE__ */ A("span", { children: e.n }),
-								/* @__PURE__ */ A("small", { children: ol(e.c) })
+								/* @__PURE__ */ A("small", { children: sl(e.c) })
 							]
 						}, `${e.kind}:${e.slug}`))
 					}),
 					e.more ? /* @__PURE__ */ A("p", {
 						className: "ka-map-muted",
-						children: u("admin.map.moreItems", { n: ol(e.more) })
+						children: u("admin.map.moreItems", { n: sl(e.more) })
 					}) : null
 				] }) : null]
 			}, e.id);
 		})
 	] });
 }
-function Tl({ players: e, connected: t, reason: n, waypoints: r, graves: i, zones: a, zoneKinds: o, places: s, altars: c, altarGroups: l, showBox: u, altarCount: d, altarLine: f, hideAltars: p, ui: m, setUi: h, enemies: g, enemyErr: _, hasEnemies: v, routeFrom: y, go: b, follow: x }) {
+function El({ players: e, connected: t, reason: n, waypoints: r, graves: i, zones: a, zoneKinds: o, places: s, altars: c, altarGroups: l, showBox: u, altarCount: d, altarLine: f, hideAltars: p, ui: m, setUi: h, enemies: g, enemyErr: _, hasEnemies: v, routeFrom: y, go: b, follow: x }) {
 	let S = P(), C = (e, t) => /* @__PURE__ */ j("div", {
 		className: "ka-map-lrow",
 		children: [
@@ -9981,8 +9981,8 @@ function Tl({ players: e, connected: t, reason: n, waypoints: r, graves: i, zone
 				children: [
 					/* @__PURE__ */ A("i", {
 						className: "ka-dot",
-						style: { background: ei("protect") && e.team?.color && /^#[0-9a-fA-F]{6}$/.test(e.team.color) ? e.team.color : "#7dff9b" },
-						title: ei("protect") ? e.team?.name : void 0
+						style: { background: ti("protect") && e.team?.color && /^#[0-9a-fA-F]{6}$/.test(e.team.color) ? e.team.color : "#7dff9b" },
+						title: ti("protect") ? e.team?.name : void 0
 					}),
 					/* @__PURE__ */ A("b", { children: Z(e) }),
 					/* @__PURE__ */ A("small", {
@@ -10020,13 +10020,13 @@ function Tl({ players: e, connected: t, reason: n, waypoints: r, graves: i, zone
 				children: [
 					/* @__PURE__ */ A("i", {
 						className: "ka-dot",
-						style: { background: o ? Oc[Go(e)] : "#ff8540" }
+						style: { background: o ? kc[Ko(e)] : "#ff8540" }
 					}),
 					/* @__PURE__ */ A("b", { children: e.name }),
-					/* @__PURE__ */ A("small", { children: o ? qo({
+					/* @__PURE__ */ A("small", { children: o ? Jo({
 						...e,
 						deny: []
-					}) : Ho(e) }),
+					}) : Uo(e) }),
 					/* @__PURE__ */ A("span", {
 						className: "ka-map-btns",
 						children: /* @__PURE__ */ A(B, {
@@ -10143,7 +10143,7 @@ function Tl({ players: e, connected: t, reason: n, waypoints: r, graves: i, zone
 				className: "ka-map-lrow",
 				children: [
 					/* @__PURE__ */ A("img", {
-						src: `${Wc()}i/g-mapmarker_waypoint.webp`,
+						src: `${Gc()}i/g-mapmarker_waypoint.webp`,
 						alt: ""
 					}),
 					/* @__PURE__ */ A("b", { children: e.name }),
@@ -10180,7 +10180,7 @@ function Tl({ players: e, connected: t, reason: n, waypoints: r, graves: i, zone
 						style: { background: "#b9a7d6" }
 					}),
 					/* @__PURE__ */ A("b", { children: e.name ?? S("admin.map.aPlayer") }),
-					/* @__PURE__ */ A("small", { children: za(e.at) }),
+					/* @__PURE__ */ A("small", { children: Ba(e.at) }),
 					/* @__PURE__ */ A("span", {
 						className: "ka-map-btns",
 						children: /* @__PURE__ */ A(B, {
@@ -10237,22 +10237,22 @@ function Tl({ players: e, connected: t, reason: n, waypoints: r, graves: i, zone
 	] });
 }
 // src/admin/pick/MapPick.tsx
-function El() {
-	let e = P(), t = ii((e) => e.req);
-	v(() => ai(), []);
-	let [n, r] = C(520);
+function Dl() {
+	let e = P(), t = ai((e) => e.req);
+	v(() => oi(), []);
+	let [n, r] = w(520);
 	return v(() => {
 		if (!t) return;
 		let e = () => r(Math.max(320, Math.min(680, window.innerHeight - (window.innerWidth <= 760 ? 330 : 260))));
 		return e(), window.addEventListener("resize", e), () => window.removeEventListener("resize", e);
-	}, [t]), /* @__PURE__ */ A(Ei, {
+	}, [t]), /* @__PURE__ */ A(Di, {
 		open: !!t,
 		title: t?.title ?? e("admin.pick.spot.title"),
 		width: 1120,
-		onClose: () => si(t, null),
+		onClose: () => ci(t, null),
 		footer: /* @__PURE__ */ A(B, {
 			variant: "ghost",
-			onClick: () => si(t, null),
+			onClick: () => ci(t, null),
 			children: e("common.cancel")
 		}),
 		children: t ? /* @__PURE__ */ j("div", {
@@ -10260,15 +10260,15 @@ function El() {
 			children: [/* @__PURE__ */ A("p", {
 				className: "k-hint ka-mappick-hint",
 				children: e("admin.pick.spot.hint")
-			}), /* @__PURE__ */ A(ml, {
+			}), /* @__PURE__ */ A(hl, {
 				height: n,
-				pick: (e) => si(t, e)
+				pick: (e) => ci(t, e)
 			})]
 		}) : null
 	});
 }
 // src/admin/pick/EntityPicker.tsx
-function Dl({ tags: e }) {
+function Ol({ tags: e }) {
 	return e?.length ? /* @__PURE__ */ A("span", {
 		className: "ka-pick-tags",
 		children: e.map((e, t) => /* @__PURE__ */ A("span", {
@@ -10278,8 +10278,8 @@ function Dl({ tags: e }) {
 		}, t))
 	}) : null;
 }
-var Ol = typeof window > "u" ? v : b, kl = () => typeof matchMedia == "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
-function Al({ icons: e, n: t = 4 }) {
+var kl = typeof window > "u" ? v : b, Al = () => typeof matchMedia == "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+function jl({ icons: e, n: t = 4 }) {
 	return /* @__PURE__ */ A("div", {
 		className: "ka-pick-skeletons",
 		"aria-hidden": !0,
@@ -10293,7 +10293,7 @@ function Al({ icons: e, n: t = 4 }) {
 		}, n))
 	});
 }
-function jl({ icon: e, title: t, hint: n }) {
+function Ml({ icon: e, title: t, hint: n }) {
 	return /* @__PURE__ */ j("div", {
 		className: "ka-pick-empty",
 		children: [/* @__PURE__ */ A("span", {
@@ -10306,12 +10306,12 @@ function jl({ icon: e, title: t, hint: n }) {
 		})]
 	});
 }
-function Ml(e) {
-	let t = P(), n = y(), r = e.id ?? n, i = `${r}-list`, [a, o] = C(!!e.defaultRaw), [s, c] = C(e.defaultText ?? null), [l, u] = C({
+function Nl(e) {
+	let t = P(), n = y(), r = e.id ?? n, i = `${r}-list`, [a, o] = w(!!e.defaultRaw), [s, c] = w(e.defaultText ?? null), [l, u] = w({
 		open: !!e.defaultOpen,
 		at: e.defaultAt ?? -1
-	}), [f, p] = C(null), [m, h] = C(null), [g, _] = C(!1), b = S(null), w = S(!1), T = S(null), E = S(null), ee = S(null), D = e.selected === void 0 ? is(e.options, e.value) : e.selected, O = e.closed ? () => null : e.normalizeRaw, ne = s ?? "", re = !!e.ranked && ne.trim().length < (e.minChars ?? 0), { rows: ie, more: ae } = x(() => {
-		let t = rs(e.ranked ? [...e.options] : ns(e.options, ne), e.limit ?? 60);
+	}), [f, p] = w(null), [m, h] = w(null), [g, _] = w(!1), b = C(null), S = C(!1), T = C(null), E = C(null), ee = C(null), D = e.selected === void 0 ? as(e.options, e.value) : e.selected, O = e.closed ? () => null : e.normalizeRaw, te = s ?? "", re = !!e.ranked && te.trim().length < (e.minChars ?? 0), { rows: ie, more: ae } = x(() => {
+		let t = is(e.ranked ? [...e.options] : rs(e.options, te), e.limit ?? 60);
 		return {
 			rows: t.groups,
 			more: t.more
@@ -10320,13 +10320,13 @@ function Ml(e) {
 		e.options,
 		e.ranked,
 		e.limit,
-		ne
-	]), oe = x(() => ie.flatMap((e) => e.options), [ie]), se = ne.trim(), ce = !!se && os(oe, se), le = se ? O ? O(se) : se : null, ue = !!se && !ce && !re && !(e.ranked && e.loading) && le !== null, de = oe.length + +!!ue;
+		te
+	]), oe = x(() => ie.flatMap((e) => e.options), [ie]), se = te.trim(), ce = !!se && ss(oe, se), le = se ? O ? O(se) : se : null, ue = !!se && !ce && !re && !(e.ranked && e.loading) && le !== null, de = oe.length + +!!ue;
 	v(() => {
 		l.open && l.at >= 0 && ee.current?.querySelector(`[id="${r}-opt-${l.at}"]`)?.scrollIntoView?.({ block: "nearest" });
 	}, [l, r]);
 	let fe = l.open && !(a && !e.closed) && !e.unavailable;
-	Ol(() => {
+	kl(() => {
 		if (!fe || typeof window > "u") {
 			h(null);
 			return;
@@ -10347,13 +10347,13 @@ function Ml(e) {
 			let r = t(n.getBoundingClientRect()), i = {
 				width: window.innerWidth,
 				height: window.visualViewport?.height ?? window.innerHeight
-			}, a = !ls(r, [{
+			}, a = !us(r, [{
 				left: 0,
 				top: 0,
 				right: i.width,
 				bottom: i.height
 			}, ...e.map((e) => t(e.getBoundingClientRect()))]), o = {
-				...cs(r, i),
+				...ls(r, i),
 				away: a
 			};
 			return h((e) => e && e.sheet === o.sheet && e.above === o.above && e.left === o.left && e.width === o.width && e.top === o.top && e.bottom === o.bottom && e.maxHeight === o.maxHeight && e.away === o.away ? e : o), o;
@@ -10368,21 +10368,21 @@ function Ml(e) {
 		let e = setTimeout(() => _(!1), 130);
 		return () => clearTimeout(e);
 	}, [g]);
-	let he = () => {
-		l.open && !kl() && _(!0);
+	let pe = () => {
+		l.open && !Al() && _(!0);
 	}, ge = () => {
-		he(), c(null), u({
+		pe(), c(null), u({
 			open: !1,
 			at: -1
 		}), e.onQuery?.("");
-	}, ve = (t) => {
+	}, _e = (t) => {
 		e.onChange(t.id, t), ge();
 	}, ye = (t) => {
 		let n = O ? O(t) : t.trim();
 		n !== null && (n !== e.value && e.onChange(n), ge());
 	}, be = () => {
-		if (s !== null && !w.current) {
-			let t = ps(e.ranked ? oe : e.options, s, e.value);
+		if (s !== null && !S.current) {
+			let t = ms(e.ranked ? oe : e.options, s, e.value);
 			if (t.kind === "pick") e.onChange(t.option.id, t.option);
 			else if (t.kind === "raw") {
 				let n = O ? O(t.id) : t.id;
@@ -10392,15 +10392,15 @@ function Ml(e) {
 		ge();
 	}, xe = (t) => {
 		if (t.key === "Enter" && !l.open && s === null) return;
-		let n = ss(l, t.key, de);
-		if (n.handled && (t.preventDefault(), t.key === "Escape" && t.stopPropagation()), n.action === "pick") return l.at < oe.length ? ve(oe[l.at]) : ye(se);
+		let n = cs(l, t.key, de);
+		if (n.handled && (t.preventDefault(), t.key === "Escape" && t.stopPropagation()), n.action === "pick") return l.at < oe.length ? _e(oe[l.at]) : ye(se);
 		if (n.action === "typed") {
 			if (s === null) return u(n.state);
-			let t = as(e.options, se);
-			return t === "ambiguous" ? void 0 : t ? ve(t) : se ? ye(se) : (e.value && e.onChange(""), ge());
+			let t = os(e.options, se);
+			return t === "ambiguous" ? void 0 : t ? _e(t) : se ? ye(se) : (e.value && e.onChange(""), ge());
 		}
 		if (n.action === "revert") return ge();
-		n.state.open || he(), u(n.state);
+		n.state.open || pe(), u(n.state);
 	};
 	if (e.unavailable || a && !e.closed) return /* @__PURE__ */ j("div", {
 		className: q("ka-picker", e.className),
@@ -10424,11 +10424,11 @@ function Ml(e) {
 						(n ?? "") !== e.value && e.onChange(n ?? "");
 					}
 				}),
-				e.unavailable ? null : /* @__PURE__ */ A(ci, {
+				e.unavailable ? null : /* @__PURE__ */ A(li, {
 					size: "s",
 					className: "ka-pick-mode",
 					label: t("admin.pick.listToggle"),
-					icon: /* @__PURE__ */ A(_e, { "aria-hidden": !0 }),
+					icon: /* @__PURE__ */ A(ve, { "aria-hidden": !0 }),
 					disabled: e.disabled,
 					onClick: () => {
 						o(!1), c(null);
@@ -10441,7 +10441,7 @@ function Ml(e) {
 			children: e.unavailableHint ?? t("admin.pick.noCatalog")
 		}) : null]
 	});
-	let Se = s ?? D?.name ?? e.value, Ce = s === null && D ? ts(D) : null, we = D?.sub && D.sub !== D.name ? D.sub : null, Te = !!e.value && !D && !e.loading && e.options.length > 0 && !e.ranked, Ee = t("admin.pick.name.guess"), De = (e.value ?? "").trim().toLowerCase(), Oe = !!e.loading && !oe.length && !re, ke = 0, Me = l.open ? /* @__PURE__ */ j("div", {
+	let Se = s ?? D?.name ?? e.value, Ce = s === null && D ? ns(D) : null, we = D?.sub && D.sub !== D.name ? D.sub : null, Te = !!e.value && !D && !e.loading && e.options.length > 0 && !e.ranked, Ee = t("admin.pick.name.guess"), De = (e.value ?? "").trim().toLowerCase(), Oe = !!e.loading && !oe.length && !re, ke = 0, Ae = l.open ? /* @__PURE__ */ j("div", {
 		ref: ee,
 		id: i,
 		role: "listbox",
@@ -10468,14 +10468,14 @@ function Ml(e) {
 					tabIndex: -1,
 					"aria-label": t("common.close"),
 					onClick: () => {
-						w.current = !0, T.current?.blur(), w.current = !1, ge();
+						S.current = !0, T.current?.blur(), S.current = !1, ge();
 					},
-					children: /* @__PURE__ */ A(We, { "aria-hidden": !0 })
+					children: /* @__PURE__ */ A(Ge, { "aria-hidden": !0 })
 				})]
 			}) : null,
 			ie.map((t) => {
 				let n = t.options.map((t) => {
-					let n = ke++, i = t.sub && t.sub !== t.name ? t.sub : null, a = ts(t), o = !!De && t.id.toLowerCase() === De;
+					let n = ke++, i = t.sub && t.sub !== t.name ? t.sub : null, a = ns(t), o = !!De && t.id.toLowerCase() === De;
 					return /* @__PURE__ */ j("button", {
 						id: `${r}-opt-${n}`,
 						type: "button",
@@ -10485,7 +10485,7 @@ function Ml(e) {
 						className: q("ka-pick-row", n === l.at && "sel", o && "cur"),
 						title: a ?? void 0,
 						onMouseDown: (e) => {
-							e.preventDefault(), ve(t);
+							e.preventDefault(), _e(t);
 						},
 						onMouseEnter: () => u((e) => e.at === n ? e : {
 							...e,
@@ -10504,10 +10504,10 @@ function Ml(e) {
 									children: t.name
 								}), t.tags?.length || i ? /* @__PURE__ */ j("span", {
 									className: "ka-pick-meta",
-									children: [/* @__PURE__ */ A(Dl, { tags: t.tags }), i ? /* @__PURE__ */ A("small", { children: i }) : null]
+									children: [/* @__PURE__ */ A(Ol, { tags: t.tags }), i ? /* @__PURE__ */ A("small", { children: i }) : null]
 								}) : null]
 							}),
-							o ? /* @__PURE__ */ A(te, {
+							o ? /* @__PURE__ */ A(ne, {
 								className: "ka-pick-check",
 								"aria-hidden": !0
 							}) : null
@@ -10541,7 +10541,7 @@ function Ml(e) {
 				}),
 				children: [/* @__PURE__ */ A("span", {
 					className: "ka-pick-icon",
-					children: /* @__PURE__ */ A(pe, { "aria-hidden": !0 })
+					children: /* @__PURE__ */ A(me, { "aria-hidden": !0 })
 				}), /* @__PURE__ */ A("span", {
 					className: "ka-pick-text",
 					children: /* @__PURE__ */ A("span", {
@@ -10550,30 +10550,30 @@ function Ml(e) {
 					})
 				})]
 			}) : null,
-			re ? /* @__PURE__ */ A(jl, {
-				icon: /* @__PURE__ */ A(Ae, {}),
+			re ? /* @__PURE__ */ A(Ml, {
+				icon: /* @__PURE__ */ A(je, {}),
 				title: t("admin.pick.typeMore", { n: e.minChars ?? 0 }),
 				hint: e.closed ? void 0 : t("admin.pick.typeHint")
-			}) : Oe ? /* @__PURE__ */ j(k, { children: [/* @__PURE__ */ A(Al, { icons: !!e.renderIcon }), /* @__PURE__ */ A("div", {
+			}) : Oe ? /* @__PURE__ */ j(k, { children: [/* @__PURE__ */ A(jl, { icons: !!e.renderIcon }), /* @__PURE__ */ A("div", {
 				className: "k-sr-only",
 				role: "status",
 				children: e.ranked ? t("admin.pick.searching") : t("admin.pick.loading")
 			})] }) : oe.length ? ae > 0 ? /* @__PURE__ */ A("div", {
 				className: "ka-pick-note",
 				children: t("admin.pick.more", { n: ae })
-			}) : null : se ? /* @__PURE__ */ A(jl, {
-				icon: /* @__PURE__ */ A(je, {}),
+			}) : null : se ? /* @__PURE__ */ A(Ml, {
+				icon: /* @__PURE__ */ A(Me, {}),
 				title: t("admin.pick.noneTitle", { text: se }),
 				hint: e.closed ? t("admin.pick.noneClosed") : t("admin.pick.none")
-			}) : /* @__PURE__ */ A(jl, {
-				icon: /* @__PURE__ */ A(me, {}),
+			}) : /* @__PURE__ */ A(Ml, {
+				icon: /* @__PURE__ */ A(he, {}),
 				title: t("admin.pick.emptyTitle"),
 				hint: e.emptyHint ?? (e.closed ? void 0 : t("admin.pick.emptyHint"))
 			})
 		]
 	}) : null;
-	Me && (b.current = Me);
-	let Ne = !Me && g && b.current ? d(b.current, {
+	Ae && (b.current = Ae);
+	let Ne = !Ae && g && b.current ? d(b.current, {
 		ref: void 0,
 		id: void 0,
 		role: void 0,
@@ -10581,7 +10581,7 @@ function Ml(e) {
 		"aria-hidden": !0,
 		inert: "",
 		className: `${b.current.props.className ?? ""} leaving`
-	}) : null, Pe = Me ?? Ne, Fe = Pe && Pe.props["data-placed"] !== void 0 && typeof document < "u" ? us(E.current) ?? document.body : null;
+	}) : null, Pe = Ae ?? Ne, Fe = Pe && Pe.props["data-placed"] !== void 0 && typeof document < "u" ? ds(E.current) ?? document.body : null;
 	return /* @__PURE__ */ j("div", {
 		className: q("ka-picker", l.open && "open", e.className),
 		"data-mode": "list",
@@ -10625,11 +10625,11 @@ function Ml(e) {
 					onBlur: be,
 					onKeyDown: xe
 				}),
-				e.closed ? null : /* @__PURE__ */ A(ci, {
+				e.closed ? null : /* @__PURE__ */ A(li, {
 					size: "s",
 					className: "ka-pick-mode",
 					label: t("admin.pick.rawToggle"),
-					icon: /* @__PURE__ */ A(pe, { "aria-hidden": !0 }),
+					icon: /* @__PURE__ */ A(me, { "aria-hidden": !0 }),
 					disabled: e.disabled,
 					onMouseDown: (e) => e.preventDefault(),
 					onClick: () => {
@@ -10637,12 +10637,12 @@ function Ml(e) {
 					}
 				}),
 				e.actions,
-				Pe ? Fe ? Ge(Pe, Fe) : Pe : null
+				Pe ? Fe ? Ke(Pe, Fe) : Pe : null
 			]
 		}), e.value && s === null && (we || D?.tags?.length || Te) ? /* @__PURE__ */ j("div", {
 			className: "ka-pick-line",
 			children: [
-				D ? /* @__PURE__ */ A(Dl, { tags: D.tags }) : null,
+				D ? /* @__PURE__ */ A(Ol, { tags: D.tags }) : null,
 				we ? /* @__PURE__ */ A("small", {
 					className: "ka-pick-sub",
 					children: we
@@ -10656,17 +10656,17 @@ function Ml(e) {
 	});
 }
 // src/admin/pick/icons.tsx
-function Nl() {
-	let e = Kt().itemIconsRoot?.();
+function Pl() {
+	let e = qt().itemIconsRoot?.();
 	return e ? e.endsWith("/") ? e : `${e}/` : null;
 }
-function Pl(e, t, n) {
+function Fl(e, t, n) {
 	if (!/^[A-Za-z0-9_.-]{1,160}$/.test(t) || t.includes("..")) return null;
 	let r = n?.[t];
 	return r && /^[A-Za-z0-9_./-]+$/.test(r) && !r.includes("..") && !r.startsWith("/") ? e + r : `${e}icons/${t}_icon.webp`;
 }
-var Fl = /* @__PURE__ */ new Map(), Il = /* @__PURE__ */ new Map(), Ll = 3;
-function Rl(e, t = typeof location > "u" ? null : location.origin) {
+var Il = /* @__PURE__ */ new Map(), Ll = /* @__PURE__ */ new Map(), Rl = 3;
+function zl(e, t = typeof location > "u" ? null : location.origin) {
 	if (!/^https?:\/\//i.test(e)) return !1;
 	try {
 		let n = new URL(e);
@@ -10675,50 +10675,50 @@ function Rl(e, t = typeof location > "u" ? null : location.origin) {
 		return !1;
 	}
 }
-function zl(e) {
-	let t = Fl.get(e);
-	return !t && Rl(e) && (t = Promise.resolve({}), Fl.set(e, t)), t || (t = fetch(`${e}modded/items.json`).then((e) => e.ok && (e.headers.get("content-type") ?? "").includes("json") ? e.json() : null).then((e) => {
+function Bl(e) {
+	let t = Il.get(e);
+	return !t && zl(e) && (t = Promise.resolve({}), Il.set(e, t)), t || (t = fetch(`${e}modded/items.json`).then((e) => e.ok && (e.headers.get("content-type") ?? "").includes("json") ? e.json() : null).then((e) => {
 		let t = {};
 		for (let n of e?.items ?? []) n.debug && n.icon && (t[n.debug] = n.icon);
 		return t;
-	}).catch(() => ({})), Fl.set(e, t)), t;
+	}).catch(() => ({})), Il.set(e, t)), t;
 }
-var Bl = {
-	Customization: Pe,
-	Equipment: Me,
-	Weapons: ze,
-	Tools: Ee,
-	Instrument: Se,
-	FishingRod: oe,
-	BuildTools: fe,
-	Consumables: ce,
-	Ammunition: Ve,
-	Materials: D,
-	Blueprints: ke,
-	Currency: ie,
-	Collectibles: le,
-	AnimalFood: Ue,
-	WeaponGem: le,
-	ColorPalette: we,
-	items: Ce,
-	recipes: E,
-	loot: ee,
-	drops: ae,
-	templates: Te,
-	arsenals: Be,
-	sequences: ve,
-	buffs: Le,
-	perks: Re,
-	skills: de,
-	enemy: Fe,
-	wildlife: Te,
-	animal: Oe,
-	villager: He,
-	creature: ue,
-	node: he,
-	item: Ce,
-	base: O
-}, Vl = (e) => e && Bl[e] || Ce, Hl = [
+var Vl = {
+	Customization: Fe,
+	Equipment: Ne,
+	Weapons: Be,
+	Tools: De,
+	Instrument: Ce,
+	FishingRod: se,
+	BuildTools: pe,
+	Consumables: le,
+	Ammunition: He,
+	Materials: O,
+	Blueprints: Ae,
+	Currency: ae,
+	Collectibles: ue,
+	AnimalFood: We,
+	WeaponGem: ue,
+	ColorPalette: Te,
+	items: we,
+	recipes: ee,
+	loot: D,
+	drops: oe,
+	templates: Ee,
+	arsenals: Ve,
+	sequences: ye,
+	buffs: Re,
+	perks: ze,
+	skills: fe,
+	enemy: Ie,
+	wildlife: Ee,
+	animal: ke,
+	villager: Ue,
+	creature: de,
+	node: ge,
+	item: we,
+	base: te
+}, Hl = (e) => e && Vl[e] || we, Ul = [
 	"common",
 	"uncommon",
 	"rare",
@@ -10726,12 +10726,12 @@ var Bl = {
 	"legendary",
 	"boss",
 	"mod"
-], Ul = (e) => {
+], Wl = (e) => {
 	let t = (e ?? "").toLowerCase();
-	return Hl.includes(t) ? t : void 0;
+	return Ul.includes(t) ? t : void 0;
 };
-function Wl({ size: e = 38, edge: t, kind: n, children: r, className: i, drawing: a, glyph: o }) {
-	let s = Vl(n);
+function Gl({ size: e = 38, edge: t, kind: n, children: r, className: i, drawing: a, glyph: o }) {
+	let s = Hl(n);
 	return /* @__PURE__ */ A("span", {
 		className: q("ka-tile", t && `ka-edge-${t}`, !r && "ka-icon-none", i),
 		style: {
@@ -10747,29 +10747,29 @@ function Wl({ size: e = 38, edge: t, kind: n, children: r, className: i, drawing
 		})
 	});
 }
-function Gl({ name: e, size: t = 38, rarity: n, category: r }) {
-	let i = Nl(), [a, o] = C(null), [s, c] = C(null), [l, u] = C(null);
+function Kl({ name: e, size: t = 38, rarity: n, category: r }) {
+	let i = Pl(), [a, o] = w(null), [s, c] = w(null), [l, u] = w(null);
 	v(() => {
 		if (!i) return;
 		let e = !0;
-		return zl(i).then((t) => {
+		return Bl(i).then((t) => {
 			e && o(t);
 		}), () => {
 			e = !1;
 		};
 	}, [i]);
-	let d = i ? Il.get(i) : void 0, f = !!d && d.ok === 0 && d.bad >= Ll, p = i && e && a && !f ? Pl(i, e, a) : null, m = Ul(n), h = r && Bl[r] ? r : "item";
-	if (!p || s === p) return /* @__PURE__ */ A(Wl, {
+	let d = i ? Ll.get(i) : void 0, f = !!d && d.ok === 0 && d.bad >= Rl, p = i && e && a && !f ? Fl(i, e, a) : null, m = Wl(n), h = r && Vl[r] ? r : "item";
+	if (!p || s === p) return /* @__PURE__ */ A(Gl, {
 		size: t,
 		edge: m,
 		kind: h
 	});
 	let g = (e) => {
-		let t = Il.get(i) ?? {
+		let t = Ll.get(i) ?? {
 			ok: 0,
 			bad: 0
 		};
-		Il.set(i, e ? {
+		Ll.set(i, e ? {
 			...t,
 			ok: t.ok + 1
 		} : {
@@ -10777,7 +10777,7 @@ function Gl({ name: e, size: t = 38, rarity: n, category: r }) {
 			bad: t.bad + 1
 		});
 	}, _ = Math.max(16, Math.round(t * .84 / 2) * 2);
-	return /* @__PURE__ */ A(Wl, {
+	return /* @__PURE__ */ A(Gl, {
 		size: t,
 		edge: m,
 		kind: h,
@@ -10799,19 +10799,19 @@ function Gl({ name: e, size: t = 38, rarity: n, category: r }) {
 		})
 	});
 }
-function Kl() {
-	let e = Kt().creatureIconsRoot?.();
+function ql() {
+	let e = qt().creatureIconsRoot?.();
 	return e ? e.endsWith("/") ? e : `${e}/` : null;
 }
-function ql(e, t) {
+function Jl(e, t) {
 	return !/^[A-Za-z0-9_][A-Za-z0-9_.-]{0,159}$/.test(t) || t.includes("..") ? null : `${e}${t}@64.webp`;
 }
-var Jl = /* @__PURE__ */ new Set(["skeleton", "fogger"]), Yl = /* @__PURE__ */ new Set([
+var Yl = /* @__PURE__ */ new Set(["skeleton", "fogger"]), Xl = /* @__PURE__ */ new Set([
 	"wildlife",
 	"wildbeast",
 	"farmanimal",
 	"vukah"
-]), Xl = /* @__PURE__ */ new Set([
+]), Zl = /* @__PURE__ */ new Set([
 	"scavenger",
 	"cyclops",
 	"drak",
@@ -10819,17 +10819,17 @@ var Jl = /* @__PURE__ */ new Set(["skeleton", "fogger"]), Yl = /* @__PURE__ */ n
 	"automatedplayer",
 	"playerally"
 ]);
-function Zl(e) {
+function Ql(e) {
 	if (!e) return null;
 	if (e.boss) return "boss";
 	let t = (e.faction ?? "").toLowerCase();
-	if (Jl.has(t)) return "undead";
-	if (Yl.has(t)) return "beast";
-	if (Xl.has(t)) return "humanoid";
+	if (Yl.has(t)) return "undead";
+	if (Xl.has(t)) return "beast";
+	if (Zl.has(t)) return "humanoid";
 	let n = (e.kind ?? "").toLowerCase();
 	return n === "wildlife" || n === "animal" ? "beast" : n === "villager" ? "humanoid" : null;
 }
-var Ql = {
+var $l = {
 	beast: [
 		"M32 50c-9 0-15-5-15-11 0-5 6-9 15-9s15 4 15 9c0 6-6 11-15 11z",
 		"M17 31a5 6 0 1 0 0.1 0z",
@@ -10841,7 +10841,7 @@ var Ql = {
 	undead: ["M32 13c-10 0-17 7-17 16 0 6 3 10 7 12v6h20v-6c4-2 7-6 7-12 0-9-7-16-17-16zm-7 13a4 4 0 1 1-0.1 0zm14 0a4 4 0 1 1-0.1 0z", "M25 49h4v4h-4zm6 0h4v4h-4zm6 0h4v4h-4z"],
 	boss: ["M14 44l3-22 9 9 6-13 6 13 9-9 3 22z", "M14 47h36v5H14z"]
 };
-function $l({ type: e, size: t = 28 }) {
+function eu({ type: e, size: t = 28 }) {
 	return /* @__PURE__ */ j("svg", {
 		className: `ka-glyph ka-glyph-${e}`,
 		width: t,
@@ -10856,24 +10856,24 @@ function $l({ type: e, size: t = 28 }) {
 			width: "56",
 			height: "56",
 			rx: "8"
-		}), Ql[e].map((e, t) => /* @__PURE__ */ A("path", {
+		}), $l[e].map((e, t) => /* @__PURE__ */ A("path", {
 			d: e,
 			fillRule: "evenodd"
 		}, t))]
 	});
 }
-function eu({ creature: e, kind: t, boss: n, modded: r, size: i = 38 }) {
+function tu({ creature: e, kind: t, boss: n, modded: r, size: i = 38 }) {
 	let a = {
 		...e,
 		kind: e?.kind ?? t ?? void 0,
 		boss: e?.boss ?? n
-	}, o = Kl(), [s, c] = C(null), [l, u] = C(null), d = o ? Il.get(o) : void 0, f = !!d && d.ok === 0 && d.bad >= Ll, p = o && a.name && !f ? ql(o, a.name) : null, m = Zl(a), h = a.boss ? "boss" : r ? "mod" : void 0, g = a.kind && Bl[a.kind] ? a.kind : null;
+	}, o = ql(), [s, c] = w(null), [l, u] = w(null), d = o ? Ll.get(o) : void 0, f = !!d && d.ok === 0 && d.bad >= Rl, p = o && a.name && !f ? Jl(o, a.name) : null, m = Ql(a), h = a.boss ? "boss" : r ? "mod" : void 0, g = a.kind && Vl[a.kind] ? a.kind : null;
 	if (!p || s === p) {
-		let e = !g && m ? /* @__PURE__ */ A($l, {
+		let e = !g && m ? /* @__PURE__ */ A(eu, {
 			type: m,
 			size: Math.round(i * .62)
 		}) : void 0;
-		return /* @__PURE__ */ A(Wl, {
+		return /* @__PURE__ */ A(Gl, {
 			size: i,
 			edge: h,
 			kind: g ?? "creature",
@@ -10882,11 +10882,11 @@ function eu({ creature: e, kind: t, boss: n, modded: r, size: i = 38 }) {
 		});
 	}
 	let _ = (e) => {
-		let t = Il.get(o) ?? {
+		let t = Ll.get(o) ?? {
 			ok: 0,
 			bad: 0
 		};
-		Il.set(o, e ? {
+		Ll.set(o, e ? {
 			...t,
 			ok: t.ok + 1
 		} : {
@@ -10894,7 +10894,7 @@ function eu({ creature: e, kind: t, boss: n, modded: r, size: i = 38 }) {
 			bad: t.bad + 1
 		});
 	}, v = Math.max(16, Math.round(i * .84 / 2) * 2);
-	return /* @__PURE__ */ A(Wl, {
+	return /* @__PURE__ */ A(Gl, {
 		size: i,
 		edge: h,
 		kind: g ?? "creature",
@@ -10917,8 +10917,25 @@ function eu({ creature: e, kind: t, boss: n, modded: r, size: i = 38 }) {
 		})
 	});
 }
+// src/admin/pick/itemSearch.ts
+function nu(e, t) {
+	let n = $o(t.trim());
+	if (!e || !n) return [];
+	let r = [], i = [], a = [], o = n.split(/\s+/);
+	for (let [t, s] of Object.entries(e.items)) {
+		let c = Number(t);
+		if (!Number.isInteger(c) || c <= 0 || c > 4294967295) continue;
+		let l = $o(s), u = $o(e.englishItems?.[t] ?? "");
+		l === n || u === n ? r.push(c) : n.length > 1 && (l.startsWith(n) || u.startsWith(n) ? i.push(c) : (o.every((e) => l.includes(e)) || o.every((e) => u.includes(e))) && a.push(c));
+	}
+	return [
+		...r,
+		...i,
+		...a
+	].slice(0, 50);
+}
 // src/admin/pick/names.tsx
-var tu = /* @__PURE__ */ new Set([
+var ru = /* @__PURE__ */ new Set([
 	"material",
 	"weapon",
 	"armor",
@@ -10937,7 +10954,7 @@ var tu = /* @__PURE__ */ new Set([
 	"wildlife",
 	"wildbeast",
 	"base"
-]), nu = /* @__PURE__ */ new Set([
+]), iu = /* @__PURE__ */ new Set([
 	"ore",
 	"bar",
 	"ingot",
@@ -10952,26 +10969,26 @@ var tu = /* @__PURE__ */ new Set([
 	"trophy",
 	"scroll",
 	"token"
-]), ru = /^T(?:\d{1,2}|X)(?:-T(?:\d{1,2}|X))?$/i, iu = /^lvl0*(\d{1,3})$/i;
-function au(e) {
+]), au = /^T(?:\d{1,2}|X)(?:-T(?:\d{1,2}|X))?$/i, ou = /^lvl0*(\d{1,3})$/i;
+function su(e) {
 	let t = (e ?? "").trim();
 	return t.length > 0 && !/\s/.test(t) && t.includes("_");
 }
-function ou(e) {
+function cu(e) {
 	let t = (e ?? "").trim();
 	if (!t) return "";
 	let n = [], r = [];
 	for (let e of t.split("_").filter(Boolean)) {
-		if (ru.test(e)) {
+		if (au.test(e)) {
 			n.push(e.toUpperCase());
 			continue;
 		}
-		let t = iu.exec(e);
+		let t = ou.exec(e);
 		t ? n.push(N("admin.pick.creature.level", { level: Number(t[1]) })) : r.push(...e.replace(/([a-z])([A-Z][a-z])/g, "$1 $2").replace(/([a-z])(\d)/g, "$1 $2").split(/[\s-]+/).filter(Boolean));
 	}
-	for (; r.length > 1 && tu.has(r[0].toLowerCase());) r = r.slice(1);
+	for (; r.length > 1 && ru.has(r[0].toLowerCase());) r = r.slice(1);
 	if (!r.length) return t;
-	r.length > 1 && nu.has(r[0].toLowerCase()) && !/^\d+$/.test(r[1]) && (r = [
+	r.length > 1 && iu.has(r[0].toLowerCase()) && !/^\d+$/.test(r[1]) && (r = [
 		r[1],
 		r[0],
 		...r.slice(2)
@@ -10979,19 +10996,19 @@ function ou(e) {
 	let i = r.map((e) => /^[a-z]/.test(e) && e === e.toLowerCase() ? e[0].toUpperCase() + e.slice(1) : e).join(" ");
 	return n.length ? `${i} (${n.join(", ")})` : i;
 }
-function su(e) {
+function lu(e) {
 	if (typeof e == "number") return Number.isInteger(e) && e > 0 ? e : null;
 	let t = (e ?? "").trim();
 	return /^0x[0-9a-f]{1,8}$/i.test(t) ? parseInt(t.slice(2), 16) || null : /^#?\d{1,10}$/.test(t) && Number(t.replace("#", "")) || null;
 }
-function cu(e, t = {}) {
-	let n = su(e.id), r = n == null ? void 0 : t.game?.items?.[String(n)];
+function uu(e, t = {}) {
+	let n = lu(e.id), r = n == null ? void 0 : t.game?.items?.[String(n)];
 	if (r) return {
 		name: r,
 		guess: !1
 	};
-	let i = (e.name ?? "").trim(), a = (e.debug ?? "").trim() || (au(i) ? i : "");
-	if (i && i !== a && !au(i)) return {
+	let i = (e.name ?? "").trim(), a = (e.debug ?? "").trim() || (su(i) ? i : "");
+	if (i && i !== a && !su(i)) return {
 		name: i,
 		guess: !1
 	};
@@ -11000,45 +11017,45 @@ function cu(e, t = {}) {
 		name: o,
 		guess: !1
 	} : a ? {
-		name: ou(a),
+		name: cu(a),
 		guess: !0
 	} : {
 		name: i || (n == null ? "" : `#${n}`),
 		guess: !1
 	};
 }
-function lu(e) {
+function du(e) {
 	let t = (e.display ?? "").trim();
-	return t && t !== e.name && !au(t) ? {
+	return t && t !== e.name && !su(t) ? {
 		name: t,
 		guess: !1
 	} : {
-		name: ou(e.name) || e.name,
+		name: cu(e.name) || e.name,
 		guess: !0
 	};
 }
-var uu = /* @__PURE__ */ new Set(["items", "loot"]);
-function du(e, t = {}) {
-	if (uu.has(e.kind)) return cu({
+var fu = /* @__PURE__ */ new Set(["items", "loot"]);
+function pu(e, t = {}) {
+	if (fu.has(e.kind)) return uu({
 		id: e.item ?? e.id,
 		debug: e.icon ?? e.name,
 		name: e.display
 	}, t);
-	if (e.kind === "recipes" && (e.item != null || e.display || e.icon)) return cu({
+	if (e.kind === "recipes" && (e.item != null || e.display || e.icon)) return uu({
 		id: e.item,
 		debug: e.icon,
 		name: e.display
 	}, t);
 	let n = (e.display ?? "").trim();
-	return n && n !== e.name && !au(n) ? {
+	return n && n !== e.name && !su(n) ? {
 		name: n,
 		guess: !1
 	} : {
-		name: ou(e.name) || e.name,
+		name: cu(e.name) || e.name,
 		guess: !0
 	};
 }
-function fu({ label: e, rawId: t }) {
+function mu({ label: e, rawId: t }) {
 	let n = P(), r = t?.trim() && t.trim() !== e.name ? t.trim() : null;
 	if (!e.guess && !r) return e.name;
 	let i = n("admin.pick.name.guess");
@@ -11049,32 +11066,37 @@ function fu({ label: e, rawId: t }) {
 		children: e.name
 	});
 }
-var pu = null, mu = /* @__PURE__ */ new Map(), hu = /* @__PURE__ */ new Map();
-function gu(e) {
-	let t = Kt().gameNames;
-	if (t !== pu && (pu = t, mu.clear(), hu.clear()), !t) return Promise.resolve(null);
-	let n = mu.get(e);
-	return n || (n = Promise.resolve().then(() => t(e)).then((e) => e && e.items ? e : null, () => null).then((n) => (pu === t && (hu.set(e, n), n || mu.delete(e)), n)), mu.set(e, n)), n;
+var hu = null, gu, _u = /* @__PURE__ */ new Map(), vu = /* @__PURE__ */ new Map();
+function yu(e, t) {
+	let n = qt().gameNames;
+	if ((n !== hu || t !== gu) && (hu = n, gu = t, _u.clear(), vu.clear()), !n) return Promise.resolve(null);
+	let r = _u.get(e);
+	return r || (r = Promise.resolve().then(() => n(e, t)).then((e) => e && e.items ? e : null, () => null).then((t) => (_u.get(e) === r && (vu.set(e, t), t || _u.delete(e)), t)), _u.set(e, r)), r;
 }
-function _u() {
-	let e = Ft(), t = Kt().gameNames, [n, r] = C(() => t === pu ? hu.get(e) ?? null : null);
+var bu = () => void 0;
+function xu() {
+	let e = It(), t = qt(), n = (t.useGameNamesRevision ?? bu)(), r = t.gameNames, [, i] = S((e) => e + 1, 0);
 	return v(() => {
 		let t = !0;
-		return gu(e).then((e) => {
-			t && r(e);
+		return yu(e, n).then(() => {
+			t && i();
 		}), () => {
 			t = !1;
 		};
-	}, [e, t]), n;
+	}, [
+		e,
+		r,
+		n
+	]), r === hu && n === gu ? vu.get(e) ?? null : null;
 }
 // src/admin/pick/ItemPicker.tsx
-var vu = [
+var Su = [
 	"Common",
 	"Uncommon",
 	"Rare",
 	"Epic",
 	"Legendary"
-], yu = [
+], Cu = [
 	"Customization",
 	"Equipment",
 	"Weapons",
@@ -11091,9 +11113,9 @@ var vu = [
 	"AnimalFood",
 	"WeaponGem",
 	"ColorPalette"
-], bu = (e) => e && vu.includes(e) ? `ka-rarity-${e.toLowerCase()}` : void 0, xu = Xa;
-function Su({ value: e, onChange: t, own: n, id: r, disabled: i }) {
-	let a = P(), o = ["", ...vu], s = Math.max(0, o.indexOf(e)), c = (e) => e ? xu(e) : n;
+], wu = (e) => e && Su.includes(e) ? `ka-rarity-${e.toLowerCase()}` : void 0, Tu = Za;
+function Eu({ value: e, onChange: t, own: n, id: r, disabled: i }) {
+	let a = P(), o = ["", ...Su], s = Math.max(0, o.indexOf(e)), c = (e) => e ? Tu(e) : n;
 	return /* @__PURE__ */ j("div", {
 		className: "ka-rarity",
 		children: [/* @__PURE__ */ A("div", {
@@ -11116,36 +11138,36 @@ function Su({ value: e, onChange: t, own: n, id: r, disabled: i }) {
 				title: c(e),
 				tabIndex: n === s ? 0 : -1,
 				disabled: i,
-				className: q("ka-rarity-gem", e ? bu(e) : "own", n === s && "on"),
+				className: q("ka-rarity-gem", e ? wu(e) : "own", n === s && "on"),
 				onClick: () => t(e),
 				children: /* @__PURE__ */ A("i", { "aria-hidden": !0 })
 			}, e || "own"))
 		}), /* @__PURE__ */ A("span", {
-			className: q("ka-rarity-word", e ? bu(e) : void 0),
+			className: q("ka-rarity-word", e ? wu(e) : void 0),
 			children: c(e)
 		}, e)]
 	});
 }
-function Cu(e) {
-	return yu.includes(e) ? N(`admin.pick.item.category.${e}`) : Ua(e);
+function Du(e) {
+	return Cu.includes(e) ? N(`admin.pick.item.category.${e}`) : Wa(e);
 }
-function wu(e) {
+function Ou(e) {
 	let t = [];
-	return t.push({ label: e.category && !/^\d+$/.test(e.category) ? Cu(e.category) : e.gear ? N("admin.items.gear") : N("admin.items.stacks") }), e.gear && e.levelMin && t.push({ label: e.levelMax && e.levelMax !== e.levelMin ? N("admin.pick.creature.levels", {
+	return t.push({ label: e.category && !/^\d+$/.test(e.category) ? Du(e.category) : e.gear ? N("admin.items.gear") : N("admin.items.stacks") }), e.gear && e.levelMin && t.push({ label: e.levelMax && e.levelMax !== e.levelMin ? N("admin.pick.creature.levels", {
 		min: e.levelMin,
 		max: e.levelMax
 	}) : N("admin.pick.creature.level", { level: e.levelMin }) }), !e.gear && e.maxStack && e.maxStack > 1 && t.push({ label: N("admin.pick.item.stack", { n: e.maxStack }) }), e.rarity && !/^\d+$/.test(e.rarity) && (e.gear || e.rarity !== "Common") && t.push({
-		label: xu(e.rarity),
+		label: Tu(e.rarity),
 		tone: e.rarity === "Common" ? "idle" : e.rarity === "Legendary" ? "gold" : "info"
 	}), e.blueprint && t.push({ label: N("admin.pick.item.blueprint") }), t;
 }
-var Tu = (e, t = /* @__PURE__ */ new Map()) => e.debug ?? (t.has(e.name) || au(e.name) ? e.name : null);
-function Eu(e, t = /* @__PURE__ */ new Map(), n = "id", r = null) {
+var ku = (e, t = /* @__PURE__ */ new Map()) => e.debug ?? (t.has(e.name) || su(e.name) ? e.name : null);
+function Au(e, t = /* @__PURE__ */ new Map(), n = "id", r = null) {
 	let i = [];
 	for (let a of e) {
-		let e = Tu(a, t);
+		let e = ku(a, t);
 		if (n === "name" && !e) continue;
-		let o = cu({
+		let o = uu({
 			id: a.id,
 			debug: e,
 			name: a.name
@@ -11158,8 +11180,8 @@ function Eu(e, t = /* @__PURE__ */ new Map(), n = "id", r = null) {
 			name: o.name,
 			guess: o.guess,
 			ref: e && e !== o.name ? `${e} · #${a.id}` : `#${a.id}`,
-			tags: wu(a),
-			tone: bu(a.rarity),
+			tags: Ou(a),
+			tone: wu(a.rarity),
 			icon: e,
 			keywords: `${e ?? ""} ${a.name}`,
 			aliases: e ? [e, a.name] : [a.name],
@@ -11171,86 +11193,93 @@ function Eu(e, t = /* @__PURE__ */ new Map(), n = "id", r = null) {
 	}
 	return i;
 }
-var Du = (e) => /^#?(\d{3,})$/.exec(e.trim())?.[1] ?? null, Ou = (e) => /* @__PURE__ */ A(Gl, {
+var ju = (e) => /^#?(\d{3,})$/.exec(e.trim())?.[1] ?? null, Mu = (e) => /* @__PURE__ */ A(Kl, {
 	name: e.icon,
 	rarity: e.data?.rarity,
 	category: e.data?.category
 });
-function ku(e) {
-	let t = Wa(e.trim(), 180), n = F("item_search"), r = L("item_search", { q: t }, {
-		enabled: n && t.length >= 2,
+function Nu(e) {
+	let t = Ga(e.trim(), 180), n = xu(), r = x(() => nu(n, t), [n, t]), i = F("item_search"), a = t.length === 1 && r.length ? 1 : 2, o = t.length >= a, s = L("item_search", r.length ? {
+		q: t,
+		ids: r
+	} : { q: t }, {
+		enabled: i && o,
 		staleTime: 6e4
 	});
 	return {
-		has: n,
-		hits: t.length >= 2 ? r.data : void 0,
-		loading: r.isFetching || t !== e.trim()
+		has: i,
+		game: n,
+		q: t,
+		search: s,
+		minChars: a,
+		hits: o ? s.data : void 0,
+		loading: s.isFetching || t !== e.trim()
 	};
 }
-function Au({ value: e, onPick: t, placeholder: n, id: r, "aria-label": i }) {
-	let a = P(), [o, s] = C(""), { has: c, hits: l, loading: u } = ku(o), d = $a(), f = _u(), p = x(() => Eu(l ?? [], d, "id", f), [
+function Pu({ value: e, onPick: t, placeholder: n, id: r, "aria-label": i }) {
+	let a = P(), [o, s] = w(""), { has: c, game: l, hits: u, loading: d, minChars: f } = Nu(o), p = eo(), m = x(() => Au(u ?? [], p, "id", l), [
+		u,
+		p,
 		l,
-		d,
-		f,
 		a
-	]), m = x(() => e ? Eu([e], d, "id", f)[0] ?? null : null, [
+	]), h = x(() => e ? Au([e], p, "id", l)[0] ?? null : null, [
 		e,
-		d,
-		f,
+		p,
+		l,
 		a
 	]);
-	return /* @__PURE__ */ A(Ml, {
+	return /* @__PURE__ */ A(Nl, {
 		id: r,
 		"aria-label": i,
 		value: e ? String(e.id) : "",
-		selected: m,
-		options: p,
+		selected: h,
+		options: m,
 		ranked: !0,
-		minChars: 2,
-		loading: u,
+		minChars: f,
+		loading: d,
 		onQuery: s,
-		onChange: (e, n) => t(n?.data ?? (Du(e) ? {
-			id: Number(Du(e)),
-			name: `#${Du(e)}`,
+		onChange: (e, n) => t(n?.data ?? (ju(e) ? {
+			id: Number(ju(e)),
+			name: `#${ju(e)}`,
 			gear: !1
 		} : null)),
-		normalizeRaw: Du,
-		renderIcon: Ou,
+		normalizeRaw: ju,
+		renderIcon: Mu,
 		unavailable: !c,
 		unavailableHint: a("admin.common.noItemSearch"),
 		placeholder: n ?? a("admin.common.searchItems"),
 		rawPlaceholder: a("admin.pick.item.raw")
 	});
 }
-function ju({ value: e, onChange: t, placeholder: n, id: r, "aria-label": i, disabled: a }) {
-	let o = P(), [s, c] = C(""), { has: l, hits: u, loading: d } = ku(s), f = $a(), p = _u(), m = e.replace(/^game:/i, ""), h = L("item_search", { q: m }, {
-		enabled: l && m.length >= 2 && !m.includes(":"),
+function Fu({ value: e, onChange: t, placeholder: n, id: r, "aria-label": i, disabled: a }) {
+	let o = P(), [s, c] = w(""), { has: l, game: u, hits: d, loading: f, minChars: p } = Nu(s), m = eo(), h = e.replace(/^game:/i, ""), g = L("item_search", { q: h }, {
+		enabled: l && h.length >= 2 && !h.includes(":"),
 		staleTime: 6e4
-	}), g = x(() => Eu(u ?? [], f, "name", p), [
-		u,
-		f,
-		p,
-		o
-	]), _ = x(() => Eu(h.data ?? [], f, "name", p).find((e) => e.id.toLowerCase() === m.toLowerCase()) ?? null, [
-		h.data,
-		f,
-		p,
+	}), _ = x(() => Au(d ?? [], m, "name", u), [
+		d,
 		m,
+		u,
+		o
+	]), v = x(() => Au(g.data ?? [], m, "name", u).find((e) => e.id.toLowerCase() === h.toLowerCase()) ?? null, [
+		g.data,
+		m,
+		u,
+		h,
 		o
 	]);
-	return /* @__PURE__ */ A(Ml, {
+	return /* @__PURE__ */ A(Nl, {
 		id: r,
 		"aria-label": i,
 		disabled: a,
 		value: e,
-		selected: _,
-		options: g,
+		selected: v,
+		options: _,
 		ranked: !0,
-		minChars: 2,
-		loading: d,
+		minChars: p,
+		loading: f,
 		onQuery: c,
 		onChange: (e, n) => t(e, n?.data),
-		renderIcon: Ou,
+		renderIcon: Mu,
 		unavailable: !l,
 		unavailableHint: o("admin.common.noItemSearch"),
 		placeholder: n ?? o("admin.common.searchItems"),
@@ -11258,30 +11287,30 @@ function ju({ value: e, onChange: t, placeholder: n, id: r, "aria-label": i, dis
 	});
 }
 // src/admin/ConnectionBar.tsx
-var Mu = {
+var Iu = {
 	auto: "admin.connection.transportAuto",
 	tcp: "admin.connection.transportTcp",
 	file: "admin.connection.transportFile",
 	ssh: "admin.connection.transportSsh"
-}, Nu = () => (Gt()?.kinds ?? []).map((e) => ({
+}, Lu = () => (Kt()?.kinds ?? []).map((e) => ({
 	value: e,
-	label: N(Mu[e])
+	label: N(Iu[e])
 }));
-function Pu() {
-	let e = P(), t = An();
+function Ru() {
+	let e = P(), t = jn();
 	if (t.session) return null;
 	if (t.status === "connecting" || t.status === "idle") return /* @__PURE__ */ A("span", {
 		className: "k-empty-title",
 		children: e("admin.connection.connecting")
 	});
-	let n = Nu();
-	return /* @__PURE__ */ A(Pi, {
+	let n = Lu();
+	return /* @__PURE__ */ A(Fi, {
 		tone: "warn",
 		title: e("admin.connection.notConnected"),
-		actions: /* @__PURE__ */ j(k, { children: [n.length ? /* @__PURE__ */ A(hi, {
+		actions: /* @__PURE__ */ j(k, { children: [n.length ? /* @__PURE__ */ A(gi, {
 			"aria-label": e("admin.connection.transport"),
 			value: t.want,
-			onChange: (e) => xn(t.serverId, e),
+			onChange: (e) => Sn(t.serverId, e),
 			options: n,
 			style: {
 				width: "auto",
@@ -11289,18 +11318,18 @@ function Pu() {
 			}
 		}) : null, /* @__PURE__ */ A(B, {
 			size: "s",
-			onClick: () => xn(t.serverId),
+			onClick: () => Sn(t.serverId),
 			children: e("admin.connection.reconnect")
 		})] }),
 		children: e("admin.connection.offline", { reason: t.error?.message ?? e("admin.connection.notAnswering") })
 	});
 }
 // src/admin/sessions.ts
-var Fu = (e) => {
+var zu = (e) => {
 	let t = e ? Date.parse(e) : NaN;
 	return Number.isFinite(t) ? Math.floor(t / 1e3) : 0;
 };
-function Iu(e, t) {
+function Bu(e, t) {
 	if (t?.length) {
 		if (e.steamId) {
 			let n = t.find((t) => t.steamId === e.steamId);
@@ -11309,7 +11338,7 @@ function Iu(e, t) {
 		return t.find((t) => !t.steamId && t.name === e.name);
 	}
 }
-function Lu(e, t, n) {
+function Vu(e, t, n) {
 	let r = /* @__PURE__ */ new Map();
 	for (let t of e) r.set(t.steamId, {
 		key: t.steamId,
@@ -11328,33 +11357,33 @@ function Lu(e, t, n) {
 			firstSeen: 0,
 			lastSeen: 0
 		};
-		i.name = i.name || e.name, i.online = i.online || e.online || !!e.steamId && n.has(e.steamId), i.firstSeen = Fu(e.firstSeen) || i.firstSeen, i.lastSeen = Math.max(i.lastSeen, Fu(e.lastSeen)), i.joins = e.joins, i.playedSeconds = e.playedSeconds, i.playedDays = e.playedDays, i.sessionSeconds = e.sessionSeconds, r.set(t, i);
+		i.name = i.name || e.name, i.online = i.online || e.online || !!e.steamId && n.has(e.steamId), i.firstSeen = zu(e.firstSeen) || i.firstSeen, i.lastSeen = Math.max(i.lastSeen, zu(e.lastSeen)), i.joins = e.joins, i.playedSeconds = e.playedSeconds, i.playedDays = e.playedDays, i.sessionSeconds = e.sessionSeconds, r.set(t, i);
 	}
 	return [...r.values()].sort((e, t) => Number(t.online) - Number(e.online) || t.lastSeen - e.lastSeen || e.name.localeCompare(t.name));
 }
-var Ru = (e) => e.split(",").map((e) => e.trim()).filter((e) => e && e !== "None" && e !== "ReceiveExp").map((e) => e[0].toLowerCase() + e.slice(1)).sort();
-function zu(e, t, n) {
+var Hu = (e) => e.split(",").map((e) => e.trim()).filter((e) => e && e !== "None" && e !== "ReceiveExp").map((e) => e[0].toLowerCase() + e.slice(1)).sort();
+function Uu(e, t, n) {
 	if (e.userGroupId !== void 0 && t?.[String(e.userGroupId)]) return t[String(e.userGroupId)];
 	if (!e.rights || !n?.length) return null;
-	let r = [...e.rights].sort().join(","), i = n.filter((e) => Ru(e.rights).join(",") === r);
+	let r = [...e.rights].sort().join(","), i = n.filter((e) => Hu(e.rights).join(",") === r);
 	return i.length === 1 ? i[0].name : null;
 }
 // src/admin/pages/players/SessionPanel.tsx
-var Bu = {
+var Wu = {
 	kickBan: "kwDeck.players.rightKickBan",
 	accessInventories: "kwDeck.players.rightAccessInventories",
 	editBase: "kwDeck.players.rightEditBase",
 	editWorld: "kwDeck.players.rightEditWorld",
 	extendBase: "kwDeck.players.rightExtendBase"
-}, Vu = {
+}, Gu = {
 	god: "kwDeck.players.powerGod",
 	stamina: "kwDeck.players.powerStamina",
 	mana: "kwDeck.players.powerMana",
 	noFall: "kwDeck.players.powerNoFall",
 	aura: "kwDeck.players.powerAura"
 };
-function Hu({ p: e, perms: t, activity: n }) {
-	let r = P(), i = zu(e, t?.userGroupIds, t?.serverUserGroups), a = e.steamId ? t?.players?.[e.steamId]?.groups ?? [] : [], o = Object.entries(e.powers ?? {}).filter(([, e]) => e).map(([e]) => e), s = (e) => e ? Math.floor(Date.parse(e) / 1e3) : 0, c = e.userGroupId === void 0 ? null : i ? r("kwDeck.players.groupNamed", {
+function Ku({ p: e, perms: t, activity: n }) {
+	let r = P(), i = Uu(e, t?.userGroupIds, t?.serverUserGroups), a = e.steamId ? t?.players?.[e.steamId]?.groups ?? [] : [], o = Object.entries(e.powers ?? {}).filter(([, e]) => e).map(([e]) => e), s = (e) => e ? Math.floor(Date.parse(e) / 1e3) : 0, c = e.userGroupId === void 0 ? null : i ? r("kwDeck.players.groupNamed", {
 		name: i,
 		id: e.userGroupId
 	}) : r("kwDeck.players.groupId", { id: e.userGroupId }), l = [
@@ -11363,7 +11392,7 @@ function Hu({ p: e, perms: t, activity: n }) {
 			className: "ka-inline",
 			children: e.rights.map((e) => /* @__PURE__ */ A(G, {
 				tone: "info",
-				children: r(Bu[e] ?? e)
+				children: r(Wu[e] ?? e)
 			}, e))
 		}) : /* @__PURE__ */ A("span", {
 			className: "k-muted",
@@ -11381,7 +11410,7 @@ function Hu({ p: e, perms: t, activity: n }) {
 			children: [
 				/* @__PURE__ */ A("span", {
 					className: "ka-team-dot",
-					style: { backgroundColor: Lr(e.team.color) ?? void 0 },
+					style: { backgroundColor: Rr(e.team.color) ?? void 0 },
 					"aria-hidden": !0
 				}),
 				e.team.name,
@@ -11395,19 +11424,19 @@ function Hu({ p: e, perms: t, activity: n }) {
 			className: "ka-inline",
 			children: o.map((e) => /* @__PURE__ */ A(G, {
 				tone: "ember",
-				children: r(Vu[e] ?? e)
+				children: r(Gu[e] ?? e)
 			}, e))
 		}, "pw")] : null,
-		n?.sessionSeconds == null ? null : [r("kwDeck.players.onFor"), Ra(n.sessionSeconds)],
+		n?.sessionSeconds == null ? null : [r("kwDeck.players.onFor"), za(n.sessionSeconds)],
 		n && !n.online && s(n.lastSeen) ? [r("kwDeck.players.lastSeen"), /* @__PURE__ */ A("span", {
-			title: Va(s(n.lastSeen)),
-			children: za(s(n.lastSeen))
+			title: Ha(s(n.lastSeen)),
+			children: Ba(s(n.lastSeen))
 		}, "ls")] : null,
-		n ? [r("kwDeck.players.played", { days: n.playedDays }), Ra(n.playedSeconds)] : null,
+		n ? [r("kwDeck.players.played", { days: n.playedDays }), za(n.playedSeconds)] : null,
 		n ? [r("kwDeck.players.joins"), String(n.joins)] : null,
 		n && s(n.firstSeen) ? [r("kwDeck.players.firstSeen"), /* @__PURE__ */ A("span", {
-			title: Va(s(n.firstSeen)),
-			children: za(s(n.firstSeen))
+			title: Ha(s(n.firstSeen)),
+			children: Ba(s(n.firstSeen))
 		}, "fs")] : null
 	];
 	return l.some(Boolean) ? /* @__PURE__ */ j("div", {
@@ -11416,18 +11445,18 @@ function Hu({ p: e, perms: t, activity: n }) {
 		children: [/* @__PURE__ */ A("span", {
 			className: "k-label",
 			children: r("kwDeck.players.session")
-		}), /* @__PURE__ */ A(mi, { rows: l })]
+		}), /* @__PURE__ */ A(hi, { rows: l })]
 	}) : null;
 }
 // src/admin/pages/players/PowersPanel.tsx
-var Uu = [
+var qu = [
 	"god",
 	"stamina",
 	"mana",
 	"noFall",
 	"aura"
 ];
-function Wu({ entity: e, name: t }) {
+function Ju({ entity: e, name: t }) {
 	let n = P(), r = z("powers_get"), i = z("powers_set"), a = z("heal"), o = L("powers_get", { entity: e }, {
 		enabled: r,
 		staleTime: 2e3
@@ -11447,7 +11476,7 @@ function Wu({ entity: e, name: t }) {
 			className: "ka-powers",
 			role: "group",
 			"aria-label": n("admin.powers.title"),
-			children: [Uu.map((e) => /* @__PURE__ */ A(W, {
+			children: [qu.map((e) => /* @__PURE__ */ A(W, {
 				checked: !!l?.[e],
 				disabled: !l || s.isPending || !i,
 				onChange: (t) => u(e, t),
@@ -11466,34 +11495,34 @@ function Wu({ entity: e, name: t }) {
 	});
 }
 // src/admin/pages/AdminPlayersPage.tsx
-var Gu = () => void 0;
-function Ku() {
-	let e = P(), t = An(), n = Un(fo()), r = t.state?.players ?? [], i = L("permissions_get", {}, { staleTime: 3e4 }), a = Zn(n, i.data?.players ?? {}), o = new Set(r.map((e) => e.steamId)), s = ei("playerSessions"), c = (Kt().usePlayerActivity ?? Gu)(), l = s && c ? Lu(a, c, o) : null, [u, d] = C("world"), [f, p] = C(null), m = r.find((e) => e.entity === f) ?? r[0] ?? null;
-	return /* @__PURE__ */ j(ka, {
+var Yu = () => void 0;
+function Xu() {
+	let e = P(), t = jn(), n = Wn(po()), r = t.state?.players ?? [], i = L("permissions_get", {}, { staleTime: 3e4 }), a = Qn(n, i.data?.players ?? {}), o = new Set(r.map((e) => e.steamId)), s = ti("playerSessions"), c = (qt().usePlayerActivity ?? Yu)(), l = s && c ? Vu(a, c, o) : null, [u, d] = w("world"), [f, p] = w(null), m = r.find((e) => e.entity === f) ?? r[0] ?? null;
+	return /* @__PURE__ */ j(Aa, {
 		fill: !0,
 		children: [
-			/* @__PURE__ */ A(di, {
+			/* @__PURE__ */ A(fi, {
 				title: e("admin.players.title"),
 				sub: e("admin.players.sub")
 			}),
-			/* @__PURE__ */ A(Pu, {}),
-			t.session ? /* @__PURE__ */ A(qa, {
+			/* @__PURE__ */ A(Ru, {}),
+			t.session ? /* @__PURE__ */ A(Ja, {
 				ops: "players",
 				what: e("admin.players.needsWhat"),
-				children: /* @__PURE__ */ j(pi, {
+				children: /* @__PURE__ */ j(mi, {
 					form: !0,
-					aside: m && u === "world" ? /* @__PURE__ */ A(qu, {
+					aside: m && u === "world" ? /* @__PURE__ */ A(Zu, {
 						p: m,
 						players: r,
 						session: s ? {
 							perms: i.data,
-							activity: Iu(m, c)
+							activity: Bu(m, c)
 						} : void 0
 					}, m.entity) : /* @__PURE__ */ A("span", {
 						className: "k-empty-title",
 						children: e(u === "world" ? "admin.players.nobodyAside" : "admin.players.pickInWorld")
 					}),
-					children: [/* @__PURE__ */ A(Ji, {
+					children: [/* @__PURE__ */ A(Yi, {
 						"aria-label": e("admin.players.title"),
 						value: u,
 						onChange: d,
@@ -11504,7 +11533,7 @@ function Ku() {
 							id: "seen",
 							label: e("admin.players.tabSeen", { count: l ? l.length : a.length })
 						}]
-					}), u === "world" ? /* @__PURE__ */ A(Yi, {
+					}), u === "world" ? /* @__PURE__ */ A(Xi, {
 						"aria-label": e("admin.players.worldTable"),
 						fill: !0,
 						rows: r,
@@ -11516,7 +11545,7 @@ function Ku() {
 								key: "name",
 								header: e("admin.players.colPlayer"),
 								sort: (e, t) => Z(e).localeCompare(Z(t)),
-								render: (t) => /* @__PURE__ */ A(Xi, {
+								render: (t) => /* @__PURE__ */ A(Zi, {
 									name: Z(t),
 									id: t.steamId ?? e("admin.players.entityId", { entity: t.entity })
 								})
@@ -11548,7 +11577,7 @@ function Ku() {
 									className: "ka-inline",
 									children: [/* @__PURE__ */ A("span", {
 										className: "ka-team-dot",
-										style: { backgroundColor: Lr(e.team.color) ?? void 0 },
+										style: { backgroundColor: Rr(e.team.color) ?? void 0 },
 										"aria-hidden": !0
 									}), e.team.name]
 								}) : /* @__PURE__ */ A("span", {
@@ -11560,7 +11589,7 @@ function Ku() {
 								key: "hp",
 								header: e("admin.players.colHealth"),
 								width: s ? "110px" : "130px",
-								render: (e) => e.healthMax ? /* @__PURE__ */ A(Na, {
+								render: (e) => e.healthMax ? /* @__PURE__ */ A(Pa, {
 									health: e.health,
 									max: e.healthMax
 								}) : /* @__PURE__ */ A("span", {
@@ -11575,12 +11604,12 @@ function Ku() {
 								align: "right",
 								render: (e) => /* @__PURE__ */ A("span", {
 									className: "k-mono",
-									children: Ha(e.pos)
+									children: Ua(e.pos)
 								})
 							}
 						],
 						empty: e("admin.players.nobody")
-					}) : l ? /* @__PURE__ */ A(Yi, {
+					}) : l ? /* @__PURE__ */ A(Xi, {
 						"aria-label": e("admin.players.knownTable"),
 						fill: !0,
 						rows: l,
@@ -11589,7 +11618,7 @@ function Ku() {
 							{
 								key: "name",
 								header: e("admin.players.colPlayer"),
-								render: (t) => /* @__PURE__ */ A(Xi, {
+								render: (t) => /* @__PURE__ */ A(Zi, {
 									name: t.name || e("admin.players.unknown"),
 									id: t.steamId ?? void 0
 								}),
@@ -11604,7 +11633,7 @@ function Ku() {
 									children: e("admin.players.online")
 								}) : /* @__PURE__ */ A("span", {
 									className: "k-muted",
-									children: t.lastSeen ? za(t.lastSeen) : e("admin.players.inPermissions")
+									children: t.lastSeen ? Ba(t.lastSeen) : e("admin.players.inPermissions")
 								}),
 								sort: (e, t) => e.lastSeen - t.lastSeen
 							},
@@ -11629,7 +11658,7 @@ function Ku() {
 									children: "-"
 								}) : /* @__PURE__ */ A("span", {
 									className: "k-mono",
-									children: Ra(e.playedSeconds)
+									children: za(e.playedSeconds)
 								}),
 								sort: (e, t) => (e.playedSeconds ?? -1) - (t.playedSeconds ?? -1)
 							},
@@ -11639,13 +11668,13 @@ function Ku() {
 								width: "120px",
 								render: (e) => /* @__PURE__ */ A("span", {
 									className: "k-muted",
-									children: e.firstSeen ? za(e.firstSeen) : "-"
+									children: e.firstSeen ? Ba(e.firstSeen) : "-"
 								}),
 								sort: (e, t) => e.firstSeen - t.firstSeen
 							}
 						],
 						empty: e("admin.players.knownEmpty")
-					}) : /* @__PURE__ */ A(Yi, {
+					}) : /* @__PURE__ */ A(Xi, {
 						"aria-label": e("admin.players.knownTable"),
 						fill: !0,
 						rows: a,
@@ -11654,7 +11683,7 @@ function Ku() {
 							{
 								key: "name",
 								header: e("admin.players.colPlayer"),
-								render: (t) => /* @__PURE__ */ A(Xi, {
+								render: (t) => /* @__PURE__ */ A(Zi, {
 									name: t.name || e("admin.players.unknown"),
 									id: t.steamId
 								}),
@@ -11669,7 +11698,7 @@ function Ku() {
 									children: e("admin.players.online")
 								}) : /* @__PURE__ */ A("span", {
 									className: "k-muted",
-									children: t.lastSeen ? za(t.lastSeen) : e("admin.players.inPermissions")
+									children: t.lastSeen ? Ba(t.lastSeen) : e("admin.players.inPermissions")
 								}),
 								sort: (e, t) => e.lastSeen - t.lastSeen
 							},
@@ -11679,7 +11708,7 @@ function Ku() {
 								width: "120px",
 								render: (e) => /* @__PURE__ */ A("span", {
 									className: "k-muted",
-									children: e.firstSeen ? za(e.firstSeen) : "-"
+									children: e.firstSeen ? Ba(e.firstSeen) : "-"
 								})
 							}
 						],
@@ -11690,8 +11719,8 @@ function Ku() {
 		]
 	});
 }
-function qu({ p: e, players: t, session: n }) {
-	let r = P(), i = fo(), a = Z(e), o = I("heal"), s = I("god"), c = I("kill"), l = F("heal"), u = z("powers_get"), [d, f] = C(!1), p = async () => {
+function Zu({ p: e, players: t, session: n }) {
+	let r = P(), i = po(), a = Z(e), o = I("heal"), s = I("god"), c = I("kill"), l = F("heal"), u = z("powers_get"), [d, f] = w(!1), p = async () => {
 		await X({
 			title: r("admin.players.killTitle", { name: a }),
 			body: /* @__PURE__ */ A("p", { children: r("admin.players.killBody", { name: a }) }),
@@ -11702,7 +11731,7 @@ function qu({ p: e, players: t, session: n }) {
 			onError: (e) => Y(e)
 		});
 	}, m = async () => {
-		let t = await ja({
+		let t = await Ma({
 			title: r("admin.players.saveSpot"),
 			ok: r("common.save"),
 			prompt: {
@@ -11712,12 +11741,12 @@ function qu({ p: e, players: t, session: n }) {
 			}
 		});
 		if (t && e.pos) {
-			let n = Jn(i, t, e.pos);
+			let n = Yn(i, t, e.pos);
 			n ? Y({ message: n }) : J(r("admin.players.savedWaypoint", { name: t }));
 		}
 	}, h = /* @__PURE__ */ A("span", {
 		className: "k-mono",
-		children: Ha(e.pos)
+		children: Ua(e.pos)
 	}), g = e.permissions || r("admin.players.rightsNone");
 	return /* @__PURE__ */ j(k, { children: [
 		/* @__PURE__ */ j("div", { children: [
@@ -11739,7 +11768,7 @@ function qu({ p: e, players: t, session: n }) {
 			}),
 			/* @__PURE__ */ A("div", {
 				className: "k-hint",
-				children: e.healthMax ? Mt("admin.players.whereHealth", {
+				children: e.healthMax ? Nt("admin.players.whereHealth", {
 					pos: h,
 					health: /* @__PURE__ */ j("span", {
 						className: "k-mono",
@@ -11750,29 +11779,29 @@ function qu({ p: e, players: t, session: n }) {
 						]
 					}),
 					rights: g
-				}) : Mt("admin.players.where", {
+				}) : Nt("admin.players.where", {
 					pos: h,
 					rights: g
 				})
 			})
 		] }),
-		n ? /* @__PURE__ */ A(Hu, {
+		n ? /* @__PURE__ */ A(Ku, {
 			p: e,
 			perms: n.perms,
 			activity: n.activity
 		}) : null,
-		n && ei("powers") && u ? /* @__PURE__ */ A("div", {
+		n && ti("powers") && u ? /* @__PURE__ */ A("div", {
 			className: "ka-tool",
-			children: /* @__PURE__ */ A(Wu, {
+			children: /* @__PURE__ */ A(Ju, {
 				entity: e.entity,
 				name: a
 			})
 		}) : null,
-		/* @__PURE__ */ A(Ju, {
+		/* @__PURE__ */ A(Qu, {
 			p: e,
 			players: t
 		}),
-		/* @__PURE__ */ A(Yu, { p: e }),
+		/* @__PURE__ */ A($u, { p: e }),
 		/* @__PURE__ */ j("div", {
 			className: "ka-tool",
 			children: [
@@ -11814,8 +11843,8 @@ function qu({ p: e, players: t, session: n }) {
 				})
 			]
 		}),
-		/* @__PURE__ */ A(Xu, { p: e }),
-		/* @__PURE__ */ A(Zu, { p: e }),
+		/* @__PURE__ */ A(ed, { p: e }),
+		/* @__PURE__ */ A(td, { p: e }),
 		/* @__PURE__ */ j("div", {
 			className: "ka-inline",
 			children: [/* @__PURE__ */ A("button", {
@@ -11831,7 +11860,7 @@ function qu({ p: e, players: t, session: n }) {
 				children: r("admin.players.saveSpot")
 			})]
 		}),
-		/* @__PURE__ */ A(Ei, {
+		/* @__PURE__ */ A(Di, {
 			open: d,
 			onClose: () => f(!1),
 			title: r("admin.players.inventoryOf", { name: a }),
@@ -11840,12 +11869,12 @@ function qu({ p: e, players: t, session: n }) {
 				onClick: () => f(!1),
 				children: r("common.close")
 			}),
-			children: d && /* @__PURE__ */ A(Qu, { entity: e.entity })
+			children: d && /* @__PURE__ */ A(nd, { entity: e.entity })
 		})
 	] });
 }
-function Ju({ p: e, players: t }) {
-	let n = P(), r = Un(fo()), [i, a] = C(""), [o, s] = C(eo(null)), [c, l] = C(!0), u = I("teleport"), d = I("teleport_to_player"), f = F("teleport"), p = t.filter((t) => t.entity !== e.entity), m = [
+function Qu({ p: e, players: t }) {
+	let n = P(), r = Wn(po()), [i, a] = w(""), [o, s] = w(to(null)), [c, l] = w(!0), u = I("teleport"), d = I("teleport_to_player"), f = F("teleport"), p = t.filter((t) => t.entity !== e.entity), m = [
 		{
 			value: "",
 			label: n("admin.players.teleportTo")
@@ -11862,7 +11891,7 @@ function Ju({ p: e, players: t }) {
 			value: `grave:${e.key}`,
 			label: n("admin.players.tpGrave", {
 				name: e.name ?? n("admin.common.someone"),
-				ago: za(e.at)
+				ago: Ba(e.at)
 			})
 		})),
 		{
@@ -11881,7 +11910,7 @@ function Ju({ p: e, players: t }) {
 			/* @__PURE__ */ j("div", {
 				className: "ka-inline",
 				style: { flexWrap: "nowrap" },
-				children: [/* @__PURE__ */ A(hi, {
+				children: [/* @__PURE__ */ A(gi, {
 					id: `tp-${e.entity}`,
 					value: i,
 					onChange: a,
@@ -11902,7 +11931,7 @@ function Ju({ p: e, players: t }) {
 						}, t) : void 0;
 						let a = null;
 						if (i === "coords") {
-							let e = no(o);
+							let e = ro(o);
 							if (e.error) return Y({ message: e.error });
 							a = e.pos;
 						} else if (i.startsWith("waypoint:")) a = r.waypoints.find((e) => e.name === i.slice(9))?.pos ?? null;
@@ -11925,7 +11954,7 @@ function Ju({ p: e, players: t }) {
 					children: n("admin.players.go")
 				})]
 			}),
-			i === "coords" ? /* @__PURE__ */ A(ro, {
+			i === "coords" ? /* @__PURE__ */ A(io, {
 				value: o,
 				onChange: s
 			}) : null,
@@ -11937,8 +11966,8 @@ function Ju({ p: e, players: t }) {
 		]
 	});
 }
-function Yu({ p: e }) {
-	let t = P(), [n, r] = C(null), [i, a] = C(1), [o, s] = C(null), [c, l] = C(""), u = I("give_item"), d = F("give_item");
+function $u({ p: e }) {
+	let t = P(), [n, r] = w(null), [i, a] = w(1), [o, s] = w(null), [c, l] = w(""), u = I("give_item"), d = F("give_item");
 	return /* @__PURE__ */ j("div", {
 		className: "ka-tool ka-give",
 		children: [
@@ -11947,7 +11976,7 @@ function Yu({ p: e }) {
 				htmlFor: `give-${e.entity}`,
 				children: t("admin.players.giveItem")
 			}),
-			/* @__PURE__ */ A(Au, {
+			/* @__PURE__ */ A(Pu, {
 				id: `give-${e.entity}`,
 				value: n,
 				onPick: r,
@@ -11992,7 +12021,7 @@ function Yu({ p: e }) {
 							className: "k-label",
 							children: t("admin.players.rarity")
 						}),
-						/* @__PURE__ */ A(Su, {
+						/* @__PURE__ */ A(Eu, {
 							value: c,
 							onChange: l,
 							own: t("admin.items.rarityOwn")
@@ -12033,8 +12062,8 @@ function Yu({ p: e }) {
 		]
 	});
 }
-function Xu({ p: e }) {
-	let t = P(), n = Z(e), r = F("players_progression"), i = L("players_progression", { entity: e.entity }, { refetchInterval: 5e3 }), a = { invalidates: ["players_progression"] }, o = I("players_progression_set", a), s = I("give_xp", a), c = I("give_skill_points", a), l = I("skill_respec", a), [u, d] = C(null), [f, p] = C(1e3), [m, h] = C(1);
+function ed({ p: e }) {
+	let t = P(), n = Z(e), r = F("players_progression"), i = L("players_progression", { entity: e.entity }, { refetchInterval: 5e3 }), a = { invalidates: ["players_progression"] }, o = I("players_progression_set", a), s = I("give_xp", a), c = I("give_skill_points", a), l = I("skill_respec", a), [u, d] = w(null), [f, p] = w(1e3), [m, h] = w(1);
 	if (!r) return null;
 	let g = i.data?.progression, _ = (e) => ({
 		onSuccess: (t) => t.ok ? J(e, t.reason || void 0) : Y({ message: t.reason || t.status }),
@@ -12172,8 +12201,8 @@ function Xu({ p: e }) {
 		]
 	});
 }
-function Zu({ p: e }) {
-	let t = P(), [n, r] = C(""), i = I("tell");
+function td({ p: e }) {
+	let t = P(), [n, r] = w(""), i = I("tell");
 	if (!F("tell")) return null;
 	let a = () => {
 		let a = n.trim();
@@ -12213,8 +12242,8 @@ function Zu({ p: e }) {
 		})]
 	});
 }
-function Qu({ entity: e }) {
-	let t = P(), n = _u(), r = L("inventory", { entity: e }, { refetchInterval: 1e4 });
+function nd({ entity: e }) {
+	let t = P(), n = xu(), r = L("inventory", { entity: e }, { refetchInterval: 1e4 });
 	if (r.error) return /* @__PURE__ */ A("div", {
 		className: "k-error-text",
 		children: r.error.message
@@ -12235,7 +12264,7 @@ function Qu({ entity: e }) {
 				children: e.slots.map((e, r) => /* @__PURE__ */ j("div", {
 					className: "ka-row-item",
 					children: [
-						/* @__PURE__ */ A("span", { children: /* @__PURE__ */ A(fu, { label: cu({
+						/* @__PURE__ */ A("span", { children: /* @__PURE__ */ A(mu, { label: uu({
 							id: e.item,
 							name: e.name
 						}, { game: n }) }) }),
@@ -12265,10 +12294,10 @@ function Qu({ entity: e }) {
 		children: t("admin.players.noInventories")
 	});
 }
-var $u = Ka(Ku);
+var rd = qa(Xu);
 // src/admin/pages/AdminMapPage.tsx
-function ed() {
-	let e = P(), t = S(null), [n, r] = C(480);
+function id() {
+	let e = P(), t = C(null), [n, r] = w(480);
 	return b(() => {
 		let e = () => {
 			let e = t.current?.getBoundingClientRect().top ?? 0;
@@ -12281,13 +12310,13 @@ function ed() {
 		children: [/* @__PURE__ */ A("h1", {
 			className: "k-sr-only",
 			children: e("admin.pages.map")
-		}), /* @__PURE__ */ A(ml, { height: n })]
+		}), /* @__PURE__ */ A(hl, { height: n })]
 	});
 }
-var td = Ka(ed), nd = "—";
-function rd({ teams: e, value: t, onChange: n, none: r, id: i, "aria-label": a, disabled: o }) {
+var ad = qa(id), od = "—";
+function sd({ teams: e, value: t, onChange: n, none: r, id: i, "aria-label": a, disabled: o }) {
 	let s = P(), c = x(() => [{
-		id: nd,
+		id: od,
 		name: r,
 		ref: "",
 		data: null
@@ -12301,28 +12330,28 @@ function rd({ teams: e, value: t, onChange: n, none: r, id: i, "aria-label": a, 
 		r,
 		s
 	]);
-	return /* @__PURE__ */ A(Ml, {
+	return /* @__PURE__ */ A(Nl, {
 		id: i,
 		"aria-label": a,
 		closed: !0,
 		disabled: o,
-		value: t ?? nd,
+		value: t ?? od,
 		options: c,
-		onChange: (e) => n(!e || e === nd ? null : e),
+		onChange: (e) => n(!e || e === od ? null : e),
 		placeholder: r,
 		renderIcon: (e) => e.data ? /* @__PURE__ */ A("span", {
 			className: "ka-tile ka-team-tile",
-			style: { backgroundColor: Lr(e.data.color) ?? void 0 },
+			style: { backgroundColor: Rr(e.data.color) ?? void 0 },
 			"aria-hidden": !0
-		}) : /* @__PURE__ */ A(Wl, {
+		}) : /* @__PURE__ */ A(Gl, {
 			size: 30,
 			kind: "villager"
 		})
 	});
 }
-function id({ options: e, value: t, onChange: n, none: r, kind: i, id: a, "aria-label": o, disabled: s }) {
+function cd({ options: e, value: t, onChange: n, none: r, kind: i, id: a, "aria-label": o, disabled: s }) {
 	let c = x(() => [{
-		id: nd,
+		id: od,
 		name: r,
 		ref: ""
 	}, ...e.map((e) => ({
@@ -12331,29 +12360,29 @@ function id({ options: e, value: t, onChange: n, none: r, kind: i, id: a, "aria-
 		sub: e.sub,
 		ref: e.ref
 	}))], [e, r]);
-	return /* @__PURE__ */ A(Ml, {
+	return /* @__PURE__ */ A(Nl, {
 		id: a,
 		"aria-label": o,
 		closed: !0,
 		disabled: s,
-		value: t ?? nd,
+		value: t ?? od,
 		options: c,
-		onChange: (e) => n(!e || e === nd ? null : e),
+		onChange: (e) => n(!e || e === od ? null : e),
 		placeholder: r,
-		renderIcon: i ? (e) => /* @__PURE__ */ A(Wl, {
+		renderIcon: i ? (e) => /* @__PURE__ */ A(Gl, {
 			size: 30,
-			kind: e.id === nd ? "item" : i
+			kind: e.id === od ? "item" : i
 		}) : void 0
 	});
 }
-function ad({ players: e, onPick: t, label: n, caption: r, max: i = 6 }) {
+function ld({ players: e, onPick: t, label: n, caption: r, max: i = 6 }) {
 	let a = P(), o = x(() => e.map((e) => ({
 		id: String(e.entity),
 		name: Z(e),
 		ref: e.steamId ?? "",
 		data: e
 	})), [e]);
-	return e.length ? e.length > i ? /* @__PURE__ */ A(Ml, {
+	return e.length ? e.length > i ? /* @__PURE__ */ A(Nl, {
 		"aria-label": a("admin.pick.player.here"),
 		closed: !0,
 		value: "",
@@ -12362,7 +12391,7 @@ function ad({ players: e, onPick: t, label: n, caption: r, max: i = 6 }) {
 		onChange: (e, n) => {
 			n?.data && t(n.data);
 		},
-		renderIcon: (e) => /* @__PURE__ */ A(La, {
+		renderIcon: (e) => /* @__PURE__ */ A(Ra, {
 			name: e.name,
 			online: !0
 		})
@@ -12379,7 +12408,7 @@ function ad({ players: e, onPick: t, label: n, caption: r, max: i = 6 }) {
 			title: n(Z(e)),
 			"aria-label": n(Z(e)),
 			onClick: () => t(e),
-			children: [/* @__PURE__ */ A(La, {
+			children: [/* @__PURE__ */ A(Ra, {
 				name: Z(e),
 				online: !0
 			}), /* @__PURE__ */ A("span", { children: Z(e) })]
@@ -12387,7 +12416,7 @@ function ad({ players: e, onPick: t, label: n, caption: r, max: i = 6 }) {
 	}) : null;
 }
 // src/admin/pick/PlayerPicker.tsx
-function od(e, t = []) {
+function ud(e, t = []) {
 	let n = /* @__PURE__ */ new Map();
 	for (let r of e) {
 		if (!/^\d{17}$/.test(r.steamId) || t.includes(r.steamId)) continue;
@@ -12416,49 +12445,49 @@ function od(e, t = []) {
 		data: e
 	}));
 }
-var sd = (e) => /* @__PURE__ */ A(La, {
+var dd = (e) => /* @__PURE__ */ A(Ra, {
 	name: e.name,
 	online: !!e.data?.online
-}), cd = (e) => /^\d{17}$/.test(e.trim()) ? e.trim() : null;
-function ld() {
-	let e = fo(), t = An(), n = Un(e), r = L("permissions_get", {}, { staleTime: 3e4 });
+}), fd = (e) => /^\d{17}$/.test(e.trim()) ? e.trim() : null;
+function pd() {
+	let e = po(), t = jn(), n = Wn(e), r = L("permissions_get", {}, { staleTime: 3e4 });
 	return x(() => [...(t.state?.players ?? []).filter((e) => e.steamId).map((e) => ({
 		steamId: e.steamId,
 		name: e.name,
 		online: !0
-	})), ...Zn(n, r.data?.players ?? {})], [
+	})), ...Qn(n, r.data?.players ?? {})], [
 		t.state?.players,
 		n,
 		r.data
 	]);
 }
-function ud({ players: e, exclude: t, value: n, onChange: r, placeholder: i, ...a }) {
-	let o = P(), s = x(() => od(e, t), [
+function md({ players: e, exclude: t, value: n, onChange: r, placeholder: i, ...a }) {
+	let o = P(), s = x(() => ud(e, t), [
 		e,
 		t,
 		o
 	]);
-	return /* @__PURE__ */ A(Ml, {
+	return /* @__PURE__ */ A(Nl, {
 		...a,
 		value: n,
 		onChange: (e, t) => r(e, t?.data),
 		options: s,
-		normalizeRaw: cd,
-		renderIcon: sd,
+		normalizeRaw: fd,
+		renderIcon: dd,
 		emptyHint: o("admin.pick.player.emptyHint"),
 		placeholder: i ?? o("admin.pick.player.placeholder"),
 		rawPlaceholder: o("admin.pick.player.raw")
 	});
 }
-function dd(e) {
-	let t = ld();
-	return /* @__PURE__ */ A(ud, {
+function hd(e) {
+	let t = pd();
+	return /* @__PURE__ */ A(md, {
 		...e,
 		players: t
 	});
 }
 // src/admin/zoneHookState.ts
-function fd(e) {
+function gd(e) {
 	if (!e?.available) return [];
 	let t = [];
 	for (let [n, r] of [
@@ -12480,20 +12509,20 @@ function fd(e) {
 	return e.intercept === !1 && t.push(N("admin.zoneHooks.noIntercept")), t;
 }
 // src/admin/pages/AdminZonesPage.tsx
-var pd = (e) => e.shape === "box" && !e.base && jo(e.size);
-function md() {
-	let e = P(), t = fo(), n = l(), r = i(), a = An().state?.players ?? [], o = L("zones_list", {}, { refetchInterval: 6e3 }), s = L("gameplay_status", {}, { refetchInterval: 1e4 }), c = L("permissions_get", {}, { staleTime: 3e4 }), u = Un(t), [d, f] = C(Ro), p = Xo(), m = Zo((e) => e.set), h = Cr(), g = L("bases_list", {}, {
+var _d = (e) => e.shape === "box" && !e.base && Mo(e.size);
+function vd() {
+	let e = P(), t = po(), n = l(), r = i(), a = jn().state?.players ?? [], o = L("zones_list", {}, { refetchInterval: 6e3 }), s = L("gameplay_status", {}, { refetchInterval: 1e4 }), c = L("permissions_get", {}, { staleTime: 3e4 }), u = Wn(t), [d, f] = w(zo), p = Zo(), m = Qo((e) => e.set), h = wr(), g = L("bases_list", {}, {
 		enabled: h,
 		staleTime: 1e4
-	}), [_, y] = C(null), [b, x] = C(!0), w = S(4), T = S(null), E = S(null), ee = () => E.current ?? Cs, O = () => {
-		f(Ro()), y(null), x(!0), w.current = 4, T.current = null, E.current = null;
+	}), [_, y] = w(null), [b, x] = w(!0), S = C(4), T = C(null), E = C(null), ee = () => E.current ?? ws, D = () => {
+		f(zo()), y(null), x(!0), S.current = 4, T.current = null, E.current = null;
 	};
 	v(() => {
 		p.draft && (f((e) => ({
-			...e.editing ? Ro() : e,
-			x: String(to(p.draft.x)),
-			y: String(to(p.draft.y)),
-			z: String(to(p.draft.z))
+			...e.editing ? zo() : e,
+			x: String(no(p.draft.x)),
+			y: String(no(p.draft.y)),
+			z: String(no(p.draft.z))
 		})), (d.editing || _ === null) && (y("custom"), x(!0)), d.editing && (E.current = null), p.set(null), J(e("admin.zones.centreFromMap"), e("admin.zones.centreFromMapDetail")));
 	}, [p]);
 	let te = (e) => n.setQueriesData({ queryKey: [
@@ -12502,19 +12531,19 @@ function md() {
 		"zones_list"
 	] }, e), ne = I("zones_add", {
 		onSuccess: (t) => {
-			te(t), J(d.editing ? e("admin.zones.saved", { name: d.name.trim() }) : e("admin.zones.added", { name: d.name.trim() })), O();
+			te(t), J(d.editing ? e("admin.zones.saved", { name: d.name.trim() }) : e("admin.zones.added", { name: d.name.trim() })), D();
 		},
 		onError: (e) => Y(e),
 		invalidates: ["gameplay_status"]
-	}), ie = I("zones_remove", {
+	}), re = I("zones_remove", {
 		onSuccess: (e) => te(e),
 		onError: (e) => Y(e),
 		invalidates: ["gameplay_status"]
 	}), ae = /* @__PURE__ */ new Map();
-	for (let e of Zn(u, c.data?.players ?? {})) e.name && ae.set(e.steamId, e.name);
+	for (let e of Qn(u, c.data?.players ?? {})) e.name && ae.set(e.steamId, e.name);
 	for (let e of a) e.steamId && e.name && ae.set(e.steamId, e.name);
-	let oe = s.data, se = xs(h ? oe : null), ce = zo(h ? oe : null), le = d.editing && (o.data ?? []).some((e) => e.name === d.name && pd(e)), ue = async () => {
-		let t = Jo(d, h, se.list, ce);
+	let oe = s.data, se = Ss(h ? oe : null), ce = Bo(h ? oe : null), le = d.editing && (o.data ?? []).some((e) => e.name === d.name && _d(e)), ue = async () => {
+		let t = Yo(d, h, se.list, ce);
 		if (t.error) return Y({ message: t.error });
 		let n = T.current;
 		d.editing && n !== null && typeof t.args.radius == "number" && d.radius === String(Math.round(n)) && (t.args.radius = n), (d.owners.length || !d.deny.length || await X({
@@ -12539,31 +12568,31 @@ function md() {
 			base: t.base ?? null,
 			heal: t.heal ?? null,
 			calm: !!t.calm,
-			...Vo(t)
+			...Ho(t)
 		});
-		let n = Wo(t);
-		y(n), x(n !== "custom"), w.current = t.heal ?? 4, E.current = n === "safe" ? {
+		let n = Go(t);
+		y(n), x(n !== "custom"), S.current = t.heal ?? 4, E.current = n === "safe" ? {
 			heal: t.heal != null,
 			calm: !!t.calm
 		} : null;
 	}, fe = (e) => {
 		y(e), e !== "custom" && f((t) => ({
 			...t,
-			...Uo(e, e === "safe" && _ === "safe" ? {
+			...Wo(e, e === "safe" && _ === "safe" ? {
 				heal: t.heal != null,
 				calm: !!t.calm
-			} : ee(), w.current)
+			} : ee(), S.current)
 		}));
-	}, pe = fd(oe), me = h ? (o.data ?? []).map((e) => Ko(e)).find(Boolean) : null;
-	return me && pe.push(me), /* @__PURE__ */ j(ka, {
+	}, pe = gd(oe), me = h ? (o.data ?? []).map((e) => qo(e)).find(Boolean) : null;
+	return me && pe.push(me), /* @__PURE__ */ j(Aa, {
 		fill: !0,
 		children: [
-			/* @__PURE__ */ A(di, {
+			/* @__PURE__ */ A(fi, {
 				title: e("admin.zones.title"),
 				sub: ce.includes("box") ? oe?.available ? e("admin.zones.subDeniedShapes", { count: oe.denied ?? 0 }) : e("admin.zones.subShapes") : oe?.available ? e("admin.zones.subDenied", { count: oe.denied ?? 0 }) : e("admin.zones.sub")
 			}),
-			/* @__PURE__ */ A(Pu, {}),
-			/* @__PURE__ */ j(qa, {
+			/* @__PURE__ */ A(Ru, {}),
+			/* @__PURE__ */ j(Ja, {
 				ops: [
 					"zones_list",
 					"zones_add",
@@ -12571,19 +12600,19 @@ function md() {
 				],
 				what: e("admin.zones.title"),
 				children: [
-					oe && !oe.available ? /* @__PURE__ */ A(Pi, {
+					oe && !oe.available ? /* @__PURE__ */ A(Fi, {
 						tone: "warn",
 						title: e("admin.zones.notAvailable"),
 						children: e("admin.zones.noGameplay")
 					}) : null,
-					pe.length ? /* @__PURE__ */ A(Pi, {
+					pe.length ? /* @__PURE__ */ A(Fi, {
 						tone: "warn",
 						title: e("admin.zones.status"),
 						children: pe.join(" ")
 					}) : null,
-					/* @__PURE__ */ A(pi, {
+					/* @__PURE__ */ A(mi, {
 						form: !0,
-						aside: /* @__PURE__ */ A(hd, {
+						aside: /* @__PURE__ */ A(yd, {
 							form: d,
 							setForm: f,
 							players: a,
@@ -12596,16 +12625,16 @@ function md() {
 							tiles: h && b,
 							onKind: fe,
 							effects: se,
-							healRate: w,
+							healRate: S,
 							safeFx: ee(),
-							onCancel: O,
+							onCancel: D,
 							shapes: ce,
 							savedBox: le,
 							onShapeOnMap: () => {
-								Yo.getState().set(d.name), r("../map");
+								Xo.getState().set(d.name), r("../map");
 							}
 						}),
-						children: /* @__PURE__ */ A(Yi, {
+						children: /* @__PURE__ */ A(Xi, {
 							"aria-label": e("admin.zones.tableLabel"),
 							fill: !0,
 							rows: o.data ?? [],
@@ -12617,12 +12646,12 @@ function md() {
 									key: "n",
 									header: e("admin.zones.colZone"),
 									render: (t) => {
-										let n = t, r = n.active === !1 ? e("admin.zones.inactive") : Ha(n.pos);
-										if (!h) return /* @__PURE__ */ A("span", { children: /* @__PURE__ */ A(Xi, {
+										let n = t, r = n.active === !1 ? e("admin.zones.inactive") : Ua(n.pos);
+										if (!h) return /* @__PURE__ */ A("span", { children: /* @__PURE__ */ A(Zi, {
 											name: n.name,
 											id: r
 										}) });
-										let i = Ko(n);
+										let i = qo(n);
 										return /* @__PURE__ */ j("span", {
 											className: "ka-zone-cell",
 											title: n.name,
@@ -12664,7 +12693,7 @@ function md() {
 									key: "d",
 									header: e("admin.zones.colRefuses"),
 									render: (t) => {
-										let n = t.deny.map((e) => Io(e)).join(", ");
+										let n = t.deny.map((e) => Lo(e)).join(", ");
 										return /* @__PURE__ */ A("span", {
 											className: "k-muted",
 											title: n,
@@ -12701,24 +12730,24 @@ function md() {
 									width: "minmax(118px, auto)",
 									align: "right",
 									render: (t) => {
-										let n = t, r = n.shape === "box" && jo(n.size);
+										let n = t, r = n.shape === "box" && Mo(n.size);
 										return /* @__PURE__ */ j("span", {
 											className: "ka-zone-size k-mono",
-											title: n.base ? e("admin.zones.fx.followsBase") : r ? Oo(n.size) : void 0,
+											title: n.base ? e("admin.zones.fx.followsBase") : r ? ko(n.size) : void 0,
 											"data-shape": r ? "box" : "sphere",
-											children: [r ? /* @__PURE__ */ A(D, { "aria-label": e("admin.zones.shape.box") }) : /* @__PURE__ */ A(re, { "aria-label": e("admin.zones.shape.sphere") }), r ? ko(n.size) : e("admin.zones.metres", { n: Math.round(n.radius) })]
+											children: [r ? /* @__PURE__ */ A(O, { "aria-label": e("admin.zones.shape.box") }) : /* @__PURE__ */ A(ie, { "aria-label": e("admin.zones.shape.sphere") }), r ? Ao(n.size) : e("admin.zones.metres", { n: Math.round(n.radius) })]
 										});
 									},
 									sort: (e, t) => e.radius - t.radius
 								} : {
 									key: "r",
 									header: e("admin.zones.colRadius"),
-									width: (o.data ?? []).some(pd) ? "minmax(70px, auto)" : "70px",
+									width: (o.data ?? []).some(_d) ? "minmax(70px, auto)" : "70px",
 									align: "right",
 									render: (t) => /* @__PURE__ */ A("span", {
 										className: "k-mono",
-										title: pd(t) ? Oo(t.size) : void 0,
-										children: pd(t) ? ko(t.size) : e("admin.zones.metres", { n: Math.round(t.radius) })
+										title: _d(t) ? ko(t.size) : void 0,
+										children: _d(t) ? Ao(t.size) : e("admin.zones.metres", { n: Math.round(t.radius) })
 									}),
 									sort: (e, t) => e.radius - t.radius
 								},
@@ -12732,9 +12761,9 @@ function md() {
 									align: "right",
 									render: (t) => /* @__PURE__ */ A("span", {
 										onClick: (e) => e.stopPropagation(),
-										children: /* @__PURE__ */ A(Ta, {
+										children: /* @__PURE__ */ A(Ea, {
 											label: e("admin.zones.moreFor", { name: t.name }),
-											icon: /* @__PURE__ */ A(xe, {}),
+											icon: /* @__PURE__ */ A(Se, {}),
 											size: "s",
 											items: [
 												{
@@ -12760,7 +12789,7 @@ function md() {
 															body: /* @__PURE__ */ A("p", { children: e("admin.zones.removeBody") }),
 															ok: e("common.remove"),
 															danger: !0
-														}) && ie.mutate({ name: t.name }, { onSuccess: () => J(e("admin.zones.removed", { name: t.name })) });
+														}) && re.mutate({ name: t.name }, { onSuccess: () => J(e("admin.zones.removed", { name: t.name })) });
 													}
 												}
 											]
@@ -12776,7 +12805,7 @@ function md() {
 		]
 	});
 }
-function hd({ form: e, setForm: t, players: n, names: r, onSave: i, saving: a, extended: o, bases: s, kind: c, tiles: l, onKind: u, effects: d, healRate: f, safeFx: p, onCancel: m, shapes: h, savedBox: g, onShapeOnMap: _ }) {
+function yd({ form: e, setForm: t, players: n, names: r, onSave: i, saving: a, extended: o, bases: s, kind: c, tiles: l, onKind: u, effects: d, healRate: f, safeFx: p, onCancel: m, shapes: h, savedBox: g, onShapeOnMap: _ }) {
 	let v = P(), y = (n) => t({
 		...e,
 		...n
@@ -12799,7 +12828,7 @@ function hd({ form: e, setForm: t, players: n, names: r, onSave: i, saving: a, e
 				className: "k-hint",
 				children: v("admin.zones.formHint")
 			}) : null] }),
-			l ? /* @__PURE__ */ A(Ts, {
+			l ? /* @__PURE__ */ A(Es, {
 				value: c,
 				onChange: u,
 				last: "tile",
@@ -12838,7 +12867,7 @@ function hd({ form: e, setForm: t, players: n, names: r, onSave: i, saving: a, e
 					o && S ? /* @__PURE__ */ j(k, { children: [/* @__PURE__ */ A(H, {
 						label: v("admin.zones.pvpLabel"),
 						hint: v("admin.zones.pvpHint"),
-						children: /* @__PURE__ */ A(_s, {
+						children: /* @__PURE__ */ A(vs, {
 							"aria-label": v("admin.zones.pvpLabel"),
 							value: e.pvp ?? "",
 							onChange: (e) => y({ pvp: e || null }),
@@ -12860,7 +12889,7 @@ function hd({ form: e, setForm: t, players: n, names: r, onSave: i, saving: a, e
 					}), /* @__PURE__ */ A(H, {
 						label: v("admin.zones.baseLabel"),
 						hint: v("admin.zones.baseHint"),
-						children: /* @__PURE__ */ A(id, {
+						children: /* @__PURE__ */ A(cd, {
 							"aria-label": v("admin.zones.baseLabel"),
 							kind: "base",
 							value: e.base ?? null,
@@ -12876,12 +12905,12 @@ function hd({ form: e, setForm: t, players: n, names: r, onSave: i, saving: a, e
 					e.base && o && S ? null : /* @__PURE__ */ j(k, { children: [
 						o ? /* @__PURE__ */ A(H, {
 							label: v("admin.zones.shape.label"),
-							children: /* @__PURE__ */ A(Os, {
+							children: /* @__PURE__ */ A(ks, {
 								value: e.shape ?? "sphere",
 								boxes: b,
 								onChange: (t) => y({
 									shape: t,
-									size: e.size ?? vo(Number(e.radius)),
+									size: e.size ?? yo(Number(e.radius)),
 									...t === "sphere" && Number(e.radius) > 2e3 ? { radius: "2000" } : {}
 								})
 							})
@@ -12889,7 +12918,7 @@ function hd({ form: e, setForm: t, players: n, names: r, onSave: i, saving: a, e
 						o && b && e.shape === "box" && e.size ? /* @__PURE__ */ j("div", {
 							className: "k-stack",
 							style: { gap: 8 },
-							children: [/* @__PURE__ */ A(Bs, {
+							children: [/* @__PURE__ */ A(Vs, {
 								size: e.size,
 								onSize: (e, n) => {
 									t((t) => {
@@ -12898,8 +12927,8 @@ function hd({ form: e, setForm: t, players: n, names: r, onSave: i, saving: a, e
 											...t,
 											size: e,
 											...n && t.x.trim() !== "" && t.z.trim() !== "" && Number.isFinite(r) && Number.isFinite(i) ? {
-												x: String(to(r + n.dx)),
-												z: String(to(i + n.dz))
+												x: String(no(r + n.dx)),
+												z: String(no(i + n.dz))
 											} : {}
 										};
 									});
@@ -12921,14 +12950,14 @@ function hd({ form: e, setForm: t, players: n, names: r, onSave: i, saving: a, e
 									children: v("admin.zones.shape.onMapHint")
 								})]
 							}) : null]
-						}) : e.editing && e.shape === "box" && jo(e.size) ? /* @__PURE__ */ A("p", {
+						}) : e.editing && e.shape === "box" && Mo(e.size) ? /* @__PURE__ */ A("p", {
 							className: "k-hint",
 							"data-testid": "zone-kept-box",
-							children: v("admin.zones.shape.keptBox", { size: Oo(e.size) })
+							children: v("admin.zones.shape.keptBox", { size: ko(e.size) })
 						}) : /* @__PURE__ */ A(H, {
 							label: v("admin.zones.radiusLabel"),
 							htmlFor: "zone-r",
-							children: /* @__PURE__ */ A(_i, {
+							children: /* @__PURE__ */ A(vi, {
 								id: "zone-r",
 								"aria-label": v("admin.zones.radiusLabel"),
 								value: Number(e.radius) >= 1 ? Number(e.radius) : 30,
@@ -12941,7 +12970,7 @@ function hd({ form: e, setForm: t, players: n, names: r, onSave: i, saving: a, e
 						}),
 						/* @__PURE__ */ j(H, {
 							label: v("admin.zones.centre"),
-							children: [/* @__PURE__ */ A(ro, {
+							children: [/* @__PURE__ */ A(io, {
 								value: {
 									x: e.x,
 									y: e.y,
@@ -12949,16 +12978,16 @@ function hd({ form: e, setForm: t, players: n, names: r, onSave: i, saving: a, e
 								},
 								onChange: (e) => y(e),
 								what: v("admin.zones.centre")
-							}), /* @__PURE__ */ A(ad, {
+							}), /* @__PURE__ */ A(ld, {
 								players: n,
 								caption: v("admin.zones.orWhere"),
 								label: (e) => v("admin.zones.whereStands", { name: e }),
 								onPick: (t) => {
 									if (!t.pos) return Y({ message: v("admin.zones.noPlayerPos") });
 									y({
-										x: String(to(t.pos.x)),
-										y: String(to(t.pos.y)),
-										z: String(to(t.pos.z)),
+										x: String(no(t.pos.x)),
+										y: String(no(t.pos.y)),
+										z: String(no(t.pos.z)),
 										owners: S && !e.editing && t.steamId && !e.owners.includes(t.steamId) ? [...e.owners, t.steamId] : e.owners
 									});
 								}
@@ -12970,8 +12999,8 @@ function hd({ form: e, setForm: t, players: n, names: r, onSave: i, saving: a, e
 							label: v("admin.zones.refuseInside"),
 							children: /* @__PURE__ */ A("div", {
 								className: "ka-flags",
-								children: (o ? [...No, ...Po] : No).map((t) => /* @__PURE__ */ j("label", {
-									title: Lo(t),
+								children: (o ? [...Po, ...Fo] : Po).map((t) => /* @__PURE__ */ j("label", {
+									title: Ro(t),
 									children: [
 										/* @__PURE__ */ A("input", {
 											type: "checkbox",
@@ -12979,7 +13008,7 @@ function hd({ form: e, setForm: t, players: n, names: r, onSave: i, saving: a, e
 											onChange: (n) => y({ deny: n.target.checked ? [...e.deny, t] : e.deny.filter((e) => e !== t) })
 										}),
 										" ",
-										Io(t)
+										Lo(t)
 									]
 								}, t))
 							})
@@ -12989,7 +13018,7 @@ function hd({ form: e, setForm: t, players: n, names: r, onSave: i, saving: a, e
 							hint: v("admin.zones.kindsHint"),
 							children: /* @__PURE__ */ A("div", {
 								className: "ka-flags",
-								children: Er.map((t) => /* @__PURE__ */ j("label", { children: [
+								children: Dr.map((t) => /* @__PURE__ */ j("label", { children: [
 									/* @__PURE__ */ A("input", {
 										type: "checkbox",
 										checked: !!e.kinds?.includes(t),
@@ -13056,14 +13085,14 @@ function hd({ form: e, setForm: t, players: n, names: r, onSave: i, saving: a, e
 									className: "k-hint",
 									children: v("admin.zones.noKnownPlayers")
 								})
-							}), /* @__PURE__ */ A(dd, {
+							}), /* @__PURE__ */ A(hd, {
 								"aria-label": v("admin.zones.addOwner"),
 								placeholder: v("admin.pick.player.add"),
 								value: "",
 								exclude: e.owners,
 								onChange: (t) => {
 									if (!t) return;
-									let n = lo(t, !0);
+									let n = uo(t, !0);
 									if (n) return Y({ message: n });
 									e.owners.includes(t) || y({ owners: [...e.owners, t] });
 								}
@@ -13094,27 +13123,27 @@ function hd({ form: e, setForm: t, players: n, names: r, onSave: i, saving: a, e
 		]
 	});
 }
-var gd = Ka(md);
+var bd = qa(vd);
 // src/admin/pages/items/ItemEditsPanel.tsx
-function _d({ applies: e }) {
+function xd({ applies: e }) {
 	let t = P();
 	return /* @__PURE__ */ A(G, {
 		tone: e === "restart" ? "warn" : "idle",
 		children: t(`admin.itemEdits.applies.${e}`)
 	});
 }
-function vd({ item: e }) {
+function Sd({ item: e }) {
 	let t = P(), n = z("item_edits_list"), r = z("item_edits_set"), i = z("item_edits_remove"), a = L("item_edit_fields", {}, {
 		enabled: n,
 		staleTime: 6e5
-	}), o = L("item_edits_list", {}, { enabled: n }), s = I("item_edits_set", { invalidates: ["item_edits_list"] }), c = I("item_edits_remove", { invalidates: ["item_edits_list"] }), [l, u] = C(e ?? ""), [d, f] = C(""), [p, m] = C(null), h = x(() => (a.data ?? []).find((e) => e.field === d) ?? null, [a.data, d]);
+	}), o = L("item_edits_list", {}, { enabled: n }), s = I("item_edits_set", { invalidates: ["item_edits_list"] }), c = I("item_edits_remove", { invalidates: ["item_edits_list"] }), [l, u] = w(e ?? ""), [d, f] = w(""), [p, m] = w(null), h = x(() => (a.data ?? []).find((e) => e.field === d) ?? null, [a.data, d]);
 	return n ? /* @__PURE__ */ j("div", {
 		className: "ka-item-edits",
 		children: [r ? /* @__PURE__ */ j(k, { children: [
 			/* @__PURE__ */ A(H, {
 				label: t("admin.itemEdits.item"),
 				hint: t("admin.itemEdits.itemHint"),
-				children: /* @__PURE__ */ A(ju, {
+				children: /* @__PURE__ */ A(Fu, {
 					"aria-label": t("admin.itemEdits.item"),
 					value: l,
 					onChange: (e) => u(e)
@@ -13122,8 +13151,8 @@ function vd({ item: e }) {
 			}),
 			/* @__PURE__ */ A(H, {
 				label: t("admin.itemEdits.field"),
-				badges: h && /* @__PURE__ */ A(_d, { applies: h.applies }),
-				children: /* @__PURE__ */ A(_s, {
+				badges: h && /* @__PURE__ */ A(xd, { applies: h.applies }),
+				children: /* @__PURE__ */ A(vs, {
 					"aria-label": t("admin.itemEdits.field"),
 					value: d,
 					onChange: (e) => {
@@ -13142,7 +13171,7 @@ function vd({ item: e }) {
 					min: h.min ?? "",
 					max: h.max ?? ""
 				}) : void 0,
-				children: h.type === "bool" ? /* @__PURE__ */ A(_s, {
+				children: h.type === "bool" ? /* @__PURE__ */ A(vs, {
 					"aria-label": t("admin.itemEdits.value"),
 					value: p === null ? "" : String(p),
 					onChange: (e) => m(e === "true"),
@@ -13153,7 +13182,7 @@ function vd({ item: e }) {
 						value: "false",
 						label: t("admin.itemEdits.no")
 					}]
-				}) : h.type === "enum" ? /* @__PURE__ */ A(_s, {
+				}) : h.type === "enum" ? /* @__PURE__ */ A(vs, {
 					"aria-label": t("admin.itemEdits.value"),
 					value: typeof p == "string" ? p : "",
 					onChange: m,
@@ -13184,7 +13213,7 @@ function vd({ item: e }) {
 				},
 				children: t("admin.itemEdits.save")
 			})
-		] }) : null, /* @__PURE__ */ A(Yi, {
+		] }) : null, /* @__PURE__ */ A(Xi, {
 			"aria-label": t("admin.itemEdits.saved"),
 			rows: o.data ?? [],
 			rowKey: (e) => `${e.item}|${e.field}`,
@@ -13192,8 +13221,8 @@ function vd({ item: e }) {
 				{
 					key: "i",
 					header: t("admin.itemEdits.item"),
-					render: (e) => /* @__PURE__ */ A(Xi, { name: /* @__PURE__ */ A(fu, {
-						label: cu({ debug: e.item.replace(/^game:/i, "") }),
+					render: (e) => /* @__PURE__ */ A(Zi, { name: /* @__PURE__ */ A(mu, {
+						label: uu({ debug: e.item.replace(/^game:/i, "") }),
 						rawId: e.item
 					}) })
 				},
@@ -13213,7 +13242,7 @@ function vd({ item: e }) {
 				{
 					key: "a",
 					header: t("admin.itemEdits.when"),
-					render: (e) => /* @__PURE__ */ A(_d, { applies: e.applies })
+					render: (e) => /* @__PURE__ */ A(xd, { applies: e.applies })
 				},
 				...i ? [{
 					key: "x",
@@ -13242,7 +13271,7 @@ function vd({ item: e }) {
 	});
 }
 // src/admin/pages/items/ProgressionRulesPanel.tsx
-function yd() {
+function Cd() {
 	let e = P(), t = z("progression_rules_get"), n = z("progression_rules_set"), r = L("progression_rules_get", {}, { enabled: t }), i = I("progression_rules_set", { invalidates: ["progression_rules_get"] });
 	if (!t) return /* @__PURE__ */ A("p", {
 		className: "k-hint",
@@ -13254,7 +13283,7 @@ function yd() {
 		children: [
 			/* @__PURE__ */ A(H, {
 				label: e("admin.progressionRules.levelCap"),
-				badges: /* @__PURE__ */ A(_d, { applies: "restart" }),
+				badges: /* @__PURE__ */ A(xd, { applies: "restart" }),
 				hint: a?.running ? e("admin.progressionRules.running", { n: a.running.levelCap }) : void 0,
 				children: /* @__PURE__ */ A(Q, {
 					label: e("admin.progressionRules.levelCap"),
@@ -13271,7 +13300,7 @@ function yd() {
 			}),
 			/* @__PURE__ */ A(H, {
 				label: e("admin.progressionRules.points"),
-				badges: /* @__PURE__ */ A(_d, { applies: "restart" }),
+				badges: /* @__PURE__ */ A(xd, { applies: "restart" }),
 				hint: a?.running ? e("admin.progressionRules.running", { n: a.running.skillPointsPerLevel }) : void 0,
 				children: /* @__PURE__ */ A(Q, {
 					label: e("admin.progressionRules.points"),
@@ -13288,9 +13317,9 @@ function yd() {
 			}),
 			/* @__PURE__ */ A(H, {
 				label: e("admin.progressionRules.skillCost"),
-				badges: /* @__PURE__ */ A(_d, { applies: "now" }),
+				badges: /* @__PURE__ */ A(xd, { applies: "now" }),
 				hint: e("admin.progressionRules.skillCostHint"),
-				children: /* @__PURE__ */ A(_s, {
+				children: /* @__PURE__ */ A(vs, {
 					"aria-label": e("admin.progressionRules.skillCost"),
 					value: String(a?.skillCost ?? 1),
 					disabled: !n,
@@ -13315,25 +13344,22 @@ function yd() {
 	});
 }
 // src/admin/pages/AdminItemsPage.tsx
-var bd = [
+var wd = [
 	"Common",
 	"Uncommon",
 	"Rare",
 	"Epic",
 	"Legendary"
 ];
-function xd() {
-	let e = P(), t = An().state?.players ?? [], [n, r] = C(""), i = Wa(n.trim(), 200), a = L("item_search", { q: i }, {
-		enabled: i.length >= 2,
-		staleTime: 6e4
-	}), [o, s] = C(null), c = $a(), l = _u(), u = x(() => (a.data ?? []).map((e) => {
-		let t = Tu(e, c), n = cu({
+function Td() {
+	let e = P(), t = jn().state?.players ?? [], [n, r] = w(""), { q: i, search: a, game: o, minChars: s } = Nu(n), [c, l] = w(null), u = eo(), d = x(() => (a.data ?? []).map((e) => {
+		let t = ku(e, u), n = uu({
 			id: e.id,
 			debug: t,
 			name: e.name
 		}, {
-			game: l,
-			mod: c
+			game: o,
+			mod: u
 		});
 		return {
 			...e,
@@ -13344,73 +13370,73 @@ function xd() {
 		};
 	}), [
 		a.data,
-		c,
-		l
-	]), d = u.find((e) => e.id === o) ?? u[0] ?? null, f = z("item_edits_list"), p = z("progression_rules_get"), m = ei("itemEdits") && f, h = ei("progression") && p, [g, _] = C("give"), v = i.length < 2 ? "" : a.isFetching ? e("admin.items.searching") : u.length === 50 ? e("admin.items.foundMore", { n: u.length }) : e("admin.items.found", { n: u.length });
-	return /* @__PURE__ */ j(ka, {
+		u,
+		o
+	]), f = d.find((e) => e.id === c) ?? d[0] ?? null, p = z("item_edits_list"), m = z("progression_rules_get"), h = ti("itemEdits") && p, g = ti("progression") && m, [_, v] = w("give"), y = i.length < s ? "" : a.isFetching ? e("admin.items.searching") : d.length === 50 ? e("admin.items.foundMore", { n: d.length }) : e("admin.items.found", { n: d.length });
+	return /* @__PURE__ */ j(Aa, {
 		fill: !0,
 		children: [
 			/* @__PURE__ */ A("h1", {
 				className: "k-sr-only",
 				children: e("admin.pages.items")
 			}),
-			/* @__PURE__ */ A(Pu, {}),
-			m || h ? /* @__PURE__ */ A(Ji, {
+			/* @__PURE__ */ A(Ru, {}),
+			h || g ? /* @__PURE__ */ A(Yi, {
 				"aria-label": e("admin.pages.items"),
-				value: g,
-				onChange: _,
+				value: _,
+				onChange: v,
 				options: [
 					{
 						id: "give",
 						label: e("kwDeck.items.tabGive")
 					},
-					...m ? [{
+					...h ? [{
 						id: "edits",
 						label: e("kwDeck.items.tabEdits")
 					}] : [],
-					...h ? [{
+					...g ? [{
 						id: "progression",
 						label: e("kwDeck.items.tabProgression")
 					}] : []
 				]
 			}) : null,
-			g === "edits" && m ? /* @__PURE__ */ A(V, {
+			_ === "edits" && h ? /* @__PURE__ */ A(V, {
 				title: e("kwDeck.items.editsTitle"),
 				sub: e("kwDeck.items.editsSub"),
-				children: /* @__PURE__ */ A(vd, { item: d?.icon ?? void 0 }, d?.id ?? "none")
-			}) : g === "progression" && h ? /* @__PURE__ */ A(V, {
+				children: /* @__PURE__ */ A(Sd, { item: f?.icon ?? void 0 }, f?.id ?? "none")
+			}) : _ === "progression" && g ? /* @__PURE__ */ A(V, {
 				title: e("kwDeck.items.progressionTitle"),
 				sub: e("kwDeck.items.progressionSub"),
-				children: /* @__PURE__ */ A(yd, {})
+				children: /* @__PURE__ */ A(Cd, {})
 			}) : null,
-			g === "edits" && m || g === "progression" && h ? null : /* @__PURE__ */ A(qa, {
+			_ === "edits" && h || _ === "progression" && g ? null : /* @__PURE__ */ A(Ja, {
 				ops: "item_search",
 				what: e("admin.items.what"),
-				children: /* @__PURE__ */ j(pi, {
+				children: /* @__PURE__ */ j(mi, {
 					form: !0,
-					aside: d ? /* @__PURE__ */ A(Sd, {
-						item: d,
+					aside: f ? /* @__PURE__ */ A(Ed, {
+						item: f,
 						players: t
-					}, d.id) : /* @__PURE__ */ A("span", {
+					}, f.id) : /* @__PURE__ */ A("span", {
 						className: "k-empty-title",
 						children: e("admin.items.pickAside")
 					}),
-					children: [/* @__PURE__ */ A(bi, {
+					children: [/* @__PURE__ */ A(xi, {
 						label: e("admin.items.searchLabel"),
 						autoFocus: !0,
 						value: n,
 						onChange: (e) => r(e.target.value),
 						onClear: () => r(""),
-						note: v,
+						note: y,
 						style: { fontSize: 16 }
-					}), /* @__PURE__ */ A(Yi, {
+					}), /* @__PURE__ */ A(Xi, {
 						"aria-label": e("admin.pages.items"),
 						fill: !0,
-						rows: u,
+						rows: d,
 						rowKey: (e) => String(e.id),
 						rowHeight: 44,
-						selectedKey: d ? String(d.id) : null,
-						onRowClick: (e) => s(e.id),
+						selectedKey: f ? String(f.id) : null,
+						onRowClick: (e) => l(e.id),
 						columns: [
 							{
 								key: "n",
@@ -13418,37 +13444,37 @@ function xd() {
 								sort: (e, t) => e.name.localeCompare(t.name),
 								render: (e) => /* @__PURE__ */ j("span", {
 									className: "ka-item-cell",
-									children: [/* @__PURE__ */ A(Gl, {
+									children: [/* @__PURE__ */ A(Kl, {
 										name: e.icon,
 										size: 34,
 										rarity: e.rarity,
 										category: e.category
-									}), /* @__PURE__ */ A(Xi, { name: /* @__PURE__ */ A("span", {
-										className: bu(e.rarity),
-										children: /* @__PURE__ */ A(fu, {
+									}), /* @__PURE__ */ A(Zi, { name: /* @__PURE__ */ A("span", {
+										className: wu(e.rarity),
+										children: /* @__PURE__ */ A(mu, {
 											label: e,
 											rawId: e.debug ? `${e.debug} · #${e.id}` : `#${e.id}`
 										})
 									}) })]
 								})
 							},
-							...u.some((e) => e.category) ? [{
+							...d.some((e) => e.category) ? [{
 								key: "c",
 								header: e("admin.items.colKind"),
 								width: "124px",
 								sort: (e, t) => (e.category ?? "").localeCompare(t.category ?? ""),
 								render: (t) => /* @__PURE__ */ A("span", {
 									className: `k-badge k-tone-${t.gear ? "ember" : "idle"}`,
-									children: t.category && !/^\d+$/.test(t.category) ? Cu(t.category) : t.gear ? e("admin.items.gear") : e("admin.items.stacks")
+									children: t.category && !/^\d+$/.test(t.category) ? Du(t.category) : t.gear ? e("admin.items.gear") : e("admin.items.stacks")
 								})
 							}, {
 								key: "r",
 								header: e("admin.players.rarity"),
 								width: "104px",
-								sort: (e, t) => bd.indexOf(e.rarity ?? "") - bd.indexOf(t.rarity ?? ""),
-								render: (e) => e.rarity && bd.includes(e.rarity) ? /* @__PURE__ */ A("span", {
-									className: `k-badge ${bu(e.rarity)}`,
-									children: xu(e.rarity)
+								sort: (e, t) => wd.indexOf(e.rarity ?? "") - wd.indexOf(t.rarity ?? ""),
+								render: (e) => e.rarity && wd.includes(e.rarity) ? /* @__PURE__ */ A("span", {
+									className: `k-badge ${wu(e.rarity)}`,
+									children: Tu(e.rarity)
 								}) : null
 							}] : [{
 								key: "g",
@@ -13471,15 +13497,15 @@ function xd() {
 								})
 							}
 						],
-						empty: i.length >= 2 ? a.isFetching ? e("admin.items.searchingDot") : a.error?.message ?? e("admin.items.noMatch") : e("admin.items.typeTwo")
+						empty: i.length >= s ? a.isFetching ? e("admin.items.searchingDot") : a.error?.message ?? e("admin.items.noMatch") : e("admin.items.typeTwo")
 					})]
 				})
 			})
 		]
 	});
 }
-function Sd({ item: e, players: t }) {
-	let n = P(), [r, i] = C(null), a = r ?? t[0]?.entity ?? null, [o, s] = C(1), [c, l] = C(null), [u, d] = C(""), [f, p] = C(""), m = f || (t[0] ? `p:${t[0].entity}` : "coords"), [h, g] = C(eo(null)), [_, v] = C(1), y = I("give_item", {
+function Ed({ item: e, players: t }) {
+	let n = P(), [r, i] = w(null), a = r ?? t[0]?.entity ?? null, [o, s] = w(1), [c, l] = w(null), [u, d] = w(""), [f, p] = w(""), m = f || (t[0] ? `p:${t[0].entity}` : "coords"), [h, g] = w(to(null)), [_, v] = w(1), y = I("give_item", {
 		onSuccess: (t) => J(n("admin.players.gave", {
 			given: t.given,
 			item: e.name
@@ -13488,7 +13514,7 @@ function Sd({ item: e, players: t }) {
 	}), b = I("spawn_item", {
 		onSuccess: (t) => J(n("admin.items.dropped", { item: e.name }), n("admin.items.entityDetail", { entity: t.entity })),
 		onError: (e) => Y(e)
-	}), x = F("give_item"), S = F("spawn_item"), w = () => {
+	}), x = F("give_item"), S = F("spawn_item"), C = () => {
 		if (a == null) return Y({ message: n("admin.items.pickPlayer") });
 		if (!Number.isInteger(o) || o < 1 || o > 1e4) return Y({ message: n("admin.players.amountRange") });
 		let t = {
@@ -13505,7 +13531,7 @@ function Sd({ item: e, players: t }) {
 		let r;
 		if (m.startsWith("p:")) r = t.find((e) => e.entity === Number(m.slice(2)))?.pos;
 		else {
-			let e = no(h);
+			let e = ro(h);
 			if (e.error) return Y({ message: e.error });
 			r = e.pos;
 		}
@@ -13523,11 +13549,11 @@ function Sd({ item: e, players: t }) {
 		className: "k-stack",
 		style: { gap: 10 },
 		onSubmit: (e) => {
-			e.preventDefault(), w();
+			e.preventDefault(), C();
 		},
 		children: [/* @__PURE__ */ j("div", {
 			className: "ka-item-head",
-			children: [/* @__PURE__ */ A(Gl, {
+			children: [/* @__PURE__ */ A(Kl, {
 				name: e.icon,
 				size: 56,
 				rarity: e.rarity,
@@ -13536,14 +13562,14 @@ function Sd({ item: e, players: t }) {
 				style: { minWidth: 0 },
 				children: [
 					/* @__PURE__ */ A("span", {
-						className: bu(e.rarity),
+						className: wu(e.rarity),
 						style: {
 							fontSize: 20,
 							fontWeight: 500,
-							color: bu(e.rarity) ? void 0 : "var(--k-text-0)",
+							color: wu(e.rarity) ? void 0 : "var(--k-text-0)",
 							overflowWrap: "anywhere"
 						},
-						children: /* @__PURE__ */ A(fu, {
+						children: /* @__PURE__ */ A(mu, {
 							label: e,
 							rawId: e.debug ? `${e.debug} · #${e.id}` : `#${e.id}`
 						})
@@ -13553,7 +13579,7 @@ function Sd({ item: e, players: t }) {
 						style: { fontSize: 14.5 },
 						children: e.gear ? n("admin.items.gear") : n("admin.items.stacks")
 					}),
-					e.category ? /* @__PURE__ */ A(Dl, { tags: wu({
+					e.category ? /* @__PURE__ */ A(Ol, { tags: Ou({
 						...e,
 						debug: e.debug ?? void 0
 					}) }) : null
@@ -13563,7 +13589,7 @@ function Sd({ item: e, players: t }) {
 			/* @__PURE__ */ A(H, {
 				label: n("admin.items.giveTo"),
 				htmlFor: "give-to",
-				children: /* @__PURE__ */ A(Ya, {
+				children: /* @__PURE__ */ A(Xa, {
 					id: "give-to",
 					value: a,
 					onChange: i,
@@ -13608,7 +13634,7 @@ function Sd({ item: e, players: t }) {
 			}),
 			e.gear ? /* @__PURE__ */ A(H, {
 				label: n("admin.players.rarity"),
-				children: /* @__PURE__ */ A(Su, {
+				children: /* @__PURE__ */ A(Eu, {
 					id: "give-r",
 					value: u,
 					onChange: d,
@@ -13650,7 +13676,7 @@ function Sd({ item: e, players: t }) {
 				className: "k-hint",
 				children: n("admin.items.dropHint")
 			})] }),
-			t.length > 0 && /* @__PURE__ */ A(hi, {
+			t.length > 0 && /* @__PURE__ */ A(gi, {
 				"aria-label": n("admin.items.where"),
 				value: m,
 				onChange: p,
@@ -13662,7 +13688,7 @@ function Sd({ item: e, players: t }) {
 					label: n("admin.items.atCoords")
 				}]
 			}),
-			m === "coords" && /* @__PURE__ */ A(ro, {
+			m === "coords" && /* @__PURE__ */ A(io, {
 				value: h,
 				onChange: g
 			}),
@@ -13684,13 +13710,13 @@ function Sd({ item: e, players: t }) {
 		]
 	})] });
 }
-var Cd = Ka(xd), wd = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, Td = [
+var Dd = qa(Td), Od = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, kd = [
 	"enemy",
 	"wildlife",
 	"animal",
 	"villager"
-], Ed = (e) => N(`admin.pick.creature.kind.${e && Td.includes(e) ? e : "misc"}`);
-function Dd(e, t = "name") {
+], Ad = (e) => N(`admin.pick.creature.kind.${e && kd.includes(e) ? e : "misc"}`);
+function jd(e, t = "name") {
 	let n = /* @__PURE__ */ new Set(), r = [];
 	for (let i of e) {
 		let e = t === "guid" ? i.guid : i.name;
@@ -13707,14 +13733,14 @@ function Dd(e, t = "name") {
 			label: N("admin.pick.creature.modded"),
 			tone: "info"
 		});
-		let o = lu(i);
+		let o = du(i);
 		r.push({
 			id: e,
 			name: o.name,
 			guess: o.guess,
 			ref: i.name,
 			tags: a,
-			group: Ed(i.kind),
+			group: Ad(i.kind),
 			icon: i.name,
 			aliases: [i.name, i.guid],
 			keywords: `${i.guid} ${i.faction ?? ""} ${i.kind ?? ""}`,
@@ -13722,22 +13748,22 @@ function Dd(e, t = "name") {
 		});
 	}
 	let i = (e) => {
-		let t = Td.indexOf(e.data?.kind ?? "");
-		return t < 0 ? Td.length : t;
+		let t = kd.indexOf(e.data?.kind ?? "");
+		return t < 0 ? kd.length : t;
 	};
 	return r.sort((e, t) => i(e) - i(t) || e.name.localeCompare(t.name) || e.id.localeCompare(t.id));
 }
-function Od(e, t, n, r) {
+function Md(e, t, n, r) {
 	let i = (e) => typeof e == "string" ? e.trim() : "", a = (e, t) => (e[t] ?? "").toLowerCase(), o = (e, t) => t ? n.find((n) => a(n, e) === t.toLowerCase()) : void 0, s = (e) => {
 		if (e) for (let t of [(t) => t.name === e, (t) => a(t, "name") === e.toLowerCase()]) {
-			let e = n.filter((e) => t(e) && wd.test(e.guid ?? ""));
+			let e = n.filter((e) => t(e) && Od.test(e.guid ?? ""));
 			if (new Set(e.map((e) => e.guid.toLowerCase())).size > 1) return null;
 			if (e.length) return e[0].guid;
 		}
 	}, c = i(e.template), l = i(e.guid), u;
 	if (t === "guid") {
 		let e = s(c);
-		u = wd.test(l) ? l : e === void 0 ? s(l) ?? null : e;
+		u = Od.test(l) ? l : e === void 0 ? s(l) ?? null : e;
 	} else u = c || o("guid", l)?.name || null;
 	let d = null;
 	if (r) {
@@ -13757,12 +13783,12 @@ function Od(e, t, n, r) {
 		strength: d
 	};
 }
-var kd = (e) => /* @__PURE__ */ A(eu, {
+var Nd = (e) => /* @__PURE__ */ A(tu, {
 	creature: e.data,
 	modded: e.data?.runtime
 });
-function Ad({ browse: e, by: t, value: n, rows: r, onChange: i, onStrength: a, disabled: o }) {
-	let s = P(), [c, l] = C(!1), u = S({
+function Pd({ browse: e, by: t, value: n, rows: r, onChange: i, onStrength: a, disabled: o }) {
+	let s = P(), [c, l] = w(!1), u = C({
 		by: t,
 		rows: r,
 		onChange: i,
@@ -13783,7 +13809,7 @@ function Ad({ browse: e, by: t, value: n, rows: r, onChange: i, onStrength: a, d
 				hasStrength: !!a
 			});
 			if (!i) return;
-			let o = u.current, c = Od(i, o.by, o.rows, !!o.onStrength);
+			let o = u.current, c = Md(i, o.by, o.rows, !!o.onStrength);
 			c.id === null ? o.by === "guid" && Y({ message: s("admin.pick.creature.noTemplateId") }) : o.onChange(c.id, c.row), c.strength && Object.keys(c.strength).length && o.onStrength?.(c.strength);
 		} catch (e) {
 			Y(e);
@@ -13798,20 +13824,20 @@ function Ad({ browse: e, by: t, value: n, rows: r, onChange: i, onStrength: a, d
 		"aria-busy": c || void 0,
 		title: s("admin.pick.creature.browseTitle"),
 		onClick: () => void d(),
-		children: [/* @__PURE__ */ A(ge, { "aria-hidden": !0 }), s("admin.pick.creature.browse")]
+		children: [/* @__PURE__ */ A(_e, { "aria-hidden": !0 }), s("admin.pick.creature.browse")]
 	});
 }
-function jd({ rows: e, has: t, loading: n, by: r = "name", value: i, onChange: a, onStrength: o, placeholder: s, ...c }) {
-	let l = P(), u = x(() => Dd(e, r), [
+function Fd({ rows: e, has: t, loading: n, by: r = "name", value: i, onChange: a, onStrength: o, placeholder: s, ...c }) {
+	let l = P(), u = x(() => jd(e, r), [
 		e,
 		r,
 		l
-	]), d = Kt().creatureBrowse;
-	return /* @__PURE__ */ A(Ml, {
+	]), d = qt().creatureBrowse;
+	return /* @__PURE__ */ A(Nl, {
 		...c,
 		value: i,
 		onChange: (e, t) => a(e, t?.data),
-		actions: d ? /* @__PURE__ */ A(Ad, {
+		actions: d ? /* @__PURE__ */ A(Pd, {
 			browse: d,
 			by: r,
 			value: i,
@@ -13822,7 +13848,7 @@ function jd({ rows: e, has: t, loading: n, by: r = "name", value: i, onChange: a
 		}) : void 0,
 		options: u,
 		loading: n,
-		renderIcon: kd,
+		renderIcon: Nd,
 		emptyHint: l("admin.pick.creature.emptyHint"),
 		unavailable: !t && !u.length,
 		unavailableHint: r === "guid" ? void 0 : l("admin.pick.creature.noCatalog"),
@@ -13830,39 +13856,39 @@ function jd({ rows: e, has: t, loading: n, by: r = "name", value: i, onChange: a
 		rawPlaceholder: l(r === "guid" ? "admin.spawn.pasteGuid" : "admin.spawners.whatPlaceholder")
 	});
 }
-var Md = [];
-function Nd() {
+var Id = [];
+function Ld() {
 	let e = F("creature_catalog"), t = L("creature_catalog", {}, {
 		enabled: e,
 		staleTime: 6e4
 	});
 	return {
-		rows: t.data ?? Md,
+		rows: t.data ?? Id,
 		has: e && !t.error,
 		loading: e && t.isLoading
 	};
 }
-function Pd({ extra: e, ...t }) {
-	let n = Nd(), r = x(() => e?.length ? [...n.rows, ...e] : n.rows, [n.rows, e]);
-	return /* @__PURE__ */ A(jd, {
+function Rd({ extra: e, ...t }) {
+	let n = Ld(), r = x(() => e?.length ? [...n.rows, ...e] : n.rows, [n.rows, e]);
+	return /* @__PURE__ */ A(Fd, {
 		...t,
 		rows: r,
 		has: n.has,
 		loading: n.loading
 	});
 }
-function Fd(e = "name") {
-	let { rows: t } = Nd();
+function zd(e = "name") {
+	let { rows: t } = Ld();
 	return x(() => {
 		let n = /* @__PURE__ */ new Map();
-		for (let r of t) n.set((e === "guid" ? r.guid : r.name).toLowerCase(), lu(r));
-		return (e) => n.get(e.toLowerCase()) ?? lu({ name: e });
+		for (let r of t) n.set((e === "guid" ? r.guid : r.name).toLowerCase(), du(r));
+		return (e) => n.get(e.toLowerCase()) ?? du({ name: e });
 	}, [t, e]);
 }
 // src/admin/pages/AdminSpawnPage.tsx
-var Id = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/;
-function Ld() {
-	let e = P(), t = An(), n = fo(), r = Un(n), i = t.state?.players ?? [], a = Wr(), [s, c] = C(""), l = s || (i[0] ? `p:${i[0].entity}` : "coords"), [u, d] = C(eo(null)), [f, p] = C(1), [m, h] = C(3), [g, _] = C(""), v = l.startsWith("p:") ? i.find((e) => e.entity === Number(l.slice(2)))?.pos : no(u).pos, y = v && {
+var Bd = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/;
+function Vd() {
+	let e = P(), t = jn(), n = po(), r = Wn(n), i = t.state?.players ?? [], a = Gr(), [s, c] = w(""), l = s || (i[0] ? `p:${i[0].entity}` : "coords"), [u, d] = w(to(null)), [f, p] = w(1), [m, h] = w(3), [g, _] = w(""), v = l.startsWith("p:") ? i.find((e) => e.entity === Number(l.slice(2)))?.pos : ro(u).pos, y = v && {
 		x: Math.round(v.x / 16) * 16,
 		y: Math.round(v.y / 16) * 16,
 		z: Math.round(v.z / 16) * 16
@@ -13873,10 +13899,10 @@ function Ld() {
 		refetchInterval: 15e3,
 		meta: { spawnTarget: l },
 		placeholderData: (e, r) => r?.queryKey[1] === n && r.queryKey[4] === t.session?.session && r.meta?.spawnTarget === l ? o(e) : void 0
-	}), S = I("spawn"), w = I("despawn_spawned", {
+	}), S = I("spawn"), C = I("despawn_spawned", {
 		onSuccess: (t) => J(e("admin.spawn.removed", { n: t.removed })),
 		onError: (e) => Y(e)
-	}), T = F("despawn_spawned"), E = Nd(), ee = x(() => {
+	}), T = F("despawn_spawned"), E = Ld(), ee = x(() => {
 		let e = /* @__PURE__ */ new Map(), t = (t) => {
 			e.has(t.guid.toLowerCase()) || e.set(t.guid.toLowerCase(), t);
 		};
@@ -13905,7 +13931,7 @@ function Ld() {
 		let t = ee.find((t) => t.guid.toLowerCase() === e.toLowerCase());
 		return t ? {
 			guid: t.guid,
-			label: lu(t).name,
+			label: du(t).name,
 			template: t.name
 		} : {
 			guid: e,
@@ -13922,12 +13948,12 @@ function Ld() {
 				z: t.pos.z
 			};
 		} else {
-			let e = no(u);
+			let e = ro(u);
 			if (e.error) return Y({ message: e.error });
 			r = e.pos;
 		}
 		if (!Number.isInteger(n) || n < 1 || n > R.summonCount.max) return Y({ message: e("admin.spawn.countRange", { max: R.summonCount.max }) });
-		if (!Id.test(t.guid)) return Y({ message: e("admin.spawn.notGuid") });
+		if (!Bd.test(t.guid)) return Y({ message: e("admin.spawn.notGuid") });
 		S.mutate({
 			guid: t.guid,
 			count: n,
@@ -13946,11 +13972,11 @@ function Ld() {
 			})),
 			onError: (e) => Y(e)
 		});
-	}, te = (e) => lu(ee.find((t) => t.guid.toLowerCase() === e.guid.toLowerCase()) ?? { name: e.name }).name, ne = (e) => r.enemyLabels[e.guid] ?? te(e), re = () => D && Id.test(D.guid) ? D : null, ie = t.state?.spawned ?? 0;
-	return /* @__PURE__ */ j(ka, {
+	}, te = (e) => du(ee.find((t) => t.guid.toLowerCase() === e.guid.toLowerCase()) ?? { name: e.name }).name, ne = (e) => r.enemyLabels[e.guid] ?? te(e), re = () => D && Bd.test(D.guid) ? D : null, ie = t.state?.spawned ?? 0;
+	return /* @__PURE__ */ j(Aa, {
 		fill: !0,
 		children: [
-			/* @__PURE__ */ A(di, {
+			/* @__PURE__ */ A(fi, {
 				title: e("admin.spawn.title"),
 				sub: b.data ? e("admin.spawn.subLoaded", {
 					alive: ie,
@@ -13961,11 +13987,11 @@ function Ld() {
 					known: ee.length
 				})
 			}),
-			/* @__PURE__ */ A(Pu, {}),
-			/* @__PURE__ */ A(qa, {
+			/* @__PURE__ */ A(Ru, {}),
+			/* @__PURE__ */ A(Ja, {
 				ops: "spawn",
 				what: e("admin.spawn.what"),
-				children: /* @__PURE__ */ j(pi, {
+				children: /* @__PURE__ */ j(mi, {
 					form: !0,
 					aside: /* @__PURE__ */ j("form", {
 						className: "k-stack",
@@ -13983,7 +14009,7 @@ function Ld() {
 							/* @__PURE__ */ A(H, {
 								label: e("admin.spawn.creature"),
 								htmlFor: "spawn-what",
-								children: /* @__PURE__ */ A(jd, {
+								children: /* @__PURE__ */ A(Fd, {
 									id: "spawn-what",
 									by: "guid",
 									value: g,
@@ -13997,7 +14023,7 @@ function Ld() {
 							/* @__PURE__ */ j(H, {
 								label: e("admin.items.where"),
 								htmlFor: "spawn-where",
-								children: [/* @__PURE__ */ A(hi, {
+								children: [/* @__PURE__ */ A(gi, {
 									id: "spawn-where",
 									value: l,
 									onChange: c,
@@ -14008,7 +14034,7 @@ function Ld() {
 										value: "coords",
 										label: e("admin.items.atCoords")
 									}]
-								}), l === "coords" ? /* @__PURE__ */ A(ro, {
+								}), l === "coords" ? /* @__PURE__ */ A(io, {
 									value: u,
 									onChange: d
 								}) : null]
@@ -14067,14 +14093,14 @@ function Ld() {
 									variant: "danger",
 									size: "s",
 									disabled: !ie,
-									loading: w.isPending,
+									loading: C.isPending,
 									onClick: async () => {
 										await X({
 											title: e("admin.spawn.removeTitle"),
 											body: /* @__PURE__ */ A("p", { children: e("admin.spawn.removeBody", { n: ie }) }),
 											ok: e("common.remove"),
 											danger: !0
-										}) && w.mutate({});
+										}) && C.mutate({});
 									},
 									children: ie ? e("admin.spawn.removeN", { n: ie }) : e("admin.spawn.removeNone")
 								}) })]
@@ -14093,7 +14119,7 @@ function Ld() {
 								children: e("admin.spawn.seenSub")
 							})]
 						})
-					}), /* @__PURE__ */ A(Yi, {
+					}), /* @__PURE__ */ A(Xi, {
 						"aria-label": e("admin.spawn.seenTable"),
 						fill: !0,
 						rows: b.data?.catalog ?? [],
@@ -14106,7 +14132,7 @@ function Ld() {
 									"aria-label": e("admin.spawn.nameFor", { name: te(t) }),
 									title: t.name,
 									defaultValue: ne(t),
-									onBlur: (e) => Xn(n, t.guid, e.target.value),
+									onBlur: (e) => Zn(n, t.guid, e.target.value),
 									style: { height: 32 }
 								})
 							},
@@ -14146,7 +14172,7 @@ function Ld() {
 		]
 	});
 }
-var Rd = Ka(Ld), zd = (e, t, n, r, i, a) => ({
+var Hd = qa(Vd), Ud = (e, t, n, r, i, a) => ({
 	key: e,
 	group: t,
 	label: n,
@@ -14154,20 +14180,20 @@ var Rd = Ka(Ld), zd = (e, t, n, r, i, a) => ({
 	min: r,
 	max: i,
 	hint: a
-}), Bd = (e, t, n, r) => ({
+}), Wd = (e, t, n, r) => ({
 	key: e,
 	group: t,
 	label: n,
 	kind: "bool",
 	hint: r
-}), Vd = (e, t, n, r, i) => ({
+}), Gd = (e, t, n, r, i) => ({
 	key: e,
 	group: t,
 	label: n,
 	kind: "enum",
 	options: r,
 	hint: i
-}), Hd = (e, t, n, r, i, a) => ({
+}), Kd = (e, t, n, r, i, a) => ({
 	key: e,
 	group: t,
 	label: n,
@@ -14175,30 +14201,30 @@ var Rd = Ka(Ld), zd = (e, t, n, r, i, a) => ({
 	min: r,
 	max: i,
 	hint: a
-}), Ud = () => N("admin.gameSettings.minutes"), Wd = [
-	zd("playerHealthFactor", "Player", () => N("admin.gameSettings.playerHealthFactor"), .25, 4),
-	zd("playerManaFactor", "Player", () => N("admin.gameSettings.playerManaFactor"), .25, 4),
-	zd("playerStaminaFactor", "Player", () => N("admin.gameSettings.playerStaminaFactor"), .25, 4),
-	zd("playerBodyHeatFactor", "Player", () => N("admin.gameSettings.playerBodyHeatFactor"), .5, 2, () => N("admin.gameSettings.playerBodyHeatFactorHint")),
-	zd("playerDivingTimeFactor", "Player", () => N("admin.gameSettings.playerDivingTimeFactor"), .75, 2),
-	zd("shroudTimeFactor", "Player", () => N("admin.gameSettings.shroudTimeFactor"), .5, 2),
-	Bd("enableDurability", "Survival", () => N("admin.gameSettings.enableDurability")),
-	Bd("enableStarvingDebuff", "Survival", () => N("admin.gameSettings.enableStarvingDebuff")),
-	zd("foodBuffDurationFactor", "Survival", () => N("admin.gameSettings.foodBuffDurationFactor"), .5, 2),
-	Hd("fromHungerToStarving", "Survival", () => N("admin.gameSettings.fromHungerToStarving"), 5, 20, Ud),
-	Vd("tombstoneMode", "Survival", () => N("admin.gameSettings.tombstoneMode"), [
+}), qd = () => N("admin.gameSettings.minutes"), Jd = [
+	Ud("playerHealthFactor", "Player", () => N("admin.gameSettings.playerHealthFactor"), .25, 4),
+	Ud("playerManaFactor", "Player", () => N("admin.gameSettings.playerManaFactor"), .25, 4),
+	Ud("playerStaminaFactor", "Player", () => N("admin.gameSettings.playerStaminaFactor"), .25, 4),
+	Ud("playerBodyHeatFactor", "Player", () => N("admin.gameSettings.playerBodyHeatFactor"), .5, 2, () => N("admin.gameSettings.playerBodyHeatFactorHint")),
+	Ud("playerDivingTimeFactor", "Player", () => N("admin.gameSettings.playerDivingTimeFactor"), .75, 2),
+	Ud("shroudTimeFactor", "Player", () => N("admin.gameSettings.shroudTimeFactor"), .5, 2),
+	Wd("enableDurability", "Survival", () => N("admin.gameSettings.enableDurability")),
+	Wd("enableStarvingDebuff", "Survival", () => N("admin.gameSettings.enableStarvingDebuff")),
+	Ud("foodBuffDurationFactor", "Survival", () => N("admin.gameSettings.foodBuffDurationFactor"), .5, 2),
+	Kd("fromHungerToStarving", "Survival", () => N("admin.gameSettings.fromHungerToStarving"), 5, 20, qd),
+	Gd("tombstoneMode", "Survival", () => N("admin.gameSettings.tombstoneMode"), [
 		"AddBackpackMaterials",
 		"Everything",
 		"NoTombstone"
 	], () => N("admin.gameSettings.tombstoneModeHint")),
-	Bd("enableGliderTurbulences", "Survival", () => N("admin.gameSettings.enableGliderTurbulences")),
-	Vd("weatherFrequency", "World", () => N("admin.gameSettings.weatherFrequency"), [
+	Wd("enableGliderTurbulences", "Survival", () => N("admin.gameSettings.enableGliderTurbulences")),
+	Gd("weatherFrequency", "World", () => N("admin.gameSettings.weatherFrequency"), [
 		"Disabled",
 		"Rare",
 		"Normal",
 		"Often"
 	]),
-	Vd("randomSpawnerAmount", "World", () => N("admin.gameSettings.randomSpawnerAmount"), [
+	Gd("randomSpawnerAmount", "World", () => N("admin.gameSettings.randomSpawnerAmount"), [
 		"Few",
 		"Normal",
 		"Many",
@@ -14214,42 +14240,42 @@ var Rd = Ka(Ld), zd = (e, t, n, r, i, a) => ({
 		max: 11,
 		hint: () => N("admin.gameSettings.flameLevelFogRemovalHint")
 	},
-	Hd("dayTimeDuration", "Time", () => N("admin.gameSettings.dayTimeDuration"), 2, 60, Ud),
-	Hd("nightTimeDuration", "Time", () => N("admin.gameSettings.nightTimeDuration"), 2, 60, Ud),
-	zd("miningDamageFactor", "Rates", () => N("admin.gameSettings.miningDamageFactor"), .5, 2),
-	zd("plantGrowthSpeedFactor", "Rates", () => N("admin.gameSettings.plantGrowthSpeedFactor"), .25, 2),
-	zd("resourceDropStackAmountFactor", "Rates", () => N("admin.gameSettings.resourceDropStackAmountFactor"), .25, 2),
-	zd("factoryProductionSpeedFactor", "Rates", () => N("admin.gameSettings.factoryProductionSpeedFactor"), .25, 2),
-	zd("perkUpgradeRecyclingFactor", "Rates", () => N("admin.gameSettings.perkUpgradeRecyclingFactor"), 0, 1),
-	zd("perkCostFactor", "Rates", () => N("admin.gameSettings.perkCostFactor"), .25, 2),
-	zd("experienceCombatFactor", "Rates", () => N("admin.gameSettings.experienceCombatFactor"), .25, 2),
-	zd("experienceMiningFactor", "Rates", () => N("admin.gameSettings.experienceMiningFactor"), 0, 2),
-	zd("experienceExplorationQuestsFactor", "Rates", () => N("admin.gameSettings.experienceExplorationQuestsFactor"), .25, 2),
-	Vd("aggroPoolAmount", "Enemies", () => N("admin.gameSettings.aggroPoolAmount"), [
+	Kd("dayTimeDuration", "Time", () => N("admin.gameSettings.dayTimeDuration"), 2, 60, qd),
+	Kd("nightTimeDuration", "Time", () => N("admin.gameSettings.nightTimeDuration"), 2, 60, qd),
+	Ud("miningDamageFactor", "Rates", () => N("admin.gameSettings.miningDamageFactor"), .5, 2),
+	Ud("plantGrowthSpeedFactor", "Rates", () => N("admin.gameSettings.plantGrowthSpeedFactor"), .25, 2),
+	Ud("resourceDropStackAmountFactor", "Rates", () => N("admin.gameSettings.resourceDropStackAmountFactor"), .25, 2),
+	Ud("factoryProductionSpeedFactor", "Rates", () => N("admin.gameSettings.factoryProductionSpeedFactor"), .25, 2),
+	Ud("perkUpgradeRecyclingFactor", "Rates", () => N("admin.gameSettings.perkUpgradeRecyclingFactor"), 0, 1),
+	Ud("perkCostFactor", "Rates", () => N("admin.gameSettings.perkCostFactor"), .25, 2),
+	Ud("experienceCombatFactor", "Rates", () => N("admin.gameSettings.experienceCombatFactor"), .25, 2),
+	Ud("experienceMiningFactor", "Rates", () => N("admin.gameSettings.experienceMiningFactor"), 0, 2),
+	Ud("experienceExplorationQuestsFactor", "Rates", () => N("admin.gameSettings.experienceExplorationQuestsFactor"), .25, 2),
+	Gd("aggroPoolAmount", "Enemies", () => N("admin.gameSettings.aggroPoolAmount"), [
 		"Few",
 		"Normal",
 		"Many",
 		"Extreme"
 	]),
-	zd("enemyDamageFactor", "Enemies", () => N("admin.gameSettings.enemyDamageFactor"), .25, 2.5),
-	zd("enemyHealthFactor", "Enemies", () => N("admin.gameSettings.enemyHealthFactor"), .25, 4),
-	zd("enemyStaminaFactor", "Enemies", () => N("admin.gameSettings.enemyStaminaFactor"), .5, 2),
-	zd("enemyPerceptionRangeFactor", "Enemies", () => N("admin.gameSettings.enemyPerceptionRangeFactor"), .5, 2),
-	zd("bossDamageFactor", "Enemies", () => N("admin.gameSettings.bossDamageFactor"), .2, 5),
-	zd("bossHealthFactor", "Enemies", () => N("admin.gameSettings.bossHealthFactor"), .2, 4),
-	zd("threatBonus", "Enemies", () => N("admin.gameSettings.threatBonus"), .25, 4),
-	Bd("pacifyAllEnemies", "Enemies", () => N("admin.gameSettings.pacifyAllEnemies"), () => N("admin.gameSettings.pacifyAllEnemiesHint")),
-	Vd("curseModifier", "Enemies", () => N("admin.gameSettings.curseModifier"), [
+	Ud("enemyDamageFactor", "Enemies", () => N("admin.gameSettings.enemyDamageFactor"), .25, 2.5),
+	Ud("enemyHealthFactor", "Enemies", () => N("admin.gameSettings.enemyHealthFactor"), .25, 4),
+	Ud("enemyStaminaFactor", "Enemies", () => N("admin.gameSettings.enemyStaminaFactor"), .5, 2),
+	Ud("enemyPerceptionRangeFactor", "Enemies", () => N("admin.gameSettings.enemyPerceptionRangeFactor"), .5, 2),
+	Ud("bossDamageFactor", "Enemies", () => N("admin.gameSettings.bossDamageFactor"), .2, 5),
+	Ud("bossHealthFactor", "Enemies", () => N("admin.gameSettings.bossHealthFactor"), .2, 4),
+	Ud("threatBonus", "Enemies", () => N("admin.gameSettings.threatBonus"), .25, 4),
+	Wd("pacifyAllEnemies", "Enemies", () => N("admin.gameSettings.pacifyAllEnemies"), () => N("admin.gameSettings.pacifyAllEnemiesHint")),
+	Gd("curseModifier", "Enemies", () => N("admin.gameSettings.curseModifier"), [
 		"Easy",
 		"Normal",
 		"Hard"
 	]),
-	Vd("tamingStartleRepercussion", "Other", () => N("admin.gameSettings.tamingStartleRepercussion"), [
+	Gd("tamingStartleRepercussion", "Other", () => N("admin.gameSettings.tamingStartleRepercussion"), [
 		"KeepProgress",
 		"LoseSomeProgress",
 		"LoseAllProgress"
 	]),
-	Vd("fishingDifficulty", "Other", () => N("admin.gameSettings.fishingDifficulty"), [
+	Gd("fishingDifficulty", "Other", () => N("admin.gameSettings.fishingDifficulty"), [
 		"VeryEasy",
 		"Easy",
 		"Normal",
@@ -14257,7 +14283,7 @@ var Rd = Ka(Ld), zd = (e, t, n, r, i, a) => ({
 		"VeryHard"
 	])
 ];
-function Gd(e) {
+function Yd(e) {
 	switch (e) {
 		case "Player": return N("admin.gameSettings.group.player");
 		case "Survival": return N("admin.gameSettings.group.survival");
@@ -14269,7 +14295,7 @@ function Gd(e) {
 		default: return e;
 	}
 }
-function Kd(e) {
+function Xd(e) {
 	switch (e) {
 		case "AddBackpackMaterials": return N("admin.gameSettings.option.addBackpackMaterials");
 		case "Everything": return N("admin.gameSettings.option.everything");
@@ -14292,11 +14318,11 @@ function Kd(e) {
 		default: return String(e).replace(/([a-z])([A-Z])/g, "$1 $2").replace(/^./, (e) => e.toUpperCase());
 	}
 }
-var qd = 6e10;
-function Jd(e, t) {
+var Zd = 6e10;
+function Qd(e, t) {
 	return !t || Object.keys(t).length === 0 ? e : e.filter((e) => e.key in t);
 }
-function Yd(e, t) {
+function $d(e, t) {
 	if (!t || !Number.isFinite(t.min) || !Number.isFinite(t.max) || t.min > t.max) return e;
 	if (e.kind === "factor") {
 		let n = (e) => Math.round(e * 1e6) / 1e6;
@@ -14307,7 +14333,7 @@ function Yd(e, t) {
 		};
 	}
 	if (e.kind === "int" || e.kind === "minutes") {
-		let n = e.kind === "minutes" ? qd : 1, r = Math.ceil(t.min / n - 1e-9), i = Math.floor(t.max / n + 1e-9);
+		let n = e.kind === "minutes" ? Zd : 1, r = Math.ceil(t.min / n - 1e-9), i = Math.floor(t.max / n + 1e-9);
 		return r <= i ? {
 			...e,
 			min: r,
@@ -14316,7 +14342,7 @@ function Yd(e, t) {
 	}
 	return e;
 }
-function Xd(e, t, n) {
+function ef(e, t, n) {
 	let { min: r = 0, max: i = 0 } = e, a = e.label();
 	switch (e.kind) {
 		case "bool": return typeof t == "boolean" ? { value: t } : { error: N("admin.gameSettings.errOnOff", { label: a }) };
@@ -14338,36 +14364,36 @@ function Xd(e, t, n) {
 		}) } : { value: Math.round(t * 1e3) / 1e3 };
 	}
 }
-var Zd = (e, t) => e.kind === "minutes" && typeof t == "number" ? Math.round(t / qd) : t;
+var tf = (e, t) => e.kind === "minutes" && typeof t == "number" ? Math.round(t / Zd) : t;
 // src/admin/pages/AdminWorldPage.tsx
-function Qd() {
+function nf() {
 	let e = P();
-	return /* @__PURE__ */ j(ka, { children: [
-		/* @__PURE__ */ A(di, {
+	return /* @__PURE__ */ j(Aa, { children: [
+		/* @__PURE__ */ A(fi, {
 			title: e("admin.world.title"),
 			sub: e("admin.world.sub")
 		}),
-		/* @__PURE__ */ A(Pu, {}),
+		/* @__PURE__ */ A(Ru, {}),
 		/* @__PURE__ */ j("div", {
 			className: "k-grid k-grid-2",
-			children: [/* @__PURE__ */ A(qa, {
+			children: [/* @__PURE__ */ A(Ja, {
 				ops: ["time_get", "time_set"],
 				what: e("admin.world.timeOfDay"),
-				children: /* @__PURE__ */ A(tf, {})
-			}), /* @__PURE__ */ A(qa, {
+				children: /* @__PURE__ */ A(of, {})
+			}), /* @__PURE__ */ A(Ja, {
 				ops: "broadcast",
 				what: e("admin.world.broadcast"),
-				children: /* @__PURE__ */ A(nf, {})
+				children: /* @__PURE__ */ A(sf, {})
 			})]
 		}),
-		/* @__PURE__ */ A(qa, {
+		/* @__PURE__ */ A(Ja, {
 			ops: ["settings_get", "settings_set"],
 			what: e("admin.world.liveSettings"),
-			children: /* @__PURE__ */ A(rf, {})
+			children: /* @__PURE__ */ A(cf, {})
 		})
 	] });
 }
-var $d = [
+var rf = [
 	6,
 	9,
 	12,
@@ -14375,7 +14401,7 @@ var $d = [
 	22,
 	0
 ];
-function ef(e, t) {
+function af(e, t) {
 	switch (e) {
 		case 6: return t("admin.world.dawn");
 		case 9: return t("admin.world.morning");
@@ -14385,8 +14411,8 @@ function ef(e, t) {
 		default: return t("admin.world.midnight");
 	}
 }
-function tf() {
-	let e = P(), t = fo(), n = l(), r = L("time_get", {}, { refetchInterval: 4e3 }), i = I("time_set", {
+function of() {
+	let e = P(), t = po(), n = l(), r = L("time_get", {}, { refetchInterval: 4e3 }), i = I("time_set", {
 		onSuccess: (r) => {
 			n.setQueriesData({ queryKey: [
 				"admin",
@@ -14398,7 +14424,7 @@ function tf() {
 	}), a = I("weather_reset", {
 		onSuccess: () => J(e("admin.world.weatherReset")),
 		onError: (e) => Y(e)
-	}), o = F("weather_reset"), [s, c] = C(""), [u, d] = C(!1), f = u ? { mode: "game" } : {}, p = () => {
+	}), o = F("weather_reset"), [s, c] = w(""), [u, d] = w(!1), f = u ? { mode: "game" } : {}, p = () => {
 		let t = /^(\d{1,2}):(\d{2})$/.exec(s.trim());
 		if (!t || +t[1] > 23 || +t[2] > 59) return Y({ message: e("admin.world.timeFormat") });
 		i.mutate({
@@ -14427,7 +14453,7 @@ function tf() {
 						children: m?.clock ?? "--:--"
 					}), /* @__PURE__ */ A("div", {
 						className: "k-row",
-						children: $d.map((t) => /* @__PURE__ */ A(B, {
+						children: rf.map((t) => /* @__PURE__ */ A(B, {
 							size: "s",
 							variant: "secondary",
 							disabled: i.isPending,
@@ -14435,11 +14461,11 @@ function tf() {
 								hours: t,
 								...f
 							}),
-							children: ef(t, e)
+							children: af(t, e)
 						}, t))
 					})]
 				}),
-				m ? /* @__PURE__ */ A(_i, {
+				m ? /* @__PURE__ */ A(vi, {
 					"aria-label": e("admin.world.hour"),
 					value: Math.round(m.hours * 4) / 4,
 					min: 0,
@@ -14492,8 +14518,8 @@ function tf() {
 		})
 	});
 }
-function nf() {
-	let e = P(), [t, n] = C(""), r = I("broadcast", {
+function sf() {
+	let e = P(), [t, n] = w(""), r = I("broadcast", {
 		onSuccess: (t) => {
 			J(e("admin.world.sentTo", { count: t.delivered })), n("");
 		},
@@ -14534,16 +14560,16 @@ function nf() {
 		})
 	});
 }
-function rf() {
-	let e = P(), t = fo(), n = l(), r = L("settings_get", {}, { staleTime: 1e4 }), [i, a] = C(/* @__PURE__ */ new Set()), [o, s] = C({}), c = I("settings_set"), u = I("settings_save", {
+function cf() {
+	let e = P(), t = po(), n = l(), r = L("settings_get", {}, { staleTime: 1e4 }), [i, a] = w(/* @__PURE__ */ new Set()), [o, s] = w({}), c = I("settings_set"), u = I("settings_save", {
 		onSuccess: () => J(e("admin.world.savedConfig")),
 		onError: (e) => Y(e)
 	}), d = F("settings_save"), f = r.data?.ranges, p = r.data?.values, m = x(() => {
 		let e = /* @__PURE__ */ new Map();
-		for (let t of Jd(Wd, p).map((e) => Yd(e, f?.[e.key]))) e.set(t.group, [...e.get(t.group) ?? [], t]);
+		for (let t of Qd(Jd, p).map((e) => $d(e, f?.[e.key]))) e.set(t.group, [...e.get(t.group) ?? [], t]);
 		return [...e.entries()];
 	}, [f, p]), h = r.data?.values ?? {}, g = (r, i) => {
-		let o = Xd(r, r.kind === "minutes" && typeof i == "number" ? Math.round(i) * qd : r.kind === "int" && typeof i == "number" ? Math.round(i) : i, h[r.key]);
+		let o = ef(r, r.kind === "minutes" && typeof i == "number" ? Math.round(i) * Zd : r.kind === "int" && typeof i == "number" ? Math.round(i) : i, h[r.key]);
 		if (o.error) return s((e) => ({
 			...e,
 			[r.key]: o.error
@@ -14565,7 +14591,7 @@ function rf() {
 					}
 				}), J(e("admin.world.settingNow", {
 					label: r.label(),
-					value: r.kind === "minutes" ? e("admin.world.minutesValue", { n: Math.round(Number(i.after) / qd) }) : Kd(String(i.after))
+					value: r.kind === "minutes" ? e("admin.world.minutesValue", { n: Math.round(Number(i.after) / Zd) }) : Xd(String(i.after))
 				}));
 			},
 			onError: (e) => s((t) => ({
@@ -14584,7 +14610,7 @@ function rf() {
 		actions: /* @__PURE__ */ j(k, { children: [/* @__PURE__ */ A(B, {
 			size: "s",
 			variant: "ghost",
-			onClick: () => Mn(n, t, ["settings_get"]),
+			onClick: () => Nn(n, t, ["settings_get"]),
 			children: e("admin.world.reread")
 		}), d ? /* @__PURE__ */ A(B, {
 			size: "s",
@@ -14600,11 +14626,11 @@ function rf() {
 			children: e("admin.world.makePermanent")
 		}) : null] }),
 		children: [
-			r.error ? /* @__PURE__ */ A(Pi, {
+			r.error ? /* @__PURE__ */ A(Fi, {
 				tone: "warn",
 				children: r.error.message
 			}) : null,
-			r.data && !r.data.write_supported ? /* @__PURE__ */ A(Pi, {
+			r.data && !r.data.write_supported ? /* @__PURE__ */ A(Fi, {
 				tone: "warn",
 				children: e("admin.world.readOnly")
 			}) : null,
@@ -14625,10 +14651,10 @@ function rf() {
 							letterSpacing: ".08em",
 							fontSize: 11
 						},
-						children: Gd(e)
+						children: Yd(e)
 					}), /* @__PURE__ */ A("div", {
 						className: "ka-setting-group",
-						children: t.map((e) => /* @__PURE__ */ A(af, {
+						children: t.map((e) => /* @__PURE__ */ A(lf, {
 							spec: e,
 							value: h[e.key],
 							busy: i.has(e.key),
@@ -14641,7 +14667,7 @@ function rf() {
 		]
 	});
 }
-function af({ spec: e, value: t, busy: n, error: r, onChange: i }) {
+function lf({ spec: e, value: t, busy: n, error: r, onChange: i }) {
 	let a = P(), o = e.label(), s = /* @__PURE__ */ j("div", {
 		className: "ka-setting-lbl",
 		children: [/* @__PURE__ */ A("b", { children: o }), r ? /* @__PURE__ */ A("small", {
@@ -14665,19 +14691,19 @@ function af({ spec: e, value: t, busy: n, error: r, onChange: i }) {
 	});
 	else if (e.kind === "enum") {
 		let r = (e.options ?? []).includes(String(t)) ? e.options : [String(t), ...e.options ?? []];
-		c = /* @__PURE__ */ A(_s, {
+		c = /* @__PURE__ */ A(vs, {
 			"aria-label": o,
 			value: String(t),
 			onChange: i,
 			disabled: n,
 			options: r.map((e) => ({
 				value: e,
-				label: Kd(e)
+				label: Xd(e)
 			}))
 		});
 	} else {
-		let r = Number(Zd(e, t)), a = e.kind === "factor" ? .05 : 1;
-		c = /* @__PURE__ */ A(_i, {
+		let r = Number(tf(e, t)), a = e.kind === "factor" ? .05 : 1;
+		c = /* @__PURE__ */ A(vi, {
 			"aria-label": o,
 			value: r,
 			min: e.min,
@@ -14693,34 +14719,34 @@ function af({ spec: e, value: t, busy: n, error: r, onChange: i }) {
 		children: [s, c]
 	});
 }
-var of = Ka(Qd), sf = ["server_stats", "combat_tally"], cf = ["tally"];
-function lf(e) {
+var uf = qa(nf), df = ["server_stats", "combat_tally"], ff = ["tally"];
+function pf(e) {
 	return {
 		serverStats: () => e("server_stats"),
 		combatTally: () => e("combat_tally"),
 		combatTallyReset: () => e("combat_tally", { reset: !0 })
 	};
 }
-function uf(e) {
-	let t = jn(e);
-	return x(() => lf(t), [t]);
+function mf(e) {
+	let t = Mn(e);
+	return x(() => pf(t), [t]);
 }
-var df = /* @__PURE__ */ new Map();
-function ff(e, t) {
-	let n = Dn(t), r = An(n), i = r.status === "ready" ? r.session : null, a = !!i?.topics.includes(e) && ni(e), [o, s] = C(null);
+var hf = /* @__PURE__ */ new Map();
+function gf(e, t) {
+	let n = On(t), r = jn(n), i = r.status === "ready" ? r.session : null, a = !!i?.topics.includes(e) && ri(e), [o, s] = w(null);
 	return v(() => {
 		if (s(null), !i || !a) return;
-		let t = Gt();
+		let t = Kt();
 		if (!t) return;
-		let r = `${i.session}\u0000${e}`, o = df.get(r) ?? 0;
-		df.set(r, o + 1), o === 0 && t.subscribe(i.session, e).catch(() => df.delete(r));
-		let c = mn((t, r, i) => {
+		let r = `${i.session}\u0000${e}`, o = hf.get(r) ?? 0;
+		hf.set(r, o + 1), o === 0 && t.subscribe(i.session, e).catch(() => hf.delete(r));
+		let c = hn((t, r, i) => {
 			t === n && r === e && i && typeof i == "object" && s(i);
 		});
 		return () => {
 			c();
-			let n = (df.get(r) ?? 1) - 1;
-			n > 0 ? df.set(r, n) : (df.delete(r), t.unsubscribe(i.session, e).catch(() => void 0));
+			let n = (hf.get(r) ?? 1) - 1;
+			n > 0 ? hf.set(r, n) : (hf.delete(r), t.unsubscribe(i.session, e).catch(() => void 0));
 		};
 	}, [
 		n,
@@ -14729,8 +14755,8 @@ function ff(e, t) {
 		e
 	]), o;
 }
-var pf = (e) => ff("tally", e), mf = (e) => ff("metrics", e), hf = (e) => e.dealtCreatures + e.dealtPlayers, gf = (e) => e.deaths > 0 ? (e.kills + e.playerKills) / e.deaths : e.kills + e.playerKills;
-function _f(e) {
+var _f = (e) => gf("tally", e), vf = (e) => gf("metrics", e), yf = (e) => e.dealtCreatures + e.dealtPlayers, bf = (e) => e.deaths > 0 ? (e.kills + e.playerKills) / e.deaths : e.kills + e.playerKills;
+function xf(e) {
 	let t = (t) => e.reduce((e, n) => e + t(n), 0);
 	return {
 		players: e.length,
@@ -14742,21 +14768,21 @@ function _f(e) {
 		deaths: t((e) => e.deaths)
 	};
 }
-function vf(e, t) {
+function Sf(e, t) {
 	return [...e?.rows ?? t ?? []];
 }
 // src/admin/pages/CombatTally.tsx
-function yf(e = 640) {
-	let [t, n] = C(() => typeof matchMedia == "function" && matchMedia(`(max-width: ${e}px)`).matches);
+function Cf(e = 640) {
+	let [t, n] = w(() => typeof matchMedia == "function" && matchMedia(`(max-width: ${e}px)`).matches);
 	return v(() => {
 		if (typeof matchMedia != "function") return;
 		let t = matchMedia(`(max-width: ${e}px)`), r = () => n(t.matches);
 		return t.addEventListener("change", r), () => t.removeEventListener("change", r);
 	}, [e]), t;
 }
-var bf = (e) => Number(e).toLocaleString(At() ?? "en-US"), xf = (e) => gf(e).toLocaleString(At() ?? "en-US", { maximumFractionDigits: 1 });
-function Sf() {
-	let e = P(), t = l(), n = yf(), r = L("combat_tally", {}, { staleTime: 1e4 }), i = pf(), [a, o] = C(null), s = i && i !== a ? i : null, c = vf(s, r.data), u = s?.since ?? c[0]?.since, d = _f(c), f = I("combat_tally", {
+var wf = (e) => Number(e).toLocaleString(jt() ?? "en-US"), Tf = (e) => bf(e).toLocaleString(jt() ?? "en-US", { maximumFractionDigits: 1 });
+function Ef() {
+	let e = P(), t = l(), n = Cf(), r = L("combat_tally", {}, { staleTime: 1e4 }), i = _f(), [a, o] = w(null), s = i && i !== a ? i : null, c = Sf(s, r.data), u = s?.since ?? c[0]?.since, d = xf(c), f = I("combat_tally", {
 		onSuccess: (n) => {
 			o(i), J(e("kwDeck.tally.resetDone")), t.setQueriesData({ predicate: (e) => e.queryKey[0] === "admin" && e.queryKey[2] === "combat_tally" }, n);
 		},
@@ -14776,12 +14802,12 @@ function Sf() {
 		sort: (e, t) => n(e) - n(t),
 		render: (e) => /* @__PURE__ */ A("span", {
 			className: "k-mono",
-			children: bf(n(e))
+			children: wf(n(e))
 		})
 	});
 	return /* @__PURE__ */ A(V, {
 		title: e("kwDeck.tally.title"),
-		sub: u ? e("kwDeck.tally.since", { when: Va(u) }) : e("kwDeck.tally.sub"),
+		sub: u ? e("kwDeck.tally.since", { when: Ha(u) }) : e("kwDeck.tally.sub"),
 		actions: /* @__PURE__ */ A(B, {
 			size: "s",
 			variant: "danger",
@@ -14793,27 +14819,27 @@ function Sf() {
 		children: /* @__PURE__ */ j("div", {
 			className: "k-stack",
 			children: [
-				c.length ? /* @__PURE__ */ j(Fa, { children: [
-					/* @__PURE__ */ A(Pa, {
+				c.length ? /* @__PURE__ */ j(Ia, { children: [
+					/* @__PURE__ */ A(Fa, {
 						k: e("kwDeck.tally.players"),
-						v: bf(d.players)
+						v: wf(d.players)
 					}),
-					/* @__PURE__ */ A(Pa, {
+					/* @__PURE__ */ A(Fa, {
 						k: e("kwDeck.tally.dealtCreatures"),
-						v: bf(d.dealtCreatures)
+						v: wf(d.dealtCreatures)
 					}),
-					/* @__PURE__ */ A(Pa, {
+					/* @__PURE__ */ A(Fa, {
 						k: e("kwDeck.tally.dealtPlayers"),
-						v: bf(d.dealtPlayers)
+						v: wf(d.dealtPlayers)
 					}),
-					/* @__PURE__ */ A(Pa, {
+					/* @__PURE__ */ A(Fa, {
 						k: e("kwDeck.tally.kills"),
-						v: bf(d.kills + d.playerKills),
-						s: d.playerKills ? e("kwDeck.tally.ofPlayers", { n: bf(d.playerKills) }) : void 0
+						v: wf(d.kills + d.playerKills),
+						s: d.playerKills ? e("kwDeck.tally.ofPlayers", { n: wf(d.playerKills) }) : void 0
 					}),
-					/* @__PURE__ */ A(Pa, {
+					/* @__PURE__ */ A(Fa, {
 						k: e("kwDeck.tally.deaths"),
-						v: bf(d.deaths)
+						v: wf(d.deaths)
 					})
 				] }) : null,
 				r.error && !c.length ? /* @__PURE__ */ A("div", {
@@ -14822,7 +14848,7 @@ function Sf() {
 				}) : null,
 				/* @__PURE__ */ A("div", {
 					className: "ka-table-fit",
-					children: /* @__PURE__ */ A(Yi, {
+					children: /* @__PURE__ */ A(Xi, {
 						"aria-label": e("kwDeck.tally.title"),
 						rows: c,
 						rowKey: (e) => e.steamId,
@@ -14838,7 +14864,7 @@ function Sf() {
 									children: t.name || e("admin.players.unknown")
 								})
 							},
-							m("dealt", e("kwDeck.tally.colDealt"), hf, "72px"),
+							m("dealt", e("kwDeck.tally.colDealt"), yf, "72px"),
 							m("kills", e("kwDeck.tally.colKills"), (e) => e.kills + e.playerKills, "58px"),
 							m("deaths", e("kwDeck.tally.colDeaths"), (e) => e.deaths, "64px")
 						] : [
@@ -14847,12 +14873,12 @@ function Sf() {
 								header: e("kwDeck.tally.colPlayer"),
 								width: "minmax(170px, 1fr)",
 								sort: (e, t) => e.name.localeCompare(t.name),
-								render: (t) => /* @__PURE__ */ A(Xi, {
+								render: (t) => /* @__PURE__ */ A(Zi, {
 									name: t.name || e("admin.players.unknown"),
 									id: t.steamId
 								})
 							},
-							m("dealt", e("kwDeck.tally.colDealt"), hf, "84px"),
+							m("dealt", e("kwDeck.tally.colDealt"), yf, "84px"),
 							m("dealtCreatures", e("kwDeck.tally.colDealtCreatures"), (e) => e.dealtCreatures, "104px"),
 							m("dealtPlayers", e("kwDeck.tally.colDealtPlayers"), (e) => e.dealtPlayers, "92px"),
 							m("taken", e("kwDeck.tally.colTaken"), (e) => e.taken, "78px"),
@@ -14864,10 +14890,10 @@ function Sf() {
 								header: e("kwDeck.tally.colKd"),
 								width: "62px",
 								align: "right",
-								sort: (e, t) => gf(e) - gf(t),
+								sort: (e, t) => bf(e) - bf(t),
 								render: (e) => /* @__PURE__ */ A("span", {
 									className: "k-mono",
-									children: xf(e)
+									children: Tf(e)
 								})
 							}
 						],
@@ -14886,7 +14912,7 @@ function Sf() {
 	});
 }
 // src/admin/pages/AdminCombatPage.tsx
-function Cf(e) {
+function Df(e) {
 	switch (e) {
 		case "Game": return N("admin.combat.originGame");
 		case "Kiln": return N("admin.combat.originKiln");
@@ -14894,15 +14920,15 @@ function Cf(e) {
 		default: return e;
 	}
 }
-function wf() {
-	let e = P(), t = An().state?.players ?? [], n = z("combat_tally"), [r, i] = C("tools"), a = n && r === "tally";
-	return /* @__PURE__ */ j(ka, { children: [
-		/* @__PURE__ */ A(di, {
+function Of() {
+	let e = P(), t = jn().state?.players ?? [], n = z("combat_tally"), [r, i] = w("tools"), a = n && r === "tally";
+	return /* @__PURE__ */ j(Aa, { children: [
+		/* @__PURE__ */ A(fi, {
 			title: e("admin.combat.title"),
 			sub: e("admin.combat.sub")
 		}),
-		/* @__PURE__ */ A(Pu, {}),
-		n ? /* @__PURE__ */ A(qi, {
+		/* @__PURE__ */ A(Ru, {}),
+		n ? /* @__PURE__ */ A(Ji, {
 			"aria-label": e("admin.combat.title"),
 			value: r,
 			onChange: i,
@@ -14914,8 +14940,8 @@ function wf() {
 				label: e("kwDeck.tally.tabTally")
 			}]
 		}) : null,
-		a ? /* @__PURE__ */ A(Sf, {}) : null,
-		a ? null : /* @__PURE__ */ j(qa, {
+		a ? /* @__PURE__ */ A(Ef, {}) : null,
+		a ? null : /* @__PURE__ */ j(Ja, {
 			ops: [
 				"health",
 				"heal",
@@ -14928,7 +14954,7 @@ function wf() {
 				sub: e("admin.combat.inWorldSub"),
 				children: t.length ? /* @__PURE__ */ A("div", {
 					className: "ka-list",
-					children: t.map((e) => /* @__PURE__ */ A(Tf, { p: e }, e.entity))
+					children: t.map((e) => /* @__PURE__ */ A(kf, { p: e }, e.entity))
 				}) : /* @__PURE__ */ A(K, {
 					title: e("admin.combat.nobody"),
 					hint: e("admin.combat.nobodyHint")
@@ -14936,17 +14962,17 @@ function wf() {
 			}), /* @__PURE__ */ j("div", {
 				className: "k-grid k-grid-2",
 				style: { alignItems: "start" },
-				children: [/* @__PURE__ */ A(Ef, {}), /* @__PURE__ */ A(Df, { players: t })]
+				children: [/* @__PURE__ */ A(Af, {}), /* @__PURE__ */ A(jf, { players: t })]
 			})]
 		}),
-		a ? null : /* @__PURE__ */ A(Of, {}),
+		a ? null : /* @__PURE__ */ A(Mf, {}),
 		a ? null : /* @__PURE__ */ A("div", {
 			className: "k-hint",
 			children: e("admin.combat.footHint")
 		})
 	] });
 }
-function Tf({ p: e }) {
+function kf({ p: e }) {
 	let t = P(), n = Z(e), r = I("heal", {
 		onSuccess: (e) => J(t("admin.combat.healed", {
 			name: n,
@@ -14967,7 +14993,7 @@ function Tf({ p: e }) {
 			/* @__PURE__ */ j("span", {
 				className: "ka-person",
 				style: { minWidth: 220 },
-				children: [/* @__PURE__ */ A(La, {
+				children: [/* @__PURE__ */ A(Ra, {
 					name: n,
 					online: !0
 				}), /* @__PURE__ */ j("span", { children: [
@@ -14994,7 +15020,7 @@ function Tf({ p: e }) {
 					})
 				] })]
 			}),
-			/* @__PURE__ */ A(Na, {
+			/* @__PURE__ */ A(Pa, {
 				health: e.health,
 				max: e.healthMax
 			}),
@@ -15032,8 +15058,8 @@ function Tf({ p: e }) {
 		]
 	});
 }
-function Ef() {
-	let e = P(), [t, n] = C(null), [r, i] = C(50), a = F("damage"), o = L("health", { entity: t ?? 0 }, {
+function Af() {
+	let e = P(), [t, n] = w(null), [r, i] = w(50), a = F("damage"), o = L("health", { entity: t ?? 0 }, {
 		enabled: t != null && t >= 1,
 		refetchInterval: 3e3
 	}), s = I("damage", {
@@ -15061,7 +15087,7 @@ function Ef() {
 			children: [
 				/* @__PURE__ */ j("div", {
 					className: "ka-inline",
-					children: [/* @__PURE__ */ A(gi, {
+					children: [/* @__PURE__ */ A(_i, {
 						"aria-label": e("admin.combat.entityId"),
 						placeholder: e("admin.combat.entityIdPlaceholder"),
 						value: t,
@@ -15087,7 +15113,7 @@ function Ef() {
 							className: "k-mono",
 							children: ["#", l.entity]
 						}),
-						/* @__PURE__ */ A(Na, {
+						/* @__PURE__ */ A(Pa, {
 							health: l.health,
 							max: l.healthMax
 						}),
@@ -15145,15 +15171,15 @@ function Ef() {
 		})
 	});
 }
-function Df({ players: e }) {
-	let t = P(), n = Fd(), [r, i] = C(""), a = r || (e[0] ? `p:${e[0].entity}` : "coords"), [o, s] = C(eo(null)), [c, l] = C(80), [u, d] = C(null), f = L("enemies", u ?? {}, {
+function jf({ players: e }) {
+	let t = P(), n = zd(), [r, i] = w(""), a = r || (e[0] ? `p:${e[0].entity}` : "coords"), [o, s] = w(to(null)), [c, l] = w(80), [u, d] = w(null), f = L("enemies", u ?? {}, {
 		enabled: !!u,
 		refetchInterval: 5e3
 	}), p = () => {
 		let n = null;
 		if (a.startsWith("p:")) n = e.find((e) => e.entity === Number(a.slice(2)))?.pos ?? null;
 		else {
-			let e = no(o);
+			let e = ro(o);
 			if (e.error) return Y({ message: e.error });
 			n = e.pos;
 		}
@@ -15177,7 +15203,7 @@ function Df({ players: e }) {
 				/* @__PURE__ */ j("div", {
 					className: "ka-inline",
 					children: [
-						/* @__PURE__ */ A(hi, {
+						/* @__PURE__ */ A(gi, {
 							"aria-label": t("admin.combat.around"),
 							value: a,
 							onChange: i,
@@ -15189,7 +15215,7 @@ function Df({ players: e }) {
 								label: t("admin.combat.aroundCoords")
 							}]
 						}),
-						a === "coords" ? /* @__PURE__ */ A(ro, {
+						a === "coords" ? /* @__PURE__ */ A(io, {
 							value: o,
 							onChange: s
 						}) : null,
@@ -15215,7 +15241,7 @@ function Df({ players: e }) {
 					className: "k-error-text",
 					children: f.error.message
 				}) : null,
-				u && f.data ? /* @__PURE__ */ A(Yi, {
+				u && f.data ? /* @__PURE__ */ A(Xi, {
 					"aria-label": t("admin.combat.nearby"),
 					rows: m,
 					rowKey: (e) => String(e.entity),
@@ -15235,7 +15261,7 @@ function Df({ players: e }) {
 							header: t("admin.spawn.creature"),
 							render: (e) => e.name ? /* @__PURE__ */ A("span", {
 								title: e.name,
-								children: /* @__PURE__ */ A(fu, { label: n(e.name) })
+								children: /* @__PURE__ */ A(mu, { label: n(e.name) })
 							}) : /* @__PURE__ */ A("span", {
 								className: "k-mono k-muted",
 								children: e.guid ?? "?"
@@ -15247,7 +15273,7 @@ function Df({ players: e }) {
 							width: "150px",
 							render: (e) => /* @__PURE__ */ A("span", {
 								className: "k-mono",
-								children: Ha(e.pos)
+								children: Ua(e.pos)
 							})
 						}
 					],
@@ -15257,13 +15283,13 @@ function Df({ players: e }) {
 		})
 	});
 }
-function Of() {
-	let e = P(), t = [...Un(fo()).deaths].reverse().slice(0, 200);
+function Mf() {
+	let e = P(), t = [...Wn(po()).deaths].reverse().slice(0, 200);
 	return /* @__PURE__ */ A(V, {
 		title: e("admin.combat.deaths"),
 		sub: e("admin.combat.deathsSub"),
 		flush: !0,
-		children: /* @__PURE__ */ A(Yi, {
+		children: /* @__PURE__ */ A(Xi, {
 			"aria-label": e("admin.combat.deaths"),
 			rows: t,
 			rowKey: (e) => e.key,
@@ -15273,8 +15299,8 @@ function Of() {
 					header: e("admin.saves.colWhen"),
 					width: "130px",
 					render: (e) => /* @__PURE__ */ A("span", {
-						title: Va(e.time),
-						children: za(e.time)
+						title: Ha(e.time),
+						children: Ba(e.time)
 					}),
 					sort: (e, t) => e.time - t.time
 				},
@@ -15289,14 +15315,14 @@ function Of() {
 					header: e("admin.combat.killedBy"),
 					render: (t) => t.killerKind === "none" || !t.killer && !t.killerName ? /* @__PURE__ */ A("span", {
 						className: "k-muted",
-						children: e("admin.combat.nobodyKiller", { origin: Cf(t.origin) ?? "?" })
+						children: e("admin.combat.nobodyKiller", { origin: Df(t.origin) ?? "?" })
 					}) : /* @__PURE__ */ j("span", {
 						className: "ka-death-killer",
 						children: [
-							t.killerName ? au(t.killerName) ? /* @__PURE__ */ A("span", {
+							t.killerName ? su(t.killerName) ? /* @__PURE__ */ A("span", {
 								title: t.killerName,
-								children: /* @__PURE__ */ A(fu, { label: {
-									name: ou(t.killerName),
+								children: /* @__PURE__ */ A(mu, { label: {
+									name: cu(t.killerName),
 									guess: !0
 								} })
 							}) : t.killerName : e("admin.combat.entityLower", { entity: String(t.killer) }),
@@ -15307,7 +15333,7 @@ function Of() {
 							}) : null,
 							t.origin && t.origin !== "Game" ? /* @__PURE__ */ A("span", {
 								className: "k-muted",
-								children: Cf(t.origin)
+								children: Df(t.origin)
 							}) : null
 						]
 					})
@@ -15318,7 +15344,7 @@ function Of() {
 					width: "170px",
 					render: (e) => /* @__PURE__ */ A("span", {
 						className: "k-mono",
-						children: Ha(e.pos)
+						children: Ua(e.pos)
 					})
 				}
 			],
@@ -15329,9 +15355,9 @@ function Of() {
 		})
 	});
 }
-var kf = Ka(wf);
+var Nf = qa(Of);
 // src/admin/pick/EntryPicker.tsx
-function Af(e, t) {
+function Pf(e, t) {
 	let n = t || e.display || (e.displayNameDerived ? void 0 : e.displayName);
 	return {
 		...e,
@@ -15339,12 +15365,12 @@ function Af(e, t) {
 		display: n
 	};
 }
-var jf = [
+var Ff = [
 	"items",
 	"recipes",
 	"loot",
 	"drops"
-], Mf = [
+], If = [
 	"templates",
 	"arsenals",
 	"sequences",
@@ -15352,8 +15378,8 @@ var jf = [
 	"perks",
 	"skills",
 	"items"
-], Nf = (e, t) => `${e}/${t}`;
-function Pf(e, t, n = [...jf, ...Mf]) {
+], Lf = (e, t) => `${e}/${t}`;
+function Rf(e, t, n = [...Ff, ...If]) {
 	let r = e.trim();
 	if (!r) return null;
 	let i = r.indexOf("/");
@@ -15365,11 +15391,11 @@ function Pf(e, t, n = [...jf, ...Mf]) {
 		name: r
 	};
 }
-var Ff = (e) => e.icon ?? (e.kind === "items" ? e.name : null);
-function If(e, t, n = {}) {
-	let r = du(e, n), i = [];
-	return e.category && !/^\d+$/.test(e.category) && i.push({ label: Cu(e.category) }), e.rarity && !/^\d+$/.test(e.rarity) && (e.gear || e.rarity !== "Common") && i.push({
-		label: xu(e.rarity),
+var zf = (e) => e.icon ?? (e.kind === "items" ? e.name : null);
+function Bf(e, t, n = {}) {
+	let r = pu(e, n), i = [];
+	return e.category && !/^\d+$/.test(e.category) && i.push({ label: Du(e.category) }), e.rarity && !/^\d+$/.test(e.rarity) && (e.gear || e.rarity !== "Common") && i.push({
+		label: Tu(e.rarity),
 		tone: e.rarity === "Common" ? "idle" : e.rarity === "Legendary" ? "gold" : "info"
 	}), e.modified && i.push({
 		label: N("admin.gameData.changed"),
@@ -15378,38 +15404,38 @@ function If(e, t, n = {}) {
 		label: N("admin.gameData.clone"),
 		tone: "info"
 	}), {
-		id: Nf(e.kind, e.name),
+		id: Lf(e.kind, e.name),
 		name: r.name,
 		guess: r.guess,
 		ref: e.id ? `${e.name} · ${e.id}` : e.name,
 		tags: i,
 		group: t(e.kind),
-		tone: bu(e.rarity),
-		icon: Ff(e),
+		tone: wu(e.rarity),
+		icon: zf(e),
 		keywords: `${e.guid ?? ""} ${e.display ?? ""}`,
 		aliases: e.id ? [e.name, e.id] : [e.name],
 		data: e
 	};
 }
-function Lf(e, t, n = {}) {
-	return e.map((e) => If(e, t, n));
+function Vf(e, t, n = {}) {
+	return e.map((e) => Bf(e, t, n));
 }
-function Rf({ hit: e, size: t = 38 }) {
-	let n = Ff(e);
-	return n ? /* @__PURE__ */ A(Gl, {
+function Hf({ hit: e, size: t = 38 }) {
+	let n = zf(e);
+	return n ? /* @__PURE__ */ A(Kl, {
 		name: n,
 		size: t,
 		rarity: e.rarity,
 		category: e.category ?? (e.kind === "recipes" ? "recipes" : null)
-	}) : /* @__PURE__ */ A(Wl, {
+	}) : /* @__PURE__ */ A(Gl, {
 		size: t,
 		kind: e.kind,
-		edge: Ul(e.rarity)
+		edge: Wl(e.rarity)
 	});
 }
-var zf = (e) => e.data ? /* @__PURE__ */ A(Rf, { hit: e.data }) : null;
-function Bf({ kinds: e, hits: t, has: n, loading: r, minChars: i, onText: a, value: o, onChange: s, only: c, label: l, ...u }) {
-	let d = P(), f = _u(), p = $a(), m = x(() => Lf(t, l, {
+var Uf = (e) => e.data ? /* @__PURE__ */ A(Hf, { hit: e.data }) : null;
+function Wf({ kinds: e, hits: t, has: n, loading: r, minChars: i, onText: a, value: o, onChange: s, only: c, label: l, ...u }) {
+	let d = P(), f = xu(), p = eo(), m = x(() => Vf(t, l, {
 		game: f,
 		mod: p
 	}), [
@@ -15418,7 +15444,7 @@ function Bf({ kinds: e, hits: t, has: n, loading: r, minChars: i, onText: a, val
 		f,
 		p,
 		d
-	]), h = x(() => o ? If(o.hit ?? {
+	]), h = x(() => o ? Bf(o.hit ?? {
 		kind: o.kind,
 		id: "",
 		name: o.name
@@ -15432,9 +15458,9 @@ function Bf({ kinds: e, hits: t, has: n, loading: r, minChars: i, onText: a, val
 		p,
 		d
 	]), g = c ?? o?.kind ?? e[0];
-	return /* @__PURE__ */ A(Ml, {
+	return /* @__PURE__ */ A(Nl, {
 		...u,
-		value: o ? Nf(o.kind, o.name) : "",
+		value: o ? Lf(o.kind, o.name) : "",
 		selected: h,
 		options: m,
 		ranked: !0,
@@ -15445,49 +15471,49 @@ function Bf({ kinds: e, hits: t, has: n, loading: r, minChars: i, onText: a, val
 			kind: n.data.kind,
 			name: n.data.name,
 			hit: n.data
-		} : Pf(t, g, e), n?.data),
-		renderIcon: zf,
+		} : Rf(t, g, e), n?.data),
+		renderIcon: Uf,
 		unavailable: !n,
 		rawPlaceholder: d("admin.pick.entry.raw")
 	});
 }
-function Vf(e) {
-	let [t, n] = C(""), r = Wa(t.trim(), 200), i = F("content_search"), a = (t) => i && r.length >= 2 && (!e.only || e.only === t), o = L("content_search", {
-		kind: jf[0],
+function Gf(e) {
+	let [t, n] = w(""), r = Ga(t.trim(), 200), i = F("content_search"), a = (t) => i && r.length >= 2 && (!e.only || e.only === t), o = L("content_search", {
+		kind: Ff[0],
 		q: r,
 		limit: 12
 	}, {
-		enabled: a(jf[0]),
+		enabled: a(Ff[0]),
 		staleTime: 3e4
 	}), s = L("content_search", {
-		kind: jf[1],
+		kind: Ff[1],
 		q: r,
 		limit: 12
 	}, {
-		enabled: a(jf[1]),
+		enabled: a(Ff[1]),
 		staleTime: 3e4
 	}), c = L("content_search", {
-		kind: jf[2],
+		kind: Ff[2],
 		q: r,
 		limit: 12
 	}, {
-		enabled: a(jf[2]),
+		enabled: a(Ff[2]),
 		staleTime: 3e4
 	}), l = L("content_search", {
-		kind: jf[3],
+		kind: Ff[3],
 		q: r,
 		limit: 12
 	}, {
-		enabled: a(jf[3]),
+		enabled: a(Ff[3]),
 		staleTime: 3e4
 	}), u = [
 		o,
 		s,
 		c,
 		l
-	], d = x(() => r.length >= 2 ? u.flatMap((e, t) => a(jf[t]) ? (e.data ?? []).map((e) => ({
+	], d = x(() => r.length >= 2 ? u.flatMap((e, t) => a(Ff[t]) ? (e.data ?? []).map((e) => ({
 		...e,
-		kind: jf[t]
+		kind: Ff[t]
 	})) : []) : [], [
 		o.data,
 		s.data,
@@ -15497,9 +15523,9 @@ function Vf(e) {
 		e.only,
 		i
 	]);
-	return /* @__PURE__ */ A(Bf, {
+	return /* @__PURE__ */ A(Wf, {
 		...e,
-		kinds: jf,
+		kinds: Ff,
 		hits: d,
 		has: i,
 		minChars: 2,
@@ -15507,8 +15533,8 @@ function Vf(e) {
 		loading: r !== t.trim() || u.some((e) => e.isFetching)
 	});
 }
-function Hf(e) {
-	let [t, n] = C(""), r = Wa(t.trim(), 200), i = F("gamedata_search"), a = Mf, o = (t) => i && (!e.only || e.only === t), s = e.only ? 60 : 8, c = L("gamedata_search", {
+function Kf(e) {
+	let [t, n] = w(""), r = Ga(t.trim(), 200), i = F("gamedata_search"), a = If, o = (t) => i && (!e.only || e.only === t), s = e.only ? 60 : 8, c = L("gamedata_search", {
 		section: a[0],
 		q: r,
 		limit: s
@@ -15565,7 +15591,7 @@ function Hf(e) {
 		f,
 		p,
 		m
-	], g = Nd(), _ = x(() => new Map(g.rows.filter((e) => e.display).map((e) => [e.name.toLowerCase(), e.display])), [g.rows]), v = x(() => h.flatMap((e, t) => o(a[t]) ? (e.data ?? []).map((e) => Af(e, e.section === "templates" ? _.get(e.name.toLowerCase()) : void 0)) : []), [
+	], g = Ld(), _ = x(() => new Map(g.rows.filter((e) => e.display).map((e) => [e.name.toLowerCase(), e.display])), [g.rows]), v = x(() => h.flatMap((e, t) => o(a[t]) ? (e.data ?? []).map((e) => Pf(e, e.section === "templates" ? _.get(e.name.toLowerCase()) : void 0)) : []), [
 		c.data,
 		l.data,
 		u.data,
@@ -15577,9 +15603,9 @@ function Hf(e) {
 		i,
 		_
 	]);
-	return /* @__PURE__ */ A(Bf, {
+	return /* @__PURE__ */ A(Wf, {
 		...e,
-		kinds: Mf,
+		kinds: If,
 		hits: v,
 		has: i,
 		minChars: 0,
@@ -15588,7 +15614,7 @@ function Hf(e) {
 	});
 }
 // src/admin/pages/AdminCreaturesPage.tsx
-var Uf = () => [{
+var qf = () => [{
 	id: "",
 	label: N("admin.creatures.anyKind")
 }, ...[
@@ -15599,7 +15625,7 @@ var Uf = () => [{
 ].map((e) => ({
 	id: e,
 	label: N(`admin.pick.creature.kind.${e}`)
-}))], Wf = [
+}))], Jf = [
 	"level",
 	"faction",
 	"scale",
@@ -15616,7 +15642,7 @@ var Uf = () => [{
 	"resist:fire",
 	"resist:physical",
 	"resist:magical"
-], Gf = [
+], Yf = [
 	"stay",
 	"heal",
 	"moveto",
@@ -15624,10 +15650,10 @@ var Uf = () => [{
 	"guard",
 	"stopguard"
 ];
-function Kf() {
-	let e = P(), t = Ja(), [n, r] = C(null), i = L("creature_status", {}, { refetchInterval: 1e4 }).data;
-	return /* @__PURE__ */ j(ka, { children: [
-		/* @__PURE__ */ A(di, {
+function Xf() {
+	let e = P(), t = Ya(), [n, r] = w(null), i = L("creature_status", {}, { refetchInterval: 1e4 }).data;
+	return /* @__PURE__ */ j(Aa, { children: [
+		/* @__PURE__ */ A(fi, {
 			title: e("admin.creatures.title"),
 			sub: i ? e("admin.creatures.sub", {
 				templates: i.catalog,
@@ -15635,8 +15661,8 @@ function Kf() {
 				changes: e("admin.creatures.changeCount", { count: i.layers })
 			}) : e("admin.creatures.subNone")
 		}),
-		/* @__PURE__ */ A(Pu, {}),
-		/* @__PURE__ */ A(qa, {
+		/* @__PURE__ */ A(Ru, {}),
+		/* @__PURE__ */ A(Ja, {
 			ops: [
 				"creature_status",
 				"creature_catalog",
@@ -15652,11 +15678,11 @@ function Kf() {
 						gap: 22,
 						minWidth: 0
 					},
-					children: [/* @__PURE__ */ A(Jf, {
+					children: [/* @__PURE__ */ A(Qf, {
 						players: t,
 						onPick: r,
 						picked: n
-					}), /* @__PURE__ */ A(rp, {
+					}), /* @__PURE__ */ A(sp, {
 						players: t,
 						onSpawned: r
 					})]
@@ -15666,7 +15692,7 @@ function Kf() {
 						gap: 12,
 						minWidth: 0
 					},
-					children: [/* @__PURE__ */ A(Yf, {
+					children: [/* @__PURE__ */ A($f, {
 						entity: n,
 						setEntity: r,
 						players: t
@@ -15679,14 +15705,14 @@ function Kf() {
 		})
 	] });
 }
-function qf(e) {
-	let t = P(), [n, r] = C(""), i = n || (e[0] ? `p:${e[0].entity}` : "coords"), [a, o] = C(eo(null)), s = () => {
+function Zf(e) {
+	let t = P(), [n, r] = w(""), i = n || (e[0] ? `p:${e[0].entity}` : "coords"), [a, o] = w(to(null)), s = () => {
 		if (i.startsWith("p:")) return e.find((e) => e.entity === Number(i.slice(2)))?.pos ?? null;
-		let t = no(a);
+		let t = ro(a);
 		return t.error ? (Y({ message: t.error }), null) : t.pos;
 	};
 	return {
-		ui: /* @__PURE__ */ j(k, { children: [/* @__PURE__ */ A(hi, {
+		ui: /* @__PURE__ */ j(k, { children: [/* @__PURE__ */ A(gi, {
 			"aria-label": t("admin.items.where"),
 			value: i,
 			onChange: r,
@@ -15697,15 +15723,15 @@ function qf(e) {
 				value: "coords",
 				label: t("admin.items.atCoords")
 			}]
-		}), i === "coords" ? /* @__PURE__ */ A(ro, {
+		}), i === "coords" ? /* @__PURE__ */ A(io, {
 			value: a,
 			onChange: o
 		}) : null] }),
 		pos: s
 	};
 }
-function Jf({ players: e, onPick: t, picked: n }) {
-	let r = P(), i = Fd(), a = qf(e), [o, s] = C(60), [c, l] = C(null), u = L("creature_near", c ?? {}, {
+function Qf({ players: e, onPick: t, picked: n }) {
+	let r = P(), i = zd(), a = Zf(e), [o, s] = w(60), [c, l] = w(null), u = L("creature_near", c ?? {}, {
 		enabled: !!c,
 		refetchInterval: 5e3
 	}), d = () => {
@@ -15755,7 +15781,7 @@ function Jf({ players: e, onPick: t, picked: n }) {
 					className: "k-error-text",
 					children: u.error.message
 				}) : null,
-				c ? /* @__PURE__ */ A(Yi, {
+				c ? /* @__PURE__ */ A(Xi, {
 					"aria-label": r("admin.combat.nearby"),
 					rows: f,
 					rowKey: (e) => String(e.entity),
@@ -15781,10 +15807,10 @@ function Jf({ players: e, onPick: t, picked: n }) {
 							header: r("admin.spawn.creature"),
 							render: (e) => /* @__PURE__ */ j("span", {
 								className: "ka-item-cell",
-								children: [/* @__PURE__ */ A(eu, {
+								children: [/* @__PURE__ */ A(tu, {
 									kind: e.kind,
 									size: 30
-								}), /* @__PURE__ */ A(Xi, { name: /* @__PURE__ */ A(fu, {
+								}), /* @__PURE__ */ A(Zi, { name: /* @__PURE__ */ A(mu, {
 									label: i(e.templateName),
 									rawId: e.templateName
 								}) })]
@@ -15810,7 +15836,7 @@ function Jf({ players: e, onPick: t, picked: n }) {
 							key: "h",
 							header: r("admin.players.colHealth"),
 							width: "120px",
-							render: (e) => /* @__PURE__ */ A(Na, {
+							render: (e) => /* @__PURE__ */ A(Pa, {
 								health: e.health,
 								max: e.healthMax
 							})
@@ -15821,11 +15847,11 @@ function Jf({ players: e, onPick: t, picked: n }) {
 		})
 	});
 }
-function Yf({ entity: e, setEntity: t, players: n }) {
-	let r = P(), i = Fd(), a = L("creature_inspect", { entity: e ?? 0 }, {
+function $f({ entity: e, setEntity: t, players: n }) {
+	let r = P(), i = zd(), a = L("creature_inspect", { entity: e ?? 0 }, {
 		enabled: e != null && e >= 1,
 		refetchInterval: 4e3
-	}), o = F("creature_set"), s = F("creature_command"), [c, l] = C("level"), [u, d] = C(""), [f, p] = C("stay"), [m, h] = C(null), g = qf(n), _ = I("creature_set", {
+	}), o = F("creature_set"), s = F("creature_command"), [c, l] = w("level"), [u, d] = w(""), [f, p] = w("stay"), [m, h] = w(null), g = Zf(n), _ = I("creature_set", {
 		onSuccess: () => {
 			J(r("admin.creatures.fieldSet", { field: c })), a.refetch();
 		},
@@ -15849,7 +15875,7 @@ function Yf({ entity: e, setEntity: t, players: n }) {
 			children: [
 				/* @__PURE__ */ j("div", {
 					className: "ka-inline",
-					children: [/* @__PURE__ */ A(gi, {
+					children: [/* @__PURE__ */ A(_i, {
 						"aria-label": r("admin.combat.entityId"),
 						placeholder: r("admin.combat.entityIdPlaceholder"),
 						value: e,
@@ -15872,11 +15898,11 @@ function Yf({ entity: e, setEntity: t, players: n }) {
 					/* @__PURE__ */ j("div", {
 						className: "ka-inline",
 						children: [
-							/* @__PURE__ */ A(eu, {
+							/* @__PURE__ */ A(tu, {
 								kind: b.kind,
 								size: 38
 							}),
-							/* @__PURE__ */ A("span", { children: /* @__PURE__ */ A("b", { children: /* @__PURE__ */ A(fu, {
+							/* @__PURE__ */ A("span", { children: /* @__PURE__ */ A("b", { children: /* @__PURE__ */ A(mu, {
 								label: i(b.templateName),
 								rawId: b.templateName
 							}) }) }),
@@ -15892,13 +15918,13 @@ function Yf({ entity: e, setEntity: t, players: n }) {
 								tone: "ember",
 								children: r("admin.creatures.layers", { n: b.layers })
 							}) : null,
-							/* @__PURE__ */ A(Na, {
+							/* @__PURE__ */ A(Pa, {
 								health: b.health,
 								max: b.healthMax
 							})
 						]
 					}),
-					/* @__PURE__ */ A(mi, { rows: [
+					/* @__PURE__ */ A(hi, { rows: [
 						[r("admin.players.colState"), b.dead ? r("admin.combat.dead") : b.state],
 						[r("admin.players.level"), r("admin.creatures.levelUpTo", {
 							level: b.level,
@@ -15907,7 +15933,7 @@ function Yf({ entity: e, setEntity: t, players: n }) {
 						[r("admin.creatures.kvStats"), `${b.scale} · ${b.xp} · ${b.speed} · ${b.damage}`],
 						[r("admin.creatures.kvHome"), /* @__PURE__ */ A("span", {
 							className: "k-mono",
-							children: Ha(b.home)
+							children: Ua(b.home)
 						})],
 						[r("admin.creatures.kvTarget"), b.target ?? "-"],
 						[r("admin.creatures.kvFeaturesOff"), b.features.disabled],
@@ -15920,15 +15946,15 @@ function Yf({ entity: e, setEntity: t, players: n }) {
 						className: "ka-inline",
 						style: { alignItems: "flex-start" },
 						children: [
-							/* @__PURE__ */ A(hi, {
+							/* @__PURE__ */ A(gi, {
 								"aria-label": r("admin.creatures.field"),
 								value: c,
 								onChange: (e) => {
 									l(e), d("");
 								},
-								options: Wf
+								options: Jf
 							}),
-							c === "home" ? g.ui : /* @__PURE__ */ A(tp, {
+							c === "home" ? g.ui : /* @__PURE__ */ A(ap, {
 								field: c,
 								c: b,
 								value: u,
@@ -15968,15 +15994,15 @@ function Yf({ entity: e, setEntity: t, players: n }) {
 						className: "ka-inline",
 						style: { alignItems: "flex-start" },
 						children: [
-							/* @__PURE__ */ A(_s, {
+							/* @__PURE__ */ A(vs, {
 								"aria-label": r("admin.creatures.command"),
 								value: f,
 								onChange: p,
-								options: Gf,
+								options: Yf,
 								segmentedMax: 6
 							}),
 							f === "moveto" ? g.ui : null,
-							f === "attack" || f === "guard" || f === "stopguard" ? /* @__PURE__ */ A(np, {
+							f === "attack" || f === "guard" || f === "stopguard" ? /* @__PURE__ */ A(op, {
 								players: n,
 								value: m,
 								onChange: h
@@ -16020,9 +16046,9 @@ function Yf({ entity: e, setEntity: t, players: n }) {
 		})
 	});
 }
-var Xf = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, Zf = Math.fround(.01) + 2 ** -30, Qf = 100 - 2 ** -17, $f = (2 - 2 ** -23) * 2 ** 127, ep = (e) => e.split(",").map((e) => e.trim()).filter((e) => e && e !== "None");
-function tp({ field: e, c: t, value: n, onChange: r }) {
-	let i = P(), a = i("admin.gameData.value"), o = Nd(), s = x(() => [...new Set(o.rows.map((e) => e.faction).filter((e) => !!e))].sort(), [o.rows]), [c, l] = C(null), u = n.trim() === "" || !Number.isFinite(Number(n)) ? null : Number(n), d = (e) => r(e === null ? "" : String(e));
+var ep = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, tp = Math.fround(.01) + 2 ** -30, np = 100 - 2 ** -17, rp = (2 - 2 ** -23) * 2 ** 127, ip = (e) => e.split(",").map((e) => e.trim()).filter((e) => e && e !== "None");
+function ap({ field: e, c: t, value: n, onChange: r }) {
+	let i = P(), a = i("admin.gameData.value"), o = Ld(), s = x(() => [...new Set(o.rows.map((e) => e.faction).filter((e) => !!e))].sort(), [o.rows]), [c, l] = w(null), u = n.trim() === "" || !Number.isFinite(Number(n)) ? null : Number(n), d = (e) => r(e === null ? "" : String(e));
 	switch (v(() => {
 		n === "" && (e === "loot-off" ? r(String(t.loot.disabled)) : e === "loot-slots" && r(`${t.loot.min}-${t.loot.max}`));
 	}, [e]), e) {
@@ -16040,8 +16066,8 @@ function tp({ field: e, c: t, value: n, onChange: r }) {
 		case "speed":
 		case "damage": {
 			let [t, n] = {
-				scale: [Zf, Qf],
-				xp: [-$f, $f],
+				scale: [tp, np],
+				xp: [-rp, rp],
 				speed: [0, 20],
 				damage: [0, 1e3]
 			}[e];
@@ -16056,7 +16082,7 @@ function tp({ field: e, c: t, value: n, onChange: r }) {
 				onCommit: d
 			});
 		}
-		case "faction": return s.length ? /* @__PURE__ */ A(_s, {
+		case "faction": return s.length ? /* @__PURE__ */ A(vs, {
 			"aria-label": a,
 			value: n,
 			onChange: r,
@@ -16102,13 +16128,13 @@ function tp({ field: e, c: t, value: n, onChange: r }) {
 		case "feature-on":
 		case "feature-off": {
 			let e = [.../* @__PURE__ */ new Set([
-				...ep(t.features.template),
-				...ep(t.features.enabled),
-				...ep(t.features.disabled)
+				...ip(t.features.template),
+				...ip(t.features.enabled),
+				...ip(t.features.disabled)
 			])];
-			return e.length ? /* @__PURE__ */ A(vs, {
+			return e.length ? /* @__PURE__ */ A(ys, {
 				"aria-label": a,
-				value: ep(n),
+				value: ip(n),
 				onChange: (e) => r(e.join(", ")),
 				options: e
 			}) : /* @__PURE__ */ A(U, {
@@ -16119,7 +16145,7 @@ function tp({ field: e, c: t, value: n, onChange: r }) {
 				style: { width: 160 }
 			});
 		}
-		case "arsenal": return /* @__PURE__ */ A(Hf, {
+		case "arsenal": return /* @__PURE__ */ A(Kf, {
 			"aria-label": a,
 			only: "arsenals",
 			label: (e) => e,
@@ -16128,7 +16154,7 @@ function tp({ field: e, c: t, value: n, onChange: r }) {
 				name: c
 			} : null,
 			onChange: (e, t) => {
-				l(e?.name ?? null), r(t?.guid ?? (e && Xf.test(e.name) ? e.name : ""));
+				l(e?.name ?? null), r(t?.guid ?? (e && ep.test(e.name) ? e.name : ""));
 			}
 		});
 		default: return e.startsWith("resist:") ? /* @__PURE__ */ A(Q, {
@@ -16150,13 +16176,13 @@ function tp({ field: e, c: t, value: n, onChange: r }) {
 		});
 	}
 }
-function np({ players: e, value: t, onChange: n }) {
+function op({ players: e, value: t, onChange: n }) {
 	let r = P(), i = x(() => e.map((e) => ({
 		id: String(e.entity),
 		name: Z(e),
 		ref: `#${e.entity}`
 	})), [e]);
-	return /* @__PURE__ */ A(Ml, {
+	return /* @__PURE__ */ A(Nl, {
 		"aria-label": r("admin.creatures.targetEntity"),
 		placeholder: r("admin.creatures.targetPick"),
 		rawPlaceholder: r("admin.creatures.targetPlaceholder"),
@@ -16166,8 +16192,8 @@ function np({ players: e, value: t, onChange: n }) {
 		onChange: (e) => n(e && Number(e) >= 1 ? Number(e) : null)
 	});
 }
-function rp({ players: e, onSpawned: t }) {
-	let n = P(), [r, i] = C(""), [a, o] = C(""), [s, c] = C(1), l = F("creature_spawn"), u = qf(e), d = L("creature_catalog", {
+function sp({ players: e, onSpawned: t }) {
+	let n = P(), [r, i] = w(""), [a, o] = w(""), [s, c] = w(1), l = F("creature_spawn"), u = Zf(e), d = L("creature_catalog", {
 		...r.trim() ? { filter: r.trim() } : {},
 		...a ? { kind: a } : {}
 	}, { staleTime: 6e4 }), f = I("creature_spawn", {
@@ -16202,11 +16228,11 @@ function rp({ players: e, onSpawned: t }) {
 							onChange: (e) => i(e.target.value),
 							style: { width: 220 }
 						}),
-						/* @__PURE__ */ A(Ji, {
+						/* @__PURE__ */ A(Yi, {
 							"aria-label": n("admin.items.colKind"),
 							value: a,
 							onChange: o,
-							options: Uf()
+							options: qf()
 						}),
 						l ? /* @__PURE__ */ j(k, { children: [
 							/* @__PURE__ */ A("span", {
@@ -16229,7 +16255,7 @@ function rp({ players: e, onSpawned: t }) {
 					className: "k-error-text",
 					children: d.error.message
 				}) : null,
-				/* @__PURE__ */ A(Yi, {
+				/* @__PURE__ */ A(Xi, {
 					"aria-label": n("admin.creatures.catalogTable"),
 					rows: m,
 					rowKey: (e) => e.guid,
@@ -16240,17 +16266,17 @@ function rp({ players: e, onSpawned: t }) {
 							header: n("admin.spawn.colTemplate"),
 							render: (e) => /* @__PURE__ */ j("span", {
 								className: "ka-item-cell",
-								children: [/* @__PURE__ */ A(eu, {
+								children: [/* @__PURE__ */ A(tu, {
 									kind: e.kind,
 									boss: e.boss,
 									modded: e.runtime,
 									size: 30
-								}), /* @__PURE__ */ A(Xi, { name: /* @__PURE__ */ A(fu, {
-									label: lu(e),
+								}), /* @__PURE__ */ A(Zi, { name: /* @__PURE__ */ A(mu, {
+									label: du(e),
 									rawId: e.name
 								}) })]
 							}),
-							sort: (e, t) => lu(e).name.localeCompare(lu(t).name)
+							sort: (e, t) => du(e).name.localeCompare(du(t).name)
 						},
 						{
 							key: "k",
@@ -16296,9 +16322,9 @@ function rp({ players: e, onSpawned: t }) {
 		})
 	});
 }
-var ip = Ka(Kf);
+var cp = qa(Xf);
 // src/admin/pick/fields.tsx
-function ap(e) {
+function lp(e) {
 	let t = /^(?:keen::)?(u|s)?int(8|16|32)$/i.exec(e.trim());
 	if (!t) return null;
 	let n = Number(t[2]);
@@ -16310,7 +16336,7 @@ function ap(e) {
 		max: 2 ** (n - 1) - 1
 	};
 }
-function op(e) {
+function up(e) {
 	return e.writable ? e.enumKind === "enum" ? {
 		kind: "enum",
 		options: e.options ?? []
@@ -16319,7 +16345,7 @@ function op(e) {
 		options: e.options ?? []
 	} : e.valueType === "bool" ? { kind: "bool" } : e.valueType === "int" ? {
 		kind: "int",
-		...ap(e.type) ?? {},
+		...lp(e.type) ?? {},
 		step: 1
 	} : e.valueType === "float" ? { kind: "float" } : e.valueType === "time" ? {
 		kind: "time",
@@ -16328,7 +16354,7 @@ function op(e) {
 		unit: "s"
 	} : { kind: "text" } : { kind: "readonly" };
 }
-function sp(e, t) {
+function dp(e, t) {
 	let n = String(t ?? "");
 	switch (e.kind) {
 		case "bool": return n === "true";
@@ -16339,10 +16365,10 @@ function sp(e, t) {
 		default: return n;
 	}
 }
-function cp(e, t) {
+function fp(e, t) {
 	return e.kind === "flags" ? (Array.isArray(t) ? t : []).join(",") : e.kind === "bool" ? t === !0 : e.kind === "int" || e.kind === "float" || e.kind === "time" ? Number(t) : String(t ?? "");
 }
-function lp(e, t) {
+function pp(e, t) {
 	let n = e.replace(/^keen::/, "").toLowerCase();
 	if (typeof t == "boolean" || n === "bool") return { kind: "bool" };
 	if (typeof t == "number") {
@@ -16351,7 +16377,7 @@ function lp(e, t) {
 			step: .25,
 			unit: "s"
 		};
-		let r = ap(e);
+		let r = lp(e);
 		return r ? {
 			kind: "int",
 			...r,
@@ -16374,39 +16400,39 @@ function lp(e, t) {
 	}
 	return { kind: "json" };
 }
-function up(e) {
+function mp(e) {
 	let t = Math.abs(e ?? 0);
 	return t < 1 ? .05 : t < 10 ? .1 : t < 100 ? 1 : 5;
 }
-var dp = (e) => typeof e != "object" || !e;
-function fp(e, t = "") {
-	if (dp(e)) return [{
+var hp = (e) => typeof e != "object" || !e;
+function gp(e, t = "") {
+	if (hp(e)) return [{
 		path: t,
 		value: e
 	}];
-	if (Array.isArray(e)) return e.every(dp) ? [{
+	if (Array.isArray(e)) return e.every(hp) ? [{
 		path: t,
 		value: e
-	}] : e.flatMap((e, n) => fp(e, `${t}[${n}]`));
+	}] : e.flatMap((e, n) => gp(e, `${t}[${n}]`));
 	let n = Object.keys(e);
-	return n.length ? n.flatMap((n) => fp(e[n], t ? `${t}.${n}` : n)) : [{
+	return n.length ? n.flatMap((n) => gp(e[n], t ? `${t}.${n}` : n)) : [{
 		path: t,
 		value: e
 	}];
 }
-function pp(e) {
+function _p(e) {
 	let t = typeof e == "object" && e && !Array.isArray(e) && "path" in e && "type" in e && "value" in e ? e.value : e;
-	return t === void 0 ? [] : fp(t).filter((e) => e.path).map((e) => ({
+	return t === void 0 ? [] : gp(t).filter((e) => e.path).map((e) => ({
 		...e,
 		writable: !/(^|[.\]])\$[^.[\]]*$/.test(e.path)
 	}));
 }
-var mp = (e, t) => JSON.stringify(e) === JSON.stringify(t);
-function hp(e) {
-	return typeof e == "string" ? e : Array.isArray(e) && e.every(dp) ? e.map(String).join(", ") : JSON.stringify(e) ?? "";
+var vp = (e, t) => JSON.stringify(e) === JSON.stringify(t);
+function yp(e) {
+	return typeof e == "string" ? e : Array.isArray(e) && e.every(hp) ? e.map(String).join(", ") : JSON.stringify(e) ?? "";
 }
-function gp({ value: e, onCommit: t, mono: n, disabled: r, placeholder: i, width: a, "aria-label": o }) {
-	let [s, c] = C(e);
+function bp({ value: e, onCommit: t, mono: n, disabled: r, placeholder: i, width: a, "aria-label": o }) {
+	let [s, c] = w(e);
 	v(() => c(e), [e]);
 	let l = () => {
 		s !== e && t(s);
@@ -16426,8 +16452,8 @@ function gp({ value: e, onCommit: t, mono: n, disabled: r, placeholder: i, width
 		}
 	});
 }
-function _p({ value: e, of: t, onChange: n, disabled: r, "aria-label": i }) {
-	let a = P(), [o, s] = C(""), c = (t, r) => n(e.map((e, n) => n === t ? r : e)), l = () => {
+function xp({ value: e, of: t, onChange: n, disabled: r, "aria-label": i }) {
+	let a = P(), [o, s] = w(""), c = (t, r) => n(e.map((e, n) => n === t ? r : e)), l = () => {
 		let r = o.trim();
 		if (r) {
 			if (t === "number" && !Number.isFinite(Number(r))) return Y({ message: a("admin.content.needNumber") });
@@ -16440,22 +16466,22 @@ function _p({ value: e, of: t, onChange: n, disabled: r, "aria-label": i }) {
 		"aria-label": i,
 		children: [e.map((o, s) => /* @__PURE__ */ j("span", {
 			className: "ka-listrow",
-			children: [t === "number" ? /* @__PURE__ */ A(gi, {
+			children: [t === "number" ? /* @__PURE__ */ A(_i, {
 				"aria-label": `${i ?? ""} ${s + 1}`.trim(),
 				value: Number(o),
 				disabled: r,
 				onCommit: (e) => c(s, e),
 				style: { width: 110 }
-			}) : /* @__PURE__ */ A(gp, {
+			}) : /* @__PURE__ */ A(bp, {
 				"aria-label": `${i ?? ""} ${s + 1}`.trim(),
 				value: String(o),
 				disabled: r,
 				mono: !0,
 				onCommit: (t) => t.trim() ? c(s, t.trim()) : n(e.filter((e, t) => t !== s))
-			}), /* @__PURE__ */ A(ci, {
+			}), /* @__PURE__ */ A(li, {
 				size: "s",
 				label: a("admin.pick.removeRow", { value: String(o) }),
-				icon: /* @__PURE__ */ A(We, { "aria-hidden": !0 }),
+				icon: /* @__PURE__ */ A(Ge, { "aria-hidden": !0 }),
 				disabled: r,
 				onClick: () => n(e.filter((e, t) => t !== s))
 			})]
@@ -16482,7 +16508,7 @@ function _p({ value: e, of: t, onChange: n, disabled: r, "aria-label": i }) {
 		})]
 	});
 }
-function vp({ spec: e, value: t, onChange: n, disabled: r, "aria-label": i }) {
+function Sp({ spec: e, value: t, onChange: n, disabled: r, "aria-label": i }) {
 	let a = P(), o = i ?? "";
 	switch (e.kind) {
 		case "bool": return /* @__PURE__ */ A(W, {
@@ -16492,14 +16518,14 @@ function vp({ spec: e, value: t, onChange: n, disabled: r, "aria-label": i }) {
 			onChange: n,
 			label: a(t === !0 ? "admin.pick.on" : "admin.pick.off")
 		});
-		case "enum": return /* @__PURE__ */ A(_s, {
+		case "enum": return /* @__PURE__ */ A(vs, {
 			"aria-label": o,
 			value: typeof t == "string" ? t : "",
 			onChange: n,
 			options: e.options,
 			disabled: r
 		});
-		case "flags": return /* @__PURE__ */ A(vs, {
+		case "flags": return /* @__PURE__ */ A(ys, {
 			"aria-label": o,
 			value: Array.isArray(t) ? t : [],
 			onChange: n,
@@ -16510,7 +16536,7 @@ function vp({ spec: e, value: t, onChange: n, disabled: r, "aria-label": i }) {
 		case "float":
 		case "time": {
 			let i = typeof t == "number" && Number.isFinite(t) ? t : null;
-			return e.kind === "int" && e.min !== void 0 && e.max !== void 0 && e.max - e.min <= 255 && i !== null ? /* @__PURE__ */ A(_i, {
+			return e.kind === "int" && e.min !== void 0 && e.max !== void 0 && e.max - e.min <= 255 && i !== null ? /* @__PURE__ */ A(vi, {
 				"aria-label": o,
 				value: i,
 				min: e.min,
@@ -16525,7 +16551,7 @@ function vp({ spec: e, value: t, onChange: n, disabled: r, "aria-label": i }) {
 				integer: e.kind === "int",
 				min: e.min,
 				max: e.max,
-				step: e.step ?? (e.kind === "int" ? 1 : up(i)),
+				step: e.step ?? (e.kind === "int" ? 1 : mp(i)),
 				unit: e.unit,
 				disabled: r,
 				onCommit: (e) => {
@@ -16533,14 +16559,14 @@ function vp({ spec: e, value: t, onChange: n, disabled: r, "aria-label": i }) {
 				}
 			});
 		}
-		case "list": return /* @__PURE__ */ A(_p, {
+		case "list": return /* @__PURE__ */ A(xp, {
 			"aria-label": o,
 			value: Array.isArray(t) ? t : [],
 			of: e.of,
 			onChange: n,
 			disabled: r
 		});
-		case "json": return /* @__PURE__ */ A(gp, {
+		case "json": return /* @__PURE__ */ A(bp, {
 			"aria-label": o,
 			mono: !0,
 			value: JSON.stringify(t) ?? "",
@@ -16556,9 +16582,9 @@ function vp({ spec: e, value: t, onChange: n, disabled: r, "aria-label": i }) {
 		});
 		case "readonly": return /* @__PURE__ */ A("span", {
 			className: "k-mono k-muted",
-			children: hp(t)
+			children: yp(t)
 		});
-		default: return /* @__PURE__ */ A(gp, {
+		default: return /* @__PURE__ */ A(bp, {
 			"aria-label": o,
 			value: String(t ?? ""),
 			disabled: r,
@@ -16567,16 +16593,16 @@ function vp({ spec: e, value: t, onChange: n, disabled: r, "aria-label": i }) {
 		});
 	}
 }
-function yp({ value: e, send: t, ...n }) {
-	let [r, i] = C(null), a = S(e);
+function Cp({ value: e, send: t, ...n }) {
+	let [r, i] = w(null), a = C(e);
 	a.current = r ? r.v : e;
-	let o = S(t);
+	let o = C(t);
 	o.current = t;
-	let s = x(() => new gs({
+	let s = x(() => new _s({
 		ms: 450,
 		send: (e) => o.current(e),
 		current: () => a.current,
-		same: mp,
+		same: vp,
 		idle: () => i((e) => e && {
 			...e,
 			done: !0
@@ -16593,7 +16619,7 @@ function yp({ value: e, send: t, ...n }) {
 		onBlur: (e) => {
 			e.currentTarget.contains(e.relatedTarget) || s.flush();
 		},
-		children: /* @__PURE__ */ A(vp, {
+		children: /* @__PURE__ */ A(Sp, {
 			...n,
 			value: r ? r.v : e,
 			onChange: (e) => {
@@ -16602,8 +16628,8 @@ function yp({ value: e, send: t, ...n }) {
 		})
 	});
 }
-function bp({ value: e, open: t, label: n }) {
-	let r = P(), [i, a] = C(!1);
+function wp({ value: e, open: t, label: n }) {
+	let r = P(), [i, a] = w(!1);
 	return /* @__PURE__ */ j("div", {
 		className: "ka-advanced",
 		children: [/* @__PURE__ */ A("button", {
@@ -16612,41 +16638,41 @@ function bp({ value: e, open: t, label: n }) {
 			"aria-expanded": i,
 			onClick: () => a(!i),
 			children: n ?? r("admin.pick.advancedJson")
-		}), i ? /* @__PURE__ */ A(Zi, {
+		}), i ? /* @__PURE__ */ A(Qi, {
 			value: e,
 			open: t
 		}) : null]
 	});
 }
 // src/admin/pages/AdminGameDataPage.tsx
-var xp = (e) => e.original != null && !mp(e.value, e.original), Sp = Mf;
-function Cp() {
-	let e = Nd();
+var Tp = (e) => e.original != null && !vp(e.value, e.original), Ep = If;
+function Dp() {
+	let e = Ld();
 	return x(() => {
 		let t = new Map(e.rows.filter((e) => e.display).map((e) => [e.name.toLowerCase(), e.display]));
-		return (e) => Af(e, e.section === "templates" ? t.get(e.name.toLowerCase()) : void 0);
+		return (e) => Pf(e, e.section === "templates" ? t.get(e.name.toLowerCase()) : void 0);
 	}, [e.rows]);
 }
-function wp(e) {
+function Op(e) {
 	try {
 		return JSON.parse(e);
 	} catch {
 		return e;
 	}
 }
-function Tp() {
-	let e = P(), t = L("gamedata_status", {}, { refetchInterval: 15e3 }), [n, r] = C(""), [i, a] = C(null), o = L("gamedata_search", {
+function kp() {
+	let e = P(), t = L("gamedata_status", {}, { refetchInterval: 15e3 }), [n, r] = w(""), [i, a] = w(null), o = L("gamedata_search", {
 		section: n,
 		q: "",
 		limit: 200
 	}, {
 		enabled: !!n,
 		staleTime: 3e4
-	}), s = t.data?.sections, c = g((e) => e, []), l = Cp(), u = _u(), d = (e) => du(l(e), { game: u });
-	return /* @__PURE__ */ j(ka, { children: [
-		/* @__PURE__ */ A(di, {
+	}), s = t.data?.sections, c = g((e) => e, []), l = Dp(), u = xu(), d = (e) => pu(l(e), { game: u });
+	return /* @__PURE__ */ j(Aa, { children: [
+		/* @__PURE__ */ A(fi, {
 			title: e("admin.gameData.title"),
-			sub: s ? Sp.filter((e) => s[e]).map((t) => s[t].changed ? e("admin.gameData.sectionChanged", {
+			sub: s ? Ep.filter((e) => s[e]).map((t) => s[t].changed ? e("admin.gameData.sectionChanged", {
 				section: t,
 				count: s[t].count,
 				changed: s[t].changed
@@ -16655,8 +16681,8 @@ function Tp() {
 				count: s[t].count
 			})).join(" · ") : e("admin.gameData.sub")
 		}),
-		/* @__PURE__ */ A(Pu, {}),
-		/* @__PURE__ */ A(qa, {
+		/* @__PURE__ */ A(Ru, {}),
+		/* @__PURE__ */ A(Ja, {
 			ops: [
 				"gamedata_status",
 				"gamedata_search",
@@ -16672,7 +16698,7 @@ function Tp() {
 					children: /* @__PURE__ */ j("div", {
 						className: "k-stack",
 						children: [
-							/* @__PURE__ */ A(_s, {
+							/* @__PURE__ */ A(vs, {
 								"aria-label": e("admin.gameData.sectionLabel"),
 								value: n,
 								onChange: r,
@@ -16680,12 +16706,12 @@ function Tp() {
 								options: [{
 									value: "",
 									label: e("admin.pick.entry.all")
-								}, ...Sp.map((e) => ({
+								}, ...Ep.map((e) => ({
 									value: e,
 									label: e
 								}))]
 							}),
-							/* @__PURE__ */ A(Hf, {
+							/* @__PURE__ */ A(Kf, {
 								"aria-label": e("admin.gameData.search"),
 								only: n || null,
 								label: c,
@@ -16706,7 +16732,7 @@ function Tp() {
 								className: "k-error-text",
 								children: o.error.message
 							}) : null,
-							n ? /* @__PURE__ */ A(Yi, {
+							n ? /* @__PURE__ */ A(Xi, {
 								"aria-label": e("admin.gameData.entries"),
 								rows: o.data ?? [],
 								rowKey: (e) => e.id,
@@ -16722,14 +16748,14 @@ function Tp() {
 									header: e("admin.gameData.entry"),
 									render: (t) => /* @__PURE__ */ j("span", {
 										className: "ka-item-cell",
-										children: [/* @__PURE__ */ A(Rf, {
+										children: [/* @__PURE__ */ A(Hf, {
 											hit: {
 												kind: t.section,
 												name: t.name
 											},
 											size: 30
-										}), /* @__PURE__ */ A(Xi, { name: /* @__PURE__ */ j(k, { children: [
-											/* @__PURE__ */ A(fu, {
+										}), /* @__PURE__ */ A(Zi, { name: /* @__PURE__ */ j(k, { children: [
+											/* @__PURE__ */ A(mu, {
 												label: d(t),
 												rawId: t.name
 											}),
@@ -16761,7 +16787,7 @@ function Tp() {
 							})
 						]
 					})
-				}), i ? /* @__PURE__ */ A(Ep, { hit: i }, i.section + i.name) : /* @__PURE__ */ A(V, {
+				}), i ? /* @__PURE__ */ A(Ap, { hit: i }, i.section + i.name) : /* @__PURE__ */ A(V, {
 					title: e("admin.gameData.entry"),
 					children: /* @__PURE__ */ A(K, {
 						title: e("admin.gameData.noEntry"),
@@ -16776,19 +16802,19 @@ function Tp() {
 		})
 	] });
 }
-function Ep({ hit: e }) {
-	let t = P(), n = Cp(), r = _u(), i = e.section === "templates", a = F("template_fields"), o = i && a, [s, c] = C(!1), l = L("template_fields", { entry: e.name }, { enabled: o }), u = L("gamedata_get", {
+function Ap({ hit: e }) {
+	let t = P(), n = Dp(), r = xu(), i = e.section === "templates", a = F("template_fields"), o = i && a, [s, c] = w(!1), l = L("template_fields", { entry: e.name }, { enabled: o }), u = L("gamedata_get", {
 		section: e.section,
 		entry: e.name,
 		path: ""
-	}, { enabled: !o || s }), [d, f] = C(""), [p, m] = C(/* @__PURE__ */ new Set()), h = () => {
+	}, { enabled: !o || s }), [d, f] = w(""), [p, m] = w(/* @__PURE__ */ new Set()), h = () => {
 		o && l.refetch(), (!o || s) && u.refetch();
 	}, g = I("gamedata_set"), _ = I("gamedata_reset", {
 		onSuccess: (e) => {
 			J(e.reset ? t("common.reset") : t("admin.gameData.nothingToReset")), h();
 		},
 		onError: (e) => Y(e)
-	}), v = x(() => o ? l.data ?? [] : pp(u.data).map((e) => ({
+	}), v = x(() => o ? l.data ?? [] : _p(u.data).map((e) => ({
 		path: e.path,
 		type: "",
 		value: e.value,
@@ -16798,16 +16824,16 @@ function Ep({ hit: e }) {
 		o,
 		l.data,
 		u.data
-	]), y = d.toLowerCase(), b = v.filter((e) => !y || e.path.toLowerCase().includes(y)), S = F("gamedata_set"), w = F("gamedata_reset"), T = (n, r) => {
+	]), y = d.toLowerCase(), b = v.filter((e) => !y || e.path.toLowerCase().includes(y)), S = F("gamedata_set"), C = F("gamedata_reset"), T = (n, r) => {
 		m((e) => new Set(e).add(n.path));
-		let i = o && !xp(n), a = n.value;
+		let i = o && !Tp(n), a = n.value;
 		return g.mutateAsync({
 			section: e.section,
 			entry: e.name,
 			path: n.path,
 			value: r
 		}).then((r) => {
-			Wi.ok(t("admin.gameData.setDone", { n: r.applied }), n.path, { actions: i && !w ? [] : [{
+			Gi.ok(t("admin.gameData.setDone", { n: r.applied }), n.path, { actions: i && !C ? [] : [{
 				label: t("common.undo"),
 				onClick: () => i ? ee(n.path) : g.mutate({
 					section: e.section,
@@ -16843,12 +16869,12 @@ function Ep({ hit: e }) {
 			entry: e.name,
 			path: t
 		});
-	}, D = (e) => o ? xp(e) : p.has(e.path), O = (o ? l.error : u.error)?.message;
+	}, D = (e) => o ? Tp(e) : p.has(e.path), O = (o ? l.error : u.error)?.message;
 	return /* @__PURE__ */ A(V, {
 		className: "ka-entry",
 		title: /* @__PURE__ */ j("span", {
 			className: "ka-entry-head",
-			children: [/* @__PURE__ */ A(Rf, {
+			children: [/* @__PURE__ */ A(Hf, {
 				hit: {
 					kind: e.section,
 					name: e.name
@@ -16858,8 +16884,8 @@ function Ep({ hit: e }) {
 				className: "ka-entry-titles",
 				children: [/* @__PURE__ */ A("span", {
 					className: "ka-entry-name",
-					children: /* @__PURE__ */ A(fu, {
-						label: du(n(e), { game: r }),
+					children: /* @__PURE__ */ A(mu, {
+						label: pu(n(e), { game: r }),
 						rawId: [
 							e.name,
 							e.id,
@@ -16875,7 +16901,7 @@ function Ep({ hit: e }) {
 				})]
 			})]
 		}),
-		actions: w && (e.modified || p.size) ? /* @__PURE__ */ A(B, {
+		actions: C && (e.modified || p.size) ? /* @__PURE__ */ A(B, {
 			size: "s",
 			variant: "ghost",
 			loading: _.isPending,
@@ -16915,23 +16941,23 @@ function Ep({ hit: e }) {
 							}),
 							/* @__PURE__ */ A("td", {
 								className: "val",
-								children: e.writable && S ? /* @__PURE__ */ A(yp, {
-									spec: lp(e.type, e.value),
+								children: e.writable && S ? /* @__PURE__ */ A(Cp, {
+									spec: pp(e.type, e.value),
 									value: e.value,
 									"aria-label": e.path,
 									send: (t) => T(e, t)
-								}) : hp(e.value)
+								}) : yp(e.value)
 							}),
 							/* @__PURE__ */ A("td", {
 								className: "val k-muted",
-								children: o && D(e) ? hp(e.original) : ""
+								children: o && D(e) ? yp(e.original) : ""
 							}),
 							/* @__PURE__ */ A("td", {
 								style: {
 									whiteSpace: "nowrap",
 									textAlign: "right"
 								},
-								children: D(e) && e.writable && w ? /* @__PURE__ */ A(B, {
+								children: D(e) && e.writable && C ? /* @__PURE__ */ A(B, {
 									size: "s",
 									variant: "ghost",
 									loading: _.isPending && _.variables?.path === e.path,
@@ -16946,7 +16972,7 @@ function Ep({ hit: e }) {
 					className: "k-hint",
 					children: t("admin.content.first200", { n: b.length })
 				}) : null,
-				S ? /* @__PURE__ */ A(Dp, {
+				S ? /* @__PURE__ */ A(jp, {
 					hit: e,
 					onDone: h
 				}) : null,
@@ -16961,14 +16987,14 @@ function Ep({ hit: e }) {
 					}), s ? u.data === void 0 ? u.error ? /* @__PURE__ */ A("div", {
 						className: "k-error-text",
 						children: u.error.message
-					}) : null : /* @__PURE__ */ A(Zi, { value: u.data }) : null]
+					}) : null : /* @__PURE__ */ A(Qi, { value: u.data }) : null]
 				})
 			]
 		})
 	});
 }
-function Dp({ hit: e, onDone: t }) {
-	let n = P(), r = F("gamedata_reset"), [i, a] = C(!1), [o, s] = C(""), [c, l] = C(""), u = L("gamedata_get", {
+function jp({ hit: e, onDone: t }) {
+	let n = P(), r = F("gamedata_reset"), [i, a] = w(!1), [o, s] = w(""), [c, l] = w(""), u = L("gamedata_get", {
 		section: e.section,
 		entry: e.name,
 		path: o
@@ -17021,7 +17047,7 @@ function Dp({ hit: e, onDone: t }) {
 						section: e.section,
 						entry: e.name,
 						path: o.trim(),
-						value: wp(c.trim())
+						value: Op(c.trim())
 					}),
 					children: n("admin.gameData.set")
 				}),
@@ -17055,19 +17081,19 @@ function Dp({ hit: e, onDone: t }) {
 		}) : null] }) : null]
 	});
 }
-var Op = Ka(Tp), kp = {
+var Mp = qa(kp), Np = {
 	everyone: "ok",
 	admin: "warn",
 	console: "err"
 };
-function Ap(e, t) {
+function Pp(e, t) {
 	let n = e.map((e) => ({
 		id: e.node,
 		name: e.node,
 		sub: e.description || e.owner || void 0,
 		tags: e.level ? [{
 			label: String(e.level).toLowerCase(),
-			tone: kp[String(e.level).toLowerCase()] ?? "idle"
+			tone: Np[String(e.level).toLowerCase()] ?? "idle"
 		}] : [],
 		keywords: `${e.description ?? ""} ${e.owner ?? ""}`,
 		data: e
@@ -17083,35 +17109,35 @@ function Ap(e, t) {
 		sub: t.everyNode
 	}), n;
 }
-var jp = () => /* @__PURE__ */ A(Wl, {
+var Fp = () => /* @__PURE__ */ A(Gl, {
 	kind: "node",
 	size: 32
 });
-function Mp({ nodes: e, value: t, onChange: n, placeholder: r, id: i, "aria-label": a }) {
-	let o = P(), s = x(() => Ap(e, {
+function Ip({ nodes: e, value: t, onChange: n, placeholder: r, id: i, "aria-label": a }) {
+	let o = P(), s = x(() => Pp(e, {
 		everyNodeOf: (e) => o("admin.permissions.everyNodeOf", { mod: e }),
 		everyNode: o("admin.permissions.everyNode")
 	}), [e, o]);
-	return /* @__PURE__ */ A(Ml, {
+	return /* @__PURE__ */ A(Nl, {
 		id: i,
 		"aria-label": a,
 		value: t,
 		onChange: (e) => n(e),
 		options: s,
 		normalizeRaw: (e) => e.trim().toLowerCase() || null,
-		renderIcon: jp,
+		renderIcon: Fp,
 		placeholder: r ?? o("admin.pick.node.placeholder"),
 		rawPlaceholder: o("admin.pick.node.raw")
 	});
 }
 // src/admin/pages/AdminPermissionsPage.tsx
-var Np = {
+var Lp = {
 	everyone: "ok",
 	admin: "warn",
 	console: "err"
 };
-function Pp() {
-	let e = P(), t = fo(), n = l(), r = L("permissions_get", {}, { refetchInterval: 8e3 }), [i, a] = C("groups"), [o, s] = C(null), [c, u] = C({
+function Rp() {
+	let e = P(), t = po(), n = l(), r = L("permissions_get", {}, { refetchInterval: 8e3 }), [i, a] = w("groups"), [o, s] = w(null), [c, u] = w({
 		sid: "",
 		node: ""
 	}), d = (e) => n.setQueriesData({ queryKey: [
@@ -17119,13 +17145,13 @@ function Pp() {
 		t,
 		"permissions_get"
 	] }, e), f = r.data;
-	return /* @__PURE__ */ j(ka, { children: [
-		/* @__PURE__ */ A(di, {
+	return /* @__PURE__ */ j(Aa, { children: [
+		/* @__PURE__ */ A(fi, {
 			title: e("admin.permissions.title"),
 			sub: e("admin.permissions.sub")
 		}),
-		/* @__PURE__ */ A(Pu, {}),
-		/* @__PURE__ */ j(qa, {
+		/* @__PURE__ */ A(Ru, {}),
+		/* @__PURE__ */ j(Ja, {
 			ops: [
 				"permissions_get",
 				"permissions_group",
@@ -17133,7 +17159,7 @@ function Pp() {
 			],
 			what: e("admin.permissions.title"),
 			children: [
-				/* @__PURE__ */ A(qi, {
+				/* @__PURE__ */ A(Ji, {
 					value: i,
 					onChange: a,
 					items: [
@@ -17157,7 +17183,7 @@ function Pp() {
 						}
 					]
 				}),
-				r.error ? /* @__PURE__ */ A(Pi, {
+				r.error ? /* @__PURE__ */ A(Fi, {
 					tone: "warn",
 					title: e("admin.permissions.readFailed"),
 					children: r.error.message
@@ -17166,11 +17192,11 @@ function Pp() {
 					className: "k-muted",
 					children: e("admin.map.loading")
 				}),
-				f && i === "groups" ? /* @__PURE__ */ A(Rp, {
+				f && i === "groups" ? /* @__PURE__ */ A(Hp, {
 					d: f,
 					put: d
 				}) : null,
-				f && i === "players" ? /* @__PURE__ */ A(zp, {
+				f && i === "players" ? /* @__PURE__ */ A(Up, {
 					d: f,
 					put: d,
 					person: o,
@@ -17182,11 +17208,11 @@ function Pp() {
 						}), a("check");
 					}
 				}) : null,
-				f && i === "check" ? /* @__PURE__ */ A(Hp, {
+				f && i === "check" ? /* @__PURE__ */ A(Kp, {
 					d: f,
 					initial: c
 				}) : null,
-				f && i === "nodes" ? /* @__PURE__ */ A(Up, {
+				f && i === "nodes" ? /* @__PURE__ */ A(qp, {
 					d: f,
 					check: (e) => {
 						u({
@@ -17199,13 +17225,13 @@ function Pp() {
 		})
 	] });
 }
-function Fp(e, t) {
+function zp(e, t) {
 	return I(e, {
 		onSuccess: (e) => t(e),
 		onError: (e) => Y(e)
 	});
 }
-function Ip({ rules: e, onRemove: t }) {
+function Bp({ rules: e, onRemove: t }) {
 	let n = P();
 	return e.length ? /* @__PURE__ */ A("span", {
 		className: "ka-chips",
@@ -17235,8 +17261,8 @@ function Ip({ rules: e, onRemove: t }) {
 		children: n("admin.permissions.noRules")
 	});
 }
-function Lp({ nodes: e, onAdd: t }) {
-	let n = P(), [r, i] = C(""), [a, o] = C("1");
+function Vp({ nodes: e, onAdd: t }) {
+	let n = P(), [r, i] = w(""), [a, o] = w("1");
 	return /* @__PURE__ */ j("span", {
 		className: "ka-inline",
 		style: {
@@ -17244,14 +17270,14 @@ function Lp({ nodes: e, onAdd: t }) {
 			alignItems: "flex-start"
 		},
 		children: [
-			/* @__PURE__ */ A(Mp, {
+			/* @__PURE__ */ A(Ip, {
 				"aria-label": n("admin.permissions.node"),
 				nodes: e,
 				value: r,
 				onChange: i,
 				placeholder: n("admin.permissions.nodePlaceholder")
 			}),
-			/* @__PURE__ */ A(_s, {
+			/* @__PURE__ */ A(vs, {
 				"aria-label": n("admin.permissions.allowOrDeny"),
 				value: a,
 				onChange: o,
@@ -17266,7 +17292,7 @@ function Lp({ nodes: e, onAdd: t }) {
 			/* @__PURE__ */ A(B, {
 				size: "s",
 				onClick: () => {
-					let e = r.trim().toLowerCase(), n = uo(e);
+					let e = r.trim().toLowerCase(), n = fo(e);
 					if (n) return Y({ message: n });
 					t(e, a === "1"), i("");
 				},
@@ -17275,10 +17301,10 @@ function Lp({ nodes: e, onAdd: t }) {
 		]
 	});
 }
-function Rp({ d: e, put: t }) {
-	let n = P(), r = Fp("permissions_group", t), i = Fp("permissions_group_remove", t), a = Fp("permissions_map_user_group", t), o = Fp("permissions_reload", t), [s, c] = C(""), l = Object.keys(e.groups), u = (e, t) => r.mutate(e, { onSuccess: () => J(t) }), d = () => {
+function Hp({ d: e, put: t }) {
+	let n = P(), r = zp("permissions_group", t), i = zp("permissions_group_remove", t), a = zp("permissions_map_user_group", t), o = zp("permissions_reload", t), [s, c] = w(""), l = Object.keys(e.groups), u = (e, t) => r.mutate(e, { onSuccess: () => J(t) }), d = () => {
 		let e = s.trim();
-		if (!oo.test(e)) return Y({ message: n("admin.permissions.groupRule") });
+		if (!so.test(e)) return Y({ message: n("admin.permissions.groupRule") });
 		u({ group: e }, n("admin.permissions.created", { group: e })), c("");
 	}, f = {};
 	for (let t of e.serverUserGroups ?? []) (f[t.rights] ??= []).push(t.name);
@@ -17382,7 +17408,7 @@ function Rp({ d: e, put: t }) {
 											children: n("admin.permissions.nothing")
 										})
 									}),
-									o.length ? /* @__PURE__ */ A(hi, {
+									o.length ? /* @__PURE__ */ A(gi, {
 										"aria-label": n("admin.permissions.inherit"),
 										value: "",
 										onChange: (e) => e && u({
@@ -17405,7 +17431,7 @@ function Rp({ d: e, put: t }) {
 								children: [/* @__PURE__ */ A("span", {
 									className: "ka-label",
 									children: n("admin.permissions.rules")
-								}), /* @__PURE__ */ A(Ip, {
+								}), /* @__PURE__ */ A(Bp, {
 									rules: r.nodes ?? [],
 									onRemove: (e) => u({
 										group: t,
@@ -17419,7 +17445,7 @@ function Rp({ d: e, put: t }) {
 							}),
 							/* @__PURE__ */ j("div", {
 								className: "ka-inline",
-								children: [/* @__PURE__ */ A("span", { className: "ka-label" }), /* @__PURE__ */ A(Lp, {
+								children: [/* @__PURE__ */ A("span", { className: "ka-label" }), /* @__PURE__ */ A(Vp, {
 									nodes: e.nodes ?? [],
 									onAdd: (e, r) => u({
 										group: t,
@@ -17443,7 +17469,7 @@ function Rp({ d: e, put: t }) {
 					title: n("admin.permissions.serverUserGroups"),
 					sub: n("admin.permissions.serverUserGroupsSub"),
 					flush: !0,
-					children: /* @__PURE__ */ A(Yi, {
+					children: /* @__PURE__ */ A(Xi, {
 						"aria-label": n("admin.permissions.userGroups"),
 						rows: e.serverUserGroups ?? [],
 						rowKey: (e) => e.name,
@@ -17499,10 +17525,10 @@ function Rp({ d: e, put: t }) {
 						})
 					})
 				}),
-				/* @__PURE__ */ j(Pi, {
+				/* @__PURE__ */ j(Fi, {
 					tone: "info",
 					children: [
-						Mt("admin.permissions.howItWorks", {
+						Nt("admin.permissions.howItWorks", {
 							group: /* @__PURE__ */ A("b", { children: e.defaultGroup }),
 							prefix: /* @__PURE__ */ A("span", {
 								className: "k-mono",
@@ -17539,8 +17565,8 @@ function Rp({ d: e, put: t }) {
 		})]
 	});
 }
-function zp({ d: e, put: t, person: n, setPerson: r, check: i }) {
-	let a = P(), o = Un(fo()), s = An(), c = new Map((s.state?.players ?? []).filter((e) => e.steamId).map((e) => [e.steamId, e])), l = Zn(o, e.players ?? {});
+function Up({ d: e, put: t, person: n, setPerson: r, check: i }) {
+	let a = P(), o = Wn(po()), s = jn(), c = new Map((s.state?.players ?? []).filter((e) => e.steamId).map((e) => [e.steamId, e])), l = Qn(o, e.players ?? {});
 	for (let [e, t] of c) l.some((t) => t.steamId === e) || l.unshift({
 		steamId: e,
 		name: t.name,
@@ -17558,7 +17584,7 @@ function zp({ d: e, put: t, person: n, setPerson: r, check: i }) {
 					padding: "10px 12px",
 					borderBottom: "1px solid var(--k-line)"
 				},
-				children: /* @__PURE__ */ A(ud, {
+				children: /* @__PURE__ */ A(md, {
 					"aria-label": a("admin.pick.player.open"),
 					placeholder: a("admin.pick.player.open"),
 					value: "",
@@ -17568,7 +17594,7 @@ function zp({ d: e, put: t, person: n, setPerson: r, check: i }) {
 					})),
 					onChange: (e) => {
 						if (!e) return;
-						let t = lo(e);
+						let t = uo(e);
 						if (t) return Y({ message: t });
 						r(e);
 					}
@@ -17595,7 +17621,7 @@ function zp({ d: e, put: t, person: n, setPerson: r, check: i }) {
 					hint: a("admin.permissions.noPlayersHint")
 				})
 			})]
-		}), u ? /* @__PURE__ */ A(Bp, {
+		}), u ? /* @__PURE__ */ A(Wp, {
 			d: e,
 			put: t,
 			sid: u,
@@ -17606,8 +17632,8 @@ function zp({ d: e, put: t, person: n, setPerson: r, check: i }) {
 		}) : /* @__PURE__ */ A(V, { children: /* @__PURE__ */ A(K, { title: a("admin.common.pickPlayer") }) })]
 	});
 }
-function Bp({ d: e, put: t, sid: n, name: r, online: i, lastSeen: a, check: o }) {
-	let s = P(), c = Fp("permissions_player_node", t), l = Fp("permissions_player_group", t), u = e.players?.[n] ?? {
+function Wp({ d: e, put: t, sid: n, name: r, online: i, lastSeen: a, check: o }) {
+	let s = P(), c = zp("permissions_player_node", t), l = zp("permissions_player_group", t), u = e.players?.[n] ?? {
 		groups: [],
 		nodes: [],
 		name: null
@@ -17615,7 +17641,7 @@ function Bp({ d: e, put: t, sid: n, name: r, online: i, lastSeen: a, check: o })
 	return /* @__PURE__ */ A(V, {
 		title: /* @__PURE__ */ j("span", {
 			className: "ka-person",
-			children: [/* @__PURE__ */ A(La, {
+			children: [/* @__PURE__ */ A(Ra, {
 				name: f,
 				online: !!i
 			}), /* @__PURE__ */ A("span", { children: f })]
@@ -17636,19 +17662,19 @@ function Bp({ d: e, put: t, sid: n, name: r, online: i, lastSeen: a, check: o })
 			className: "k-stack",
 			style: { gap: 14 },
 			children: [
-				i ? /* @__PURE__ */ A(mi, { rows: [[s("admin.combat.inWorld"), /* @__PURE__ */ j(k, { children: [
+				i ? /* @__PURE__ */ A(hi, { rows: [[s("admin.combat.inWorld"), /* @__PURE__ */ j(k, { children: [
 					i.admin ? /* @__PURE__ */ A(G, {
 						tone: "warn",
 						children: s("admin.permissions.adminBadge")
 					}) : null,
 					" ",
 					i.permissions
-				] })], [s("admin.permissions.userGroup"), m.length === 1 ? /* @__PURE__ */ A(k, { children: h.length ? Mt("admin.permissions.ugVia", {
+				] })], [s("admin.permissions.userGroup"), m.length === 1 ? /* @__PURE__ */ A(k, { children: h.length ? Nt("admin.permissions.ugVia", {
 					group: /* @__PURE__ */ A("b", { children: m[0] }),
 					via: h.join(", ")
-				}) : Mt("admin.permissions.ugNone", { group: /* @__PURE__ */ A("b", { children: m[0] }) }) }) : m.length ? s("admin.permissions.ambiguous", { list: m.join(s("admin.permissions.orSep")) }) : s("admin.permissions.noneMatches")]] }) : a ? /* @__PURE__ */ A("span", {
+				}) : Nt("admin.permissions.ugNone", { group: /* @__PURE__ */ A("b", { children: m[0] }) }) }) : m.length ? s("admin.permissions.ambiguous", { list: m.join(s("admin.permissions.orSep")) }) : s("admin.permissions.noneMatches")]] }) : a ? /* @__PURE__ */ A("span", {
 					className: "k-hint",
-					children: s("admin.permissions.lastSeen", { ago: za(a) })
+					children: s("admin.permissions.lastSeen", { ago: Ba(a) })
 				}) : null,
 				/* @__PURE__ */ j("div", {
 					className: "ka-inline",
@@ -17679,7 +17705,7 @@ function Bp({ d: e, put: t, sid: n, name: r, online: i, lastSeen: a, check: o })
 								children: s("admin.permissions.onlyEveryone")
 							})
 						}),
-						d.length ? /* @__PURE__ */ A(hi, {
+						d.length ? /* @__PURE__ */ A(gi, {
 							"aria-label": s("admin.permissions.addToGroup"),
 							value: "",
 							onChange: (e) => e && l.mutate({
@@ -17704,7 +17730,7 @@ function Bp({ d: e, put: t, sid: n, name: r, online: i, lastSeen: a, check: o })
 					children: [/* @__PURE__ */ A("span", {
 						className: "ka-label",
 						children: s("admin.permissions.ownRules")
-					}), /* @__PURE__ */ A(Ip, {
+					}), /* @__PURE__ */ A(Bp, {
 						rules: u.nodes,
 						onRemove: (e) => c.mutate({
 							steamId: n,
@@ -17718,7 +17744,7 @@ function Bp({ d: e, put: t, sid: n, name: r, online: i, lastSeen: a, check: o })
 				}),
 				/* @__PURE__ */ j("div", {
 					className: "ka-inline",
-					children: [/* @__PURE__ */ A("span", { className: "ka-label" }), /* @__PURE__ */ A(Lp, {
+					children: [/* @__PURE__ */ A("span", { className: "ka-label" }), /* @__PURE__ */ A(Vp, {
 						nodes: e.nodes ?? [],
 						onAdd: (e, t) => c.mutate({
 							steamId: n,
@@ -17739,13 +17765,13 @@ function Bp({ d: e, put: t, sid: n, name: r, online: i, lastSeen: a, check: o })
 		})
 	});
 }
-function Vp(e) {
+function Gp(e) {
 	if (!e) return "";
 	let [t, n] = e.split(":");
 	return t === "default" ? N("admin.permissions.fromDefault", { level: String(n) }) : t === "player" ? N("admin.permissions.fromPlayer") : t === "group" ? N("admin.permissions.fromGroup", { group: String(n) }) : e;
 }
-function Hp({ d: e, initial: t }) {
-	let n = P(), r = Zn(Un(fo()), e.players ?? {}), [i, a] = C(t.sid), [o, s] = C(t.node), [c, l] = C(null), u = I("permissions_check");
+function Kp({ d: e, initial: t }) {
+	let n = P(), r = Qn(Wn(po()), e.players ?? {}), [i, a] = w(t.sid), [o, s] = w(t.node), [c, l] = w(null), u = I("permissions_check");
 	return /* @__PURE__ */ j(k, { children: [/* @__PURE__ */ A(V, {
 		title: n("admin.permissions.checkTitle"),
 		sub: n("admin.permissions.checkSub"),
@@ -17753,14 +17779,14 @@ function Hp({ d: e, initial: t }) {
 			className: "ka-inline",
 			style: { alignItems: "flex-start" },
 			children: [
-				/* @__PURE__ */ A(ud, {
+				/* @__PURE__ */ A(md, {
 					"aria-label": n("admin.zones.player"),
 					placeholder: n("admin.permissions.playerOption"),
 					value: i,
 					onChange: a,
 					players: r
 				}),
-				/* @__PURE__ */ A(Mp, {
+				/* @__PURE__ */ A(Ip, {
 					"aria-label": n("admin.permissions.node"),
 					nodes: e.nodes ?? [],
 					value: o,
@@ -17771,8 +17797,8 @@ function Hp({ d: e, initial: t }) {
 					variant: "primary",
 					loading: u.isPending,
 					onClick: () => {
-						if (lo(i)) return Y({ message: n("admin.permissions.pickOrSid") });
-						let e = o.trim().toLowerCase(), t = uo(e);
+						if (uo(i)) return Y({ message: n("admin.permissions.pickOrSid") });
+						let e = o.trim().toLowerCase(), t = fo(e);
 						if (t) return Y({ message: t });
 						u.mutate({
 							steamId: i.trim(),
@@ -17809,9 +17835,9 @@ function Hp({ d: e, initial: t }) {
 					children: n("admin.permissions.forWho", { who: c.who })
 				})
 			]
-		}), /* @__PURE__ */ A(mi, { rows: [
+		}), /* @__PURE__ */ A(hi, { rows: [
 			[n("admin.permissions.decidedBy"), /* @__PURE__ */ j(k, { children: [
-				c.rule ? Mt("admin.permissions.ruleX", { rule: /* @__PURE__ */ A("span", {
+				c.rule ? Nt("admin.permissions.ruleX", { rule: /* @__PURE__ */ A("span", {
 					className: "k-mono",
 					children: c.rule
 				}) }) : n("admin.permissions.noRuleMatched"),
@@ -17820,26 +17846,26 @@ function Hp({ d: e, initial: t }) {
 					className: "k-muted",
 					children: [
 						"(",
-						Vp(c.from),
+						Gp(c.from),
 						")"
 					]
 				}) : null
 			] })],
 			[n("admin.permissions.nodeLevel"), /* @__PURE__ */ A(G, {
-				tone: Np[String(c.level).toLowerCase()] ?? "idle",
+				tone: Lp[String(c.level).toLowerCase()] ?? "idle",
 				children: String(c.level).toLowerCase()
 			})],
 			[n("admin.permissions.tabGroups"), c.groups.length ? c.groups.join(", ") : "-"]
 		] })]
 	}) }) : null] });
 }
-function Up({ d: e, check: t }) {
+function qp({ d: e, check: t }) {
 	let n = P();
 	return /* @__PURE__ */ A(V, {
 		title: n("admin.permissions.registered"),
 		sub: n("admin.permissions.registeredSub"),
 		flush: !0,
-		children: /* @__PURE__ */ A(Yi, {
+		children: /* @__PURE__ */ A(Xi, {
 			"aria-label": n("admin.permissions.tabNodes"),
 			rows: e.nodes ?? [],
 			rowKey: (e) => e.node,
@@ -17859,7 +17885,7 @@ function Up({ d: e, check: t }) {
 					header: n("admin.permissions.default"),
 					width: "110px",
 					render: (e) => /* @__PURE__ */ A(G, {
-						tone: Np[e.level] ?? "idle",
+						tone: Lp[e.level] ?? "idle",
 						children: e.level
 					})
 				},
@@ -17894,7 +17920,7 @@ function Up({ d: e, check: t }) {
 		})
 	});
 }
-var Wp = Ka(Pp), Gp = () => [
+var Jp = qa(Rp), Yp = () => [
 	{
 		id: "items",
 		label: N("admin.content.kindItems")
@@ -17912,48 +17938,48 @@ var Wp = Ka(Pp), Gp = () => [
 		label: N("admin.content.kindDrops")
 	}
 ];
-function Kp() {
-	let e = P(), t = L("content_status", {}, { refetchInterval: 15e3 }), [n, r] = C("lookup"), i = t.data;
-	return /* @__PURE__ */ j(ka, { children: [
-		/* @__PURE__ */ A(di, {
+function Xp() {
+	let e = P(), t = L("content_status", {}, { refetchInterval: 15e3 }), [n, r] = w("lookup"), i = t.data;
+	return /* @__PURE__ */ j(Aa, { children: [
+		/* @__PURE__ */ A(fi, {
 			title: e("admin.content.title"),
 			sub: e("admin.content.sub")
 		}),
-		/* @__PURE__ */ A(Pu, {}),
-		/* @__PURE__ */ j(qa, {
+		/* @__PURE__ */ A(Ru, {}),
+		/* @__PURE__ */ j(Ja, {
 			ops: "content_status",
 			what: e("admin.content.what"),
 			children: [
-				/* @__PURE__ */ A(Pi, {
+				/* @__PURE__ */ A(Fi, {
 					tone: "ember",
 					title: e("admin.content.tempTitle"),
-					children: Mt("admin.content.tempBody", { path: /* @__PURE__ */ A("span", {
+					children: Nt("admin.content.tempBody", { path: /* @__PURE__ */ A("span", {
 						className: "k-mono",
 						children: "content/*.json"
 					}) })
 				}),
-				i ? /* @__PURE__ */ j(Fa, { children: [
-					/* @__PURE__ */ A(Pa, {
+				i ? /* @__PURE__ */ j(Ia, { children: [
+					/* @__PURE__ */ A(Fa, {
 						k: e("admin.content.statRegistries"),
 						v: i.ready ? e("admin.content.ready") : e("admin.content.loadingState"),
 						s: i.detail
 					}),
-					/* @__PURE__ */ A(Pa, {
+					/* @__PURE__ */ A(Fa, {
 						k: e("admin.content.kindItems"),
 						v: i.items,
 						s: e("admin.content.statLoot", { n: i.loot })
 					}),
-					/* @__PURE__ */ A(Pa, {
+					/* @__PURE__ */ A(Fa, {
 						k: e("admin.content.kindRecipes"),
 						v: i.recipes,
 						s: e("admin.content.statDrops", { n: i.drops })
 					}),
-					/* @__PURE__ */ A(Pa, {
+					/* @__PURE__ */ A(Fa, {
 						k: e("admin.content.statChanged"),
 						v: i.changed,
 						s: e("admin.content.statChangedSub")
 					}),
-					/* @__PURE__ */ A(Pa, {
+					/* @__PURE__ */ A(Fa, {
 						k: e("admin.content.dataPacks"),
 						v: i.packs,
 						s: i.stackGuard ? e("admin.content.statPacksGuard", {
@@ -17964,11 +17990,11 @@ function Kp() {
 							conflicts: i.conflicts
 						})
 					})
-				] }) : t.error ? /* @__PURE__ */ A(Pi, {
+				] }) : t.error ? /* @__PURE__ */ A(Fi, {
 					tone: "warn",
 					children: t.error.message
 				}) : null,
-				/* @__PURE__ */ A(qi, {
+				/* @__PURE__ */ A(Ji, {
 					value: n,
 					onChange: r,
 					items: [
@@ -17987,28 +18013,28 @@ function Kp() {
 						}
 					]
 				}),
-				A(n === "lookup" ? qp : n === "packs" ? Zp : $p, {})
+				A(n === "lookup" ? Zp : n === "packs" ? tm : rm, {})
 			]
 		})
 	] });
 }
-function qp() {
-	let e = P(), [t, n] = C(""), [r, i] = C(null), a = F("content_entry"), o = g((e) => Gp().find((t) => t.id === e)?.label ?? e, [e]);
+function Zp() {
+	let e = P(), [t, n] = w(""), [r, i] = w(null), a = F("content_entry"), o = g((e) => Yp().find((t) => t.id === e)?.label ?? e, [e]);
 	return /* @__PURE__ */ j(k, { children: [/* @__PURE__ */ j(V, {
 		title: e("admin.content.lookUp"),
-		actions: /* @__PURE__ */ A(_s, {
+		actions: /* @__PURE__ */ A(vs, {
 			"aria-label": e("admin.content.registry"),
 			value: t,
 			onChange: (e) => n(e),
 			options: [{
 				value: "",
 				label: e("admin.pick.entry.all")
-			}, ...Gp().map((e) => ({
+			}, ...Yp().map((e) => ({
 				value: e.id,
 				label: e.label
 			}))]
 		}),
-		children: [/* @__PURE__ */ A(Vf, {
+		children: [/* @__PURE__ */ A(Gf, {
 			"aria-label": e("admin.content.lookUp"),
 			value: r,
 			onChange: i,
@@ -18020,10 +18046,10 @@ function qp() {
 			style: { marginTop: 6 },
 			children: e("admin.content.debugHint")
 		})]
-	}), r ? a ? /* @__PURE__ */ A(Yp, {
+	}), r ? a ? /* @__PURE__ */ A($p, {
 		kind: r.kind,
 		name: r.name
-	}, Nf(r.kind, r.name)) : /* @__PURE__ */ A(Xp, {
+	}, Lf(r.kind, r.name)) : /* @__PURE__ */ A(em, {
 		kind: r.kind,
 		entry: r.name
 	}) : /* @__PURE__ */ A(V, { children: /* @__PURE__ */ A(K, {
@@ -18031,8 +18057,8 @@ function qp() {
 		hint: e("admin.content.lookEmptyHint")
 	}) })] });
 }
-function Jp({ title: e, stacks: t, prefix: n, count: r }) {
-	let i = P(), a = $a(), o = _u();
+function Qp({ title: e, stacks: t, prefix: n, count: r }) {
+	let i = P(), a = eo(), o = xu();
 	return t?.length ? /* @__PURE__ */ j("div", {
 		className: "ka-ingredients",
 		role: "group",
@@ -18043,7 +18069,7 @@ function Jp({ title: e, stacks: t, prefix: n, count: r }) {
 		}), t.map((e, t) => /* @__PURE__ */ j("div", {
 			className: "ka-ingredient",
 			children: [
-				/* @__PURE__ */ A(Gl, {
+				/* @__PURE__ */ A(Kl, {
 					name: e.name ?? null,
 					size: 36
 				}),
@@ -18051,8 +18077,8 @@ function Jp({ title: e, stacks: t, prefix: n, count: r }) {
 					className: "ka-ingredient-name",
 					children: e.name ? /* @__PURE__ */ A("span", {
 						className: "ka-ingredient-shown",
-						children: /* @__PURE__ */ A(fu, {
-							label: cu({
+						children: /* @__PURE__ */ A(mu, {
+							label: uu({
 								id: e.id ?? e.item,
 								debug: e.name,
 								name: e.display
@@ -18078,11 +18104,11 @@ function Jp({ title: e, stacks: t, prefix: n, count: r }) {
 		}, t))]
 	}) : null;
 }
-function Yp({ kind: e, name: t }) {
-	let n = P(), r = fo(), i = l(), a = L("content_entry", {
+function $p({ kind: e, name: t }) {
+	let n = P(), r = po(), i = l(), a = L("content_entry", {
 		kind: e,
 		entry: t
-	}, { staleTime: 5e3 }), [o, s] = C(""), [c, u] = C(!0), [d, f] = C(!1), [p, m] = C({}), h = I("content_set"), g = I("content_reset"), _ = F("content_set"), v = F("content_reset"), y = _u(), b = $a(), x = (n, a) => i.setQueriesData({ queryKey: [
+	}, { staleTime: 5e3 }), [o, s] = w(""), [c, u] = w(!0), [d, f] = w(!1), [p, m] = w({}), h = I("content_set"), g = I("content_reset"), _ = F("content_set"), v = F("content_reset"), y = xu(), b = eo(), x = (n, a) => i.setQueriesData({ queryKey: [
 		"admin",
 		r,
 		"content_entry",
@@ -18099,14 +18125,14 @@ function Yp({ kind: e, name: t }) {
 			changed: a.value !== (a.original ?? e.original)
 		} : e)
 	});
-	if (a.error) return /* @__PURE__ */ A(Pi, {
+	if (a.error) return /* @__PURE__ */ A(Fi, {
 		tone: "warn",
 		children: a.error.message
 	});
 	let S = a.data;
 	if (!S) return /* @__PURE__ */ A("div", {
 		className: "k-muted",
-		children: n("admin.content.readingName", { name: du({
+		children: n("admin.content.readingName", { name: pu({
 			kind: e,
 			name: t
 		}, {
@@ -18114,7 +18140,7 @@ function Yp({ kind: e, name: t }) {
 			mod: b
 		}).name })
 	});
-	let w = du({
+	let C = pu({
 		kind: e,
 		id: S.id,
 		name: S.name,
@@ -18142,7 +18168,7 @@ function Yp({ kind: e, name: t }) {
 			field: t.path,
 			value: r
 		}).then((e) => {
-			x(t.path, e), m(({ [t.path]: e, ...n }) => n), Wi.ok(`${w.name}: ${t.path} = ${e.value}`, n("admin.content.untilReload"), { actions: o.changed || v ? [{
+			x(t.path, e), m(({ [t.path]: e, ...n }) => n), Gi.ok(`${C.name}: ${t.path} = ${e.value}`, n("admin.content.untilReload"), { actions: o.changed || v ? [{
 				label: n("common.undo"),
 				onClick: () => te(t, o)
 			}] : [] }), ee(t.path) && a.refetch();
@@ -18159,7 +18185,7 @@ function Yp({ kind: e, name: t }) {
 	}, {
 		onSuccess: (e) => {
 			x(t.path, e), J(n("admin.content.backTo", {
-				name: w.name,
+				name: C.name,
 				path: t.path,
 				value: e.value
 			})), ee(t.path) && a.refetch();
@@ -18167,16 +18193,16 @@ function Yp({ kind: e, name: t }) {
 		onError: (e) => Y(e)
 	}), te = (t, r) => {
 		if (!r.changed) return O(t);
-		let i = op(t);
+		let i = up(t);
 		h.mutate({
 			kind: e,
 			entry: S.name,
 			field: t.path,
-			value: cp(i, sp(i, r.value))
+			value: fp(i, dp(i, r.value))
 		}, {
 			onSuccess: (e) => {
 				x(t.path, e), J(n("admin.content.backTo", {
-					name: w.name,
+					name: C.name,
 					path: t.path,
 					value: e.value
 				})), ee(t.path) && a.refetch();
@@ -18185,12 +18211,12 @@ function Yp({ kind: e, name: t }) {
 		});
 	}, ne = (e) => {
 		if (!_) return e.value === "" ? n("admin.content.none") : e.value;
-		let t = op(e);
-		return /* @__PURE__ */ A(yp, {
+		let t = up(e);
+		return /* @__PURE__ */ A(Cp, {
 			spec: t,
-			value: sp(t, e.value),
+			value: dp(t, e.value),
 			"aria-label": e.path,
-			send: (n) => D(e, cp(t, n))
+			send: (n) => D(e, fp(t, n))
 		});
 	}, re = (e, t) => {
 		let n = S.fields.find((t) => t.path === e);
@@ -18200,7 +18226,7 @@ function Yp({ kind: e, name: t }) {
 		className: "ka-entry",
 		title: /* @__PURE__ */ j("span", {
 			className: "ka-entry-head",
-			children: [/* @__PURE__ */ A(Rf, {
+			children: [/* @__PURE__ */ A(Hf, {
 				hit: {
 					kind: e,
 					name: S.name,
@@ -18212,9 +18238,9 @@ function Yp({ kind: e, name: t }) {
 			}), /* @__PURE__ */ j("span", {
 				className: "ka-entry-titles",
 				children: [/* @__PURE__ */ A("span", {
-					className: q("ka-entry-name", bu(S.rarity)),
-					children: /* @__PURE__ */ A(fu, {
-						label: w,
+					className: q("ka-entry-name", wu(S.rarity)),
+					children: /* @__PURE__ */ A(mu, {
+						label: C,
 						rawId: [
 							S.name,
 							S.id,
@@ -18226,15 +18252,15 @@ function Yp({ kind: e, name: t }) {
 					children: [
 						/* @__PURE__ */ A("span", {
 							className: "k-badge k-tone-ember",
-							children: Gp().find((t) => t.id === e)?.label ?? e
+							children: Yp().find((t) => t.id === e)?.label ?? e
 						}),
 						S.category && !/^\d+$/.test(S.category) ? /* @__PURE__ */ A("span", {
 							className: "k-badge k-tone-idle",
-							children: Cu(S.category)
+							children: Du(S.category)
 						}) : null,
 						S.rarity && !/^\d+$/.test(S.rarity) ? /* @__PURE__ */ A("span", {
-							className: q("k-badge", bu(S.rarity)),
-							children: xu(S.rarity)
+							className: q("k-badge", wu(S.rarity)),
+							children: Tu(S.rarity)
 						}) : null
 					]
 				})]
@@ -18249,13 +18275,13 @@ function Yp({ kind: e, name: t }) {
 			className: "k-stack",
 			style: { gap: 12 },
 			children: [
-				/* @__PURE__ */ A(Jp, {
+				/* @__PURE__ */ A(Qp, {
 					title: n("admin.content.needs"),
 					stacks: S.inputs,
 					prefix: "inputs",
 					count: re
 				}),
-				/* @__PURE__ */ A(Jp, {
+				/* @__PURE__ */ A(Qp, {
 					title: n("admin.content.makes"),
 					stacks: S.outputs,
 					prefix: "outputs",
@@ -18282,15 +18308,15 @@ function Yp({ kind: e, name: t }) {
 						/* @__PURE__ */ A("td", { children: e.index }),
 						/* @__PURE__ */ A("td", { children: /* @__PURE__ */ j("span", {
 							className: "ka-item-cell",
-							children: [/* @__PURE__ */ A(Gl, {
+							children: [/* @__PURE__ */ A(Kl, {
 								name: e.name ?? null,
 								size: 34
 							}), /* @__PURE__ */ A("span", {
 								className: "ka-ingredient-name",
 								children: e.name ? /* @__PURE__ */ A("span", {
 									className: "ka-ingredient-shown",
-									children: /* @__PURE__ */ A(fu, {
-										label: cu({
+									children: /* @__PURE__ */ A(mu, {
+										label: uu({
 											id: e.id ?? e.item,
 											debug: e.name,
 											name: e.display
@@ -18414,11 +18440,11 @@ function Yp({ kind: e, name: t }) {
 		})
 	});
 }
-function Xp({ kind: e, entry: t }) {
-	let n = P(), r = F("content_set"), i = F("content_reset"), [a, o] = C(""), [s, c] = C(null), [l, u] = C(""), d = I("content_get", {
+function em({ kind: e, entry: t }) {
+	let n = P(), r = F("content_set"), i = F("content_reset"), [a, o] = w(""), [s, c] = w(null), [l, u] = w(""), d = I("content_get", {
 		onSuccess: c,
 		onError: (e) => Y(e)
-	}), f = du({
+	}), f = pu({
 		kind: e,
 		name: t
 	}), p = I("content_set", {
@@ -18433,9 +18459,9 @@ function Xp({ kind: e, entry: t }) {
 	}), m = I("content_reset", {
 		onSuccess: c,
 		onError: (e) => Y(e)
-	}), h = () => co.test(a.trim()) ? !0 : (Y({ message: n("admin.content.fieldRule") }), !1), g = () => l === "true" ? !0 : l === "false" ? !1 : l.trim() !== "" && Number.isFinite(Number(l)) ? Number(l) : l;
+	}), h = () => lo.test(a.trim()) ? !0 : (Y({ message: n("admin.content.fieldRule") }), !1), g = () => l === "true" ? !0 : l === "false" ? !1 : l.trim() !== "" && Number.isFinite(Number(l)) ? Number(l) : l;
 	return /* @__PURE__ */ A(V, {
-		title: /* @__PURE__ */ A(fu, {
+		title: /* @__PURE__ */ A(mu, {
 			label: f,
 			rawId: t
 		}),
@@ -18462,7 +18488,7 @@ function Xp({ kind: e, entry: t }) {
 			}), s ? /* @__PURE__ */ j("div", {
 				className: "ka-inline",
 				children: [
-					/* @__PURE__ */ A("span", { children: Mt("admin.content.nowGame", {
+					/* @__PURE__ */ A("span", { children: Nt("admin.content.nowGame", {
 						value: /* @__PURE__ */ A("b", {
 							className: "k-mono",
 							children: s.value
@@ -18503,8 +18529,8 @@ function Xp({ kind: e, entry: t }) {
 		})
 	});
 }
-function Zp() {
-	let e = P(), t = fo(), n = l(), r = L("content_report", {}, {
+function tm() {
+	let e = P(), t = po(), n = l(), r = L("content_report", {}, {
 		enabled: F("content_report"),
 		refetchInterval: 3e4
 	}), i = I("content_reload", {
@@ -18593,7 +18619,7 @@ function Zp() {
 					children: e.field
 				}), /* @__PURE__ */ A("div", {
 					className: "k-hint",
-					children: Mt("admin.content.conflict", {
+					children: Nt("admin.content.conflict", {
 						winnerValue: /* @__PURE__ */ A("b", { children: e.winnerValue }),
 						winner: e.winner,
 						loserValue: e.loserValue,
@@ -18604,7 +18630,7 @@ function Zp() {
 		})]
 	});
 }
-function Qp({ title: e, list: t, names: n, defs: r }) {
+function nm({ title: e, list: t, names: n, defs: r }) {
 	if (!Array.isArray(t) || !t.length) return null;
 	let i = t.filter((e) => !!e && typeof e == "object" && typeof e.item == "string");
 	if (!i.length) return null;
@@ -18622,7 +18648,7 @@ function Qp({ title: e, list: t, names: n, defs: r }) {
 		}), i.map((e, t) => /* @__PURE__ */ j("div", {
 			className: "ka-ingredient",
 			children: [
-				/* @__PURE__ */ A(Gl, {
+				/* @__PURE__ */ A(Kl, {
 					name: e.item,
 					size: 36
 				}),
@@ -18630,8 +18656,8 @@ function Qp({ title: e, list: t, names: n, defs: r }) {
 					className: "ka-ingredient-name",
 					children: /* @__PURE__ */ A("span", {
 						className: "ka-ingredient-shown",
-						children: /* @__PURE__ */ A(fu, {
-							label: cu({
+						children: /* @__PURE__ */ A(mu, {
+							label: uu({
 								debug: e.item,
 								name: a(e.item)
 							}),
@@ -18647,25 +18673,25 @@ function Qp({ title: e, list: t, names: n, defs: r }) {
 		}, t))]
 	});
 }
-function $p() {
+function rm() {
 	let e = P(), t = F("content_definitions"), n = L("content_definitions", {}, {
 		enabled: t,
 		staleTime: 3e4
-	}), r = L("sync_status", {}, { refetchInterval: 15e3 }), [i, a] = C(null), o = x(() => {
+	}), r = L("sync_status", {}, { refetchInterval: 15e3 }), [i, a] = w(null), o = x(() => {
 		let e = /* @__PURE__ */ new Map();
 		for (let t of n.data ?? []) if (t.kind === "item") {
-			let n = Qa(t);
+			let n = $a(t);
 			n && e.set(t.name, n);
 		}
 		return new Map((n.data ?? []).flatMap((t) => {
-			let n = Qa(t, e);
+			let n = $a(t, e);
 			return n ? [[t.guid, n]] : [];
 		}));
 	}, [n.data]), s = n.data?.find((e) => e.guid === i) ?? null, c = (e) => {
 		if (!e) return "-";
 		let t = n.data?.find((t) => t.name === e);
-		return /* @__PURE__ */ A(fu, {
-			label: cu({
+		return /* @__PURE__ */ A(mu, {
+			label: uu({
 				debug: e,
 				name: t ? o.get(t.guid) : null
 			}),
@@ -18676,7 +18702,7 @@ function $p() {
 		className: "k-stack",
 		style: { gap: 16 },
 		children: [
-			r.data ? /* @__PURE__ */ A(Pi, {
+			r.data ? /* @__PURE__ */ A(Fi, {
 				tone: "info",
 				title: e("admin.content.syncTitle"),
 				children: r.data.content ? e("admin.content.syncServing", {
@@ -18690,7 +18716,7 @@ function $p() {
 				title: e("admin.content.defsTitle"),
 				sub: e("admin.content.defsSub"),
 				flush: !0,
-				children: /* @__PURE__ */ A(Yi, {
+				children: /* @__PURE__ */ A(Xi, {
 					"aria-label": e("admin.content.defsTable"),
 					rows: n.data ?? [],
 					rowKey: (e) => e.guid,
@@ -18701,8 +18727,8 @@ function $p() {
 							key: "n",
 							header: e("admin.spawn.colName"),
 							sort: (e, t) => (o.get(e.guid) ?? e.name).localeCompare(o.get(t.guid) ?? t.name),
-							render: (e) => /* @__PURE__ */ A(Xi, { name: /* @__PURE__ */ A(fu, {
-								label: cu({
+							render: (e) => /* @__PURE__ */ A(Zi, { name: /* @__PURE__ */ A(mu, {
+								label: uu({
 									debug: e.name,
 									name: o.get(e.guid)
 								}),
@@ -18742,13 +18768,13 @@ function $p() {
 			s ? /* @__PURE__ */ A(V, {
 				title: /* @__PURE__ */ j("span", {
 					className: "ka-item-cell",
-					children: [s.kind === "item" ? /* @__PURE__ */ A(Gl, {
+					children: [s.kind === "item" ? /* @__PURE__ */ A(Kl, {
 						name: s.name,
 						size: 44
 					}) : null, /* @__PURE__ */ A("span", {
 						className: "ka-entry-name",
-						children: /* @__PURE__ */ A(fu, {
-							label: cu({
+						children: /* @__PURE__ */ A(mu, {
+							label: uu({
 								debug: s.name,
 								name: o.get(s.guid)
 							}),
@@ -18763,26 +18789,26 @@ function $p() {
 				children: /* @__PURE__ */ j("div", {
 					className: "k-stack",
 					children: [
-						/* @__PURE__ */ A(mi, { rows: [
+						/* @__PURE__ */ A(hi, { rows: [
 							[e("admin.items.colKind"), s.kind],
 							[e("admin.content.basedOn"), /* @__PURE__ */ A("span", { children: c(s.base) }, "b")],
 							[e("admin.content.mod"), s.mod ?? s.owner ?? "-"],
 							[e("admin.players.colState"), s.state ?? "?"],
 							...s.languages?.length ? [[e("admin.content.languages"), s.languages.join(", ")]] : []
 						] }),
-						/* @__PURE__ */ A(Qp, {
+						/* @__PURE__ */ A(nm, {
 							title: e("admin.content.needs"),
 							list: s.definition?.inputs,
 							names: o,
 							defs: n.data ?? []
 						}),
-						/* @__PURE__ */ A(Qp, {
+						/* @__PURE__ */ A(nm, {
 							title: e("admin.content.makes"),
 							list: s.definition?.outputs,
 							names: o,
 							defs: n.data ?? []
 						}),
-						/* @__PURE__ */ A(bp, {
+						/* @__PURE__ */ A(wp, {
 							value: s.definition ?? null,
 							open: 2
 						})
@@ -18792,9 +18818,9 @@ function $p() {
 		]
 	});
 }
-var em = Ka(Kp);
+var im = qa(Xp);
 // src/admin/pages/AdminSavesPage.tsx
-function tm(e) {
+function am(e) {
 	switch (e) {
 		case "Exact": return ["ok", N("admin.saves.matchExact")];
 		case "None": return ["idle", N("admin.saves.matchNone")];
@@ -18803,8 +18829,8 @@ function tm(e) {
 		default: return ["idle", e];
 	}
 }
-function nm() {
-	let e = P(), t = fo(), n = l(), r = An(), i = L("save_status", {}, { refetchInterval: 5e3 }), a = L("backup_list", {}, { refetchInterval: 15e3 }), [o, s] = C("before-changes"), c = () => Mn(n, t, ["save_status", "backup_list"]), u = I("save_now", {
+function om() {
+	let e = P(), t = po(), n = l(), r = jn(), i = L("save_status", {}, { refetchInterval: 5e3 }), a = L("backup_list", {}, { refetchInterval: 15e3 }), [o, s] = w("before-changes"), c = () => Nn(n, t, ["save_status", "backup_list"]), u = I("save_now", {
 		onSuccess: (t) => {
 			J(e("admin.saves.saved", {
 				revision: t.revision,
@@ -18827,9 +18853,9 @@ function nm() {
 			J(t.canceled ? e("admin.saves.restoreCanceled") : e("admin.saves.nothingStaged")), c();
 		},
 		onError: (e) => Y(e)
-	}), m = i.data, h = m?.pendingRestore ?? null, g = r.state?.players?.length ?? 0, _ = tm(m?.dataMatch ?? ""), v = () => {
+	}), m = i.data, h = m?.pendingRestore ?? null, g = r.state?.players?.length ?? 0, _ = am(m?.dataMatch ?? ""), v = () => {
 		let t = o.trim() || "launcher";
-		if (!so.test(t)) return Y({ message: e("admin.saves.nameRule") });
+		if (!co.test(t)) return Y({ message: e("admin.saves.nameRule") });
 		d.mutate({ name: t });
 	}, y = async (t) => {
 		await X({
@@ -18840,20 +18866,20 @@ function nm() {
 			body: /* @__PURE__ */ j("div", {
 				className: "k-stack",
 				children: [
-					/* @__PURE__ */ A("p", { children: Mt("admin.saves.restoreBody", {
+					/* @__PURE__ */ A("p", { children: Nt("admin.saves.restoreBody", {
 						next: /* @__PURE__ */ A("b", { children: e("admin.saves.restoreNext") }),
 						folder: /* @__PURE__ */ A("b", { children: t.folder }),
 						revision: t.revision ?? "?",
-						time: Oa(t.created)
+						time: ka(t.created)
 					}) }),
-					/* @__PURE__ */ A("p", { children: g ? Mt("admin.saves.restoreLostPlayers", {
+					/* @__PURE__ */ A("p", { children: g ? Nt("admin.saves.restoreLostPlayers", {
 						lost: /* @__PURE__ */ A("b", { children: e("admin.saves.restoreLost") }),
 						count: g,
 						path: /* @__PURE__ */ A("span", {
 							className: "k-mono",
 							children: "kiln/backups/_before-restore-…"
 						})
-					}) : Mt("admin.saves.restoreLostBody", {
+					}) : Nt("admin.saves.restoreLostBody", {
 						lost: /* @__PURE__ */ A("b", { children: e("admin.saves.restoreLost") }),
 						path: /* @__PURE__ */ A("span", {
 							className: "k-mono",
@@ -18864,7 +18890,7 @@ function nm() {
 				]
 			})
 		}) && f.mutate({ name: t.folder || t.name });
-	}, b = Kt().restartManagedServer, x = async () => {
+	}, b = qt().restartManagedServer, x = async () => {
 		if (b && await X({
 			title: e("admin.saves.restartTitle"),
 			body: /* @__PURE__ */ j("p", { children: [g ? e("admin.saves.restartOnline", { count: g }) : "", h ? e("admin.saves.restartBodyRestore", { name: h }) : e("admin.saves.restartBody")] }),
@@ -18876,8 +18902,8 @@ function nm() {
 			Y(t, e("admin.saves.restartFailed"));
 		}
 	}, S = [...a.data ?? []].reverse();
-	return /* @__PURE__ */ j(ka, { children: [
-		/* @__PURE__ */ A(di, {
+	return /* @__PURE__ */ j(Aa, { children: [
+		/* @__PURE__ */ A(fi, {
 			title: e("admin.saves.title"),
 			sub: e("admin.saves.sub"),
 			actions: /* @__PURE__ */ A(B, {
@@ -18889,8 +18915,8 @@ function nm() {
 				children: e("admin.saves.saveNow")
 			})
 		}),
-		/* @__PURE__ */ A(Pu, {}),
-		/* @__PURE__ */ j(qa, {
+		/* @__PURE__ */ A(Ru, {}),
+		/* @__PURE__ */ j(Ja, {
 			ops: [
 				"save_status",
 				"save_now",
@@ -18900,7 +18926,7 @@ function nm() {
 			],
 			what: e("admin.saves.what"),
 			children: [
-				h ? /* @__PURE__ */ A(Pi, {
+				h ? /* @__PURE__ */ A(Fi, {
 					tone: "warn",
 					title: e("admin.saves.stagedTitle", { name: h }),
 					actions: /* @__PURE__ */ j(k, { children: [/* @__PURE__ */ A(B, {
@@ -18918,8 +18944,8 @@ function nm() {
 				}) : null,
 				m ? /* @__PURE__ */ A(V, {
 					title: e("admin.saves.worldSave"),
-					children: /* @__PURE__ */ A(mi, { rows: [
-						[e("admin.saves.kvWorld"), /* @__PURE__ */ A(k, { children: Mt("admin.saves.worldValue", {
+					children: /* @__PURE__ */ A(hi, { rows: [
+						[e("admin.saves.kvWorld"), /* @__PURE__ */ A(k, { children: Nt("admin.saves.worldValue", {
 							world: /* @__PURE__ */ A("span", {
 								className: "k-mono",
 								children: String(m.world ?? "-").slice(0, 13)
@@ -18928,7 +18954,7 @@ function nm() {
 							state: m.state ?? ""
 						}) })],
 						[e("admin.saves.kvLastSaved"), /* @__PURE__ */ j(k, { children: [
-							Da(m.lastSaved),
+							Oa(m.lastSaved),
 							" ",
 							/* @__PURE__ */ A("span", {
 								className: "k-muted",
@@ -18956,7 +18982,7 @@ function nm() {
 							children: e("admin.saves.failed", { failed: m.failed })
 						}) : null] })]
 					] })
-				}) : i.error ? /* @__PURE__ */ A(Pi, {
+				}) : i.error ? /* @__PURE__ */ A(Fi, {
 					tone: "warn",
 					children: i.error.message
 				}) : null,
@@ -18979,7 +19005,7 @@ function nm() {
 						})]
 					}),
 					flush: !0,
-					children: /* @__PURE__ */ A(Yi, {
+					children: /* @__PURE__ */ A(Xi, {
 						"aria-label": e("admin.saves.backupsTable"),
 						rows: S,
 						rowKey: (e) => e.folder || e.name,
@@ -18989,9 +19015,9 @@ function nm() {
 								key: "w",
 								header: e("admin.saves.colWhen"),
 								width: "190px",
-								render: (e) => /* @__PURE__ */ j("div", { children: [/* @__PURE__ */ A("div", { children: Oa(e.created) }), /* @__PURE__ */ A("div", {
+								render: (e) => /* @__PURE__ */ j("div", { children: [/* @__PURE__ */ A("div", { children: ka(e.created) }), /* @__PURE__ */ A("div", {
 									className: "k-hint",
-									children: Da(e.created)
+									children: Oa(e.created)
 								})] }),
 								sort: (e, t) => Date.parse(e.created) - Date.parse(t.created)
 							},
@@ -19026,11 +19052,11 @@ function nm() {
 								width: "150px",
 								align: "right",
 								render: (t) => /* @__PURE__ */ A("span", { children: t.dataBundles ? e("admin.saves.sizeData", {
-									bytes: Ea(t.bytes),
+									bytes: Da(t.bytes),
 									files: t.files,
 									data: t.dataBundles
 								}) : e("admin.saves.size", {
-									bytes: Ea(t.bytes),
+									bytes: Da(t.bytes),
 									files: t.files
 								}) })
 							},
@@ -19057,10 +19083,10 @@ function nm() {
 		})
 	] });
 }
-var rm = Ka(nm);
+var sm = qa(om);
 // src/admin/pages/AdminCrashesPage.tsx
-function im() {
-	let e = P(), t = fo(), n = An(), r = F("crash_reports"), i = L("crash_reports", {}, { refetchInterval: 2e4 }), a = Kt().crashReportsFromDisk, o = c({
+function cm() {
+	let e = P(), t = po(), n = jn(), r = F("crash_reports"), i = L("crash_reports", {}, { refetchInterval: 2e4 }), a = qt().crashReportsFromDisk, o = c({
 		queryKey: ["logs_crash_reports", t],
 		queryFn: () => a(t),
 		enabled: !!a && (!n.session || !r),
@@ -19069,17 +19095,17 @@ function im() {
 		name: e.name,
 		bytes: e.size,
 		time: e.created
-	})), [u, d] = C(null), [f, p] = C(""), m = u ?? l[0]?.name ?? null, h = L("crash_reports", { name: m ?? "" }, {
+	})), [u, d] = w(null), [f, p] = w(""), m = u ?? l[0]?.name ?? null, h = L("crash_reports", { name: m ?? "" }, {
 		enabled: !!m && s && !!i.data?.some((e) => e.name === m),
 		staleTime: Infinity
 	}), g = n.connectedAt, _ = h.data?.text ?? "", v = f ? _.split("\n").filter((e) => e.toLowerCase().includes(f.toLowerCase())).join("\n") : _;
-	return /* @__PURE__ */ j(ka, { children: [
-		/* @__PURE__ */ A(di, {
+	return /* @__PURE__ */ j(Aa, { children: [
+		/* @__PURE__ */ A(fi, {
 			title: e("admin.crashes.title"),
 			sub: e("admin.crashes.sub")
 		}),
-		/* @__PURE__ */ A(Pu, {}),
-		!r && n.session ? /* @__PURE__ */ A(Pi, {
+		/* @__PURE__ */ A(Ru, {}),
+		!r && n.session ? /* @__PURE__ */ A(Fi, {
 			tone: "ember",
 			title: e("admin.common.needsNewer"),
 			children: e("admin.crashes.noOp")
@@ -19107,7 +19133,7 @@ function im() {
 									tone: "warn",
 									children: e("admin.crashes.new")
 								}) : null,
-								/* @__PURE__ */ A("small", { children: Da(t.time) })
+								/* @__PURE__ */ A("small", { children: Oa(t.time) })
 							]
 						}, t.name)),
 						l.length ? null : /* @__PURE__ */ A(K, {
@@ -19134,7 +19160,7 @@ function im() {
 				}),
 				sub: (() => {
 					let e = l.find((e) => e.name === m);
-					return e ? `${Oa(e.time)} · ${Ea(e.bytes)}` : void 0;
+					return e ? `${ka(e.time)} · ${Da(e.bytes)}` : void 0;
 				})(),
 				actions: /* @__PURE__ */ j(k, { children: [/* @__PURE__ */ A(U, {
 					"aria-label": e("admin.crashes.filterLabel"),
@@ -19150,7 +19176,7 @@ function im() {
 					children: e("common.copy")
 				})] }),
 				children: [
-					h.error ? /* @__PURE__ */ A(Pi, {
+					h.error ? /* @__PURE__ */ A(Fi, {
 						tone: "warn",
 						children: h.error.message
 					}) : null,
@@ -19175,25 +19201,25 @@ function im() {
 		})
 	] });
 }
-var am = Ka(im);
+var lm = qa(cm);
 // src/admin/pages/AdminSpawnersPage.tsx
-function om(e) {
+function um(e) {
 	return e ? e.min != null && e.max != null ? N("admin.spawners.outOfRange", {
-		field: sm(e.field),
+		field: dm(e.field),
 		min: e.min,
 		max: e.max
 	}) : e.field === "name" || e.field === "place" || e.field === "group" ? N("admin.spawners.nameRule", {
-		field: sm(e.field),
+		field: dm(e.field),
 		max: e.max ?? R.nameMax
-	}) : e.above == null ? e.min == null ? N("admin.spawners.fieldMissing", { field: sm(e.field) }) : N("admin.spawners.atLeast", {
-		field: sm(e.field),
+	}) : e.above == null ? e.min == null ? N("admin.spawners.fieldMissing", { field: dm(e.field) }) : N("admin.spawners.atLeast", {
+		field: dm(e.field),
 		min: e.min
 	}) : N("admin.spawners.above", {
-		field: sm(e.field),
+		field: dm(e.field),
 		min: e.above
 	}) : null;
 }
-function sm(e) {
+function dm(e) {
 	switch (e) {
 		case "name": return N("admin.spawners.name");
 		case "what": return N("admin.spawners.what");
@@ -19215,9 +19241,9 @@ function sm(e) {
 		default: return e;
 	}
 }
-function cm({ value: e, onChange: t, onStrength: n, id: r }) {
+function fm({ value: e, onChange: t, onStrength: n, id: r }) {
 	let i = P();
-	return /* @__PURE__ */ A(Pd, {
+	return /* @__PURE__ */ A(Rd, {
 		id: r,
 		"aria-label": i("admin.spawners.what"),
 		value: e,
@@ -19225,8 +19251,8 @@ function cm({ value: e, onChange: t, onStrength: n, id: r }) {
 		onStrength: n
 	});
 }
-function lm(e, t, n = {}) {
-	let r = P(), [i, a] = C(""), [o, s] = C(eo(null)), c = n.players !== !1 && e[0] ? `p:${e[0].entity}` : t[0] ? `pl:${t[0].name}` : "coords", l = i || c, u = [
+function pm(e, t, n = {}) {
+	let r = P(), [i, a] = w(""), [o, s] = w(to(null)), c = n.players !== !1 && e[0] ? `p:${e[0].entity}` : t[0] ? `pl:${t[0].name}` : "coords", l = i || c, u = [
 		...n.players === !1 ? [] : e.map((e) => ({
 			value: `p:${e.entity}`,
 			label: r("admin.items.atPlayer", { name: Z(e) })
@@ -19241,12 +19267,12 @@ function lm(e, t, n = {}) {
 		}
 	];
 	return {
-		ui: /* @__PURE__ */ j(k, { children: [/* @__PURE__ */ A(hi, {
+		ui: /* @__PURE__ */ j(k, { children: [/* @__PURE__ */ A(gi, {
 			"aria-label": r("admin.spawners.where"),
 			value: l,
 			onChange: a,
 			options: u
-		}), l === "coords" ? /* @__PURE__ */ A(ro, {
+		}), l === "coords" ? /* @__PURE__ */ A(io, {
 			value: o,
 			onChange: s
 		}) : null] }),
@@ -19260,11 +19286,11 @@ function lm(e, t, n = {}) {
 					z: t.z
 				} : (Y({ message: r("admin.spawners.playerGone") }), null);
 			}
-			let t = no(o);
+			let t = ro(o);
 			return t.error || !t.pos ? (Y({ message: t.error ?? r("admin.common.enterXyz") }), null) : t.pos;
 		},
 		set: (e) => {
-			e.place ? a(`pl:${e.place}`) : (a("coords"), s(eo(e.x != null && e.y != null && e.z != null ? {
+			e.place ? a(`pl:${e.place}`) : (a("coords"), s(to(e.x != null && e.y != null && e.z != null ? {
 				x: e.x,
 				y: e.y,
 				z: e.z
@@ -19272,7 +19298,7 @@ function lm(e, t, n = {}) {
 		}
 	};
 }
-function um({ level: e, health: t, damage: n, onChange: r }) {
+function mm({ level: e, health: t, damage: n, onChange: r }) {
 	let i = P(), a = i("admin.spawners.gameValue");
 	return /* @__PURE__ */ j("div", {
 		className: "ka-inline",
@@ -19325,25 +19351,25 @@ function um({ level: e, health: t, damage: n, onChange: r }) {
 		]
 	});
 }
-function dm() {
+function hm() {
 	return L("places_list", {}, {
 		enabled: z("places_list"),
 		staleTime: 1e4
 	});
 }
-var fm = (e, t) => e == null ? "-" : e <= t ? N("admin.spawners.soon") : N("admin.spawners.inDur", { dur: Ra((e - t) / 1e3) });
-function pm() {
-	let e = P(), t = Ja(), n = dm(), r = L("spawners_list", {}, { refetchInterval: 1e4 }), i = gr("spawners"), a = _r(r.data, i), [o, s] = C(null), c = i?.alive ?? a.reduce((e, t) => e + t.status.alive, 0), l = z("spawners_set"), u = z("places_set");
-	return /* @__PURE__ */ j(ka, { children: [
-		/* @__PURE__ */ A(di, {
+var gm = (e, t) => e == null ? "-" : e <= t ? N("admin.spawners.soon") : N("admin.spawners.inDur", { dur: za((e - t) / 1e3) });
+function _m() {
+	let e = P(), t = Ya(), n = hm(), r = L("spawners_list", {}, { refetchInterval: 1e4 }), i = _r("spawners"), a = vr(r.data, i), [o, s] = w(null), c = i?.alive ?? a.reduce((e, t) => e + t.status.alive, 0), l = z("spawners_set"), u = z("places_set");
+	return /* @__PURE__ */ j(Aa, { children: [
+		/* @__PURE__ */ A(fi, {
 			title: e("admin.spawners.title"),
 			sub: r.data ? e("admin.spawners.sub", {
 				n: a.length,
 				alive: c
 			}) : e("admin.spawners.subNone")
 		}),
-		/* @__PURE__ */ A(Pu, {}),
-		/* @__PURE__ */ j(qa, {
+		/* @__PURE__ */ A(Ru, {}),
+		/* @__PURE__ */ j(Ja, {
 			ops: ["spawners_list", "places_list"],
 			what: e("admin.spawners.what_"),
 			children: [!l && !u ? /* @__PURE__ */ A("p", {
@@ -19357,11 +19383,11 @@ function pm() {
 						gap: 22,
 						minWidth: 0
 					},
-					children: [/* @__PURE__ */ A(mm, {
+					children: [/* @__PURE__ */ A(vm, {
 						rows: a,
 						error: r.error?.message,
 						onEdit: s
-					}), /* @__PURE__ */ A(gm, {
+					}), /* @__PURE__ */ A(bm, {
 						players: t,
 						places: n.data ?? []
 					})]
@@ -19372,13 +19398,13 @@ function pm() {
 						minWidth: 0
 					},
 					children: [
-						o && l ? /* @__PURE__ */ A(hm, {
+						o && l ? /* @__PURE__ */ A(ym, {
 							spawner: o === "new" ? null : o,
 							players: t,
 							places: n.data ?? [],
 							onDone: () => s(null)
 						}, o === "new" ? "new" : o.id) : null,
-						/* @__PURE__ */ A(_m, {
+						/* @__PURE__ */ A(xm, {
 							players: t,
 							places: n.data ?? []
 						}),
@@ -19392,8 +19418,8 @@ function pm() {
 		})
 	] });
 }
-function mm({ rows: e, error: t, onEdit: n }) {
-	let r = P(), i = Ga(1e3), a = Fd(), o = z("spawners_set"), s = z("spawners_reset"), c = z("spawners_remove"), l = I("spawners_set", {
+function vm({ rows: e, error: t, onEdit: n }) {
+	let r = P(), i = Ka(1e3), a = zd(), o = z("spawners_set"), s = z("spawners_reset"), c = z("spawners_remove"), l = I("spawners_set", {
 		invalidates: ["spawners_list"],
 		onError: (e) => Y(e)
 	}), u = I("spawners_reset", {
@@ -19423,7 +19449,7 @@ function mm({ rows: e, error: t, onEdit: n }) {
 		children: [t ? /* @__PURE__ */ A("div", {
 			className: "k-error-text",
 			children: t
-		}) : null, /* @__PURE__ */ A(Yi, {
+		}) : null, /* @__PURE__ */ A(Xi, {
 			"aria-label": r("admin.spawners.listTitle"),
 			rows: e,
 			rowKey: (e) => e.id,
@@ -19442,7 +19468,7 @@ function mm({ rows: e, error: t, onEdit: n }) {
 						/* @__PURE__ */ A("span", {
 							className: "k-hint",
 							title: e.what,
-							children: /* @__PURE__ */ A(fu, { label: a(e.what) })
+							children: /* @__PURE__ */ A(mu, { label: a(e.what) })
 						})
 					] }),
 					sort: (e, t) => e.name.localeCompare(t.name)
@@ -19453,7 +19479,7 @@ function mm({ rows: e, error: t, onEdit: n }) {
 					width: "150px",
 					render: (e) => e.place ? /* @__PURE__ */ A(G, { children: e.place }) : /* @__PURE__ */ A("span", {
 						className: "k-mono",
-						children: Ha(e.pos)
+						children: Ua(e.pos)
 					})
 				},
 				{
@@ -19482,7 +19508,7 @@ function mm({ rows: e, error: t, onEdit: n }) {
 					key: "r",
 					header: r("admin.spawners.nextRespawn"),
 					width: "110px",
-					render: (e) => fm(e.status.nextRespawnAt, i)
+					render: (e) => gm(e.status.nextRespawnAt, i)
 				},
 				...o ? [{
 					key: "on",
@@ -19532,8 +19558,8 @@ function mm({ rows: e, error: t, onEdit: n }) {
 		})]
 	});
 }
-function hm({ spawner: e, players: t, places: n, onDone: r }) {
-	let i = P(), [a, o] = C(() => e ? {
+function ym({ spawner: e, players: t, places: n, onDone: r }) {
+	let i = P(), [a, o] = w(() => e ? {
 		id: e.id,
 		name: e.name,
 		what: e.what,
@@ -19557,7 +19583,7 @@ function hm({ spawner: e, players: t, places: n, onDone: r }) {
 		radius: R.radius.default,
 		spread: R.spread.default,
 		enabled: !0
-	}), s = lm(t, n), [c, l] = C(!1);
+	}), s = pm(t, n), [c, l] = w(!1);
 	e && !c && (l(!0), s.set(e));
 	let u = I("spawners_set", {
 		invalidates: ["spawners_list"],
@@ -19586,7 +19612,7 @@ function hm({ spawner: e, players: t, places: n, onDone: r }) {
 				/* @__PURE__ */ A(H, {
 					label: i("admin.spawners.what"),
 					hint: i("admin.spawners.whatHint"),
-					children: /* @__PURE__ */ A(cm, {
+					children: /* @__PURE__ */ A(fm, {
 						value: a.what,
 						onChange: (e) => d({ what: e }),
 						onStrength: d
@@ -19655,7 +19681,7 @@ function hm({ spawner: e, players: t, places: n, onDone: r }) {
 						onCommit: (e) => d({ radius: e ?? 0 })
 					})
 				}),
-				/* @__PURE__ */ A(um, {
+				/* @__PURE__ */ A(mm, {
 					level: a.level ?? null,
 					health: a.health ?? null,
 					damage: a.damage ?? null,
@@ -19669,7 +19695,7 @@ function hm({ spawner: e, players: t, places: n, onDone: r }) {
 				/* @__PURE__ */ A("p", {
 					className: "k-hint",
 					children: i("admin.spawners.rulesHint", {
-						respawn: Ra(a.respawnSeconds),
+						respawn: za(a.respawnSeconds),
 						radius: a.radius,
 						keep: Math.round(a.radius * 1.25)
 					})
@@ -19689,8 +19715,8 @@ function hm({ spawner: e, players: t, places: n, onDone: r }) {
 									y: void 0,
 									z: void 0
 								} : e
-							}, n = fr(t);
-							if (n) return Y({ message: om(n) });
+							}, n = pr(t);
+							if (n) return Y({ message: um(n) });
 							u.mutate(t);
 						},
 						children: i("common.save")
@@ -19704,8 +19730,8 @@ function hm({ spawner: e, players: t, places: n, onDone: r }) {
 		})
 	});
 }
-function gm({ players: e, places: t, at: n }) {
-	let r = P(), [i, a] = C(""), [o, s] = C(""), [c, l] = C(null), u = lm(e, [], {}), d = F("teleport"), f = z("places_set"), p = z("places_remove"), m = I("places_set", {
+function bm({ players: e, places: t, at: n }) {
+	let r = P(), [i, a] = w(""), [o, s] = w(""), [c, l] = w(null), u = pm(e, [], {}), d = F("teleport"), f = z("places_set"), p = z("places_remove"), m = I("places_set", {
 		invalidates: ["places_list"],
 		onSuccess: () => {
 			J(r("admin.spawners.placeSaved", { name: i })), a(""), s("");
@@ -19748,15 +19774,15 @@ function gm({ players: e, places: t, at: n }) {
 						}),
 						n ? /* @__PURE__ */ A("span", {
 							className: "k-mono",
-							children: Ha(n)
+							children: Ua(n)
 						}) : u.ui,
 						/* @__PURE__ */ A(B, {
 							size: "s",
 							loading: m.isPending,
 							disabled: t.length >= R.places,
 							onClick: () => {
-								let e = lr(i);
-								if (e) return Y({ message: om(e) });
+								let e = ur(i);
+								if (e) return Y({ message: um(e) });
 								if (o.length > R.noteMax) return Y({ message: r("admin.spawners.noteLong", { max: R.noteMax }) });
 								let t = n ?? u.resolve();
 								!t || "place" in t || m.mutate({
@@ -19776,13 +19802,13 @@ function gm({ players: e, places: t, at: n }) {
 					children: [/* @__PURE__ */ A("span", {
 						className: "k-hint",
 						children: r("admin.spawners.teleportWho")
-					}), /* @__PURE__ */ A(Ya, {
+					}), /* @__PURE__ */ A(Xa, {
 						value: c,
 						onChange: l,
 						players: e
 					})]
 				}) : null,
-				/* @__PURE__ */ A(Yi, {
+				/* @__PURE__ */ A(Xi, {
 					"aria-label": r("admin.spawners.placesTitle"),
 					rows: t,
 					rowKey: (e) => e.name,
@@ -19811,7 +19837,7 @@ function gm({ players: e, places: t, at: n }) {
 							width: "150px",
 							render: (e) => /* @__PURE__ */ A("span", {
 								className: "k-mono",
-								children: Ha(e.pos)
+								children: Ua(e.pos)
 							})
 						},
 						{
@@ -19849,12 +19875,12 @@ function gm({ players: e, places: t, at: n }) {
 		})
 	});
 }
-function _m({ players: e, places: t }) {
-	let n = P(), [r, i] = C(""), [a, o] = C(1), [s, c] = C({
+function xm({ players: e, places: t }) {
+	let n = P(), [r, i] = w(""), [a, o] = w(1), [s, c] = w({
 		level: null,
 		health: null,
 		damage: null
-	}), l = lm(e, t), u = z("creature_spawn"), d = I("creature_spawn", {
+	}), l = pm(e, t), u = z("creature_spawn"), d = I("creature_spawn", {
 		onSuccess: (e) => J(n("admin.creatures.spawned", {
 			n: e.entities.length,
 			list: e.entities.join(", ")
@@ -19863,8 +19889,8 @@ function _m({ players: e, places: t }) {
 	});
 	if (!u) return null;
 	let f = () => {
-		if (!r.trim()) return Y({ message: om({ field: "what" }) });
-		if (a < R.summonCount.min || a > R.summonCount.max) return Y({ message: om({
+		if (!r.trim()) return Y({ message: um({ field: "what" }) });
+		if (a < R.summonCount.min || a > R.summonCount.max) return Y({ message: um({
 			field: "count",
 			...R.summonCount
 		}) });
@@ -19886,7 +19912,7 @@ function _m({ players: e, places: t }) {
 			children: [
 				/* @__PURE__ */ A(H, {
 					label: n("admin.spawners.what"),
-					children: /* @__PURE__ */ A(cm, {
+					children: /* @__PURE__ */ A(fm, {
 						value: r,
 						onChange: i,
 						onStrength: (e) => c((t) => ({
@@ -19915,7 +19941,7 @@ function _m({ players: e, places: t }) {
 						})
 					})]
 				}),
-				/* @__PURE__ */ A(um, {
+				/* @__PURE__ */ A(mm, {
 					...s,
 					onChange: (e) => c((t) => ({
 						...t,
@@ -19935,12 +19961,12 @@ function _m({ players: e, places: t }) {
 		})
 	});
 }
-var vm = Ka(pm);
+var Sm = qa(_m);
 // src/admin/pages/AdminRaidsPage.tsx
-function ym() {
-	let e = P(), t = L("groups_list", {}, { staleTime: 1e4 }), n = L("raids_list", {}, { refetchInterval: 5e3 }), r = gr("raids")?.active ?? n.data?.active ?? [], [i, a] = C(null), [o, s] = C(null), c = z("raids_set"), l = z("groups_set"), u = z("raid_launch");
-	return /* @__PURE__ */ j(ka, { children: [
-		/* @__PURE__ */ A(di, {
+function Cm() {
+	let e = P(), t = L("groups_list", {}, { staleTime: 1e4 }), n = L("raids_list", {}, { refetchInterval: 5e3 }), r = _r("raids")?.active ?? n.data?.active ?? [], [i, a] = w(null), [o, s] = w(null), c = z("raids_set"), l = z("groups_set"), u = z("raid_launch");
+	return /* @__PURE__ */ j(Aa, { children: [
+		/* @__PURE__ */ A(fi, {
 			title: e("admin.raids.title"),
 			sub: e("admin.raids.sub", {
 				groups: t.data?.length ?? 0,
@@ -19948,8 +19974,8 @@ function ym() {
 				running: r.length
 			})
 		}),
-		/* @__PURE__ */ A(Pu, {}),
-		/* @__PURE__ */ j(qa, {
+		/* @__PURE__ */ A(Ru, {}),
+		/* @__PURE__ */ j(Ja, {
 			ops: ["groups_list", "raids_list"],
 			what: e("admin.raids.what_"),
 			children: [!c && !l && !u ? /* @__PURE__ */ A("p", {
@@ -19964,16 +19990,16 @@ function ym() {
 						minWidth: 0
 					},
 					children: [
-						/* @__PURE__ */ A(Cm, {
+						/* @__PURE__ */ A(Dm, {
 							active: r,
 							recent: n.data?.recent ?? []
 						}),
-						/* @__PURE__ */ A(wm, {
+						/* @__PURE__ */ A(Om, {
 							raids: n.data?.raids ?? [],
 							groups: t.data ?? [],
 							onEdit: s
 						}),
-						/* @__PURE__ */ A(Em, {
+						/* @__PURE__ */ A(Am, {
 							groups: t.data ?? [],
 							onEdit: a
 						})
@@ -19985,12 +20011,12 @@ function ym() {
 						minWidth: 0
 					},
 					children: [
-						o && c ? /* @__PURE__ */ A(Tm, {
+						o && c ? /* @__PURE__ */ A(km, {
 							raid: o === "new" ? null : o,
 							groups: t.data ?? [],
 							onDone: () => s(null)
 						}, o === "new" ? "new" : o.id) : null,
-						i && l ? /* @__PURE__ */ A(Om, {
+						i && l ? /* @__PURE__ */ A(Mm, {
 							group: i === "new" ? null : i,
 							onDone: () => a(null)
 						}, i === "new" ? "new" : i.name) : null,
@@ -20004,18 +20030,18 @@ function ym() {
 		})
 	] });
 }
-function bm() {
+function wm() {
 	let e = L("zones_list", {}, {
 		enabled: F("zones_list"),
 		staleTime: 15e3
-	}), t = dm();
+	}), t = hm();
 	return {
 		zones: (e.data ?? []).map((e) => e.name),
 		places: (t.data ?? []).map((e) => e.name)
 	};
 }
-function xm({ zone: e, place: t, onChange: n }) {
-	let r = P(), { zones: i, places: a } = bm(), o = e ? `z:${e}` : t ? `p:${t}` : "", s = [
+function Tm({ zone: e, place: t, onChange: n }) {
+	let r = P(), { zones: i, places: a } = wm(), o = e ? `z:${e}` : t ? `p:${t}` : "", s = [
 		{
 			value: "",
 			label: i.length || a.length ? r("admin.raids.pickTarget") : r("admin.raids.noTargets")
@@ -20029,7 +20055,7 @@ function xm({ zone: e, place: t, onChange: n }) {
 			label: r("admin.spawners.atPlace", { name: e })
 		}))
 	];
-	return /* @__PURE__ */ A(hi, {
+	return /* @__PURE__ */ A(gi, {
 		"aria-label": r("admin.raids.target"),
 		value: o,
 		options: s,
@@ -20045,7 +20071,7 @@ function xm({ zone: e, place: t, onChange: n }) {
 		})
 	});
 }
-function Sm(e, t) {
+function Em(e, t) {
 	switch (e.phase) {
 		case "warning": return /* @__PURE__ */ A(G, {
 			tone: "ember",
@@ -20062,8 +20088,8 @@ function Sm(e, t) {
 		default: return /* @__PURE__ */ A(G, { children: e.endReason ?? t("admin.raids.phaseOver") });
 	}
 }
-function Cm({ active: e, recent: t }) {
-	let n = P(), r = Ga(1e3), i = z("raid_stop"), a = I("raid_stop", {
+function Dm({ active: e, recent: t }) {
+	let n = P(), r = Ka(1e3), i = z("raid_stop"), a = I("raid_stop", {
 		invalidates: ["raids_list"],
 		onSuccess: () => J(n("admin.raids.stopped")),
 		onError: (e) => Y(e)
@@ -20083,7 +20109,7 @@ function Cm({ active: e, recent: t }) {
 			},
 			children: n("admin.raids.stopAll")
 		}) : null,
-		children: /* @__PURE__ */ A(Yi, {
+		children: /* @__PURE__ */ A(Xi, {
 			"aria-label": n("admin.raids.activeTitle"),
 			rows: o,
 			rowKey: (e) => e.run,
@@ -20109,7 +20135,7 @@ function Cm({ active: e, recent: t }) {
 					key: "p",
 					header: n("admin.players.colState"),
 					width: "120px",
-					render: (e) => Sm(e, n)
+					render: (e) => Em(e, n)
 				},
 				{
 					key: "a",
@@ -20126,7 +20152,7 @@ function Cm({ active: e, recent: t }) {
 					key: "w",
 					header: n("admin.raids.when"),
 					width: "130px",
-					render: (e) => e.phase === "over" ? "-" : e.phase === "warning" ? n("admin.spawners.inDur", { dur: Ra((e.startsAt - r) / 1e3) }) : n("admin.raids.endsIn", { dur: Ra((e.endsAt - r) / 1e3) })
+					render: (e) => e.phase === "over" ? "-" : e.phase === "warning" ? n("admin.spawners.inDur", { dur: za((e.startsAt - r) / 1e3) }) : n("admin.raids.endsIn", { dur: za((e.endsAt - r) / 1e3) })
 				},
 				{
 					key: "e",
@@ -20152,8 +20178,8 @@ function Cm({ active: e, recent: t }) {
 		})
 	});
 }
-function wm({ raids: e, groups: t, onEdit: n }) {
-	let r = P(), i = Ga(5e3), a = z("raids_set"), o = z("raids_remove"), s = z("raid_launch"), c = I("raid_launch", {
+function Om({ raids: e, groups: t, onEdit: n }) {
+	let r = P(), i = Ka(5e3), a = z("raids_set"), o = z("raids_remove"), s = z("raid_launch"), c = I("raid_launch", {
 		invalidates: ["raids_list"],
 		onSuccess: (e) => J(r("admin.raids.launched", {
 			name: e.name,
@@ -20177,7 +20203,7 @@ function wm({ raids: e, groups: t, onEdit: n }) {
 			onClick: () => n("new"),
 			children: r("admin.raids.addRaid")
 		}) : null,
-		children: /* @__PURE__ */ A(Yi, {
+		children: /* @__PURE__ */ A(Xi, {
 			"aria-label": r("admin.raids.raidsTitle"),
 			rows: e,
 			rowKey: (e) => e.id,
@@ -20215,9 +20241,9 @@ function wm({ raids: e, groups: t, onEdit: n }) {
 						tone: "info",
 						children: r("admin.raids.waiting")
 					}) : /* @__PURE__ */ j("span", { children: [
-						r("admin.raids.everyN", { dur: Ra(e.everyMinutes * 60) }),
+						r("admin.raids.everyN", { dur: za(e.everyMinutes * 60) }),
 						" · ",
-						e.nextAt ? r("admin.spawners.inDur", { dur: Ra((e.nextAt - i) / 1e3) }) : "-"
+						e.nextAt ? r("admin.spawners.inDur", { dur: za((e.nextAt - i) / 1e3) }) : "-"
 					] }) : /* @__PURE__ */ A(G, { children: r("admin.map.off") })
 				},
 				...s || a || o ? [{
@@ -20266,8 +20292,8 @@ function wm({ raids: e, groups: t, onEdit: n }) {
 		})
 	});
 }
-function Tm({ raid: e, groups: t, onDone: n }) {
-	let r = P(), [i, a] = C(() => e ? {
+function km({ raid: e, groups: t, onDone: n }) {
+	let r = P(), [i, a] = w(() => e ? {
 		id: e.id,
 		name: e.name,
 		group: e.group,
@@ -20292,7 +20318,7 @@ function Tm({ raid: e, groups: t, onDone: n }) {
 	})), s = I("raids_set", {
 		invalidates: ["raids_list"],
 		onSuccess: (e) => {
-			e.warning ? Wi.info(r("admin.raids.saved", { name: i.name }), e.warning, { ms: 0 }) : J(r("admin.raids.saved", { name: i.name })), n();
+			e.warning ? Gi.info(r("admin.raids.saved", { name: i.name }), e.warning, { ms: 0 }) : J(r("admin.raids.saved", { name: i.name })), n();
 		},
 		onError: (e) => Y(e)
 	});
@@ -20314,7 +20340,7 @@ function Tm({ raid: e, groups: t, onDone: n }) {
 					className: "ka-inline",
 					children: [/* @__PURE__ */ A(H, {
 						label: r("admin.raids.group"),
-						children: /* @__PURE__ */ A(hi, {
+						children: /* @__PURE__ */ A(gi, {
 							value: i.group,
 							onChange: (e) => o({ group: e }),
 							options: t.map((e) => ({
@@ -20327,7 +20353,7 @@ function Tm({ raid: e, groups: t, onDone: n }) {
 						})
 					}), /* @__PURE__ */ A(H, {
 						label: r("admin.raids.target"),
-						children: /* @__PURE__ */ A(xm, {
+						children: /* @__PURE__ */ A(Tm, {
 							zone: i.zone ?? null,
 							place: i.place ?? null,
 							onChange: o
@@ -20388,8 +20414,8 @@ function Tm({ raid: e, groups: t, onDone: n }) {
 					children: [/* @__PURE__ */ A(B, {
 						loading: s.isPending,
 						onClick: () => {
-							let e = mr(i);
-							if (e) return Y({ message: om(e) });
+							let e = hr(i);
+							if (e) return Y({ message: um(e) });
 							s.mutate(Object.fromEntries(Object.entries(i).filter(([, e]) => e != null)));
 						},
 						children: r("common.save")
@@ -20403,8 +20429,8 @@ function Tm({ raid: e, groups: t, onDone: n }) {
 		})
 	});
 }
-function Em({ groups: e, onEdit: t }) {
-	let n = P(), r = z("groups_set"), i = z("groups_remove"), a = z("raid_launch"), o = Fd(), s = I("groups_remove", {
+function Am({ groups: e, onEdit: t }) {
+	let n = P(), r = z("groups_set"), i = z("groups_remove"), a = z("raid_launch"), o = zd(), s = I("groups_remove", {
 		invalidates: ["groups_list"],
 		onError: (e) => Y(e)
 	}), c = I("raid_launch", {
@@ -20414,11 +20440,11 @@ function Em({ groups: e, onEdit: t }) {
 			n: e.total
 		})),
 		onError: (e) => Y(e)
-	}), [l, u] = C({
+	}), [l, u] = w({
 		zone: null,
 		place: null
 	}), d = (e) => {
-		if (!l.zone && !l.place) return Y({ message: om({ field: "target" }) });
+		if (!l.zone && !l.place) return Y({ message: um({ field: "target" }) });
 		c.mutate({
 			group: e.name,
 			...l.zone ? { zone: l.zone } : { place: l.place }
@@ -20443,11 +20469,11 @@ function Em({ groups: e, onEdit: t }) {
 				children: [/* @__PURE__ */ A("span", {
 					className: "k-hint",
 					children: n("admin.raids.launchAt")
-				}), /* @__PURE__ */ A(xm, {
+				}), /* @__PURE__ */ A(Tm, {
 					...l,
 					onChange: u
 				})]
-			}) : null, /* @__PURE__ */ A(Yi, {
+			}) : null, /* @__PURE__ */ A(Xi, {
 				"aria-label": n("admin.raids.groupsTitle"),
 				rows: e,
 				rowKey: (e) => e.name,
@@ -20473,7 +20499,7 @@ function Em({ groups: e, onEdit: t }) {
 								t ? ", " : "",
 								e.count,
 								"× ",
-								/* @__PURE__ */ A(fu, { label: o(e.what) }),
+								/* @__PURE__ */ A(mu, { label: o(e.what) }),
 								e.level ? ` L${e.level}` : ""
 							] }, t))
 						})
@@ -20519,7 +20545,7 @@ function Em({ groups: e, onEdit: t }) {
 		})
 	});
 }
-var Dm = () => ({
+var jm = () => ({
 	what: "",
 	count: 3,
 	level: null,
@@ -20527,8 +20553,8 @@ var Dm = () => ({
 	damage: null,
 	loot: "game"
 });
-function Om({ group: e, onDone: t }) {
-	let n = P(), [r, i] = C(e?.name ?? ""), [a, o] = C(e?.lines.map((e) => ({ ...e })) ?? [Dm()]), s = I("groups_set", {
+function Mm({ group: e, onDone: t }) {
+	let n = P(), [r, i] = w(e?.name ?? ""), [a, o] = w(e?.lines.map((e) => ({ ...e })) ?? [jm()]), s = I("groups_set", {
 		invalidates: ["groups_list"],
 		onSuccess: () => {
 			J(n("admin.raids.groupSaved", { name: r })), t();
@@ -20541,8 +20567,8 @@ function Om({ group: e, onDone: t }) {
 		let e = {
 			name: r.trim(),
 			lines: a
-		}, t = pr(e);
-		if (t) return Y({ message: om(t) });
+		}, t = mr(e);
+		if (t) return Y({ message: um(t) });
 		s.mutate({
 			name: e.name,
 			lines: a.map((e) => Object.fromEntries(Object.entries(e).filter(([, e]) => e != null)))
@@ -20572,17 +20598,17 @@ function Om({ group: e, onDone: t }) {
 							children: [/* @__PURE__ */ A("span", {
 								className: "k-label",
 								children: n("admin.raids.lineN", { n: t + 1 })
-							}), /* @__PURE__ */ A(ci, {
+							}), /* @__PURE__ */ A(li, {
 								size: "s",
 								label: n("admin.raids.removeLine", { n: t + 1 }),
-								icon: /* @__PURE__ */ A(We, { "aria-hidden": !0 }),
+								icon: /* @__PURE__ */ A(Ge, { "aria-hidden": !0 }),
 								disabled: a.length <= 1,
 								onClick: () => o((e) => e.filter((e, n) => n !== t))
 							})]
 						}),
 						/* @__PURE__ */ A(H, {
 							label: n("admin.spawners.what"),
-							children: /* @__PURE__ */ A(cm, {
+							children: /* @__PURE__ */ A(fm, {
 								value: e.what,
 								onChange: (e) => c(t, { what: e }),
 								onStrength: (e) => c(t, e)
@@ -20599,7 +20625,7 @@ function Om({ group: e, onDone: t }) {
 								onCommit: (e) => c(t, { count: e ?? R.count.min })
 							})
 						}),
-						/* @__PURE__ */ A(um, {
+						/* @__PURE__ */ A(mm, {
 							level: e.level ?? null,
 							health: e.health ?? null,
 							damage: e.damage ?? null,
@@ -20609,7 +20635,7 @@ function Om({ group: e, onDone: t }) {
 							className: "ka-inline",
 							children: [/* @__PURE__ */ A(H, {
 								label: n("admin.raids.loot"),
-								children: /* @__PURE__ */ A(_s, {
+								children: /* @__PURE__ */ A(vs, {
 									"aria-label": n("admin.raids.loot"),
 									value: u(e),
 									onChange: (e) => c(t, { loot: e === "labels" ? "" : e }),
@@ -20643,7 +20669,7 @@ function Om({ group: e, onDone: t }) {
 					size: "s",
 					variant: "ghost",
 					disabled: a.length >= R.groupLines,
-					onClick: () => o((e) => [...e, Dm()]),
+					onClick: () => o((e) => [...e, jm()]),
 					children: n("admin.raids.addLine")
 				}) }),
 				/* @__PURE__ */ j("div", {
@@ -20662,31 +20688,31 @@ function Om({ group: e, onDone: t }) {
 		})
 	});
 }
-var km = Ka(ym);
+var Nm = qa(Cm);
 // src/admin/pages/AdminTeamsPage.tsx
-function Am(e) {
+function Pm(e) {
 	if (!e) return null;
 	switch (e.field) {
-		case "name": return N("admin.teams.nameRule", { max: e.max ?? wr.nameMax });
+		case "name": return N("admin.teams.nameRule", { max: e.max ?? Tr.nameMax });
 		case "color": return N("admin.teams.colorRule");
 		case "members": return e.max ? N("admin.teams.membersMax", { max: e.max }) : N("admin.common.steamIdFormat");
 		case "leaders": return N("admin.teams.leadersRule");
 		default: return e.field;
 	}
 }
-var jm = (e) => N(`admin.teams.mode.${e}`);
-function Mm() {
-	let e = P(), t = L("teams_list", {}, { refetchInterval: 8e3 }), n = L("pvp_get", {}, { refetchInterval: 4e3 }), [r, i] = C(null), a = z("teams_set"), o = z("pvp_set"), s = t.data ?? [];
-	return /* @__PURE__ */ j(ka, { children: [
-		/* @__PURE__ */ A(di, {
+var Fm = (e) => N(`admin.teams.mode.${e}`);
+function Im() {
+	let e = P(), t = L("teams_list", {}, { refetchInterval: 8e3 }), n = L("pvp_get", {}, { refetchInterval: 4e3 }), [r, i] = w(null), a = z("teams_set"), o = z("pvp_set"), s = t.data ?? [];
+	return /* @__PURE__ */ j(Aa, { children: [
+		/* @__PURE__ */ A(fi, {
 			title: e("admin.teams.title"),
 			sub: e("admin.teams.sub", {
 				n: s.length,
-				max: wr.teams
+				max: Tr.teams
 			})
 		}),
-		/* @__PURE__ */ A(Pu, {}),
-		/* @__PURE__ */ j(qa, {
+		/* @__PURE__ */ A(Ru, {}),
+		/* @__PURE__ */ j(Ja, {
 			ops: ["teams_list", "pvp_get"],
 			what: e("admin.teams.title"),
 			children: [!a && !o ? /* @__PURE__ */ A("p", {
@@ -20700,11 +20726,11 @@ function Mm() {
 						gap: 22,
 						minWidth: 0
 					},
-					children: [/* @__PURE__ */ A(Nm, {
+					children: [/* @__PURE__ */ A(Lm, {
 						teams: s,
 						error: t.error?.message,
 						onEdit: i
-					}), /* @__PURE__ */ A(Im, {
+					}), /* @__PURE__ */ A(Bm, {
 						state: n.data,
 						teams: s
 					})]
@@ -20715,20 +20741,20 @@ function Mm() {
 						minWidth: 0
 					},
 					children: [
-						r && a ? /* @__PURE__ */ A(Pm, {
+						r && a ? /* @__PURE__ */ A(Rm, {
 							team: r === "new" ? null : r,
 							teams: s,
 							onDone: () => i(null)
 						}, r === "new" ? "new" : r.id) : null,
-						/* @__PURE__ */ A(Fm, { state: n.data }),
-						/* @__PURE__ */ A(Lm, {})
+						/* @__PURE__ */ A(zm, { state: n.data }),
+						/* @__PURE__ */ A(Vm, {})
 					]
 				})]
 			})]
 		})
 	] });
 }
-function Nm({ teams: e, error: t, onEdit: n }) {
+function Lm({ teams: e, error: t, onEdit: n }) {
 	let r = P(), i = z("teams_set"), a = z("teams_remove"), o = I("teams_remove", {
 		invalidates: [
 			"teams_list",
@@ -20743,14 +20769,14 @@ function Nm({ teams: e, error: t, onEdit: n }) {
 		sub: r("admin.teams.listSub"),
 		actions: i ? /* @__PURE__ */ A(B, {
 			size: "s",
-			disabled: e.length >= wr.teams,
+			disabled: e.length >= Tr.teams,
 			onClick: () => n("new"),
 			children: r("admin.teams.add")
 		}) : null,
 		children: [t ? /* @__PURE__ */ A("div", {
 			className: "k-error-text",
 			children: t
-		}) : null, /* @__PURE__ */ A(Yi, {
+		}) : null, /* @__PURE__ */ A(Xi, {
 			"aria-label": r("admin.teams.listTitle"),
 			rows: e,
 			rowKey: (e) => e.id,
@@ -20771,14 +20797,14 @@ function Nm({ teams: e, error: t, onEdit: n }) {
 								width: 12,
 								height: 12,
 								borderRadius: 3,
-								backgroundColor: Lr(t.color) ?? void 0,
+								backgroundColor: Rr(t.color) ?? void 0,
 								marginRight: 6
 							}
 						}),
 						/* @__PURE__ */ A("b", { children: t.name }),
 						t.createdBy ? /* @__PURE__ */ j("span", {
 							className: "k-hint",
-							children: [" ", r("admin.teams.byPlayer", { name: Hr(t.createdBy, e) })]
+							children: [" ", r("admin.teams.byPlayer", { name: Ur(t.createdBy, e) })]
 						}) : null
 					] }),
 					sort: (e, t) => e.name.localeCompare(t.name)
@@ -20788,7 +20814,7 @@ function Nm({ teams: e, error: t, onEdit: n }) {
 					header: r("admin.teams.members"),
 					render: (e) => /* @__PURE__ */ A("span", {
 						style: { fontSize: 15 },
-						children: e.members.map((t) => Hr(t, [e]) + (e.leaders.includes(t) ? " ★" : "")).join(", ") || /* @__PURE__ */ A("span", {
+						children: e.members.map((t) => Ur(t, [e]) + (e.leaders.includes(t) ? " ★" : "")).join(", ") || /* @__PURE__ */ A("span", {
 							className: "k-muted",
 							children: r("admin.teams.nobody")
 						})
@@ -20840,8 +20866,8 @@ function Nm({ teams: e, error: t, onEdit: n }) {
 		})]
 	});
 }
-function Pm({ team: e, teams: t, onDone: n }) {
-	let r = P(), i = Ja(), [a, o] = C(() => e ? {
+function Rm({ team: e, teams: t, onDone: n }) {
+	let r = P(), i = Ya(), [a, o] = w(() => e ? {
 		id: e.id,
 		name: e.name,
 		color: e.color,
@@ -20871,10 +20897,10 @@ function Pm({ team: e, teams: t, onDone: n }) {
 		...t,
 		...e
 	})), u = a.members ?? [], d = a.leaders ?? [], f = (n) => t.find((t) => t.id !== e?.id && t.members.includes(n)), p = (e) => {
-		let n = lo(e, !0);
+		let n = uo(e, !0);
 		if (n) return Y({ message: n });
 		if (f(e)) return Y({ message: r("admin.teams.inOther", {
-			name: Hr(e, t, s),
+			name: Ur(e, t, s),
 			team: f(e).name
 		}) });
 		u.includes(e) || l({ members: [...u, e] });
@@ -20889,7 +20915,7 @@ function Pm({ team: e, teams: t, onDone: n }) {
 					label: r("admin.teams.name"),
 					children: /* @__PURE__ */ A(U, {
 						value: a.name,
-						maxLength: wr.nameMax,
+						maxLength: Tr.nameMax,
 						onChange: (e) => l({ name: e.target.value })
 					})
 				}),
@@ -20897,7 +20923,7 @@ function Pm({ team: e, teams: t, onDone: n }) {
 					className: "ka-inline",
 					children: [/* @__PURE__ */ A(H, {
 						label: r("admin.teams.color"),
-						children: /* @__PURE__ */ A(bs, {
+						children: /* @__PURE__ */ A(xs, {
 							"aria-label": r("admin.teams.color"),
 							value: a.color ?? "#3e63dd",
 							onChange: (e) => l({ color: e })
@@ -20921,7 +20947,7 @@ function Pm({ team: e, teams: t, onDone: n }) {
 								/* @__PURE__ */ j("span", {
 									style: { minWidth: 140 },
 									children: [
-										Hr(e, t, s),
+										Ur(e, t, s),
 										" ",
 										/* @__PURE__ */ A("span", {
 											className: "k-hint k-mono",
@@ -20950,12 +20976,12 @@ function Pm({ team: e, teams: t, onDone: n }) {
 						})
 					})
 				}),
-				/* @__PURE__ */ A(dd, {
+				/* @__PURE__ */ A(hd, {
 					"aria-label": r("admin.teams.addById"),
 					placeholder: r("admin.pick.player.add"),
 					value: "",
 					exclude: u,
-					disabled: u.length >= wr.members,
+					disabled: u.length >= Tr.members,
 					onChange: (e) => {
 						e && p(e);
 					}
@@ -20968,8 +20994,8 @@ function Pm({ team: e, teams: t, onDone: n }) {
 							let e = {
 								...a,
 								name: a.name.trim()
-							}, t = Rr(e);
-							if (t) return Y({ message: Am(t) });
+							}, t = zr(e);
+							if (t) return Y({ message: Pm(t) });
 							c.mutate(e);
 						},
 						children: r("common.save")
@@ -20983,10 +21009,10 @@ function Pm({ team: e, teams: t, onDone: n }) {
 		})
 	});
 }
-function Fm({ state: e }) {
+function zm({ state: e }) {
 	let t = P(), n = z("pvp_set"), r = I("pvp_set", {
 		invalidates: ["pvp_get"],
-		onSuccess: (e) => J(t("admin.teams.pvpSaved", { mode: jm(e.mode) })),
+		onSuccess: (e) => J(t("admin.teams.pvpSaved", { mode: Fm(e.mode) })),
 		onError: (e) => Y(e)
 	});
 	return e ? /* @__PURE__ */ A(V, {
@@ -20995,11 +21021,11 @@ function Fm({ state: e }) {
 		children: /* @__PURE__ */ j("div", {
 			className: "k-stack",
 			children: [
-				e.available ? e.reason ? /* @__PURE__ */ A(Pi, {
+				e.available ? e.reason ? /* @__PURE__ */ A(Fi, {
 					tone: "warn",
 					title: t("admin.teams.pvpProblem"),
 					children: e.reason
-				}) : null : /* @__PURE__ */ A(Pi, {
+				}) : null : /* @__PURE__ */ A(Fi, {
 					tone: "warn",
 					title: t("admin.teams.pvpUnavailable"),
 					children: e.reason ?? ""
@@ -21007,21 +21033,21 @@ function Fm({ state: e }) {
 				/* @__PURE__ */ A(H, {
 					label: t("admin.teams.mode.label"),
 					hint: t(`admin.teams.modeHint.${e.mode}`),
-					children: /* @__PURE__ */ A(_s, {
+					children: /* @__PURE__ */ A(vs, {
 						"aria-label": t("admin.teams.mode.label"),
 						value: e.mode,
 						disabled: !n,
 						onChange: async (n) => {
 							let i = n;
 							i !== e.mode && (i === "off" || await X({
-								title: t("admin.teams.pvpOnTitle", { mode: jm(i) }),
+								title: t("admin.teams.pvpOnTitle", { mode: Fm(i) }),
 								body: /* @__PURE__ */ A("p", { children: t("admin.teams.pvpOnBody") }),
 								ok: t("admin.teams.turnOn")
 							})) && r.mutate({ mode: i });
 						},
-						options: Tr.map((e) => ({
+						options: Er.map((e) => ({
 							value: e,
-							label: jm(e)
+							label: Fm(e)
 						}))
 					})
 				}),
@@ -21046,12 +21072,12 @@ function Fm({ state: e }) {
 		})
 	}) : null;
 }
-function Im({ state: e, teams: t }) {
+function Bm({ state: e, teams: t }) {
 	let n = P();
 	return !e || e.mode === "off" ? null : /* @__PURE__ */ A(V, {
 		title: n("admin.teams.nowTitle"),
 		sub: n("admin.teams.nowSub"),
-		children: /* @__PURE__ */ A(Yi, {
+		children: /* @__PURE__ */ A(Xi, {
 			"aria-label": n("admin.teams.nowTitle"),
 			rows: e.players,
 			rowKey: (e) => String(e.entity),
@@ -21097,7 +21123,7 @@ function Im({ state: e, teams: t }) {
 		})
 	});
 }
-function Lm() {
+function Vm() {
 	let e = P(), t = [
 		["/team", e("admin.teams.cmd.show")],
 		["/team create <name>", e("admin.teams.cmd.create")],
@@ -21111,7 +21137,7 @@ function Lm() {
 	];
 	return /* @__PURE__ */ A(V, {
 		title: e("admin.teams.cmdTitle"),
-		sub: e("admin.teams.cmdSub", { minutes: wr.inviteMinutes }),
+		sub: e("admin.teams.cmdSub", { minutes: Tr.inviteMinutes }),
 		children: /* @__PURE__ */ A("table", {
 			className: "ka-kv",
 			children: /* @__PURE__ */ A("tbody", { children: t.map(([e, t]) => /* @__PURE__ */ j("tr", { children: [/* @__PURE__ */ A("td", {
@@ -21125,48 +21151,48 @@ function Lm() {
 		})
 	});
 }
-var Rm = Ka(Mm), zm = (e) => N(`admin.bases.kind.${e === "other" ? "misc" : e}`), Bm = (e) => N(`admin.bases.deny.${e}`);
-function Vm(e) {
+var Hm = qa(Im), Um = (e) => N(`admin.bases.kind.${e === "other" ? "misc" : e}`), Wm = (e) => N(`admin.bases.deny.${e}`);
+function Gm(e) {
 	if (!e) return null;
 	switch (e.field) {
 		case "deny": return N("admin.bases.pickDeny");
 		case "owners": return N("admin.bases.teamOrPlayers");
 		case "players": return N("admin.common.steamIdFormat");
 		case "slots": return N("admin.bases.slotsRule");
-		case "label": return N("admin.bases.labelRule", { max: e.max ?? wr.labelMax });
+		case "label": return N("admin.bases.labelRule", { max: e.max ?? Tr.labelMax });
 		default: return e.field;
 	}
 }
-function Hm(e, t, n, r) {
-	return e ? N("admin.bases.teamOwner", { name: n.find((t) => t.id === e)?.name ?? e }) : t.length ? t.map((e) => Hr(e, n, r)).join(", ") : N("admin.bases.noOwner");
+function Km(e, t, n, r) {
+	return e ? N("admin.bases.teamOwner", { name: n.find((t) => t.id === e)?.name ?? e }) : t.length ? t.map((e) => Ur(e, n, r)).join(", ") : N("admin.bases.noOwner");
 }
-var Um = (e) => e.templateName ? {
-	name: ou(e.templateName),
+var qm = (e) => e.templateName ? {
+	name: cu(e.templateName),
 	guess: !0
 } : {
 	name: N("admin.bases.object"),
 	guess: !1
 };
-function Wm() {
-	let e = Ja(), t = /* @__PURE__ */ new Map();
+function Jm() {
+	let e = Ya(), t = /* @__PURE__ */ new Map();
 	for (let n of e) n.steamId && t.set(n.steamId, Z(n));
 	return t;
 }
-function Gm() {
+function Ym() {
 	let e = P(), t = L("bases_list", {}, { refetchInterval: 1e4 }), n = L("teams_list", {}, { staleTime: 1e4 }), r = L("objects_list", {}, {
 		refetchInterval: 1e4,
 		enabled: z("objects_list")
-	}), i = z("bases_set"), a = z("objects_protect"), [o, s] = C(null), [c, l] = C(null), u = t.data ?? [], d = n.data ?? [];
-	return /* @__PURE__ */ j(ka, { children: [
-		/* @__PURE__ */ A(di, {
+	}), i = z("bases_set"), a = z("objects_protect"), [o, s] = w(null), [c, l] = w(null), u = t.data ?? [], d = n.data ?? [];
+	return /* @__PURE__ */ j(Aa, { children: [
+		/* @__PURE__ */ A(fi, {
 			title: e("admin.bases.title"),
 			sub: e("admin.bases.sub", {
 				n: u.filter((e) => e.present).length,
 				on: u.filter((e) => e.protect.on).length
 			})
 		}),
-		/* @__PURE__ */ A(Pu, {}),
-		/* @__PURE__ */ j(qa, {
+		/* @__PURE__ */ A(Ru, {}),
+		/* @__PURE__ */ j(Ja, {
 			ops: ["bases_list"],
 			what: e("admin.bases.title"),
 			children: [!i && !a ? /* @__PURE__ */ A("p", {
@@ -21180,12 +21206,12 @@ function Gm() {
 						gap: 22,
 						minWidth: 0
 					},
-					children: [/* @__PURE__ */ A(Km, {
+					children: [/* @__PURE__ */ A(Xm, {
 						bases: u,
 						teams: d,
 						error: t.error?.message,
 						onEdit: s
-					}), r.data ? /* @__PURE__ */ A(Ym, {
+					}), r.data ? /* @__PURE__ */ A($m, {
 						objects: r.data,
 						teams: d,
 						onEdit: l
@@ -21197,17 +21223,17 @@ function Gm() {
 						minWidth: 0
 					},
 					children: [
-						o && i ? /* @__PURE__ */ A(Jm, {
+						o && i ? /* @__PURE__ */ A(Qm, {
 							base: o,
 							teams: d,
 							onDone: () => s(null)
 						}, o.key) : null,
-						c && a ? /* @__PURE__ */ A(Xm, {
+						c && a ? /* @__PURE__ */ A(eh, {
 							lock: c === "new" ? null : c,
 							teams: d,
 							onDone: () => l(null)
 						}, c === "new" ? "new" : c.id) : null,
-						/* @__PURE__ */ A(Qm, {}),
+						/* @__PURE__ */ A(nh, {}),
 						/* @__PURE__ */ A("p", {
 							className: "k-hint",
 							children: e("admin.bases.footHint")
@@ -21218,11 +21244,11 @@ function Gm() {
 		})
 	] });
 }
-function Km({ bases: e, teams: t, error: n, onEdit: r }) {
-	let a = P(), o = Wm(), s = i(), c = Zo((e) => e.set), l = z("bases_set"), u = F("altars_list"), d = L("altars_list", {}, {
+function Xm({ bases: e, teams: t, error: n, onEdit: r }) {
+	let a = P(), o = Jm(), s = i(), c = Qo((e) => e.set), l = z("bases_set"), u = F("altars_list"), d = L("altars_list", {}, {
 		enabled: u,
 		refetchInterval: 15e3
-	}), [f, p] = C({}), [m, h] = C(0), g = m ? [...e].sort((e, t) => (e.name ?? "").localeCompare(t.name ?? "") * m) : e, _ = (e) => {
+	}), [f, p] = w({}), [m, h] = w(0), g = m ? [...e].sort((e, t) => (e.name ?? "").localeCompare(t.name ?? "") * m) : e, _ = (e) => {
 		e.pos && (c({
 			x: e.pos.x,
 			z: e.pos.z,
@@ -21283,17 +21309,17 @@ function Km({ bases: e, teams: t, error: n, onEdit: r }) {
 				})
 			}) : /* @__PURE__ */ A("div", {
 				className: "ka-bases-body",
-				children: g.map((e) => /* @__PURE__ */ A(qm, {
+				children: g.map((e) => /* @__PURE__ */ A(Zm, {
 					base: e,
-					lines: Ks(e, u ? d.data : null),
+					lines: qs(e, u ? d.data : null),
 					listed: u && !d.error,
 					open: !!f[e.key],
 					onToggle: () => p((t) => ({
 						...t,
 						[e.key]: !t[e.key]
 					})),
-					owner: Hm(e.team, e.players, t, o),
-					founder: e.founder ? Hr(e.founder, t, o) : null,
+					owner: Km(e.team, e.players, t, o),
+					founder: e.founder ? Ur(e.founder, t, o) : null,
 					onEdit: l ? () => r(e) : void 0,
 					onShow: _
 				}, e.key))
@@ -21301,7 +21327,7 @@ function Km({ bases: e, teams: t, error: n, onEdit: r }) {
 		})]
 	});
 }
-function qm({ base: e, lines: t, listed: n, open: r, onToggle: i, owner: a, founder: o, onEdit: s, onShow: c }) {
+function Zm({ base: e, lines: t, listed: n, open: r, onToggle: i, owner: a, founder: o, onEdit: s, onShow: c }) {
 	let l = P(), u = e.name || l("admin.bases.unnamed"), d = `base-altars-${e.key}`;
 	return /* @__PURE__ */ j("div", {
 		className: q("ka-base", r && "open"),
@@ -21323,11 +21349,11 @@ function qm({ base: e, lines: t, listed: n, open: r, onToggle: i, owner: a, foun
 							"data-testid": `base-expand-${e.key}`,
 							onClick: i,
 							children: [
-								/* @__PURE__ */ A(ne, {
+								/* @__PURE__ */ A(re, {
 									className: "ka-base-chev",
 									"aria-hidden": !0
 								}),
-								/* @__PURE__ */ A(se, {
+								/* @__PURE__ */ A(ce, {
 									className: "ka-base-flame",
 									"aria-hidden": !0
 								}),
@@ -21346,7 +21372,7 @@ function qm({ base: e, lines: t, listed: n, open: r, onToggle: i, owner: a, foun
 				/* @__PURE__ */ A("div", {
 					role: "cell",
 					className: "ka-base-where k-mono",
-					children: e.min && e.max ? Ha({
+					children: e.min && e.max ? Ua({
 						x: (e.min.x + e.max.x) / 2,
 						y: (e.min.y + e.max.y) / 2,
 						z: (e.min.z + e.max.z) / 2
@@ -21399,7 +21425,7 @@ function qm({ base: e, lines: t, listed: n, open: r, onToggle: i, owner: a, foun
 					className: q("ka-base-altar", e.abandoned && "off"),
 					style: { transitionDelay: r ? `${60 + t * 45}ms` : "0ms" },
 					children: [
-						/* @__PURE__ */ A(se, {
+						/* @__PURE__ */ A(ce, {
 							className: "ka-base-altar-icon",
 							"aria-hidden": !0
 						}),
@@ -21430,22 +21456,22 @@ function qm({ base: e, lines: t, listed: n, open: r, onToggle: i, owner: a, foun
 							tabIndex: r ? void 0 : -1,
 							"data-testid": e.entity == null ? void 0 : `base-altar-${e.entity}-show`,
 							onClick: () => c(e),
-							children: [/* @__PURE__ */ A(ye, { "aria-hidden": !0 }), l("admin.zones.showOnMap")]
+							children: [/* @__PURE__ */ A(be, { "aria-hidden": !0 }), l("admin.zones.showOnMap")]
 						}) : null
 					]
 				}, e.id || t)), !n && t.some((e) => !e.pos) ? /* @__PURE__ */ A("p", {
 					className: "k-hint ka-base-altars-hint",
 					"data-testid": "base-altars-hint",
-					children: l("admin.bases.altarsNoList", { version: Vs })
+					children: l("admin.bases.altarsNoList", { version: Hs })
 				}) : null]
 			}) })
 		}) : null]
 	});
 }
-function Jm({ base: e, teams: t, onDone: n }) {
-	let r = P(), i = Wm(), [a, o] = C(e.team), [s, c] = C(e.players), [l, u] = C(e.founder ?? ""), [d, f] = C(() => e.protect.on ? e.protect : {
+function Qm({ base: e, teams: t, onDone: n }) {
+	let r = P(), i = Jm(), [a, o] = w(e.team), [s, c] = w(e.players), [l, u] = w(e.founder ?? ""), [d, f] = w(() => e.protect.on ? e.protect : {
 		...e.protect,
-		kinds: e.protect.kinds.length ? e.protect.kinds : [...Dr]
+		kinds: e.protect.kinds.length ? e.protect.kinds : [...Or]
 	}), p = I("bases_set", {
 		invalidates: ["bases_list", "zones_list"],
 		onSuccess: () => {
@@ -21464,7 +21490,7 @@ function Jm({ base: e, teams: t, onDone: n }) {
 			children: [
 				/* @__PURE__ */ A(H, {
 					label: r("admin.bases.ownerTeam"),
-					children: /* @__PURE__ */ A(rd, {
+					children: /* @__PURE__ */ A(sd, {
 						"aria-label": r("admin.bases.ownerTeam"),
 						teams: t,
 						value: a,
@@ -21480,7 +21506,7 @@ function Jm({ base: e, teams: t, onDone: n }) {
 						children: [s.map((e) => /* @__PURE__ */ j("div", {
 							className: "ka-inline",
 							children: [/* @__PURE__ */ j("span", { children: [
-								Hr(e, t, i),
+								Ur(e, t, i),
 								" ",
 								/* @__PURE__ */ A("span", {
 									className: "k-hint k-mono",
@@ -21492,14 +21518,14 @@ function Jm({ base: e, teams: t, onDone: n }) {
 								onClick: () => c(s.filter((t) => t !== e)),
 								children: r("common.remove")
 							})]
-						}, e)), /* @__PURE__ */ A(dd, {
+						}, e)), /* @__PURE__ */ A(hd, {
 							"aria-label": r("admin.bases.addPlayer"),
 							placeholder: r("admin.pick.player.add"),
 							value: "",
 							exclude: s,
 							onChange: (e) => {
 								if (!e) return;
-								let t = lo(e, !0);
+								let t = uo(e, !0);
 								if (t) return Y({ message: t });
 								s.includes(e) || c([...s, e]);
 							}
@@ -21509,7 +21535,7 @@ function Jm({ base: e, teams: t, onDone: n }) {
 				/* @__PURE__ */ A(H, {
 					label: r("admin.bases.founder"),
 					hint: r("admin.bases.founderHint"),
-					children: /* @__PURE__ */ A(dd, {
+					children: /* @__PURE__ */ A(hd, {
 						"aria-label": r("admin.bases.founder"),
 						value: l,
 						onChange: u
@@ -21531,14 +21557,14 @@ function Jm({ base: e, teams: t, onDone: n }) {
 						hint: r("admin.bases.privateHint"),
 						children: /* @__PURE__ */ A("div", {
 							className: "ka-flags",
-							children: Or.map((e) => /* @__PURE__ */ j("label", { children: [
+							children: kr.map((e) => /* @__PURE__ */ j("label", { children: [
 								/* @__PURE__ */ A("input", {
 									type: "checkbox",
 									checked: d.kinds.includes(e),
 									onChange: (t) => m({ kinds: t.target.checked ? [...d.kinds, e] : d.kinds.filter((t) => t !== e) })
 								}),
 								" ",
-								zm(e)
+								Um(e)
 							] }, e))
 						})
 					}),
@@ -21574,7 +21600,7 @@ function Jm({ base: e, teams: t, onDone: n }) {
 					children: [/* @__PURE__ */ A(B, {
 						loading: p.isPending,
 						onClick: async () => {
-							if (l && lo(l, !0)) return Y({ message: lo(l, !0) });
+							if (l && uo(l, !0)) return Y({ message: uo(l, !0) });
 							(!d.on || a || s.length || await X({
 								title: r("admin.bases.noOwnerTitle"),
 								body: /* @__PURE__ */ A("p", { children: d.allowAdmins ? r("admin.bases.noOwnerAdmins") : r("admin.bases.noOwnerBody") }),
@@ -21598,8 +21624,8 @@ function Jm({ base: e, teams: t, onDone: n }) {
 		})
 	});
 }
-function Ym({ objects: e, teams: t, onEdit: n }) {
-	let r = P(), i = Wm(), a = z("objects_protect"), o = z("objects_remove"), s = I("objects_remove", {
+function $m({ objects: e, teams: t, onEdit: n }) {
+	let r = P(), i = Jm(), a = z("objects_protect"), o = z("objects_remove"), s = I("objects_remove", {
 		invalidates: ["objects_list"],
 		onSuccess: () => J(r("admin.bases.unlocked")),
 		onError: (e) => Y(e)
@@ -21608,15 +21634,15 @@ function Ym({ objects: e, teams: t, onEdit: n }) {
 		title: r("admin.bases.locksTitle"),
 		sub: r("admin.bases.locksSub", {
 			n: e.length,
-			max: wr.objects
+			max: Tr.objects
 		}),
 		actions: a ? /* @__PURE__ */ A(B, {
 			size: "s",
-			disabled: e.length >= wr.objects,
+			disabled: e.length >= Tr.objects,
 			onClick: () => n("new"),
 			children: r("admin.bases.lockNew")
 		}) : null,
-		children: /* @__PURE__ */ A(Yi, {
+		children: /* @__PURE__ */ A(Xi, {
 			"aria-label": r("admin.bases.locksTitle"),
 			rows: e,
 			rowKey: (e) => e.id,
@@ -21630,11 +21656,11 @@ function Ym({ objects: e, teams: t, onEdit: n }) {
 					key: "n",
 					header: r("admin.bases.object"),
 					render: (e) => /* @__PURE__ */ j("span", { children: [
-						/* @__PURE__ */ A("b", { children: e.label || /* @__PURE__ */ A(fu, { label: Um(e) }) }),
+						/* @__PURE__ */ A("b", { children: e.label || /* @__PURE__ */ A(mu, { label: qm(e) }) }),
 						" ",
 						e.label ? /* @__PURE__ */ A("span", {
 							className: "k-hint",
-							children: /* @__PURE__ */ A(fu, { label: Um(e) })
+							children: /* @__PURE__ */ A(mu, { label: qm(e) })
 						}) : null
 					] })
 				},
@@ -21644,13 +21670,13 @@ function Ym({ objects: e, teams: t, onEdit: n }) {
 					width: "150px",
 					render: (e) => /* @__PURE__ */ A("span", {
 						className: "k-mono",
-						children: Ha(e.pos)
+						children: Ua(e.pos)
 					})
 				},
 				{
 					key: "o",
 					header: r("admin.bases.owner"),
-					render: (e) => Hm(e.team, e.players, t, i)
+					render: (e) => Km(e.team, e.players, t, i)
 				},
 				{
 					key: "d",
@@ -21658,7 +21684,7 @@ function Ym({ objects: e, teams: t, onEdit: n }) {
 					render: (e) => /* @__PURE__ */ j("span", {
 						className: "k-muted",
 						style: { fontSize: 15 },
-						children: [e.deny.map(Bm).join(", "), e.slots ? ` (${r("admin.bases.slotsShort", { list: Vr(e.slots) })})` : ""]
+						children: [e.deny.map(Wm).join(", "), e.slots ? ` (${r("admin.bases.slotsShort", { list: Hr(e.slots) })})` : ""]
 					})
 				},
 				{
@@ -21667,7 +21693,7 @@ function Ym({ objects: e, teams: t, onEdit: n }) {
 					width: "130px",
 					render: (e) => e.entity == null ? /* @__PURE__ */ A(G, {
 						tone: "warn",
-						title: e.missingSince ? Da(e.missingSince) : void 0,
+						title: e.missingSince ? Oa(e.missingSince) : void 0,
 						children: r("admin.bases.missing")
 					}) : /* @__PURE__ */ A(G, {
 						tone: "ok",
@@ -21690,7 +21716,7 @@ function Ym({ objects: e, teams: t, onEdit: n }) {
 							variant: "ghost",
 							onClick: async () => {
 								await X({
-									title: r("admin.bases.unlockTitle", { name: e.label || Um(e).name }),
+									title: r("admin.bases.unlockTitle", { name: e.label || qm(e).name }),
 									body: /* @__PURE__ */ A("p", { children: r("admin.bases.unlockBody") }),
 									ok: r("admin.bases.unlock")
 								}) && s.mutate({ id: e.id });
@@ -21703,12 +21729,12 @@ function Ym({ objects: e, teams: t, onEdit: n }) {
 		})
 	});
 }
-function Xm({ lock: e, teams: t, entity: n, onDone: r }) {
-	let i = P(), [a, o] = C(!e || e.entity != null), [s, c] = C(e?.entity ?? n ?? null), [l, u] = C(e?.template ?? ""), [d, f] = C(e ? {
+function eh({ lock: e, teams: t, entity: n, onDone: r }) {
+	let i = P(), [a, o] = w(!e || e.entity != null), [s, c] = w(e?.entity ?? n ?? null), [l, u] = w(e?.template ?? ""), [d, f] = w(e ? {
 		x: String(e.pos.x),
 		y: String(e.pos.y),
 		z: String(e.pos.z)
-	} : eo(null)), [p, m] = C(e?.deny ?? [...Ar]), [h, g] = C(e?.team ?? null), [_, v] = C(e?.players ?? []), y = Wm(), [b, x] = C(Vr(e?.slots)), [S, w] = C(e?.label ?? ""), [T, E] = C(e?.allowAdmins ?? !0), ee = z("objects_protect"), D = F("world_chests"), O = I("objects_protect", {
+	} : to(null)), [p, m] = w(e?.deny ?? [...jr]), [h, g] = w(e?.team ?? null), [_, v] = w(e?.players ?? []), y = Jm(), [b, x] = w(Hr(e?.slots)), [S, C] = w(e?.label ?? ""), [T, E] = w(e?.allowAdmins ?? !0), ee = z("objects_protect"), D = F("world_chests"), O = I("objects_protect", {
 		invalidates: ["objects_list"],
 		onSuccess: () => {
 			J(i("admin.bases.lockSaved")), r?.();
@@ -21716,7 +21742,7 @@ function Xm({ lock: e, teams: t, entity: n, onDone: r }) {
 		onError: (e) => Y(e)
 	});
 	return ee ? /* @__PURE__ */ A(V, {
-		title: e ? i("admin.bases.lockEditTitle", { name: e.label || Um(e).name }) : i("admin.bases.lockNewTitle"),
+		title: e ? i("admin.bases.lockEditTitle", { name: e.label || qm(e).name }) : i("admin.bases.lockNewTitle"),
 		sub: i("admin.bases.lockSub"),
 		children: /* @__PURE__ */ j("div", {
 			className: "k-stack",
@@ -21729,7 +21755,7 @@ function Xm({ lock: e, teams: t, entity: n, onDone: r }) {
 				a ? /* @__PURE__ */ j(k, { children: [/* @__PURE__ */ A(H, {
 					label: i("admin.bases.entity"),
 					hint: i(D ? "admin.bases.entityHint" : "admin.bases.entityWhy"),
-					children: /* @__PURE__ */ A(gi, {
+					children: /* @__PURE__ */ A(_i, {
 						"aria-label": i("admin.bases.entity"),
 						value: s,
 						integer: !0,
@@ -21738,7 +21764,7 @@ function Xm({ lock: e, teams: t, entity: n, onDone: r }) {
 						onCommit: (e) => c(Number.isFinite(e) ? e : null),
 						style: { width: 120 }
 					})
-				}), D && !e ? /* @__PURE__ */ A(Zm, {
+				}), D && !e ? /* @__PURE__ */ A(th, {
 					picked: s,
 					onPick: c
 				}) : null] }) : /* @__PURE__ */ j("div", {
@@ -21753,7 +21779,7 @@ function Xm({ lock: e, teams: t, entity: n, onDone: r }) {
 						})
 					}), /* @__PURE__ */ A(H, {
 						label: i("admin.bases.position"),
-						children: /* @__PURE__ */ A(ro, {
+						children: /* @__PURE__ */ A(io, {
 							value: d,
 							onChange: f,
 							what: i("admin.bases.position")
@@ -21764,20 +21790,20 @@ function Xm({ lock: e, teams: t, entity: n, onDone: r }) {
 					label: i("admin.bases.refuses"),
 					children: /* @__PURE__ */ A("div", {
 						className: "ka-flags",
-						children: kr.map((e) => /* @__PURE__ */ j("label", { children: [
+						children: Ar.map((e) => /* @__PURE__ */ j("label", { children: [
 							/* @__PURE__ */ A("input", {
 								type: "checkbox",
 								checked: p.includes(e),
 								onChange: (t) => m(t.target.checked ? [...p, e] : p.filter((t) => t !== e))
 							}),
 							" ",
-							Bm(e)
+							Wm(e)
 						] }, e))
 					})
 				}),
 				/* @__PURE__ */ A(H, {
 					label: i("admin.bases.ownerTeam"),
-					children: /* @__PURE__ */ A(rd, {
+					children: /* @__PURE__ */ A(sd, {
 						"aria-label": i("admin.bases.ownerTeam"),
 						teams: t,
 						value: h,
@@ -21793,7 +21819,7 @@ function Xm({ lock: e, teams: t, entity: n, onDone: r }) {
 						children: [_.map((e) => /* @__PURE__ */ j("div", {
 							className: "ka-inline",
 							children: [/* @__PURE__ */ j("span", { children: [
-								Hr(e, t, y),
+								Ur(e, t, y),
 								" ",
 								/* @__PURE__ */ A("span", {
 									className: "k-hint k-mono",
@@ -21805,14 +21831,14 @@ function Xm({ lock: e, teams: t, entity: n, onDone: r }) {
 								onClick: () => v(_.filter((t) => t !== e)),
 								children: i("common.remove")
 							})]
-						}, e)), /* @__PURE__ */ A(dd, {
+						}, e)), /* @__PURE__ */ A(hd, {
 							"aria-label": i("admin.bases.addPlayer"),
 							placeholder: i("admin.pick.player.add"),
 							value: "",
 							exclude: _,
 							onChange: (e) => {
 								if (!e) return;
-								let t = lo(e, !0);
+								let t = uo(e, !0);
 								if (t) return Y({ message: t });
 								_.includes(e) || v([..._, e]);
 							}
@@ -21834,8 +21860,8 @@ function Xm({ lock: e, teams: t, entity: n, onDone: r }) {
 					hint: i("admin.bases.labelHint"),
 					children: /* @__PURE__ */ A(U, {
 						value: S,
-						maxLength: wr.labelMax,
-						onChange: (e) => w(e.target.value)
+						maxLength: Tr.labelMax,
+						onChange: (e) => C(e.target.value)
 					})
 				}),
 				/* @__PURE__ */ A(W, {
@@ -21848,14 +21874,14 @@ function Xm({ lock: e, teams: t, entity: n, onDone: r }) {
 					children: [/* @__PURE__ */ A(B, {
 						loading: O.isPending,
 						onClick: () => {
-							let t = Br(b);
-							if (t === void 0) return Y({ message: Vm({ field: "slots" }) });
+							let t = Vr(b);
+							if (t === void 0) return Y({ message: Gm({ field: "slots" }) });
 							let n = _, r;
 							if (a) {
 								if (s == null) return Y({ message: i("admin.bases.needEntity") });
 								r = { entity: s };
 							} else {
-								let e = no(d).pos;
+								let e = ro(d).pos;
 								if (!e || !/^[0-9a-f-]{36}$/i.test(l.trim())) return Y({ message: i("admin.bases.needTemplate") });
 								r = {
 									template: l.trim(),
@@ -21873,8 +21899,8 @@ function Xm({ lock: e, teams: t, entity: n, onDone: r }) {
 								slots: t ?? void 0,
 								label: S.trim(),
 								allowAdmins: T
-							}, c = zr(o);
-							if (c) return Y({ message: Vm(c) });
+							}, c = Br(o);
+							if (c) return Y({ message: Gm(c) });
 							O.mutate(o);
 						},
 						children: i(e ? "common.save" : "admin.bases.lock")
@@ -21888,8 +21914,8 @@ function Xm({ lock: e, teams: t, entity: n, onDone: r }) {
 		})
 	}) : null;
 }
-function Zm({ picked: e, onPick: t }) {
-	let n = P(), r = Ja(), i = ii((e) => e.hosted > 0), [a, o] = C(null), s = L("world_chests", a ? {
+function th({ picked: e, onPick: t }) {
+	let n = P(), r = Ya(), i = ai((e) => e.hosted > 0), [a, o] = w(null), s = L("world_chests", a ? {
 		x: a.x,
 		y: a.y,
 		z: a.z,
@@ -21898,7 +21924,7 @@ function Zm({ picked: e, onPick: t }) {
 		enabled: !!a,
 		staleTime: 5e3
 	}), c = async () => {
-		let e = await oi(n("admin.pick.spot.titleFor", { what: n("admin.bases.nearTitle") }));
+		let e = await si(n("admin.pick.spot.titleFor", { what: n("admin.bases.nearTitle") }));
 		e && o({
 			x: e.x,
 			y: e.y ?? 0,
@@ -21916,7 +21942,7 @@ function Zm({ picked: e, onPick: t }) {
 			}),
 			/* @__PURE__ */ j("div", {
 				className: "ka-inline",
-				children: [/* @__PURE__ */ A(ad, {
+				children: [/* @__PURE__ */ A(ld, {
 					players: r,
 					label: (e) => n("admin.bases.nearPlayer", { name: e }),
 					onPick: (e) => e.pos ? o(e.pos) : Y({ message: n("admin.zones.noPlayerPos") })
@@ -21924,7 +21950,7 @@ function Zm({ picked: e, onPick: t }) {
 					size: "s",
 					className: "ka-mapbtn",
 					onClick: () => void c(),
-					children: [/* @__PURE__ */ A(ye, { "aria-hidden": !0 }), n("admin.pick.spot.button")]
+					children: [/* @__PURE__ */ A(be, { "aria-hidden": !0 }), n("admin.pick.spot.button")]
 				}) : null]
 			}),
 			a ? s.error ? /* @__PURE__ */ A("span", {
@@ -21945,7 +21971,7 @@ function Zm({ picked: e, onPick: t }) {
 						},
 						children: [/* @__PURE__ */ A("span", {
 							className: "ka-pick-icon",
-							children: /* @__PURE__ */ A(Wl, {
+							children: /* @__PURE__ */ A(Gl, {
 								size: 34,
 								kind: "loot"
 							})
@@ -21953,8 +21979,8 @@ function Zm({ picked: e, onPick: t }) {
 							className: "ka-pick-text",
 							children: [/* @__PURE__ */ A("span", {
 								className: "ka-pick-name",
-								children: /* @__PURE__ */ A(fu, { label: {
-									name: ou(r.template) || n("admin.bases.nearChest"),
+								children: /* @__PURE__ */ A(mu, { label: {
+									name: cu(r.template) || n("admin.bases.nearChest"),
 									guess: !!r.template
 								} })
 							}), /* @__PURE__ */ j("span", {
@@ -21989,8 +22015,8 @@ function Zm({ picked: e, onPick: t }) {
 		]
 	});
 }
-function Qm({ entity: e }) {
-	let t = P(), n = z("chest_label"), [r, i] = C(e ?? null), [a, o] = C(""), s = I("chest_label", {
+function nh({ entity: e }) {
+	let t = P(), n = z("chest_label"), [r, i] = w(e ?? null), [a, o] = w(""), s = I("chest_label", {
 		invalidates: ["world_chests", "bases_list"],
 		onSuccess: (e) => J(e.label ? t("admin.bases.labelled", { label: e.label }) : t("admin.bases.labelCleared")),
 		onError: (e) => Y(e)
@@ -22001,7 +22027,7 @@ function Qm({ entity: e }) {
 		children: /* @__PURE__ */ j("div", {
 			className: "ka-inline",
 			children: [
-				/* @__PURE__ */ A(gi, {
+				/* @__PURE__ */ A(_i, {
 					"aria-label": t("admin.bases.entity"),
 					value: r,
 					integer: !0,
@@ -22013,7 +22039,7 @@ function Qm({ entity: e }) {
 				/* @__PURE__ */ A(U, {
 					"aria-label": t("admin.bases.label"),
 					value: a,
-					maxLength: wr.chestLabelMax,
+					maxLength: Tr.chestLabelMax,
 					placeholder: t("admin.bases.labelClears"),
 					onChange: (e) => o(e.target.value)
 				}),
@@ -22030,120 +22056,120 @@ function Qm({ entity: e }) {
 		})
 	}) : null;
 }
-var $m = Ka(Gm), eh = [
+var rh = qa(Ym), ih = [
 	[
 		"players",
 		() => N("admin.pages.players"),
-		$u
+		rd
 	],
 	[
 		"map",
 		() => N("admin.pages.map"),
-		td
+		ad
 	],
 	[
 		"zones",
 		() => N("admin.pages.zones"),
-		gd
+		bd
 	],
 	[
 		"items",
 		() => N("admin.pages.items"),
-		Cd
+		Dd
 	],
 	[
 		"spawn",
 		() => N("admin.pages.spawn"),
-		Rd
+		Hd
 	],
 	[
 		"world",
 		() => N("admin.pages.world"),
-		of
+		uf
 	],
 	[
 		"combat",
 		() => N("admin.pages.combat"),
-		kf
+		Nf
 	],
 	[
 		"creatures",
 		() => N("admin.pages.creatures"),
-		ip
+		cp
 	],
 	[
 		"gamedata",
 		() => N("admin.pages.gamedata"),
-		Op
+		Mp
 	],
 	[
 		"permissions",
 		() => N("admin.pages.permissions"),
-		Wp
+		Jp
 	],
 	[
 		"content",
 		() => N("admin.pages.content"),
-		em
+		im
 	],
 	[
 		"saves",
 		() => N("admin.pages.saves"),
-		rm
+		sm
 	],
 	[
 		"crashes",
 		() => N("admin.pages.crashes"),
-		am
+		lm
 	],
 	[
 		"spawners",
 		() => N("admin.pages.spawners"),
-		vm
+		Sm
 	],
 	[
 		"raids",
 		() => N("admin.pages.raids"),
-		km
+		Nm
 	],
 	[
 		"teams",
 		() => N("admin.pages.teams"),
-		Rm
+		Hm
 	],
 	[
 		"bases",
 		() => N("admin.pages.bases"),
-		$m
+		rh
 	]
 ];
-qn();
-function th(e) {
+Jn();
+function ah(e) {
 	return `/servers/${encodeURIComponent(e)}/admin`;
 }
-function nh() {
-	return /* @__PURE__ */ j(k, { children: [/* @__PURE__ */ A(t, {}), /* @__PURE__ */ A(El, {})] });
+function oh() {
+	return /* @__PURE__ */ j(k, { children: [/* @__PURE__ */ A(t, {}), /* @__PURE__ */ A(Dl, {})] });
 }
-var rh = Qn;
-function ih({ serverId: t }) {
+var sh = $n;
+function ch({ serverId: t }) {
 	let i = a(), o = t ?? i.id;
-	return o ? /* @__PURE__ */ A(En, {
+	return o ? /* @__PURE__ */ A(Dn, {
 		serverId: o,
 		children: /* @__PURE__ */ A(r, { children: /* @__PURE__ */ j(n, {
-			element: /* @__PURE__ */ A(nh, {}),
+			element: /* @__PURE__ */ A(oh, {}),
 			children: [
 				/* @__PURE__ */ A(n, {
 					index: !0,
 					element: /* @__PURE__ */ A(e, {
-						to: `${th(o)}/players`,
+						to: `${ah(o)}/players`,
 						replace: !0
 					})
 				}),
-				eh.filter(([e]) => ri(e)).map(([e, , t]) => /* @__PURE__ */ A(n, {
+				ih.filter(([e]) => ii(e)).map(([e, , t]) => /* @__PURE__ */ A(n, {
 					path: e,
 					element: /* @__PURE__ */ A(t, {})
 				}, e)),
-				rh.map(([t, r]) => /* @__PURE__ */ A(n, {
+				sh.map(([t, r]) => /* @__PURE__ */ A(n, {
 					path: t,
 					element: /* @__PURE__ */ A(e, {
 						to: `/servers/${encodeURIComponent(o)}/${r}`,
@@ -22153,7 +22179,7 @@ function ih({ serverId: t }) {
 				/* @__PURE__ */ A(n, {
 					path: "*",
 					element: /* @__PURE__ */ A(e, {
-						to: `${th(o)}/players`,
+						to: `${ah(o)}/players`,
 						replace: !0
 					})
 				})
@@ -22162,8 +22188,8 @@ function ih({ serverId: t }) {
 	}) : null;
 }
 // src/admin/pages/AdminConfigsPage.tsx
-var ah = /^[A-Za-z0-9_]{1,64}(\.[A-Za-z0-9_]{1,64}){0,8}$/;
-function oh(e) {
+var lh = /^[A-Za-z0-9_]{1,64}(\.[A-Za-z0-9_]{1,64}){0,8}$/;
+function uh(e) {
 	return {
 		format: 1,
 		source: "kiln",
@@ -22196,7 +22222,7 @@ function oh(e) {
 		}))
 	};
 }
-function sh(e) {
+function dh(e) {
 	let t = {};
 	for (let n of e.entries) {
 		let e = n.path.split("."), r = t;
@@ -22205,24 +22231,24 @@ function sh(e) {
 	}
 	return t;
 }
-function ch(e, t) {
+function fh(e, t) {
 	let n = e.id === e.mod ? t?.find((t) => t.id === e.mod)?.name : void 0;
 	return n && n.length <= 24 ? n : e.id.charAt(0).toUpperCase() + e.id.slice(1);
 }
-var lh = (e) => Array.isArray(e) ? e.join(", ") || N("admin.configs.empty") : typeof e == "boolean" ? N(e ? "admin.configs.on" : "admin.configs.off") : String(e);
-function uh() {
-	let e = P(), t = fo(), n = l(), r = L("config_list", {}, { refetchInterval: 1e4 }), i = L("mods", {}, {
+var ph = (e) => Array.isArray(e) ? e.join(", ") || N("admin.configs.empty") : typeof e == "boolean" ? N(e ? "admin.configs.on" : "admin.configs.off") : String(e);
+function mh() {
+	let e = P(), t = po(), n = l(), r = L("config_list", {}, { refetchInterval: 1e4 }), i = L("mods", {}, {
 		enabled: F("mods"),
 		staleTime: 3e4
-	}), [a, o] = C(null), [s, c] = C(""), [u, d] = C([]), f = r.data?.find((e) => e.id === (a ?? r.data?.[0]?.id)) ?? null, p = (e) => n.setQueriesData({ queryKey: [
+	}), [a, o] = w(null), [s, c] = w(""), [u, d] = w([]), f = r.data?.find((e) => e.id === (a ?? r.data?.[0]?.id)) ?? null, p = (e) => n.setQueriesData({ queryKey: [
 		"admin",
 		t,
 		"config_list"
 	] }, (t) => t?.map((t) => t.id === e.id ? e : t)), m = I("config_set"), h = I("config_reload", { onSuccess: (t) => {
 		p(t), J(e("admin.configs.reread", { id: t.id }));
-	} }), g = x(() => f ? oh(f) : null, [f]), _ = x(() => f ? sh(f) : null, [f]), v = f?.entries.filter((e) => e.fileValue !== void 0 && JSON.stringify(e.fileValue) !== JSON.stringify(e.value)).map((e) => e.path) ?? [], y = (t, n) => {
+	} }), g = x(() => f ? uh(f) : null, [f]), _ = x(() => f ? dh(f) : null, [f]), v = f?.entries.filter((e) => e.fileValue !== void 0 && JSON.stringify(e.fileValue) !== JSON.stringify(e.value)).map((e) => e.path) ?? [], y = (t, n) => {
 		if (!f || !g) return;
-		let r = g.entries.find((e) => e.path === t), i = ah.test(t) ? r ? oa(r, n) : null : e("admin.configs.badPath"), a = Array.isArray(n) && n.length > 500 ? e("admin.configs.listMax") : typeof n == "string" && n.length > 2e3 ? e("admin.configs.textMax") : null, o = i ?? a;
+		let r = g.entries.find((e) => e.path === t), i = lh.test(t) ? r ? sa(r, n) : null : e("admin.configs.badPath"), a = Array.isArray(n) && n.length > 500 ? e("admin.configs.listMax") : typeof n == "string" && n.length > 2e3 ? e("admin.configs.textMax") : null, o = i ?? a;
 		d((e) => [...e.filter((e) => e.path !== t), ...o ? [{
 			path: t,
 			message: o
@@ -22234,7 +22260,7 @@ function uh() {
 			onSuccess: (r) => {
 				p(r);
 				let i = r.entries.find((e) => e.path === t);
-				J(`${r.id}: ${t} = ${lh(i?.fileValue ?? i?.value ?? n)}`, i?.requiresRestart && i.fileValue !== void 0 ? e("admin.configs.appliesNext") : void 0);
+				J(`${r.id}: ${t} = ${ph(i?.fileValue ?? i?.value ?? n)}`, i?.requiresRestart && i.fileValue !== void 0 ? e("admin.configs.appliesNext") : void 0);
 			},
 			onError: (e) => d((n) => [...n.filter((e) => e.path !== t), {
 				path: t,
@@ -22242,20 +22268,20 @@ function uh() {
 			}])
 		});
 	}, b = String(f?.file ?? "").replace(/^.*[\\/]kiln[\\/]/, "kiln/").replace(/\\/g, "/");
-	return /* @__PURE__ */ j(ka, { children: [
-		/* @__PURE__ */ A(di, {
+	return /* @__PURE__ */ j(Aa, { children: [
+		/* @__PURE__ */ A(fi, {
 			title: e("admin.configs.title"),
 			sub: e("admin.configs.sub")
 		}),
-		/* @__PURE__ */ A(Pu, {}),
-		/* @__PURE__ */ A(qa, {
+		/* @__PURE__ */ A(Ru, {}),
+		/* @__PURE__ */ A(Ja, {
 			ops: ["config_list", "config_set"],
 			what: e("admin.configs.title"),
 			children: /* @__PURE__ */ j("div", {
 				className: "k-stack",
 				style: { gap: 18 },
 				children: [
-					r.data?.length ? /* @__PURE__ */ A(qi, {
+					r.data?.length ? /* @__PURE__ */ A(Ji, {
 						"aria-label": e("admin.configs.tabs"),
 						value: f?.id ?? "",
 						onChange: (e) => {
@@ -22264,7 +22290,7 @@ function uh() {
 						items: r.data.map((t) => ({
 							id: t.id,
 							count: t.entries.length,
-							label: /* @__PURE__ */ j(k, { children: [ch(t, i.data), t.error ? /* @__PURE__ */ A("span", {
+							label: /* @__PURE__ */ j(k, { children: [fh(t, i.data), t.error ? /* @__PURE__ */ A("span", {
 								className: "k-tone-err",
 								children: e("admin.configs.tabError")
 							}) : t.warnings?.length ? /* @__PURE__ */ A("span", {
@@ -22283,8 +22309,8 @@ function uh() {
 						children: r.error.message
 					}) : null,
 					f && g && _ ? /* @__PURE__ */ A(V, {
-						title: ch(f, i.data),
-						sub: /* @__PURE__ */ A(k, { children: f.loadedAt ? Mt("admin.configs.cardSubRead", {
+						title: fh(f, i.data),
+						sub: /* @__PURE__ */ A(k, { children: f.loadedAt ? Nt("admin.configs.cardSubRead", {
 							id: /* @__PURE__ */ A("span", {
 								className: "k-mono",
 								children: f.id
@@ -22298,8 +22324,8 @@ function uh() {
 								className: "k-mono",
 								children: b
 							}),
-							ago: Da(f.loadedAt)
-						}) : Mt("admin.configs.cardSub", {
+							ago: Oa(f.loadedAt)
+						}) : Nt("admin.configs.cardSub", {
 							id: /* @__PURE__ */ A("span", {
 								className: "k-mono",
 								children: f.id
@@ -22332,17 +22358,17 @@ function uh() {
 							className: "k-stack",
 							style: { gap: 12 },
 							children: [
-								f.error ? /* @__PURE__ */ A(Pi, {
+								f.error ? /* @__PURE__ */ A(Fi, {
 									tone: "err",
 									title: e("admin.configs.errorTitle"),
 									children: e("admin.configs.errorBody", { error: f.error })
 								}) : null,
-								f.warnings?.length ? /* @__PURE__ */ A(Pi, {
+								f.warnings?.length ? /* @__PURE__ */ A(Fi, {
 									tone: "warn",
 									title: e("admin.configs.correctedTitle"),
 									children: f.warnings.join(" · ")
 								}) : null,
-								/* @__PURE__ */ A(la, {
+								/* @__PURE__ */ A(ua, {
 									schema: g,
 									values: _,
 									onChange: y,
@@ -22355,7 +22381,7 @@ function uh() {
 									disabled: m.isPending,
 									filter: s
 								}),
-								v.length ? /* @__PURE__ */ A(Pi, {
+								v.length ? /* @__PURE__ */ A(Fi, {
 									tone: "ember",
 									children: e("admin.configs.pendingNote")
 								}) : null
@@ -22370,17 +22396,17 @@ function uh() {
 		})
 	] });
 }
-var dh = Ka(uh), fh = {
+var hh = qa(mh), gh = {
 	maxFrame: 16 << 20,
 	maxClientFrame: 1 << 20,
 	inflight: 64,
 	pingS: 15,
 	idleS: 45
-}, ph = /* @__PURE__ */ new Set([4401, 4403]);
-function mh(e) {
+}, _h = /* @__PURE__ */ new Set([4401, 4403]);
+function vh(e) {
 	return e === "mod_test" || e === "update_stage" ? 180 : e === "backup_create" ? 90 : e === "save_now" ? 60 : e.startsWith("mod_") ? 45 : 30;
 }
-function hh(e) {
+function yh(e) {
 	switch (e) {
 		case "busy": return "busy";
 		case "timeout": return "timeout";
@@ -22394,18 +22420,18 @@ function hh(e) {
 		default: return "op_failed";
 	}
 }
-var gh = (e, t, n) => n === void 0 ? {
+var bh = (e, t, n) => n === void 0 ? {
 	code: e,
 	message: t
 } : {
 	code: e,
 	message: t,
 	detail: n
-}, _h = (e) => e.replace(/[^A-Za-z0-9_-]/g, "_").slice(0, 48), vh = (e) => typeof e == "object" && !!e && !Array.isArray(e), yh = class e {
+}, xh = (e) => e.replace(/[^A-Za-z0-9_-]/g, "_").slice(0, 48), Sh = (e) => typeof e == "object" && !!e && !Array.isArray(e), Ch = class e {
 	ws;
 	hello = null;
 	ready;
-	limits = fh;
+	limits = gh;
 	closed = !1;
 	next = 1;
 	waiting = /* @__PURE__ */ new Map();
@@ -22424,7 +22450,7 @@ var gh = (e, t, n) => n === void 0 ? {
 			try {
 				o = new t(n);
 			} catch (e) {
-				a(gh("admin_unavailable", N("api.adminWs.unreachable", { reason: (e instanceof Error ? e.message : String(e)).split(n).join(n.replace(/\?.*$/, "")) })));
+				a(bh("admin_unavailable", N("api.adminWs.unreachable", { reason: (e instanceof Error ? e.message : String(e)).split(n).join(n.replace(/\?.*$/, "")) })));
 				return;
 			}
 			let s = new e(o), c = "handshake", l = (e) => {
@@ -22435,23 +22461,23 @@ var gh = (e, t, n) => n === void 0 ? {
 					} catch {}
 					a(e);
 				}
-			}, u = setTimeout(() => l(gh("admin_unavailable", N("api.adminWs.handshake", { seconds: Math.round(r / 100) / 10 }))), r);
-			o.binaryType = "arraybuffer", o.addEventListener("error", () => l(gh("admin_unavailable", N("api.adminWs.unreachable", { reason: n.replace(/\?.*$/, "") })))), o.addEventListener("close", (e) => {
+			}, u = setTimeout(() => l(bh("admin_unavailable", N("api.adminWs.handshake", { seconds: Math.round(r / 100) / 10 }))), r);
+			o.binaryType = "arraybuffer", o.addEventListener("error", () => l(bh("admin_unavailable", N("api.adminWs.unreachable", { reason: n.replace(/\?.*$/, "") })))), o.addEventListener("close", (e) => {
 				if (c === "handshake") {
 					let t = e.reason || N("api.adminWs.closedBy", { code: e.code });
-					l(gh(ph.has(e.code) ? "auth_failed" : "admin_unavailable", N("api.adminWs.closedEarly", { reason: t })));
-				} else c === "open" && (c = "done", s.shut(e.reason || N("api.adminWs.closedBy", { code: e.code }), ph.has(e.code)));
+					l(bh(_h.has(e.code) ? "auth_failed" : "admin_unavailable", N("api.adminWs.closedEarly", { reason: t })));
+				} else c === "open" && (c = "done", s.shut(e.reason || N("api.adminWs.closedBy", { code: e.code }), _h.has(e.code)));
 			}), o.addEventListener("message", (e) => {
-				let t = xh(e.data);
+				let t = Th(e.data);
 				if (s.receivedAt = Date.now(), c === "handshake") {
-					if (!t) return l(gh("admin_unavailable", N("api.adminWs.closedEarly", { reason: "bad frame" })));
+					if (!t) return l(bh("admin_unavailable", N("api.adminWs.closedEarly", { reason: "bad frame" })));
 					if (t.t === "hello") {
-						if (typeof t.proto == "string" && t.proto !== "kap/1") return l(gh("unsupported", `the server speaks ${t.proto}, this page kap/1`));
+						if (typeof t.proto == "string" && t.proto !== "kap/1") return l(bh("unsupported", `the server speaks ${t.proto}, this page kap/1`));
 						s.hello = t;
 					} else if (t.t === "ready") {
-						if (!Array.isArray(t.ops) || !Array.isArray(t.topics)) return l(gh("admin_unavailable", N("api.adminWs.closedEarly", { reason: "bad ready" })));
-						c = "open", clearTimeout(u), s.ready = t, s.limits = bh(t.limits), s.startKeepalive(), i(s);
-					} else t.t === "error" && l(gh(hh(t.code), String(t.message ?? t.code)));
+						if (!Array.isArray(t.ops) || !Array.isArray(t.topics)) return l(bh("admin_unavailable", N("api.adminWs.closedEarly", { reason: "bad ready" })));
+						c = "open", clearTimeout(u), s.ready = t, s.limits = wh(t.limits), s.startKeepalive(), i(s);
+					} else t.t === "error" && l(bh(yh(t.code), String(t.message ?? t.code)));
 				} else if (c === "open") {
 					if (!t) {
 						c = "done", s.shut("bad frame from the server", !1);
@@ -22477,7 +22503,7 @@ var gh = (e, t, n) => n === void 0 ? {
 			}
 			case "error": {
 				let t = typeof e.id == "number" ? this.waiting.get(e.id) : void 0;
-				t ? this.settle(e.id, t).reject(gh(hh(e.code), String(e.message ?? e.code))) : this.onError(`${String(e.code ?? "")}: ${String(e.message ?? "")}`);
+				t ? this.settle(e.id, t).reject(bh(yh(e.code), String(e.message ?? e.code))) : this.onError(`${String(e.code ?? "")}: ${String(e.message ?? "")}`);
 				break;
 			}
 			case "push":
@@ -22497,9 +22523,9 @@ var gh = (e, t, n) => n === void 0 ? {
 		this.ws.send(JSON.stringify(e)), this.sentAt = Date.now();
 	}
 	request(e, t) {
-		if (this.closed) return Promise.reject(gh("admin_unavailable", N("api.adminWs.connectionClosed")));
+		if (this.closed) return Promise.reject(bh("admin_unavailable", N("api.adminWs.connectionClosed")));
 		let n = this.next++, r = e(n), i = JSON.stringify(r), a = new TextEncoder().encode(i).length;
-		return a > this.limits.maxClientFrame ? Promise.reject(gh("invalid_argument", N("api.adminWs.tooLarge", {
+		return a > this.limits.maxClientFrame ? Promise.reject(bh("invalid_argument", N("api.adminWs.tooLarge", {
 			bytes: a,
 			max: this.limits.maxClientFrame
 		}))) : new Promise((e, r) => {
@@ -22509,12 +22535,12 @@ var gh = (e, t, n) => n === void 0 ? {
 				timer: null
 			};
 			a.timer = setTimeout(() => {
-				this.waiting.get(n) === a && this.waiting.delete(n), r(gh("timeout", N("api.adminWs.timeout", { seconds: Math.round(t / 1e3) })));
+				this.waiting.get(n) === a && this.waiting.delete(n), r(bh("timeout", N("api.adminWs.timeout", { seconds: Math.round(t / 1e3) })));
 			}, t), this.waiting.set(n, a);
 			try {
 				this.ws.send(i), this.sentAt = Date.now();
 			} catch (e) {
-				this.settle(n, a).reject(gh("admin_unavailable", e instanceof Error ? e.message : String(e)));
+				this.settle(n, a).reject(bh("admin_unavailable", e instanceof Error ? e.message : String(e)));
 			}
 		});
 	}
@@ -22542,14 +22568,14 @@ var gh = (e, t, n) => n === void 0 ? {
 	shut(e, t) {
 		if (!this.closed) {
 			this.closed = !0, this.keepalive && clearInterval(this.keepalive);
-			for (let [e, t] of [...this.waiting]) this.settle(e, t).reject(gh("admin_unavailable", N("api.adminWs.connectionClosed")));
+			for (let [e, t] of [...this.waiting]) this.settle(e, t).reject(bh("admin_unavailable", N("api.adminWs.connectionClosed")));
 			this.onClose(e, t);
 		}
 	}
 	end(e) {
 		if (!this.closed) {
 			this.closed = !0, this.keepalive && clearInterval(this.keepalive);
-			for (let [e, t] of [...this.waiting]) this.settle(e, t).reject(gh("admin_unavailable", N("api.adminWs.connectionClosed")));
+			for (let [e, t] of [...this.waiting]) this.settle(e, t).reject(bh("admin_unavailable", N("api.adminWs.connectionClosed")));
 			try {
 				this.send({
 					t: "bye",
@@ -22562,15 +22588,15 @@ var gh = (e, t, n) => n === void 0 ? {
 		}
 	}
 };
-function bh(e) {
-	let t = { ...fh };
-	if (vh(e)) for (let n of Object.keys(t)) {
+function wh(e) {
+	let t = { ...gh };
+	if (Sh(e)) for (let n of Object.keys(t)) {
 		let r = e[n];
 		typeof r == "number" && Number.isFinite(r) && r >= 0 && (t[n] = r);
 	}
 	return t;
 }
-function xh(e) {
+function Th(e) {
 	let t;
 	if (typeof e == "string") t = e;
 	else if (e instanceof ArrayBuffer) t = new TextDecoder().decode(e);
@@ -22578,13 +22604,13 @@ function xh(e) {
 	else return null;
 	try {
 		let e = JSON.parse(t);
-		return vh(e) && typeof e.t == "string" ? e : null;
+		return Sh(e) && typeof e.t == "string" ? e : null;
 	} catch {
 		return null;
 	}
 }
-function Sh(e) {
-	let t = e.WebSocket ?? globalThis.WebSocket, [n, r] = e.backoffMs ?? [1e3, 3e4], i = e.handshakeMs ?? 1e4, a = e.callTimeoutMs ?? ((e) => (mh(e) + 10) * 1e3), o = /* @__PURE__ */ new Map(), s = /* @__PURE__ */ new Set(), c = 0, l = (e, t) => {
+function Eh(e) {
+	let t = e.WebSocket ?? globalThis.WebSocket, [n, r] = e.backoffMs ?? [1e3, 3e4], i = e.handshakeMs ?? 1e4, a = e.callTimeoutMs ?? ((e) => (vh(e) + 10) * 1e3), o = /* @__PURE__ */ new Map(), s = /* @__PURE__ */ new Set(), c = 0, l = (e, t) => {
 		for (let n of [...s]) try {
 			n({
 				session: e.id,
@@ -22600,9 +22626,9 @@ function Sh(e) {
 		try {
 			r = typeof e.url == "function" ? await e.url(n) : e.url;
 		} catch (e) {
-			throw It(e) ? e : gh("admin_unavailable", e instanceof Error ? e.message : String(e));
+			throw Lt(e) ? e : bh("admin_unavailable", e instanceof Error ? e.message : String(e));
 		}
-		return yh.open(t, r, i);
+		return Ch.open(t, r, i);
 	}
 	let d = (e, t) => {
 		let n = t.ready, r = t.hello, i = {
@@ -22612,9 +22638,9 @@ function Sh(e) {
 			ops: n.ops.map(String),
 			topics: n.topics.map(String),
 			kiln: typeof r?.kiln == "string" ? r.kiln : null,
-			server: vh(r?.server) ? r.server : {}
+			server: Sh(r?.server) ? r.server : {}
 		};
-		return vh(n.restart) && (i.restart = n.restart), i;
+		return Sh(n.restart) && (i.restart = n.restart), i;
 	}, f = (e) => ({
 		kind: "ready",
 		transport: "ws",
@@ -22661,7 +22687,7 @@ function Sh(e) {
 				n = await u(e.serverId);
 			} catch (n) {
 				if (e.stopped) return;
-				let i = It(n) ? n : gh("admin_unavailable", String(n));
+				let i = Lt(n) ? n : bh("admin_unavailable", String(n));
 				return i.code === "auth_failed" ? m(e, i.message) : h(e, Math.min(t * 2, r));
 			}
 			if (e.stopped) return n.end("disconnect");
@@ -22684,7 +22710,7 @@ function Sh(e) {
 			} catch (n) {
 				l(e, {
 					kind: "error",
-					message: `re-subscribing ${t}: ${It(n) ? n.message : String(n)}`
+					message: `re-subscribing ${t}: ${Lt(n) ? n.message : String(n)}`
 				});
 			}
 			if (e.stopped) return n.end("disconnect");
@@ -22700,16 +22726,16 @@ function Sh(e) {
 	}
 	let g = (e) => {
 		let t = o.get(e);
-		if (!t) throw gh("not_found", N("api.adminWs.noSession", { session: e }));
+		if (!t) throw bh("not_found", N("api.adminWs.noSession", { session: e }));
 		return t;
 	}, _ = (e) => {
-		if (!e.link || e.link.closed) throw gh("admin_unavailable", N("api.adminWs.reconnecting"));
+		if (!e.link || e.link.closed) throw bh("admin_unavailable", N("api.adminWs.reconnecting"));
 		return e.link;
 	};
 	async function v(e, t, n) {
 		let r = g(e);
 		if (n) {
-			if (!r.info.topics.includes(t)) throw gh("invalid_argument", N("api.adminWs.noTopic", { topic: t }));
+			if (!r.info.topics.includes(t)) throw bh("invalid_argument", N("api.adminWs.noTopic", { topic: t }));
 			r.topics.add(t);
 		} else r.topics.delete(t);
 		if (!r.link || r.link.closed) return;
@@ -22718,7 +22744,7 @@ function Sh(e) {
 			id: e,
 			topic: t
 		}), a("sub"));
-		if (i.ok === !1) throw gh(hh(i.code), String(i.error ?? N("api.adminWs.noTopic", { topic: t })));
+		if (i.ok === !1) throw bh(yh(i.code), String(i.error ?? N("api.adminWs.noTopic", { topic: t })));
 	}
 	let y = {
 		name: "websocket",
@@ -22728,7 +22754,7 @@ function Sh(e) {
 			let t = await u(e);
 			for (let n of o.values()) if (n.serverId === e && !n.stopped) return t.end("disconnect"), n.info;
 			let n = {
-				id: `ws-${_h(e)}-${++c}`,
+				id: `ws-${xh(e)}-${++c}`,
 				serverId: e,
 				info: null,
 				link: null,
@@ -22756,7 +22782,7 @@ function Sh(e) {
 				args: n ?? {}
 			}), a(t));
 			if (r.ok === !0) return r.data ?? null;
-			throw gh(hh(r.code), typeof r.error == "string" && r.error ? r.error : N("api.adminWs.opFailed"), {
+			throw bh(yh(r.code), typeof r.error == "string" && r.error ? r.error : N("api.adminWs.opFailed"), {
 				op: t,
 				transport: "ws",
 				kapCode: r.code ?? null
@@ -22775,5 +22801,5 @@ function Sh(e) {
 	};
 	return y;
 }
-export { eh as ADMIN_PAGES, $t as ADMIN_STALE_MS, $m as AdminBasesPage, kf as AdminCombatPage, dh as AdminConfigsPage, em as AdminContentPage, am as AdminCrashesPage, ip as AdminCreaturesPage, Op as AdminGameDataPage, Cd as AdminItemsPage, td as AdminMapPage, Wp as AdminPermissionsPage, $u as AdminPlayersPage, En as AdminProvider, km as AdminRaidsPage, ih as AdminRoutes, rm as AdminSavesPage, Rd as AdminSpawnPage, vm as AdminSpawnersPage, Rm as AdminTeamsPage, of as AdminWorldPage, gd as AdminZonesPage, er as CREATURES_ADMIN_OPS, $n as CREATURES_ADMIN_PAGES, tr as CREATURES_ADMIN_TOPICS, Ma as ConfirmHost, qr as ITEM_EDITS_ADMIN_OPS, Rt as KAP_PROTOCOL, Xr as KILNWARDEN_ONLY_OPS, Qr as KILNWARDEN_ONLY_PAGES, Zr as KILNWARDEN_ONLY_TOPICS, El as MapPickHost, Pu as OfflineNote, Kr as POWERS_ADMIN_OPS, Jr as PROGRESSION_RULES_ADMIN_OPS, yr as PROTECT_ADMIN_OPS, vr as PROTECT_ADMIN_PAGES, br as PROTECT_SENSITIVE_OPS, sf as STATS_ADMIN_OPS, cf as STATS_ADMIN_TOPICS, Ki as Toaster, yn as acquireAdmin, th as adminBase, Kt as adminHost, Gt as adminTransport, Ur as assetsRoot, wn as callAdmin, Ut as configureAdmin, Sh as createWebSocketTransport, ir as creaturesAdmin, Ot as currentLanguage, hf as dealt, ti as hostAllowsOp, ni as hostAllowsTopic, ei as hostHasFeature, $r as hostIsKilnwarden, Mn as invalidateAdmin, It as isKilnError, Nn as kapOps, gf as killsPerDeath, xt as languages, Cn as needsNewer, pn as onAdminState, mn as onAdminTopic, mh as opBudgetS, ri as pageListed, Mr as protectAdmin, xn as reconnectAdmin, bt as registerLocale, bn as releaseAdmin, Dt as setLanguage, Sr as setProtectFeaturesShown, lf as statsOps, N as t, vf as tallyRows, _f as tallyTotals, Lt as toKilnError, Wi as toast, I as useAdminCall, jn as useAdminCaller, Jt as useAdminHub, L as useAdminQuery, Dn as useAdminServerId, An as useAdminState, gr as useAdminTopic, ar as useCreaturesAdmin, F as useHasOp, z as useHostOp, On as useInAdminProvider, Pn as useKap, ff as useKapTopic, mf as useMetricsTopic, Nr as useProtectAdmin, Cr as useProtectFeatures, uf as useStatsOps, P as useT, pf as useTallyTopic };
+export { ih as ADMIN_PAGES, en as ADMIN_STALE_MS, rh as AdminBasesPage, Nf as AdminCombatPage, hh as AdminConfigsPage, im as AdminContentPage, lm as AdminCrashesPage, cp as AdminCreaturesPage, Mp as AdminGameDataPage, Dd as AdminItemsPage, ad as AdminMapPage, Jp as AdminPermissionsPage, rd as AdminPlayersPage, Dn as AdminProvider, Nm as AdminRaidsPage, ch as AdminRoutes, sm as AdminSavesPage, Hd as AdminSpawnPage, Sm as AdminSpawnersPage, Hm as AdminTeamsPage, uf as AdminWorldPage, bd as AdminZonesPage, tr as CREATURES_ADMIN_OPS, er as CREATURES_ADMIN_PAGES, nr as CREATURES_ADMIN_TOPICS, Na as ConfirmHost, Jr as ITEM_EDITS_ADMIN_OPS, zt as KAP_PROTOCOL, Zr as KILNWARDEN_ONLY_OPS, $r as KILNWARDEN_ONLY_PAGES, Qr as KILNWARDEN_ONLY_TOPICS, Dl as MapPickHost, Ru as OfflineNote, qr as POWERS_ADMIN_OPS, Yr as PROGRESSION_RULES_ADMIN_OPS, br as PROTECT_ADMIN_OPS, yr as PROTECT_ADMIN_PAGES, xr as PROTECT_SENSITIVE_OPS, df as STATS_ADMIN_OPS, ff as STATS_ADMIN_TOPICS, qi as Toaster, bn as acquireAdmin, ah as adminBase, qt as adminHost, Kt as adminTransport, Wr as assetsRoot, Tn as callAdmin, Wt as configureAdmin, Eh as createWebSocketTransport, ar as creaturesAdmin, kt as currentLanguage, yf as dealt, ni as hostAllowsOp, ri as hostAllowsTopic, ti as hostHasFeature, ei as hostIsKilnwarden, Nn as invalidateAdmin, Lt as isKilnError, Pn as kapOps, bf as killsPerDeath, St as languages, wn as needsNewer, mn as onAdminState, hn as onAdminTopic, vh as opBudgetS, ii as pageListed, Nr as protectAdmin, Sn as reconnectAdmin, xt as registerLocale, xn as releaseAdmin, Ot as setLanguage, Cr as setProtectFeaturesShown, pf as statsOps, N as t, Sf as tallyRows, xf as tallyTotals, Rt as toKilnError, Gi as toast, I as useAdminCall, Mn as useAdminCaller, Yt as useAdminHub, L as useAdminQuery, On as useAdminServerId, jn as useAdminState, _r as useAdminTopic, or as useCreaturesAdmin, F as useHasOp, z as useHostOp, kn as useInAdminProvider, Fn as useKap, gf as useKapTopic, vf as useMetricsTopic, Pr as useProtectAdmin, wr as useProtectFeatures, mf as useStatsOps, P as useT, _f as useTallyTopic };
 

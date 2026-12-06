@@ -97,7 +97,9 @@ public sealed class WebAdminHost : IServerInfo
             Services.Add(b.SetupState);
             Services.Add(b.Audit);
             _setup = b.SetupState;
-            var web = StaticFiles.Load(Path.Combine(_env.ModDirectory, "web"), _env.Log);
+            // 0.3.0: through Kiln's Context.Files when the mod has it (a .kiln package's web/ is not on disk)
+            var web = _env.ModFiles is { } modFiles ? StaticFiles.Load(modFiles, "web", _env.Log)
+                : StaticFiles.Load(Path.Combine(_env.ModDirectory, "web"), _env.Log);
             Pipeline = new RequestPipeline(Modules, b.Middleware(), b.AccessGate, web.HandleAsync, _env.Log);
             foreach (var c in _components)
             {

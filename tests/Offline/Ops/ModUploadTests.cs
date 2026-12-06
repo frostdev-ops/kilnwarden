@@ -308,4 +308,75 @@ public class ModUploadTests
         Assert.Equal("kiln_too_old", await OpsHarness.Client.CodeAsync(r));
         Assert.Empty(h.Kap.Requests("update_remove"));
     }
+    /// <summary>0.3.0: a .kiln package (kiln.mod.json at its top), or the release zip that holds only one, is checked and
+    /// staged as the mod's folder through update_stage (the only kind of mod Kiln.Admin's staging places), with a note that
+    /// says so.</summary>
+    [Fact]
+    public async Task A_kiln_package_or_its_release_zip_is_staged_as_the_mods_folder()
+    {
+        string? incoming = null;
+        await using var h = await OpsHarness.StartAsync(Kiln(() => incoming!));
+        incoming = h.Incoming;
+        using var owner = await h.UserAsync("olivia", BuiltinRoles.Owner);
+        await owner.ReauthAsync();
+        var kiln = Zips.Make(("kiln.mod.json", "{\"id\":\"cool-mod\",\"version\":\"1.2.0\",\"name\":\"Cool Mod\",\"side\":\"server\"}"), ("Cool.dll", new string('M', 3000)));
+        foreach (var (bytes, name) in new[] { (kiln, "cool-mod-1.2.0.kiln"), (Zips.Make(("cool-mod-1.2.0.kiln", kiln, 0)), "cool-mod-1.2.0.zip") })
+        {
+            var fin = await UploadAsync(owner, bytes, name);
+            Assert.True(fin.StatusCode == HttpStatusCode.Created, await fin.Content.ReadAsStringAsync());
+            var plan = (await OpsHarness.Client.JsonAsync(fin))!;
+            Assert.Equal(("install", "cool-mod", "kiln/mods/cool-mod"), (plan["change"]!.GetValue<string>(), plan["modId"]!.GetValue<string>(),
+                plan["detected"]!["target"]!.GetValue<string>()));
+            Assert.Contains(plan["warnings"]!.AsArray(), w => w!.GetValue<string>().StartsWith("cool-mod-1.2.0.kiln is a .kiln package", StringComparison.Ordinal));
+            var r = await owner.PostAsync($"/api/updates/plans/{plan["id"]}/stage", new { sha256 = Convert.ToHexStringLower(SHA256.HashData(bytes)) });
+            Assert.True(r.StatusCode == HttpStatusCode.OK, await r.Content.ReadAsStringAsync());
+        }
+        foreach (var stage in h.Kap.Requests("update_stage"))
+            Assert.Equal(["Cool.dll", "kiln.mod.json"], stage["args"]!["files"]!.AsArray().Select(f => f!["path"]!.GetValue<string>()));
+        Assert.Equal(2, h.Kap.Requests("update_stage").Count());
+        Assert.False(Directory.Exists(Path.Combine(h.Tmp.Path, "kiln", "mods", "cool-mod")));  // nothing written to kiln/mods
+    }
+
+    /// <summary>0.3.0: a mod installed as a .kiln package is not updated with a folder (the folder would load instead and
+    /// leave two versions); the refusal says where the package is and how to update it.</summary>
+    [Fact]
+    public async Task A_mod_installed_as_a_kiln_package_is_not_staged_as_a_folder_beside_it()
+    {
+        string? incoming = null;
+        await using var h = await OpsHarness.StartAsync(Kiln(() => incoming!));
+        incoming = h.Incoming;
+        var mods = Path.Combine(h.Tmp.Path, "kiln", "mods");
+        Directory.CreateDirectory(mods);
+        File.WriteAllBytes(Path.Combine(mods, "cool-mod-1.0.0.kiln"), Zips.Make(("kiln.mod.json", Zips.Mod(version: "1.0.0"))));
+        using var owner = await h.UserAsync("olivia", BuiltinRoles.Owner);
+        await owner.ReauthAsync();
+        var r = await UploadAsync(owner, ModZip());
+        Assert.Equal((HttpStatusCode)422, r.StatusCode);
+        var err = (await OpsHarness.Client.JsonAsync(r))!["error"]!;
+        Assert.Equal(("package_installed", "kiln/mods/cool-mod-1.0.0.kiln", false), (err["code"]!.GetValue<string>(),
+            err["detected"]!["target"]!.GetValue<string>(), err["detected"]!["installable"]!.GetValue<bool>()));
+        Assert.Contains("replace that file with the new .kiln", err["message"]!.GetValue<string>(), StringComparison.Ordinal);
+        // switched off (kiln/disabled/kiln) counts too
+        var off = Path.Combine(h.Tmp.Path, "kiln", "disabled", "kiln");
+        Directory.CreateDirectory(off);
+        File.Move(Path.Combine(mods, "cool-mod-1.0.0.kiln"), Path.Combine(off, "cool-mod-1.0.0.kiln"));
+        err = (await OpsHarness.Client.JsonAsync(await UploadAsync(owner, ModZip())))!["error"]!;
+        Assert.Equal("kiln/disabled/kiln/cool-mod-1.0.0.kiln", err["detected"]!["target"]!.GetValue<string>());
+        Assert.Empty(h.Kap.Requests("update_stage"));
+    }
+
+    /// <summary>0.3.0: Kiln.Admin's update_remove takes folders: a .kiln package is not sent to it.</summary>
+    [Fact]
+    public async Task A_kiln_package_is_not_removed_through_update_remove()
+    {
+        await using var h = await OpsHarness.StartAsync(Kiln(() => ""));
+        var mods = Path.Combine(h.Tmp.Path, "kiln", "mods");
+        Directory.CreateDirectory(mods);
+        File.WriteAllBytes(Path.Combine(mods, "cool-mod.kiln"), Zips.Make(("kiln.mod.json", Zips.Mod())));
+        using var owner = await h.UserAsync("olivia", BuiltinRoles.Owner);
+        await owner.ReauthAsync();
+        Assert.Equal("package", await OpsHarness.Client.CodeAsync(await owner.PostAsync("/api/updates/mods/remove", new { folder = "cool-mod.kiln" })));
+        Assert.Empty(h.Kap.Requests("update_remove"));
+        Assert.True(File.Exists(Path.Combine(mods, "cool-mod.kiln")));
+    }
 }

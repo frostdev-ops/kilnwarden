@@ -528,6 +528,9 @@ internal static partial class UpdateRoutes
             var mods = ModSwitch.ModsDirectory(d.Env);
             var info = ModSwitch.Folders(mods, d.Env).OfType<JsonObject>().FirstOrDefault(f => KapFrames.Str(f, "folder") == folder);
             if (info is null) return OpsHttp.Fail(404, "not_found", $"there is no folder kiln/mods/{folder}");
+            // Kiln.Admin's update_remove takes folders of kiln/mods; a .kiln package is one file
+            if (info["package"] is not null)
+                return OpsHttp.Fail(409, "package", $"{folder} is a .kiln package, and Kiln's staged removal takes mod folders only: switch it off here, or delete the file while the server is stopped");
             if (KapFrames.Str(info, "locked") is not null)
                 return OpsHttp.Fail(409, "needed_by_the_panel", "the panel needs this mod to work: it cannot remove it (use the Kiln Launcher, or remove it by hand while the server is stopped)");
             if (d.Kap.Session is { } s && !s.Ops.Contains("update_remove"))
@@ -699,6 +702,19 @@ internal static partial class UpdateRoutes
         if (info.Kind == "kiln" && plan.SourceType == "url") return Refuse(422, "nexus_manual", "Update Kiln from Nexus Mods");
 #endif
         if (expectId is not null && info.Id != expectId) return Refuse(422, "wrong_package", $"the package is '{info.Id ?? info.Kind}', not '{expectId}'");
+        // 0.3.0: a mod installed as a .kiln package (kiln/mods/<file>.kiln, or switched off in kiln/disabled/kiln). Kiln.Admin's
+        // staged updates place mod folders, and a folder of the same mod would load instead of the package and leave two
+        // versions side by side, so the panel does not stage it
+        var folders = info.Kind == "mod" ? ModSwitch.Folders(ModSwitch.ModsDirectory(d.Env), d.Env).OfType<JsonObject>().ToList() : [];
+        if (folders.FirstOrDefault(f => f["package"] is not null && string.Equals(KapFrames.Str(f, "id"), info.Id, StringComparison.OrdinalIgnoreCase)) is { } installed)
+        {
+            var file = KapFrames.Str(installed, "folder");
+            var where = installed["disabled"]?.GetValue<bool>() == true ? $"kiln/disabled/kiln/{file}" : $"kiln/mods/{file}";
+            var why = $"{info.Name ?? info.Id} is installed as a .kiln package ({where}). The panel's staged updates place mod folders, and a " +
+                      "folder would load instead of the package and leave two versions. To update it, replace that file with the new .kiln " +
+                      "while the server is stopped, or use the Kiln Launcher.";
+            return Refuse(422, "package_installed", why, info.Detected! with { Refusal = "package_installed", Target = where, Message = why });
+        }
         // a signature that does not match is never accepted; unsigned or an unknown key is the owner's call (or refused
         // at staging while updates.json requireSignature is on)
         var check = Minisign.VerifyFile(plan.SignatureText, plan.Zip, d.Settings.Current.Keys());
@@ -720,6 +736,8 @@ internal static partial class UpdateRoutes
         plan.Bytes = info.Bytes;
         if (expected is null) plan.Warnings.Add("no expected SHA-256 was given: compare the one shown with the publisher's before you stage it");
         if (info.Prefix.Length > 0) plan.Warnings.Add($"the archive's top folder '{info.Prefix.TrimEnd('/')}' is left out");
+        if (info.Kind == "mod" && (info.Package ?? (ModSwitch.IsPackage(plan.SourceName) ? Path.GetFileName(plan.SourceName) : null)) is { } kiln)
+            plan.Warnings.Add($"{kiln} is a .kiln package: the panel installs its files as a mod folder in kiln/mods, which Kiln loads the same way");
         if (info.LeftOut is { Count: > 0 } loose)
             plan.Warnings.Add($"left out, next to the mod's folder: {string.Join(", ", loose.Take(6))}{(loose.Count > 6 ? $" and {loose.Count - 6} more" : "")}");
         // what is installed now (update_list, which staging reads anyway: an installer may see it); unknown when Kiln.Admin
@@ -744,7 +762,7 @@ internal static partial class UpdateRoutes
         // a mod put in place by hand (or before staged updates) has no unit in update_list: its folder says what is there,
         // as Kiln.Admin's update_stage finds it (the kiln/mods folder whose kiln.mod.json has this id)
         if (info.Kind == "mod" && plan.Current is null &&
-            ModSwitch.Folders(ModSwitch.ModsDirectory(d.Env), d.Env).OfType<JsonObject>().FirstOrDefault(f => KapFrames.Str(f, "id") == info.Id) is { } here)
+            folders.FirstOrDefault(f => f["package"] is null && KapFrames.Str(f, "id") == info.Id) is { } here)
         {
             plan.Folder = KapFrames.Str(here, "folder") ?? plan.Folder;
             plan.Current = KapFrames.Str(here, "version");

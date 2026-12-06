@@ -13,7 +13,6 @@ for n in 1 2; do
   d=$work/$n
   mkdir -p "$d"
   git -C "$here" archive "$commit" | tar -x -C "$d"
-  ln -s "$(readlink -f "$here/kiln-sdk")" "$d/kiln-sdk"
   mkdir -p "$d/native/kwtls/dist"
   cp "$here"/native/kwtls/dist/kwtls-*.dll* "$d/native/kwtls/dist/"
   if [ -n "${REPRO_BROKER_PINS:-}" ]; then

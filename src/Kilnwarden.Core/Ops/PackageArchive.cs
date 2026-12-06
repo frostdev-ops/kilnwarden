@@ -25,8 +25,10 @@ public sealed class ArchiveRefusedException(string message) : Exception(message)
 /// <param name="Files">Each file's path after the prefix and its declared size.</param>
 /// <param name="Detected">What it is and where it goes (<see cref="ModKinds"/>).</param>
 /// <param name="LeftOut">Loose files next to the mod's folder (a readme, a picture) that are not part of it.</param>
+/// <param name="Package">(0.3.0) The .kiln package the archive held as its only file (a release zip), whose files these
+/// are; null when the archive is the package itself or a zip of a mod folder.</param>
 public sealed record ArchiveInfo(string Kind, string? Id, string? Name, string Version, string Prefix, IReadOnlyList<(string Path, long Size)> Files,
-    ModDetection? Detected = null, IReadOnlyList<string>? LeftOut = null)
+    ModDetection? Detected = null, IReadOnlyList<string>? LeftOut = null, string? Package = null)
 {
     public long Bytes => Files.Sum(f => f.Size);
 }
@@ -132,10 +134,80 @@ public static partial class PackageArchive
         }
     }
 
+    /// <summary>(0.3.0) A release zip that holds one <c>.kiln</c> package and nothing else (what Kiln.Sdk's KilnPack writes
+    /// beside the package): that package, copied beside the zip (checked like any entry: its size counted on the bytes
+    /// inflated), and deleted again on dispose. Null when the archive is anything else. A <c>.kiln</c> is a zip with
+    /// kiln.mod.json at its top, so <see cref="Inspect"/> and <see cref="Extract"/> read it as a mod folder's zip.</summary>
+    private sealed class Wrapped(string path, string name) : IDisposable
+    {
+        public string Path { get; } = path;
+        public string Name { get; } = name;
+
+        public void Dispose()
+        {
+            try
+            {
+                File.Delete(Path);
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+            {
+                // the plan's scratch folder goes with the plan
+            }
+        }
+    }
+
+    private static Wrapped? Unwrap(string zipPath, ArchiveLimits limits)
+    {
+        try
+        {
+            PrecheckDirectory(zipPath, limits.MaxEntries);
+            using var zip = ZipFile.OpenRead(zipPath);
+            var files = Checked(zip, limits).Where(i => !i.IsDir).ToList();
+            if (files is not [{ } only] || !only.Path.EndsWith(".kiln", StringComparison.OrdinalIgnoreCase)) return null;
+            var path = zipPath + ".kiln-" + Guid.NewGuid().ToString("N")[..8];
+            var done = false;
+            try
+            {
+                using (var src = only.Entry.Open())
+                using (var dst = new FileStream(path, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+                {
+                    var buf = new byte[81920];
+                    long size = 0;
+                    int n;
+                    while ((n = src.Read(buf, 0, buf.Length)) > 0)
+                    {
+                        size += n;
+                        if (size > only.Entry.Length) throw new ArchiveRefusedException($"{Shown(only.Path)}: more bytes than its header says");
+                        dst.Write(buf, 0, n);
+                    }
+                    if (size != only.Entry.Length) throw new ArchiveRefusedException($"{Shown(only.Path)}: fewer bytes than its header says");
+                }
+                done = true;
+                return new Wrapped(path, System.IO.Path.GetFileName(only.Path));
+            }
+            finally
+            {
+                if (!done) File.Delete(path);
+            }
+        }
+        catch (InvalidDataException e)
+        {
+            throw new ArchiveRefusedException($"not a readable zip archive ({e.Message})");
+        }
+    }
+
     /// <summary>Checks the archive's directory, reads its manifest and tells what it is (<see cref="ModKinds"/>). Throws
     /// <see cref="ArchiveRefusedException"/> for a bad archive and <see cref="PackageRefusedException"/> for a good one the
-    /// panel will not stage (a client-only mod, another engine's mod, a modpack), with what it is.</summary>
+    /// panel will not stage (a client-only mod, another engine's mod, a modpack), with what it is. (0.3.0) A release zip
+    /// that holds only a .kiln package is read as that package (<see cref="ArchiveInfo.Package"/>).</summary>
     public static ArchiveInfo Inspect(string zipPath, ArchiveLimits limits)
+    {
+        using var wrapped = Unwrap(zipPath, limits);
+        var info = InspectArchive(wrapped?.Path ?? zipPath, limits);
+        return wrapped is null ? info : info with { Package = wrapped.Name };
+    }
+
+    private static ArchiveInfo InspectArchive(string zipPath, ArchiveLimits limits)
     {
         try
         {
@@ -194,8 +266,15 @@ public static partial class PackageArchive
 
     /// <summary>Unpacks the archive's files (after the prefix) into <paramref name="target"/>, which must not exist yet,
     /// and returns each file's path and SHA-256 as written (sorted by path). Throws <see cref="ArchiveRefusedException"/>;
-    /// the caller removes the target on failure.</summary>
+    /// the caller removes the target on failure. (0.3.0) A release zip that holds only a .kiln package gives that
+    /// package's files, as <see cref="Inspect"/> read them.</summary>
     public static IReadOnlyList<(string Path, string Sha256, long Size)> Extract(string zipPath, string target, ArchiveLimits limits)
+    {
+        using var wrapped = Unwrap(zipPath, limits);
+        return ExtractArchive(wrapped?.Path ?? zipPath, target, limits);
+    }
+
+    private static IReadOnlyList<(string Path, string Sha256, long Size)> ExtractArchive(string zipPath, string target, ArchiveLimits limits)
     {
         var root = Path.GetFullPath(target);
         if (Directory.Exists(root) || File.Exists(root)) throw new ArchiveRefusedException("the target folder exists already");

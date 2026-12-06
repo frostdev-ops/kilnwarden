@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.3.0 (2026-12-06)
+
+Needs Kiln 0.2.0-dev.32.24 or newer.
+
+- **Now ships as a single .kiln file:** double-click it, drag it onto the Kiln launcher, or copy it into kiln/mods/.
+  Your settings are kept. If you copied an older version in by hand, delete its old folder first.
+- **Updating from 0.2.9:** update Kiln to 0.2.0-dev.32.24 first. The 0.2.9 panel can't open this release's zip: add
+  the .kiln as above, or take the .kiln out of the zip and drop it on the 0.2.9 panel's Mods page, which installs it as
+  the `kiln/mods/kilnwarden/` folder at the next start.
+- Accounts, settings, certificates and history stay where they were, in `kiln/data/kilnwarden/`. The panel keeps its
+  own copy of its TLS library there too (`kiln/data/kilnwarden/native/`), since a file inside a .kiln can't be loaded
+  directly.
+- **Add mods** takes a mod's .kiln file, or the zip that holds one, and installs it as a mod folder in `kiln/mods/`
+  (Kiln loads it the same way). A mod that is already a .kiln file on the server can't be updated from the panel yet:
+  replace its .kiln file while the server is stopped, or use the Kiln launcher.
+- The **Mods** page lists .kiln files too. Switching one off moves it to `kiln/disabled/kiln/` (where the Kiln launcher
+  keeps switched-off mods), and switching it on moves it back. **Remove** works on mod folders only: delete a .kiln
+  file while the server is stopped.
+
 ## 0.2.9 (2026-12-05)
 
 Kilnwarden 0.2.9 needs Kiln 0.2.0-dev.32.17 or later on the server, as 0.2.8 did.

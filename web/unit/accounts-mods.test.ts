@@ -29,6 +29,19 @@ describe("Mods", () => {
     expect(modRows([], [])).toEqual([]);
   });
 
+  test("0.3.0: a .kiln package is a row of its own, with the loaded mod that Kiln loaded from it", () => {
+    // Kiln.Admin's mods op names a package by its file (folder "cool-mod-1.2.0.kiln"), as the panel's list does
+    const rows = modRows(
+      [f("cool-mod-1.2.0.kiln", { id: "cool-mod", version: "1.2.0", package: true }), f("sleepy.kiln", { id: "sleepy", disabled: true, package: true })],
+      [m("cool-mod", { state: "Loaded", folder: "cool-mod-1.2.0.kiln" })],
+    );
+    expect(rows.map((r) => [r.key, r.folder?.package ?? null, r.loaded?.id ?? null])).toEqual([
+      ["folder:cool-mod-1.2.0.kiln", true, "cool-mod"],
+      ["folder:sleepy.kiln", true, null],
+    ]);
+    expect(FOLDER_NAME.test("cool-mod-1.2.0.kiln")).toBe(true);
+  });
+
   test("a loaded mod's state word has a tone", () => {
     expect([stateTone("Loaded"), stateTone("Unloaded"), stateTone("Failed"), stateTone("load error"), stateTone(undefined)]).toEqual(["ok", "idle", "err", "ok", "idle"]);
   });

@@ -10,8 +10,13 @@ public sealed class WebAdminEnvironment
     /// <summary>kiln/data/kilnwarden: settings, TLS keys, accounts, audit (everything the mod writes).</summary>
     public required string DataDirectory { get; init; }
 
-    /// <summary>kiln/mods/kilnwarden: the mod's own files (web/ app, kwtls-&lt;v&gt;.dll). Read only.</summary>
+    /// <summary>kiln/mods/kilnwarden: the mod's own files (web/ app, kwtls-&lt;v&gt;.dll). Read only. Since 0.3.0 the mod
+    /// can be a <c>.kiln</c> package: then this is the package file, and its files are read through <see cref="ModFiles"/>.</summary>
     public required string ModDirectory { get; init; }
+
+    /// <summary>(0.3.0) The mod's own files through Kiln's <c>Context.Files</c> (a folder or a <c>.kiln</c> package); null:
+    /// <see cref="ModDirectory"/> is read as a folder (the dev host and the tests).</summary>
+    public IModFiles? ModFiles { get; init; }
 
     /// <summary>The server's root folder (enshrouded_server.json, kiln/).</summary>
     public required string ServerDirectory { get; init; }

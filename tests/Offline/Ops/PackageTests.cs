@@ -34,6 +34,34 @@ public class PackageTests : IDisposable
         Assert.Throws<ArchiveRefusedException>(() => PackageArchive.Extract(zip, target, ArchiveLimits.Default)); // never into an existing folder
     }
 
+    /// <summary>0.3.0: a .kiln package (kiln.mod.json at its top) and the release zip KilnPack writes beside it (that one
+    /// file) are both read as the mod, and unpacked to its files; the copy of the package is gone afterwards.</summary>
+    [Fact]
+    public void A_kiln_package_and_a_zip_that_holds_only_one_are_read_as_the_mod()
+    {
+        var kiln = Zips.Make(("kiln.mod.json", Zips.Mod()), ("Cool.dll", "MZ fake"), ("web/", ""), ("web/index.html", "<!doctype html>"));
+        var bare = PackageArchive.Inspect(Zip(kiln), ArchiveLimits.Default);
+        Assert.Equal(("mod", "cool-mod", "1.2.0", "", null), (bare.Kind, bare.Id, bare.Version, bare.Prefix, bare.Package));
+
+        var release = Zip(Zips.Make(("cool-mod-1.2.0.kiln", kiln, 0)));
+        var info = PackageArchive.Inspect(release, ArchiveLimits.Default);
+        Assert.Equal(("mod", "cool-mod", "1.2.0", "", "cool-mod-1.2.0.kiln"), (info.Kind, info.Id, info.Version, info.Prefix, info.Package));
+        Assert.Equal(["Cool.dll", "kiln.mod.json", "web/index.html"], info.Files.Select(f => f.Path));
+        var target = Path.Combine(_dir, "out");
+        var files = PackageArchive.Extract(release, target, ArchiveLimits.Default);
+        Assert.Equal(["Cool.dll", "kiln.mod.json", "web/index.html"], files.Select(f => f.Path));
+        Assert.Equal("<!doctype html>", File.ReadAllText(Path.Combine(target, "web", "index.html")));
+        Assert.DoesNotContain(Directory.GetFiles(_dir), f => f.Contains(".kiln-", StringComparison.Ordinal));  // no copy left beside it
+
+        // a .kiln with other files beside it is not guessed at
+        var mixed = Assert.Throws<ArchiveRefusedException>(() => PackageArchive.Inspect(
+            Zip(Zips.Make(("cool-mod-1.2.0.kiln", kiln, 0), ("readme.txt", "hi"u8.ToArray(), 0))), ArchiveLimits.Default));
+        Assert.Contains("Add the .kiln file on its own", mixed.Message, StringComparison.Ordinal);
+        // and the package inside is checked like any archive
+        var broken = Zip(Zips.Make(("cool-mod-1.2.0.kiln", "not a zip"u8.ToArray(), 0)));
+        Assert.Throws<ArchiveRefusedException>(() => PackageArchive.Inspect(broken, ArchiveLimits.Default));
+    }
+
     [Fact]
     public void A_kiln_bundle_is_recognised()
     {

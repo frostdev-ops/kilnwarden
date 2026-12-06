@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build both editions into dist/. Existing prerequisites: linked kiln-sdk, bun, .NET and native/kwtls/dist.
+# Build both editions into dist/ (each a .kiln and a release zip holding it). Prerequisites: bun, .NET and native/kwtls/dist.
 # SOURCE_DATE_EPOCH defaults to the source commit's time (or the fixed epoch for an exported source tree).
 # Extra arguments are passed to dotnet (for example -p:WebAdminBrokerPins=<public-pins.json>).
 set -euo pipefail
@@ -13,8 +13,9 @@ for edition in github nexus; do
   (cd "$here" && dotnet build src/Kilnwarden -c Release -t:KilnPack -p:UseSharedCompilation=false -p:KilnwardenEdition="$edition" "$@")
   suffix=""
   if [ "$edition" = nexus ]; then suffix=-nexus; fi
-  name="kilnwarden-$version$suffix.zip"
-  cp "$here/bin/Release/$edition/$name" "$here/dist/$name"
-  echo "$name ($(stat -c %s "$here/dist/$name") bytes)"
-  sha256sum "$here/dist/$name"
+  for name in "kilnwarden-$version$suffix.kiln" "kilnwarden-$version$suffix.zip"; do
+    cp "$here/bin/Release/$edition/$name" "$here/dist/$name"
+    echo "$name ($(stat -c %s "$here/dist/$name") bytes)"
+    sha256sum "$here/dist/$name"
+  done
 done

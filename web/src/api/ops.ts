@@ -158,7 +158,8 @@ export interface ModInfo {
 }
 
 /** A folder under kiln/mods and its persistent switch (a .disabled file Kiln skips at the next start). */
-export interface ModFolder { folder: string; id: string | null; name: string | null; version: string | null; disabled: boolean; locked: string | null }
+/** A mod folder of kiln/mods, or (0.3.0, `package`) a .kiln package file there or, switched off, in kiln/disabled/kiln */
+export interface ModFolder { folder: string; id: string | null; name: string | null; version: string | null; disabled: boolean; locked: string | null; package?: boolean }
 
 export interface UpdatesStatus {
   mods: Part<ModInfo[] | { mods: ModInfo[] }>;

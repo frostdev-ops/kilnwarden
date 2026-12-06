@@ -3,7 +3,7 @@
 
 [size=3][b][url=https://www.nexusmods.com/enshrouded/mods/301][color=#FF6A1A]Kiln[/color][/url]  [color=#71717A]◆[/color]  [url=https://github.com/frostdev-ops/kilnwarden][color=#FF6A1A]Source on GitHub[/color][/url]  [color=#71717A]◆[/color]  [url=https://discord.gg/7pjr8SMTfU][color=#FF6A1A]Discord[/color][/url][/b][/size]
 
-[size=2][b][color=#F9C74F]NEEDS KILN 0.2.0-dev.32.17+[/color]  [color=#71717A]◆[/color]  [color=#F9C74F]DEDICATED SERVER ONLY[/color]  [color=#71717A]◆[/color]  [color=#F9C74F]PLAYERS NEED NOTHING[/color]  [color=#71717A]◆[/color]  [color=#F9C74F]MIT[/color][/b][/size][/center]
+[size=2][b][color=#F9C74F]NEEDS KILN 0.2.0-dev.32.24+[/color]  [color=#71717A]◆[/color]  [color=#F9C74F]DEDICATED SERVER ONLY[/color]  [color=#71717A]◆[/color]  [color=#F9C74F]PLAYERS NEED NOTHING[/color]  [color=#71717A]◆[/color]  [color=#F9C74F]MIT[/color][/b][/size][/center]
 
 [center][img]https://raw.githubusercontent.com/frostdev-ops/kilnwarden/main/art/nexus_main_1280x720.png[/img][/center]
 
@@ -11,10 +11,10 @@
 [size=2][color=#A1A1AA]Questions, bug reports and ideas: the Kiln Discord.[/color][/size][/center]
 
 [size=5][b][color=#FF6A1A]Quick start[/color][/b][/size]
-[size=3][color=#D4D4D8]Your server needs [url=https://www.nexusmods.com/enshrouded/mods/301][color=#F9C74F]Kiln[/color][/url] [b]0.2.0-dev.32.17 or later[/b].[/color][/size]
+[size=3][color=#D4D4D8]Your server needs [url=https://www.nexusmods.com/enshrouded/mods/301][color=#F9C74F]Kiln[/color][/url] [b]0.2.0-dev.32.24 or newer[/b].[/color][/size]
 [list=1]
 [*][size=3][color=#D4D4D8]Stop the server.[/color][/size][/*]
-[*][size=3][color=#D4D4D8]Unzip the file from the Files tab into the server's [b]kiln/mods/[/b] folder.[/color][/size][/*]
+[*][size=3][color=#D4D4D8]Add [b]kilnwarden-<version>-nexus.kiln[/b] (it is inside the zip from the Files tab): double-click it, drag it onto the Kiln launcher, or copy it into the server's [b]kiln/mods/[/b] folder. Your settings are kept. If you copied an older version in by hand, delete its old folder ([b]kiln/mods/kilnwarden/[/b]) first.[/color][/size][/*]
 [*][size=3][color=#D4D4D8]Start the server.[/color][/size][/*]
 [*][size=3][color=#D4D4D8]Open the setup link from [b]kiln/logs/kiln.log[/b] (it ends in [b]/setup#token=…[/b]). No browser on the server, such as a rented one? Type [b]kilnwarden setup hosted yourname[/b] in its console instead (no console either? A text file does it, below).[/color][/size][/*]
 [*][size=3][color=#D4D4D8]Answer the setup's few questions. Your panel opens at [b]https://yourname.kiln.nexus[/b].[/color][/size][/*]
@@ -33,6 +33,8 @@
 [/list][size=2][color=#A1A1AA]No web console, or a host that refuses [b].cmd[/b] files (G-Portal, HostHavok, Apex, Bisect)? Upload the command as a text file named [b]kiln/control/console/setup.txt[/b] over FTP; a few seconds later the answer appears next to it as [b]setup.result.txt[/b] (each link on a line of its own; copy the whole line) and [b]setup.result.json[/b]. Once the name is claimed, an admin can also type [b]/kilnwarden setup[/b] in the game's chat: the account link comes back to that player alone and works once, for 15 minutes (both ideas from JaceTheGrayOne, thank you). The link in kiln.log only works on the server's own computer, so a log you share for help opens nothing; the console's account link works once, for 30 minutes, and every other link appears only when you ask for it.[/color][/size]
 
 [size=2][color=#A1A1AA]Every route in detail (home PC, VPS, Docker, your own reverse proxy): [url=https://github.com/frostdev-ops/kilnwarden/blob/main/docs/hosting-routes.md][color=#F9C74F]docs/hosting-routes.md[/color][/url].[/color][/size]
+
+[size=3][color=#D4D4D8][b]New in 0.3.0:[/b] Kilnwarden now ships as a single [b].kiln[/b] file: double-click it, drag it onto the Kiln launcher, or copy it into [b]kiln/mods/[/b]. Your accounts and settings are kept. If you copied an older version in by hand, delete its old [b]kiln/mods/kilnwarden/[/b] folder first. Updating from 0.2.9: update Kiln to 0.2.0-dev.32.24 first; the 0.2.9 panel can't open the new zip, but you can drop the .kiln from it on that panel's Mods page. The Mods page now takes .kiln files too (it installs them as mod folders), lists the .kiln files on the server, and switches them off and on. A mod that is already a .kiln file is updated by replacing that file, not from the panel yet. Needs Kiln 0.2.0-dev.32.24 or newer.[/color][/size]
 
 [size=3][color=#D4D4D8][b]New in 0.2.9:[/b] a [b]Kiln Shaper[/b] page for Shaper permissions, group limits, tuning and server-wide settings. Needs [b]Kiln Shaper 1.2.0 or newer[/b]; without it, the page says Shaper isn't installed. Nested settings show their full path, Spawn's [b]Seen near players[/b] list no longer blinks while players move, and choosing a creature through [b]Browse[/b] clears the pick hint. A security fix makes staging a Kiln update owner-only through every route; permission to install mods does not let another account update Kiln.[/color][/size]
 
@@ -69,7 +71,7 @@
 [*][size=3][color=#D4D4D8][b]Player activity:[/b] who is on and for how long, joins, leaves and deaths, playtime per player over 7 and 30 days.[/color][/size][/*]
 [*][size=3][color=#D4D4D8][b]Schedules:[/b] restarts with in-game countdowns (and a game update first, if you like), backups that keep only their newest few, announcements and saved commands, every day at set times, every few hours, or once. Skip them when nobody is on.[/color][/size][/*]
 [*][size=3][color=#D4D4D8][b]Supervision:[/b] who brings your server back after a restart or a crash, its last crashes and restarts, how many crash restarts in how many minutes, and a game update before every restart.[/color][/size][/*]
-[*][size=3][color=#D4D4D8][b]Mods:[/b] drop a mod's zip on the Mods page to install or update it, remove a mod, switch one off or on for the next start, load and reload, or install from a release URL or an allowed URL. The panel says what each package is and where it goes before anything changes. Only owners (or a role they name) add mods. Every package is checked (SHA-256, and minisign signatures from publishers you trust), applied at the next start, and can be rolled back once.[/color][/size][/*]
+[*][size=3][color=#D4D4D8][b]Mods:[/b] drop a mod's .kiln or zip on the Mods page to install or update it, remove a mod, switch one off or on for the next start, load and reload, or install from a release URL or an allowed URL. The panel says what each package is and where it goes before anything changes. Only owners (or a role they name) add mods. Every package is checked (SHA-256, and minisign signatures from publishers you trust), applied at the next start, and can be rolled back once.[/color][/size][/*]
 [*][size=3][color=#D4D4D8][b]Metrics:[/b] players, tick and frame time, memory, CPU, GC pauses, mod faults and the time since the last save, live and for the last 30 days, with alerts.[/color][/size][/*]
 [*][size=3][color=#D4D4D8][b]Webhooks:[/b] Discord or any HTTPS endpoint for joins, leaves, deaths, restarts, crashes, failed saves, schedules, alerts and admin actions, with your own message text.[/color][/size][/*]
 [*][size=3][color=#D4D4D8][b]Accounts and roles:[/b] owner, admin, moderator, viewer and your own roles, what each may do down to single commands, two-factor sign-in, an audit log of every change. Sign in with Steam or Discord once you link your account.[/color][/size][/*]
@@ -80,8 +82,8 @@
 [line]
 [size=5][b][color=#FF6A1A]Installation[/color][/b][/size]
 [list=1]
-[*][size=3][color=#D4D4D8]Your server needs [url=https://www.nexusmods.com/enshrouded/mods/301][color=#F9C74F]Kiln[/color][/url] [b]0.2.0-dev.32.17 or later[/b] with its admin part (installed by default on a server).[/color][/size][/*]
-[*][size=3][color=#D4D4D8]Stop the server and unzip the file from the Files tab into its [b]kiln/mods/[/b] folder, so that [b]kiln/mods/kilnwarden/kiln.mod.json[/b] exists.[/color][/size][/*]
+[*][size=3][color=#D4D4D8]Your server needs [url=https://www.nexusmods.com/enshrouded/mods/301][color=#F9C74F]Kiln[/color][/url] [b]0.2.0-dev.32.24 or newer[/b] with its admin part (installed by default on a server).[/color][/size][/*]
+[*][size=3][color=#D4D4D8]Stop the server and add the .kiln file from the zip on the Files tab: double-click it, drag it onto the Kiln launcher, or copy it into the server's [b]kiln/mods/[/b] folder. If you copied an older version in by hand, delete its old folder ([b]kiln/mods/kilnwarden/[/b]) first: while it is there, Kiln loads the folder instead of the .kiln.[/color][/size][/*]
 [*][size=3][color=#D4D4D8]Start the server. [b]kiln/logs/kiln.log[/b] shows the panel's address ([b]https://127.0.0.1:15737/[/b] with the default ports: the query port + 100) and a one-time [b]setup link[/b].[/color][/size][/*]
 [*][size=3][color=#D4D4D8]On the server's machine, open the setup link and create your owner account. The first certificate is self-signed: check that the fingerprint your browser shows is the one in kiln.log.[/color][/size][/*]
 [*][size=3][color=#D4D4D8]Turn on two-factor sign-in in [b]My account[/b], and add your helpers in [b]Users and roles[/b].[/color][/size][/*]
@@ -106,7 +108,7 @@
 [*][size=3][color=#D4D4D8][b]What the relay sees:[/b] the panel's name, your visitors' IP addresses, when they connect and how much data flows. The relay keeps counts, not addresses. nginx in front of it records a visitor's address only when a connection fails, and keeps it 14 days. Details: [url=https://frostdev.io/kiln/privacy][color=#F9C74F]frostdev.io/kiln/privacy[/color][/url].[/color][/size][/*]
 [/list][line]
 [size=5][b][color=#FF6A1A]Coming from a Kiln Web Admin test build?[/color][/b][/size]
-[size=3][color=#D4D4D8]Kiln Web Admin is now Kilnwarden. Stop the server, delete [b]kiln/mods/kiln-webadmin/[/b], unzip Kilnwarden, and start the server: Kilnwarden moves [b]kiln/data/kiln-webadmin/[/b] to [b]kiln/data/kilnwarden/[/b] at its first start, with your accounts, settings, keys and history. It stays off, and says so in kiln.log, while the old folder is still installed. [b]webadmin setup/status/claim[/b] still work on the console.[/color][/size]
+[size=3][color=#D4D4D8]Kiln Web Admin is now Kilnwarden. Stop the server, delete [b]kiln/mods/kiln-webadmin/[/b], add Kilnwarden's .kiln file, and start the server: Kilnwarden moves [b]kiln/data/kiln-webadmin/[/b] to [b]kiln/data/kilnwarden/[/b] at its first start, with your accounts, settings, keys and history. It stays off, and says so in kiln.log, while the old folder is still installed. [b]webadmin setup/status/claim[/b] still work on the console.[/color][/size]
 [line]
 [size=5][b][color=#FF6A1A]For mod authors[/color][/b][/size]
 [size=3][color=#D4D4D8]If your mod's admin features are commands, they already show up as forms: nothing to do. For more, the panel's extension API ([b]Kilnwarden.Api[/b] 1.0.0) lets your mod add its own page (made of blocks, or your own script in a sandbox), buttons, overview widgets, settings and webhook events, with an optional dependency so your mod still loads without the panel. Start with [b]dotnet new kilnwarden-module[/b]; the template, a sample and the docs are [url=https://github.com/frostdev-ops/kilnwarden/blob/main/docs/extension-api.md][color=#F9C74F]on GitHub[/color][/url].[/color][/size]
@@ -131,7 +133,7 @@
 [color=#D4D4D8]There is no reset yet. Stop the server and delete [b]kiln/data/kilnwarden/[/b] to start over; that also removes the settings and history. Keep your two-factor recovery codes somewhere safe.[/color]
 
 [color=#F9C74F][b]The map is empty.[/b][/color]
-[color=#D4D4D8]The map's terrain is the game's own art, so it isn't in the zip. Kiln's launcher makes it automatically: copy the [b]map[/b] and [b]data[/b] folders from [b]%LOCALAPPDATA%\Kiln\admin-assets[/b] (Windows) or [b]~/.local/share/kiln/admin-assets[/b] (Linux), or from that folder inside your Kiln data folder if you moved it in Settings, into [b]kiln/data/kilnwarden/map-assets/[/b] on the server. Players, zones and Flame Altars show without it.[/color]
+[color=#D4D4D8]The map's terrain is the game's own art, so it isn't in the download. Kiln's launcher makes it automatically: copy the [b]map[/b] and [b]data[/b] folders from [b]%LOCALAPPDATA%\Kiln\admin-assets[/b] (Windows) or [b]~/.local/share/kiln/admin-assets[/b] (Linux), or from that folder inside your Kiln data folder if you moved it in Settings, into [b]kiln/data/kilnwarden/map-assets/[/b] on the server. Players, zones and Flame Altars show without it.[/color]
 
 [color=#F9C74F][b]"Restart" stops the server but it doesn't come back.[/b][/color]
 [color=#D4D4D8]The panel saves, warns players and stops the server; something has to start it again. kilnctl's service, kilnctl supervise or an open Kiln Launcher does that; the [b]Supervision[/b] page says which one your server has. Without one, the panel says "restart: unknown" and offers a plain stop. Start it again from your host's panel.[/color]
@@ -142,7 +144,7 @@
 [size=5][b][color=#FF6A1A]Permissions and credits[/color][/b][/size]
 [list]
 [*][size=3][color=#D4D4D8][b]License:[/b] MIT. The source is on [url=https://github.com/frostdev-ops/kilnwarden][color=#F9C74F]GitHub[/color][/url]: you may use, change and share it, also in modpacks, with the license notice.[/color][/size][/*]
-[*][size=3][color=#D4D4D8][b]Includes:[/b] the Kiln Launcher's admin pages (MIT), whose map builds on the [url=https://github.com/nicolasferreiraxn/Enshrouded-Interactive-Map][color=#F9C74F]Enshrouded Interactive Map[/color][/url] by Nicolas Ferreira (MIT) and Leaflet (BSD-2); rustls for TLS (Apache-2.0/MIT/ISC); React, TanStack, React Router, Zustand, Lucide and qrcode-generator (MIT); the Alegreya Sans, Grenze Gotisch and Inconsolata fonts (SIL OFL). Full texts in THIRD-PARTY-NOTICES.txt in the zip.[/color][/size][/*]
+[*][size=3][color=#D4D4D8][b]Includes:[/b] the Kiln Launcher's admin pages (MIT), whose map builds on the [url=https://github.com/nicolasferreiraxn/Enshrouded-Interactive-Map][color=#F9C74F]Enshrouded Interactive Map[/color][/url] by Nicolas Ferreira (MIT) and Leaflet (BSD-2); rustls for TLS (Apache-2.0/MIT/ISC); React, TanStack, React Router, Zustand, Lucide and qrcode-generator (MIT); the Alegreya Sans, Grenze Gotisch and Inconsolata fonts (SIL OFL). Full texts in THIRD-PARTY-NOTICES.txt in the .kiln file.[/color][/size][/*]
 [*][size=3][color=#D4D4D8][b]Security reports:[/b] privately, please: GitHub's "Report a vulnerability" on the repository, or a direct message to a moderator on the Kiln Discord.[/color][/size][/*]
 [/list][size=2][color=#A1A1AA]Unofficial, and not affiliated with or endorsed by Keen Games. kiln.nexus is not affiliated with Nexus Mods. MIT licence. Made by Frostdev.[/color][/size]
 [center][url=https://ko-fi.com/frostdev_ops][img]https://frostdev.io/kiln/support/ko-fi-banner.png[/img][/url]

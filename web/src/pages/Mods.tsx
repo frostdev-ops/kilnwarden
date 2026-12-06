@@ -156,12 +156,12 @@ function Installed({ folders, mods, modsError, owner, installer, canRemove, unit
     onError: (e) => onDone({ tone: "err", text: problem(e) }),
   });
   const rows = modRows(folders, mods);
-  const notLoaded = rows.filter((r) => r.folder && !r.folder.locked && !r.loaded).map((r) => r.folder!);
+  const notLoaded = rows.filter((r) => r.folder && !r.folder.locked && !r.loaded && !(r.folder.package && r.folder.disabled)).map((r) => r.folder!);
   return (
-    <Card title="Installed" sub="Off: skipped at the next start (a .disabled file in its folder). Remove: the folder goes at the next start, kept for one rollback. Reload and unload last until the server stops.">
+    <Card title="Installed" sub="Off: skipped at the next start (a .disabled file in its folder; a .kiln file moves to kiln/disabled/kiln). Remove: the folder goes at the next start, kept for one rollback. Reload and unload last until the server stops.">
       {modsError && <Banner tone="err" title="The loaded mods did not load">{modsError}</Banner>}
       {!rows.length ? (
-        <Empty title="No mods yet" icon={<Package size={19} strokeWidth={1.75} />}>Mods go in kiln/mods on the server, one folder each; Kiln loads them at start. {installer ? "Add one above." : ""}</Empty>
+        <Empty title="No mods yet" icon={<Package size={19} strokeWidth={1.75} />}>Mods go in kiln/mods on the server, one folder or .kiln file each; Kiln loads them at start. {installer ? "Add one above." : ""}</Empty>
       ) : (
         <div className="wa-form wa-form-wide">
           {owner && !!folders?.length && <Toggle label="Also load or unload it now, in this session" checked={now} onChange={setNow} hint="Otherwise a switch only counts at the next start." />}
@@ -205,7 +205,7 @@ function ModLine({ r, owner, installer, canRemove, knowLoaded, flipping, busy, w
       <span className="wa-mod-icon" aria-hidden><Package size={18} strokeWidth={1.75} /></span>
       <div className="wa-mod-name">
         <div><strong className="wa-break">{r.name}</strong> {r.version && <span className="k-muted">{r.version}</span>}</div>
-        <div className="k-muted k-mono wa-break">{f ? `kiln/mods/${f.folder}` : typeof m?.folder === "string" && m.folder ? `kiln/mods/${m.folder}` : r.id}</div>
+        <div className="k-muted k-mono wa-break">{f ? `${f.package && f.disabled ? "kiln/disabled/kiln" : "kiln/mods"}/${f.folder}` : typeof m?.folder === "string" && m.folder ? `kiln/mods/${m.folder}` : r.id}</div>
       </div>
       <div className="wa-mod-state">
         {/* a folder that is always on (the panel's own, Kiln.Admin's) is running whatever the list of loaded mods says */}
@@ -227,8 +227,9 @@ function ModLine({ r, owner, installer, canRemove, knowLoaded, flipping, busy, w
             run: () => onLifecycle("unload", m.id, `${m.id}: unloaded until the server stops.`),
           })}>Unload</Button>
         </>}
-        {owner && f && !f.locked && !m && knowLoaded && <Button size="s" kind="ghost" disabled={busy} aria-label={`Load ${f.folder} now`} onClick={() => onLifecycle("load", f.folder, `${f.folder}: loaded.`)}>Load now</Button>}
-        {f && !f.locked && installer && canRemove && (
+        {owner && f && !f.locked && !m && knowLoaded && !(f.package && f.disabled) && <Button size="s" kind="ghost" disabled={busy} aria-label={`Load ${f.folder} now`} onClick={() => onLifecycle("load", f.folder, `${f.folder}: loaded.`)}>Load now</Button>}
+        {/* Kiln's staged removal takes folders: a .kiln file is switched off here, or deleted by hand */}
+        {f && !f.locked && !f.package && installer && canRemove && (
           <Button size="s" kind="ghost" aria-label={`Remove ${f.name ?? f.id ?? f.folder}`} disabled={waiting}
             title={waiting ? "A change of this mod waits for the next start: cancel it first (Next start)" : undefined} onClick={() => onRemove(f)}>Remove</Button>
         )}
@@ -368,8 +369,8 @@ function AddMods({ maxBytes, onChanged }: { maxBytes: number; onChanged: () => v
     add(dropped(e.dataTransfer));
   };
   return (
-    <Card title="Add mods" sub="Drop a mod's zip anywhere on this page, or choose files. Each is checked first: you see what it is and where it goes before anything is staged.">
-      <div ref={zone} className={`wa-drop${over ? " wa-drop-over" : ""}`} role="button" tabIndex={0} aria-label="Add mods: drop zips here, or press to choose them" aria-describedby={`${inputId}-hint`}
+    <Card title="Add mods" sub="Drop a mod's .kiln or zip anywhere on this page, or choose files. Each is checked first: you see what it is and where it goes before anything is staged.">
+      <div ref={zone} className={`wa-drop${over ? " wa-drop-over" : ""}`} role="button" tabIndex={0} aria-label="Add mods: drop .kiln files or zips here, or press to choose them" aria-describedby={`${inputId}-hint`}
         onClick={(e) => { if (!(e.target as HTMLElement).closest("button")) input.current?.click(); }}
         onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); input.current?.click(); } }}
         onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={onZoneDrop}>
@@ -377,11 +378,11 @@ function AddMods({ maxBytes, onChanged }: { maxBytes: number; onChanged: () => v
         <strong>{over ? "Drop to add" : "Drop mods here"}</strong>
         <span className="k-muted">or</span>
         <Button kind="primary" onClick={() => input.current?.click()}>Add mods…</Button>
-        <input ref={input} id={inputId} type="file" multiple accept=".zip,.dll,application/zip" className="k-sr-only" tabIndex={-1}
+        <input ref={input} id={inputId} type="file" multiple accept=".kiln,.zip,.dll,application/zip" className="k-sr-only" tabIndex={-1}
           onChange={(e) => { add([...(e.target.files ?? [])].map((f) => ({ file: f, name: f.name, size: f.size, folder: false }))); e.target.value = ""; }} />
       </div>
       <p className="k-hint wa-p" id={`${inputId}-hint`}>
-        A mod's zip (its folder with kiln.mod.json), up to {size(maxBytes)} each. Mods run as code in the server: add only mods from publishers you trust.
+        A mod's .kiln file, or its zip (its folder with kiln.mod.json), up to {size(maxBytes)} each; the panel installs a .kiln as a mod folder. Mods run as code in the server: add only mods from publishers you trust.
         On a rented host, the panel installs them as your own action as the server's owner, and your host's terms still apply.
       </p>
       {items.length > 0 && (
@@ -438,12 +439,12 @@ function Install({ limits, origins, folders, onPlan }: { limits: { maxUploadByte
   const tooBig = !!file && file.size > limits.maxUploadBytes;
   const ids = folders.filter((f) => f.id).map((f) => ({ value: f.id!, label: f.name ?? f.id!, sub: f.id!, icon: <Package size={16} aria-hidden /> }));
   return (
-    <Card title="From a link, or with a checksum or signature" sub="A zip of a mod (kiln.mod.json at its top or in one folder) or a Kiln runtime bundle, with the publisher's SHA-256 or minisign signature, or from an allowed URL. It is checked first; nothing is staged yet.">
+    <Card title="From a link, or with a checksum or signature" sub="A mod's .kiln file or zip (kiln.mod.json at its top or in one folder) or a Kiln runtime bundle, with the publisher's SHA-256 or minisign signature, or from an allowed URL. It is checked first; nothing is staged yet.">
       <Tabs label="Source" value={tab} onChange={setTab} tabs={[{ id: "upload", label: "Upload a zip" }, { id: "url", label: "From a URL" }]} />
       <form className="wa-form wa-form-wide" noValidate onSubmit={(e) => { e.preventDefault(); go.mutate(); }}>
         <div className="wa-form-grid wa-install-grid">
           {tab === "upload" ? (
-            <FileDrop label={`Zip file (at most ${size(limits.maxUploadBytes)})`} accept=".zip,application/zip" file={file} onChange={setFile}
+            <FileDrop label={`Zip or .kiln file (at most ${size(limits.maxUploadBytes)})`} accept=".zip,.kiln,application/zip" file={file} onChange={setFile}
               error={tooBig ? `That file is larger than ${size(limits.maxUploadBytes)}.` : undefined} />
           ) : (
             <TextField label="URL (https)" value={url} onChange={setUrl} mono inputMode="url" placeholder="https://…" error={urlProblem(url, origins) ?? undefined}

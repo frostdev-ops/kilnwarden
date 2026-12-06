@@ -91,7 +91,7 @@ export function ModsStep({ route, back, next }: { route: Route | ""; back: () =>
               {/* the zone's own words ("Drop a file here or choose one") are a control's, not the page's: they are left
                   out of the page's word count, as a file button's were */}
               <div data-words="skip">
-                <FileDrop label="Mod zip" accept=".zip,application/zip" file={file} onChange={(f) => { setFile(f); check.reset(); }} />
+                <FileDrop label="Mod zip" accept=".zip,.kiln,application/zip" file={file} onChange={(f) => { setFile(f); check.reset(); }} />
               </div>
               {tooBig && <span className="k-error-text" role="alert">That file is larger than {size(limit)}.</span>}
             </>

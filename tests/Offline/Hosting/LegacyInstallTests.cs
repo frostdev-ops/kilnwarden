@@ -33,6 +33,55 @@ public sealed class LegacyInstallTests
         Assert.Equal(LegacyInstall.Migration.Nothing, LegacyInstall.MigrateDataFolder(target).Result);
     }
 
+    /// <summary>0.3.0: a .kiln package's data folder already holds Kiln's unpacked copy (.kiln-content, in use while the
+    /// mod runs): the old folder's files move in beside it.</summary>
+    [Fact]
+    public void The_old_data_folder_moves_in_beside_a_packages_unpacked_copy()
+    {
+        using var kiln = new TempDir();
+        var old = Path.Combine(kiln.Path, "data", "kiln-webadmin");
+        Directory.CreateDirectory(Path.Combine(old, "tls"));
+        File.WriteAllText(Path.Combine(old, "accounts.json"), "{}");
+        File.WriteAllText(Path.Combine(old, "tls", "key.pem"), "k");
+        var target = Path.Combine(kiln.Path, "data", "kilnwarden");
+        Directory.CreateDirectory(Path.Combine(target, ".kiln-content", "abc123"));
+        File.WriteAllText(Path.Combine(target, ".kiln-content", "abc123", "kiln.mod.json"), "{}");
+        File.WriteAllText(Path.Combine(target, ".kiln-content", "abc123.use"), "");
+
+        var (result, message) = LegacyInstall.MigrateDataFolder(target);
+
+        Assert.Equal(LegacyInstall.Migration.Moved, result);
+        Assert.Contains("moved kiln/data/kiln-webadmin to kiln/data/kilnwarden", message);
+        Assert.False(Directory.Exists(old));
+        Assert.Equal("{}", File.ReadAllText(Path.Combine(target, "accounts.json")));
+        Assert.Equal("k", File.ReadAllText(Path.Combine(target, "tls", "key.pem")));
+        Assert.True(File.Exists(Path.Combine(target, ".kiln-content", "abc123", "kiln.mod.json")));
+        Assert.Equal(LegacyInstall.Migration.Nothing, LegacyInstall.MigrateDataFolder(target).Result);
+    }
+
+    /// <summary>Moving one entry at a time is not one rename: when a move fails, what moved before it goes back, so the
+    /// old folder stays whole (never half of the accounts and keys in each folder).</summary>
+    [Fact]
+    public void A_move_beside_a_packages_unpacked_copy_that_fails_puts_back_what_moved()
+    {
+        using var kiln = new TempDir();
+        var old = Path.Combine(kiln.Path, "data", "kiln-webadmin");
+        Directory.CreateDirectory(old);
+        File.WriteAllText(Path.Combine(old, ".a-first"), "moves first");
+        File.WriteAllText(Path.Combine(old, ".kiln-content"), "a name the target has already");
+        File.WriteAllText(Path.Combine(old, "accounts.json"), "{}");
+        var target = Path.Combine(kiln.Path, "data", "kilnwarden");
+        Directory.CreateDirectory(Path.Combine(target, ".kiln-content", "abc123"));
+
+        var (result, message) = LegacyInstall.MigrateDataFolder(target);
+
+        Assert.Equal(LegacyInstall.Migration.Failed, result);
+        Assert.Contains("could not move kiln/data/kiln-webadmin to kiln/data/kilnwarden", message);
+        Assert.Equal("moves first", File.ReadAllText(Path.Combine(old, ".a-first")));
+        Assert.Equal("{}", File.ReadAllText(Path.Combine(old, "accounts.json")));
+        Assert.Equal([".kiln-content"], Directory.EnumerateFileSystemEntries(target).Select(Path.GetFileName));
+    }
+
     [Fact]
     public void Without_an_old_folder_nothing_happens_and_with_both_folders_both_are_kept()
     {

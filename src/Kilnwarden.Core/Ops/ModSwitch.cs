@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+using System.IO.Compression;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using Kilnwarden.Hosting;
@@ -16,7 +17,10 @@ public sealed class ModSwitchException(int status, string code, string message) 
 /// that holds a <c>.disabled</c> file ("disabled by a .disabled file"), and staged updates keep it, so switching a mod
 /// off for the next start is writing that file and switching it on is removing it. Kiln.Admin has no op for this; the
 /// panel runs in the server process and writes it itself. Only direct, real folders of kiln/mods (no links); never the
-/// panel's own folder or Kiln.Admin's, which the panel needs to work at all.</summary>
+/// panel's own folder or Kiln.Admin's, which the panel needs to work at all.
+/// (0.3.0) A <c>.kiln</c> package is one file in kiln/mods: it has no folder for a .disabled file, so it is switched off
+/// by moving it to kiln/disabled/kiln/ (where the Kiln Launcher keeps a switched-off server package too) and on by moving
+/// it back. Kiln loads only the packages in kiln/mods.</summary>
 public static class ModSwitch
 {
     public const string File = ".disabled";
@@ -26,33 +30,70 @@ public static class ModSwitch
 
     public static string ModsDirectory(WebAdminEnvironment env) => Path.Combine(Path.GetFullPath(env.ServerDirectory), "kiln", "mods");
 
-    /// <summary>Every folder of kiln/mods with its manifest's id, name and version and whether it is switched off.</summary>
+    /// <summary>kiln/disabled/kiln: switched-off .kiln packages (the kiln folder's disabled/kiln, beside kiln/mods).</summary>
+    public static string DisabledPackages(string modsDir) =>
+        Path.Combine(Path.GetDirectoryName(Path.TrimEndingDirectorySeparator(Path.GetFullPath(modsDir)))!, "disabled", "kiln");
+
+    /// <summary>A .kiln package's file name (Kiln tells a package by this extension).</summary>
+    public static bool IsPackage(string name) => name.EndsWith(".kiln", StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>Every folder of kiln/mods with its manifest's id, name and version and whether it is switched off; and
+    /// (0.3.0) every .kiln package there (on) or in kiln/disabled/kiln (off), marked package.</summary>
     public static JsonArray Folders(string modsDir, WebAdminEnvironment env)
     {
         var arr = new JsonArray();
         if (!Directory.Exists(modsDir)) return arr;
-        IEnumerable<string> dirs;
+        List<string> dirs;
+        List<(string File, bool Off)> packages;
         try
         {
             dirs = Directory.EnumerateDirectories(modsDir).Take(MaxFolders).ToList();
+            packages = Directory.EnumerateFiles(modsDir).Where(f => IsPackage(f)).Take(MaxFolders).Select(f => (f, false)).ToList();
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
             return arr;
         }
-        foreach (var dir in dirs.Order(StringComparer.OrdinalIgnoreCase))
+        var off = DisabledPackages(modsDir);
+        try
+        {
+            if (Directory.Exists(off) && !new DirectoryInfo(off).Attributes.HasFlag(FileAttributes.ReparsePoint))
+                packages.AddRange(Directory.EnumerateFiles(off).Where(f => IsPackage(f)).Take(MaxFolders)
+                    .Where(f => !System.IO.File.Exists(Path.Combine(modsDir, Path.GetFileName(f))))  // both copies: the one Kiln loads
+                    .Select(f => (f, true)));
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            // the switched-off ones are left out
+        }
+        var rows = new List<(string Name, JsonObject Row)>();
+        foreach (var dir in dirs)
         {
             var folder = Path.GetFileName(dir);
             if (folder.StartsWith('.')) continue;
             var (id, name, version) = Manifest(dir);
             var flag = Path.Combine(dir, File);
-            arr.Add(new JsonObject
+            rows.Add((folder, new JsonObject
             {
                 ["folder"] = folder, ["id"] = id, ["name"] = name, ["version"] = version,
                 ["disabled"] = System.IO.File.Exists(flag) || Directory.Exists(flag),
                 ["locked"] = Needed(dir, id, env) ? "needed by the panel" : null,
-            });
+            }));
         }
+        foreach (var (file, isOff) in packages)
+        {
+            var folder = Path.GetFileName(file);
+            if (folder.StartsWith('.')) continue;
+            var (id, name, version) = PackageManifest(file);
+            rows.Add((folder, new JsonObject
+            {
+                ["folder"] = folder, ["id"] = id, ["name"] = name, ["version"] = version,
+                ["disabled"] = isOff,
+                ["locked"] = Needed(file, id, env) ? "needed by the panel" : null,
+                ["package"] = true,
+            }));
+        }
+        foreach (var (_, row) in rows.OrderBy(r => r.Name, StringComparer.OrdinalIgnoreCase).Take(MaxFolders)) arr.Add(row);
         return arr;
     }
 
@@ -62,15 +103,41 @@ public static class ModSwitch
         {
             var f = new FileInfo(Path.Combine(dir, "kiln.mod.json"));
             if (!f.Exists || f.Length > 64 << 10) return (null, null, null);
-            using var doc = JsonDocument.Parse(System.IO.File.ReadAllBytes(f.FullName), new JsonDocumentOptions { MaxDepth = 32, CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true });
-            string? S(string k) => doc.RootElement.ValueKind == JsonValueKind.Object && doc.RootElement.TryGetProperty(k, out var v) && v.ValueKind == JsonValueKind.String
-                ? v.GetString() is { Length: <= 120 } x ? x : null : null;
-            return (S("id"), S("name"), S("version"));
+            return Parse(System.IO.File.ReadAllBytes(f.FullName));
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException)
         {
             return (null, null, null);
         }
+    }
+
+    /// <summary>A .kiln package's kiln.mod.json (at the zip's top), read without unpacking it.</summary>
+    internal static (string? Id, string? Name, string? Version) PackageManifest(string file)
+    {
+        try
+        {
+            if (new FileInfo(file).LinkTarget is not null) return (null, null, null);
+            PackageArchive.PrecheckDirectory(file, ArchiveLimits.Default.MaxEntries);
+            using var zip = ZipFile.OpenRead(file);
+            var e = zip.GetEntry("kiln.mod.json");
+            if (e is null || e.Length > 64 << 10) return (null, null, null);
+            using var s = e.Open();
+            var buf = new byte[e.Length];
+            s.ReadAtLeast(buf, buf.Length, throwOnEndOfStream: true);
+            return Parse(buf);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException or InvalidDataException or ArchiveRefusedException)
+        {
+            return (null, null, null);
+        }
+    }
+
+    private static (string? Id, string? Name, string? Version) Parse(byte[] json)
+    {
+        using var doc = JsonDocument.Parse(json, new JsonDocumentOptions { MaxDepth = 32, CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true });
+        string? S(string k) => doc.RootElement.ValueKind == JsonValueKind.Object && doc.RootElement.TryGetProperty(k, out var v) && v.ValueKind == JsonValueKind.String
+            ? v.GetString() is { Length: <= 120 } x ? x : null : null;
+        return (S("id"), S("name"), S("version"));
     }
 
     // The panel's own folder (by path or id) and Kiln.Admin's (by id or folder name).
@@ -89,6 +156,7 @@ public static class ModSwitch
         if (!string.Equals(Path.GetDirectoryName(dir), root.TrimEnd(Path.DirectorySeparatorChar), StringComparison.Ordinal))
             throw new ModSwitchException(422, "invalid", "folder: a folder name under kiln/mods");
         var info = new DirectoryInfo(dir);
+        if (!info.Exists && IsPackage(folder)) return SetPackage(root, env, folder, disable);
         if (!info.Exists) throw new ModSwitchException(404, "not_found", $"there is no folder kiln/mods/{folder}");
         if (info.Attributes.HasFlag(FileAttributes.ReparsePoint) || new DirectoryInfo(root).Attributes.HasFlag(FileAttributes.ReparsePoint))
             throw new ModSwitchException(409, "link", "that folder is a link: switch it by hand");
@@ -118,6 +186,42 @@ public static class ModSwitch
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
             throw new ModSwitchException(500, "io", $"kiln/mods/{folder}/{File}: {e.Message}");
+        }
+    }
+
+    /// <summary>(0.3.0) A .kiln package: off moves kiln/mods/&lt;file&gt; to kiln/disabled/kiln/&lt;file&gt;, on moves it back
+    /// (one rename; never over another file). A running mod keeps running: Kiln holds its package in memory.</summary>
+    private static Result SetPackage(string root, WebAdminEnvironment env, string file, bool disable)
+    {
+        var offDir = DisabledPackages(root);
+        var on = new FileInfo(Path.Combine(root, file));
+        var off = new FileInfo(Path.Combine(offDir, file));
+        if (!on.Exists && !off.Exists) throw new ModSwitchException(404, "not_found", $"there is no kiln/mods/{file}");
+        if (on.Exists && off.Exists)
+            throw new ModSwitchException(409, "both", $"kiln/mods/{file} and kiln/disabled/kiln/{file} are both there: delete the one you don't want by hand");
+        var from = on.Exists ? on : off;
+        static bool Link(FileSystemInfo i) => i.LinkTarget is not null || (i.Exists && i.Attributes.HasFlag(FileAttributes.ReparsePoint));
+        if (Link(from) || Link(new DirectoryInfo(root)) || Link(new DirectoryInfo(offDir)) || Link(new DirectoryInfo(Path.GetDirectoryName(offDir)!)))
+            throw new ModSwitchException(409, "link", "that package or its folder is a link: switch it by hand");
+        var (id, _, _) = PackageManifest(from.FullName);
+        if (Needed(from.FullName, id, env)) throw new ModSwitchException(409, "needed_by_the_panel", "the panel needs this mod to work: it cannot switch it off");
+        if (!disable && (string.Equals(id, LegacyInstall.OldModId, StringComparison.OrdinalIgnoreCase) ||
+                         string.Equals(Path.GetFileNameWithoutExtension(file), LegacyInstall.OldModId, StringComparison.OrdinalIgnoreCase)))
+            throw new ModSwitchException(409, "old_name", $"this is Kiln Web Admin, {Product.Name}'s old name: it cannot run next to {Product.Name}. Delete the file instead");
+        if (disable != on.Exists) return new Result(id, false);
+        try
+        {
+            if (disable)
+            {
+                Directory.CreateDirectory(offDir);
+                System.IO.File.Move(on.FullName, off.FullName);
+            }
+            else System.IO.File.Move(off.FullName, on.FullName);
+            return new Result(id, true);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            throw new ModSwitchException(500, "io", $"{(disable ? "kiln/mods/" : "kiln/disabled/kiln/")}{file}: {e.Message}");
         }
     }
 }

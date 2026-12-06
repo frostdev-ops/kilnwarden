@@ -42,6 +42,10 @@ public static class LegacyInstall
         return null;
     }
 
+    /// <summary>The name of the folder Kiln unpacks a <c>.kiln</c> package to inside the mod's data folder (and its
+    /// lease files beside it): Kiln's, not the mod's data.</summary>
+    public const string KilnPackageCache = ".kiln-content";
+
     /// <summary>The folders of kiln/mods looked at for an old copy (as many as the panel's mod list shows).</summary>
     public const int MaxFolders = 500;
 
@@ -79,7 +83,45 @@ public static class LegacyInstall
         {
             if (Directory.Exists(target))
             {
-                if (Directory.EnumerateFileSystemEntries(target).Any())
+                // 0.3.0: Kiln keeps a .kiln package's unpacked copy in the mod's data folder (.kiln-content), in use while the
+                // mod runs: the old folder's files then move in beside it, one entry at a time. That is not one rename, so a
+                // move that fails puts back what moved before it: the old folder stays whole and the panel stays off
+                var entries = Directory.EnumerateFileSystemEntries(target).ToList();
+                if (entries.Count > 0 && entries.All(e => Path.GetFileName(e).StartsWith(KilnPackageCache, StringComparison.OrdinalIgnoreCase)) &&
+                    !new DirectoryInfo(target).Attributes.HasFlag(FileAttributes.ReparsePoint))
+                {
+                    var moved = new List<(string From, string To)>();
+                    try
+                    {
+                        foreach (var entry in Directory.EnumerateFileSystemEntries(old).Order(StringComparer.Ordinal).ToList())
+                        {
+                            var to = Path.Combine(target, Path.GetFileName(entry));
+                            if (Directory.Exists(entry)) Directory.Move(entry, to);
+                            else File.Move(entry, to);
+                            moved.Add((entry, to));
+                        }
+                        Directory.Delete(old);
+                    }
+                    catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+                    {
+                        for (var i = moved.Count - 1; i >= 0; i--)
+                        {
+                            var (from, to) = moved[i];
+                            try
+                            {
+                                if (Directory.Exists(to)) Directory.Move(to, from);
+                                else File.Move(to, from);
+                            }
+                            catch (Exception x) when (x is IOException or UnauthorizedAccessException)
+                            {
+                                // left where it is: the message below still says to move the files by hand
+                            }
+                        }
+                        throw;
+                    }
+                    return (Migration.Moved, $"moved {oldName} to {newName} (accounts, settings, keys and history from Kiln Web Admin)");
+                }
+                if (entries.Count > 0)
                     return (Migration.BothKept, $"{oldName} and {newName} both hold files: this panel uses {newName} and leaves " +
                                                 $"{oldName} as it is (delete it once you no longer need it)");
                 // an empty link or mount point (another disk, say): the move would put the old folder in its place, so the
