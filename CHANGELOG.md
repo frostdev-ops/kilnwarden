@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.3.1 (2026-12-09)
+
+Needs Kiln 0.2.0-dev.32.30 or newer.
+
+- **Direct `.kiln` installs, updates and removals.** **Add mods** and **Remove** now install, update and remove `.kiln`
+  packages directly through Kiln instead of unpacking them into mod folders. Updating a mod replaces any older folder or
+  `.kiln` copy at the next start and keeps it for one rollback.
+- **Spawn page: Level, Health and Damage.** The Admin > Spawn page now has Level, Health and Damage fields just like
+  Raids. Leave them blank to use the game's own values. Thanks to AlphaNovaLight for asking for this.
+- **Spawn strength permission.** Setting Level, Health or Damage on the Spawn page now also requires the Creatures
+  permission ("Creature spawn") alongside Spawn. Plain spawns still only need Spawn.
+- **In-game map account lookup.** Shift+right-click on the in-game map now gets the player's Steam account straight
+  from Kiln instead of looking it up separately.
+- **Updating from 0.3.0:** update Kiln to 0.2.0-dev.32.30 or newer, then replace the `.kiln` file in `kiln/mods/` (or
+  add the new `.kiln` through the Kiln launcher).
+
 ## 0.3.0 (2026-12-06)
 
 Needs Kiln 0.2.0-dev.32.24 or newer.

@@ -25,10 +25,14 @@ public sealed class ArchiveRefusedException(string message) : Exception(message)
 /// <param name="Files">Each file's path after the prefix and its declared size.</param>
 /// <param name="Detected">What it is and where it goes (<see cref="ModKinds"/>).</param>
 /// <param name="LeftOut">Loose files next to the mod's folder (a readme, a picture) that are not part of it.</param>
-/// <param name="Package">(0.3.0) The .kiln package the archive held as its only file (a release zip), whose files these
-/// are; null when the archive is the package itself or a zip of a mod folder.</param>
+/// <param name="Package">The .kiln package file name the archive held as its only file (a release zip), whose files
+/// these are; null when the archive is the package itself or a zip of a mod folder.</param>
+/// <param name="PackageEntry">The exact zip entry path of that .kiln inside the release zip, used to extract the .kiln
+/// natively for staging; null when the archive is not a wrapper zip.</param>
+/// <param name="PackageSha256">The SHA-256 of the wrapped .kiln entry computed while inspecting it; null when the
+/// archive is not a wrapper zip.</param>
 public sealed record ArchiveInfo(string Kind, string? Id, string? Name, string Version, string Prefix, IReadOnlyList<(string Path, long Size)> Files,
-    ModDetection? Detected = null, IReadOnlyList<string>? LeftOut = null, string? Package = null)
+    ModDetection? Detected = null, IReadOnlyList<string>? LeftOut = null, string? Package = null, string? PackageEntry = null, string? PackageSha256 = null)
 {
     public long Bytes => Files.Sum(f => f.Size);
 }
@@ -138,10 +142,12 @@ public static partial class PackageArchive
     /// beside the package): that package, copied beside the zip (checked like any entry: its size counted on the bytes
     /// inflated), and deleted again on dispose. Null when the archive is anything else. A <c>.kiln</c> is a zip with
     /// kiln.mod.json at its top, so <see cref="Inspect"/> and <see cref="Extract"/> read it as a mod folder's zip.</summary>
-    private sealed class Wrapped(string path, string name) : IDisposable
+    private sealed class Wrapped(string path, string name, string entryPath, string sha256) : IDisposable
     {
         public string Path { get; } = path;
         public string Name { get; } = name;
+        public string EntryPath { get; } = entryPath;
+        public string Sha256 { get; } = sha256;
 
         public void Dispose()
         {
@@ -165,12 +171,15 @@ public static partial class PackageArchive
             var files = Checked(zip, limits).Where(i => !i.IsDir).ToList();
             if (files is not [{ } only] || !only.Path.EndsWith(".kiln", StringComparison.OrdinalIgnoreCase)) return null;
             var path = zipPath + ".kiln-" + Guid.NewGuid().ToString("N")[..8];
+            var created = false;
             var done = false;
             try
             {
+                using var hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
                 using (var src = only.Entry.Open())
                 using (var dst = new FileStream(path, FileMode.CreateNew, FileAccess.Write, FileShare.None))
                 {
+                    created = true;
                     var buf = new byte[81920];
                     long size = 0;
                     int n;
@@ -178,16 +187,21 @@ public static partial class PackageArchive
                     {
                         size += n;
                         if (size > only.Entry.Length) throw new ArchiveRefusedException($"{Shown(only.Path)}: more bytes than its header says");
+                        if (size > limits.MaxEntryBytes) throw new ArchiveRefusedException($"{Shown(only.Path)}: larger than {limits.MaxEntryBytes} bytes");
+                        if (size > limits.MaxUnpackedBytes) throw new ArchiveRefusedException($"more than {limits.MaxUnpackedBytes} bytes unpacked");
+                        if (size > 1 << 20 && size / Math.Max(1, only.Entry.CompressedLength) > limits.MaxRatio)
+                            throw new ArchiveRefusedException($"{Shown(only.Path)}: compressed more than {limits.MaxRatio}:1");
+                        hash.AppendData(buf, 0, n);
                         dst.Write(buf, 0, n);
                     }
                     if (size != only.Entry.Length) throw new ArchiveRefusedException($"{Shown(only.Path)}: fewer bytes than its header says");
                 }
                 done = true;
-                return new Wrapped(path, System.IO.Path.GetFileName(only.Path));
+                return new Wrapped(path, System.IO.Path.GetFileName(only.Path), only.Path, Convert.ToHexStringLower(hash.GetHashAndReset()));
             }
             finally
             {
-                if (!done) File.Delete(path);
+                if (created && !done) TryDeleteFile(path);
             }
         }
         catch (InvalidDataException e)
@@ -198,13 +212,14 @@ public static partial class PackageArchive
 
     /// <summary>Checks the archive's directory, reads its manifest and tells what it is (<see cref="ModKinds"/>). Throws
     /// <see cref="ArchiveRefusedException"/> for a bad archive and <see cref="PackageRefusedException"/> for a good one the
-    /// panel will not stage (a client-only mod, another engine's mod, a modpack), with what it is. (0.3.0) A release zip
-    /// that holds only a .kiln package is read as that package (<see cref="ArchiveInfo.Package"/>).</summary>
+    /// panel will not stage (a client-only mod, another engine's mod, a modpack), with what it is. A release zip that
+    /// holds only a .kiln package is read as that package (<see cref="ArchiveInfo.Package"/> and
+    /// <see cref="ArchiveInfo.PackageEntry"/>).</summary>
     public static ArchiveInfo Inspect(string zipPath, ArchiveLimits limits)
     {
         using var wrapped = Unwrap(zipPath, limits);
         var info = InspectArchive(wrapped?.Path ?? zipPath, limits);
-        return wrapped is null ? info : info with { Package = wrapped.Name };
+        return wrapped is null ? info : info with { Package = wrapped.Name, PackageEntry = wrapped.EntryPath, PackageSha256 = wrapped.Sha256 };
     }
 
     private static ArchiveInfo InspectArchive(string zipPath, ArchiveLimits limits)
@@ -324,6 +339,118 @@ public static partial class PackageArchive
         return [.. result.OrderBy(r => r.Item1, StringComparer.Ordinal)];
     }
 
+    private static bool PathOccupied(string fullPath)
+    {
+        var fi = new FileInfo(fullPath);
+        return fi.Exists || Directory.Exists(fullPath) || fi.LinkTarget is not null ||
+            (fi.Attributes != (FileAttributes)(-1) && (fi.Attributes & FileAttributes.ReparsePoint) != 0);
+    }
+
+    /// <summary>Extracts the single .kiln entry <paramref name="entryName"/> from a wrapper zip into
+    /// <paramref name="destFile"/> (which must not exist yet), checking archive limits on the bytes actually inflated,
+    /// and returns the destination file name, its SHA-256 and its byte count.</summary>
+    public static (string Path, string Sha256, long Size) ExtractSinglePackage(string zipPath, string entryName, string destFile, ArchiveLimits limits)
+    {
+        var dest = Path.GetFullPath(destFile);
+        if (PathOccupied(dest))
+            throw new ArchiveRefusedException("the target file exists already");
+        Directory.CreateDirectory(Path.GetDirectoryName(dest)!);
+        var created = false;
+        var done = false;
+        try
+        {
+            PrecheckDirectory(zipPath, limits.MaxEntries);
+            using var zip = ZipFile.OpenRead(zipPath);
+            var files = Checked(zip, limits).Where(i => !i.IsDir).ToList();
+            if (files is not [{ } only] || !string.Equals(only.Path, entryName, StringComparison.Ordinal) ||
+                !only.Path.EndsWith(".kiln", StringComparison.OrdinalIgnoreCase))
+                throw new ArchiveRefusedException($"the archive no longer holds only '{Shown(entryName)}'");
+            using var hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
+            long size = 0;
+            using (var src = only.Entry.Open())
+            using (var dst = new FileStream(dest, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+            {
+                created = true;
+                var buf = new byte[81920];
+                int n;
+                while ((n = src.Read(buf, 0, buf.Length)) > 0)
+                {
+                    size += n;
+                    if (size > only.Entry.Length) throw new ArchiveRefusedException($"{Shown(only.Path)}: more bytes than its header says");
+                    if (size > limits.MaxEntryBytes) throw new ArchiveRefusedException($"{Shown(only.Path)}: larger than {limits.MaxEntryBytes} bytes");
+                    if (size > limits.MaxUnpackedBytes) throw new ArchiveRefusedException($"more than {limits.MaxUnpackedBytes} bytes unpacked");
+                    if (size > 1 << 20 && size / Math.Max(1, only.Entry.CompressedLength) > limits.MaxRatio)
+                        throw new ArchiveRefusedException($"{Shown(only.Path)}: compressed more than {limits.MaxRatio}:1");
+                    hash.AppendData(buf, 0, n);
+                    dst.Write(buf, 0, n);
+                }
+                if (size != only.Entry.Length) throw new ArchiveRefusedException($"{Shown(only.Path)}: fewer bytes than its header says");
+                dst.Flush(flushToDisk: true);
+            }
+            done = true;
+            return (Path.GetFileName(dest), Convert.ToHexStringLower(hash.GetHashAndReset()), size);
+        }
+        catch (InvalidDataException e)
+        {
+            throw new ArchiveRefusedException($"not a readable zip archive ({e.Message})");
+        }
+        finally
+        {
+            if (created && !done) TryDeleteFile(dest);
+        }
+    }
+
+    /// <summary>Copies a bare .kiln package file to <paramref name="destFile"/> (which must not exist yet), hashing the
+    /// copied bytes and flushing to disk, and returns the destination file name, its SHA-256 and its byte count.</summary>
+    public static (string Path, string Sha256, long Size) CopyPackage(string srcFile, string destFile)
+    {
+        var srcInfo = new FileInfo(srcFile);
+        if (!srcInfo.Exists || srcInfo.LinkTarget is not null || (srcInfo.Attributes & FileAttributes.ReparsePoint) != 0)
+            throw new ArchiveRefusedException("the package file is missing or is a link");
+        var dest = Path.GetFullPath(destFile);
+        if (PathOccupied(dest))
+            throw new ArchiveRefusedException("the target file exists already");
+        Directory.CreateDirectory(Path.GetDirectoryName(dest)!);
+        var created = false;
+        var done = false;
+        try
+        {
+            using var hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
+            long size = 0;
+            using (var src = new FileStream(srcFile, FileMode.Open, FileAccess.Read, FileShare.Read, 81920))
+            using (var dst = new FileStream(dest, FileMode.CreateNew, FileAccess.Write, FileShare.None, 81920))
+            {
+                created = true;
+                var buf = new byte[81920];
+                int n;
+                while ((n = src.Read(buf, 0, buf.Length)) > 0)
+                {
+                    hash.AppendData(buf, 0, n);
+                    dst.Write(buf, 0, n);
+                    size += n;
+                }
+                dst.Flush(flushToDisk: true);
+            }
+            done = true;
+            return (Path.GetFileName(dest), Convert.ToHexStringLower(hash.GetHashAndReset()), size);
+        }
+        finally
+        {
+            if (created && !done) TryDeleteFile(dest);
+        }
+    }
+
+    private static void TryDeleteFile(string path)
+    {
+        try
+        {
+            if (File.Exists(path)) File.Delete(path);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+        }
+    }
+
     public static string Sha256File(string path)
     {
         using var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
@@ -358,6 +485,7 @@ public static partial class PackageArchive
                 continue;
             }
             if (!seen.Add(path)) throw new ArchiveRefusedException($"'{Shown(name)}': twice (letter case ignored)");
+            if (e.Length < 0 || e.CompressedLength < 0) throw new ArchiveRefusedException($"'{Shown(name)}': invalid entry size");
             if (e.Length > limits.MaxEntryBytes) throw new ArchiveRefusedException($"'{Shown(name)}': larger than {limits.MaxEntryBytes} bytes");
             if (e.Length > 1 << 20 && e.Length / Math.Max(1, e.CompressedLength) > limits.MaxRatio)
                 throw new ArchiveRefusedException($"'{Shown(name)}': compressed more than {limits.MaxRatio}:1");

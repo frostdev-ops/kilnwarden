@@ -1,7 +1,9 @@
 // (0.2.6; 0.2.7 handed to the admin pages) The creature browser and "Place a Flame Altar here…" as Kiln
 // 0.2.0-dev.32.17's host seams (src/seams/api.ts): AdminHost.creatureBrowse and AdminHost.mapSpotItems.
 import { afterEach, describe, expect, test } from "bun:test";
-import { PLACE_ALTAR_ITEM, answerBrowse, answerOf, closeSeam, creatureBrowse, mapSpotItems, seams } from "../src/seams/api";
+import { CREATURE_SPAWN, PLACE_ALTAR_ITEM, answerBrowse, answerOf, browsePresets, closeSeam, creatureBrowse, mapSpotItems, seams } from "../src/seams/api";
+import { can } from "../src/state/session";
+import type { Me } from "../src/api/types";
 
 const wolf = { guid: "0a8f6b1e-0000-4000-8000-000000000001", name: "Enemy_Wildlife_Wolf_T2", display: "Wolf", kind: "wildlife" };
 afterEach(() => seams.setState({ open: null, mayPlaceAltar: false }));
@@ -25,6 +27,41 @@ describe("creatureBrowse", () => {
     expect(await first).toBeNull();
     closeSeam();
     expect(await second).toBeNull();
+  });
+});
+
+describe("browsePresets", () => {
+  const userWith = (permissions: string[], owner = false): Me => ({
+    id: "u1", name: "u", roles: [], owner, permissions, commandLevel: "none", twoFactor: false, recoveryCodesLeft: 0,
+    restriction: null, steamId: null,
+    session: { handle: "h1", via: "password", expires: "", reauthenticatedUntil: null },
+  });
+
+  test("Spawn page (byGuid: true, hasStrength: true) hides presets when the user has only spawn.spawn", () => {
+    const spawnOnly = userWith(["spawn.spawn"]);
+    expect(browsePresets({ byGuid: true, hasStrength: true }, can(spawnOnly, CREATURE_SPAWN))).toBe(false);
+  });
+
+  test("Spawn page (byGuid: true, hasStrength: true) shows presets with creatures.creature_spawn (or owner), and hides them when creature_spawn op is unavailable", () => {
+    const both = userWith(["spawn.spawn", CREATURE_SPAWN]);
+    const owner = userWith([], true);
+    expect(browsePresets({ byGuid: true, hasStrength: true }, can(both, CREATURE_SPAWN) && true)).toBe(true);
+    expect(browsePresets({ byGuid: true, hasStrength: true }, can(owner, CREATURE_SPAWN) && true)).toBe(true);
+    expect(browsePresets({ byGuid: true, hasStrength: true }, can(owner, CREATURE_SPAWN) && false)).toBe(false);
+  });
+
+  test("Raids, Spawners and Summon (byGuid: false, hasStrength: true) keep presets on with or without creatures.creature_spawn", () => {
+    const spawnOnly = userWith(["spawn.spawn"]);
+    const both = userWith(["spawn.spawn", CREATURE_SPAWN]);
+    expect(browsePresets({ byGuid: false, hasStrength: true }, can(spawnOnly, CREATURE_SPAWN))).toBe(true);
+    expect(browsePresets({ byGuid: false, hasStrength: true }, can(both, CREATURE_SPAWN))).toBe(true);
+  });
+
+  test("hasStrength: false keeps presets off regardless of page or permission", () => {
+    const both = userWith(["spawn.spawn", CREATURE_SPAWN]);
+    expect(browsePresets({ byGuid: true, hasStrength: false }, can(both, CREATURE_SPAWN))).toBe(false);
+    expect(browsePresets({ byGuid: false, hasStrength: false }, can(both, CREATURE_SPAWN))).toBe(false);
+    expect(browsePresets({ byGuid: false, hasStrength: false }, false)).toBe(false);
   });
 });
 

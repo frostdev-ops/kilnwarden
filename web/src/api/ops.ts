@@ -114,6 +114,8 @@ export interface PackagePlan {
   version: string;
   current: string | null;
   folder: string | null;
+  /** staged natively as a .kiln package file (Kiln 0.2.0-dev.32.25+) */
+  package?: boolean;
   files: number;
   bytes: number;
   sha256: string;
@@ -129,15 +131,33 @@ export interface PackagePlan {
   expiresAt: string;
 }
 
+/** An entry in update_list's staged.replaces: Kiln 0.2.0-dev.32.25+ emits path strings; object form accepted defensively. */
+export type StagedReplace = string | { path: string; id?: string; version?: string | null; sha256?: string | null };
+
 /** update_list's unit (admin-protocol.md section 8). */
 export interface UpdateUnit {
   unit: string;
   kind: "kiln" | "mod";
   folder: string | null;
   id: string | null;
+  /** mod: true for a .kiln package (Kiln 0.2.0-dev.32.25+) */
+  package?: boolean | null;
+  /** mod: on, off, or null when not installed (Kiln 0.2.0-dev.32.25+) */
+  enabled?: boolean | null;
   current: { version: string } | null;
-  /** removal: a staged removal of the folder (update_remove, Kiln 0.2.0-dev.31.31; version "") */
-  staged: { version: string; from: string | null; staged: string; by: string; label: string | null; files: number; bytes: number; removal?: boolean } | null;
+  /** removal: a staged removal (update_remove; version ""); package/replaces: Kiln 0.2.0-dev.32.25+ */
+  staged: {
+    version: string;
+    from: string | null;
+    staged: string;
+    by: string;
+    label: string | null;
+    files: number;
+    bytes: number;
+    removal?: boolean;
+    package?: boolean;
+    replaces?: StagedReplace[] | null;
+  } | null;
   previous: { version: string; replacedBy: string; kept: string; reason: string } | null;
   rollback: { requested: string; by: string } | null;
   probation: { state: string; version: string; error: string | null } | null;
@@ -154,6 +174,8 @@ export interface ModInfo {
   version?: string;
   state?: string;
   folder?: string;
+  package?: boolean;
+  unit?: string | null;
   [k: string]: unknown;
 }
 
@@ -291,7 +313,7 @@ export function opsEndpoints(api: Api, put: ChunkPut = chunkPut()) {
     switchMod: (folder: string, enabled: boolean, now = false) => api.post<SwitchAnswer>("/api/updates/mods/switch", { folder, enabled, now }),
     sources: () => api.get<{ settings: UpdateSources; problems: string[] }>("/api/updates/sources"),
     saveSources: (s: UpdateSources) => api.put<{ ok: true }>("/api/updates/sources", s),
-    /** Stages a mod folder's removal for the next start (Kiln.Admin's update_remove, Kiln 0.2.0-dev.31.31). */
+    /** Stages a mod folder's or .kiln package's removal for the next start (Kiln.Admin's update_remove). */
     removeMod: (folder: string, id?: string | null) =>
       api.post<{ unit: string; staged: { version: string; from: string | null; removal?: boolean }; note?: string }>("/api/updates/mods/remove", { folder, id: id || undefined }),
     /** Hashes the file (slice by slice), opens an upload (the server asks for a recent proof here), sends the bytes in

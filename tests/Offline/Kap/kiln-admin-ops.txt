@@ -10,6 +10,7 @@
 # heal and calm, gameplay_status zoneEffects, bases_list's altar lines pos, level and name: fields, not ops).
 # 0.2.7: bases_place_altar, bases_remove_altar (Kiln 0.2.0-dev.32.17, Kiln.Admin Ops.Altars.cs, dev32/kap-altar d9a2100f),
 # world_ground and creature_stats (Ops.Ground.cs / Ops.CreatureStats.cs, dev32/kap-world b40be037).
+# 0.3.1: checked against Kiln 0.2.0-dev.32.30's Kiln.Admin, no new ops since 32.24.
 admin_info
 altars_list
 arsenal_get

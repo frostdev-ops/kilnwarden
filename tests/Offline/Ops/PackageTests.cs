@@ -34,19 +34,61 @@ public class PackageTests : IDisposable
         Assert.Throws<ArchiveRefusedException>(() => PackageArchive.Extract(zip, target, ArchiveLimits.Default)); // never into an existing folder
     }
 
-    /// <summary>0.3.0: a .kiln package (kiln.mod.json at its top) and the release zip KilnPack writes beside it (that one
-    /// file) are both read as the mod, and unpacked to its files; the copy of the package is gone afterwards.</summary>
+    /// <summary>A .kiln package (kiln.mod.json at its top) and the release zip KilnPack writes beside it (that one
+    /// file) are both read as the mod, and ExtractSinglePackage / CopyPackage stage the .kiln file intact while
+    /// enforcing archive limits; no temp copy is left beside the zip afterwards.</summary>
     [Fact]
     public void A_kiln_package_and_a_zip_that_holds_only_one_are_read_as_the_mod()
     {
         var kiln = Zips.Make(("kiln.mod.json", Zips.Mod()), ("Cool.dll", "MZ fake"), ("web/", ""), ("web/index.html", "<!doctype html>"));
-        var bare = PackageArchive.Inspect(Zip(kiln), ArchiveLimits.Default);
-        Assert.Equal(("mod", "cool-mod", "1.2.0", "", null), (bare.Kind, bare.Id, bare.Version, bare.Prefix, bare.Package));
+        var kilnSha = Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(kiln));
+        var barePath = Zip(kiln);
+        var bare = PackageArchive.Inspect(barePath, ArchiveLimits.Default);
+        Assert.Equal(("mod", "cool-mod", "1.2.0", "", null, null), (bare.Kind, bare.Id, bare.Version, bare.Prefix, bare.Package, bare.PackageEntry));
+
+        var copiedDest = Path.Combine(_dir, "copied.kiln");
+        var copied = PackageArchive.CopyPackage(barePath, copiedDest);
+        Assert.Equal(("copied.kiln", kilnSha, (long)kiln.Length), copied);
+        Assert.Equal(kiln, File.ReadAllBytes(copiedDest));
+        Assert.Throws<ArchiveRefusedException>(() => PackageArchive.CopyPackage(barePath, copiedDest)); // never overwrites
 
         var release = Zip(Zips.Make(("cool-mod-1.2.0.kiln", kiln, 0)));
         var info = PackageArchive.Inspect(release, ArchiveLimits.Default);
-        Assert.Equal(("mod", "cool-mod", "1.2.0", "", "cool-mod-1.2.0.kiln"), (info.Kind, info.Id, info.Version, info.Prefix, info.Package));
+        Assert.Equal(("mod", "cool-mod", "1.2.0", "", "cool-mod-1.2.0.kiln", "cool-mod-1.2.0.kiln", kilnSha),
+            (info.Kind, info.Id, info.Version, info.Prefix, info.Package, info.PackageEntry, info.PackageSha256));
         Assert.Equal(["Cool.dll", "kiln.mod.json", "web/index.html"], info.Files.Select(f => f.Path));
+
+        // wrapper zip with uppercase .KILN inside a subdirectory
+        var nestedRelease = Zip(Zips.Make(("release/COOL-MOD.KILN", kiln, 0)));
+        var nestedInfo = PackageArchive.Inspect(nestedRelease, ArchiveLimits.Default);
+        Assert.Equal(("COOL-MOD.KILN", "release/COOL-MOD.KILN", kilnSha), (nestedInfo.Package, nestedInfo.PackageEntry, nestedInfo.PackageSha256));
+        var nestedDest = Path.Combine(_dir, "nested-staged.kiln");
+        var nestedExtracted = PackageArchive.ExtractSinglePackage(nestedRelease, nestedInfo.PackageEntry!, nestedDest, ArchiveLimits.Default);
+        Assert.Equal(("nested-staged.kiln", kilnSha, (long)kiln.Length), nestedExtracted);
+        Assert.Equal(kiln, File.ReadAllBytes(nestedDest));
+
+        var stagedPkg = Path.Combine(_dir, "staged-single.kiln");
+        var extracted = PackageArchive.ExtractSinglePackage(release, info.PackageEntry!, stagedPkg, ArchiveLimits.Default);
+        Assert.Equal(("staged-single.kiln", kilnSha, (long)kiln.Length), extracted);
+        Assert.Equal(kiln, File.ReadAllBytes(stagedPkg));
+        Assert.Throws<ArchiveRefusedException>(() => PackageArchive.ExtractSinglePackage(release, info.PackageEntry!, stagedPkg, ArchiveLimits.Default));
+        Assert.Equal(kiln, File.ReadAllBytes(stagedPkg)); // pre-existing file was not deleted on refusal
+        Assert.Throws<ArchiveRefusedException>(() => PackageArchive.ExtractSinglePackage(release, "other.kiln", Path.Combine(_dir, "wrong.kiln"), ArchiveLimits.Default));
+        Assert.False(File.Exists(Path.Combine(_dir, "wrong.kiln")));
+        // symlink destination is refused without deleting the link or its target
+        var realTarget = Path.Combine(_dir, "keep-me.bin");
+        File.WriteAllBytes(realTarget, [9, 8, 7]);
+        var destLink = Path.Combine(_dir, "dest-link.kiln");
+        File.CreateSymbolicLink(destLink, realTarget);
+        Assert.Throws<ArchiveRefusedException>(() => PackageArchive.ExtractSinglePackage(release, info.PackageEntry!, destLink, ArchiveLimits.Default));
+        Assert.Throws<ArchiveRefusedException>(() => PackageArchive.CopyPackage(barePath, destLink));
+        Assert.Equal(new byte[] { 9, 8, 7 }, File.ReadAllBytes(realTarget));
+        Assert.NotNull(new FileInfo(destLink).LinkTarget);
+        // oversize .kiln entry inside wrapper zip is refused and leaves no output file
+        var tooBig = Path.Combine(_dir, "too-big.kiln");
+        Assert.Throws<ArchiveRefusedException>(() => PackageArchive.ExtractSinglePackage(release, info.PackageEntry!, tooBig, new ArchiveLimits(100, kiln.Length - 1, kiln.Length - 1)));
+        Assert.False(File.Exists(tooBig));
+
         var target = Path.Combine(_dir, "out");
         var files = PackageArchive.Extract(release, target, ArchiveLimits.Default);
         Assert.Equal(["Cool.dll", "kiln.mod.json", "web/index.html"], files.Select(f => f.Path));

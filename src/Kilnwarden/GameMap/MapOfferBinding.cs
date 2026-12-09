@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // (0.2.7) Kilnwarden's entry on the game's own map: "Place a Flame Altar here" for an admin in the game, through Kiln.Map's
-// server offers (Kiln 0.2.0-dev.32.17: MapActions.Handle, Offer, OfferProvider, SetMenuTrigger, RefreshOffers). Kiln's game
+// server offers (Kiln 0.2.0-dev.32.17: MapActions.Handle, Offer, OfferProvider, SetMenuTrigger, RefreshOffers; 0.3.1 reads
+// MapActionRequest.SteamId directly from Kiln, mod API 0.2.50, 0 when unknown or client-only). Kiln's game
 // shows the entry without Kilnwarden on the player's machine. The engine (who may, what it does) is Kilnwarden.Core's
 // Ops/AltarMapOffer.cs; this file binds it to Kiln. Compiled when the referenced Kiln SDK has the offers
 // (KILN_MAP_OFFERS; Directory.Build.props WebAdminMapOffers).
@@ -12,7 +13,7 @@ namespace Kilnwarden.GameMap;
 
 internal sealed class MapOfferBinding : IMapOfferPort
 {
-    /// <summary>Kiln.Players' row: Players.All and Players.Find throw KilnUnavailableException when it is off (KILN121).</summary>
+    /// <summary>Kiln.Players' row: Players.All throws KilnUnavailableException when it is off (KILN121).</summary>
     private const string PlayersRow = "kiln.players";
 
     /// <summary>Starts the entry for <paramref name="host"/> (tick thread, OnLoad); null when this Kiln refuses it (the reason
@@ -78,21 +79,10 @@ internal sealed class MapOfferBinding : IMapOfferPort
         }
     }
 
+    /// <summary>Builds <see cref="MapAsk"/> from Kiln's request. <see cref="MapActionRequest.SteamId"/> comes straight from
+    /// Kiln (mod API 0.2.50, 0 when unknown or client-only).</summary>
     private static MapAsk Ask(MapActionRequest r) =>
-        new(r.Player.Value, r.PlayerName, SteamOf(r.Player), r.Position.X, r.Position.Z, r.Argument, r.OfferCheck) { TimeLeft = r.TimeLeft };
-
-    /// <summary>The player's SteamID64 from Kiln.Players (a map action carries the game's account id, not the SteamID), or 0.</summary>
-    private static ulong SteamOf(EntityId player)
-    {
-        try
-        {
-            return Capabilities.Is(PlayersRow) ? Players.Find(player)?.SteamId ?? 0 : 0;
-        }
-        catch (Exception e) when (e is InvalidOperationException or KilnUnavailableException)
-        {
-            return 0;
-        }
-    }
+        new(r.Player.Value, r.PlayerName, r.SteamId, r.Position.X, r.Position.Z, r.Argument, r.OfferCheck) { TimeLeft = r.TimeLeft };
 
     private static MapOffer Entry(MapChoice c) => new(c.Label) { Argument = c.Argument };
 

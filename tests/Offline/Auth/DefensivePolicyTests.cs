@@ -254,6 +254,117 @@ public class DefensivePolicyTests
         Assert.Contains(KapPolicy.PermissionsOf("spawners"), p => p.Name == KapPolicy.TiersEdit && !p.Sensitive && p.DefaultRole == Kilnwarden.Modules.BuiltinRole.Admin);
     }
 
+    /// <summary>(0.3.1) Spawn with level, health or damage (Kiln 0.2.0-dev.32.28) scales creature strength like
+    /// creature_spawn, so the gate also asks for creatures.creature_spawn and the Creatures module. A plain spawn (or
+    /// explicit nulls) still only needs spawn.spawn, and the arg rule adds to rather than replaces spawn's own rule.</summary>
+    [Fact]
+    public void Spawn_with_strength_fields_requires_creature_spawn_and_creatures_module()
+    {
+        using var f = new Fixture();
+        f.Auth.Roles.Put(new RoleDef { Id = "spawner_only", Name = "Spawner only", Grants = ["spawn.spawn"] });
+        f.Auth.Roles.Put(new RoleDef { Id = "creature_only", Name = "Creature only", Grants = ["creatures.creature_spawn"] });
+        f.Auth.Roles.Put(new RoleDef { Id = "both", Name = "Both", Grants = ["spawn.spawn", "creatures.creature_spawn"] });
+        var spawnerOnly = f.PrincipalAs("spawner_only");
+        var creatureOnly = f.PrincipalAs("creature_only");
+        var both = f.PrincipalAs("both");
+
+        static JsonObject Base() => new() { ["guid"] = "0a8f6b1e-0000-4000-8000-000000000001", ["count"] = 1, ["x"] = 1, ["y"] = 2, ["z"] = 3 };
+
+        // 1. Plain spawn and explicit nulls are allowed for a spawn-only user.
+        Assert.True(KapGate.CheckOp(spawnerOnly, "spawn", Base(), f.Registry, requireRecent: false).Allowed);
+        Assert.True(KapGate.CheckOp(spawnerOnly, "spawn", null, f.Registry, requireRecent: false).Allowed);
+        var allNull = Base();
+        allNull["level"] = null;
+        allNull["health"] = null;
+        allNull["damage"] = null;
+        Assert.True(KapGate.CheckOp(spawnerOnly, "spawn", allNull, f.Registry, requireRecent: false).Allowed);
+
+        // Any non-null level, health or damage fails closed and names creatures.creature_spawn.
+        foreach (var key in new[] { "level", "health", "damage" })
+        {
+            foreach (var val in new JsonNode[] { JsonValue.Create(1)!, JsonValue.Create(0)!, JsonValue.Create(-1)!, JsonValue.Create(1.5)!, JsonValue.Create(25)!, JsonValue.Create("strong")!, JsonValue.Create(false)!, new JsonArray(), new JsonObject() })
+            {
+                var args = Base();
+                args[key] = val.DeepClone();
+                var denied = KapGate.CheckOp(spawnerOnly, "spawn", args, f.Registry, requireRecent: false);
+                Assert.False(denied.Allowed, $"{key}={val.ToJsonString()} must be denied for spawn-only");
+                Assert.Contains("creatures.creature_spawn", denied.Message);
+            }
+        }
+
+        // Exact case-sensitive match (matching Kiln.Admin's JsonObject["level"]): unknown-cased keys stay on plain spawn.
+        var cased = Base();
+        cased["Level"] = 25;
+        Assert.Equal("spawn.spawn", KapPolicy.Rule("spawn", cased)?.Permission);
+
+        // 2. A user with both spawn.spawn and creatures.creature_spawn is allowed with all three set (and not sensitive).
+        var full = Base();
+        full["level"] = 25;
+        full["health"] = 3.5;
+        full["damage"] = 2.0;
+        var ok = KapGate.CheckOp(both, "spawn", full, f.Registry, f.Time.GetUtcNow());
+        Assert.True(ok.Allowed);
+        Assert.True(ok.Rule!.Write);
+        Assert.False(ok.Rule.Sensitive);
+        Assert.Equal("creatures.creature_spawn", ok.Rule.Permission);
+
+        // A user with only creatures.creature_spawn is still denied spawn (both plain and with strength).
+        var noSpawnPlain = KapGate.CheckOp(creatureOnly, "spawn", Base(), f.Registry, requireRecent: false);
+        Assert.False(noSpawnPlain.Allowed);
+        Assert.Contains("spawn.spawn", noSpawnPlain.Message);
+        var noSpawnFull = KapGate.CheckOp(creatureOnly, "spawn", full, f.Registry, requireRecent: false);
+        Assert.False(noSpawnFull.Allowed);
+        Assert.Contains("spawn.spawn", noSpawnFull.Message);
+
+        // 3. Creatures module switched off: spawn with strength is denied, plain spawn stays allowed.
+        f.Registry.SetEnabled("creatures", false);
+        foreach (var key in new[] { "level", "health", "damage" })
+        {
+            var args = Base();
+            args[key] = 2;
+            var off = KapGate.CheckOp(both, "spawn", args, f.Registry, requireRecent: false);
+            Assert.False(off.Allowed);
+            Assert.Contains("creatures module is switched off", off.Message);
+        }
+        Assert.True(KapGate.CheckOp(both, "spawn", Base(), f.Registry, requireRecent: false).Allowed);
+        f.Registry.SetEnabled("creatures", true);
+
+        // 4. Spawn module switched off: both plain and scaled spawn are denied even with creatures.creature_spawn.
+        f.Registry.SetEnabled("spawn", false);
+        var spawnOffPlain = KapGate.CheckOp(both, "spawn", Base(), f.Registry, requireRecent: false);
+        Assert.False(spawnOffPlain.Allowed);
+        Assert.Contains("spawn module is switched off", spawnOffPlain.Message);
+        var spawnOffFull = KapGate.CheckOp(both, "spawn", full, f.Registry, requireRecent: false);
+        Assert.False(spawnOffFull.Allowed);
+        Assert.Contains("spawn module is switched off", spawnOffFull.Message);
+        f.Registry.SetEnabled("spawn", true);
+
+        // 5. PermissionsOf("creatures") lists creatures.creature_spawn once with the updated title; PermissionsOf("spawn") is unchanged.
+        var creaturePerms = KapPolicy.PermissionsOf("creatures").Where(p => p.Name == "creatures.creature_spawn").ToList();
+        var creatureSpawnPerm = Assert.Single(creaturePerms);
+        Assert.Equal(Kilnwarden.Modules.BuiltinRole.Admin, creatureSpawnPerm.DefaultRole);
+        Assert.False(creatureSpawnPerm.Sensitive);
+        Assert.Equal("Creature spawn (also needed for level, health or damage on the Spawn page)", creatureSpawnPerm.Title);
+        Assert.Equal(["spawn.spawn", "spawn.spawn_item", "spawn.despawn_spawned"], KapPolicy.PermissionsOf("spawn").Select(p => p.Name));
+        Assert.Equal("combat.combat_tally_reset", KapPolicy.ArgRules[0].Permission);
+        Assert.Equal(KapPolicy.PlaceAltar, KapPolicy.ArgRules[1].Permission);
+        Assert.Equal("creatures.creature_spawn", KapPolicy.ArgRules[2].Permission);
+
+        // 6. KapGate.Visible still shows spawn to a spawn-only user.
+        var session = new KapSession
+        {
+            Hello = new JsonObject(),
+            Ready = new JsonObject(),
+            Ops = new HashSet<string>(["spawn", "creature_spawn", "ping"], StringComparer.Ordinal),
+            Topics = ["state"],
+            Limits = KapLimits.Default,
+            Generation = 1,
+        };
+        var (visibleOps, _) = KapGate.Visible(spawnerOnly, session, f.Registry);
+        Assert.Contains("spawn", visibleOps);
+        Assert.DoesNotContain("creature_spawn", visibleOps);
+    }
+
     [Fact]
     public void Unknown_prop_flag_bits_are_refused_even_with_altar_permission_but_valid_numeric_and_combined_flags_work()
     {

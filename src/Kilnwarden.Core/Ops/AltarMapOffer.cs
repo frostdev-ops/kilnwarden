@@ -7,7 +7,7 @@ using Kilnwarden.Kap;
 namespace Kilnwarden.Ops;
 
 /// <summary>A map click as the engine gets it from the game's map (Kiln.Map's MapActionRequest).</summary>
-/// <param name="SteamId">The player's SteamID64 (0 when Kiln.Players does not know it).</param>
+/// <param name="SteamId">The player's SteamID64 from Kiln's MapActionRequest.SteamId (mod API 0.2.50; 0 when unknown or client-only).</param>
 /// <param name="OfferCheck">Kiln asks whether to show the entry, before any click (no spot yet).</param>
 internal sealed record MapAsk(uint Player, string PlayerName, ulong SteamId, double X, double Z, string? Argument, bool OfferCheck)
 {

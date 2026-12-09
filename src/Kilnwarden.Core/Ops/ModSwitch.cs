@@ -140,11 +140,23 @@ public static class ModSwitch
         return (S("id"), S("name"), S("version"));
     }
 
-    // The panel's own folder (by path or id) and Kiln.Admin's (by id or folder name).
-    private static bool Needed(string dir, string? id, WebAdminEnvironment env) =>
-        string.Equals(Path.GetFullPath(dir).TrimEnd(Path.DirectorySeparatorChar), Path.GetFullPath(env.ModDirectory).TrimEnd(Path.DirectorySeparatorChar), StringComparison.OrdinalIgnoreCase) ||
-        string.Equals(id, Product.ModId, StringComparison.OrdinalIgnoreCase) || string.Equals(id, "kiln-admin", StringComparison.OrdinalIgnoreCase) ||
-        string.Equals(Path.GetFileName(dir), "kiln-admin", StringComparison.OrdinalIgnoreCase);
+    // The panel's own folder or package (by path, id or file stem) and Kiln.Admin's (by id, folder name or package stem).
+    internal static bool Needed(string dir, string? id, WebAdminEnvironment env)
+    {
+        var name = Path.GetFileName(dir);
+        var stem = IsPackage(name) ? Path.GetFileNameWithoutExtension(name) : name;
+        static bool PackageStemMatches(string s, string modId)
+        {
+            if (string.Equals(s, modId, StringComparison.OrdinalIgnoreCase)) return true;
+            if (s.Length <= modId.Length + 1 || !s.StartsWith(modId + "-", StringComparison.OrdinalIgnoreCase)) return false;
+            var next = s[modId.Length + 1];
+            return char.IsAsciiDigit(next) || (next is 'v' or 'V' && s.Length > modId.Length + 2 && char.IsAsciiDigit(s[modId.Length + 2]));
+        }
+        return string.Equals(Path.GetFullPath(dir).TrimEnd(Path.DirectorySeparatorChar), Path.GetFullPath(env.ModDirectory).TrimEnd(Path.DirectorySeparatorChar), StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(id, Product.ModId, StringComparison.OrdinalIgnoreCase) || string.Equals(id, "kiln-admin", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(name, "kiln-admin", StringComparison.OrdinalIgnoreCase) ||
+            (IsPackage(name) && (PackageStemMatches(stem, "kiln-admin") || PackageStemMatches(stem, Product.ModId)));
+    }
 
     /// <summary>Switches <paramref name="folder"/> off (<paramref name="disable"/>) or on for the next start.</summary>
     public static Result Set(string modsDir, WebAdminEnvironment env, string folder, bool disable, string by, DateTimeOffset at)

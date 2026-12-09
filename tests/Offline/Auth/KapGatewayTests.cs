@@ -383,4 +383,83 @@ public class KapGatewayTests
         Assert.Equal(KapGateway.TryAgainLater, await ninth.ClosedAsync());
         foreach (var s in open) s.Dispose();
     }
+
+    /// <summary>(0.3.1) End-to-end over the KAP WebSocket: spawn with level/health/damage is denied for a spawn-only user
+    /// and allowed with creatures.creature_spawn, and both audit entries record op "kap.spawn".</summary>
+    [Fact]
+    public async Task Spawn_with_strength_is_gated_over_websocket_and_audited_as_spawn()
+    {
+        await using var h = await AuthHarness.StartAsync(setup: k => k.Ops = [.. FakeKap.DefaultOps, "spawn", "creature_spawn"]);
+        h.Auth.Roles.Put(new RoleDef { Id = "spawner_only", Name = "Spawner only", Grants = ["spawn.spawn"] });
+        h.Auth.Roles.Put(new RoleDef { Id = "spawner_plus", Name = "Spawner plus", Grants = ["spawn.spawn", "creatures.creature_spawn"] });
+
+        var (b1, s1, ready1) = await OpenAsync(h, "sam", "spawner_only");
+        using var _1 = b1;
+        using var _2 = s1;
+        Assert.Contains("spawn", Strings(ready1["ops"]));
+
+        // Denied when strength fields are present without creatures.creature_spawn
+        static JsonObject Scaled() => new() { ["guid"] = "0a8f6b1e-0000-4000-8000-000000000001", ["count"] = 1, ["x"] = 1, ["y"] = 2, ["z"] = 3, ["level"] = 20 };
+        var denied = await s1.CallAsync("spawn", Scaled());
+        Assert.False(denied["ok"]!.GetValue<bool>());
+        Assert.Equal("forbidden", S(denied["code"]));
+        Assert.Contains("creatures.creature_spawn", S(denied["error"]));
+        Assert.Empty(h.Kap!.Requests("spawn"));
+
+        // Allowed when both spawn.spawn and creatures.creature_spawn are granted
+        var (b2, s2, _) = await OpenAsync(h, "alex", "spawner_plus");
+        using var _3 = b2;
+        using var _4 = s2;
+        var allowed = await s2.CallAsync("spawn", Scaled());
+        Assert.True(allowed["ok"]!.GetValue<bool>());
+        Assert.Single(h.Kap.Requests("spawn"));
+
+        // Both the denial and the allowed call are audited under "kap.spawn"
+        List<JsonNode> entries = [];
+        await Eventually.True(() =>
+        {
+            entries = [.. h.Auth.Audit.Read(100).Select(e => JsonNode.Parse(e.GetRawText())!).Where(e => S(e["op"]) == "kap.spawn")];
+            return entries.Count == 2;
+        });
+        Assert.Single(entries, e => !e["ok"]!.GetValue<bool>() && S(e["userName"]) == "sam");
+        Assert.Single(entries, e => e["ok"]!.GetValue<bool>() && S(e["userName"]) == "alex");
+
+        // Explicit JSON nulls stay on plain spawn over the real WebSocket parser (KapFrames.Decode).
+        var withNulls = await s1.CallAsync("spawn", new JsonObject
+        {
+            ["guid"] = "0a8f6b1e-0000-4000-8000-000000000001", ["count"] = 1, ["x"] = 1, ["y"] = 2, ["z"] = 3,
+            ["level"] = null, ["health"] = null, ["damage"] = null,
+        });
+        Assert.True(withNulls["ok"]!.GetValue<bool>());
+        Assert.Equal(2, h.Kap.Requests("spawn").Count());
+
+        // Unicode-escaped JSON keys cannot bypass ArgRule over WebSocket.
+        await s1.SendRawAsync("""{"t":"req","id":901,"op":"spawn","args":{"guid":"0a8f6b1e-0000-4000-8000-000000000001","count":1,"x":1,"y":2,"z":3,"\u006cevel":20}}""");
+        var escapedDenied = await s1.NextAsync(f => S(f["t"]) == "res" && f["id"]!.GetValue<ulong>() == 901);
+        Assert.False(escapedDenied["ok"]!.GetValue<bool>());
+        Assert.Equal("forbidden", S(escapedDenied["code"]));
+        Assert.Contains("creatures.creature_spawn", S(escapedDenied["error"]));
+        Assert.Equal(2, h.Kap.Requests("spawn").Count());
+
+        // Switching the creatures module off denies scaled spawn over WebSocket while plain spawn still works.
+        h.Auth.Registry.SetEnabled("creatures", false);
+        var modOffScaled = await s2.CallAsync("spawn", Scaled());
+        Assert.False(modOffScaled["ok"]!.GetValue<bool>());
+        Assert.Equal("forbidden", S(modOffScaled["code"]));
+        Assert.Contains("creatures module is switched off", S(modOffScaled["error"]));
+        var modOffPlain = await s2.CallAsync("spawn", new JsonObject
+        {
+            ["guid"] = "0a8f6b1e-0000-4000-8000-000000000001", ["count"] = 1, ["x"] = 1, ["y"] = 2, ["z"] = 3,
+        });
+        Assert.True(modOffPlain["ok"]!.GetValue<bool>());
+        h.Auth.Registry.SetEnabled("creatures", true);
+
+        // Duplicate JSON keys ({"level":null,"level":20}) are rejected at KapFrames.Decode as bad_frame and close the socket.
+        var beforeDup = h.Kap.Requests("spawn").Count();
+        await s1.SendRawAsync("""{"t":"req","id":902,"op":"spawn","args":{"guid":"0a8f6b1e-0000-4000-8000-000000000001","count":1,"x":1,"y":2,"z":3,"level":null,"level":20}}""");
+        var badFrame = await s1.NextAsync(f => S(f["t"]) == "error");
+        Assert.Equal("bad_frame", S(badFrame["code"]));
+        Assert.Equal(WebSocketCloseStatus.InvalidPayloadData, await s1.ClosedAsync());
+        Assert.Equal(beforeDup, h.Kap.Requests("spawn").Count());
+    }
 }

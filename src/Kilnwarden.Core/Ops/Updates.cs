@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 using System.Diagnostics;
 using System.Security.Cryptography;
+using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
@@ -25,6 +26,7 @@ public sealed class PackagePlan
     public string Version { get; set; } = "";
     public string? Current { get; set; }
     public string? Folder { get; set; }
+    public bool IsPackage { get; set; }
     public int Files { get; set; }
     public long Bytes { get; set; }
     public string Sha256 { get; set; } = "";
@@ -44,6 +46,8 @@ public sealed class PackagePlan
 
     internal string Dir { get; init; } = "";
     internal string Zip => Path.Combine(Dir, "package.zip");
+    internal string? PackageEntry { get; set; }
+    internal string? PackageSha256 { get; set; }
 
     // an upload in progress (not a plan yet)
     internal bool Receiving { get; set; }
@@ -63,7 +67,7 @@ public sealed class PackagePlan
     public JsonObject Describe() => new()
     {
         ["id"] = Id, ["kind"] = Kind, ["modId"] = ModId, ["name"] = Name, ["version"] = Version, ["current"] = Current, ["folder"] = Folder,
-        ["files"] = Files, ["bytes"] = Bytes, ["sha256"] = Sha256,
+        ["package"] = IsPackage, ["files"] = Files, ["bytes"] = Bytes, ["sha256"] = Sha256,
         ["source"] = new JsonObject { ["type"] = SourceType, [SourceType == "url" ? "url" : "name"] = SourceName },
         ["warnings"] = new JsonArray([.. Warnings.Select(w => (JsonNode)w)]),
         ["signature"] = new JsonObject
@@ -158,11 +162,19 @@ internal sealed class PlanStore(DataStore data, TimeProvider time)
         }
     }
 
-    internal static void Delete(string dir)
+    internal static void Delete(string path)
     {
         try
         {
-            if (Directory.Exists(dir)) Directory.Delete(dir, true);
+            var attr = File.GetAttributes(path);
+            if ((attr & FileAttributes.ReparsePoint) != 0)
+            {
+                if ((attr & FileAttributes.Directory) != 0) Directory.Delete(path, recursive: false);
+                else File.Delete(path);
+                return;
+            }
+            if ((attr & FileAttributes.Directory) != 0) Directory.Delete(path, recursive: true);
+            else File.Delete(path);
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {
@@ -466,18 +478,45 @@ internal static partial class UpdateRoutes
                 if (PackageArchive.Sha256File(plan.Zip) != plan.Sha256) return OpsHttp.Fail(409, "checksum", "the package changed since it was checked: upload it again");
                 var incoming = await IncomingAsync(p, d, ctx.Aborted).ConfigureAwait(false);
                 if (incoming.Problem is { } bad) return OpsHttp.Fail(409, "incoming", bad);
-                target = Path.Combine(incoming.Path!, IncomingPrefix + plan.Id);
-                IReadOnlyList<(string Path, string Sha256, long Size)> files;
-                try
+                if (plan.IsPackage)
                 {
-                    files = PackageArchive.Extract(plan.Zip, target, d.Settings.Current.Limits);
+                    var sourceName = IncomingPrefix + plan.Id + ".kiln";
+                    var dest = Path.Combine(incoming.Path!, sourceName);
+                    (string Path, string Sha256, long Size) pkg;
+                    try
+                    {
+                        pkg = plan.PackageEntry is { } entry
+                            ? PackageArchive.ExtractSinglePackage(plan.Zip, entry, dest, d.Settings.Current.Limits)
+                            : PackageArchive.CopyPackage(plan.Zip, dest);
+                    }
+                    catch (ArchiveRefusedException e)
+                    {
+                        return OpsHttp.Fail(422, "archive", e.Message);
+                    }
+                    target = dest;
+                    var expectedPkgSha = plan.PackageSha256 ?? plan.Sha256;
+                    if (!string.Equals(pkg.Sha256, expectedPkgSha, StringComparison.Ordinal))
+                        return OpsHttp.Fail(409, "checksum", "the package changed since it was checked: upload it again");
+                    args["source"] = sourceName;
+                    args["files"] = new JsonArray(new JsonObject { ["path"] = sourceName, ["sha256"] = pkg.Sha256 });
                 }
-                catch (ArchiveRefusedException e)
+                else
                 {
-                    return OpsHttp.Fail(422, "archive", e.Message);
+                    var dest = Path.Combine(incoming.Path!, IncomingPrefix + plan.Id);
+                    var existed = Directory.Exists(dest) || File.Exists(dest) || new FileInfo(dest).LinkTarget is not null;
+                    if (!existed) target = dest;
+                    IReadOnlyList<(string Path, string Sha256, long Size)> files;
+                    try
+                    {
+                        files = PackageArchive.Extract(plan.Zip, dest, d.Settings.Current.Limits);
+                    }
+                    catch (ArchiveRefusedException e)
+                    {
+                        return OpsHttp.Fail(422, "archive", e.Message);
+                    }
+                    args["source"] = IncomingPrefix + plan.Id;
+                    args["files"] = new JsonArray([.. files.Select(f => (JsonNode)new JsonObject { ["path"] = f.Path, ["sha256"] = f.Sha256 })]);
                 }
-                args["source"] = IncomingPrefix + plan.Id;
-                args["files"] = new JsonArray([.. files.Select(f => (JsonNode)new JsonObject { ["path"] = f.Path, ["sha256"] = f.Sha256 })]);
                 args["label"] = label ?? $"{Product.ModId}: {plan.SourceType} {Path.GetFileName(plan.SourceName)}";
                 if (plan.Kind == "mod") args["id"] = plan.ModId;
                 else args["sha256"] = plan.Sha256;
@@ -494,7 +533,7 @@ internal static partial class UpdateRoutes
             finally
             {
                 plan.Lock.Release();
-                // Kiln.Admin copies from incoming, never moves: the folder goes, unless a timed-out staging may still be copying
+                // Kiln.Admin copies from incoming, never moves: the temp folder or .kiln goes, unless a timed-out staging may still be copying
                 if (target is not null && r?.Code != "timeout") PlanStore.Delete(target);
                 OpsHttp.Audit(d.Auth.Audit, "updates.stage", p, ctx.ClientAddress, r?.Ok == true, r is null ? "not_sent" : r.Ok ? null : r.Code, audit,
                     sw.Elapsed.TotalMilliseconds);
@@ -506,7 +545,7 @@ internal static partial class UpdateRoutes
                 var p = OpsHttp.User(ctx);
                 if (InstallRefused(p, d) is { } refused) return refused;
                 var unit = ctx.RouteValue("unit");
-                if (!UnitRe().IsMatch(unit)) return OpsHttp.Fail(422, "invalid", "unit: kiln or mod.<folder>");
+                if (!UnitRe().IsMatch(unit)) return OpsHttp.Fail(422, "invalid", "unit: kiln or mod.<folder or package.kiln>");
                 if (unit == "kiln" && !p.IsOwner) return OpsHttp.Fail(403, "owner_only", "only an owner account may change a Kiln update");
                 var res = await InstallKapAsync(ctx, p, d, op, new JsonObject { ["unit"] = unit }, "updates." + verb).ConfigureAwait(false);
                 if (verb == "rollback" && res.Ok)
@@ -515,7 +554,7 @@ internal static partial class UpdateRoutes
                 return res.Response;
             });
 
-        // ---- removal: the folder goes at the next start, kept for one rollback (Kiln.Admin's update_remove, Kiln 0.2.0-dev.31.31)
+        // ---- removal: the mod folder or .kiln package goes at the next start, kept for one rollback (Kiln.Admin's update_remove)
         m.MapPost("/mods/remove", RouteAccess.Requires(View), async ctx =>
         {
             var p = OpsHttp.User(ctx);
@@ -523,22 +562,32 @@ internal static partial class UpdateRoutes
             var b = OpsHttp.Body(ctx);
             var folder = OpsHttp.Str(b, "folder");
             var id = OpsHttp.Str(b, "id");
-            if (folder is null || !FolderRe().IsMatch(folder)) return OpsHttp.Fail(422, "invalid", "folder: a folder name under kiln/mods");
+            if (folder is null || !FolderRe().IsMatch(folder)) return OpsHttp.Fail(422, "invalid", "folder: a mod folder or .kiln file name under kiln/mods");
             if (id is not null && !PackageArchive.IdRe().IsMatch(id)) return OpsHttp.Fail(422, "invalid", "id: a mod id");
             var mods = ModSwitch.ModsDirectory(d.Env);
             var info = ModSwitch.Folders(mods, d.Env).OfType<JsonObject>().FirstOrDefault(f => KapFrames.Str(f, "folder") == folder);
-            if (info is null) return OpsHttp.Fail(404, "not_found", $"there is no folder kiln/mods/{folder}");
-            // Kiln.Admin's update_remove takes folders of kiln/mods; a .kiln package is one file
-            if (info["package"] is not null)
-                return OpsHttp.Fail(409, "package", $"{folder} is a .kiln package, and Kiln's staged removal takes mod folders only: switch it off here, or delete the file while the server is stopped");
+            if (info is null) return OpsHttp.Fail(404, "not_found", $"there is no mod {folder} in kiln/mods");
             if (KapFrames.Str(info, "locked") is not null)
                 return OpsHttp.Fail(409, "needed_by_the_panel", "the panel needs this mod to work: it cannot remove it (use the Kiln Launcher, or remove it by hand while the server is stopped)");
+            if (ModSwitch.IsPackage(folder))
+            {
+                var onPath = Path.Combine(mods, folder);
+                var offPath = Path.Combine(ModSwitch.DisabledPackages(mods), folder);
+                if (File.Exists(onPath) && File.Exists(offPath))
+                {
+                    var (offId, _, _) = ModSwitch.PackageManifest(offPath);
+                    if (ModSwitch.Needed(offPath, offId, d.Env))
+                        return OpsHttp.Fail(409, "needed_by_the_panel", "the panel needs this mod to work: it cannot remove it (use the Kiln Launcher, or remove it by hand while the server is stopped)");
+                    return OpsHttp.Fail(409, "both", $"kiln/mods/{folder} and kiln/disabled/kiln/{folder} are both there (one mod switched on and off): remove one by hand");
+                }
+            }
             if (d.Kap.Session is { } s && !s.Ops.Contains("update_remove"))
-                return OpsHttp.Fail(409, "kiln_too_old", "removing a mod needs Kiln 0.2.0-dev.31.31 or later on this server (Kiln.Admin's update_remove): update Kiln first, or remove the folder by hand while the server is stopped");
+                return OpsHttp.Fail(409, "kiln_too_old", "removing a mod needs Kiln 0.2.0-dev.31.31 or later on this server (Kiln.Admin's update_remove): update Kiln first, or remove the mod by hand while the server is stopped");
+            var target = OpsHttp.Bool(info, "package") == true && OpsHttp.Bool(info, "disabled") == true ? $"kiln/disabled/kiln/{folder}" : $"kiln/mods/{folder}";
             var args = new JsonObject { ["folder"] = folder, ["id"] = id, ["label"] = $"{Product.ModId}: removed in the panel" };
             if (id is null) args.Remove("id");
             var res = await InstallKapAsync(ctx, p, d, "update_remove", args, "updates.remove",
-                new JsonObject { ["folder"] = folder, ["id"] = id ?? KapFrames.Str(info, "id"), ["version"] = KapFrames.Str(info, "version"), ["target"] = $"kiln/mods/{folder}" })
+                new JsonObject { ["folder"] = folder, ["id"] = id ?? KapFrames.Str(info, "id"), ["version"] = KapFrames.Str(info, "version"), ["target"] = target })
                 .ConfigureAwait(false);
             if (res.Ok) Staged(d, p, "remove", id ?? KapFrames.Str(info, "id") ?? folder, null, KapFrames.Str(info, "version"), null, null);
             return res.Response;
@@ -702,19 +751,11 @@ internal static partial class UpdateRoutes
         if (info.Kind == "kiln" && plan.SourceType == "url") return Refuse(422, "nexus_manual", "Update Kiln from Nexus Mods");
 #endif
         if (expectId is not null && info.Id != expectId) return Refuse(422, "wrong_package", $"the package is '{info.Id ?? info.Kind}', not '{expectId}'");
-        // 0.3.0: a mod installed as a .kiln package (kiln/mods/<file>.kiln, or switched off in kiln/disabled/kiln). Kiln.Admin's
-        // staged updates place mod folders, and a folder of the same mod would load instead of the package and leave two
-        // versions side by side, so the panel does not stage it
-        var folders = info.Kind == "mod" ? ModSwitch.Folders(ModSwitch.ModsDirectory(d.Env), d.Env).OfType<JsonObject>().ToList() : [];
-        if (folders.FirstOrDefault(f => f["package"] is not null && string.Equals(KapFrames.Str(f, "id"), info.Id, StringComparison.OrdinalIgnoreCase)) is { } installed)
-        {
-            var file = KapFrames.Str(installed, "folder");
-            var where = installed["disabled"]?.GetValue<bool>() == true ? $"kiln/disabled/kiln/{file}" : $"kiln/mods/{file}";
-            var why = $"{info.Name ?? info.Id} is installed as a .kiln package ({where}). The panel's staged updates place mod folders, and a " +
-                      "folder would load instead of the package and leave two versions. To update it, replace that file with the new .kiln " +
-                      "while the server is stopped, or use the Kiln Launcher.";
-            return Refuse(422, "package_installed", why, info.Detected! with { Refusal = "package_installed", Target = where, Message = why });
-        }
+        var isPackage = info.Kind == "mod" && (info.Package is not null || ModSwitch.IsPackage(plan.SourceName));
+        if (isPackage && info.Prefix.Length > 0)
+            return Refuse(422, "archive", "a .kiln package must have kiln.mod.json at its top, not inside a folder");
+        if (isPackage && (info.Id is null || !FolderRe().IsMatch(info.Id + ".kiln") || Encoding.UTF8.GetByteCount(info.Id + ".kiln") > 64 || PackageArchive.PathProblem(info.Id + ".kiln") is not null))
+            return Refuse(422, "archive", $"mod id '{info.Id}' cannot name a .kiln package file in kiln/mods (at most 64 bytes including .kiln)");
         // a signature that does not match is never accepted; unsigned or an unknown key is the owner's call (or refused
         // at staging while updates.json requireSignature is on)
         var check = Minisign.VerifyFile(plan.SignatureText, plan.Zip, d.Settings.Current.Keys());
@@ -728,6 +769,9 @@ internal static partial class UpdateRoutes
             plan.Warnings.Add($"signed by key {check.KeyId}, which is not one of the trusted keys (Mods > Sources)");
         plan.Sha256 = sha;
         plan.Kind = info.Kind;
+        plan.IsPackage = isPackage;
+        plan.PackageEntry = isPackage ? info.PackageEntry : null;
+        plan.PackageSha256 = isPackage ? info.PackageSha256 : null;
         plan.Detected = info.Detected;
         plan.ModId = info.Id;
         plan.Name = info.Name;
@@ -736,45 +780,156 @@ internal static partial class UpdateRoutes
         plan.Bytes = info.Bytes;
         if (expected is null) plan.Warnings.Add("no expected SHA-256 was given: compare the one shown with the publisher's before you stage it");
         if (info.Prefix.Length > 0) plan.Warnings.Add($"the archive's top folder '{info.Prefix.TrimEnd('/')}' is left out");
-        if (info.Kind == "mod" && (info.Package ?? (ModSwitch.IsPackage(plan.SourceName) ? Path.GetFileName(plan.SourceName) : null)) is { } kiln)
-            plan.Warnings.Add($"{kiln} is a .kiln package: the panel installs its files as a mod folder in kiln/mods, which Kiln loads the same way");
         if (info.LeftOut is { Count: > 0 } loose)
             plan.Warnings.Add($"left out, next to the mod's folder: {string.Join(", ", loose.Take(6))}{(loose.Count > 6 ? $" and {loose.Count - 6} more" : "")}");
         // what is installed now (update_list, which staging reads anyway: an installer may see it); unknown when Kiln.Admin
         // cannot say
-        if (await d.Kap.CallAsync(p.Caller(), "update_list", null, ctx.Aborted).ConfigureAwait(false) is { Ok: true, Data: JsonObject list }
-            && list["units"] is JsonArray units)
+        var updateList = await d.Kap.CallAsync(p.Caller(), "update_list", null, ctx.Aborted).ConfigureAwait(false);
+        var units = updateList is { Ok: true, Data: JsonObject list } && list["units"] is JsonArray ua ? ua.OfType<JsonObject>().ToList() : null;
+        if (info.Kind == "kiln")
         {
-            var unit = units.OfType<JsonObject>().FirstOrDefault(u => info.Kind == "kiln"
-                ? KapFrames.Str(u, "kind") == "kiln"
-                : KapFrames.Str(u, "kind") == "mod" && string.Equals(KapFrames.Str(u, "id"), info.Id, StringComparison.OrdinalIgnoreCase));
-            plan.Folder = unit is null ? info.Id : KapFrames.Str(unit, "folder") ?? info.Id;
-            plan.Current = unit?["current"] is JsonObject cur ? KapFrames.Str(cur, "version") : null;
-            if (unit?["staged"] is JsonObject) plan.Warnings.Add("an update of this unit is already staged: cancel it before you stage this one");
-            if (unit?["rollback"] is JsonObject) plan.Warnings.Add("a rollback of this unit is waiting: cancel it before you stage this one");
-            if (plan.Current == info.Version) plan.Warnings.Add($"version {info.Version} is the one installed");
+            if (units is not null)
+            {
+                var unit = units.FirstOrDefault(u => KapFrames.Str(u, "kind") == "kiln");
+                plan.Folder = null;
+                plan.Current = unit?["current"] is JsonObject cur ? KapFrames.Str(cur, "version") : null;
+                if (unit?["staged"] is JsonObject) plan.Warnings.Add("an update of this unit is already staged: cancel it before you stage this one");
+                if (unit?["rollback"] is JsonObject) plan.Warnings.Add("a rollback of this unit is waiting: cancel it before you stage this one");
+                if (plan.Current == info.Version) plan.Warnings.Add($"version {info.Version} is the one installed");
+            }
+            else
+            {
+                plan.Folder = null;
+                plan.Warnings.Add("Kiln.Admin did not say what is installed now");
+            }
         }
         else
         {
-            plan.Folder = info.Kind == "mod" ? info.Id : null;
-            plan.Warnings.Add("Kiln.Admin did not say what is installed now");
-        }
-        // a mod put in place by hand (or before staged updates) has no unit in update_list: its folder says what is there,
-        // as Kiln.Admin's update_stage finds it (the kiln/mods folder whose kiln.mod.json has this id)
-        if (info.Kind == "mod" && plan.Current is null &&
-            folders.FirstOrDefault(f => f["package"] is null && KapFrames.Str(f, "id") == info.Id) is { } here)
-        {
-            plan.Folder = KapFrames.Str(here, "folder") ?? plan.Folder;
-            plan.Current = KapFrames.Str(here, "version");
+            var modsDir = ModSwitch.ModsDirectory(d.Env);
+            var offDir = ModSwitch.DisabledPackages(modsDir);
+            var folders = ModSwitch.Folders(modsDir, d.Env).OfType<JsonObject>().ToList();
+            var byFolder = new Dictionary<string, InstalledCopy>(StringComparer.OrdinalIgnoreCase);
+            foreach (var f in folders)
+            {
+                if (!string.Equals(KapFrames.Str(f, "id"), info.Id, StringComparison.OrdinalIgnoreCase)) continue;
+                if (KapFrames.Str(f, "folder") is not { } fName) continue;
+                var pkg = OpsHttp.Bool(f, "package") == true;
+                var disabled = OpsHttp.Bool(f, "disabled") == true;
+                var path = pkg && disabled ? $"kiln/disabled/kiln/{fName}" : $"kiln/mods/{fName}";
+                byFolder[fName] = new InstalledCopy(fName, pkg, disabled, KapFrames.Str(f, "version"), path);
+            }
+            List<JsonObject> matchingUnits = [];
+            if (units is not null)
+            {
+                matchingUnits = units.Where(u => KapFrames.Str(u, "kind") == "mod" &&
+                    string.Equals(KapFrames.Str(u, "id"), info.Id, StringComparison.OrdinalIgnoreCase)).ToList();
+                foreach (var u in matchingUnits)
+                {
+                    var uFolder = KapFrames.Str(u, "folder");
+                    var uVer = u["current"] is JsonObject cur ? KapFrames.Str(cur, "version") : null;
+                    var uEnabled = OpsHttp.Bool(u, "enabled");
+                    if (uFolder is null || (uVer is null && uEnabled is null)) continue;
+                    var uPkg = OpsHttp.Bool(u, "package") == true || ModSwitch.IsPackage(uFolder);
+                    var uDisabled = uEnabled == false;
+                    var uPath = uPkg && uDisabled ? $"kiln/disabled/kiln/{uFolder}" : $"kiln/mods/{uFolder}";
+                    if (!byFolder.TryGetValue(uFolder, out var existing))
+                        byFolder[uFolder] = new InstalledCopy(uFolder, uPkg, uDisabled, uVer, uPath);
+                    else if (existing.Version is null && uVer is not null)
+                        byFolder[uFolder] = existing with { Version = uVer };
+                }
+            }
+            else
+            {
+                plan.Warnings.Add("Kiln.Admin did not say what is installed now");
+            }
+            // folder-wins rule: an installed folder's version first, else an enabled .kiln package, else a switched-off one
+            var copies = byFolder.Values
+                .OrderBy(c => c.Package)
+                .ThenBy(c => c.Disabled)
+                .ThenBy(c => c.Path, StringComparer.Ordinal)
+                .ToList();
+            plan.Current = copies.FirstOrDefault(c => c.Version is not null)?.Version;
+            if (isPackage)
+            {
+                plan.Folder = $"{info.Id}.kiln";
+            }
+            else
+            {
+                var existingFolder = copies.FirstOrDefault(c => !c.Package)?.Folder
+                    ?? matchingUnits.Where(u => OpsHttp.Bool(u, "package") != true)
+                        .Select(u => KapFrames.Str(u, "folder"))
+                        .FirstOrDefault(f => f is not null && !ModSwitch.IsPackage(f));
+                plan.Folder = existingFolder ?? info.Id;
+            }
+            if (plan.Detected is { } found)
+            {
+                // Kiln's folder-wins on/off rule (staged.cpp): any folder copy decides (on if any folder lacks .disabled),
+                // otherwise switched off only when all installed package copies are in kiln/disabled/kiln.
+                var hasFolder = copies.Any(c => !c.Package);
+                var willBeOff = hasFolder
+                    ? copies.Where(c => !c.Package).All(c => c.Disabled)
+                    : copies.Count > 0 && copies.All(c => c.Disabled);
+                found.Target = isPackage && willBeOff ? $"kiln/disabled/kiln/{plan.Folder}" : $"kiln/mods/{plan.Folder}";
+            }
+            var checkedPkgNames = new HashSet<string>(copies.Where(c => c.Package).Select(c => c.Folder), StringComparer.OrdinalIgnoreCase);
+            if (isPackage && plan.Folder is not null) checkedPkgNames.Add(plan.Folder);
+            foreach (var pkgName in checkedPkgNames.Order(StringComparer.Ordinal))
+            {
+                if (File.Exists(Path.Combine(modsDir, pkgName)) && File.Exists(Path.Combine(offDir, pkgName)))
+                    plan.Warnings.Add($"kiln/mods/{pkgName} and kiln/disabled/kiln/{pkgName} are both there (one mod switched on and off): remove one by hand before staging");
+            }
+            if (units is not null)
+            {
+                var targetUnit = $"mod.{plan.Folder}";
+                var copyUnits = new HashSet<string>(copies.Select(c => $"mod.{c.Folder}"), StringComparer.OrdinalIgnoreCase) { targetUnit };
+                var relatedUnits = units.Where(u => KapFrames.Str(u, "kind") == "mod" &&
+                    (string.Equals(KapFrames.Str(u, "id"), info.Id, StringComparison.OrdinalIgnoreCase) ||
+                     copyUnits.Contains(KapFrames.Str(u, "unit") ?? ""))).ToList();
+                if (relatedUnits.Any(u => u["staged"] is JsonObject))
+                    plan.Warnings.Add("an update of this unit is already staged: cancel it before you stage this one");
+                if (relatedUnits.Any(u => u["rollback"] is JsonObject))
+                    plan.Warnings.Add("a rollback of this unit is waiting: cancel it before you stage this one");
+                if (relatedUnits.Any(u => OpsHttp.Bool(u, "open") == true))
+                    plan.Warnings.Add("a change of this unit is still open from an earlier start: restart the server first");
+                var copyPaths = new HashSet<string>(copies.Select(c => c.Path), StringComparer.OrdinalIgnoreCase) { $"kiln/mods/{plan.Folder}" };
+                if (isPackage) copyPaths.Add($"kiln/disabled/kiln/{plan.Folder}");
+                foreach (var u in units)
+                {
+                    if (relatedUnits.Contains(u) || u["staged"] is not JsonObject st) continue;
+                    foreach (var rPath in ReplacesPaths(st))
+                    {
+                        if (!copyPaths.Contains(rPath)) continue;
+                        var otherUnit = KapFrames.Str(u, "unit") ?? "another unit";
+                        plan.Warnings.Add($"another staged change ({otherUnit}) replaces {rPath}: cancel it before you stage this one");
+                        break;
+                    }
+                }
+            }
             if (plan.Current == info.Version) plan.Warnings.Add($"version {info.Version} is the one installed");
+            var replacedCopies = isPackage
+                ? copies.Where(c => !string.Equals(c.Folder, plan.Folder, StringComparison.OrdinalIgnoreCase)).ToList()
+                : copies.Where(c => c.Package || !string.Equals(c.Folder, plan.Folder, StringComparison.OrdinalIgnoreCase)).ToList();
+            if (replacedCopies.Count > 0)
+                plan.Warnings.Add($"replaces {string.Join(", ", replacedCopies.Select(c => c.Path))} at the next start (kept for one rollback)");
         }
-        if (plan.Detected is { } found && info.Kind == "mod") found.Target = $"kiln/mods/{plan.Folder ?? info.Id}";
         audit["kind"] = info.Kind;
         audit["modId"] = info.Id;
         audit["version"] = info.Version;
         audit["target"] = plan.Detected?.Target;
         OpsHttp.Audit(d.Auth.Audit, "updates.plan", p, ctx.ClientAddress, true, null, audit);
         return HttpResponse.Json(plan.Describe(), 201);
+    }
+
+    private sealed record InstalledCopy(string Folder, bool Package, bool Disabled, string? Version, string Path);
+
+    private static IEnumerable<string> ReplacesPaths(JsonObject staged)
+    {
+        if (staged["replaces"] is not JsonArray arr) yield break;
+        foreach (var item in arr)
+        {
+            if (item is JsonValue v && v.TryGetValue<string>(out var s) && !string.IsNullOrEmpty(s)) yield return s;
+            else if (item is JsonObject o && KapFrames.Str(o, "path") is { Length: > 0 } p) yield return p;
+        }
     }
 
     /// <summary>kiln/staged/incoming: the folder update_list names, which must be the one in this server folder, a plain
@@ -801,9 +956,14 @@ internal static partial class UpdateRoutes
     {
         try
         {
-            if (!Directory.Exists(incoming)) return;
-            foreach (var dir in Directory.EnumerateDirectories(incoming, IncomingPrefix + "*"))
-                if (time.GetUtcNow() - Directory.GetCreationTimeUtc(dir) > TimeSpan.FromHours(1)) PlanStore.Delete(dir);
+            var dir = new DirectoryInfo(incoming);
+            if (!dir.Exists || dir.LinkTarget is not null || dir.Attributes.HasFlag(FileAttributes.ReparsePoint)) return;
+            foreach (var entry in dir.EnumerateFileSystemInfos(IncomingPrefix + "*"))
+            {
+                if (!entry.Name.StartsWith(IncomingPrefix, StringComparison.Ordinal)) continue;
+                if (entry.LinkTarget is not null || entry.Attributes.HasFlag(FileAttributes.ReparsePoint)) continue;
+                if (time.GetUtcNow() - entry.CreationTimeUtc > TimeSpan.FromHours(1)) PlanStore.Delete(entry.FullName);
+            }
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
         {

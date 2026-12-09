@@ -47,13 +47,15 @@ test("a cancelled upload stops between chunks and removes the server's upload", 
   expect(calls.at(-1)).toEqual({ url: "/api/updates/plans/p-9", method: "DELETE" });
 });
 
-test("removal posts the folder and its id", async () => {
+test("removal posts the folder or .kiln package name and its id", async () => {
   const calls: { url: string; body: unknown }[] = [];
   const ops = opsEndpoints(createApi(async (url, init) => { calls.push({ url, body: JSON.parse(String(init.body)) }); return Response.json({ unit: "mod.x" }); }));
   await ops.removeMod("cool-mod", "cool-mod");
+  await ops.removeMod("cool-mod.kiln", "cool-mod");
   await ops.removeMod("bare", null);
   expect(calls).toEqual([
     { url: "/api/updates/mods/remove", body: { folder: "cool-mod", id: "cool-mod" } },
+    { url: "/api/updates/mods/remove", body: { folder: "cool-mod.kiln", id: "cool-mod" } },
     { url: "/api/updates/mods/remove", body: { folder: "bare" } },
   ]);
 });

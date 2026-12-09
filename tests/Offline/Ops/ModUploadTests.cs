@@ -308,75 +308,375 @@ public class ModUploadTests
         Assert.Equal("kiln_too_old", await OpsHarness.Client.CodeAsync(r));
         Assert.Empty(h.Kap.Requests("update_remove"));
     }
-    /// <summary>0.3.0: a .kiln package (kiln.mod.json at its top), or the release zip that holds only one, is checked and
-    /// staged as the mod's folder through update_stage (the only kind of mod Kiln.Admin's staging places), with a note that
-    /// says so.</summary>
+    private static byte[] KilnPackage(string id = "cool-mod", string version = "1.2.0", string name = "Cool Mod", string side = "server") =>
+        Zips.Make(("kiln.mod.json", $"{{\"id\":\"{id}\",\"version\":\"{version}\",\"name\":\"{name}\",\"side\":\"{side}\"}}"), ("Cool.dll", new string('M', 3000)));
+
+    private static void PutPackage(OpsHarness h, string file, string id = "cool-mod", string version = "1.0.0", bool off = false)
+    {
+        var dir = off ? Path.Combine(h.Tmp.Path, "kiln", "disabled", "kiln") : Path.Combine(h.Tmp.Path, "kiln", "mods");
+        Directory.CreateDirectory(dir);
+        File.WriteAllBytes(Path.Combine(dir, file), KilnPackage(id, version));
+    }
+
+    /// <summary>0.3.1 (Kiln 32.25+): a bare .kiln package or a release zip holding a single .kiln is staged natively as
+    /// a single .kiln file in incoming, with the .kiln file's own SHA-256 (not the outer zip's), and cleaned up after.</summary>
     [Fact]
-    public async Task A_kiln_package_or_its_release_zip_is_staged_as_the_mods_folder()
+    public async Task A_kiln_package_or_its_release_zip_is_staged_natively_as_a_kiln_file()
     {
         string? incoming = null;
-        await using var h = await OpsHarness.StartAsync(Kiln(() => incoming!));
+        var seenIncoming = new List<(string Source, bool IsFile, byte[] Bytes)>();
+        await using var h = await OpsHarness.StartAsync(k =>
+        {
+            k.Ops = [.. FakeKap.DefaultOps, "update_remove"];
+            k.Answer = req =>
+            {
+                var args = req["args"] as JsonObject;
+                var op = req["op"]!.GetValue<string>();
+                if (op == "update_stage")
+                {
+                    var src = args!["source"]!.GetValue<string>();
+                    var full = Path.Combine(incoming!, src);
+                    seenIncoming.Add((src, File.Exists(full) && !Directory.Exists(full), File.ReadAllBytes(full)));
+                    return Res(req, new JsonObject { ["unit"] = $"mod.{args["id"]!.GetValue<string>()}.kiln", ["staged"] = new JsonObject { ["version"] = "1.2.0", ["package"] = true } });
+                }
+                return Res(req, op == "update_list"
+                    ? new JsonObject { ["incoming"] = incoming!, ["units"] = new JsonArray() }
+                    : new JsonObject { ["args"] = args?.DeepClone() });
+            };
+        });
         incoming = h.Incoming;
         using var owner = await h.UserAsync("olivia", BuiltinRoles.Owner);
         await owner.ReauthAsync();
-        var kiln = Zips.Make(("kiln.mod.json", "{\"id\":\"cool-mod\",\"version\":\"1.2.0\",\"name\":\"Cool Mod\",\"side\":\"server\"}"), ("Cool.dll", new string('M', 3000)));
-        foreach (var (bytes, name) in new[] { (kiln, "cool-mod-1.2.0.kiln"), (Zips.Make(("cool-mod-1.2.0.kiln", kiln, 0)), "cool-mod-1.2.0.zip") })
+        var kiln = KilnPackage();
+        var kilnSha = Convert.ToHexStringLower(SHA256.HashData(kiln));
+        var wrapper = Zips.Make(("cool-mod-1.2.0.kiln", kiln, 0));
+        var wrapperSha = Convert.ToHexStringLower(SHA256.HashData(wrapper));
+        Assert.NotEqual(kilnSha, wrapperSha);
+
+        foreach (var (bytes, name, confirmSha) in new[] { (kiln, "cool-mod-1.2.0.kiln", kilnSha), (wrapper, "cool-mod-1.2.0.zip", wrapperSha) })
         {
             var fin = await UploadAsync(owner, bytes, name);
-            Assert.True(fin.StatusCode == HttpStatusCode.Created, await fin.Content.ReadAsStringAsync());
+            Assert.True(fin.StatusCode == HttpStatusCode.Created, await fin.Content.ReadAsStringAsync(TestContext.Current.CancellationToken));
             var plan = (await OpsHarness.Client.JsonAsync(fin))!;
-            Assert.Equal(("install", "cool-mod", "kiln/mods/cool-mod"), (plan["change"]!.GetValue<string>(), plan["modId"]!.GetValue<string>(),
-                plan["detected"]!["target"]!.GetValue<string>()));
-            Assert.Contains(plan["warnings"]!.AsArray(), w => w!.GetValue<string>().StartsWith("cool-mod-1.2.0.kiln is a .kiln package", StringComparison.Ordinal));
-            var r = await owner.PostAsync($"/api/updates/plans/{plan["id"]}/stage", new { sha256 = Convert.ToHexStringLower(SHA256.HashData(bytes)) });
-            Assert.True(r.StatusCode == HttpStatusCode.OK, await r.Content.ReadAsStringAsync());
+            Assert.Equal(("install", "cool-mod", "cool-mod.kiln", true, "kiln/mods/cool-mod.kiln"),
+                (plan["change"]!.GetValue<string>(), plan["modId"]!.GetValue<string>(), plan["folder"]!.GetValue<string>(),
+                 plan["package"]!.GetValue<bool>(), plan["detected"]!["target"]!.GetValue<string>()));
+            Assert.DoesNotContain(plan["warnings"]!.AsArray(), w => w!.GetValue<string>().Contains("as a mod folder", StringComparison.Ordinal));
+            var r = await owner.PostAsync($"/api/updates/plans/{plan["id"]}/stage", new { sha256 = confirmSha });
+            Assert.True(r.StatusCode == HttpStatusCode.OK, await r.Content.ReadAsStringAsync(TestContext.Current.CancellationToken));
         }
-        foreach (var stage in h.Kap.Requests("update_stage"))
-            Assert.Equal(["Cool.dll", "kiln.mod.json"], stage["args"]!["files"]!.AsArray().Select(f => f!["path"]!.GetValue<string>()));
-        Assert.Equal(2, h.Kap.Requests("update_stage").Count());
-        Assert.False(Directory.Exists(Path.Combine(h.Tmp.Path, "kiln", "mods", "cool-mod")));  // nothing written to kiln/mods
+
+        Assert.Equal(2, seenIncoming.Count);
+        var requests = h.Kap.Requests("update_stage").ToList();
+        Assert.Equal(2, requests.Count);
+        for (var i = 0; i < 2; i++)
+        {
+            var args = requests[i]["args"]!.AsObject();
+            var src = args["source"]!.GetValue<string>();
+            Assert.StartsWith(UpdateRoutes.IncomingPrefix, src, StringComparison.Ordinal);
+            Assert.EndsWith(".kiln", src, StringComparison.Ordinal);
+            Assert.Null(args["folder"]);
+            Assert.Equal("cool-mod", args["id"]!.GetValue<string>());
+            var files = args["files"]!.AsArray();
+            var only = Assert.Single(files)!.AsObject();
+            Assert.Equal((src, kilnSha), (only["path"]!.GetValue<string>(), only["sha256"]!.GetValue<string>()));
+            Assert.True(seenIncoming[i].IsFile);
+            Assert.Equal(kiln, seenIncoming[i].Bytes);
+        }
+        // temp .kiln files in incoming were deleted after update_stage
+        Assert.Empty(Directory.EnumerateFileSystemEntries(h.Incoming));
+        Assert.False(File.Exists(Path.Combine(h.Tmp.Path, "kiln", "mods", "cool-mod.kiln")));
     }
 
-    /// <summary>0.3.0: a mod installed as a .kiln package is not updated with a folder (the folder would load instead and
-    /// leave two versions); the refusal says where the package is and how to update it.</summary>
+    /// <summary>0.3.1: updating a mod already installed as a .kiln (enabled or switched off) succeeds, picks the target
+    /// by Kiln's folder-wins rule, and warns when another unit for the same mod or a staged replaces conflicts.</summary>
     [Fact]
-    public async Task A_mod_installed_as_a_kiln_package_is_not_staged_as_a_folder_beside_it()
+    public async Task Updating_an_installed_kiln_package_succeeds_and_reports_target_and_warnings()
+    {
+        string? incoming = null;
+        var units = new JsonArray();
+        await using var h = await OpsHarness.StartAsync(k =>
+        {
+            k.Ops = [.. FakeKap.DefaultOps, "update_remove"];
+            k.Answer = req => Res(req, req["op"]!.GetValue<string>() switch
+            {
+                "update_list" => new JsonObject { ["incoming"] = incoming!, ["units"] = units.DeepClone() },
+                "update_stage" => new JsonObject { ["unit"] = "mod.cool-mod.kiln", ["staged"] = new JsonObject { ["version"] = "1.2.0", ["package"] = true } },
+                _ => new JsonObject(),
+            });
+        });
+        incoming = h.Incoming;
+        PutPackage(h, "cool-mod-1.0.0.kiln", "cool-mod", "1.0.0", off: false);
+        using var owner = await h.UserAsync("olivia", BuiltinRoles.Owner);
+        await owner.ReauthAsync();
+
+        // enabled .kiln updated with a new .kiln: target is kiln/mods/cool-mod.kiln and notes the old filename replaced
+        var plan = (await OpsHarness.Client.JsonAsync(await UploadAsync(owner, KilnPackage(), "cool-mod-1.2.0.kiln")))!;
+        Assert.Equal(("update", "1.0.0", "cool-mod.kiln", "kiln/mods/cool-mod.kiln"),
+            (plan["change"]!.GetValue<string>(), plan["current"]!.GetValue<string>(), plan["folder"]!.GetValue<string>(), plan["detected"]!["target"]!.GetValue<string>()));
+        Assert.Contains(plan["warnings"]!.AsArray(), w => w!.GetValue<string>().Contains("replaces kiln/mods/cool-mod-1.0.0.kiln", StringComparison.Ordinal));
+        Assert.Equal(HttpStatusCode.NoContent, (await owner.DeleteAsync($"/api/updates/plans/{plan["id"]}")).StatusCode);
+
+        // switched-off .kiln only: target is kiln/disabled/kiln/cool-mod.kiln
+        File.Delete(Path.Combine(h.Tmp.Path, "kiln", "mods", "cool-mod-1.0.0.kiln"));
+        PutPackage(h, "cool-mod-1.0.0.kiln", "cool-mod", "1.0.0", off: true);
+        plan = (await OpsHarness.Client.JsonAsync(await UploadAsync(owner, KilnPackage(), "cool-mod-1.2.0.kiln")))!;
+        Assert.Equal(("update", "1.0.0", "cool-mod.kiln", "kiln/disabled/kiln/cool-mod.kiln"),
+            (plan["change"]!.GetValue<string>(), plan["current"]!.GetValue<string>(), plan["folder"]!.GetValue<string>(), plan["detected"]!["target"]!.GetValue<string>()));
+        Assert.Equal(HttpStatusCode.NoContent, (await owner.DeleteAsync($"/api/updates/plans/{plan["id"]}")).StatusCode);
+
+        // staged change or rollback on another unit for the same id triggers a warning
+        units.Add(new JsonObject
+        {
+            ["unit"] = "mod.cool-mod", ["kind"] = "mod", ["folder"] = "cool-mod", ["id"] = "cool-mod",
+            ["staged"] = new JsonObject { ["version"] = "1.1.0", ["replaces"] = new JsonArray("kiln/disabled/kiln/cool-mod-1.0.0.kiln") },
+            ["rollback"] = new JsonObject { ["requested"] = "2026-12-09T00:00:00Z", ["by"] = "web:olivia" },
+        });
+        plan = (await OpsHarness.Client.JsonAsync(await UploadAsync(owner, KilnPackage(), "cool-mod-1.2.0.kiln")))!;
+        Assert.Contains(plan["warnings"]!.AsArray(), w => w!.GetValue<string>().Contains("already staged", StringComparison.Ordinal));
+        Assert.Contains(plan["warnings"]!.AsArray(), w => w!.GetValue<string>().Contains("rollback of this unit is waiting", StringComparison.Ordinal));
+        Assert.Equal(HttpStatusCode.NoContent, (await owner.DeleteAsync($"/api/updates/plans/{plan["id"]}")).StatusCode);
+
+        // another unit (different id) whose staged.replaces touches one of this mod's copies warns too
+        units.Clear();
+        units.Add(new JsonObject
+        {
+            ["unit"] = "mod.other.kiln", ["kind"] = "mod", ["folder"] = "other.kiln", ["id"] = "other",
+            ["staged"] = new JsonObject { ["version"] = "2.0.0", ["replaces"] = new JsonArray("kiln/disabled/kiln/cool-mod-1.0.0.kiln") },
+        });
+        plan = (await OpsHarness.Client.JsonAsync(await UploadAsync(owner, KilnPackage(), "cool-mod-1.2.0.kiln")))!;
+        Assert.Contains(plan["warnings"]!.AsArray(), w => w!.GetValue<string>().Contains("mod.other.kiln", StringComparison.Ordinal) && w.GetValue<string>().Contains("cool-mod-1.0.0.kiln", StringComparison.Ordinal));
+    }
+
+    /// <summary>0.3.1: upgrading a folder-installed mod with a .kiln (and vice versa) succeeds, respects folder-wins
+    /// for current version, and notes the replaced copy.</summary>
+    [Fact]
+    public async Task Folder_and_kiln_package_upgrades_replace_each_other_with_folder_wins_current()
     {
         string? incoming = null;
         await using var h = await OpsHarness.StartAsync(Kiln(() => incoming!));
         incoming = h.Incoming;
-        var mods = Path.Combine(h.Tmp.Path, "kiln", "mods");
-        Directory.CreateDirectory(mods);
-        File.WriteAllBytes(Path.Combine(mods, "cool-mod-1.0.0.kiln"), Zips.Make(("kiln.mod.json", Zips.Mod(version: "1.0.0"))));
+        PutMod(h, "Cool-Mod-Folder", "cool-mod", "1.1.0");
+        PutPackage(h, "cool-mod-0.9.0.kiln", "cool-mod", "0.9.0", off: false);
         using var owner = await h.UserAsync("olivia", BuiltinRoles.Owner);
         await owner.ReauthAsync();
-        var r = await UploadAsync(owner, ModZip());
-        Assert.Equal((HttpStatusCode)422, r.StatusCode);
-        var err = (await OpsHarness.Client.JsonAsync(r))!["error"]!;
-        Assert.Equal(("package_installed", "kiln/mods/cool-mod-1.0.0.kiln", false), (err["code"]!.GetValue<string>(),
-            err["detected"]!["target"]!.GetValue<string>(), err["detected"]!["installable"]!.GetValue<bool>()));
-        Assert.Contains("replace that file with the new .kiln", err["message"]!.GetValue<string>(), StringComparison.Ordinal);
-        // switched off (kiln/disabled/kiln) counts too
-        var off = Path.Combine(h.Tmp.Path, "kiln", "disabled", "kiln");
-        Directory.CreateDirectory(off);
-        File.Move(Path.Combine(mods, "cool-mod-1.0.0.kiln"), Path.Combine(off, "cool-mod-1.0.0.kiln"));
-        err = (await OpsHarness.Client.JsonAsync(await UploadAsync(owner, ModZip())))!["error"]!;
-        Assert.Equal("kiln/disabled/kiln/cool-mod-1.0.0.kiln", err["detected"]!["target"]!.GetValue<string>());
-        Assert.Empty(h.Kap.Requests("update_stage"));
+
+        // uploading a .kiln when both a folder (1.1.0) and an older .kiln (0.9.0) exist: folder wins for current
+        var pkgPlan = (await OpsHarness.Client.JsonAsync(await UploadAsync(owner, KilnPackage(version: "1.2.0"), "cool-mod-1.2.0.kiln")))!;
+        Assert.Equal(("update", "1.1.0", "cool-mod.kiln", "kiln/mods/cool-mod.kiln"),
+            (pkgPlan["change"]!.GetValue<string>(), pkgPlan["current"]!.GetValue<string>(), pkgPlan["folder"]!.GetValue<string>(), pkgPlan["detected"]!["target"]!.GetValue<string>()));
+        Assert.Contains(pkgPlan["warnings"]!.AsArray(), w => w!.GetValue<string>().Contains("kiln/mods/Cool-Mod-Folder", StringComparison.Ordinal) &&
+                                                            w.GetValue<string>().Contains("kiln/mods/cool-mod-0.9.0.kiln", StringComparison.Ordinal));
+        Assert.Equal(HttpStatusCode.NoContent, (await owner.DeleteAsync($"/api/updates/plans/{pkgPlan["id"]}")).StatusCode);
+
+        // uploading a folder zip when only a .kiln is installed: folder target kiln/mods/cool-mod, replaces the .kiln
+        Directory.Delete(Path.Combine(h.Tmp.Path, "kiln", "mods", "Cool-Mod-Folder"), true);
+        var folderPlan = (await OpsHarness.Client.JsonAsync(await UploadAsync(owner, ModZip(), "cool-mod.zip")))!;
+        Assert.Equal(("update", "0.9.0", "cool-mod", false, "kiln/mods/cool-mod"),
+            (folderPlan["change"]!.GetValue<string>(), folderPlan["current"]!.GetValue<string>(), folderPlan["folder"]!.GetValue<string>(),
+             folderPlan["package"]!.GetValue<bool>(), folderPlan["detected"]!["target"]!.GetValue<string>()));
+        Assert.Contains(folderPlan["warnings"]!.AsArray(), w => w!.GetValue<string>().Contains("replaces kiln/mods/cool-mod-0.9.0.kiln", StringComparison.Ordinal));
     }
 
-    /// <summary>0.3.0: Kiln.Admin's update_remove takes folders: a .kiln package is not sent to it.</summary>
+    /// <summary>0.3.1 (Kiln 32.25+): update_remove removes enabled and disabled .kiln packages with accurate audit
+    /// targets, while locked .kiln packages (kilnwarden) stay refused; cancel and rollback accept mod.&lt;id&gt;.kiln.</summary>
     [Fact]
-    public async Task A_kiln_package_is_not_removed_through_update_remove()
+    public async Task Kiln_packages_are_removed_canceled_and_rolled_back_natively_and_locked_packages_stay_refused()
     {
-        await using var h = await OpsHarness.StartAsync(Kiln(() => ""));
-        var mods = Path.Combine(h.Tmp.Path, "kiln", "mods");
-        Directory.CreateDirectory(mods);
-        File.WriteAllBytes(Path.Combine(mods, "cool-mod.kiln"), Zips.Make(("kiln.mod.json", Zips.Mod())));
+        string? incoming = null;
+        await using var h = await OpsHarness.StartAsync(Kiln(() => incoming!));
+        incoming = h.Incoming;
+        PutPackage(h, "cool-mod.kiln", "cool-mod", "1.0.0", off: false);
+        PutPackage(h, "sleepy.kiln", "sleepy", "0.8.0", off: true);
+        PutPackage(h, "kilnwarden-0.3.1.kiln", Product.ModId, "0.3.1", off: false);
         using var owner = await h.UserAsync("olivia", BuiltinRoles.Owner);
         await owner.ReauthAsync();
-        Assert.Equal("package", await OpsHarness.Client.CodeAsync(await owner.PostAsync("/api/updates/mods/remove", new { folder = "cool-mod.kiln" })));
-        Assert.Empty(h.Kap.Requests("update_remove"));
-        Assert.True(File.Exists(Path.Combine(mods, "cool-mod.kiln")));
+
+        // enabled .kiln
+        var r1 = await owner.PostAsync("/api/updates/mods/remove", new { folder = "cool-mod.kiln", id = "cool-mod" });
+        Assert.True(r1.StatusCode == HttpStatusCode.OK, await r1.Content.ReadAsStringAsync(TestContext.Current.CancellationToken));
+        // disabled .kiln
+        var r2 = await owner.PostAsync("/api/updates/mods/remove", new { folder = "sleepy.kiln", id = "sleepy" });
+        Assert.True(r2.StatusCode == HttpStatusCode.OK, await r2.Content.ReadAsStringAsync(TestContext.Current.CancellationToken));
+        // locked .kiln (kilnwarden) is still refused
+        var r3 = await owner.PostAsync("/api/updates/mods/remove", new { folder = "kilnwarden-0.3.1.kiln" });
+        Assert.Equal("needed_by_the_panel", await OpsHarness.Client.CodeAsync(r3));
+
+        var removes = h.Kap.Requests("update_remove").ToList();
+        Assert.Equal(2, removes.Count);
+        Assert.Equal("cool-mod.kiln", removes[0]["args"]!["folder"]!.GetValue<string>());
+        Assert.Equal("sleepy.kiln", removes[1]["args"]!["folder"]!.GetValue<string>());
+
+        await Eventually.True(() => h.Audit.Read(50).Count(e => e.GetProperty("op").GetString() == "updates.remove" && e.GetProperty("ok").GetBoolean()) >= 2, 3000, "remove audits");
+        var auditText = string.Join("\n", h.Audit.Read(50).Where(e => e.GetProperty("op").GetString() == "updates.remove").Select(e => e.ToString()));
+        Assert.Contains("kiln/mods/cool-mod.kiln", auditText, StringComparison.Ordinal);
+        Assert.Contains("kiln/disabled/kiln/sleepy.kiln", auditText, StringComparison.Ordinal);
+
+        // cancel and rollback accept mod.<id>.kiln units
+        Assert.Equal(HttpStatusCode.OK, (await owner.PostAsync("/api/updates/units/mod.cool-mod.kiln/cancel")).StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await owner.PostAsync("/api/updates/units/mod.cool-mod.kiln/rollback")).StatusCode);
+        Assert.Equal("mod.cool-mod.kiln", Assert.Single(h.Kap.Requests("update_cancel"))["args"]!["unit"]!.GetValue<string>());
+        Assert.Equal("mod.cool-mod.kiln", Assert.Single(h.Kap.Requests("update_rollback"))["args"]!["unit"]!.GetValue<string>());
+    }
+
+    /// <summary>0.3.1: tampering with the staged wrapper zip after plan creation is refused, mod ids over 59 bytes
+    /// (making &lt;id&gt;.kiln &gt; 64 bytes) are refused, and SweepIncoming removes stale .kiln files as well as folders.</summary>
+    [Fact]
+    public async Task Wrapper_zip_tamper_id_length_and_incoming_file_sweep_are_guarded()
+    {
+        string? incoming = null;
+        await using var h = await OpsHarness.StartAsync(Kiln(() => incoming!));
+        incoming = h.Incoming;
+        using var owner = await h.UserAsync("olivia", BuiltinRoles.Owner);
+        await owner.ReauthAsync();
+
+        // mod id 60 chars -> id + ".kiln" is 65 bytes (> 64 byte ModFolderOk limit): refused
+        var longId = new string('a', 60);
+        var longRes = await UploadAsync(owner, KilnPackage(id: longId), $"{longId}.kiln");
+        Assert.Equal((HttpStatusCode)422, longRes.StatusCode);
+        Assert.Equal("archive", await OpsHarness.Client.CodeAsync(longRes));
+
+        // tamper with wrapper zip on disk after plan creation: stage returns 409 checksum and calls no update_stage
+        var wrapper = Zips.Make(("cool-mod-1.2.0.kiln", KilnPackage(), 0));
+        var fin = await UploadAsync(owner, wrapper, "cool-mod-1.2.0.zip");
+        Assert.Equal(HttpStatusCode.Created, fin.StatusCode);
+        var plan = (await OpsHarness.Client.JsonAsync(fin))!;
+        var planId = plan["id"]!.GetValue<string>();
+        var scratchZip = Path.Combine(h.DataDir, "updates", "scratch", planId, "package.zip");
+        File.WriteAllBytes(scratchZip, Zips.Make(("cool-mod-1.2.0.kiln", KilnPackage(version: "9.9.9"), 0)));
+        var stageRes = await owner.PostAsync($"/api/updates/plans/{planId}/stage", new { sha256 = plan["sha256"]!.GetValue<string>() });
+        Assert.Equal(HttpStatusCode.Conflict, stageRes.StatusCode);
+        Assert.Equal("checksum", await OpsHarness.Client.CodeAsync(stageRes));
+        Assert.Empty(h.Kap.Requests("update_stage"));
+
+        // SweepIncoming deletes stale leftover .kiln files as well as folders, skips symlinks and unrelated files
+        Directory.CreateDirectory(h.Incoming);
+        var staleFile = Path.Combine(h.Incoming, UpdateRoutes.IncomingPrefix + "p-stale.kiln");
+        var unrelated = Path.Combine(h.Incoming, "other-tool.kiln");
+        var outsideDir = Path.Combine(h.Tmp.Path, "outside-keep");
+        Directory.CreateDirectory(outsideDir);
+        File.WriteAllText(Path.Combine(outsideDir, "keep.txt"), "keep");
+        var linkInIncoming = Path.Combine(h.Incoming, UpdateRoutes.IncomingPrefix + "p-link");
+        File.WriteAllBytes(staleFile, [1, 2, 3]);
+        File.WriteAllBytes(unrelated, [4, 5, 6]);
+        Directory.CreateSymbolicLink(linkInIncoming, outsideDir);
+        h.Time.Set(DateTimeOffset.UtcNow + TimeSpan.FromHours(2));
+        UpdateRoutes.SweepIncoming(h.Incoming, h.Time);
+        Assert.False(File.Exists(staleFile));
+        Assert.True(File.Exists(unrelated));
+        Assert.NotNull(new DirectoryInfo(linkInIncoming).LinkTarget);
+        Assert.True(File.Exists(Path.Combine(outsideDir, "keep.txt")));
+
+        // PlanStore.Delete removes a symlink itself without deleting the target directory's contents
+        PlanStore.Delete(linkInIncoming);
+        Assert.False(Directory.Exists(linkInIncoming));
+        Assert.Null(new FileInfo(linkInIncoming).LinkTarget);
+        Assert.True(File.Exists(Path.Combine(outsideDir, "keep.txt")));
+
+        // SweepIncoming does not follow when incoming itself is a symlink
+        var symIncoming = Path.Combine(h.Tmp.Path, "incoming-symlink");
+        Directory.CreateSymbolicLink(symIncoming, outsideDir);
+        File.WriteAllText(Path.Combine(outsideDir, UpdateRoutes.IncomingPrefix + "p-keep.kiln"), "stay");
+        UpdateRoutes.SweepIncoming(symIncoming, h.Time);
+        Assert.True(File.Exists(Path.Combine(outsideDir, UpdateRoutes.IncomingPrefix + "p-keep.kiln")));
+    }
+
+    /// <summary>0.3.1 review edge cases: disabled folder wins on/off over enabled .kiln, uppercase .KILN and
+    /// subdirectory wrapper zips work, malformed wrapped .kiln and device-name ids are refused, 59-char ids pass,
+    /// unreadable versioned kilnwarden packages stay locked while self-updating kilnwarden via Add mods is allowed,
+    /// duplicate on+off .kiln warns on plan and returns 409 both on remove, and timed-out staging keeps incoming file.</summary>
+    [Fact]
+    public async Task Native_kiln_edge_cases_folder_wins_off_locks_duplicates_and_timeout_are_handled()
+    {
+        string? incoming = null;
+        var stageTimeout = false;
+        await using var h = await OpsHarness.StartAsync(k =>
+        {
+            k.Ops = [.. FakeKap.DefaultOps, "update_remove"];
+            k.Answer = req =>
+            {
+                var op = req["op"]!.GetValue<string>();
+                if (op == "update_stage" && stageTimeout)
+                    return new JsonObject { ["t"] = "res", ["ok"] = false, ["op"] = op, ["ms"] = 1, ["code"] = "timeout", ["error"] = "timed out" };
+                return Res(req, op == "update_list"
+                    ? new JsonObject { ["incoming"] = incoming!, ["units"] = new JsonArray() }
+                    : new JsonObject { ["unit"] = "mod." + (req["args"]?["id"]?.GetValue<string>() ?? "x") + ".kiln" });
+            };
+        });
+        incoming = h.Incoming;
+        using var owner = await h.UserAsync("olivia", BuiltinRoles.Owner);
+        await owner.ReauthAsync();
+
+        // disabled folder + enabled .kiln -> folder-wins on/off puts new .kiln into kiln/disabled/kiln/<id>.kiln
+        PutMod(h, "Cool-Folder", "cool-mod", "1.1.0");
+        File.WriteAllText(Path.Combine(h.Tmp.Path, "kiln", "mods", "Cool-Folder", ".disabled"), "off");
+        PutPackage(h, "cool-mod-1.0.0.kiln", "cool-mod", "1.0.0", off: false);
+        var offFolderPlan = (await OpsHarness.Client.JsonAsync(await UploadAsync(owner, KilnPackage(version: "1.2.0"), "COOL-MOD.KILN")))!;
+        Assert.Equal(("update", "1.1.0", "cool-mod.kiln", "kiln/disabled/kiln/cool-mod.kiln"),
+            (offFolderPlan["change"]!.GetValue<string>(), offFolderPlan["current"]!.GetValue<string>(),
+             offFolderPlan["folder"]!.GetValue<string>(), offFolderPlan["detected"]!["target"]!.GetValue<string>()));
+        Assert.Equal(HttpStatusCode.NoContent, (await owner.DeleteAsync($"/api/updates/plans/{offFolderPlan["id"]}")).StatusCode);
+
+        // malformed .kiln with a wrapping folder prefix -> 422 archive
+        var wrappedPrefixKiln = Zips.Make(("cool-mod/kiln.mod.json", "{\"id\":\"cool-mod\",\"version\":\"1.2.0\",\"side\":\"server\"}"), ("cool-mod/Cool.dll", "MZ"));
+        var badPrefixRes = await UploadAsync(owner, wrappedPrefixKiln, "cool-mod.kiln");
+        Assert.Equal((HttpStatusCode)422, badPrefixRes.StatusCode);
+        Assert.Equal("archive", await OpsHarness.Client.CodeAsync(badPrefixRes));
+
+        // 59-char mod id -> id + ".kiln" == 64 bytes -> accepted; Windows device name id -> refused
+        var id59 = new string('a', 59);
+        var ok59 = await UploadAsync(owner, KilnPackage(id: id59), $"{id59}.kiln");
+        Assert.Equal(HttpStatusCode.Created, ok59.StatusCode);
+        var p59 = (await OpsHarness.Client.JsonAsync(ok59))!;
+        Assert.Equal($"{id59}.kiln", p59["folder"]!.GetValue<string>());
+        Assert.Equal(HttpStatusCode.NoContent, (await owner.DeleteAsync($"/api/updates/plans/{p59["id"]}")).StatusCode);
+        var devRes = await UploadAsync(owner, KilnPackage(id: "con"), "con.kiln");
+        Assert.Equal((HttpStatusCode)422, devRes.StatusCode);
+        Assert.Equal("archive", await OpsHarness.Client.CodeAsync(devRes));
+
+        // unreadable versioned kilnwarden & kiln-admin packages are locked; unrelated kilnwarden-extras is NOT locked;
+        // updating kilnwarden itself via Add mods (update_stage) IS allowed
+        var modsDir = Path.Combine(h.Tmp.Path, "kiln", "mods");
+        Directory.CreateDirectory(modsDir);
+        File.WriteAllBytes(Path.Combine(modsDir, "kilnwarden-0.3.1-nexus.kiln"), [0, 1, 2, 3]);
+        File.WriteAllBytes(Path.Combine(modsDir, "kiln-admin-0.2.0.kiln"), [0, 1, 2, 3]);
+        PutPackage(h, "kilnwarden-extras.kiln", "kilnwarden-extras", "1.0.0", off: false);
+        Assert.Equal("needed_by_the_panel", await OpsHarness.Client.CodeAsync(await owner.PostAsync("/api/updates/mods/remove", new { folder = "kilnwarden-0.3.1-nexus.kiln" })));
+        Assert.Equal("needed_by_the_panel", await OpsHarness.Client.CodeAsync(await owner.PostAsync("/api/updates/mods/remove", new { folder = "kiln-admin-0.2.0.kiln" })));
+        var extrasRemove = await owner.PostAsync("/api/updates/mods/remove", new { folder = "kilnwarden-extras.kiln", id = "kilnwarden-extras" });
+        Assert.Equal(HttpStatusCode.OK, extrasRemove.StatusCode);
+
+        var kwUpdate = await UploadAsync(owner, KilnPackage(id: Product.ModId, version: "0.3.2", name: Product.Name), "kilnwarden-0.3.2.kiln");
+        Assert.Equal(HttpStatusCode.Created, kwUpdate.StatusCode);
+        var kwPlan = (await OpsHarness.Client.JsonAsync(kwUpdate))!;
+        var kwStage = await owner.PostAsync($"/api/updates/plans/{kwPlan["id"]}/stage", new { sha256 = kwPlan["sha256"]!.GetValue<string>() });
+        Assert.Equal(HttpStatusCode.OK, kwStage.StatusCode);
+
+        // duplicate on+off .kiln: remove returns 409 both (no update_remove sent), and plan warns
+        PutPackage(h, "dup.kiln", "dup", "1.0.0", off: false);
+        PutPackage(h, "dup.kiln", "dup", "1.0.0", off: true);
+        var removeCountBefore = h.Kap.Requests("update_remove").Count();
+        var dupRemove = await owner.PostAsync("/api/updates/mods/remove", new { folder = "dup.kiln", id = "dup" });
+        Assert.Equal(HttpStatusCode.Conflict, dupRemove.StatusCode);
+        Assert.Equal("both", await OpsHarness.Client.CodeAsync(dupRemove));
+        Assert.Equal(removeCountBefore, h.Kap.Requests("update_remove").Count());
+        var dupPlan = (await OpsHarness.Client.JsonAsync(await UploadAsync(owner, KilnPackage(id: "dup", version: "1.1.0"), "dup.kiln")))!;
+        Assert.Contains(dupPlan["warnings"]!.AsArray(), w => w!.GetValue<string>().Contains("are both there", StringComparison.Ordinal));
+        Assert.Equal(HttpStatusCode.NoContent, (await owner.DeleteAsync($"/api/updates/plans/{dupPlan["id"]}")).StatusCode);
+
+        // timed-out update_stage leaves the incoming .kiln file untouched in finally, and retrying while it exists refuses without deleting it
+        stageTimeout = true;
+        var nestedWrap = Zips.Make(("release/COOL-MOD.KILN", KilnPackage(id: "timeout-mod", version: "1.0.0"), 0));
+        var tPlan = (await OpsHarness.Client.JsonAsync(await UploadAsync(owner, nestedWrap, "timeout-mod.zip")))!;
+        var tPlanId = tPlan["id"]!.GetValue<string>();
+        var tStage = await owner.PostAsync($"/api/updates/plans/{tPlanId}/stage", new { sha256 = tPlan["sha256"]!.GetValue<string>() });
+        Assert.Equal(HttpStatusCode.BadGateway, tStage.StatusCode);
+        Assert.Equal("kap_timeout", await OpsHarness.Client.CodeAsync(tStage));
+        var leftFile = Path.Combine(h.Incoming, UpdateRoutes.IncomingPrefix + tPlanId + ".kiln");
+        Assert.True(File.Exists(leftFile));
+        var retryStage = await owner.PostAsync($"/api/updates/plans/{tPlanId}/stage", new { sha256 = tPlan["sha256"]!.GetValue<string>() });
+        Assert.Equal((HttpStatusCode)422, retryStage.StatusCode);
+        Assert.Equal("archive", await OpsHarness.Client.CodeAsync(retryStage));
+        Assert.True(File.Exists(leftFile));
     }
 }

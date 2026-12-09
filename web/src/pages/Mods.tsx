@@ -23,7 +23,7 @@ import { Combo, FileDrop, TokenList, unfinishedToken } from "../ui/pick";
 import {
   Banner, Button, Card, Check, ConfirmDialog, Copyable, Empty, LoadError, Loading, Modal, Page, Pill, ReadOnlyNote, Tabs, TextField, Toggle, explain, when, type Tone,
 } from "../ui/kit";
-import { FOLDER_NAME, MINISIGN_KEY, modRows, originProblem, stateTone, urlProblem, type ModRow } from "./modsModel";
+import { canShowRemove, FOLDER_NAME, isModWaiting, MINISIGN_KEY, modFolderPath, modRows, originProblem, stagedReplaces, stateTone, urlProblem, type ModRow } from "./modsModel";
 import { RestartControls } from "./OverviewCards";
 
 const KEY = ["updates"];
@@ -95,7 +95,10 @@ export function ModsPage() {
                       <td data-label="At the next start">
                         {u.staged && (u.staged.removal
                           ? <div><Pill tone="warn">remove{u.staged.from ? ` ${u.staged.from}` : ""}</Pill> <span className="k-muted">by {u.staged.by}, {when(u.staged.staged)}</span></div>
-                          : <div><Pill tone="info">{u.current ? "update" : "install"} {u.staged.version}</Pill> <span className="k-muted">by {u.staged.by}, {when(u.staged.staged)}</span></div>)}
+                          : <div><Pill tone="info">{u.current || u.staged.from || stagedReplaces(u).length > 0 ? "update" : "install"} {u.staged.version}</Pill> <span className="k-muted">by {u.staged.by}, {when(u.staged.staged)}</span></div>)}
+                        {stagedReplaces(u).length > 0 && (
+                          <div className="k-muted wa-break">Replaces <span className="k-mono">{stagedReplaces(u).join(", ")}</span> (kept for rollback)</div>
+                        )}
                         {u.rollback && <div><Pill tone="warn">rollback{u.previous ? ` to ${u.previous.version || "not installed"}` : ""}</Pill> <span className="k-muted">by {u.rollback.by}</span></div>}
                         {u.open && <div><Pill tone="warn">a change is still open</Pill></div>}
                         {!u.staged && !u.rollback && !u.open && <span className="k-muted">nothing</span>}
@@ -144,7 +147,7 @@ function Installed({ folders, mods, modsError, owner, installer, canRemove, unit
       onDone({ tone: "ok", text: `${f.name ?? f.id ?? f.folder} is removed at the next start of the server. Until then, Cancel under Next start keeps it; afterwards, one rollback brings it back.` });
     },
   });
-  const waiting = (f: ModFolder) => units.some((u) => u.unit === `mod.${f.folder}` && (u.staged || u.rollback || u.open));
+  const waiting = (f: ModFolder) => isModWaiting(f, units);
   const flip = useMutation({
     mutationFn: ({ f, on }: { f: ModFolder; on: boolean }) => ops.switchMod(f.folder, on, now),
     onSuccess: (r, { f, on }) => {
@@ -158,7 +161,7 @@ function Installed({ folders, mods, modsError, owner, installer, canRemove, unit
   const rows = modRows(folders, mods);
   const notLoaded = rows.filter((r) => r.folder && !r.folder.locked && !r.loaded && !(r.folder.package && r.folder.disabled)).map((r) => r.folder!);
   return (
-    <Card title="Installed" sub="Off: skipped at the next start (a .disabled file in its folder; a .kiln file moves to kiln/disabled/kiln). Remove: the folder goes at the next start, kept for one rollback. Reload and unload last until the server stops.">
+    <Card title="Installed" sub="Off: skipped at the next start (a .disabled file in its folder; a .kiln file moves to kiln/disabled/kiln). Remove: the mod goes at the next start, kept for one rollback. Reload and unload last until the server stops.">
       {modsError && <Banner tone="err" title="The loaded mods did not load">{modsError}</Banner>}
       {!rows.length ? (
         <Empty title="No mods yet" icon={<Package size={19} strokeWidth={1.75} />}>Mods go in kiln/mods on the server, one folder or .kiln file each; Kiln loads them at start. {installer ? "Add one above." : ""}</Empty>
@@ -182,7 +185,7 @@ function Installed({ folders, mods, modsError, owner, installer, canRemove, unit
         }>
           <div className="wa-form">
             <p className="wa-p">
-              kiln/mods/{removing.folder} is removed at the next start of the server, before any mod loads; nothing is deleted while it runs.
+              <span className="k-mono wa-break">{modFolderPath(removing)}</span> is removed at the next start of the server, before any mod loads; nothing is deleted while it runs.
               Until the restart, Cancel under Next start keeps it. After it, one rollback brings it back as it was.
             </p>
             <p className="k-hint wa-p">Its settings and data (kiln/config, kiln/data) stay. Players who join need nothing new.</p>
@@ -205,7 +208,7 @@ function ModLine({ r, owner, installer, canRemove, knowLoaded, flipping, busy, w
       <span className="wa-mod-icon" aria-hidden><Package size={18} strokeWidth={1.75} /></span>
       <div className="wa-mod-name">
         <div><strong className="wa-break">{r.name}</strong> {r.version && <span className="k-muted">{r.version}</span>}</div>
-        <div className="k-muted k-mono wa-break">{f ? `${f.package && f.disabled ? "kiln/disabled/kiln" : "kiln/mods"}/${f.folder}` : typeof m?.folder === "string" && m.folder ? `kiln/mods/${m.folder}` : r.id}</div>
+        <div className="k-muted k-mono wa-break">{f ? modFolderPath(f) : typeof m?.folder === "string" && m.folder ? `kiln/mods/${m.folder}` : r.id}</div>
       </div>
       <div className="wa-mod-state">
         {/* a folder that is always on (the panel's own, Kiln.Admin's) is running whatever the list of loaded mods says */}
@@ -228,10 +231,9 @@ function ModLine({ r, owner, installer, canRemove, knowLoaded, flipping, busy, w
           })}>Unload</Button>
         </>}
         {owner && f && !f.locked && !m && knowLoaded && !(f.package && f.disabled) && <Button size="s" kind="ghost" disabled={busy} aria-label={`Load ${f.folder} now`} onClick={() => onLifecycle("load", f.folder, `${f.folder}: loaded.`)}>Load now</Button>}
-        {/* Kiln's staged removal takes folders: a .kiln file is switched off here, or deleted by hand */}
-        {f && !f.locked && !f.package && installer && canRemove && (
-          <Button size="s" kind="ghost" aria-label={`Remove ${f.name ?? f.id ?? f.folder}`} disabled={waiting}
-            title={waiting ? "A change of this mod waits for the next start: cancel it first (Next start)" : undefined} onClick={() => onRemove(f)}>Remove</Button>
+        {canShowRemove(f, installer, canRemove) && (
+          <Button size="s" kind="ghost" aria-label={`Remove ${f!.name ?? f!.id ?? f!.folder}`} disabled={waiting}
+            title={waiting ? "A change of this mod waits for the next start: cancel it first (Next start)" : undefined} onClick={() => onRemove(f!)}>Remove</Button>
         )}
       </div>
     </li>
@@ -382,7 +384,7 @@ function AddMods({ maxBytes, onChanged }: { maxBytes: number; onChanged: () => v
           onChange={(e) => { add([...(e.target.files ?? [])].map((f) => ({ file: f, name: f.name, size: f.size, folder: false }))); e.target.value = ""; }} />
       </div>
       <p className="k-hint wa-p" id={`${inputId}-hint`}>
-        A mod's .kiln file, or its zip (its folder with kiln.mod.json), up to {size(maxBytes)} each; the panel installs a .kiln as a mod folder. Mods run as code in the server: add only mods from publishers you trust.
+        A mod's .kiln file, or its zip (a release zip with a .kiln, or a mod folder with kiln.mod.json), up to {size(maxBytes)} each, staged for the next start. Mods run as code in the server: add only mods from publishers you trust.
         On a rented host, the panel installs them as your own action as the server's owner, and your host's terms still apply.
       </p>
       {items.length > 0 && (
@@ -451,7 +453,7 @@ function Install({ limits, origins, folders, onPlan }: { limits: { maxUploadByte
               hint={origins.length ? `Allowed: ${origins.join(", ")}.` : "No source is allowed yet: add one under Sources."} />
           )}
           <FileDrop label="Signature (.minisig, optional)" accept=".minisig,text/plain" file={sig} onChange={setSig}
-            hint="The publisher's minisign signature of this zip. Checked against your trusted keys (Sources); a signature that does not match is refused." />
+            hint="The publisher's minisign signature of this package. Checked against your trusted keys (Sources); a signature that does not match is refused." />
           <TextField label={tab === "url" ? "SHA-256 (required)" : "SHA-256 from the publisher (recommended)"} value={sha} onChange={setSha} mono maxLength={64} placeholder="64 hex digits"
             error={sha && !shaOk ? "64 hex digits." : undefined} />
           {tab === "url" && !sig && <TextField label="Signature URL (optional)" value={sigUrl} onChange={setSigUrl} mono inputMode="url" placeholder="https://…"
@@ -513,7 +515,7 @@ function PlanCard({ plan, owner, installer, onDone }: { plan: PackagePlan; owner
         <SignatureLine plan={plan} />
         <div className="wa-stack">
           <span className="k-label">SHA-256</span><Copyable text={plan.sha256} name="the SHA-256" />
-          <span className="k-muted wa-break">From {plan.source.type === "url" ? plan.source.url : `${plan.source.type === "official" ? "official download" : "upload"} ${plan.source.name}`}{plan.folder ? ` · folder kiln/mods/${plan.folder}` : ""}</span>
+          <span className="k-muted wa-break">From {plan.source.type === "url" ? plan.source.url : `${plan.source.type === "official" ? "official download" : "upload"} ${plan.source.name}`}{plan.folder ? (plan.package ? ` · package ${plan.detected?.target ?? `kiln/mods/${plan.folder}`}` : ` · folder kiln/mods/${plan.folder}`) : ""}</span>
         </div>
         {warnings.map((w) => <Banner key={w} tone="warn" title={sentence(w)} />)}
         {needsSig && <Banner tone="warn" title="This server stages signed packages only">A trusted key must sign this package (Sources below). Check it again with its .minisig file.</Banner>}

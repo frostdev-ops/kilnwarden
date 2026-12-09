@@ -1,8 +1,8 @@
 // What the Mods page works out from its data (0.2.1: pages/modsModel.ts): the folders and the loaded mods as one
 // list, and the shapes of the values that are pasted in.
 import { describe, expect, test } from "bun:test";
-import type { ModFolder, ModInfo } from "../src/api/ops";
-import { FOLDER_NAME, MINISIGN_KEY, modRows, originProblem, stateTone, urlProblem } from "../src/pages/modsModel";
+import type { ModFolder, ModInfo, UpdateUnit } from "../src/api/ops";
+import { canShowRemove, FOLDER_NAME, isModWaiting, MINISIGN_KEY, modFolderPath, modRows, originProblem, stagedReplaces, stateTone, urlProblem } from "../src/pages/modsModel";
 
 describe("Mods", () => {
   const f = (folder: string, x: Partial<ModFolder> = {}): ModFolder => ({ folder, id: folder, name: null, version: null, disabled: false, locked: null, ...x });
@@ -64,6 +64,64 @@ describe("Mods", () => {
     expect(urlProblem("http://github.com/mod.zip", origins)).toBe("An address that starts with https://.");
     expect(urlProblem("mod.zip", origins)).toBe("An address that starts with https://.");
     expect(urlProblem("https://github.com/mod.zip", [])).toBe("No source is allowed yet: add one under Sources.");
+  });
+
+  test("0.3.1: Remove is allowed on unlocked .kiln packages, blocked on locked ones, and disabled when waiting directly or via staged.replaces", () => {
+    const unit = (u: string, x: Partial<UpdateUnit> = {}): UpdateUnit => ({
+      unit: u, kind: "mod", folder: u.slice(4), id: "cool-mod", current: null, staged: null, previous: null, rollback: null, probation: null, open: false, ...x,
+    });
+    const pkgOn = f("cool-mod.kiln", { id: "cool-mod", package: true });
+    const pkgOff = f("cool-mod-1.0.0.kiln", { id: "cool-mod", package: true, disabled: true });
+    const folder = f("cool-mod", { id: "cool-mod" });
+    const lockedPkg = f("kilnwarden-0.3.1.kiln", { id: "kilnwarden", package: true, locked: "needed by the panel" });
+
+    expect(modFolderPath(pkgOn)).toBe("kiln/mods/cool-mod.kiln");
+    expect(modFolderPath(pkgOff)).toBe("kiln/disabled/kiln/cool-mod-1.0.0.kiln");
+    expect(modFolderPath(folder)).toBe("kiln/mods/cool-mod");
+
+    expect(canShowRemove(pkgOn, true, true)).toBe(true);
+    expect(canShowRemove(pkgOff, true, true)).toBe(true);
+    expect(canShowRemove(folder, true, true)).toBe(true);
+    expect(canShowRemove(lockedPkg, true, true)).toBe(false);
+    expect(canShowRemove(pkgOn, false, true)).toBe(false);
+    expect(canShowRemove(pkgOn, true, false)).toBe(false);
+    expect(canShowRemove(null, true, true)).toBe(false);
+
+    // idle installed package unit (listed by Kiln 32.25+ update_list) does not block Remove
+    const idleUnit = unit("mod.cool-mod.kiln", { package: true, enabled: true, current: { version: "1.0.0" } });
+    expect(isModWaiting(pkgOn, [idleUnit])).toBe(false);
+
+    // direct staged change, rollback, or open transaction blocks Remove
+    const directStaged = unit("mod.cool-mod.kiln", {
+      package: true,
+      staged: { version: "", from: "1.0.0", staged: "2026-12-09T00:00:00Z", by: "web:olivia", label: null, files: 0, bytes: 0, removal: true },
+    });
+    expect(isModWaiting(pkgOn, [directStaged])).toBe(true);
+    expect(isModWaiting(folder, [directStaged])).toBe(false);
+
+    // another unit's staged.replaces blocks Remove on the replaced folder and disabled .kiln (string or object form)
+    const replacingUnit = unit("mod.cool-mod.kiln", {
+      package: true,
+      staged: {
+        version: "1.2.0", from: "1.0.0", staged: "2026-12-09T00:00:00Z", by: "web:olivia", label: null, files: 1, bytes: 100, package: true,
+        replaces: ["kiln/mods/cool-mod", { path: "kiln/disabled/kiln/cool-mod-1.0.0.kiln", id: "cool-mod" }],
+      },
+    });
+    expect(stagedReplaces(replacingUnit)).toEqual(["kiln/mods/cool-mod", "kiln/disabled/kiln/cool-mod-1.0.0.kiln"]);
+    expect(isModWaiting(folder, [replacingUnit])).toBe(true);
+    expect(isModWaiting(pkgOff, [replacingUnit])).toBe(true);
+    expect(isModWaiting(f("other-mod"), [replacingUnit])).toBe(false);
+
+    // null/malformed entries in staged.replaces are ignored without throwing
+    const withNulls = unit("mod.cool-mod.kiln", {
+      package: true,
+      staged: {
+        version: "1.2.0", from: null, staged: "2026-12-09T00:00:00Z", by: "web:olivia", label: null, files: 1, bytes: 100, package: true,
+        replaces: [null as unknown as string, "kiln/mods/cool-mod"],
+      },
+    });
+    expect(stagedReplaces(withNulls)).toEqual(["kiln/mods/cool-mod"]);
+    expect(isModWaiting(folder, [withNulls])).toBe(true);
   });
 
   test("a folder's name and a minisign public key have their shapes", () => {

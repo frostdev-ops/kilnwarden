@@ -3,8 +3,8 @@
 // template_fields, creature_stats, creature_spawn). Each picker's "Browse" button opens every creature as a grid of
 // pictures (glyphs here: the panel's pictures are off in this run), with kinds and a search; the chosen one shows its
 // level, its health and a hit's damage in numbers (each tier's on its button) and, under Details, the game's numbers; a
-// tier and a level fill the form's own Level, Health and Damage (Summon now, a spawner, a raid group's line); the Spawn
-// page takes the creature alone.
+// tier and a level fill the form's own Level, Health and Damage (Summon now, a spawner, a raid group's line, and since
+// 0.3.1 the Spawn page when the user has creatures.creature_spawn).
 // The tiers are changed under Advanced. At 1280x800, 390x844 and 320x640: on a phone the grid, then the creature.
 // Runs after panel.spec.ts (the owner it makes) or alone (it creates the owner). Screenshots in KWA_SCREENS (creatures-*).
 import { ownerThroughWizard } from './wizard-flow';
@@ -172,16 +172,20 @@ test("a new spawner and a raid group's line take a creature with a tier and a le
   await ctx.close();
 });
 
-test('the Spawn page takes a creature from the browser (by its GUID), without the tiers', async ({ browser }) => {
+test('the Spawn page takes a creature and tier from the browser (by its GUID) for users with creatures.creature_spawn', async ({ browser }) => {
   const { ctx, page, errors } = await owner(browser);
   await page.goto('/servers/this/admin/spawn');
   await page.getByRole('button', { name: 'Browse', exact: true }).click();
   const dlg = page.getByRole('dialog', { name: 'Choose a creature' });
   await dlg.getByRole('searchbox', { name: 'Search creatures' }).fill('wolf');
   await dlg.getByRole('option', { name: /Wolf/ }).click();
-  await expect(dlg.getByRole('radiogroup', { name: 'Strength' })).toHaveCount(0);
+  await dlg.getByRole('radiogroup', { name: 'Strength' }).getByRole('radio', { name: /Tough/ }).click();
   await dlg.getByRole('button', { name: 'Use Wolf' }).click();
+  await expect(dlg).toBeHidden();
   await expect(page.locator('#spawn-what')).toHaveValue('Wolf');
+  const form = page.locator('form');
+  await expect(stepper(form, 'Health')).toHaveValue('3');
+  await expect(stepper(form, 'Damage')).toHaveValue('1.5');
   expect(errors).toEqual([]);
   await ctx.close();
 });

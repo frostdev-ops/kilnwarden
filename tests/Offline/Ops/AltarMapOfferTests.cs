@@ -217,7 +217,7 @@ public sealed class AltarMapOfferTests
             case "permission": h.Auth.Accounts.Update(account.Id, a => a with { Roles = [BuiltinRoles.Moderator] }); break;
             case "password": h.Auth.Accounts.Update(account.Id, a => a with { MustChangePassword = true }); break;
             case "two-factor": h.Auth.Roles.Put(RoleStore.Default(BuiltinRoles.Admin) with { Require2fa = true }); break;
-            case "left": ask = ask with { SteamId = 0 }; break; // Players.Find missed at Run, not only at offer time
+            case "left": ask = ask with { SteamId = 0 }; break; // MapActionRequest.SteamId == 0 (unknown or client-only) at Run, not only at offer time
         }
         Assert.Equal(MapReplyKind.Refused, (await port.Run!(ask)).Kind);
         Assert.Empty(h.Kap.Requests("bases_place_altar"));
@@ -233,5 +233,29 @@ public sealed class AltarMapOfferTests
         Assert.Equal("Kilnwarden has not started yet", port.Permission!(new MapAsk(7, "Alice", AliceSteam, 0, 0, null, true)));
         Assert.Equal(MapReplyKind.Refused, (await port.Run!(Click(AliceSteam, AltarMapOffer.Me))).Kind);
         Assert.Equal(0, port.Refreshes);
+    }
+
+    /// <summary>(0.3.1, mod API 0.2.50) MapActionRequest.SteamId is 0 when unknown or client-only: never matched to any
+    /// linked account, refused cleanly in both Permission and RunAsync with no KAP call.</summary>
+    [Fact]
+    public async Task Unknown_steam_id_zero_in_map_ask_is_refused_cleanly()
+    {
+        var (h, w, port, offer) = await StartAsync();
+        await using var _h = h;
+        using var _o = offer;
+        await LinkedAsync(h, "alice", AliceSteam, BuiltinRoles.Admin);
+        var zero = await h.AccountAsync("zero", BuiltinRoles.Admin);
+        h.Auth.Accounts.LinkIfFree(zero.Id, "steam", "0");
+
+        var offerAsk = new MapAsk(7, "Unknown", 0, 0, 0, null, true);
+        var why = port.Permission!(offerAsk);
+        Assert.NotNull(why);
+        Assert.Contains("Steam account", why);
+
+        var reply = await port.Run!(Click(0, AltarMapOffer.Me, name: "Unknown"));
+        Assert.Equal(MapReplyKind.Refused, reply.Kind);
+        Assert.Contains("Steam account", reply.Text);
+        Assert.Empty(h.Kap.Requests("bases_place_altar"));
+        lock (w.Gate) Assert.Single(w.Altars);
     }
 }

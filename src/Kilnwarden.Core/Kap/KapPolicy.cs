@@ -239,12 +239,17 @@ public static class KapPolicy
     /// <summary>Calls that a plain op rule cannot tell apart: <c>combat_tally {reset}</c> reads the tally, with reset it
     /// clears it for everyone (a write: audited, an admin's). The permission is its own, so a role may read the tally
     /// without being able to reset it. (0.2.6) <c>build_prop_place</c> with the AllowAltars flag places a Flame Altar,
-    /// which founds a base: <see cref="PlaceAltar"/>, sensitive. An arg rule only ever adds to the op's own rule: the gate
-    /// asks for both (KapGate.CheckOp), so <see cref="PlaceAltar"/> alone never places other props.</summary>
+    /// which founds a base: <see cref="PlaceAltar"/>, sensitive. (0.3.1) <c>spawn</c> with any non-null <c>level</c>,
+    /// <c>health</c> or <c>damage</c> (Kiln 0.2.0-dev.32.28) scales creature strength like <c>creature_spawn</c>: it also
+    /// requires <c>creatures.creature_spawn</c> and the Creatures module, while a plain <c>spawn</c> still only needs
+    /// <c>spawn.spawn</c>. An arg rule only ever adds to the op's own rule: the gate asks for both (KapGate.CheckOp), so
+    /// <see cref="PlaceAltar"/> alone never places other props and <c>creatures.creature_spawn</c> alone never runs
+    /// <c>spawn</c>.</summary>
     public static readonly IReadOnlyList<KapOpRule> ArgRules =
     [
         new KapOpRule("combat_tally", "combat", "combat.combat_tally_reset", R.Admin, true, false),
         new KapOpRule("build_prop_place", "bases", PlaceAltar, R.Admin, true, true),
+        new KapOpRule("spawn", "creatures", "creatures.creature_spawn", R.Admin, true, false),
     ];
 
     /// <summary>The arg rules' titles on the Roles page.</summary>
@@ -252,6 +257,7 @@ public static class KapPolicy
     {
         ["combat.combat_tally_reset"] = "Combat tally (reset)",
         [PlaceAltar] = "Place a Flame Altar for a player or team (from the map)",
+        ["creatures.creature_spawn"] = "Creature spawn (also needed for level, health or damage on the Spawn page)",
     };
 
     // Kiln.Build's public bits. (0.2.7) Unloaded too: Kiln.Admin takes it for build_prop_place since 0.2.0-dev.32.17 (a prop
@@ -288,12 +294,16 @@ public static class KapPolicy
         return true;
     }
 
+    private static bool Set(JsonObject args, string key) => args.TryGetPropertyValue(key, out var node) && node is not null;
+
     private static KapOpRule? ArgRule(string op, JsonObject args)
     {
         // fails closed: any value of `reset` but a plain false counts as a reset (Kiln.Admin resets only on true)
         if (op == "combat_tally" && args.ContainsKey("reset") && !(args["reset"] is JsonValue v && v.TryGetValue<bool>(out var b) && !b))
             return ArgRules[0];
         if (op == "build_prop_place" && MayPlaceAltar(args["flags"])) return ArgRules[1];
+        // fails closed: any non-null level, health or damage on spawn (Kiln 0.2.0-dev.32.28) also needs creatures.creature_spawn
+        if (op == "spawn" && (Set(args, "level") || Set(args, "health") || Set(args, "damage"))) return ArgRules[2];
         return null;
     }
 

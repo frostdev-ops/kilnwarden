@@ -27,6 +27,14 @@ export type MapSpotItem = AdminMapSpotItem;
 
 export const PLACE_ALTAR = "bases.place_altar";
 export const PLACE_ALTAR_ITEM = "kilnwarden.place-altar";
+export const CREATURE_SPAWN = "creatures.creature_spawn";
+
+/** Whether the creature browser offers strength presets (level, health and damage) for this picker: on the Spawn page
+ *  (byGuid: true) setting strength also requires creatures.creature_spawn, while Raids, Spawners and Summon
+ *  (byGuid: false) keep presets on whenever the form has strength fields. */
+export function browsePresets(ctx: CreatureBrowseContext, mayCreatureSpawn: boolean): boolean {
+  return ctx.hasStrength && (!ctx.byGuid || mayCreatureSpawn);
+}
 
 type Open =
   | { kind: "browse"; ctx: CreatureBrowseContext; resolve: (a: CreatureBrowseAnswer | null) => void }

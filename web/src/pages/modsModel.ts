@@ -1,7 +1,7 @@
 // What the Mods page works out from its data, apart from the page for the unit test: the mod folders and the loaded
 // mods as one list, and the shapes of the values that are pasted in (an allowed https origin, a package's address, a
 // minisign public key, a folder's name).
-import type { ModFolder, ModInfo } from "../api/ops";
+import type { ModFolder, ModInfo, StagedReplace, UpdateUnit } from "../api/ops";
 
 export interface ModRow {
   key: string;
@@ -68,6 +68,40 @@ export function urlProblem(url: string, origins: readonly string[]): string | nu
     return origins.length ? `Not from an allowed source (${origins.join(", ")}).` : "No source is allowed yet: add one under Sources.";
   }
   return null;
+}
+
+/** The path from a staged.replaces entry (Kiln emits strings; object form and null entries handled defensively). */
+export function replacePath(entry: StagedReplace | null | undefined): string {
+  if (typeof entry === "string") return entry;
+  return entry && typeof entry.path === "string" ? entry.path : "";
+}
+
+/** The path of a mod folder or .kiln package relative to the server folder. */
+export function modFolderPath(f: ModFolder): string {
+  return `${f.package && f.disabled ? "kiln/disabled/kiln" : "kiln/mods"}/${f.folder}`;
+}
+
+/** Other copies of the mod that a unit's staged change will replace at the next start. */
+export function stagedReplaces(u: UpdateUnit): string[] {
+  return (u.staged?.replaces ?? []).map(replacePath).filter(Boolean);
+}
+
+/** Whether a Remove button should be shown for this mod (unlocked folder or .kiln package, installer, and update_remove available). */
+export function canShowRemove(f: ModFolder | null | undefined, installer: boolean, canRemove: boolean): boolean {
+  return !!f && !f.locked && installer && canRemove;
+}
+
+/** Whether a folder or .kiln package already has a pending next-start change (directly on its own unit, or replaced by
+ * another unit's staged change). */
+export function isModWaiting(f: ModFolder, units: readonly UpdateUnit[]): boolean {
+  const direct = `mod.${f.folder}`.toLowerCase();
+  const paths = new Set([`kiln/mods/${f.folder}`.toLowerCase(), `kiln/disabled/kiln/${f.folder}`.toLowerCase()]);
+  return units.some((u) => {
+    if (u.unit.toLowerCase() === direct && (u.staged || u.rollback || u.open)) return true;
+    const replaces = u.staged?.replaces;
+    if (!replaces?.length) return false;
+    return replaces.some((r) => paths.has(replacePath(r).toLowerCase()));
+  });
 }
 
 /** A minisign public key as its .pub file's second line: 56 base64 characters that start with RW. */

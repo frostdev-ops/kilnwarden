@@ -32,6 +32,8 @@
 #   next release: web/scripts/refresh-admin-ui.sh --export <kiln repo> <main 4265cf98, the merge of kiln#188 on 0.2.0-dev.32.23> (no
 #          patch: item_search sends up to 50 item ids its picker matched in the game's names, which Kilnwarden passes through
 #          as it does every arg; an older Kiln.Admin ignores them and searches by q alone)
+#   0.3.1: web/scripts/refresh-admin-ui.sh --export <kiln repo> v0.2.0-dev.32.31 (no patch: commit 934ad0c2; Spawn page
+#          adds Level, Health and Damage fields, matching Kiln.Admin spawn from 0.2.0-dev.32.28)
 set -euo pipefail
 here=$(cd "$(dirname "$0")/.." && pwd)
 dest="$here/vendor/admin-ui"

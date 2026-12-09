@@ -160,7 +160,7 @@ public sealed class FakeKap : IDisposable
                 {
                     case "req":
                         var args = f["args"] as JsonObject;
-                        if (!IgnoresLevel && args?["level"] is JsonValue lv && lv.GetValue<string>() is not ("everyone" or "admin" or "console"))
+                        if (!IgnoresLevel && KapOps.CommandOps.Contains(f["op"]?.GetValue<string>() ?? "") && args?["level"] is JsonValue lv && (!lv.TryGetValue<string>(out var lvl) || lvl is not ("everyone" or "admin" or "console")))
                         {
                             c.Send(new JsonObject
                             {
