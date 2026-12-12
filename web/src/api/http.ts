@@ -38,7 +38,7 @@ export interface Api {
 }
 
 /** Routes whose 401 is an answer about the credentials, not about the session. */
-const SIGN_IN_ROUTES = ["/api/auth/login", "/api/auth/login/2fa", "/api/auth/setup", "/api/auth/launcher"];
+const SIGN_IN_ROUTES = ["/api/auth/login", "/api/auth/login/2fa", "/api/auth/setup", "/api/auth/launcher", "/api/auth/owner-reset"];
 
 export function createApi(fetchImpl: FetchLike = (i, init) => fetch(i, init)): Api {
   const listeners = new Set<(s: AuthSignal) => void>();

@@ -34,6 +34,10 @@
 #          as it does every arg; an older Kiln.Admin ignores them and searches by q alone)
 #   0.3.1: web/scripts/refresh-admin-ui.sh --export <kiln repo> v0.2.0-dev.32.31 (no patch: commit 934ad0c2; Spawn page
 #          adds Level, Health and Damage fields, matching Kiln.Admin spawn from 0.2.0-dev.32.28)
+#   next release: web/scripts/refresh-admin-ui.sh <a clean worktree of Kiln dev32/server-locked-settings f9da3fee> (no patch:
+#          the Configs page's "Locked for players", config_locks; built on the hz1 runner, whose Node 18 is too old for
+#          vite, with a `node` that runs `bun` first on PATH). Vendor again from the merged 0.2.0-dev.32.37 commit before the
+#          release, so VENDOR.json names a commit on Kiln's main.
 set -euo pipefail
 here=$(cd "$(dirname "$0")/.." && pwd)
 dest="$here/vendor/admin-ui"

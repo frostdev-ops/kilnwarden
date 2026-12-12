@@ -241,6 +241,21 @@ public sealed class AuthComponent : IWebAdminComponent
         return $"https://{host}/setup#token={token}";
     }
 
+    /// <summary><c>kilnwarden owner reset &lt;name&gt;</c> (kw-owner-recovery): a one-time code for a new owner password
+    /// (AuthService.NewOwnerReset) and the panel's /reset links with it, hosted name first; or why not. The answer goes
+    /// to the console (or the console file's answer) only, never to kiln.log.</summary>
+    internal string OwnerResetAnswer(string name, string source)
+    {
+        if (_auth is null) return $"{Product.Name} is still starting; try again in a few seconds.";
+        var r = _auth.NewOwnerReset(name, source);
+        if (r.Code is null || r.Account is null) return $"No reset code: {r.Refusal}.";
+        var links = new List<string>();
+        if (_relay() is { Enabled: true, Host.Length: > 0 } relay) links.Add($"https://{relay.Host}/reset#code={r.Code}");
+        if (_server is not null) links.AddRange(_server.Endpoints.Select(e => new Uri(e, "/reset") + "#code=" + r.Code));
+        return string.Join("\n", Setup.SetupTexts.OwnerReset(r.Account.Name, links.Distinct().ToList(), r.Code,
+            (int)AuthService.OwnerResetLifetime.TotalMinutes, r.Account.TwoFactor));
+    }
+
     /// <summary>The console's first-run block with a new one-hour token (<c>kilnwarden setup</c>).</summary>
     internal IReadOnlyList<string>? NewConsoleBlock()
     {

@@ -100,7 +100,7 @@ public sealed class GameSetupTests
         Assert.True(h.Auth.OwnerExists);
         var answer = ConsoleCommands.GameSetup(h.Host, Alice);
         Assert.Equal("Kilnwarden is set up: it has an owner account, so it makes no more setup links. For an account of your own, ask the owner to add " +
-                     "you in the panel (Users and roles > New account), or to switch on Discord sign-in for helpers.", answer);
+                     "you in the panel (Users and roles > New account), or to switch on Discord sign-in for helpers. " + SetupTexts.OwnerLostPassword, answer);
         Assert.DoesNotContain("token=", answer);
         await Eventually.True(() => GameEntries(h).Any(e => e.TryGetProperty("error", out var x) && x.GetString() == "owner_exists"), 5000, "the refusal, audited");
         // asked again at once: the same answer (no link to limit), each one audited

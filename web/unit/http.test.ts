@@ -65,6 +65,7 @@ describe("api client", () => {
     await api.post("/api/auth/login/2fa", {}).catch(() => undefined);
     await api.post("/api/auth/setup", {}).catch(() => undefined);
     await api.post("/api/auth/launcher", {}).catch(() => undefined);
+    await api.post("/api/auth/owner-reset", {}).catch(() => undefined);   // a wrong reset code signs nobody out
     expect(seen).toEqual(["unauthenticated"]);
   });
 

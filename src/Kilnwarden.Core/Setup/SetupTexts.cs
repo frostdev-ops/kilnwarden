@@ -82,7 +82,37 @@ public static class SetupTexts
     public static string GameOwnerExists(string? address) =>
         $"{Product.Name} is set up: it has an owner account, so it makes no more setup links. For an account of your own, ask the owner " +
         "to add you in the panel (Users and roles > New account), or to switch on Discord sign-in for helpers." +
-        (address is null ? "" : $" The panel: {address}");
+        (address is null ? "" : $" The panel: {address}") + " " + OwnerLostPassword;
+
+    /// <summary>kw-owner-recovery: where an owner who lost the password gets a new one (the game's answers, the in-game window, the
+    /// console's <c>kilnwarden setup</c>).</summary>
+    public const string OwnerLostPassword =
+        "Owner lost the password? Run kilnwarden owner reset <name> in the server console (or upload it in a text file to " +
+        "kiln/control/console over FTP): the answer has a one-time link for a new password.";
+
+    /// <summary><c>kilnwarden owner reset</c> typed in the game's chat or run from the panel's own Commands page: the
+    /// server console only (kw-owner-recovery).</summary>
+    public const string OwnerResetConsoleOnly =
+        "kilnwarden owner reset works in the server console only (a text file uploaded to kiln/control/console over FTP, the " +
+        "Kiln Launcher's server console, another tool with the server's admin token, or the console of a game that hosts the " +
+        "world): running the server is the proof that " +
+        "replaces the lost password.";
+
+    /// <summary>The answer of <c>kilnwarden owner reset &lt;name&gt;</c> (kw-owner-recovery) with its code: the links (each on a line
+    /// of its own), the code itself for the /reset page, how long it works, and that it is private.</summary>
+    public static IReadOnlyList<string> OwnerReset(string account, IReadOnlyList<string> links, string code, int minutes, bool twoFactor)
+    {
+        var lines = new List<string>
+        {
+            $"A one-time link to set a new password for the owner account '{account}'. It works once, for {minutes} minutes. " +
+            "Keep it private: whoever opens it can set that password.",
+        };
+        for (var i = 0; i < links.Count; i++) lines.Add((i == 0 ? "Open: " : "Or: ") + links[i]);
+        lines.Add($"{(links.Count == 0 ? "Open" : "Or open")} /reset on the panel and paste this code: {code}");
+        lines.Add("Setting the new password signs the account out everywhere; then sign in with it." +
+                  (twoFactor ? " Two-factor stays on: you still need the code from your app (or a recovery code)." : ""));
+        return lines;
+    }
 
     /// <summary>kw-claim-flow: the first line of the game's answer when the player's last link expired before they used it.</summary>
     public static readonly string GameLinkExpired =

@@ -156,7 +156,9 @@ signed in, after checking the address itself; otherwise it opens the panel on yo
 `kiln/control/console/` over FTP; a few seconds later the answer appears next to it as `setup.result.txt` (plain text,
 each link on a line of its own, since 0.1.6) and `setup.result.json`. Any name ending in `.txt` works. This is the way on hosts that refuse `.cmd` uploads (they count as programs there) and give no
 console, such as G-Portal, HostHavok, Apex Hosting and BisectHosting; Kiln's own `<anything>.cmd` files still work
-where the host allows them. Only Kilnwarden's commands run from a `.txt` file.
+where the host allows them. Only Kilnwarden's commands run from a `.txt` file. Write the file on your PC and upload it
+finished: a file that is empty or blank (some hosts' web editors make the file first and save your text later) is left
+alone for 30 seconds, then answered as empty ([details](docs/hosting-routes.md)).
 
 **In the game** (0.1.5): a player with the server's admin rights (a user group with the kick/ban right) can type
 `/kilnwarden setup` in the chat until the owner exists. The answer is a chat line only that player sees: the hosted
@@ -249,6 +251,8 @@ unless you turn it on.
 - **Hard to attack from a browser.** HTTPS with HSTS, a strict content security policy, SameSite cookies, Origin
   checks, rate limits and lockouts, request size and time limits, and an optional IP allowlist.
 - **Everything is written down.** The audit log records every change and who made it.
+- **A lost owner password needs the server, not a sign-in.** `kilnwarden owner reset <name>` in the server console (or a
+  console text file over FTP) gives a one-time link for a new password. A Discord or Steam sign-in never does.
 - **Checked packages.** Mod packages are checked by SHA-256, and by minisign signature against keys you trust. You
   can require signatures. A mod is code that runs in your server, so only an owner account can add, update or remove
   one (or a role you give the "updates.install" permission by name), each time after a second password or code check.
@@ -261,6 +265,21 @@ unless you turn it on.
 
 Before release, the code had a security review and fuzz testing. If you find a problem, please report
 it privately: see [SECURITY.md](SECURITY.md).
+
+## Lost the owner's password
+
+Every password change asks for the current password, so an owner who lost it gets a new one from the server itself:
+
+1. Run `kilnwarden owner reset <your account name>` in the server console. On a rented server without a console, make a
+   text file `reset.txt` holding that line, upload it to `kiln/control/console/` over FTP, wait a few seconds and open
+   `reset.result.txt` next to it.
+2. Open the link in the answer (`https://<panel>/reset#code=...`), or open `/reset` on the panel and paste the code.
+3. Type the new password twice. Every session of that account ends; sign in with the new password.
+
+The link works once, for 15 minutes, and a new one replaces the last. Two-factor, if on, stays on. Only the server
+console makes one: not the game's chat, not the panel's Commands page, and never a Discord or Steam sign-in. kiln.log
+and the audit log (`auth.owner_reset_code`, `auth.owner_reset`) say when a code was made and used, never the code. In the
+game, **Kiln menu > Server > Kilnwarden** shows the same hint to an owner whose Steam account is linked.
 
 ## Hosted access on kiln.nexus
 

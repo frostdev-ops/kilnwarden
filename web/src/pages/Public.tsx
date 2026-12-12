@@ -1,5 +1,6 @@
 // The pages before sign-in: sign-in (password, then the two-factor code or a recovery code), the first-run setup from
-// the one-time link in kiln.log (/setup#token=...), and the launcher's one-time login (/launcher#secret=...). Secrets
+// the one-time link in kiln.log (/setup#token=...), the launcher's one-time login (/launcher#secret=...), and (kw-owner-recovery) a new
+// owner password with the server console's one-time code (/reset#code=..., kilnwarden owner reset <name>). Secrets
 // come in the URL's fragment (never sent to a server, never in a Referer) and are removed from the address bar at once.
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Navigate, useLocation, useNavigate, useSearchParams } from "react-router-dom";
@@ -229,6 +230,65 @@ export function LauncherPage() {
       ) : (
         <p className="wa-lead wa-row" role="status"><span className="k-spin" aria-hidden /> One moment…</p>
       )}
+    </AuthFrame>
+  );
+}
+
+/** kw-owner-recovery: a new password for an owner who lost it, with the one-time code from the server console (kilnwarden owner reset
+ *  <name>): from the link's #code=, or pasted. No session comes with it: the owner signs in with the new password. */
+export function OwnerResetPage() {
+  const nav = useNavigate();
+  const phase = useSession((s) => s.phase);
+  const refresh = useSession((s) => s.refresh);
+  const fromLink = useRef<string | null>(null);
+  if (fromLink.current === null) fromLink.current = takeFragment("code") ?? "";
+  const [code, setCode] = useState(fromLink.current);
+  // the link's code is not shown; once the server says it is wrong, used or expired, a fresh one can be pasted here
+  const [askCode, setAskCode] = useState(!fromLink.current);
+  const [password, setPassword] = useState("");
+  const [confirm, setConfirm] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [done, setDone] = useState(false);
+  const short = password !== "" && password.length < 12;
+  const mismatch = confirm !== "" && confirm !== password;
+
+  if (done) {
+    return (
+      <AuthFrame title="New password set" section="Sign in">
+        <Banner tone="ok" title="The owner account has its new password">It is signed out everywhere: sign in with the new password.</Banner>
+        <Button kind="primary" onClick={() => nav("/signin")}>Go to sign-in</Button>
+      </AuthFrame>
+    );
+  }
+  return (
+    <AuthFrame title="Set a new owner password" section="Sign in">
+      <p className="wa-lead">For an owner who lost the password. The code comes from <code>kilnwarden owner reset &lt;name&gt;</code> in the server console; it works once, for 15 minutes.</p>
+      <form className="wa-form" onSubmit={async (e) => {
+        e.preventDefault();
+        setBusy(true);
+        setError(null);
+        try {
+          await ep.ownerReset(code.trim(), password);
+          setDone(true);
+          // every session of the account ended: a signed-in tab of this browser learns it now, not at its next call
+          if (phase === "signedIn") await refresh().catch(() => undefined);
+        } catch (x) {
+          setError(isApiError(x) ? x.message + wait(x.retryAfter) : errorText(x));
+          if (isApiError(x) && (x.code === "invalid_reset_code" || x.code === "reset_code_expired") && !askCode) {
+            setCode("");
+            setAskCode(true);
+          }
+        } finally {
+          setBusy(false);
+        }
+      }}>
+        {askCode && <TextField label="Reset code" value={code} onChange={setCode} autoComplete="one-time-code" mono autoFocus hint="The code from the server console's answer." />}
+        <SecretField label="New password" value={password} onChange={setPassword} autoComplete="new-password" autoFocus={!askCode} error={short ? "At least 12 characters." : undefined} meter={{ min: 12 }} />
+        <SecretField label="New password again" value={confirm} onChange={setConfirm} autoComplete="new-password" error={mismatch ? "The passwords differ." : undefined} />
+        {error && <Banner tone="err" title={error} />}
+        <Button kind="primary" type="submit" busy={busy} disabled={!code.trim() || short || !password || password !== confirm}>Set the new password</Button>
+      </form>
     </AuthFrame>
   );
 }

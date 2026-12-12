@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test';
 import { endpoints } from '../src/api/endpoints';
 import { createApi } from '../src/api/http';
 
-test('auth proofs and launcher/setup secrets are JSON bodies, never URLs', async () => {
+test('auth proofs and launcher/setup/owner-reset secrets are JSON bodies, never URLs', async () => {
   const calls: { url: string; method: string; body: unknown }[] = [];
   const ep = endpoints(createApi(async (url, init) => {
     calls.push({ url, method: init.method!, body: init.body ? JSON.parse(String(init.body)) : null });
@@ -10,11 +10,13 @@ test('auth proofs and launcher/setup secrets are JSON bodies, never URLs', async
   }));
   await ep.setup('setup-secret', 'owner', 'password');
   await ep.launcher('launcher-secret');
+  await ep.ownerReset('reset-code', 'new password');
   await ep.reauth({ password: 'proof' });
   await ep.reauth({ code: '123456' });
   expect(calls).toEqual([
     { url: '/api/auth/setup', method: 'POST', body: { token: 'setup-secret', name: 'owner', password: 'password' } },
     { url: '/api/auth/launcher', method: 'POST', body: { secret: 'launcher-secret' } },
+    { url: '/api/auth/owner-reset', method: 'POST', body: { code: 'reset-code', password: 'new password' } },
     { url: '/api/auth/reauth', method: 'POST', body: { password: 'proof' } },
     { url: '/api/auth/reauth', method: 'POST', body: { code: '123456' } },
   ]);

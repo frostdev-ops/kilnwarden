@@ -22,6 +22,7 @@ export function endpoints(api: Api) {
     twoFactor: (code: string | null, recoveryCode: string | null) => api.post<SignInAnswer>("/api/auth/login/2fa", { code, recoveryCode }),
     setup: (token: string, name: string, password: string) => api.post<SignInAnswer>("/api/auth/setup", { token, name, password }),
     launcher: (secret: string) => api.post<SignInAnswer>("/api/auth/launcher", { secret }),
+    ownerReset: (code: string, password: string) => api.post<{ ok: true }>("/api/auth/owner-reset", { code, password }),
     // the signed-in user
     me: () => api.get<Me>("/api/auth/me"),
     reauth: (proof: { password: string; code?: never } | { code: string; password?: never }) => api.post<{ ok: true; reauthenticatedUntil: string }>("/api/auth/reauth", proof),

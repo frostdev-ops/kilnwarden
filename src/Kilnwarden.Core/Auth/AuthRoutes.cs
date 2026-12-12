@@ -19,6 +19,7 @@ internal static class AuthRoutes
     internal sealed record SecretBody(string? Secret);
     internal sealed record PasswordBody(string? Current, string? Password);
     internal sealed record ConfirmBody(string? Password, string? Code);
+    internal sealed record ResetBody(string? Code, string? Password);
 
     public static void Map(ModuleRegistration m, AuthService auth)
     {
@@ -58,6 +59,16 @@ internal static class AuthRoutes
             var b = ctx.ReadJson<SecretBody>();
             var r = await auth.LauncherAsync(b.Secret, Client(ctx), Current(ctx), ctx.Aborted).ConfigureAwait(false);
             return Answer(ctx, auth, r);
+        }, BodyCap);
+
+        // kw-owner-recovery: a new owner password with the one-time code from the server console (kilnwarden owner reset <name>);
+        // no session comes with it: the owner then signs in with the new password
+        m.MapPost("/owner-reset", RouteAccess.Public, async ctx =>
+        {
+            var b = ctx.ReadJson<ResetBody>();
+            if (await auth.RedeemOwnerResetAsync(b.Code, b.Password, Client(ctx), ctx.Aborted).ConfigureAwait(false) is { } refusal)
+                return Refusal(refusal);
+            return HttpResponse.Json(new JsonObject { ["ok"] = true });
         }, BodyCap);
 
         m.MapPost("/logout", RouteAccess.SignedIn, ctx =>

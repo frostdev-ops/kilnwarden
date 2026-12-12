@@ -612,6 +612,129 @@ public sealed class AuthService
         return (null, codes);
     }
 
+    // ------------------------------------------------------------------------------------------------ owner reset (kw-owner-recovery)
+
+    /// <summary>How long a reset code from the server console works.</summary>
+    public static readonly TimeSpan OwnerResetLifetime = TimeSpan.FromMinutes(15);
+
+    private sealed record OwnerResetGrant(string AccountId, long Stamp, DateTimeOffset Until, string Source);
+
+    /// <summary>What <see cref="NewOwnerReset"/> made: the code (shown once, never stored or logged) and its account,
+    /// or why not.</summary>
+    public sealed record OwnerResetIssue(string? Code, Account? Account, DateTimeOffset Until, string? Refusal);
+
+    /// <summary>A one-time code that sets a new password on the owner account <paramref name="name"/> (peter, #support,
+    /// 2026-12-11: a sole owner who lost the password had no way back, as every change of it asks for the old one). Made
+    /// only for the server console (<c>kilnwarden owner reset &lt;name&gt;</c>: the console itself, a hosting game's
+    /// console, a console file uploaded over FTP): whoever runs those controls the server, a stronger proof than the
+    /// password. Never for the game's chat, the panel's own Commands page or a sign-in. The code works once, for
+    /// <see cref="OwnerResetLifetime"/>, while the account's password, two-factor and enabled state stay as they were;
+    /// only its hash is kept, in memory (a restart ends it); a new code for the same account replaces the last. Audited
+    /// (auth.owner_reset_code) and said in kiln.log, never the code.</summary>
+    /// <param name="source">Who asked, for the audit log and kiln.log ("console", "console file", ...).</param>
+    public OwnerResetIssue NewOwnerReset(string? name, string source)
+    {
+        name = name?.Trim() ?? "";
+        var src = GameCaller.Clean(source);
+        var a = Accounts.FindByName(name);
+        if (a is null || !a.IsOwner)
+        {
+            Audit.Record(AuditLog.Entry("auth.owner_reset_code", null, null, false, "no such owner account", new JsonObject { ["source"] = src }));
+            var owners = Accounts.All.Where(x => x.IsOwner && !x.Disabled).Select(x => x.Name).Order(StringComparer.OrdinalIgnoreCase).ToList();
+            var known = owners.Count == 0 ? "there is no enabled owner account (kilnwarden setup makes one)" : "owner accounts: " + string.Join(", ", owners);
+            return new OwnerResetIssue(null, null, default, name.Length == 0
+                ? $"name the owner account: kilnwarden owner reset <name> ({known})"
+                : $"no owner account named '{GameCaller.Clean(name)}' ({known})");
+        }
+        if (a.Disabled)
+        {
+            Audit.Record(AuditLog.Entry("auth.owner_reset_code", null, null, false, "account disabled", new JsonObject { ["source"] = src }, userName: a.Name) with { User = a.Id });
+            return new OwnerResetIssue(null, a, default, $"the account '{a.Name}' is switched off; an owner switches it on in Users and roles");
+        }
+        var code = SecretToken.New();
+        var until = _time.GetUtcNow() + OwnerResetLifetime;
+        lock (_resetLock)
+        {
+            PurgeOwnerResets();
+            foreach (var (k, g) in _ownerResets)
+                if (g.AccountId == a.Id) _ownerResets.TryRemove(k, out _);
+            _ownerResets[SecretToken.Hash(code)] = new OwnerResetGrant(a.Id, a.CredentialStamp, until, src);
+        }
+        Audit.Record(AuditLog.Entry("auth.owner_reset_code", null, null, true, args: new JsonObject
+        {
+            ["source"] = src, ["minutes"] = (int)OwnerResetLifetime.TotalMinutes,
+        }, userName: a.Name) with { User = a.Id });
+        _log.Warn($"{Product.Name}: the server console ({src}) made a one-time code to set a new password for the owner account '{a.Name}' " +
+                  $"(works once, {(int)OwnerResetLifetime.TotalMinutes} minutes); the code is in the console's answer only");
+        return new OwnerResetIssue(code, a, until, null);
+    }
+
+    /// <summary>Sets a new password with a code from <see cref="NewOwnerReset"/> (POST /api/auth/owner-reset, the
+    /// /reset page). The code is used up only when the password is set: a password the rules refuse keeps it. Every
+    /// session of the account ends (its credential stamp moves on); two-factor stays as it was. Rate-limited by address
+    /// like the setup link; audited (auth.owner_reset). Null when done, else the refusal.</summary>
+    public async Task<SignInResult.Refused?> RedeemOwnerResetAsync(string? code, string? password, ClientInfo c, CancellationToken ct)
+    {
+        if (Limiter.Attempt(c.Ip, null) is { } wait) return RateLimited("auth.owner_reset", c, wait, null);
+        var hash = SecretToken.IsWellFormed(code) ? SecretToken.Hash(code!) : null;
+        if (hash is null || !_ownerResets.TryGetValue(hash, out var grant)) return BadResetCode(c, "wrong or used reset code");
+        if (grant.Until <= _time.GetUtcNow())
+        {
+            _ownerResets.TryRemove(hash, out _);
+            return BadResetCode(c, "expired reset code", expired: true);
+        }
+        if (Accounts.Find(grant.AccountId) is not { Disabled: false, IsOwner: true } a || a.CredentialStamp != grant.Stamp)
+        {
+            _ownerResets.TryRemove(hash, out _);
+            return BadResetCode(c, "the account changed since the code was made");
+        }
+        if (PasswordProblem(a.Name, password) is { } problem) return new SignInResult.Refused(422, "weak_password", problem);
+        var newHash = await Hasher.HashAsync(password!, ct).ConfigureAwait(false);
+        Account updated;
+        lock (_resetLock)
+        {
+            // hashing takes a while: the code must still be there, unexpired, and the account unchanged when it is used up
+            if (!_ownerResets.TryGetValue(hash, out var now) || now != grant) return BadResetCode(c, "wrong or used reset code");
+            _ownerResets.TryRemove(hash, out _);
+            if (grant.Until <= _time.GetUtcNow()) return BadResetCode(c, "expired reset code", expired: true);
+            try
+            {
+                updated = Accounts.Update(a.Id, x => x.CredentialStamp != grant.Stamp || x.Disabled || !x.IsOwner
+                    ? throw new InvalidOperationException("changed")
+                    : x with { PasswordHash = newHash, MustChangePassword = false, CredentialStamp = x.CredentialStamp + 1 });
+            }
+            catch (Exception e) when (e is InvalidOperationException or KeyNotFoundException)
+            {
+                return BadResetCode(c, "the account changed since the code was made");
+            }
+        }
+        Sessions.RevokeAccount(updated.Id);
+        Audit.Record(AuditLog.Entry("auth.owner_reset", null, c.Ip, true, args: new JsonObject { ["source"] = grant.Source }, userName: updated.Name)
+            with { User = updated.Id });
+        _log.Warn($"{Product.Name}: the owner account '{updated.Name}' got a new password with a reset code from the server console " +
+                  $"({grant.Source}), from {c.Ip}; every session of it ended");
+        return null;
+    }
+
+    private readonly ConcurrentDictionary<string, OwnerResetGrant> _ownerResets = new(StringComparer.Ordinal);
+    private readonly object _resetLock = new();
+
+    private void PurgeOwnerResets()
+    {
+        var now = _time.GetUtcNow();
+        foreach (var (k, g) in _ownerResets)
+            if (g.Until <= now) _ownerResets.TryRemove(k, out _);
+    }
+
+    private SignInResult.Refused BadResetCode(ClientInfo client, string why, bool expired = false)
+    {
+        Limiter.Fail(client.Ip, null);
+        Audit.Record(AuditLog.Entry("auth.owner_reset", null, client.Ip, false, why));
+        return expired
+            ? new(401, "reset_code_expired", "the reset code expired: run kilnwarden owner reset <name> in the server console for a new one")
+            : new(401, "invalid_reset_code", "the reset code is wrong or was used: run kilnwarden owner reset <name> in the server console for a new one");
+    }
+
     // ------------------------------------------------------------------------------------------------ rules, helpers
 
     /// <summary>Why a new password is not acceptable, or null.</summary>

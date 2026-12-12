@@ -38,6 +38,7 @@ export function AccountPage() {
 
 export function PasswordCard({ required }: { required?: boolean }) {
   const refresh = useSession((s) => s.refresh);
+  const owner = useSession((s) => s.me?.owner === true);
   const [current, setCurrent] = useState("");
   const [next, setNext] = useState("");
   const [again, setAgain] = useState("");
@@ -64,7 +65,8 @@ export function PasswordCard({ required }: { required?: boolean }) {
   return (
     <Card title="Password" sub={required ? "Choose your own password before you go on." : undefined}>
       <form className="wa-form" onSubmit={submit}>
-        <SecretField label="Current password" value={current} onChange={setCurrent} autoComplete="current-password" />
+        <SecretField label="Current password" value={current} onChange={setCurrent} autoComplete="current-password"
+          hint={owner ? "Don't know it? Run kilnwarden owner reset <your name> in the server console (or a text file in kiln/control/console over FTP) for a one-time link to set a new one." : undefined} />
         <SecretField label="New password" value={next} onChange={setNext} autoComplete="new-password" meter={{ min: 12 }} error={next && next.length < 12 ? "At least 12 characters." : undefined} />
         <SecretField label="New password again" value={again} onChange={setAgain} autoComplete="new-password" error={again && again !== next ? "The passwords differ." : undefined} />
         {error && <Banner tone="err" title={error} />}

@@ -68,7 +68,7 @@ public static class ConsoleCommands
         if (first.OwnerExists)
             return setup?.Progress.Done == false
                 ? $"Your owner account exists. Finish the setup in the panel: {Addresses(host)}"
-                : $"Set up. Sign in at {Addresses(host)}. Lost the owner's password? The Kiln Launcher's Open web panel signs you in as the owner (a server on your PC or over SSH).";
+                : $"Set up. Sign in at {Addresses(host)}. Lost the owner's password? kilnwarden owner reset <name> gives a one-time link for a new one.";
         if (host.Endpoints.Count == 0) return $"{Product.Name} is not listening yet; try again in a few seconds.";
         if (setup?.ConsoleHostedProgress(h => first.NewHostedLink(h)) is { } hosted) return hosted;
         if (first.NewBlock() is { } block) return string.Join("\n", block);
@@ -157,6 +157,19 @@ public static class ConsoleCommands
         return s.ToString();
     }
 
+    /// <summary><c>kilnwarden owner reset &lt;name&gt;</c> (kw-owner-recovery): a one-time link and code that set a new password on
+    /// that owner account, for an owner who lost it (AuthService.NewOwnerReset). The server console only: the console
+    /// itself, a hosting game's console, a console file over FTP; whoever runs those controls the server. Never written
+    /// to kiln.log.</summary>
+    public static string OwnerReset(WebAdminHost? host, string name, string source)
+    {
+        try
+        {
+            return host?.Services.TryGet<Auth.FirstRunSetup>() is { } first ? first.OwnerReset(name, source) : NotRunning;
+        }
+        catch (InvalidOperationException) { return $"{Product.Name} is still starting; try again in a few seconds."; }
+    }
+
     /// <summary><c>kilnwarden status</c>: a checklist of what is done and what is left, with the next step's exact action.</summary>
     public static string Status(WebAdminHost? host)
     {
@@ -190,6 +203,7 @@ public static class ConsoleCommands
             "setup" => Setup(host, words.ElementAtOrDefault(2) ?? "", words.ElementAtOrDefault(3) ?? ""),
             "status" => Status(host),
             "claim" => Claim(host),
+            "owner" when words.ElementAtOrDefault(2) == "reset" => OwnerReset(host, words.ElementAtOrDefault(3) ?? "", "console"),
             _ => null,
         };
     }
@@ -197,22 +211,26 @@ public static class ConsoleCommands
     /// <summary>One line of a console file (<see cref="ConsoleFolder"/>'s <c>&lt;name&gt;.txt</c>, 0.1.5) if it is one of
     /// Kilnwarden's commands, read as Kiln reads it in a <c>.cmd</c> file: an optional leading <c>/</c>, the words in any
     /// case, <c>kilnwarden</c> or <c>webadmin</c> then <c>setup [hosted &lt;name&gt;]</c>, <c>status</c> or
-    /// <c>claim</c>; the answer's lines as Kiln splits a reply. Null for any other line (Kiln's own commands, other mods').</summary>
-    public static ConsoleAnswer? RunLine(WebAdminHost? host, string line)
+    /// <c>claim</c>, or (kw-owner-recovery) <c>owner reset &lt;name&gt;</c>; the answer's lines as Kiln splits a reply. Null for any other
+    /// line (Kiln's own commands, other mods'). <paramref name="source"/>: who ran it, for owner reset's audit entry.</summary>
+    public static ConsoleAnswer? RunLine(WebAdminHost? host, string line, string source = "console file")
     {
         var words = Words(line);
         if (words.Count == 0 || !(words[0].Equals("kilnwarden", StringComparison.OrdinalIgnoreCase) || words[0].Equals("webadmin", StringComparison.OrdinalIgnoreCase)))
             return null;
-        const string expected = "setup | status | claim";
+        const string expected = "setup | status | claim | owner reset <name>";
         if (words.Count == 1) return new ConsoleAnswer(false, [], $"incomplete command, expected {expected}", ParseError: true);
         var sub = words[1].ToLowerInvariant();
-        var most = sub == "setup" ? 4 : 2;  // setup [what] [name]; status and claim take nothing
-        if (sub is not ("setup" or "status" or "claim")) return new ConsoleAnswer(false, [], $"unknown '{words[1]}', expected {expected}", ParseError: true);
+        var most = sub is "setup" or "owner" ? 4 : 2;  // setup [what] [name]; owner reset <name>; status and claim take nothing
+        if (sub is not ("setup" or "status" or "claim" or "owner")) return new ConsoleAnswer(false, [], $"unknown '{words[1]}', expected {expected}", ParseError: true);
+        if (sub == "owner" && !string.Equals(words.ElementAtOrDefault(2), "reset", StringComparison.OrdinalIgnoreCase))
+            return new ConsoleAnswer(false, [], "expected kilnwarden owner reset <name>", ParseError: true);
         if (words.Count > most) return new ConsoleAnswer(false, [], $"too many arguments: '{string.Join(' ', words.Skip(most))}'", ParseError: true);
         var text = sub switch
         {
             "setup" => Setup(host, words.ElementAtOrDefault(2) ?? "", words.ElementAtOrDefault(3) ?? ""),
             "status" => Status(host),
+            "owner" => OwnerReset(host, words.ElementAtOrDefault(3) ?? "", source),
             _ => Claim(host),
         };
         return new ConsoleAnswer(true, [.. text.Replace("\r\n", "\n").Split('\n').Select(l => l.TrimEnd()).Where(l => l.Length > 0)]);

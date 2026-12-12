@@ -140,6 +140,8 @@ public sealed class GameWindow
             new GwText("intro", string.Format(CultureInfo.InvariantCulture, GameWindowTexts.ManagerIntro, p.Name)),
         };
         if (AddressLink() is { } signIn) rows.Add(new GwLink("sign-in", GameWindowTexts.SignInLink, signIn));
+        // kw-owner-recovery: the buttons below take the panel password; an owner who lost it learns the way back here
+        if (p.IsOwner) rows.Add(new GwText("lost-password", GameWindowTexts.LostPassword, GwStyle.Muted));
         rows.Add(new GwChecklist("route", Route()));
         rows.Add(new GwText("accounts-head", GameWindowTexts.AccountsHeading, GwStyle.Heading));
         rows.Add(new GwTable("accounts", [GameWindowTexts.ColName, GameWindowTexts.ColRoles, GameWindowTexts.ColTwoFactor, GameWindowTexts.ColLastSignIn],
@@ -483,6 +485,7 @@ internal static class GameWindowTexts
     public const string PasswordAgain = "Password again";
     public const string LinkSteam = "Link this account to my Steam account";
     public const string CreateOwner = "Create the owner account";
+    public const string LostPassword = SetupTexts.OwnerLostPassword;
     public const string ManagerIntro = "Signed in as {0} (your panel account linked to your Steam account).";
     public const string SignInLink = "Sign in to the panel";
     public const string AccountsHeading = "Accounts";

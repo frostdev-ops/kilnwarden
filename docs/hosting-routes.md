@@ -111,6 +111,17 @@ then removes it, as Kiln does with a `.cmd` file. Only Kilnwarden's commands (`k
 hosted <name>`, `kilnwarden status`, `kilnwarden claim`) run from a `.txt` file; for any other line the answer says so
 and nothing runs (Kiln's own commands still need a `.cmd` file). A file saved by Notepad works, whichever encoding.
 
+A file with nothing in it (empty, or only spaces and blank lines) is not read at once: Kilnwarden leaves it alone until
+it has stayed that way for 30 seconds, because some hosts' web file managers (G-Portal's, for one) create the file first
+and save what you typed later. Text that arrives in that time is run as usual, a couple of seconds after the last change.
+A file still empty after 30 seconds is answered with "The file was empty, so nothing ran. Write the command in a text
+editor on your PC, then upload the finished file." (`ok` is `false` in `<name>.result.json` and the sentence is the
+entry's `error`, as for every other answer where nothing ran; `<name>.result.txt` shows it after `Error:`). A file holding
+only `//` comments gets the same answer, after the usual 2 seconds. This holds for every name (`claim.txt`, `setup.txt`,
+`status.txt`, ...). A save that comes after the 30 seconds finds the file gone: upload the finished file instead. To
+avoid the wait altogether, write the file on your PC and upload it finished, instead of creating and typing it in the
+host's web editor. Thanks to AcidReflux for the report.
+
 **In the game** (an admin types a command):
 
 Join your server as a player with its admin rights: a user group with the kick/ban right in
@@ -185,17 +196,29 @@ open `https://myserver.kiln.nexus` in your browser and sign in with your panel a
 | `the setup link is wrong or was used` | Each link works once; get a new one with `kilnwarden setup` (or restart for a new one in the log). |
 | `Kilnwarden: answered the console file setup.txt (1 line) in setup.result.json and setup.result.txt` | Your `.txt` file was read (0.1.5): download the answer next to it (`setup.result.txt` since 0.1.6). |
 | "This claim link is not valid: the link is not a claim link (copy the whole link)" | Copy the link from `setup.result.txt`, the whole line. A link copied from the `.json` of Kilnwarden 0.1.5 had `\u0026` in place of `&`: update to 0.1.6. |
+| `setup.result.txt` (or `claim.result.txt`, ...) says "The file was empty, so nothing ran." | The file had no command in it when Kilnwarden read it (nothing, only spaces, or only `//` comments), most likely because the host's web editor had not saved the text yet. Write the command in a text editor on your PC and upload the finished file. |
 | `Kilnwarden: cannot read and remove the console file setup.txt (...)` | The file is read-only or still open on the server; nothing ran. Upload it again (or ask the host about file permissions). |
 | `Kilnwarden: a setup link (one use, 15 minutes) went to <player> (Steam <id>) in the game, in a chat line to that player alone` | An admin asked with `/kilnwarden setup` (0.1.5). Not you, and no owner yet? Check who knows your admin group's password. |
 | The game's chat: `You may not use /kilnwarden.` | You don't have the server's admin rights (step "In the game" above). |
 | The game's chat: `Wait 25 seconds, then type /kilnwarden setup again.` | Asked again too soon: one ask every 30 seconds per player, 10 every 10 minutes in all. |
+
+### Lost the owner's password
+
+Upload a text file `reset.txt` to `kiln/control/console/` holding one line, `kilnwarden owner reset <your account name>`.
+A few seconds later `reset.result.txt` next to it has a one-time link, `https://myserver.kiln.nexus/reset#code=...`
+(and the code, for the panel's `/reset` page): open it and set a new password. It works once, for 15 minutes; every
+session of that account ends. kiln.log says `Kilnwarden: the server console (console file) made a one-time code to set a
+new password for the owner account '<name>'`, never the code. The game's chat and the panel's Commands page can't make
+one: only the server console and its files, which only someone who runs the server can reach. An owner whose Steam
+account is linked sees the same hint in **Kiln menu > Server > Kilnwarden**.
 
 ### Who can reach what
 
 - Anyone on the internet can open `https://myserver.kiln.nexus` and see the sign-in page (and, before the owner
   exists with `remoteSetup` on, the setup page). Only the one-time link creates the owner: it is in `kiln.log` and
   in the console's answer file, which only someone with your FTP or console access can read, and they control the
-  server anyway. Sign-in limits, lockouts, two-factor and the IP allowlist apply as everywhere; the relay passes the
+  server anyway. The `/reset` page is public too, but sets a password only with a code from `kilnwarden owner reset`,
+  which is in the console's answer alone. Sign-in limits, lockouts, two-factor and the IP allowlist apply as everywhere; the relay passes the
   browser's real address to the panel.
 - frostdev.io sees which name is asked for, when, how many bytes, and the visitor's address. The relay keeps counts,
   not addresses. nginx in front of it records a visitor's address only when a connection fails, and keeps it 14 days.
@@ -358,7 +381,7 @@ Direct IPv6 (`bind` `::` and a firewall rule) works too, but then IPv4-only visi
 | IPv6 only | the same, IPv6 |
 | Docker | the same, in a container |
 | The console folder over FTP (`kilnwarden setup`, `kilnwarden status`) | `tests/Offline/Mod/ModLoadTests.cs` (Kiln's test harness) |
-| `.txt` console files (0.1.5): the same answer as a `.cmd` file, uploads in progress, other lines, encodings, limits | `tests/Offline/Hosting/ConsoleFolderTests.cs`; `tests/Offline/Mod/ModLoadTests.cs` (the real mod in Kiln's test harness) |
+| `.txt` console files (0.1.5): the same answer as a `.cmd` file, uploads in progress, other lines, encodings, limits, empty files (the 30 second wait, restarts on a change, a file taken away, comments only, text arriving in the wait) | `tests/Offline/Hosting/ConsoleFolderTests.cs`; `tests/Offline/Mod/ModLoadTests.cs` (the real mod in Kiln's test harness) |
 | `/kilnwarden setup` in the game (0.1.5): admins only, the answer to that player alone, one use, 15 minutes, the limits, no link in any log | `tests/Offline/Setup/GameSetupTests.cs`; `tests/Offline/Mod/ModLoadTests.cs` (Kiln's permission check and chat) |
 | The game window (0.2.0, section 0): admins only before the owner, then linked account managers only; the owner made once under racing admins; delegation; the limits and lockouts; no secret or link in any log | `tests/Offline/Setup/GameWindowTests.cs`; the fuzz target `game-window-submit` (`tests/Offline/Fuzz/GameWindowFuzzTests.cs`); Kiln's own server-window tests (Kiln.Blocks.Tests ServerUi*, the server-ui-test lab) |
 | remoteSetup, setup links, relay errors | `tests/Offline/Hosting/RemoteSetupTests.cs` |

@@ -18,16 +18,28 @@ namespace Kilnwarden.Hosting;
 /// Uploading the file proves write access to the server folder: the same proof as a <c>.cmd</c> file.
 /// </summary>
 /// <remarks>A file is read once its size and time have stayed the same for <see cref="DefaultSettle"/> (an upload still
-/// running is never read), then deleted, as Kiln does with a <c>.cmd</c> file. kiln.log gets one line per file, with its
+/// running is never read), then deleted, as Kiln does with a <c>.cmd</c> file. A file with nothing in it yet (0 bytes, or
+/// only whitespace) waits longer, <see cref="DefaultEmptySettle"/>: a host's web file manager (G-Portal's, for one) makes
+/// the file first and saves what was typed later, and the file may be picked up in between. One that stays empty that long
+/// is answered with <see cref="EmptyFile"/>, as is one with only comments. kiln.log gets one line per file, with its
 /// name and how many lines ran, never what they answered: a setup link is in the answer files only.</remarks>
 public sealed class ConsoleFolder : IDisposable
 {
     public const int MaxFiles = 8, MaxLines = 64, MaxBytes = 64 * 1024;
     public static readonly TimeSpan DefaultSettle = TimeSpan.FromSeconds(2);
 
+    /// <summary>How long a file with nothing in it (0 bytes, or only whitespace) must stay unchanged before it is answered
+    /// as empty (AcidReflux on G-Portal): longer than <see cref="DefaultSettle"/>, so a web editor's save lands first.</summary>
+    public static readonly TimeSpan DefaultEmptySettle = TimeSpan.FromSeconds(30);
+
+    /// <summary>What a file with no command in it (empty, whitespace or comments only) is answered with: plain words, as the
+    /// error of its one entry (the answer's <c>.txt</c> shows it as <c>Error: ...</c>, like every other "nothing ran").</summary>
+    public const string EmptyFile =
+        "The file was empty, so nothing ran. Write the command in a text editor on your PC, then upload the finished file.";
+
     /// <summary>What a line that is not one of Kilnwarden's commands gets.</summary>
     public static readonly string NotOurs =
-        $"only {Product.Name}'s commands (kilnwarden setup, kilnwarden status, kilnwarden claim) run from a .txt file; Kiln runs other commands from <name>.cmd files";
+        $"only {Product.Name}'s commands (kilnwarden setup, kilnwarden status, kilnwarden claim, kilnwarden owner reset) run from a .txt file; Kiln runs other commands from <name>.cmd files";
 
     /// <summary>The answer file's JSON (0.1.6, AlphaNovaLight and GTXGaming): indented, and only what JSON itself needs is
     /// escaped. The default encoder wrote a link's <c>&amp;</c> as <c>\u0026</c> (and <c>'</c>, <c>+</c>, <c>&lt;</c>,
@@ -41,7 +53,7 @@ public sealed class ConsoleFolder : IDisposable
     private readonly Func<string, ConsoleAnswer?> _run;
     private readonly IWebAdminLog _log;
     private readonly TimeProvider _time;
-    private readonly TimeSpan _settle;
+    private readonly TimeSpan _settle, _emptySettle;
     private readonly Dictionary<string, (long Length, DateTime Written, DateTimeOffset Since)> _seen = new(StringComparer.Ordinal);
     private readonly HashSet<string> _warned = new(StringComparer.Ordinal);
     private readonly object _lock = new();
@@ -54,8 +66,10 @@ public sealed class ConsoleFolder : IDisposable
     /// <param name="time">The clock (tests).</param>
     /// <param name="settle">How long a file must stay unchanged before it is read (<see cref="DefaultSettle"/>).</param>
     /// <param name="extension">The files it reads: <c>.txt</c> (the dev host also answers <c>.cmd</c> this way).</param>
+    /// <param name="emptySettle">How long a file with nothing in it must stay unchanged before it is answered as empty
+    /// (<see cref="DefaultEmptySettle"/>); never shorter than <paramref name="settle"/>.</param>
     public ConsoleFolder(string directory, Func<string, ConsoleAnswer?> run, IWebAdminLog log, TimeProvider? time = null, TimeSpan? settle = null,
-        string extension = ".txt")
+        string extension = ".txt", TimeSpan? emptySettle = null)
     {
         _dir = directory;
         _run = run;
@@ -63,6 +77,7 @@ public sealed class ConsoleFolder : IDisposable
         _time = time ?? TimeProvider.System;
         _settle = settle ?? DefaultSettle;
         _extension = extension;
+        _emptySettle = emptySettle ?? DefaultEmptySettle;
     }
 
     /// <summary>Looks at the folder every <paramref name="every"/> on a pool thread, never on the game's tick thread.</summary>
@@ -115,8 +130,9 @@ public sealed class ConsoleFolder : IDisposable
         var files = Directory.EnumerateFiles(_dir)
             .Where(f => Path.GetExtension(f).Equals(_extension, StringComparison.OrdinalIgnoreCase) && !IsAnswer(f))
             .Order(StringComparer.Ordinal).ToList();
-        foreach (var gone in _seen.Keys.Where(k => !files.Contains(k, StringComparer.Ordinal)).ToList()) _seen.Remove(gone);
-        _warned.IntersectWith(files);
+        var present = files.ToHashSet(StringComparer.Ordinal);
+        foreach (var gone in _seen.Keys.Where(k => !present.Contains(k)).ToList()) _seen.Remove(gone);   // deleted while it waited: forgotten
+        _warned.IntersectWith(present);
         var done = 0;
         foreach (var file in files)
         {
@@ -132,27 +148,38 @@ public sealed class ConsoleFolder : IDisposable
                 continue;
             }
             var stamp = (info.Length, info.LastWriteTimeUtc);
-            if (!_seen.TryGetValue(file, out var seen) || seen.Length != stamp.Length || seen.Written != stamp.LastWriteTimeUtc)
+            // any change (size or time) starts the wait over; so does a clock that went back, or the wait would last as long as the step
+            if (!_seen.TryGetValue(file, out var seen) || seen.Length != stamp.Length || seen.Written != stamp.LastWriteTimeUtc || now < seen.Since)
             {
                 seen = (stamp.Length, stamp.LastWriteTimeUtc, now);
                 _seen[file] = seen;
             }
             if (now - seen.Since < _settle) continue;  // still being uploaded, or just finished: the next look
-            if (Answer(file, info.Length)) done++;
+            if (Answer(file, info.Length, now - seen.Since)) done++;
         }
         return done;
     }
 
+    /// <summary>No character in it but whitespace (and a byte order mark, which Notepad may save alone).</summary>
+    private static bool IsBlank(string text) => text.All(c => char.IsWhiteSpace(c) || c == '\uFEFF');
+
     /// <summary>An answer file of its own (0.1.6: &lt;name&gt;.result.txt is a .txt file too): never read as commands.</summary>
     private static bool IsAnswer(string file) => file.EndsWith(".result.txt", StringComparison.OrdinalIgnoreCase);
 
-    private bool Answer(string file, long length)
+    /// <param name="unchanged">How long the file has stayed as it is.</param>
+    /// <returns>True when it was answered; false when nothing was (not readable, or still empty and waiting).</returns>
+    private bool Answer(string file, long length, TimeSpan unchanged)
     {
         var name = Path.GetFileName(file);
         string? text = null;
+        // nothing in it yet: a web file manager makes the file first and saves the text later, so it is left alone (and
+        // looked at again) until it has stayed that way for the longer wait; any change starts the wait over
+        var waiting = unchanged < _emptySettle;
+        if (length == 0 && waiting) return false;   // nothing to read, and no need to open a file the uploader may still hold
         try
         {
             if (length <= MaxBytes) text = File.ReadAllText(file);  // a byte order mark (UTF-8 or UTF-16, as Notepad saves) is read as such
+            if (text is not null && waiting && IsBlank(text)) return false;
             File.Delete(file);
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException)
@@ -202,7 +229,8 @@ public sealed class ConsoleFolder : IDisposable
         foreach (var r in doc["results"]?.AsArray() ?? [])
         {
             if (r is null) continue;
-            s.Append("\r\n> ").Append(r["line"]?.GetValue<string>()).Append("\r\n");
+            s.Append("\r\n");
+            if (r["line"]?.GetValue<string>() is { Length: > 0 } shown) s.Append("> ").Append(shown).Append("\r\n");
             foreach (var o in r["output"]?.AsArray() ?? [])
                 foreach (var line in (o?.GetValue<string>() ?? "").Replace("\r\n", "\n").Split('\n'))
                     AppendLinksApart(s, line);
@@ -229,7 +257,8 @@ public sealed class ConsoleFolder : IDisposable
 
     /// <summary>The answer document for one file's lines: Kiln's &lt;name&gt;.result.json (file, ok, time, results with
     /// line, source, ok, found, denied, canceled, parseError, error and output). Empty lines and lines starting with
-    /// <c>//</c> are skipped; Kiln's <c>#</c> directives work in <c>.cmd</c> files only.</summary>
+    /// <c>//</c> are skipped, and a file with no other line is answered with <see cref="EmptyFile"/>; Kiln's <c>#</c>
+    /// directives work in <c>.cmd</c> files only.</summary>
     internal JsonObject Run(string name, string text, out int ran)
     {
         var results = new JsonArray();
@@ -266,6 +295,10 @@ public sealed class ConsoleFolder : IDisposable
             results.Add(answer is null ? Entry(line, new ConsoleAnswer(false, [], NotOurs), found: false) : Entry(line, answer, found: true));
             ok &= answer?.Ok == true;
         }
+        // no command in it (empty, whitespace or comments only): an answer saying so, in the entry's error like every other
+        // "nothing ran" answer (output is what a command printed), so a file picked up before its text was saved is not
+        // mistaken for one that ran and found nothing to say
+        if (ran == 0) return Doc(name, false, new JsonArray(Entry("", new ConsoleAnswer(false, [], EmptyFile), found: false)));
         return Doc(name, ok, results);
     }
 

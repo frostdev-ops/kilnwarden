@@ -11,6 +11,8 @@ export declare function setUserLocales(files: readonly {
     tag: string;
     file: unknown;
 }[]): void;
+/** @internal Resets registered built-in and user locales to English only for isolated unit tests. */
+export declare function resetLocalesForTests(): void;
 /** The languages with a file, English first, then by tag: `{ tag, name }` with the name in its own language. */
 export declare function languages(): {
     tag: string;

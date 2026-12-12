@@ -353,6 +353,8 @@ public sealed class ModLoadTests
         Assert.Contains("You may not use /kilnwarden claim", Said(alice));
         Type(alice, "/webadmin setup");
         Assert.Contains("You may not use /webadmin", Said(alice));
+        Type(alice, "/kilnwarden owner reset owner");   // kw-owner-recovery: the owner reset is the server console's alone
+        Assert.Contains("You may not use /kilnwarden owner", Said(alice));
 
         // the link creates the owner once; then the game says so and points to the panel's own way in
         Assert.Equal(200, await CreateOwnerAsync(port, token));
@@ -362,6 +364,29 @@ public sealed class ModLoadTests
         Assert.Contains("Users and roles > New account", Said(carol));
         Assert.DoesNotContain("token=", Said(carol));
         Assert.Contains("Your owner account exists.", Output(Console(kiln, "after", "kilnwarden setup")));   // the console as before
+        // kw-owner-recovery: the console's owner reset (a .cmd file, as Kiln runs it) answers with a one-time link, and kiln.log never has it
+        var reset = Output(Console(kiln, "reset", "kilnwarden owner reset owner"));
+        var code = System.Text.RegularExpressions.Regex.Match(reset, @"/reset#code=([A-Za-z0-9_-]{43})").Groups[1].Value;
+        Assert.True(code.Length == 43, reset);
+        Assert.DoesNotContain(code, kiln.DumpLogs());
+        Assert.True(kiln.FindLogs("made a one-time code to set a new password for the owner account 'owner'").Any(), kiln.DumpLogs());
+        Assert.DoesNotContain(code, Said(alice));
+        // review: who Kiln lets past the console level is checked again. The panel's own Commands page (web:<user>) and a
+        // player run through a tool (KAP's steamId) get no code; a tool with the admin token does, unnamed (the launcher's
+        // server console) or naming a user of its own (owner 2026-12-11), and so does the old first word
+        string Answer(JsonNode r) => Output(r) + "\n" + r["results"]![0]!["error"];
+        foreach (var (file, who) in new[] { ("web", "#as remote web:owner"), ("steam", "#as steam 76561190000000011 Alice") })
+        {
+            var refused = Answer(Console(kiln, "reset-" + file, who + "\nkilnwarden owner reset owner"));
+            Assert.DoesNotContain("#code=", refused);
+            Assert.DoesNotMatch(@"[A-Za-z0-9_-]{43}", refused);
+        }
+        Assert.Contains("works in the server console only", Answer(Console(kiln, "reset-web2", "#as remote web:owner\nkilnwarden owner reset owner")));
+        Assert.Contains("/reset#code=", Output(Console(kiln, "reset-dash", "#as remote dashboard\nkilnwarden owner reset owner")));
+        Assert.True(kiln.FindLogs("the server console (remote dashboard) made a one-time code").Any(), kiln.DumpLogs());
+        Assert.Contains("/reset#code=", Output(Console(kiln, "reset-tool", "#as remote panel:bob\nkilnwarden owner reset owner")));
+        Assert.True(kiln.FindLogs("the server console (remote panel:bob) made a one-time code").Any(), kiln.DumpLogs());
+        Assert.Contains("/reset#code=", Output(Console(kiln, "reset-old", "webadmin owner reset owner")));
         kiln.Unload(mod);
     }
 

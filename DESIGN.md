@@ -15,7 +15,7 @@ panel over HTTPS from inside the dedicated server process.
 | Public page | Yes, optional |
 | Delivery | Standalone mod (own repo, own releases) |
 | Relay | Encrypted traffic only: SNI passthrough, frostdev.io never decrypts |
-| Kiln-side changes | In Kiln itself (section 9); the mod needs Kiln 0.2.0-dev.32.30 or later (0.2.0-dev.32.30 for 0.3.1; 0.2.0-dev.32.24 for 0.3.0, shipped as a .kiln package; 0.2.0-dev.32.17 for 0.2.7 to 0.2.9; 0.2.0-dev.31.35 for 0.2.1 to 0.2.5; 0.2.3's zone presets heal and keep enemies off only with Kiln 0.2.0-dev.32.1 on the server; 0.2.4's box zones need Kiln 0.2.0-dev.32.3 on the server; 0.2.0-dev.31.33 for 0.2.0, 0.2.0-dev.31.31 for 0.1.5 to 0.1.8) |
+| Kiln-side changes | In Kiln itself (section 9); the mod needs Kiln 0.2.0-dev.32.30 or later (0.2.0-dev.32.30 for 0.3.1 and 0.3.2; 0.2.0-dev.32.24 for 0.3.0, shipped as a .kiln package; 0.2.0-dev.32.17 for 0.2.7 to 0.2.9; 0.2.0-dev.31.35 for 0.2.1 to 0.2.5; 0.2.3's zone presets heal and keep enemies off only with Kiln 0.2.0-dev.32.1 on the server; 0.2.4's box zones need Kiln 0.2.0-dev.32.3 on the server; 0.2.0-dev.31.33 for 0.2.0, 0.2.0-dev.31.31 for 0.1.5 to 0.1.8) |
 | TLS engine | Native rustls DLL (`kwtls`, versioned file name, static CRT) behind a `TlsServer` seam; SslStream only as a fallback (Wine's SChannel does RSA + TLS 1.2 only and sends no chains) |
 
 ## 1. Shape
@@ -105,6 +105,20 @@ frostdev.io relay ◄─outbound WSS─ (optional)      launcher ─SSH/KAP tunn
     hint a session, a toast that never opens anything.
 - **Local accounts:** PBKDF2-SHA256 (600k iterations, built into .NET), optional TOTP 2FA (the owner can require it per
   role), recovery codes, session list with revoke.
+- **Owner recovery (kw-owner-recovery, peter in #support, 2026-12-11):** a sole owner who lost the password had no way
+  back (a password change, a step-up and the game window's proofs all ask for it; `users.manage` never targets your own
+  account; the game's owner form only runs while no enabled owner exists). `kilnwarden owner reset <name>` makes a
+  one-time code for an enabled owner account: Kiln `CommandPermission.Console`, refused again for a player in the game
+  for a line Kiln.Admin runs as a player (`steamId`) and for the panel's own Commands page (`web:<user>`), so only the
+  server console, a hosting game's console, a console file over FTP (`Hosting/ConsoleFolder`, or Kiln's `.cmd`) or a
+  remote tool holding Kiln.Admin's admin token (the launcher's server console, the VS Code console, a third-party tool,
+  also when it names users of its own: owner 2026-12-11) make one. Running the server is the proof. The code is a 256-bit `SecretToken`, kept as its SHA-256 in memory only (a restart ends it),
+  one per account (a new one replaces the last), good for 15 minutes, bound to the account's credential stamp (a
+  password change in the meantime ends it). `POST /api/auth/owner-reset {code, password}` (the `/reset` page) sets the
+  password and bumps the stamp (every session ends), rate-limited by address like the setup link; a password the rules
+  refuse keeps the code. Two-factor is untouched. Audited (`auth.owner_reset_code` with `source`, `auth.owner_reset`)
+  and said in kiln.log, never the code. A Discord or Steam sign-in still never counts as a password proof (that would
+  lower protection; the owner decides such trade-offs).
 - **Steam:** OpenID 2.0 straight to steamcommunity.com, with the panel's own URL as the realm, so no broker is needed. A
   SteamID links to the in-game player, which gives "this is me" on the Players page and optional auto-roles from the
   server's permission groups.
@@ -155,7 +169,8 @@ but does **not** grant recent proof. That session can step up with the primary o
 code from that owner's enrolled TOTP. The launcher secret is neither an account password nor a reauth credential;
 submitting `{ "secret": "..." }` to `/reauth` does not satisfy the contract, and reusing the redeemed launcher link
 fails. If the owner cannot supply an account credential, sensitive actions stay blocked: there is no launcher-secret
-fallback. Before an owner exists, the launcher grants a setup token instead of bypassing owner creation; like
+fallback (a lost password is set again with the server console's `kilnwarden owner reset <name>`, which the launcher's
+server console can run, as the holder of the admin token). Before an owner exists, the launcher grants a setup token instead of bypassing owner creation; like
 kiln.log's setup link it works on the server's own computer only (only the server console's hosted link, and since
 0.1.5 the game's, is made for the relay), so through the relay the launcher's login is refused until the owner exists. With the owner, it works at the panel's hosted or own address too (0.1.4: launcher-endpoint.json
 `public`, written only while that address really works; the threat model is docs/protocol-relay-broker.md §7.1).

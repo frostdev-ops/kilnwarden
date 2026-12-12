@@ -260,6 +260,10 @@ public sealed class GameWindowTests
         Assert.DoesNotContain(choice.Options, o => o.Value is BuiltinRoles.Owner or BuiltinRoles.Admin);
         Assert.Contains(choice.Options, o => o.Value == "accounts");
         Assert.DoesNotContain(page.Rows, r => r.Id == "change_hosted");  // the address is an owner's
+        Assert.DoesNotContain(page.Rows, r => r.Id == "lost-password");  // and so is the owner reset's hint
+        // kw-owner-recovery: the owner (Alice, linked at creation) sees where a lost password is set again
+        var hint = Assert.Single(c.W.Page(Alice).Rows.OfType<GwText>(), r => r.Id == "lost-password");
+        Assert.Contains("kilnwarden owner reset <name>", hint.Text);
         foreach (var forged in new[] { BuiltinRoles.Owner, BuiltinRoles.Admin })
         {
             c.Time.Now += TimeSpan.FromSeconds(11);

@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.3.2 (2026-12-11)
+
+Needs Kiln 0.2.0-dev.32.30 or newer, as 0.3.1. The new **Locked for players** view shows up once your server runs Kiln
+0.2.0-dev.32.37 or newer (not out yet); on an older Kiln the Configs page stays as it was.
+
+- **Configs > Locked for players.** Lock every mod setting for the players on your server, then switch off the mods,
+  files or single settings players may keep choosing (Kiln's server-locked settings, requested by Pawz). Admins see the
+  page; only owners change it.
+- **Lost the owner's password? Get a new one from the server console.** Run `kilnwarden owner reset <name>` in the server
+  console, or upload it in a text file to `kiln/control/console/` over FTP (for example `reset.txt`, answer in
+  `reset.result.txt`). The answer has a one-time link (and the code) for the panel's new **/reset** page, where you set a
+  new password. The link works once, for 15 minutes; every session of that account ends when it is used; two-factor
+  stays on. Only the server console can make one (not the game's chat, not the panel's Commands page), because running
+  the server is the proof that replaces the lost password. kiln.log and the audit log say a code was made and used,
+  never the code. Before this, an owner who was the only owner and lost the password had no way back: every password
+  change asks for the old one. Thanks to peter for the report.
+- **Console files saved late by a host's web editor.** On hosts like G-Portal, creating `claim.txt` (or any console
+  `.txt` file) in the web file manager makes an empty file first and saves the text a moment later. Kilnwarden could pick
+  the file up in that gap and answer with only the header line. A file that is empty or holds only blank lines is now left
+  alone until it has stayed unchanged for 30 seconds, so the save lands first, and text that arrives in that time runs as
+  usual. A file that is still empty after that gets a plain answer, and so does one that holds only `//` comments (after
+  the usual 2 seconds): "The file was empty, so nothing ran. Write the command in a text editor on your PC, then upload
+  the finished file." This applies to every console `.txt` file, not just `claim.txt`. Files with text still run after
+  2 seconds. Thanks to AcidReflux for the report.
+
+- **Updating from 0.3.1:** replace the `.kiln` file in `kiln/mods/` (or add the new `.kiln` through the Kiln launcher).
+
 ## 0.3.1 (2026-12-09)
 
 Needs Kiln 0.2.0-dev.32.30 or newer.

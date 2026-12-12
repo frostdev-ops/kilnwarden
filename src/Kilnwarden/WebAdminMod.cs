@@ -171,6 +171,38 @@ public sealed class WebAdminMod : Mod
         Permission = CommandPermission.Console)]
     private string StatusCommand() => ConsoleCommands.Status(_host);
 
+    // kw-owner-recovery (peter, #support): an owner who lost the password gets a one-time link for a new one. The console only, and
+    // checked here again (OwnerResetAllowed): never a player in the game (a permissions.json grant or a KAP "run as
+    // steamId" included), never the panel's own Commands page (web:<user>: an owner there could take over another
+    // owner's account). The console, a console file over FTP, the hosting game's console and any remote tool holding
+    // Kiln.Admin's admin token (the Kiln Launcher's server console, kilnctl, the VS Code console, a third-party tool,
+    // named users of its own included: owner 2026-12-11) are proof enough.
+    [Command("kilnwarden owner reset", Description = "a one-time link (15 minutes) to set a new password for the owner account <name>, for an owner who lost it",
+        Permission = CommandPermission.Console)]
+    [Command("webadmin owner reset", Description = "the old name of kilnwarden owner reset",
+        Permission = CommandPermission.Console)]
+    private string OwnerResetCommand(CommandContext c, string name = "")
+    {
+        var s = c.Source;
+        if (!OwnerResetAllowed(s)) return Setup.SetupTexts.OwnerResetConsoleOnly;
+        var source = s.IsHostConsole ? "host console" : s.Kind == CommandSourceKind.Remote ? "remote " + s.Name : "console";
+        return ConsoleCommands.OwnerReset(Volatile.Read(ref _host), name, source);
+    }
+
+    /// <summary>Who may make an owner reset code (kw-owner-recovery): the console, the hosting game's console, and a remote tool
+    /// with Kiln.Admin's admin token, whatever user it names (owner 2026-12-11), except the panel's own web:&lt;user&gt;. Never a
+    /// player (whatever Kiln let past).</summary>
+    internal static bool OwnerResetAllowed(CommandSource s) => s.Kind switch
+    {
+        CommandSourceKind.Console => true,
+        CommandSourceKind.Player => s.IsHostConsole,
+        CommandSourceKind.Remote => !s.Name.StartsWith(PanelSourcePrefix, StringComparison.Ordinal),
+        _ => false,
+    };
+
+    /// <summary>The panel's own command source prefix (KapCaller.Source: "web:&lt;user&gt;").</summary>
+    private const string PanelSourcePrefix = "web:";
+
     // The console only, like setup: a rented game server's owner claims the relay name (relay.json host) with the link
     // in the answer file, signed in with Discord on frostdev.io (docs/hosting-routes.md).
     [Command("kilnwarden claim", Description = "a one-time link to claim this server's relay name (relay.json host) with your Discord account",

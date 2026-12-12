@@ -187,7 +187,9 @@ public static class KapPolicy
         // (0.1.5, Kiln 0.2.0-dev.31.31) a backup schedule's keep-K deletes its own old backups through it
         Add("saves", R.Admin, true, true, "backup_delete");
         // configs (mod configs include Kiln.Admin's own: KAP port, bridge folder) and in-game permissions
-        Add("configs", R.Admin, false, "config_list", "config_get");
+        // (Kiln 0.2.0-dev.32.37) config_locks: the server's locked settings (kiln/config/locked-settings.json) for the Configs
+        // page's "Locked for players"; changes go through config_set on the config "locked-settings" (Owner, below)
+        Add("configs", R.Admin, false, "config_list", "config_get", "config_locks");
         Add("configs", R.Owner, true, true, "config_set", "config_reload");
         Add("permissions", R.Admin, false, "permissions_get", "permissions_check");
         Add("permissions", R.Owner, true, true, "permissions_player_node", "permissions_player_group", "permissions_group", "permissions_group_remove",

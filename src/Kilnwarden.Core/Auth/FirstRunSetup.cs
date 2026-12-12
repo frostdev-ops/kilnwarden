@@ -19,6 +19,10 @@ public sealed class FirstRunSetup
     /// <summary>The first-run block with a new one-use link for this computer (an hour); null once the owner exists.</summary>
     public IReadOnlyList<string>? NewBlock() => _auth.NewConsoleBlock();
 
+    /// <summary><c>kilnwarden owner reset &lt;name&gt;</c> (kw-owner-recovery): the answer with a one-time code and link for a new owner
+    /// password, or why not. <paramref name="source"/>: who asked (console, console file, host console).</summary>
+    public string OwnerReset(string name, string source) => _auth.OwnerResetAnswer(name, source);
+
     /// <summary>A one-use link to create the owner over hosted access (30 minutes); null once the owner exists.</summary>
     public string? NewHostedLink(string host) => _auth.NewHostedSetupLink(host);
 
