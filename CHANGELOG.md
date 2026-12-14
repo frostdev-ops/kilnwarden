@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.3.3 (2026-12-13)
+
+Needs Kiln 0.2.0-dev.32.30 or newer, as 0.3.2.
+
+- **The live console works behind Traefik.** Traefik tells Kilnwarden a WebSocket came in over `wss` (or `ws`) instead
+  of `https`, and Kilnwarden answered "invalid proxy scheme", so the console and live pages never connected. `wss` now
+  counts as `https` and `ws` as `http` on WebSocket connections, so a plain `ws` connection from the proxy is still
+  refused, just as plain `http` is. All the other proxy checks stay the same. If you added a Traefik middleware that
+  forces `X-Forwarded-Proto: https`, you can keep it or remove it. Thanks to a server host for the report.
+- **The admin pages come from Kiln 0.2.0-dev.33.1.** Where Kiln sets no limit, a page now shows the count alone: the
+  Teams page says "3 teams", not "3 of 2147483647 teams", and the same goes for Bases' locked objects and Raids' enemy
+  groups. A raid group no longer says "Up to 2147483647 lines", a raid's schedule hint reads "0 or more minutes", and
+  the Spawn and Spawners pages say "1 or more" instead of "1 to 2147483647". Real limits still read "5 of 128". This
+  needs nothing new from Kiln: it works on the same Kiln as 0.3.2.
+- **Updating from 0.3.2:** replace the `.kiln` file in `kiln/mods/` (or add the new `.kiln` through the Kiln launcher).
+
 ## 0.3.2 (2026-12-11)
 
 Needs Kiln 0.2.0-dev.32.30 or newer, as 0.3.1. The new **Locked for players** view shows up once your server runs Kiln

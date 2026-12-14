@@ -8,6 +8,45 @@ import { createPortal as Je } from "react-dom";
 import { useVirtualizer as Ye } from "@tanstack/react-virtual";
 import N from "leaflet";
 var Xe = {
+	updates: { crucible: {
+		from: "from the Crucible pack {pack}",
+		fromBy: "from the Crucible pack {pack} by {creator}",
+		badgeTip: "{detail} It comes {from}: click to see where from and to install it.",
+		badge: "from a pack",
+		badgeAria: "{word} for {name}: from a Crucible pack",
+		title: "Update {name} from a Crucible pack",
+		intro: "{name} has no update source of its own. A Crucible pack carries a newer version of it.",
+		installedVersion: "You have",
+		newVersion: "In the pack",
+		pack: "Pack",
+		creator: "Pack made by",
+		unknownCreator: "Not named",
+		credit: "The pack credits",
+		creditLink: "Where the mod comes from",
+		where: "Found in",
+		fromInstalled: "A pack you installed",
+		fromSearch: "Crucible's public packs",
+		download: "Download",
+		trustTitle: "This copy comes from someone else's pack",
+		trustBody: "It is the pack creator's copy, not the mod author's release. Kiln checks that the file is exactly the one the pack lists, and asks you again unless it comes from a pack you installed and names the same authors as yours. Your profiles keep the version they use until you switch.",
+		install: "Install {version}",
+		installed: "{name} {version} is in your Library",
+		installedDetail: "Switch to it from the mod's menu: Use {version}.",
+		useHint: "Use {version} switches this profile to it. The version you have stays in the Library.",
+		use: "Use {version}",
+		close: "Close",
+		openPack: "Open the pack's page",
+		authorsTitle: "Other authors",
+		authorsBody: "This version names other authors ({candidate}) than the one you have ({installed}). Install it only if you trust this pack.",
+		unknownAuthorsTitle: "Authors not named",
+		unknownAuthorsBody: "This version ({candidate}) or the one you have ({installed}) names no authors, so Kiln can't tell whether they come from the same people. Install it only if you trust this pack.",
+		notInstalledTitle: "A pack you haven't installed",
+		notInstalledBody: "This version comes from a public pack you haven't installed. Anyone can write any author's name into a mod (this one names {candidate}), so Kiln asks you again. Install it only if you trust this pack and its creator.",
+		nobody: "nobody",
+		keep: "Keep mine",
+		installAnyway: "Install anyway",
+		failed: "The update was not installed"
+	} },
 	buildFeatures: {
 		title: "Build & features",
 		verified: "Verified",
@@ -162,6 +201,7 @@ var Xe = {
 		install: "Install",
 		ok: "OK",
 		open: "Open",
+		openRuntime: "Open Runtime",
 		refresh: "Refresh",
 		remove: "Remove",
 		reset: "Reset",
@@ -196,9 +236,9 @@ var Xe = {
 		gameNoKiln: "Install Kiln on Runtime first.",
 		gameNoGame: "No game selected."
 	},
-	admin: /* @__PURE__ */ JSON.parse("{\"players\":{\"title\":\"Players\",\"sub\":\"Live from the server, every second. Actions run at once.\",\"needsWhat\":\"The player list\",\"nobodyAside\":\"Nobody is in the world. Players show here while they are connected.\",\"pickInWorld\":\"Pick In the world to act on a player.\",\"tabWorld\":\"In the world {count}\",\"tabSeen\":\"Everyone seen {count}\",\"worldTable\":\"Players in the world\",\"knownTable\":\"Known players\",\"colPlayer\":\"Player\",\"colState\":\"State\",\"colHealth\":\"Health\",\"colPosition\":\"Position\",\"colLastSeen\":\"Last seen\",\"colFirstSeen\":\"First seen\",\"entityId\":\"entity {entity}\",\"stateDead\":\"Dead\",\"godMode\":\"God mode\",\"stateAdmin\":\"Admin\",\"statePlaying\":\"Playing\",\"nobody\":\"Nobody is in the world.\",\"unknown\":\"Unknown\",\"online\":\"Online\",\"inPermissions\":\"In permissions\",\"knownEmpty\":\"Players are remembered once they join while the launcher is connected.\",\"killTitle\":\"Kill {name}?\",\"killBody\":\"{name} dies at once and respawns as after any death, leaving a tombstone as the server's death rules say.\",\"kill\":\"Kill\",\"killed\":\"{name} was killed\",\"saveSpot\":\"Save this spot as a waypoint\",\"waypointPlaceholder\":\"Home base\",\"spotName\":\"{name} spot\",\"savedWaypoint\":\"Saved waypoint {name}\",\"rightsNone\":\"none\",\"idLine\":\"{id}, entity {entity}\",\"noSteamId\":\"no SteamID\",\"where\":\"At {pos}. Rights: {rights}.\",\"whereHealth\":\"At {pos}, health {health}. Rights: {rights}.\",\"combat\":\"Combat\",\"healed\":\"Healed {name}\",\"healFull\":\"Heal to full\",\"godOn\":\"God mode on for {name}\",\"godOff\":\"God mode off for {name}\",\"inventory\":\"Inventory\",\"inventoryOf\":\"{name}'s inventory\",\"teleportTo\":\"Teleport to…\",\"tpPlayer\":\"Player: {name}\",\"tpWaypoint\":\"Waypoint: {name}\",\"tpGrave\":\"Grave: {name} ({ago})\",\"tpCoords\":\"Coordinates…\",\"teleported\":\"Teleported {name}\",\"pickTarget\":\"Pick where to teleport to.\",\"unknownTarget\":\"Unknown target.\",\"teleport\":\"Teleport\",\"go\":\"Go\",\"findGround\":\"Find ground\",\"pickItem\":\"Pick an item from the list.\",\"amountRange\":\"Amount: 1 to 10000.\",\"levelRange\":\"Level: 1 to 100.\",\"gave\":\"Gave {given} × {item}\",\"gavePartial\":\"Gave {given} × {item} (only room for {given})\",\"giveItem\":\"Give an item\",\"searchItems\":\"Search the server's items\",\"amount\":\"Amount\",\"level\":\"Level\",\"levelPlaceholder\":\"level\",\"rarity\":\"Rarity\",\"rarities\":{\"common\":\"Common\",\"uncommon\":\"Uncommon\",\"rare\":\"Rare\",\"epic\":\"Epic\",\"legendary\":\"Legendary\"},\"give\":\"Give\",\"levelToCap\":\"Level: 1 to {cap}.\",\"levelToTheCap\":\"Level: 1 to the cap.\",\"isLevel\":\"{name} is level {level}\",\"respecTitle\":\"Respec {name}?\",\"respecBody\":\"Every skill node of {name} is locked again and all spent skill points come back. It is free, like the game's own reset.\",\"respec\":\"Respec\",\"respecDone\":\"Skill points reset for {name}\",\"progression\":\"Progression\",\"levelOf\":\"Level {level} of {cap}\",\"atCap\":\", at the cap\",\"xpOf\":\", {xp:N0} of {needed:N0} XP\",\"xpPending\":\" (+{pending:N0})\",\"pointsUnspent\":\". {points} of {total} skill points unspent.\",\"overBudget\":\" Over budget: the game resets the tree at the next login.\",\"noProgression\":\"No progression data.\",\"reading\":\"Reading…\",\"setLevel\":\"Set level\",\"experience\":\"Experience\",\"gaveXp\":\"Gave {xp} XP for {name}\",\"giveXp\":\"Give XP\",\"skillPoints\":\"Skill points\",\"givePointsTip\":\"Given as the game's skill-point knowledge: {count} more can be given; for more, raise the level\",\"gavePoints\":\"Gave {points} skill point(s) for {name}\",\"givePoints\":\"Give points\",\"respecTree\":\"Respec the skill tree\",\"messageRange\":\"A message of 1 to 500 characters.\",\"told\":\"Told {name}\",\"message\":\"Message\",\"onlySees\":\"Only {name} sees it\",\"send\":\"Send\",\"readingInventory\":\"Reading the inventory…\",\"noInventories\":\"No inventories reported.\",\"slotsUsed\":\"{slots} slots used\",\"levelBadge\":\"Level {level}\",\"equipped\":\"equipped\",\"giveWhat\":\"Give {count} × {item}\",\"levelOwn\":\"item's own\"},\"connection\":{\"transportAuto\":\"Auto (TCP, then file bridge)\",\"transportTcp\":\"KAP/1 over TCP\",\"transportFile\":\"File bridge\",\"transportSsh\":\"SSH tunnel\",\"connecting\":\"Connecting to the server's Kiln.Admin…\",\"notConnected\":\"Not connected\",\"transport\":\"Transport\",\"reconnect\":\"Reconnect\",\"notAnswering\":\"Kiln.Admin isn't answering.\",\"offline\":\"{reason} The live tools need the server running with Kiln and its Kiln.Admin mod.\"},\"zoneHooks\":{\"build\":\"Building and breaking\",\"terraform\":\"Digging\",\"spawn\":\"Enemy spawns\",\"idle\":\"{label}: not in use yet.\",\"waiting\":\"{label}: waiting: {reason}.\",\"refused\":\"{label}: refused: {reason}.\",\"unknown\":\"{label}: installation status unknown on this server version.\",\"noIntercept\":\"Opening, looting and crafting: Pre interception unavailable.\"},\"zones\":{\"action\":{\"build\":\"Build\",\"break\":\"Dismantle\",\"terraform\":\"Dig & terraform\",\"interact\":\"Open & use\",\"loot\":\"Loot & harvest\",\"craft\":\"Craft\",\"spawn\":\"Enemy spawns\",\"transfer\":\"Move items\",\"altar\":\"Flame Altar\"},\"actionHint\":{\"build\":\"place blocks and props\",\"break\":\"take blocks and props down\",\"terraform\":\"dig, add or flatten terrain\",\"interact\":\"chests, doors, stations, beds, portals, NPCs\",\"loot\":\"loot, harvest, pick items up\",\"craft\":\"craft at stations inside\",\"spawn\":\"enemies spawning inside\",\"transfer\":\"put items into or take them out of containers, sort them, upgrade them\",\"altar\":\"the Flame Altar's menu: abandon, reclaim, remove water, set as spawn\"},\"nameRange\":\"Zone name: 1 to 64 characters.\",\"needCentre\":\"Give the centre (x, y and z), or take it from a player or the map.\",\"centreRange\":\"The centre is out of range.\",\"radiusRange\":\"Radius: 1 to 2000 m.\",\"pickDeny\":\"Pick what the zone refuses: {actions}.\",\"ownersMax\":\"At most 64 owners.\",\"healRange\":\"Healing: {min} to {max} % of a player's health every 2 s.\",\"centreFromMap\":\"Centre taken from the map\",\"centreFromMapDetail\":\"Name the zone and pick what it refuses.\",\"saved\":\"Saved {name}\",\"added\":\"Added {name}\",\"noOwnersTitle\":\"A zone without owners?\",\"noOwnersBody\":\"Nobody may do the ticked things inside it.\",\"noOwnersAdmins\":\"Nobody but admins may do the ticked things inside it.\",\"addAnyway\":\"Add anyway\",\"title\":\"Protection zones\",\"sub\":\"Only owners may build, dig, open, loot or craft inside. Zones are spheres and take effect at once.\",\"subDenied\":\"Only owners may build, dig, open, loot or craft inside. Zones are spheres and take effect at once. {count} refused so far.\",\"subShapes\":\"Only owners may build, dig, open, loot or craft inside. Zones are spheres or boxes and take effect at once.\",\"subDeniedShapes\":\"Only owners may build, dig, open, loot or craft inside. Zones are spheres or boxes and take effect at once. {count} refused so far.\",\"notAvailable\":\"Not available\",\"noGameplay\":\"kiln.gameplay didn't start on this server build.\",\"status\":\"Protection status\",\"tableLabel\":\"Zones\",\"colZone\":\"Zone\",\"inactive\":\"inactive\",\"colRefuses\":\"Refuses\",\"colOwners\":\"Owners\",\"nobody\":\"Nobody\",\"andAdmins\":\", admins\",\"colRadius\":\"Radius\",\"metres\":\"{n} m\",\"colActions\":\"Actions\",\"moreFor\":\"More for {name}\",\"showOnMap\":\"Show on the map\",\"change\":\"Change\",\"removeTitle\":\"Remove {name}?\",\"removeBody\":\"Its protection ends at once.\",\"removed\":\"Removed {name}\",\"empty\":\"No protection zones. Add one here, or right-click the map and pick Protect an area.\",\"changeName\":\"Change {name}\",\"addZoneTitle\":\"Add a zone\",\"formHint\":\"Kiln refuses these in the game's own code. Not every action has been tried in a real game yet.\",\"name\":\"Name\",\"nameHintEdit\":\"Saving keeps the name and replaces the rest.\",\"nameHintAdd\":\"The name of an existing zone replaces it.\",\"namePlaceholder\":\"Main base\",\"radiusLabel\":\"Radius in metres, 1 to 2000\",\"centre\":\"Centre\",\"player\":\"Player\",\"whereStands\":\"Where {name} stands\",\"noPlayerPos\":\"No position for that player.\",\"use\":\"Use\",\"refuseInside\":\"Refuse inside\",\"ownersLabel\":\"Owners, who may do everything inside\",\"noKnownPlayers\":\"No known players yet.\",\"addOwner\":\"Add an owner by SteamID64\",\"adminsToo\":\"Admins may act inside too\",\"saveZone\":\"Save zone\",\"addZone\":\"Add zone\",\"pvp\":{\"none\":\"No PvP meaning\",\"safe\":\"Safe zone\",\"arena\":\"PvP zone\"},\"pvpLabel\":\"PvP\",\"pvpHint\":\"Safe zone: nobody can hit another player inside, whatever the PvP mode. PvP zone: players can hit each other inside when PvP is set to PvP zones only.\",\"baseLabel\":\"Follow a base\",\"baseHint\":\"The zone covers that base's box and moves when the base grows or shrinks; no centre or radius needed.\",\"noBase\":\"No: a sphere or box of its own\",\"kindsLabel\":\"Open & use, loot and item moves cover\",\"kindsHint\":\"Tick nothing for every kind of thing. Building and the other actions are not limited by this.\",\"orWhere\":\"or where a player stands:\",\"kind\":{\"label\":\"Kind of zone\",\"pvpText\":\"Players may fight each other here. Nothing else changes.\",\"safeBoth\":\"No PvP. Heals players inside; enemies leave them alone.\",\"safeHeal\":\"No PvP. Heals players inside.\",\"safeCalm\":\"No PvP. Enemies leave players inside alone.\",\"safePlain\":\"No PvP: players cannot hurt each other here.\",\"custom\":\"Custom\",\"customText\":\"Choose what the zone refuses, who owns it and the rest yourself.\",\"advanced\":\"Advanced…\"},\"fx\":{\"title\":\"For players inside\",\"heal\":\"Heal players inside\",\"healHint\":\"{n} % of their health every 2 s\",\"healRate\":\"Health regained every 2 s\",\"calm\":\"Enemies leave players alone\",\"calmHint\":\"Bosses too. Enemies still spawn.\",\"calmOff\":\"Enemies are not kept off here now.\",\"calmOffWhy\":\"Enemies are not kept off here now: {reason}\",\"heals\":\"heals\",\"healsRate\":\"heals {n} %\",\"calms\":\"calm\",\"calmIdle\":\"calm (not working)\",\"followsBase\":\"follows a base\",\"refuses\":\"refuses {deny}\",\"refusesNothing\":\"Nothing\"},\"shape\":{\"label\":\"Shape\",\"sphere\":\"Sphere\",\"sphereText\":\"A centre and one radius.\",\"box\":\"Box\",\"boxText\":\"A size per side, lined up with the map.\",\"needsKiln\":\"Box zones need Kiln 0.2.0-dev.32.3 on the server.\",\"sizeRange\":\"A box's sides: 1 to 4000 m each.\",\"ew\":\"East–west\",\"ns\":\"North–south\",\"height\":\"Height\",\"boxSize\":\"{x} × {z} m, {y} m high\",\"boxShort\":\"{x} × {z} × {y} m\",\"area\":\"{n} m² of ground\",\"plan\":\"The box seen from above. Drag a side or a corner (Shift keeps it square, Alt leaves the 1 m steps).\",\"chipHint\":\"Scroll or drag sideways to change it. Shift: 10 m steps. Alt: tenths.\",\"heightHint\":\"The box stands around its centre: half above it, half below.\",\"preset\":{\"low\":\"Low · 10 m\",\"house\":\"House · 30 m\",\"tower\":\"Tower · 100 m\",\"sky\":\"Ground to sky\"},\"skyHint\":\"4000 m: everything above and below the centre\",\"onMap\":\"Shape it on the map\",\"onMapHint\":\"Drag its sides and corners on the map.\",\"keptBox\":\"A box, {size}. Saving keeps its shape and size.\",\"colSize\":\"Size\",\"north\":\"N\",\"grip\":{\"e\":\"East side\",\"w\":\"West side\",\"n\":\"North side\",\"s\":\"South side\",\"ne\":\"North-east corner\",\"nw\":\"North-west corner\",\"se\":\"South-east corner\",\"sw\":\"South-west corner\",\"move\":\"Move the box\"}},\"pvpNote\":{\"off\":\"PvP is off on this server, so nobody can fight here yet.\",\"offAsk\":\"PvP is off on this server, so nobody can fight here yet. An admin can allow it on the {page} page.\",\"allow\":\"Allow PvP in PvP zones\",\"allowed\":\"PvP is now allowed in PvP zones.\",\"everywhere\":\"PvP is on everywhere, so this zone changes nothing now. It matters when PvP is set to “{mode}”.\",\"unavailable\":\"PvP cannot be turned on here: {reason}\"}},\"history\":{\"waypointName\":\"Waypoint names: 1 to 40 characters.\",\"waypointNoPos\":\"No position for that waypoint.\"},\"catalog\":{\"creature\":\"Creature\"},\"pages\":{\"players\":\"Players\",\"map\":\"Map\",\"zones\":\"Zones\",\"items\":\"Items\",\"spawn\":\"Spawn\",\"world\":\"World\",\"combat\":\"Combat\",\"creatures\":\"Creatures\",\"gamedata\":\"Game data\",\"permissions\":\"Permissions\",\"content\":\"Content\",\"saves\":\"Saves\",\"crashes\":\"Crashes\",\"spawners\":\"Spawners\",\"raids\":\"Raids\",\"teams\":\"Teams & PvP\",\"bases\":\"Bases\"},\"common\":{\"whatNeedsNewer\":\"{what} needs a newer Kiln.Admin\",\"needsNewer\":\"Needs a newer Kiln.Admin\",\"noOpYet\":\"This server's Kiln.Admin has no {ops} op yet. Update Kiln.Admin on the server (Servers, Mods) and restart it.\",\"playerEntity\":\"Player {entity}\",\"someone\":\"someone\",\"pickPlayer\":\"Pick a player\",\"nobodyOnline\":\"nobody online\",\"searchItems\":\"Search the server's items…\",\"noItemSearch\":\"item_search is not available\",\"enterXyz\":\"Enter x, y and z.\",\"coordsRange\":\"Coordinates out of range.\",\"yHeight\":\"y (height)\",\"steamIdFormat\":\"A SteamID64 has 17 digits (7656119…).\",\"nodeNoMinus\":\"Give the node without '-'; choose Deny instead.\",\"nodeFormat\":\"Permission nodes are dot-separated words of a-z 0-9 _ - : (a final .* matches everything below).\"},\"gameSettings\":{\"minutes\":\"Minutes\",\"playerHealthFactor\":\"Health\",\"playerManaFactor\":\"Mana\",\"playerStaminaFactor\":\"Stamina\",\"playerBodyHeatFactor\":\"Body heat\",\"playerBodyHeatFactorHint\":\"How long you stay warm in the cold\",\"playerDivingTimeFactor\":\"Diving time\",\"shroudTimeFactor\":\"Time in the Shroud\",\"enableDurability\":\"Item durability\",\"enableStarvingDebuff\":\"Starving debuff\",\"foodBuffDurationFactor\":\"Food buff duration\",\"fromHungerToStarving\":\"Hunger to starving\",\"tombstoneMode\":\"On death\",\"tombstoneModeHint\":\"What goes into your tombstone\",\"enableGliderTurbulences\":\"Glider turbulence\",\"weatherFrequency\":\"Weather\",\"randomSpawnerAmount\":\"Random enemy spawns\",\"flameLevelFogRemoval\":\"Fog removal flame level\",\"flameLevelFogRemovalHint\":\"Flame level at which Shroud fog lifts\",\"dayTimeDuration\":\"Day length\",\"nightTimeDuration\":\"Night length\",\"miningDamageFactor\":\"Mining damage\",\"plantGrowthSpeedFactor\":\"Plant growth\",\"resourceDropStackAmountFactor\":\"Resource drops\",\"factoryProductionSpeedFactor\":\"Crafting station speed\",\"perkUpgradeRecyclingFactor\":\"Perk recycling refund\",\"perkCostFactor\":\"Perk cost\",\"experienceCombatFactor\":\"Combat XP\",\"experienceMiningFactor\":\"Mining XP\",\"experienceExplorationQuestsFactor\":\"Exploration & quest XP\",\"aggroPoolAmount\":\"Simultaneous attackers\",\"enemyDamageFactor\":\"Enemy damage\",\"enemyHealthFactor\":\"Enemy health\",\"enemyStaminaFactor\":\"Enemy stamina\",\"enemyPerceptionRangeFactor\":\"Enemy perception\",\"bossDamageFactor\":\"Boss damage\",\"bossHealthFactor\":\"Boss health\",\"threatBonus\":\"Threat bonus\",\"pacifyAllEnemies\":\"Pacify all enemies\",\"pacifyAllEnemiesHint\":\"Enemies only fight back\",\"curseModifier\":\"Curse strength\",\"tamingStartleRepercussion\":\"Startling a tame\",\"fishingDifficulty\":\"Fishing difficulty\",\"group\":{\"player\":\"Player\",\"survival\":\"Survival\",\"world\":\"World\",\"time\":\"Time\",\"rates\":\"Rates\",\"enemies\":\"Enemies\",\"others\":\"Other\"},\"option\":{\"addBackpackMaterials\":\"Add Backpack Materials\",\"everything\":\"Everything\",\"noTombstone\":\"No Tombstone\",\"disabled\":\"Disabled\",\"rare\":\"Rare\",\"normal\":\"Normal\",\"often\":\"Often\",\"extreme\":\"Extreme\",\"automatic\":\"Automatic\",\"easy\":\"Easy\",\"hard\":\"Hard\",\"keepProgress\":\"Keep Progress\",\"loseSomeProgress\":\"Lose Some Progress\",\"loseAllProgress\":\"Lose All Progress\",\"veryEasy\":\"Very Easy\",\"veryHard\":\"Very Hard\",\"fewAmount\":\"Few\",\"manyAmount\":\"Many\"},\"errOnOff\":\"{label}: on or off.\",\"errOption\":\"{label}: unknown option.\",\"errMinutes\":\"{label}: {min} to {max} minutes.\",\"errRange\":\"{label}: {min} to {max}.\"},\"world\":{\"title\":\"World\",\"sub\":\"Time, weather and the world's settings, live on the running server.\",\"timeOfDay\":\"Time of day\",\"broadcast\":\"Broadcast\",\"liveSettings\":\"Live world settings\",\"dawn\":\"Dawn\",\"morning\":\"Morning\",\"noon\":\"Noon\",\"dusk\":\"Dusk\",\"night\":\"Night\",\"midnight\":\"Midnight\",\"timeNow\":\"Time is now {clock}\",\"weatherReset\":\"Weather reset\",\"timeFormat\":\"The time looks like 19:45.\",\"dayNight\":\"Day {day} min · night {night} min\",\"badgeDay\":\"day\",\"badgeNight\":\"night\",\"hour\":\"Hour\",\"clock\":\"Clock\",\"setTime\":\"Set time\",\"resetClock\":\"Reset the game's clock\",\"resetClockHint\":\"Off: the world jumps forward to that time (plants grow, stations run).\",\"resetWeather\":\"Reset weather\",\"resetWeatherHint\":\"Ends the current weather; the game rolls new weather as usual.\",\"sentTo\":{\"one\":\"Sent to {count} player\",\"other\":\"Sent to {count} players\"},\"messageRange\":\"A message of 1 to 500 characters.\",\"broadcastSub\":\"A chat line every player in the world sees\",\"broadcastText\":\"Broadcast text\",\"broadcastPlaceholder\":\"Server restarts in 5 minutes.\",\"sendEveryone\":\"Send to everyone\",\"savedConfig\":\"Saved to the server config\",\"settingNow\":\"{label}: now {value} (live)\",\"minutesValue\":\"{n} min\",\"permanentTitle\":\"Make the live values permanent?\",\"permanentBody\":\"Kiln writes the current values into the server's config (enshrouded_server.json), so they survive restarts.\",\"saveToConfig\":\"Save to config\",\"settingsTitle\":\"World settings\",\"settingsSub\":\"Changes apply at once and last until the server restarts, unless you make them permanent.\",\"reread\":\"Re-read\",\"makePermanent\":\"Make permanent\",\"readOnly\":\"This server build reports the settings as read-only right now (the world may still be loading).\",\"readingSettings\":\"Reading the live settings…\",\"notReported\":\"Not reported by the game\",\"on\":\"On\",\"off\":\"Off\"},\"ui\":{\"confirm\":\"Confirm\",\"healthTitle\":\"{health} / {max} health\",\"online\":\"online\",\"durS\":\"{s}s\",\"durDH\":\"{d}d {h}h\",\"durHM\":\"{h}h {m}m\",\"durM\":\"{m}m\",\"justNow\":\"just now\",\"ago\":\"{dur} ago\"},\"map\":{\"labelSize\":\"Label text size\",\"iconSize\":\"Icon size\",\"labelFont\":\"Label font\",\"size\":{\"s\":\"Small\",\"m\":\"Medium\",\"l\":\"Large\",\"xl\":\"Extra large\"},\"font\":{\"original\":\"Original\",\"sans\":\"Sans\",\"system\":\"System\"},\"chestGold\":\"Gold chest\",\"chestSilver\":\"Silver chest\",\"chestWood\":\"Wooden chest\",\"chest\":\"Chest\",\"posXZ\":\"X {x} · Z {z}\",\"posXZH\":\"X {x} · Z {z} · H {h}\",\"withLevel\":\"{label} · level {level}\",\"loadingRelief\":\"Loading the game map relief…\",\"loadingReliefPct\":\"Loading the game map relief… {pct}%\",\"reliefUnavailable\":\"Map relief unavailable ({reason}); showing the low-detail map.\",\"noMarkerData\":\"no marker data (game/markers.json, data/markers.json)\",\"finderData\":\"Finder data: {message}\",\"boss\":\"Boss\",\"creatureSpawn\":\"Creature spawn\",\"ore\":\"Ore\",\"drops\":\"Drops: {list}\",\"chestOf\":\"{chest} ({item})\",\"oreVolume\":\"Volume {vol}\",\"oreBuried\":\"Volume {vol} · buried\",\"oreDepth\":\"Volume {vol} · {depth} m below the surface\",\"oreBuriedDepth\":\"Volume {vol} · buried · {depth} m below the surface\",\"healthTip\":\"Health {health} / {max}\",\"waypoint\":\"Waypoint\",\"graveOf\":\"{name}'s grave\",\"graveSomeone\":\"A player's grave\",\"enemy\":\"Enemy\",\"entity\":\"Entity {entity}\",\"noWebgl2\":\"WebGL2 is not available\",\"contextLost\":\"The graphics context was lost; reopen the page.\",\"km\":\"{n} km\",\"metres\":\"{n} m\",\"metreUnit\":\"m\",\"dir\":{\"n\":\"N\",\"ne\":\"NE\",\"e\":\"E\",\"se\":\"SE\",\"s\":\"S\",\"sw\":\"SW\",\"w\":\"W\",\"nw\":\"NW\"},\"countSpawns\":\"{n} spawn points\",\"countGather\":\"{n} locations\",\"countOre\":\"{n} deposits\",\"countChests\":\"{n} chests\",\"tpItemHere\":\"Teleport {who} here\",\"tpItemTo\":\"Teleport {who} to {name}\",\"tpItemGrave\":\"Teleport {who} to this grave\",\"moveHere\":\"Move {who} here.\",\"moveTo\":\"Move {who} to {name}.\",\"moveGrave\":\"Move {who} to this grave.\",\"moveAtHere\":\"Move {who} here (X {x}, Z {z}, height {h}). The server looks for a safe spot near the target.\",\"moveAtTo\":\"Move {who} to {name} (X {x}, Z {z}, height {h}). The server looks for a safe spot near the target.\",\"moveAtGrave\":\"Move {who} to this grave (X {x}, Z {z}, height {h}). The server looks for a safe spot near the target.\",\"teleportedHere\":\"Teleported {who} here\",\"teleportedTo\":\"Teleported {who} to {name}\",\"teleportedGrave\":\"Teleported {who} to this grave\",\"teleportTitle\":\"Teleport {who}?\",\"teleport\":\"Teleport\",\"noHeightRelief\":\"No height known for that spot yet (the map relief is still loading, or there is no relief).\",\"noHeight\":\"No height known for that spot yet.\",\"routeFromHere\":\"Route from {from} to here\",\"routeFromMarked\":\"Route from the marked point to here\",\"measureFromHere\":\"Measure from here\",\"startSet\":\"Start point set\",\"startSetDetail\":\"Click another spot and pick “Route from … to here”.\",\"saveWaypoint\":\"Save waypoint\",\"protectHere\":\"New zone here\",\"zoneAddedDetail\":\"Owners and details on the Zones page.\",\"spotSubGround\":\"X {x} · Z {z} · ground ≈{h} m\",\"thisSpot\":\"This spot\",\"saveWaypointHere\":\"Save waypoint here…\",\"protectHereMenu\":\"New zone here…\",\"copyCoords\":\"Copy coordinates\",\"coordsCopied\":\"Coordinates copied\",\"unmarkFound\":\"Unmark found\",\"markFound\":\"Mark as found\",\"playerSubHealth\":\"{pos} · health {health}/{max}\",\"stopFollowing\":\"Stop following\",\"followOnMap\":\"Follow on the map\",\"routeFromTo\":\"Route from {from} to …\",\"clickDestination\":\"Now click the destination and pick the route entry.\",\"routeFromToName\":\"Route from {from} to {to}\",\"saveWaypointAt\":\"Save waypoint at {name}…\",\"openPlayers\":\"Open on the Players page\",\"waypointSub\":\"Waypoint · {pos}\",\"deleteWaypoint\":\"Delete waypoint\",\"deleteWaypointTitle\":\"Delete waypoint?\",\"graveWaypoint\":\"{name} grave\",\"graveWaypointNone\":\"Grave grave\",\"zoneSub\":\"{radius} m · refuses {deny}\",\"zoneSubSize\":\"{size} · refuses {deny}\",\"changeRadius\":\"Change the radius…\",\"radiusOf\":\"Radius of {name}\",\"zoneRadiusSet\":\"{name}: {radius} m\",\"changeSize\":\"Change the size…\",\"sizeOf\":\"Size of {name}\",\"zoneSizeSet\":\"{name}: {size}\",\"dragBox\":\"Or drag its sides and corners on the map. Shift keeps it square, Alt leaves the 1 m steps.\",\"editOnZones\":\"Edit on the Zones page\",\"removeZone\":\"Remove zone\",\"removeZoneTitle\":\"Remove the zone {name}?\",\"mapData\":\"Map data: {message}\",\"noMarkerTexts\":\"No marker texts for {code}.\",\"markerTexts\":\"Marker texts: {message}\",\"secDropped\":\"Dropped by creatures\",\"droppedBy\":\"Dropped by {list} · show all on the map\",\"showingDrops\":\"Showing where {count} creature types that drop {item} spawn.\",\"secWhere\":\"Where to find\",\"chestsHold\":\"{n} chests can hold it\",\"bossTag\":\" · boss\",\"hitOn\":\"{what} · on the map (click to remove)\",\"hitOff\":\"{what} · show on the map\",\"playerSub\":\"Player · {pos}\",\"zoneSearchSub\":\"Protection zone · {radius} m\",\"zoneSearchSubSize\":\"Protection zone · {size}\",\"secLive\":\"Live\",\"secPlaces\":\"Places\",\"placeSub\":\"Place · {pos}\",\"secMarkers\":\"Markers\",\"searchLabel\":\"Search the map\",\"searchPlaceholder\":\"Search items, creatures, places, players…\",\"nothingMatches\":\"Nothing matches.\",\"tabMarkers\":\"Markers\",\"tabFind\":\"Find & filter\",\"tabLive\":\"Live\",\"credit\":\"Map, names and icons: game data © Keen Games. Map and search built on the {map} by Nicolas Ferreira (MIT). Leaflet (BSD-2).\",\"creditMap\":\"Enshrouded Interactive Map\",\"artNeedsClient\":\"Map art needs the Enshrouded client\",\"artPreparing\":\"Preparing map art…\",\"toggleSide\":\"Show or hide the side panel\",\"start\":\"start\",\"point\":\"point\",\"player\":\"player\",\"routeStartGone\":\"Route start ({start}) is not in the world\",\"clearRouteTip\":\"Clear the route\",\"zoomIn\":\"Zoom in\",\"zoomOut\":\"Zoom out\",\"wholeWorld\":\"Whole world\",\"heightReadout\":\"Height {h} m\",\"namePlaceholder\":\"Name\",\"zoneNamePlaceholder\":\"Zone name\",\"ownersMore\":\"Owners…\",\"noMapData\":\"No map data yet: the launcher prepares it from your installed game (Preparing game art in the top bar).\",\"loadingMarkers\":\"Loading the markers…\",\"showAll\":\"Show all\",\"hideAll\":\"Hide all\",\"placeNames\":\"Place names\",\"hideFound\":\"Hide found\",\"chestLevel\":\"Chest level\",\"chestLevelTo\":\"to\",\"toggleGroup\":\"Show or hide the whole group\",\"mapLook\":\"Map look\",\"contourEvery\":\"Contour lines every\",\"shroudZones\":\"Shroud zones\",\"animateShroud\":\"Animate the Shroud\",\"flameLevelTip\":\"Shroud zones above this Flame level are drawn as dangerous (red, hatched)\",\"flameLevel\":\"Flame level\",\"namesInTip\":\"The game's own texts for marker names, categories and place names\",\"namesIn\":\"Names in\",\"markersOn\":\"{shown} of {total} markers on · {found} marked found. Click a marker to mark it found.\",\"sourceGame\":\"Markers from your game's data.\",\"sourceGameBuild\":\"Markers from your game's data (build {build}).\",\"sourceCopy\":\"Markers from a local copy (the game's own are made when the launcher prepares the map art).\",\"finderMissing\":\"The finder's data (creature spawns, plants, ore, chest loot) is not extracted from the game yet; without a local copy of it, the Find tab stays empty.\",\"loading\":\"Loading…\",\"itemDroppedBy\":\"{item}: dropped by\",\"oreGroup\":\"Ore and deposits\",\"surfaceOnly\":\"Surface only\",\"bosses\":\"Bosses\",\"creatures\":\"Creatures\",\"otherGroup\":\"Other\",\"inChests\":\"Found in chests\",\"myFilter\":\"My filter\",\"clear\":\"Clear\",\"filterEmpty\":\"Pick creatures, plants, ore or chest items below (or search an item at the top) to show where they are.\",\"filterLabel\":\"Filter the lists\",\"filterPlaceholder\":\"Filter the lists below…\",\"nOn\":\"{n} on · \",\"moreItems\":\"{n} items in total; type to narrow the list.\",\"liveConnected\":\"Kiln.Admin connected · {n} in the world\",\"liveNotConnected\":\"Live tools not connected.\",\"playerRowPos\":\"{x}, {z} · H {h}\",\"following\":\"Following\",\"follow\":\"Follow\",\"zonesEmpty\":\"Click the map and pick “New zone here…”.\",\"waypoints\":\"Waypoints\",\"waypointsEmpty\":\"Click the map and pick “Save waypoint here”.\",\"graves\":\"Graves\",\"aPlayer\":\"A player\",\"noDeaths\":\"No deaths recorded.\",\"livingEnemies\":\"Living enemies\",\"off\":\"off\",\"showEnemies\":\"Show enemies within 80 m of each player (asks the server every 5 s)\",\"route\":\"Route\",\"clearRoute\":\"Clear route\",\"routeEmpty\":\"Click a marker or the map and pick “Route …” to measure the distance from a player or a point.\",\"tpItemMe\":\"Teleport me here\",\"tpItemMeTo\":\"Teleport me to {name}\",\"dragRadius\":\"Or drag the yellow handle on the map.\",\"dragHandle\":\"Or drag the handle on the map.\",\"altar\":\"Flame Altar\",\"altars\":\"Flame Altars\",\"altarZone\":\"{x} × {z} m build zone\",\"altarLevelZone\":\"Level {level} · {zone}\",\"altarBaseOf\":{\"one\":\"One base with {count} altar\",\"other\":\"One base with {count} altars\"},\"altarOfBase\":\"{base} · altar {n} of {of}\",\"showBase\":\"Show base\",\"altarsOther\":\"Other Flame Altars\",\"baseTeam\":\"Team: {name}\",\"baseProtected\":\"Protected base\",\"altarAbandoned\":\"Abandoned\",\"altarsCount\":{\"one\":\"{count} Flame Altar\",\"other\":\"{count} Flame Altars\"},\"altarsCountLimit\":{\"one\":\"{count} Flame Altar · Flame level {level} allows {limit}\",\"other\":\"{count} Flame Altars · Flame level {level} allows {limit}\"},\"altarsNeedKilnRuns\":\"Flame Altars need Kiln {version} or later on the server (it runs {kiln}).\",\"altarsNeedKiln\":\"Flame Altars need Kiln {version} or later on the server.\",\"altarsError\":\"Flame Altars: {message}\",\"showAltars\":\"Show Flame Altars and their build zones\",\"altarsLegendAltar\":\"Altar\",\"altarsLegendZone\":\"Build zone\",\"altarsLegendAbandoned\":\"Abandoned\",\"altarsEmpty\":\"No Flame Altars placed yet.\",\"altarSearchSub\":\"Flame Altar · {pos}\"},\"pick\":{\"rawToggle\":\"Advanced: paste a raw id\",\"listToggle\":\"Back to the list\",\"useTyped\":\"Use “{text}” as typed (a raw id)\",\"loading\":\"Loading the list…\",\"searching\":\"Searching…\",\"none\":\"Nothing matches. Try another word, or paste the id.\",\"typeMore\":\"Type {n} letters or more to search.\",\"more\":\"{n} more. Type to narrow the list.\",\"notListed\":\"not in this server's list\",\"noCatalog\":\"This server doesn't offer a list here (an older Kiln.Admin, or your role can't read it): type the id.\",\"results\":\"Matches\",\"stepLess\":\"Less: {label}\",\"stepMore\":\"More: {label}\",\"stepClear\":\"Back to the game's value: {label}\",\"swatchCustom\":\"Another colour\",\"choose\":\"Choose…\",\"removeRow\":\"Remove {value}\",\"addRow\":\"Add a value\",\"advancedJson\":\"Advanced: raw JSON\",\"advancedPath\":\"Advanced: set a path by hand\",\"badJson\":\"That isn't JSON.\",\"on\":\"On\",\"off\":\"Off\",\"unit\":{\"seconds\":\"s\",\"minutes\":\"min\",\"metres\":\"m\",\"times\":\"×\"},\"creature\":{\"placeholder\":\"Search creatures by name\",\"browse\":\"Browse\",\"browseTitle\":\"Browse all creatures and pick one\",\"noTemplateId\":\"This creature has no template id. Try another creature or refresh the creature list.\",\"noCatalog\":\"This server doesn't list its creatures (an older Kiln.Admin, or your role can't read the catalog): type a template name or a variant id.\",\"level\":\"level {level}\",\"levels\":\"level {min}–{max}\",\"boss\":\"boss\",\"modded\":\"added by a mod\",\"kind\":{\"enemy\":\"Enemies\",\"wildlife\":\"Wildlife\",\"animal\":\"Animals\",\"villager\":\"Villagers\",\"misc\":\"Other creatures\"},\"emptyHint\":\"This server listed no creatures. A template name works with the # button.\"},\"spot\":{\"button\":\"Pick on the map\",\"title\":\"Pick a spot on the map\",\"titleFor\":\"Pick a spot on the map: {what}\",\"hint\":\"Click a spot, a marker, a player, a waypoint or an altar on the map, then choose “Use this spot”.\",\"use\":\"Use this spot\",\"noHeight\":\"The map has no height for this spot: enter y (the height) yourself.\"},\"player\":{\"placeholder\":\"Search players by name\",\"raw\":\"SteamID64 (17 digits)\",\"online\":\"online\",\"inWorld\":\"In the world\",\"seen\":\"Seen before\",\"add\":\"Add a player: search by name, or paste a SteamID64\",\"open\":\"Open a player: search by name, or paste a SteamID64\",\"emptyHint\":\"Players show here once they have been on the server. A SteamID64 works with the # button.\",\"here\":\"Where a player stands\"},\"node\":{\"placeholder\":\"Search permission nodes\",\"raw\":\"A node, e.g. claims.command.claim or claims.*\"},\"entry\":{\"raw\":\"Entry name or 0x id\",\"all\":\"All\"},\"item\":{\"raw\":\"Item number, e.g. #471823515\",\"rawName\":\"Debug name, or a Kiln id (mod:name)\",\"stack\":\"stacks to {n}\",\"blueprint\":\"blueprint\",\"category\":{\"Customization\":\"Customization\",\"Equipment\":\"Armor\",\"Weapons\":\"Weapons\",\"Tools\":\"Tools\",\"Instrument\":\"Instruments\",\"FishingRod\":\"Fishing rods\",\"BuildTools\":\"Building tools\",\"Consumables\":\"Consumables\",\"Ammunition\":\"Ammunition\",\"Materials\":\"Materials\",\"Blueprints\":\"Blueprints\",\"Currency\":\"Currency\",\"Collectibles\":\"Collectibles\",\"AnimalFood\":\"Animal food\",\"WeaponGem\":\"Weapon gems\",\"ColorPalette\":\"Dyes\"}},\"name\":{\"guess\":\"A readable guess made from the game's internal name: no display name is known for this one.\"},\"typeHint\":\"By name. An id works too: paste it, or use the # button.\",\"noneTitle\":\"No match for “{text}”\",\"emptyTitle\":\"Nothing to choose from yet\",\"emptyHint\":\"If you know the id, the # button takes it as it is.\",\"noneClosed\":\"Nothing matches. Try another word.\",\"team\":{\"members\":\"{n} member(s)\"}},\"crashes\":{\"title\":\"Crash reports\",\"sub\":\"Kiln writes one when a mod or Kiln itself faults: the mod, the exception, the mod list and the log around it.\",\"noOp\":\"This server's Kiln.Admin has no 'crash_reports' op; the list comes from the server folder.\",\"reports\":\"Reports\",\"reportsSub\":\"{n} · newest first\",\"new\":\"new\",\"empty\":\"No crash reports\",\"emptyHint\":\"kiln/crash-reports is empty. That's good.\",\"filterLabel\":\"Filter lines\",\"filterPlaceholder\":\"Filter lines…\",\"openOnServer\":\"Open kiln/crash-reports/{name} on the server to read it (the text needs Kiln.Admin's crash_reports op).\",\"first200\":\"The first 200 KB.\",\"pick\":\"Pick a report\"},\"saves\":{\"matchExact\":\"mod data matches the world file\",\"matchNone\":\"no mod data yet\",\"matchOlder\":\"mod data is older than the world file\",\"matchNewer\":\"mod data is newer than the world file\",\"saved\":\"World saved (revision {revision}, {ms} ms)\",\"backedUp\":\"Backed up: {folder}\",\"revisionDetail\":\"revision {revision}\",\"restoreStaged\":\"Restore of {folder} staged\",\"restoreStagedDetail\":\"It applies at the next server start.\",\"restoreCanceled\":\"Staged restore canceled\",\"nothingStaged\":\"Nothing was staged\",\"nameRule\":\"Backup names: letters, digits, - _ . (up to 64), not starting with a dot.\",\"restoreTitle\":\"Restore this world at the next start?\",\"stageRestore\":\"Stage the restore\",\"restoreBody\":\"Nothing changes now. The {next}, Kiln replaces the world with {folder} (revision {revision}, {time}) before the game opens it.\",\"restoreNext\":\"next time the server starts\",\"restoreLost\":\"Everything built, mined or found since then is lost\",\"restoreLostBody\":\"{lost}. The files it replaces are kept in {path}.\",\"restoreLostPlayers\":{\"one\":\"{lost}, including what the {count} player online now are doing. The files it replaces are kept in {path}.\",\"other\":\"{lost}, including what the {count} players online now are doing. The files it replaces are kept in {path}.\"},\"restoreCancelHint\":\"Until then you can cancel it here. Restart the server to restore now.\",\"restartTitle\":\"Restart the server?\",\"restartOnline\":{\"one\":\"{count} player is online and will be disconnected. \",\"other\":\"{count} players are online and will be disconnected. \"},\"restartBody\":\"It saves, shuts down and starts again.\",\"restartBodyRestore\":\"It saves, shuts down and starts again, restoring {name}.\",\"restart\":\"Restart\",\"restarting\":\"Restarting the server\",\"restartFailed\":\"Couldn't restart from here\",\"title\":\"Saves\",\"sub\":\"The world file together with the mod data that belongs to it (kiln.saves).\",\"saveNowTip\":\"Ask the game to save the world now\",\"saveNow\":\"Save now\",\"what\":\"Kiln saves\",\"stagedTitle\":\"A restore is staged: {name}\",\"cancelRestore\":\"Cancel restore\",\"restartNow\":\"Restart now\",\"stagedBody\":\"Nothing has changed yet. At the next server start Kiln puts that world back before the game opens it; the files it replaces are kept in kiln/backups/_before-restore-….\",\"worldSave\":\"World save\",\"kvWorld\":\"World\",\"worldValue\":\"{world} · revision {revision} · {state}\",\"kvLastSaved\":\"Last saved\",\"lastSavedDetail\":\"({reason}; the game saves every {seconds} s)\",\"kvModData\":\"Mod data\",\"generation\":\"· generation {generation}\",\"kvSession\":\"This session\",\"written\":\"{written} saves written\",\"failed\":\", {failed} failed\",\"backups\":\"Kiln backups\",\"backupsSub\":\"kiln/backups: saves first, then copies the world file and its mod data\",\"backupName\":\"Backup name\",\"backUp\":\"Back up\",\"backupsTable\":\"Backups\",\"colWhen\":\"When\",\"colBackup\":\"Backup\",\"staged\":\"staged\",\"colRevision\":\"Revision\",\"colSize\":\"Size\",\"size\":\"{bytes} · {files} files\",\"sizeData\":\"{bytes} · {files} files · {data} data\",\"restoreAtNext\":\"Restore at next start…\",\"empty\":\"No Kiln backups yet\",\"emptyHint\":\"Back up now, before trying something risky.\"},\"items\":{\"searching\":\"Searching\",\"found\":\"{n} found\",\"foundMore\":\"{n}+ found\",\"what\":\"Item search\",\"pickAside\":\"Pick an item, then give it to a player or drop it into the world.\",\"searchLabel\":\"Search items\",\"colItem\":\"Item\",\"colKind\":\"Kind\",\"gear\":\"gear\",\"stacks\":\"stacks\",\"colId\":\"Id\",\"searchingDot\":\"Searching.\",\"noMatch\":\"No item matches that.\",\"typeTwo\":\"Type two letters or more: wood, sword, shroud.\",\"onlyRoom\":\"Only room for {given}.\",\"dropped\":\"Dropped {item}\",\"entityDetail\":\"Entity {entity}.\",\"pickPlayer\":\"Pick a player.\",\"giveTo\":\"Give to\",\"levelPlaceholder\":\"item's\",\"rarityOwn\":\"Item's own\",\"needsOnline\":\"Needs someone online.\",\"toPlayer\":\"To {name}.\",\"noGiveOp\":\"This Kiln.Admin has no give_item op.\",\"dropTitle\":\"Drop into the world\",\"dropHint\":\"A loot bag on the ground.\",\"where\":\"Where\",\"atPlayer\":\"At {name}\",\"atCoords\":\"At coordinates\",\"amountDrop\":\"Amount to drop\",\"drop\":\"Drop\"},\"gameData\":{\"title\":\"Game data\",\"section\":\"{section} {count}\",\"sectionChanged\":\"{section} {count} ({changed} changed)\",\"sub\":\"Templates, arsenals, sequences, buffs, perks, skills and item data\",\"search\":\"Search\",\"searchSub\":\"By name, 0x id or GUID\",\"sectionLabel\":\"Section\",\"pickPlaceholder\":\"Search entries by name, 0x id or GUID\",\"browseHint\":\"Search every section above, or pick a section to list its entries.\",\"resetAll\":\"Reset the entry\",\"resetAllTip\":\"Take every change Kiln.Admin made to this entry off\",\"entries\":\"Entries\",\"nothingFound\":\"Nothing found\",\"nothingFoundHint\":\"Try a shorter name.\",\"entry\":\"Entry\",\"changed\":\"changed\",\"clone\":\"clone\",\"noEntry\":\"No entry picked\",\"noEntryHint\":\"Search a section and click an entry.\",\"valuesHint\":\"Values are pack JSON: numbers, names, flag lists, objects, {{\\\"mul\\\": 1.5}}. They are Kiln.Admin's: they go back when Kiln.Admin reloads or the server restarts.\",\"setDone\":\"Set: {n} value(s) changed\",\"nothingToReset\":\"Nothing of Kiln.Admin's to reset\",\"path\":\"Path\",\"pathPlaceholder\":\"path (e.g. Health.max)\",\"value\":\"Value\",\"valuePlaceholder\":\"value: 120, {{\\\"mul\\\": 1.5}}\",\"set\":\"Set\",\"fieldInfo\":\"{type}: {value} (game: {original})\",\"fieldInfoRo\":\"{type}: {value} (game: {original}) · read-only\",\"filterFields\":\"Filter fields\",\"filterFieldsPlaceholder\":\"filter fields…\"},\"spawn\":{\"removed\":\"Removed {n}\",\"countRange\":\"Spawn 1 to {max} at a time.\",\"notGuid\":\"That isn't a creature template GUID.\",\"strengthIgnored\":\"This server's Kiln is too old to set a level, health or damage when spawning, so they were spawned without. Update Kiln on the server.\",\"spawned\":\"Spawned {spawned} × {label}\",\"spawnedFailed\":\"Spawned {spawned} × {label}, {failed} failed\",\"title\":\"Spawn\",\"sub\":\"{alive} spawned from here alive, {known} creature types known. Everything spawned here can be removed again.\",\"subLoaded\":\"{alive} spawned from here alive, {known} creature types known, {loaded} enemies loaded. Everything spawned here can be removed again.\",\"what\":\"Spawning\",\"pickCreature\":\"Pick a creature from the list, or paste a template GUID.\",\"formTitle\":\"Spawn a creature\",\"creature\":\"Creature\",\"searchCreatures\":\"Search {n} creatures, or a GUID\",\"pasteGuid\":\"Paste a template GUID\",\"nextTo\":\"Next to {name}\",\"howMany\":\"How many, 1 to 20\",\"spread\":\"Spread, metres\",\"noCatalog\":\"No local creature catalog: the list holds the enemy types the server has seen near players.\",\"alive\":{\"one\":\"{count} spawned from here is alive.\",\"other\":\"{count} spawned from here are alive.\"},\"removeTitle\":\"Remove spawned creatures?\",\"removeBody\":\"Removes every creature spawned through Kiln.Admin since it loaded ({n} alive).\",\"removeN\":\"Remove {n} spawned\",\"removeNone\":\"Remove  spawned\",\"seenTitle\":\"Seen near players\",\"seenSub\":\"Enemy types the server reported. Name them for the picker.\",\"seenTable\":\"Seen enemy types\",\"colName\":\"Name\",\"nameFor\":\"Name for {name}\",\"colTemplate\":\"Template\",\"colSeen\":\"Seen\",\"spawnOne\":\"Spawn 1\",\"seenEmpty\":\"No enemies seen yet. The server learns the types it sees around the spawn point.\",\"notScanned\":\"Not scanned yet.\"},\"combat\":{\"originGame\":\"in combat\",\"originKiln\":\"by an admin action\",\"originOther\":\"fall, drowning or the like\",\"title\":\"Combat\",\"sub\":\"Health, healing, god mode and kills; who died to what.\",\"what\":\"Combat tools\",\"inWorld\":\"In the world\",\"inWorldSub\":\"Health updates with every state push\",\"nobody\":\"Nobody is in the world\",\"nobodyHint\":\"Players show up here while they're connected. Use the entity tools below for NPCs and creatures.\",\"footHint\":\"God mode is held by Kiln.Admin: it ends when Kiln.Admin reloads or the server restarts. Killing leaves the usual tombstone.\",\"healed\":\"Healed {name} (+{n})\",\"noEffect\":\"{name}: no effect\",\"godBadge\":\"god mode\",\"dead\":\"dead\",\"healthUnknown\":\"health unknown\",\"fullHealth\":\"Already at full health\",\"killBody\":\"{name} dies at once and respawns as after any death, leaving a tombstone with their things as the server's death rules say.\",\"killMore\":\"Kill…\",\"hit\":\"Hit: {state}, health {health}\",\"hitKilled\":\"Hit: {state}, health {health} (killed)\",\"entityKilled\":\"Entity {entity} killed\",\"anyEntity\":\"Any entity\",\"anyEntitySub\":\"NPCs, villagers, creatures: by entity id (from Spawn, the map or the creature list)\",\"entityId\":\"Entity id\",\"entityIdPlaceholder\":\"entity id\",\"readHealth\":\"Read health\",\"invulnerable\":\"invulnerable\",\"damage\":\"Damage\",\"killEntityTitle\":\"Kill entity {entity}?\",\"killEntityBody\":\"A killing blow without credit. Players respawn; creatures drop their loot as usual.\",\"radiusRange\":\"Radius: 1 to 500 m.\",\"nearby\":\"Creatures nearby\",\"nearbySub\":\"{n} within {radius} m · {total} loaded on the server\",\"nearbyHint\":\"Scans NetworkEnemy entities around a point\",\"around\":\"Around\",\"aroundPlayer\":\"Around {name}\",\"aroundCoords\":\"Around coordinates\",\"scan\":\"Scan\",\"colEntity\":\"Entity\",\"noCreatures\":\"No creatures there\",\"nobodyKiller\":\"nobody ({origin})\",\"entityLower\":\"entity {entity}\",\"deaths\":\"Deaths\",\"deathsSub\":\"Kept by the launcher from kiln.combat's death events; newest first\",\"playerLower\":\"player {entity}\",\"killedBy\":\"Killed by\",\"noDeathsHint\":\"Kiln reports each player death with who or what dealt the killing blow.\"},\"creatures\":{\"lootMin\":\"Loot slots, at least\",\"lootMax\":\"Loot slots, at most\",\"targetPick\":\"A player, or an entity id\",\"anyKind\":\"Any kind\",\"title\":\"Creatures\",\"sub\":\"{templates} templates, {creatures} changed, {changes} by mods.\",\"creatureCount\":{\"one\":\"{count} creature\",\"other\":\"{count} creatures\"},\"changeCount\":{\"one\":\"{count} change\",\"other\":\"{count} changes\"},\"subNone\":\"Kiln.Creatures: catalog, values, AI and commands.\",\"what\":\"Creature tools\",\"footHint\":\"Values set here are Kiln.Admin's: they go back to the game's (or another mod's) when Kiln.Admin reloads or the server restarts. Spawned creatures stay.\",\"nearby\":\"Nearby\",\"nearbySub\":\"{n} within {radius} m\",\"nearbyHint\":\"Creatures, villagers and animals around a point\",\"nothingHere\":\"Nothing here\",\"nothingHereHint\":\"Try a larger radius or another spot.\",\"fieldSet\":\"{field} set\",\"resetDone\":\"Reset: {n} change(s) undone\",\"actionSent\":\"{action} sent\",\"enterValue\":\"Enter a value.\",\"giveTarget\":\"Give the target entity.\",\"attackTitle\":\"Send {name} to attack {target}?\",\"attackBody\":\"The creature attacks that entity at once.\",\"attack\":\"Attack\",\"inspect\":\"Inspect\",\"inspectSub\":\"Click a creature in the list, or give an entity id\",\"layers\":\"{n} change(s)\",\"levelUpTo\":\"{level} (up to {max})\",\"kvStats\":\"Scale · XP · speed · damage\",\"kvHome\":\"Home\",\"kvTarget\":\"Target\",\"kvFeaturesOff\":\"Features off\",\"kvLoot\":\"Loot\",\"lootSlots\":\"{min}-{max} slot(s)\",\"field\":\"Field\",\"valuePlaceholder\":\"value\",\"command\":\"Command\",\"targetEntity\":\"Target entity\",\"targetPlaceholder\":\"target entity\",\"noneTitle\":\"No creature picked\",\"noneHint\":\"Scan nearby or spawn one from the catalog.\",\"spawned\":\"Spawned {n}: {list}\",\"catalog\":\"Catalog\",\"templates\":\"{n} template(s)\",\"catalogHint\":\"Every creature and NPC template the server knows\",\"searchNames\":\"Search names\",\"count\":\"Count\",\"catalogTable\":\"Creature catalog\",\"faction\":\"Faction\",\"boss\":\"boss\"},\"spawners\":{\"title\":\"Spawners\",\"sub\":\"{n} spawners · {alive} creatures alive\",\"subNone\":\"Spots that keep creatures alive while players are near\",\"what_\":\"Spawners and places\",\"listTitle\":\"Spawners\",\"listSub\":\"Each keeps its creatures up while a player is within its radius\",\"add\":\"Add spawner\",\"noneTitle\":\"No spawners yet\",\"noneHint\":\"Add one: what, where, how many, and how soon a dead one comes back.\",\"name\":\"Name\",\"what\":\"Creature\",\"whatPlaceholder\":\"Variant id or template name\",\"whatHint\":\"Search the server's creatures by name; variants a mod registered are listed too. The # button takes a template name or a variant id as it is.\",\"where\":\"Where\",\"whereHint\":\"A saved place moves the spawner with it; a player's position is taken now.\",\"place\":\"Place\",\"count\":\"Count\",\"level\":\"Level\",\"health\":\"Health\",\"damage\":\"Damage\",\"gameValue\":\"game\",\"respawn\":\"Respawn delay\",\"radius\":\"Radius\",\"radiusM\":\"Radius (m)\",\"spread\":\"Spread\",\"enabled\":\"On\",\"alive\":\"Alive\",\"active\":\"Player near\",\"asleep\":\"Waiting for a player\",\"nextRespawn\":\"Next respawn\",\"soon\":\"any moment\",\"inDur\":\"in {dur}\",\"edit\":\"Edit\",\"resetDone\":\"Spawner reset: it starts over with the next player\",\"removed\":\"Spawner removed\",\"removeTitle\":\"Remove spawner {name}?\",\"removeBody\":\"Its creatures go now.\",\"newTitle\":\"New spawner\",\"editTitle\":\"Edit {name}\",\"formSub\":\"Changing the creature, where, count or level/health/damage replaces its creatures\",\"rulesHint\":\"A dead creature comes back after {respawn} while a player is within {radius} m. Its creatures go 2 minutes after the last player is more than {keep} m away. They are never saved.\",\"saved\":\"Spawner {name} saved\",\"outOfRange\":\"{field}: {min} to {max}\",\"atLeast\":\"{field}: {min} or more\",\"above\":\"{field}: more than {min}\",\"nameRule\":\"{field}: 1 to {max} characters\",\"fieldMissing\":\"Give a {field}\",\"playerGone\":\"That player is not in the world any more\",\"atPlace\":\"At place {name}\",\"placesTitle\":\"Places\",\"placesSub\":\"{n} of {max} · named spots for spawners, raids and teleports\",\"placeName\":\"Place name\",\"note\":\"Note\",\"noteLong\":\"A note is at most {max} characters\",\"savePlace\":\"Save place\",\"placeSaved\":\"Place {name} saved\",\"position\":\"Position\",\"teleport\":\"Teleport here\",\"teleported\":\"Teleported\",\"teleportWho\":\"Teleport:\",\"noPlaces\":\"No places yet\",\"noPlacesHint\":\"Save the spot a player stands on, or type coordinates.\",\"removePlaceTitle\":\"Remove place {name}?\",\"removePlaceBody\":\"A place a spawner or raid uses cannot be removed: change those first.\",\"summonTitle\":\"Summon now\",\"summonSub\":\"Creatures right away, with their own level, health and damage\",\"summonHint\":\"Summoned creatures stay until they die (they are saved like any creature the game keeps). Level, health and damage go back to the game's if Kiln.Admin unloads.\",\"summon\":\"Summon\",\"footHint\":\"Spawners and raids together bring at most 16 new creatures a second. Their creatures are not saved and disappear when Kiln.Admin unloads.\"},\"raids\":{\"title\":\"Raids\",\"sub\":\"{groups} groups · {raids} raids · {running} running\",\"what_\":\"Raids and groups\",\"activeTitle\":\"Running now\",\"activeSub\":\"{n} running\",\"noneRunning\":\"No raid is running\",\"noneRunningHint\":\"Launch a raid or a group below.\",\"stopAll\":\"Stop all\",\"stopAllTitle\":\"Stop every raid?\",\"stopBody\":\"Their creatures go now.\",\"stop\":\"Stop\",\"stopped\":\"Raid stopped\",\"name\":\"Name\",\"when\":\"When\",\"aliveOf\":\"{alive} up of {total} · {killed} down\",\"endsIn\":\"ends in {dur}\",\"phaseWarning\":\"Warning\",\"phaseSpawning\":\"Arriving\",\"phaseFighting\":\"Fighting\",\"phaseOver\":\"Over\",\"raidsTitle\":\"Raids\",\"raidsSub\":\"A group sent at a zone or a place, by hand or on a schedule\",\"addRaid\":\"Add raid\",\"noRaids\":\"No raids yet\",\"noRaidsHint\":\"Add one: a group, a target and, if you like, a schedule.\",\"groupsFirst\":\"Make a group first (below).\",\"schedule\":\"Schedule\",\"byHand\":\"by hand\",\"waiting\":\"Due: waiting for a player\",\"everyN\":\"every {dur}\",\"launch\":\"Launch\",\"launchTitle\":\"Launch {name} now?\",\"launchBody\":\"Players get a {warn}-second warning first (0: none).\",\"launched\":\"{name} launched: {n} creatures\",\"removeRaidTitle\":\"Remove raid {name}?\",\"removeRaidBody\":\"If it is running, its creatures go now.\",\"newRaidTitle\":\"New raid\",\"editRaidTitle\":\"Edit {name}\",\"raidFormSub\":\"A raid ends when its creatures are all dead, or after 15 minutes\",\"group\":\"Group\",\"groupOption\":\"{name} ({n})\",\"target\":\"Target\",\"pickTarget\":\"Pick a zone or place\",\"noTargets\":\"Add a zone or a place first\",\"zoneOption\":\"Zone {name}\",\"scheduled\":\"On a schedule\",\"every\":\"Every\",\"everyHint\":\"{min} to {max} minutes\",\"onlyOccupied\":\"Only while a player is there\",\"onlyOccupiedHint\":\"When it is due and nobody is inside, it waits for the next player.\",\"warn\":\"Warning\",\"warnS\":\"Warning (s)\",\"warnHint\":\"A broadcast to everyone this long before the creatures come (0: none).\",\"saved\":\"Raid {name} saved\",\"groupsTitle\":\"Groups\",\"groupsSub\":\"{n} of {max} · enemy groups for raids\",\"addGroup\":\"Add group\",\"launchAt\":\"Launch a group at:\",\"launchNow\":\"Launch now\",\"noGroups\":\"No groups yet\",\"noGroupsHint\":\"A group is a list of creatures: what, how many, level, health, damage and loot.\",\"lines\":\"Creatures\",\"loot\":\"Loot\",\"lootGame\":\"The game's\",\"lootNone\":\"None\",\"lootLabels\":\"Loot labels (GUID)\",\"newGroupTitle\":\"New group\",\"editGroupTitle\":\"Edit {name}\",\"groupFormSub\":\"Up to {max} lines\",\"addLine\":\"Add a line\",\"groupSaved\":\"Group {name} saved\",\"footHint\":\"Raids spawn at the target and go for the nearest player inside it (or close by). A raid that is not over after {minutes} minutes ends and takes its creatures away.\",\"lineN\":\"Line {n}\",\"removeLine\":\"Remove line {n}\"},\"configs\":{\"empty\":\"(empty)\",\"on\":\"on\",\"off\":\"off\",\"reread\":\"Re-read {id}\",\"badPath\":\"Unexpected characters in the setting's path.\",\"listMax\":\"Lists hold up to 500 values.\",\"textMax\":\"Text up to 2000 characters.\",\"appliesNext\":\"applies when the mod loads next\",\"title\":\"Mod configs\",\"sub\":\"Settings of the Kiln mods on the server, from their config files. Each change is checked by Kiln and applied while the server runs.\",\"tabs\":\"Configs\",\"tabError\":\" error\",\"tabCorrected\":\" corrected\",\"none\":\"No mod configs\",\"noneHint\":\"Mods that register a config show up here.\",\"cardSub\":\"config {id} of mod {mod} · {kind} · {file}\",\"cardSubRead\":\"config {id} of mod {mod} · {kind} · {file} · read {ago}\",\"filterLabel\":\"Filter settings\",\"filterPlaceholder\":\"Filter…\",\"rereadTip\":\"Read the file again (Kiln also does this by itself when it changes)\",\"rereadFile\":\"Re-read file\",\"errorTitle\":\"The file has an error, so Kiln keeps the previous values\",\"errorBody\":\"{error} Fix the file by hand, or set a value here: Kiln then writes the file again in full.\",\"correctedTitle\":\"Kiln corrected the file when it read it\",\"pendingNote\":\"Saved values marked “pending” keep their running value until the mod loads again (reload it on the Mods page).\",\"pick\":\"Pick a config\",\"pickHint\":\"Changes are checked by Kiln (types, ranges, options), written to the file with its comments and applied at once.\"},\"locks\":{\"view\":\"Settings or locked for players\",\"tabSettings\":\"Settings\",\"tabLocks\":\"Locked for players\",\"sub\":\"Lock the mod settings players have to take from this server. A locked setting runs with the server’s value on every Kiln player while they are connected.\",\"subStopped\":\"The server is stopped: changes go to its locked-settings file and apply at the next start.\",\"lockAll\":\"Lock all mod settings\",\"lockAllSub\":\"Players on this server use the server’s values while they are connected; their own come back when they leave.\",\"errorTitle\":\"The lock file has an error\",\"errorBody\":\"{error}\",\"skippedTitle\":\"Too big to send\",\"skippedBody\":\"These configs are over the size of one message, so players keep their own: {ids}\",\"filterLabel\":\"Filter mods and settings\",\"filterPlaceholder\":\"Filter…\",\"summary\":\"{locked} of {total} settings locked\",\"serving\":{\"one\":\"{count} config sent to players now\",\"other\":\"{count} configs sent to players now\"},\"none\":\"No mod settings to lock\",\"noneHint\":\"Mods that register a config show up here.\",\"noMatch\":\"Nothing matches that.\",\"noSettings\":\"No settings\",\"showMod\":\"Show the configs of {name}\",\"showConfig\":\"Show the settings in {name}\",\"count\":\"{locked} of {total} locked\",\"lockThing\":\"Lock {name}\",\"kindCommon\":\"Shared\",\"kindServer\":\"Server\",\"kindClient\":\"Each player’s own\",\"kindCommonTip\":\"A config the server and every player read\",\"kindServerTip\":\"A config only the server reads\",\"kindClientTip\":\"A config each player keeps on their own PC; a player normally keeps their own values\",\"perWorld\":\"Per world\",\"perWorldTip\":\"This config has its own values for each world\",\"srcFile\":\"From the server’s file\",\"srcDefaults\":\"Defaults: no file on the server yet\",\"cfgError\":\"Can’t be read\",\"notOnServer\":\"Not on the server: players keep their own\",\"useMine\":\"Use my settings\",\"copied\":\"Copied {id} to the server\",\"copiedLater\":\"It shows here in a few seconds.\",\"hintPersonal\":\"The mod’s author: the player’s own choice\",\"hintPersonalWhy\":\"The mod’s author: the player’s own choice ({why})\",\"hintSynced\":\"Synced by the mod\",\"by\":{\"lockAll\":\"Locked because Lock all is on\",\"mod\":\"Set for the whole mod\",\"config\":\"Set for the whole config\",\"entry\":\"Set for this setting\",\"synced\":\"Locked because the mod syncs it\",\"never\":\"Kiln never locks this\",\"none\":\"Not locked: the player’s own\"},\"said\":{\"locked\":\"{name}: locked\",\"unlocked\":\"{name}: unlocked\",\"allOn\":\"All mod settings locked\",\"allOff\":\"Lock all is off\"},\"fileNote\":\"The rules are saved in {file}.\",\"cantRead\":\"Can’t read the server’s configs\"},\"content\":{\"kindItems\":\"Items\",\"kindRecipes\":\"Recipes\",\"kindLoot\":\"Loot\",\"kindDrops\":\"Drop tables\",\"title\":\"Content\",\"sub\":\"The game's items, recipes, loot and drop tables as Kiln sees them: what mods and data packs changed, and single values to try out.\",\"what\":\"Content tools\",\"tempTitle\":\"Changes made here are temporary\",\"tempBody\":\"They belong to Kiln.Admin and come off when it reloads or the server restarts. Some (stack sizes, recipes, item stats) also look different on players' unmodded games. For a lasting change, put it in a mod's {path} data pack.\",\"statRegistries\":\"Registries\",\"ready\":\"ready\",\"loadingState\":\"loading\",\"statLoot\":\"{n} with random loot\",\"statDrops\":\"{n} drop tables loaded\",\"statChanged\":\"Changed fields\",\"statChangedSub\":\"by mods, packs and here\",\"dataPacks\":\"Data packs\",\"statPacks\":\"{errors} errors · {conflicts} conflicts\",\"statPacksGuard\":\"{errors} errors · {conflicts} conflicts · stack guard on\",\"lookUp\":\"Look up\",\"newContent\":\"New content\",\"registry\":\"Registry\",\"pickPlaceholder\":\"Search entries by name\",\"anyOfCategory\":\"any item of category {category}\",\"languages\":\"Languages\",\"debugHint\":\"By the name players see or the game's own debug name; ids work too.\",\"lookEmpty\":\"Look something up\",\"lookEmptyHint\":\"Search above, then read and change its fields.\",\"readingName\":\"Reading {name}…\",\"untilReload\":\"until Kiln.Admin reloads or the server restarts\",\"changedTip\":\"At least one field differs from the game's value\",\"needs\":\"Needs\",\"makes\":\"Makes\",\"chance\":\"Chance\",\"weight\":\"Weight\",\"filterFieldsPlaceholder\":\"Filter fields…\",\"changeableOnly\":\"Changeable only\",\"changedOnly\":\"Changed only\",\"fieldsCount\":\"{n} of {total} fields\",\"now\":\"Now\",\"gameValue\":\"Game's value\",\"typeReadOnly\":\"{type} · read-only\",\"none\":\"(none)\",\"resetTip\":\"Take Kiln.Admin's change off (changes by other mods stay)\",\"backTo\":\"{name}.{path} back to {value}\",\"noFieldMatches\":\"No field matches\",\"first200\":\"The first 200 of {n}; filter to narrow it down.\",\"needNumber\":\"A number, please\",\"needWhole\":\"A whole number, please\",\"textMax\":\"Text up to 2000 characters\",\"setTemporary\":\"{entry}.{field} = {value} (temporary)\",\"fieldRule\":\"Field: a path like maxStackSize or equipment.slot\",\"singleSub\":\"This server's Kiln.Admin can't list fields yet: one field at a time\",\"fieldPlaceholder\":\"field (maxStackSize)\",\"read\":\"Read\",\"nowGame\":\"Now {value}, game's {original}\",\"newValue\":\"New value\",\"newValuePlaceholder\":\"new value\",\"packsApplied\":\"Data packs applied again\",\"packsSub\":\"Every mod's content/*.json\",\"reapplyTip\":\"Read every mod's content/*.json again and re-apply\",\"reapply\":\"Re-apply packs\",\"applied\":\"{n} applied\",\"errors\":\"{n} errors\",\"warnings\":\"{n} warnings\",\"noPacks\":\"No data packs\",\"noPacksHint\":\"No mod ships content/*.json.\",\"skipped\":\"Skipped: {list}\",\"conflicts\":\"Conflicts\",\"conflictsSub\":\"Two owners set one field; the later one wins\",\"conflict\":\"{winnerValue} from {winner} · beats {loserValue} from {loser}\",\"noConflicts\":\"No conflicts\",\"syncTitle\":\"Content sync to Kiln clients\",\"syncServing\":\"Serving state {state}: {fields} fields, {bytes} bytes in {parts} parts.\",\"syncNothing\":\"Nothing to send: no content changes need syncing right now.\",\"defsTitle\":\"New content from mods\",\"defsSub\":\"Items and recipes mods define (kiln.content definitions)\",\"defsTable\":\"Definitions\",\"basedOn\":\"Based on\",\"mod\":\"Mod\",\"noDefs\":\"No mod defines new content\",\"noDefsOp\":\"content_definitions is not available\"},\"permissions\":{\"title\":\"Permissions\",\"sub\":\"Who may use which mod features and commands. Kiln groups hold rules; players get groups through their server user group or one by one.\",\"tabGroups\":\"Groups\",\"tabCheck\":\"Check\",\"tabNodes\":\"Nodes\",\"readFailed\":\"Couldn't read the permissions\",\"everyNodeOf\":\"every node of {mod}\",\"everyNode\":\"every node (not console-only ones)\",\"noRules\":\"no rules\",\"denied\":\"denied\",\"allowed\":\"allowed\",\"removeRule\":\"Remove this rule\",\"node\":\"Node\",\"nodePlaceholder\":\"mymod.command.home or mymod.*\",\"allowOrDeny\":\"Allow or deny\",\"allow\":\"Allow\",\"deny\":\"Deny\",\"addRule\":\"Add rule\",\"groupRule\":\"Group names: 1 to 40 of A-Z a-z 0-9 _ : -\",\"created\":\"Created group {group}\",\"kilnGroups\":\"Kiln groups\",\"newGroup\":\"New group\",\"newGroupPlaceholder\":\"new group name\",\"create\":\"Create\",\"everyPlayerTip\":\"Every player is in it\",\"everyPlayer\":\"every player\",\"countsAdmin\":\"counts as admin\",\"groupAdminOn\":\"{group}: counts as admin\",\"groupAdminOff\":\"{group}: no longer admin\",\"defaultNoRemove\":\"The default group can't be removed\",\"removeGroupTitle\":\"Remove the group {group}?\",\"removeGroupBody\":\"Its rules go, and players and user groups lose their membership.\",\"removedGroup\":\"Removed group {group}\",\"inherits\":\"Inherits\",\"stopInheriting\":\"Stop inheriting\",\"noLongerInherits\":\"{group} no longer inherits {other}\",\"nothing\":\"nothing\",\"inherit\":\"Inherit\",\"nowInherits\":\"{group} now inherits {other}\",\"inheritAdd\":\"+ inherit…\",\"rules\":\"Rules\",\"removedRule\":\"{who}: removed {node}\",\"groupAllows\":\"{group}: allows {node}\",\"groupDenies\":\"{group}: denys {node}\",\"serverUserGroups\":\"Server user groups\",\"serverUserGroupsSub\":\"The password groups of enshrouded_server.json, mapped to Kiln groups\",\"userGroups\":\"User groups\",\"userGroup\":\"User group\",\"noRights\":\"no rights\",\"sameRights\":\"Same rights as {list}: Kiln can't tell them apart\",\"userGroupMapped\":\"User group {name} → {groups}\",\"noKilnGroup\":\"no Kiln group\",\"noUserGroups\":\"No user groups\",\"noUserGroupsHint\":\"The server config has no user groups.\",\"howItWorks\":\"A player's own rules come first, then their groups': their own, the ones their user group maps to, {group}, and what those inherit. The most specific rule wins (exact, then the longest {prefix}, then {star}); a deny wins a tie. No rule: the node's own level decides.\",\"kickBanAdmin\":\"Players whose user group may kick and ban count as admins.\",\"theFile\":\"The file\",\"reread\":\"Re-read permissions.json\",\"rereadNow\":\"Re-read now\",\"fileHint\":\"You can also edit it by hand: Kiln reads it again within a second.\",\"on\":\"on\",\"noPlayers\":\"No players\",\"noPlayersHint\":\"Players appear once they have joined while the launcher watched, or once they have rules.\",\"sidNote\":\"{sid} · note \\\"{note}\\\"\",\"checkNode\":\"Check a node…\",\"adminBadge\":\"admin\",\"ugVia\":\"{group} → {via}\",\"ugNone\":\"{group} (mapped to no Kiln group)\",\"ambiguous\":\"ambiguous: {list}\",\"orSep\":\" or \",\"noneMatches\":\"none matches these rights\",\"lastSeen\":\"Last seen {ago}\",\"takeOut\":\"Take out of this group\",\"left\":\"{who} left {group}\",\"onlyEveryone\":\"only the groups everyone gets\",\"addToGroup\":\"Add to group\",\"joined\":\"{who} joined {group}\",\"addToGroupOption\":\"+ add to group…\",\"ownRules\":\"Own rules\",\"playerAllowed\":\"{who}: allowed {node}\",\"playerDenied\":\"{who}: denyed {node}\",\"ownBeats\":\"A player's own rules beat every group rule.\",\"fromDefault\":\"the node's default: {level}\",\"fromPlayer\":\"the player's own rule\",\"fromGroup\":\"group {group}\",\"pickOrSid\":\"Pick a player or give a SteamID64.\",\"checkTitle\":\"Check a permission\",\"checkSub\":\"As Kiln decides it right now\",\"playerOption\":\"Player…\",\"nodeCheckPlaceholder\":\"node, e.g. mymod.command.home\",\"allowedCap\":\"Allowed\",\"deniedCap\":\"Denied\",\"forWho\":\"for {who}\",\"decidedBy\":\"Decided by\",\"ruleX\":\"rule {rule}\",\"noRuleMatched\":\"no rule matched\",\"nodeLevel\":\"Node level\",\"registered\":\"Registered nodes\",\"registeredSub\":\"What loaded mods ask for; commands register <mod>.command.<name>\",\"default\":\"Default\",\"what\":\"What\",\"checkMore\":\"Check…\",\"noNodes\":\"No nodes registered\"},\"teams\":{\"title\":\"Teams & PvP\",\"sub\":\"{n} of {max} teams. Teams own bases and locks, and decide who can hit whom when PvP is on.\",\"nameRule\":\"Team name: 1 to {max} characters, no control characters.\",\"colorRule\":\"The colour is #rrggbb.\",\"membersMax\":\"At most {max} members.\",\"leadersRule\":\"Every leader must be a member.\",\"mode\":{\"label\":\"PvP\",\"off\":\"Off\",\"everywhere\":\"Everywhere\",\"arenas\":\"PvP zones only\"},\"modeHint\":{\"off\":\"Players never hurt each other (the game's own rule).\",\"everywhere\":\"Players of different teams, and players with no team, can hurt each other anywhere but in safe zones.\",\"arenas\":\"Players can hurt each other only inside PvP zones, never in safe zones.\"},\"listTitle\":\"Teams\",\"listSub\":\"Members by Steam account; ★ marks a leader.\",\"add\":\"New team\",\"removed\":\"Team removed\",\"noneTitle\":\"No teams yet\",\"noneHint\":\"Make one here, or let players make their own with /team create.\",\"name\":\"Name\",\"byPlayer\":\"made by {name}\",\"members\":\"Members\",\"nobody\":\"Nobody\",\"online\":\"Online\",\"friendlyFire\":\"Friendly fire\",\"on\":\"On\",\"off\":\"Off\",\"edit\":\"Edit\",\"removeTitle\":\"Remove team {name}?\",\"removeBody\":\"Its bases and locks lose their owner and stay protected for admins only. Players keep everything they have.\",\"saved\":\"Saved {name}\",\"inOther\":\"{name} is in team {team}: take them out there first.\",\"editTitle\":\"Team {name}\",\"newTitle\":\"New team\",\"formSub\":\"A player is in one team at most.\",\"color\":\"Colour\",\"membersHint\":\"Leaders can invite and remove members and make other leaders with the /team commands.\",\"leader\":\"Leader\",\"addById\":\"Add by SteamID64\",\"pvpSaved\":\"PvP: {mode}\",\"pvpTitle\":\"PvP\",\"pvpSub\":\"Who can hurt other players. Safe zones always win; set them up on the Zones page.\",\"pvpUnavailable\":\"PvP cannot be turned on here\",\"pvpProblem\":\"PvP has a problem\",\"pvpOnTitle\":\"Turn PvP on ({mode})?\",\"pvpOnBody\":\"Players' weapon, arrow and spell hits will hurt other players. Area spells and summons do not hit players yet.\",\"turnOn\":\"Turn on\",\"playersMayCreate\":\"Players may make teams (/team create)\",\"pvpHint\":\"Checked every few steps from where players stand. Friendly fire is set per team.\",\"pvpStatus\":\"{pairs} hostile pair(s) now; {hits} hit(s) let through since the server started.\",\"nowTitle\":\"Players now\",\"nowSub\":\"Where each player stands for PvP right now.\",\"nowNone\":\"Nobody is online.\",\"player\":\"Player\",\"team\":\"Team\",\"solo\":\"No team\",\"where\":\"Where\",\"whereSafe\":\"Safe zone\",\"whereArena\":\"PvP zone\",\"whereOpen\":\"Open\",\"canHit\":\"Can be hit\",\"yes\":\"Yes\",\"no\":\"No\",\"cmdTitle\":\"Chat commands\",\"cmdSub\":\"Every player can use these; answers are private. Invites last {minutes} minutes.\",\"cmd\":{\"show\":\"your team, its members and your invites\",\"create\":\"make a team you lead (when players may make teams)\",\"invite\":\"invite an online player (leaders)\",\"join\":\"accept an invite\",\"decline\":\"decline an invite\",\"leave\":\"leave your team\",\"remove\":\"take a member out (leaders)\",\"lead\":\"make a member a leader too (leaders)\",\"list\":\"every team on the server\"}},\"bases\":{\"title\":\"Bases\",\"sub\":\"{n} base(s) in the world, {on} protected.\",\"kind\":{\"container\":\"Chests\",\"door\":\"Doors\",\"station\":\"Stations\",\"altar\":\"Flame Altars\",\"bed\":\"Beds\",\"switch\":\"Switches\",\"portal\":\"Portals\",\"npc\":\"NPCs\",\"creature\":\"Animals\",\"misc\":\"Other things\"},\"deny\":{\"interact\":\"Open & use\",\"loot\":\"Loot\",\"transfer\":\"Move items\",\"break\":\"Pick up / dismantle\",\"altar\":\"Flame Altar actions\",\"craft\":\"Craft\"},\"pickDeny\":\"Pick at least one thing the lock refuses.\",\"teamOrPlayers\":\"Give it to a team or to players, not both.\",\"slotsRule\":\"Slots: numbers from 0, like 0, 2-5.\",\"labelRule\":\"Label: up to {max} characters.\",\"teamOwner\":\"team {name}\",\"noOwner\":\"no owner\",\"footHint\":\"The game keeps no owner for a base: these owners are the server's own records, kept by each Flame Altar's id.\",\"listTitle\":\"Bases\",\"listSub\":\"Every base the game knows now, with its Flame Altars.\",\"noneTitle\":\"No bases\",\"noneHint\":\"A base appears when a player places a Flame Altar.\",\"name\":\"Base\",\"unnamed\":\"(no name)\",\"altarsCount\":{\"one\":\"{count} altar\",\"other\":\"{count} altars\"},\"altarsOf\":\"Flame Altars of {name}\",\"altarN\":\"Flame Altar {n}/{of}\",\"altarLevel\":\"Level {level}\",\"altarsNoList\":\"Positions and levels come with the Flame Altars list: it needs Kiln {version} or later on the server and a role that may read it.\",\"sortByName\":\"Sort by name\",\"gone\":\"gone\",\"where\":\"Where\",\"owner\":\"Owner\",\"founder\":\"Founder\",\"unknown\":\"not known\",\"protection\":\"Protection\",\"protected\":\"Protected\",\"open\":\"Open\",\"edit\":\"Edit\",\"saved\":\"Saved {name}\",\"noOwnerTitle\":\"Protect a base with no owner?\",\"noOwnerAdmins\":\"Only admins will be able to use what you make private.\",\"noOwnerBody\":\"Nobody will be able to use what you make private.\",\"protectAnyway\":\"Protect anyway\",\"editTitle\":\"Base {name}\",\"formSub\":\"Protection is off until you turn it on here.\",\"ownerTeam\":\"Owner team\",\"noTeam\":\"No team\",\"ownerPlayers\":\"Owner players\",\"addPlayer\":\"Add a player\",\"founderHint\":\"Recorded when a player places the altar while the server runs; you can set it.\",\"protectOn\":\"Protected\",\"buildMembers\":\"Only the owners may build, dismantle and dig inside\",\"private\":\"Private to the owners\",\"privateHint\":\"Strangers cannot open or use these inside the base.\",\"transfer\":\"Strangers cannot move items into or out of private chests\",\"altarActions\":\"Strangers cannot use the Flame Altar's actions\",\"adminsToo\":\"Admins may too\",\"stockHint\":\"Crafting takes from the base's storage without opening a chest: with chests or stations private, strangers cannot craft inside. A locked chest in a base whose stations are open still feeds their crafts.\",\"buildFreeHint\":\"Admins who want to build without materials can use Creative's building costs effect.\",\"offHint\":\"Not protected: anyone may build and use things here, as in the game.\",\"locksTitle\":\"Locked objects\",\"locksSub\":\"{n} of {max}. Found again after a restart by what they are and where they stand.\",\"lockNew\":\"Lock an object\",\"noLocks\":\"Nothing locked\",\"noLocksHint\":\"Lock a chest, a door or any prop by its entity id.\",\"object\":\"Object\",\"refuses\":\"Refuses strangers\",\"slotsShort\":\"slots {list}\",\"state\":\"State\",\"locked\":\"Locked\",\"missing\":\"Not found\",\"unlocked\":\"Unlocked\",\"unlockTitle\":\"Unlock {name}?\",\"unlockBody\":\"Anyone will be able to use it again.\",\"unlock\":\"Unlock\",\"lockSaved\":\"Locked\",\"needEntity\":\"Give the entity id.\",\"needTemplate\":\"Give the template's GUID and the position (x, y, z).\",\"lockEditTitle\":\"Lock: {name}\",\"lockNewTitle\":\"Lock an object\",\"lockSub\":\"Strangers are refused what you tick, before any zone.\",\"byEntity\":\"By entity id\",\"entity\":\"Entity\",\"entityHint\":\"Pick one of the world's chests below. For anything else (a chest a player built, a door, a prop) type its id: the server lists no such objects by place, the map and the world's chests show the id.\",\"template\":\"Template GUID\",\"position\":\"Position\",\"slots\":\"Only these slots\",\"slotsHint\":\"For item moves: these slots are the owners'; empty means every slot.\",\"allSlots\":\"every slot\",\"label\":\"Label\",\"labelHint\":\"Shown to a refused player.\",\"lock\":\"Lock\",\"labelled\":\"Named {label}\",\"labelCleared\":\"Name cleared\",\"chestLabelTitle\":\"Name a chest\",\"chestLabelSub\":\"The game's own rename: players see it in the game.\",\"labelClears\":\"empty clears the name\",\"rename\":\"Rename\",\"unavailable\":\"Bases cannot be read here\",\"entityWhy\":\"This server can't list objects near a spot (its Kiln.Admin has no world_chests, or your role can't use it), so the id is typed. The map and the world's chests show it.\",\"nearTitle\":\"World chests near\",\"nearPlayer\":\"World chests near {name}\",\"nearHint\":\"Pick a player or a spot: the world's chests within 64 m are listed.\",\"nearNobody\":\"Nobody is in the world to look near.\",\"nearLooking\":\"Looking…\",\"nearNone\":\"No chest within 64 m of there.\",\"nearChest\":\"Chest\",\"nearNotLoaded\":\"not loaded\",\"nearNotLoadedTip\":\"Nobody is near it, so it has no entity now: stand next to it and look again.\",\"nearOpened\":\"opened\",\"nearLooted\":\"looted\"},\"powers\":{\"title\":\"Powers\",\"endsOnLeave\":\"Every power ends when the player leaves.\",\"noOp\":\"This Kiln.Admin has no powers ops (Kiln 0.2.0-dev.31.33 or later).\",\"failed\":\"Could not change {name}'s powers\",\"god\":\"God\",\"godHint\":\"No damage from anything.\",\"stamina\":\"Stamina\",\"staminaHint\":\"Stamina never runs out.\",\"mana\":\"Mana\",\"manaHint\":\"Mana never runs out.\",\"noFall\":\"No fall damage\",\"noFallHint\":\"Falls from any height do nothing.\",\"aura\":\"Heal aura\",\"auraHint\":\"Players within 12 m regain 4 % of their health every 2 s.\",\"healNow\":\"Heal now\",\"healed\":\"{name} healed\"},\"itemEdits\":{\"noOp\":\"This Kiln.Admin has no item edit ops (Kiln 0.2.0-dev.31.33 or later).\",\"item\":\"Item\",\"itemHint\":\"The item's Kiln id, as the items registry names it.\",\"field\":\"Field\",\"pickField\":\"Pick a field\",\"value\":\"Value\",\"range\":\"{min} to {max}\",\"yes\":\"Yes\",\"no\":\"No\",\"save\":\"Save edit\",\"saved\":\"Saved edits\",\"appliedNow\":\"It applies now, and again at every start.\",\"atRestart\":\"It applies at the next restart, and at every start after it.\",\"when\":\"Applies\",\"revert\":\"Revert\",\"reverted\":\"Edit reverted\",\"revertRestart\":\"The game's value comes back at the next restart.\",\"none\":\"No saved edits.\",\"applies\":{\"now\":\"now\",\"worldLoad\":\"at world load\",\"restart\":\"at restart\"}},\"progressionRules\":{\"noOp\":\"This Kiln.Admin has no progression rule ops (Kiln 0.2.0-dev.31.33 or later).\",\"levelCap\":\"Level cap\",\"points\":\"Skill points per level\",\"games\":\"the game's\",\"running\":\"This start runs with {n}.\",\"skillCost\":\"Skill unlocks cost\",\"skillCostHint\":\"For everyone. Players need Kiln on their game for its skill screen to allow the cheaper unlocks.\",\"normal\":\"Normal\",\"half\":\"Half\",\"free\":\"Free\"}}"),
-	deck: /* @__PURE__ */ JSON.parse("{\"shared\":{\"addAgain\":\"Add again\",\"adding\":\"Adding\",\"beta\":\"Beta {beta}\",\"change\":\"Change\",\"checking\":\"Checking\",\"closeGameFirst\":\"Close the game first\",\"closeGameFirstDot\":\"Close the game first.\",\"desktopUi\":\"Desktop UI\",\"home\":\"Home\",\"installKiln\":\"Install Kiln\",\"isOn\":\"{name} is on\",\"kilnNotInGame\":\"Kiln is not in the game yet.\",\"kilnNotInstalled\":\"Kiln not installed\",\"modsOn\":{\"one\":\"{count} mod on\",\"other\":\"{count} mods on\"},\"modsOnOff\":{\"one\":\"{count} mod on, {off} off\",\"other\":\"{count} mods on, {off} off\"},\"noGame\":\"No game yet.\",\"off\":\"Off\",\"on\":\"On\",\"places\":\"Places\",\"read\":\"Read\",\"reading\":\"Reading…\",\"starting\":\"Starting\",\"steamSetting\":\"One Steam setting\",\"steamUpdating\":\"Steam is updating the game\",\"testBuild\":\"Test build {beta} of {current}\",\"up\":\"Up\",\"updateTo\":\"Update to {version}\",\"whatFailed\":\"{what} failed\"},\"modeCard\":{\"title\":\"Steam Deck\",\"open\":\"Open Deck mode\",\"startIn\":\"Start in\",\"auto\":\"Auto\",\"deck\":\"Deck mode\",\"desktop\":\"Desktop\",\"forced\":\"This start: {flag}.\",\"found\":\"Steam Deck found ({signals}).\",\"notFound\":\"No Steam Deck found.\"},\"app\":{\"tabs\":{\"home\":\"Home\",\"mods\":\"Mods\",\"addMods\":\"Add mods\",\"catalog\":\"Catalog\",\"kiln\":\"Kiln\",\"editor\":\"Editor\",\"help\":\"Help\",\"settings\":\"Settings\"},\"docTitle\":\"{tab} · Kiln\",\"select\":\"Select\",\"openingEditor\":\"Opening the save editor…\",\"startingPct\":\"Starting · {pct}%\",\"startingLeft\":\"Starting · {left}\",\"stateTime\":\"{state} {time}\",\"tabsAria\":\"Deck tabs\",\"previousTab\":\"Previous tab\",\"nextTab\":\"Next tab\",\"buttonsAria\":\"Buttons\",\"move\":\"Move\",\"menu\":\"Menu\",\"here\":\"here\",\"quitKiln\":\"Quit Kiln\"},\"ui\":{\"hold\":\"Hold\",\"wentWrong\":\"Something went wrong\",\"wentWrongTimes\":\"Something went wrong ({count} times)\",\"titleTimes\":\"{title} ({count} times)\"},\"status\":{\"noStart\":\"No start with Kiln yet\",\"lastVanilla\":\"Last start: vanilla\",\"safeIdle\":\"Safe idle: {reason}\",\"listUnreadable\":\"Mod list unreadable: no mods loaded\",\"lastNoMods\":\"Last start: without mods\",\"bootedFailed\":\"Booted, {count} failed\",\"bootedErrors\":{\"one\":\"Booted, {count} error\",\"other\":\"Booted, {count} errors\"},\"bootedClean\":\"Booted, no errors\",\"bytes\":\"{n} B\",\"kb\":\"{n} KB\",\"mb\":\"{n} MB\",\"justNow\":\"just now\",\"minAgo\":\"{n} min ago\",\"hoursAgo\":\"{n} h ago\",\"daysAgo\":\"{n} days ago\"},\"kinds\":{\"kiln\":\"Kiln mod\",\"native\":\"Native mod\",\"plugin\":\"Plugin\",\"emf\":\"EMF mod\",\"modpack\":\"Modpack\",\"runtime\":\"Kiln runtime\",\"bareDll\":\"DLL mod\",\"unknown\":\"Mods\",\"eml\":\"EML mod\",\"xhl\":\"XHL companion (requires XHL-Core)\",\"shroudforge\":\"ShroudForge mod\",\"set\":\"SET mod\",\"enshwick\":\"Enshwick mod\",\"greeneye\":\"Greeneye mod\",\"shroudtopia\":\"Shroudtopia mod\",\"flame\":\"Flame mod\",\"shroudlink\":\"shroudlink mod\",\"ember\":\"Ember mod (doesn't run yet)\",\"dllmod\":\"Enshrouded ModLoader mod\",\"proxy\":\"Loader\",\"data\":\"Game data\",\"save\":\"Save file\",\"reshade\":\"ReShade preset\",\"cheatTable\":\"Cheat table\",\"asi\":\"ASI plugin\"},\"dialogs\":{\"loaded\":\"{name} is loaded\",\"noneLoaded\":\"No profile is loaded\",\"profile\":\"Profile\",\"profileMods\":{\"one\":\"{count} mod\",\"other\":\"{count} mods\"},\"profileModsFor\":{\"one\":\"{count} mod · for {server}\",\"other\":\"{count} mods · for {server}\"},\"loadedWord\":\"Loaded\",\"load\":\"Load\",\"noProfile\":\"No profile\",\"noProfileSub\":\"The game folder decides: its mods load as they are\",\"closeToSwitch\":\"Close the game to switch.\",\"listNotPrepared\":\"Kiln installed, but your mod list could not be prepared\",\"updateKiln\":\"Update Kiln?\",\"installKiln\":\"Install Kiln?\",\"noRuntime\":\"No Kiln runtime in this launcher.\",\"playOnce\":\"Play once\",\"withoutMods\":\"Without mods\",\"withoutModsSub\":\"Kiln runs, no mods load\",\"play\":\"Play\",\"vanilla\":\"Vanilla\",\"vanillaSub\":\"No Kiln. Use another character.\",\"gameFound\":\"Game found\",\"findGameAria\":\"Find the game folder\",\"findGame\":\"Find Enshrouded\",\"useFolder\":\"Use this folder\",\"noFolders\":\"No folders here.\",\"modpackInstalled\":\"Modpack installed\",\"modpackTitle\":\"Install this modpack?\",\"runsCode\":\"It runs code on your PC\",\"quitTitle\":\"Quit Kiln?\",\"quit\":\"Quit\",\"unsavedNamed\":\"Your changes to {name} in the save editor are not saved.\",\"unsaved\":\"Your changes to the character in the save editor are not saved.\",\"busy\":\"The save editor is writing a save right now. Wait until it is done before you quit.\"},\"dataFolder\":{\"title\":\"Data folder\",\"restarting\":\"Restarting\",\"moved\":\"Data folder moved\",\"restartKiln\":\"Restart Kiln\",\"restart\":\"Restart\",\"moving\":\"Moving the data folder\",\"canceling\":\"Canceling\"},\"home\":{\"looking\":\"Looking\",\"lookingSub\":\"for Enshrouded\",\"findGame\":\"Find game\",\"findGameSub\":\"In your Steam libraries\",\"play\":\"Play\",\"checkingGame\":\"Checking the game\",\"updating\":\"Updating\",\"installing\":\"Installing\",\"intoFolder\":\"Kiln goes into the game folder\",\"shroudforge\":\"ShroudForge\",\"shroudforgeSub\":\"Kiln can take over: switch in the desktop UI\",\"install\":\"Install\",\"waitingKiln\":\"Waiting for Kiln\",\"gameNotFound\":\"Game not found\",\"shroudforgeHere\":\"ShroudForge is in this game\",\"kilnFromBeta\":\"Kiln {version} · from the beta, Play installs {to}\",\"kilnUpdateReady\":\"Kiln {version} · update ready\",\"kilnVersion\":\"Kiln {version}\",\"build\":\"Enshrouded · build {build}\",\"modsLabel\":\"Mods\",\"profile\":\"· Profile: {name}\",\"lastBoot\":\"Last boot\",\"sfModsFailed\":\"mods did not load\",\"sfPassFailed\":\"startup pass failed\",\"sfModSkipped\":{\"one\":\"one mod left out, the others loaded\",\"other\":\"{count} mods left out, the others loaded\"},\"sfWhy\":\"ShroudForge: why, and what to do\",\"pickFolder\":\"Pick folder\",\"updateKiln\":\"Update Kiln\",\"how\":\"How\",\"steamSettingAsi\":\"One Steam setting for Ultimate ASI Loader\",\"notLoading\":\"Kiln is not loading\",\"mouthAria\":\"{word}: {sub}\",\"sfModsTitle\":\"ShroudForge mods did not load\",\"sfPassTitle\":\"ShroudForge's startup pass failed\",\"sfSkippedTitle\":\"ShroudForge left a mod out\"},\"mods\":{\"notTaken\":\"not taken\",\"notTakenTitle\":\"The Library did not take {name}\",\"couldNotAdd\":\"Could not add {name}\",\"switchedOn\":{\"one\":\"Switched {count} mod on\",\"other\":\"Switched {count} mods on\"},\"switchedOff\":{\"one\":\"Switched {count} mod off\",\"other\":\"Switched {count} mods off\"},\"skippedWhy\":\"{count} skipped: {why}.\",\"cantUndo\":\"Can't undo that\",\"undoKept\":\"Undo kept later changes\",\"undoKeptDetail\":{\"one\":\"{count} mod was switched since.\",\"other\":\"{count} mods were switched since.\"},\"unselect\":\"Unselect\",\"selected\":\"{count} selected\",\"cooking\":\"Cooking\",\"cookAgain\":\"Cook again\",\"noProfile\":\"No profile is loaded: the mods in the game folder load as they are.\",\"notReadable\":\"Your mods are not readable: {error}\",\"reading\":\"Reading your mods.\",\"appliesNext\":\"{mods} · applies at the next start\",\"gameFolder\":\"Game folder\",\"showAll\":\"Show all mods\",\"loadKind\":\"Load {kind} mods\",\"foundAria\":\"{name}: in the game folder, {note}\",\"foundAriaSelected\":\"{name}: in the game folder, {note}, selected\",\"turnOff\":\"Turn off\",\"turnOn\":\"Turn on\",\"ariaOn\":\"{name}: on\",\"ariaOff\":\"{name}: off\",\"ariaOnSelected\":\"{name}: on, selected\",\"ariaOffSelected\":\"{name}: off, selected\",\"selectedAria\":\"Selected mods\",\"switchOn\":\"Switch on\",\"switchOff\":\"Switch off\",\"of\":\"{n} of {total}\",\"ofSkipped\":\"{n} of {total} · {skipped} skipped: {why}\",\"removeEllipsis\":\"Remove…\",\"clear\":\"Clear\",\"unselectAll\":\"Unselect all {count}\",\"removeManyTitle\":{\"one\":\"Remove {count} mod?\",\"other\":\"Remove {count} mods?\"},\"removedMany\":{\"one\":\"Removed {count} mod\",\"other\":\"Removed {count} mods\"},\"removedLeft\":\"Removed {removed}, {left} left\",\"nothingRemoved\":\"Nothing removed\",\"leftDetail\":{\"one\":\"{lines} It is out of your list and still in the Library.\",\"other\":\"{lines} They are out of your list and still in the Library.\"},\"removeCount\":\"Remove {count}\",\"checkingUses\":\"Checking what uses them.\",\"checkFailed\":\"Kiln could not check what else uses some of them ({error}).\",\"filesLeave\":\"Their files leave the Library.\",\"toRemoveAria\":\"Mods to remove\",\"listsItToo\":{\"one\":\"· {names} lists it too\",\"other\":\"· {names} list it too\"},\"removeTitle\":\"Remove {name}?\",\"removed\":\"Removed {name}\"},\"catalog\":{\"filterKiln\":\"Kiln mods\",\"filterAll\":\"All Enshrouded\",\"filterInstalled\":\"Installed\",\"sortEndorsed\":\"Most endorsed\",\"sortUpdated\":\"Recently updated\",\"sortName\":\"Name\",\"installed\":\"Installed\",\"asking\":\"Asking Nexus Mods…\",\"signInToFind\":\"Sign in to Nexus Mods to find Kiln mods\",\"say\":\"{filter} · {sort} · {total}\",\"sayLooking\":\"{filter} · {sort} · {total} · looking at {more} more\",\"signIn\":\"Sign in to Nexus Mods\",\"showAll\":\"Show all Enshrouded mods\",\"more\":\"More\",\"nothingInstalled\":\"Nothing installed from Nexus Mods yet.\",\"noModsYet\":\"No mods here yet.\",\"opened\":\"Opened on Nexus Mods\",\"mod\":\"Mod\",\"adding\":\"Adding…\",\"openOnNexus\":\"Open on Nexus Mods\",\"updateReady\":\"Update ready: {version}\",\"installedVersion\":\"Installed {version}\",\"needs\":\"Needs {mods}\",\"needInstalled\":\"{name} (installed)\",\"freeAccounts\":\"Free accounts download on the site.\",\"added\":\"Added {name}\",\"inListOff\":\"{name} is in your list, off\",\"get\":\"Get {name}\",\"typeNative\":\"Native\",\"typeEmf\":\"EMF\",\"typeDll\":\"DLL\",\"typeModpack\":\"Modpack\"},\"help\":{\"addXinput\":\"Add xinput9_1_0\",\"needed\":\"Needed for this game\",\"alreadySet\":\"Already set\",\"notNeeded\":\"Not needed with your Proton\",\"screenAction\":\"Screen's action\",\"scroll\":\"Scroll\",\"asiNeeds\":\"Ultimate ASI Loader and its .asi plugins may not start under Valve’s Proton without xinput9_1_0 set to native, builtin. Add the full option below; GE-Proton loads the loader without it.\",\"ifNotLoading\":\"If Kiln does not load with your Proton build, add this to Enshrouded's launch options. GE-Proton 11-11 and newer, and some recent Valve builds, load it without this setting.\",\"steamStep1\":\"Press the {steam} button, open {library}.\",\"library\":\"Library\",\"steamStep2\":\"Select {game}, press the {gear} (or {glyph}), then {properties}.\",\"gear\":\"gear\",\"properties\":\"Properties\",\"steamStep3\":\"In {general}, select {launchOptions}.\",\"general\":\"General\",\"launchOptions\":\"Launch Options\",\"steamStep4\":\"Type the line above. {keys} opens the keyboard.\",\"steamStep5\":\"Back out. The next Play uses it.\",\"neverChanges\":\"Kiln never changes Steam's settings itself.\",\"notLoadingTitle\":\"Kiln not loading?\",\"homeSaysNoKiln\":\"Home says {noKiln} when the game runs but Kiln didn't load into it. Close the game, check the launch option above, and play again.\",\"noKiln\":\"No Kiln\",\"sendUs\":\"Still no Kiln? Send us, from the game folder: {proxyLog} (no such file: Steam never loaded Kiln) and {kilnLog}, and the launcher's log ({launcherLogs}), with your Proton version and Game or Desktop Mode.\",\"gameModeTitle\":\"Kiln in Game Mode\",\"gameModeStep1\":\"Press {steam}, {power}, {toDesktop}.\",\"power\":\"Power\",\"switchToDesktop\":\"Switch to Desktop\",\"gameModeStep2\":\"Open Steam. In {games}, choose {addNonSteam}.\",\"games\":\"Games\",\"addNonSteam\":\"Add a Non-Steam Game to My Library\",\"gameModeStep3\":\"{browse} to the Kiln Launcher AppImage, tick it, {addSelected}.\",\"browse\":\"Browse\",\"addSelected\":\"Add Selected Programs\",\"gameModeStep4\":\"Back in Game Mode it is in {library}, {nonSteam}. Deck mode opens by itself.\",\"nonSteam\":\"Non-Steam\",\"layout\":\"Controller layout: Steam's default {gamepad} template. Optional launch option: {flag}.\",\"gamepad\":\"Gamepad\",\"controls\":\"Controls\",\"touch\":\"The touchscreen works everywhere. Keyboard: arrows, Enter, Escape, Q and E for tabs.\"},\"addMods\":{\"fileMods\":\"{file} ({count} mods)\",\"noGame\":\"No game yet\",\"installFirst\":\"Install Kiln first\",\"notAdded\":\"Not added\",\"addedOn\":\"Added and switched on\",\"alreadyOn\":\"Already on\",\"addedOff\":\"Added, switched off\",\"nothingAdded\":\"Nothing was added\",\"addedOne\":\"Added {name}\",\"addedMany\":\"Added {count} mods\",\"updatedOne\":\"Updated {name}: {from} → {to}\",\"updatedName\":\"Updated {name}\",\"updatedMany\":\"Updated {count} mods\",\"addedAndUpdated\":\"{added} added, {updated} updated\",\"needs\":\"Needs {ids}\",\"alreadyOne\":\"{name} already on\",\"alreadyMany\":\"{count} mods already on\",\"noProfileLoaded\":\"No profile is loaded in this game: load one in Settings\",\"nothingToAdd\":\"Nothing to add\",\"modsHere\":{\"one\":\"{count} mod here\",\"other\":\"{count} mods here\"},\"noModsHere\":\"No mods here\",\"listAria\":\"Mods and folders\"},\"kiln\":{\"readingFolder\":\"Reading the game folder.\",\"inGame\":\"Kiln {version} is in the game.\",\"shroudforge\":\"ShroudForge is in this game. Switch in the desktop UI to install Kiln.\",\"whatDone\":\"{what} done\",\"factsAria\":\"Kiln in the game\",\"version\":\"Version\",\"none\":\"None\",\"updated\":\"Updated\",\"installed\":\"Installed\",\"files\":\"Files\",\"filesChanged\":\"{files}, {changed} changed\",\"runsOn\":\"Runs on\",\"uninstall\":\"Uninstall\",\"removed\":\"Kiln removed\",\"holdUninstall\":\"Hold to uninstall\",\"upToDate\":\"Up to date.\"},\"settings\":{\"auto\":\"Auto\",\"deckMode\":\"Deck mode\",\"desktop\":\"Desktop\",\"glyphDeck\":\"Steam Deck\",\"glyphXbox\":\"Xbox\",\"notSignedIn\":\"Not signed in\",\"updateFailed\":\"Update failed\",\"ready\":\"{version} ready\",\"downloading\":\"Downloading\",\"available\":\"{version} available\",\"checkFailed\":\"Check failed\",\"upToDate\":\"Up to date\",\"desktopSub\":\"Mouse and keyboard, every page\",\"switch\":\"Switch\",\"startIn\":\"Start in\",\"deckOnDevice\":\"Deck mode on this device\",\"desktopOnDevice\":\"Desktop on this device\",\"fire\":\"Animated fire\",\"fireSoftware\":\"Off: the launcher draws without the GPU\",\"fireNoWebgl\":\"Off for this start: KILN_LAUNCHER_NO_WEBGL\",\"glyphs\":\"Button glyphs\",\"fullscreen\":\"Fullscreen\",\"updates\":\"Launcher updates\",\"check\":\"Check\",\"launcherVersion\":\"Kiln Launcher {version}\",\"channel\":\"Channel\",\"switchBack\":\"Switch back\",\"newVersions\":\"New versions\",\"testBuilds\":\"Test builds\",\"testBuildsSub\":\"A launcher from the download page can switch to them\",\"downloadPage\":\"Download page\",\"signOut\":\"Sign out\",\"signIn\":\"Sign in\",\"signInUnavailable\":\"Sign-in is not available in this build.\",\"signedIn\":\"Signed in\",\"profileSub\":\"A saved set of mods and their switches; Mods shows the loaded one\",\"otherFolder\":\"Other folder\",\"notesSwitch\":\"Notes about mod folders\",\"notesSwitchSub\":\"Each note shows once when it is new. Off: only a folder that may still run a mod you switched off\",\"modNotes\":\"Mod notes\",\"modNotesSub\":\"What Kiln last said about your mod folders\",\"footVersions\":\"Launcher {launcher} · Kiln {kiln}\",\"noDeckFound\":\"no Steam Deck found\",\"notesTitle\":\"Notes about your mod folders\",\"restartNow\":\"Restart now\",\"later\":\"Later\",\"openDownloadPage\":\"Open the download page\",\"switchBackRestore\":\"Switch back, put back my setup\",\"readyTitle\":\"Ready: {version}\",\"restoreGoes\":\"Your profiles and settings from before the beta go back before the restart.\",\"settingsStay\":\"Your current profiles and settings stay.\",\"noCopy\":\"No complete copy from before the beta: {warnings}\",\"downloadingDots\":\"Downloading…\",\"upscaler\":\"Upscaler behind the game's FSR 3\",\"upscalerNow\":\"Upscaler now\"}}"),
-	mods: /* @__PURE__ */ JSON.parse("{\"engines\":{\"unreadable\":\"Could not read {path}: {reason}.\",\"truncated\":\"A folder in the game folder has more entries than Kiln lists.\",\"pluginsTitle\":\"Engine plugins\",\"pluginsSub\":\"Each one's state file from the last start.\",\"folderTitle\":\"In the game folder\",\"folderSub\":\"Other loaders next to the game.\",\"chainHint\":\"The DLLs chain.ini loads, and which load after Kiln and ShroudForge: {link}.\",\"facts\":\"Kiln runs other loaders' mods with its engine plugins; XHL companions run only through XHL-Core, installed separately; Ember mods are kept but do not run yet.\"},\"tabs\":{\"native\":\"Native and DLLs\",\"order\":\"Load order\",\"engines\":\"Engines\",\"configs\":\"Configs\"},\"order\":{\"hintXhl\":\"XHL-Core, installed separately, loads these; Kiln never runs their DLLs.\",\"hintEmber\":\"Kept, but they do not run yet: Ember has published no mod ABI.\",\"dllmainTitle\":\"In the proxy, before Kiln\",\"dllmainHint\":\"Native mods of the dllmain phase, with the DLLs chain.ini loads.\",\"earlyTitle\":\"As Kiln starts\",\"earlyHint\":\"Native mods of the early phase. They run in safe idle too.\",\"pluginsTitle\":\"Kiln's plugins\",\"pluginsHint\":\"Kiln plugins, and the plugins that run other loaders' mods; each starts its own mods.\",\"bootTitle\":\"After the plugins\",\"bootHint\":\"Native mods of the boot phase.\",\"menuTitleClient\":\"At the main menu\",\"menuTitleServer\":\"When the server world starts\",\"menuHint\":\"Kiln mods, in the order Kiln resolves from what each needs and comes after.\",\"worldTitleClient\":\"With your world\",\"worldTitleServer\":\"At the first world\",\"worldHintClient\":\"When you play alone or friends join you: Kiln mods for the server side, and native mods of the world phase.\",\"worldHintServer\":\"Native mods of the world phase.\",\"folderTitle\":\"From the game folder\",\"folderHint\":\"The game, or the mod's own loader, loads these: packages Kiln places there when it activates the profile, and mods put there by hand.\",\"placedByKiln\":\"Placed by Kiln\",\"gameFolder\":\"Game folder\",\"asideHintCopy\":\"Mods of every kind, as a start brings them up. Native mods keep their order inside a phase: drag them on Native and DLLs. Kiln copies its own mods into the game's kiln/profiles folder.\",\"asideHintLibrary\":\"Mods of every kind, as a start brings them up. Native mods keep their order inside a phase: drag them on Native and DLLs. Kiln mods load from Kiln's Library, so they are not copied into the game folder; other loaders' mods are placed where their loader reads them.\",\"orderInPhase\":\"Order in its phase\",\"showInList\":\"Show in the list\",\"loadsNum\":\"loads {num}.\",\"onClient\":\"Load order on a client\",\"onServer\":\"Load order on a server\",\"kindMods\":\"{kind} mods\",\"kilnPlugins\":\"Kiln plugins\",\"byPlugin\":\"{group}, by {plugin}\",\"withHint\":\"{group}. {hint}\",\"notLoadingTitle\":\"On, but not loading\",\"notLoadingHint\":\"Each says why.\",\"offTitle\":\"Off\",\"offHint\":\"Light one and it takes its place above.\",\"noMods\":\"No mods yet.\",\"loadOrderFor\":\"Load order for\",\"client\":\"Client\",\"server\":\"Server\",\"loadsClient\":{\"one\":\"{count} mod load on a client.\",\"other\":\"{count} mods load on a client.\"},\"loadsServer\":{\"one\":\"{count} mod load on a server.\",\"other\":\"{count} mods load on a server.\"},\"notLoadingCount\":\"{count} on but not loading.\",\"copyModList\":\"Copy mod list\",\"copied\":\"Copied\",\"copiedTitle\":\"Mod list copied\",\"copiedDetail\":{\"one\":\"{count} mod copied to the clipboard.\",\"other\":\"{count} mods copied to the clipboard.\"},\"copyFailed\":\"Could not copy the mod list\",\"noClipboard\":\"No clipboard is available here.\"},\"list\":{\"inGameFolder\":\"In the game folder\",\"moreFor\":\"More for {name}\",\"switchOff\":\"Switch off\",\"switchOn\":\"Switch on\",\"iconTurnOff\":\"Turn off {name}\",\"iconTurnOn\":\"Turn on {name}\",\"windowsDll\":\"Windows DLL\",\"replaceDllTitle\":\"Replace DLL\",\"replacedDll\":\"Replaced DLL of {name}\",\"confirmReplacement\":\"Confirm replacement?\",\"replaceDllFailed\":\"Could not replace DLL of {name}\",\"openDllFailed\":\"Could not open DLL\",\"loadProfileFirst\":\"Load a profile in Settings to switch mods\",\"bulkOnFiltered\":{\"one\":\"Switches on {count} mod of the {total} the filter shows.\",\"other\":\"Switches on {count} mods of the {total} the filter shows.\"},\"bulkOnAll\":{\"one\":\"Switches on {count} mod of the {total} in the list.\",\"other\":\"Switches on {count} mods of the {total} in the list.\"},\"bulkOffFiltered\":{\"one\":\"Switches off {count} mod of the {total} the filter shows.\",\"other\":\"Switches off {count} mods of the {total} the filter shows.\"},\"bulkOffAll\":{\"one\":\"Switches off {count} mod of the {total} in the list.\",\"other\":\"Switches off {count} mods of the {total} in the list.\"},\"everyOnFiltered\":\"Every mod the filter shows is on already.\",\"everyOnAll\":\"Every mod in the list is on already.\",\"everyOffFiltered\":\"Every mod the filter shows is off already.\",\"everyOffAll\":\"Every mod in the list is off already.\",\"cantSwitch\":\"{count} can't be switched: {why}.\",\"leftOut\":\"{count} left out: {why}.\",\"switchedOn\":{\"one\":\"Switched {count} mod on\",\"other\":\"Switched {count} mods on\"},\"switchedOff\":{\"one\":\"Switched {count} mod off\",\"other\":\"Switched {count} mods off\"},\"listNotOpen\":\"the mods list is not open\",\"cantUndo\":\"Can't undo that\",\"cantUndoDetail\":\"{why}. Switch the mods in the list instead.\",\"undoKept\":\"Undo kept later changes\",\"undoKeptDetail\":{\"one\":\"{count} mod was switched since.\",\"other\":\"{count} mods were switched since.\"},\"skipped\":\"{count} skipped: {why}.\",\"selOn\":\"Switches on {count} of the {total} selected.\",\"selOff\":\"Switches off {count} of the {total} selected.\",\"selEveryOn\":\"Every selected mod that has a switch is on already.\",\"selEveryOff\":\"Every selected mod that has a switch is off already.\",\"closeGameFirst\":\"Close the game first\",\"selRemove\":\"Removes {count} of the {total} selected.\",\"addMods\":\"Add mods\",\"openFilesFailed\":\"Could not open files\",\"libraryRefused\":\"The Library did not take {name}\",\"isOn\":\"{name} is on\",\"writtenToGame\":\"Written to the game.\",\"addFailed\":\"Could not add {name}\",\"loadDropins\":\"Load the game-folder {kind} mods\",\"addToMyMods\":\"Add to my mods\",\"openFolder\":\"Open folder\",\"replaceDllMenu\":\"Replace DLL…\",\"settings\":\"Settings\",\"configs\":\"Configs\",\"cookAgain\":\"Cook again\",\"useVersion\":\"Use {version}\",\"rollBack\":\"Roll back to {version}\",\"rollBackEarlier\":\"Roll back to {version} (earlier build)\",\"updates\":\"Updates…\",\"removeVersion\":\"Remove {version}\",\"filter\":\"Filter\",\"kind\":\"Kind\",\"everyKind\":\"Every kind\",\"shownOn\":\"Shown on ({count})\",\"allOn\":\"All on ({count})\",\"shownOff\":\"Shown off ({count})\",\"allOff\":\"All off ({count})\",\"moreActions\":\"More list actions\",\"moreLinks\":\"More: {links}\",\"setSelOn\":\"Switch on ({count})\",\"setSelOff\":\"Switch off ({count})\",\"setRestore\":\"Restore\",\"setOther\":\"a bulk switch\",\"restoreSet\":\"Restore the mod set from before “{action}” at {time}\",\"restoreSetHint\":{\"one\":\"Switches {count} mod back to how it was then.\",\"other\":\"Switches {count} mods back to how they were then.\"},\"restoreSetSame\":\"Your mods are on and off as they were then.\",\"restored\":{\"one\":\"Restored the earlier mod set: {count} switch changed\",\"other\":\"Restored the earlier mod set: {count} switches changed\"},\"restoreGone\":{\"one\":\"{count} mod that was on then is no longer in your list.\",\"other\":\"{count} mods that were on then are no longer in your list.\"},\"checkUpdatesHint\":\"Looks for newer versions of your mods. A notice and a link: nothing is downloaded or installed.\",\"checking\":\"Checking…\",\"checkUpdates\":\"Check for updates\",\"catalog\":\"Catalog\",\"addModsHint\":\"A zip, 7z, rar or DLL of any kind (a folder: drop it on the window)\",\"needsDesktop\":\"Needs the desktop app: drop a file instead\",\"replaceDllConfirm\":\"Replace DLL?\",\"selectedMods\":\"Selected mods\",\"selectedCount\":\"{count} selected\",\"removeMenu\":\"Remove…\",\"clear\":\"Clear\",\"notReadable\":\"Your mods are not readable.\",\"notReadableHint\":\"Nothing was changed: Play still starts the game with the mods that were on. The reason is above.\",\"firstMod\":\"Add your first mod\",\"firstModHint\":\"Drop its {files} anywhere on this window: Kiln, native, EMF, EML, ShroudForge, SET and the other loaders' mods all go here. It is on at the next Play.\",\"firstModHintCatalog\":\"Drop its {files} anywhere on this window: Kiln, native, EMF, EML, ShroudForge, SET and the other loaders' mods all go here. Or find one in the Catalog. It is on at the next Play.\",\"mods\":\"Mods\",\"select\":\"Select {name}\",\"selectHint\":\"Select (Shift+click: a range, Ctrl+A: every mod shown, Esc: none)\",\"nameWithId\":\"{name} ({id})\",\"useChangedOf\":\"{action} of {name}\",\"useChangedHint\":\"Kiln takes the files in its folder over as the mod's files, with the name and info they give now\",\"takingOver\":\"Taking over…\",\"addNamed\":\"Add {name} to my mods\",\"loadDropinsHint\":\"Load every {kind} mod in the game folder\",\"addHint\":\"Copy it into the library and switch it on\",\"adding\":\"Adding…\",\"loadThem\":\"Load them\",\"addIt\":\"Add it\",\"versionsInLibrary\":\"{count} versions in the library\",\"noMatch\":\"No mod matches that.\",\"removeCount\":\"Remove {count}\",\"removeManyTitle\":{\"one\":\"Remove {count} mod?\",\"other\":\"Remove {count} mods?\"},\"checkingUsers\":\"Checking what uses them.\",\"checkUsersFailed\":\"Kiln could not check what else uses some of them ({error}). Remove stops for a mod something uses.\",\"filesLeave\":\"Their files leave the Library.\",\"modsToRemove\":\"Mods to remove\",\"filesGone\":\"its files are gone already; it leaves your list\",\"alsoListed\":{\"one\":\"{names} lists it too and will show it as missing\",\"other\":\"{names} list it too and will show it as missing\"},\"removedMany\":{\"one\":\"Removed {count} mod\",\"other\":\"Removed {count} mods\"},\"removedSome\":\"Removed {removed}, {left} left\",\"nothingRemoved\":\"Nothing removed\",\"leftInLibrary\":{\"one\":\"{list} It is out of your list and still in the Library.\",\"other\":\"{list} They are out of your list and still in the Library.\"},\"leftItem\":\"{name}: {why}\",\"removeTitle\":\"Remove {name}?\",\"removeVersionTitle\":\"Remove {name} {version}?\",\"removedVersion\":\"Removed {name} {version}\",\"removed\":\"Removed {name}\"},\"allMods\":\"All mods\",\"foldersAndNotes\":\"Folders and notes\",\"details\":{\"menuItem\":\"Details\",\"label\":\"{name} details\",\"noDescription\":\"No description provided by this mod.\",\"foundEmpty\":\"This mod sits directly in the game folder. Add it to your mods to read its manifest details.\",\"homepage\":\"Homepage\",\"releasesGithub\":\"Download / Releases (GitHub)\",\"releasesNexus\":\"Download / Files (Nexus Mods)\",\"author\":\"Author\",\"id\":\"ID\",\"side\":\"Side\",\"sideClient\":\"Client\",\"sideServer\":\"Server\",\"sideBoth\":\"Client & server\",\"license\":\"License\",\"source\":\"Location\",\"changelog\":\"Changelog ({version})\"}}"),
+	admin: /* @__PURE__ */ JSON.parse("{\"players\":{\"title\":\"Players\",\"sub\":\"Live from the server, every second. Actions run at once.\",\"needsWhat\":\"The player list\",\"nobodyAside\":\"Nobody is in the world. Players show here while they are connected.\",\"pickInWorld\":\"Pick In the world to act on a player.\",\"tabWorld\":\"In the world {count}\",\"tabSeen\":\"Everyone seen {count}\",\"worldTable\":\"Players in the world\",\"knownTable\":\"Known players\",\"colPlayer\":\"Player\",\"colState\":\"State\",\"colHealth\":\"Health\",\"colPosition\":\"Position\",\"colLastSeen\":\"Last seen\",\"colFirstSeen\":\"First seen\",\"entityId\":\"entity {entity}\",\"stateDead\":\"Dead\",\"godMode\":\"God mode\",\"stateAdmin\":\"Admin\",\"statePlaying\":\"Playing\",\"nobody\":\"Nobody is in the world.\",\"unknown\":\"Unknown\",\"online\":\"Online\",\"inPermissions\":\"In permissions\",\"knownEmpty\":\"Players are remembered once they join while the launcher is connected.\",\"killTitle\":\"Kill {name}?\",\"killBody\":\"{name} dies at once and respawns as after any death, leaving a tombstone as the server's death rules say.\",\"kill\":\"Kill\",\"killed\":\"{name} was killed\",\"saveSpot\":\"Save this spot as a waypoint\",\"waypointPlaceholder\":\"Home base\",\"spotName\":\"{name} spot\",\"savedWaypoint\":\"Saved waypoint {name}\",\"rightsNone\":\"none\",\"idLine\":\"{id}, entity {entity}\",\"noSteamId\":\"no SteamID\",\"where\":\"At {pos}. Rights: {rights}.\",\"whereHealth\":\"At {pos}, health {health}. Rights: {rights}.\",\"combat\":\"Combat\",\"healed\":\"Healed {name}\",\"healFull\":\"Heal to full\",\"godOn\":\"God mode on for {name}\",\"godOff\":\"God mode off for {name}\",\"inventory\":\"Inventory\",\"inventoryOf\":\"{name}'s inventory\",\"teleportTo\":\"Teleport to…\",\"tpPlayer\":\"Player: {name}\",\"tpWaypoint\":\"Waypoint: {name}\",\"tpGrave\":\"Grave: {name} ({ago})\",\"tpCoords\":\"Coordinates…\",\"teleported\":\"Teleported {name}\",\"pickTarget\":\"Pick where to teleport to.\",\"unknownTarget\":\"Unknown target.\",\"teleport\":\"Teleport\",\"go\":\"Go\",\"findGround\":\"Find ground\",\"pickItem\":\"Pick an item from the list.\",\"amountRange\":\"Amount: 1 to 10000.\",\"levelRange\":\"Level: 1 to 100.\",\"gave\":\"Gave {given} × {item}\",\"gavePartial\":\"Gave {given} × {item} (only room for {given})\",\"giveItem\":\"Give an item\",\"searchItems\":\"Search the server's items\",\"amount\":\"Amount\",\"level\":\"Level\",\"levelPlaceholder\":\"level\",\"rarity\":\"Rarity\",\"rarities\":{\"common\":\"Common\",\"uncommon\":\"Uncommon\",\"rare\":\"Rare\",\"epic\":\"Epic\",\"legendary\":\"Legendary\"},\"give\":\"Give\",\"levelToCap\":\"Level: 1 to {cap}.\",\"levelToTheCap\":\"Level: 1 to the cap.\",\"isLevel\":\"{name} is level {level}\",\"respecTitle\":\"Respec {name}?\",\"respecBody\":\"Every skill node of {name} is locked again and all spent skill points come back. It is free, like the game's own reset.\",\"respec\":\"Respec\",\"respecDone\":\"Skill points reset for {name}\",\"progression\":\"Progression\",\"levelOf\":\"Level {level} of {cap}\",\"atCap\":\", at the cap\",\"xpOf\":\", {xp:N0} of {needed:N0} XP\",\"xpPending\":\" (+{pending:N0})\",\"pointsUnspent\":\". {points} of {total} skill points unspent.\",\"overBudget\":\" Over budget: the game resets the tree at the next login.\",\"noProgression\":\"No progression data.\",\"reading\":\"Reading…\",\"setLevel\":\"Set level\",\"experience\":\"Experience\",\"gaveXp\":\"Gave {xp} XP for {name}\",\"giveXp\":\"Give XP\",\"skillPoints\":\"Skill points\",\"givePointsTip\":\"Given as the game's skill-point knowledge: {count} more can be given; for more, raise the level\",\"gavePoints\":\"Gave {points} skill point(s) for {name}\",\"givePoints\":\"Give points\",\"respecTree\":\"Respec the skill tree\",\"messageRange\":\"A message of 1 to 500 characters.\",\"told\":\"Told {name}\",\"message\":\"Message\",\"onlySees\":\"Only {name} sees it\",\"send\":\"Send\",\"readingInventory\":\"Reading the inventory…\",\"noInventories\":\"No inventories reported.\",\"slotsUsed\":\"{slots} slots used\",\"levelBadge\":\"Level {level}\",\"equipped\":\"equipped\",\"giveWhat\":\"Give {count} × {item}\",\"levelOwn\":\"item's own\"},\"connection\":{\"transportAuto\":\"Auto (TCP, then file bridge)\",\"transportTcp\":\"KAP/1 over TCP\",\"transportFile\":\"File bridge\",\"transportSsh\":\"SSH tunnel\",\"connecting\":\"Connecting to the server's Kiln.Admin…\",\"notConnected\":\"Not connected\",\"transport\":\"Transport\",\"reconnect\":\"Reconnect\",\"notAnswering\":\"Kiln.Admin isn't answering.\",\"offline\":\"{reason} The live tools need the server running with Kiln and its Kiln.Admin mod.\"},\"zoneHooks\":{\"build\":\"Building and breaking\",\"terraform\":\"Digging\",\"spawn\":\"Enemy spawns\",\"idle\":\"{label}: not in use yet.\",\"waiting\":\"{label}: waiting: {reason}.\",\"refused\":\"{label}: refused: {reason}.\",\"unknown\":\"{label}: installation status unknown on this server version.\",\"noIntercept\":\"Opening, looting and crafting: Pre interception unavailable.\"},\"zones\":{\"action\":{\"build\":\"Build\",\"break\":\"Dismantle\",\"terraform\":\"Dig & terraform\",\"interact\":\"Open & use\",\"loot\":\"Loot & harvest\",\"craft\":\"Craft\",\"spawn\":\"Enemy spawns\",\"transfer\":\"Move items\",\"altar\":\"Flame Altar\"},\"actionHint\":{\"build\":\"place blocks and props\",\"break\":\"take blocks and props down\",\"terraform\":\"dig, add or flatten terrain\",\"interact\":\"chests, doors, stations, beds, portals, NPCs\",\"loot\":\"loot, harvest, pick items up\",\"craft\":\"craft at stations inside\",\"spawn\":\"enemies spawning inside\",\"transfer\":\"put items into or take them out of containers, sort them, upgrade them\",\"altar\":\"the Flame Altar's menu: abandon, reclaim, remove water, set as spawn\"},\"nameRange\":\"Zone name: 1 to 64 characters.\",\"needCentre\":\"Give the centre (x, y and z), or take it from a player or the map.\",\"centreRange\":\"The centre is out of range.\",\"radiusRange\":\"Radius: 1 to 2000 m.\",\"pickDeny\":\"Pick what the zone refuses: {actions}.\",\"ownersMax\":\"At most 64 owners.\",\"healRange\":\"Healing: {min} to {max} % of a player's health every 2 s.\",\"centreFromMap\":\"Centre taken from the map\",\"centreFromMapDetail\":\"Name the zone and pick what it refuses.\",\"saved\":\"Saved {name}\",\"added\":\"Added {name}\",\"noOwnersTitle\":\"A zone without owners?\",\"noOwnersBody\":\"Nobody may do the ticked things inside it.\",\"noOwnersAdmins\":\"Nobody but admins may do the ticked things inside it.\",\"addAnyway\":\"Add anyway\",\"title\":\"Protection zones\",\"sub\":\"Only owners may build, dig, open, loot or craft inside. Zones are spheres and take effect at once.\",\"subDenied\":\"Only owners may build, dig, open, loot or craft inside. Zones are spheres and take effect at once. {count} refused so far.\",\"subShapes\":\"Only owners may build, dig, open, loot or craft inside. Zones are spheres or boxes and take effect at once.\",\"subDeniedShapes\":\"Only owners may build, dig, open, loot or craft inside. Zones are spheres or boxes and take effect at once. {count} refused so far.\",\"notAvailable\":\"Not available\",\"noGameplay\":\"kiln.gameplay didn't start on this server build.\",\"status\":\"Protection status\",\"tableLabel\":\"Zones\",\"colZone\":\"Zone\",\"inactive\":\"inactive\",\"colRefuses\":\"Refuses\",\"colOwners\":\"Owners\",\"nobody\":\"Nobody\",\"andAdmins\":\", admins\",\"colRadius\":\"Radius\",\"metres\":\"{n} m\",\"colActions\":\"Actions\",\"moreFor\":\"More for {name}\",\"showOnMap\":\"Show on the map\",\"change\":\"Change\",\"removeTitle\":\"Remove {name}?\",\"removeBody\":\"Its protection ends at once.\",\"removed\":\"Removed {name}\",\"empty\":\"No protection zones. Add one here, or right-click the map and pick Protect an area.\",\"changeName\":\"Change {name}\",\"addZoneTitle\":\"Add a zone\",\"formHint\":\"Kiln refuses these in the game's own code. Not every action has been tried in a real game yet.\",\"name\":\"Name\",\"nameHintEdit\":\"Saving keeps the name and replaces the rest.\",\"nameHintAdd\":\"The name of an existing zone replaces it.\",\"namePlaceholder\":\"Main base\",\"radiusLabel\":\"Radius in metres, 1 to 2000\",\"centre\":\"Centre\",\"player\":\"Player\",\"whereStands\":\"Where {name} stands\",\"noPlayerPos\":\"No position for that player.\",\"use\":\"Use\",\"refuseInside\":\"Refuse inside\",\"ownersLabel\":\"Owners, who may do everything inside\",\"noKnownPlayers\":\"No known players yet.\",\"addOwner\":\"Add an owner by SteamID64\",\"adminsToo\":\"Admins may act inside too\",\"saveZone\":\"Save zone\",\"addZone\":\"Add zone\",\"pvp\":{\"none\":\"No PvP meaning\",\"safe\":\"Safe zone\",\"arena\":\"PvP zone\"},\"pvpLabel\":\"PvP\",\"pvpHint\":\"Safe zone: nobody can hit another player inside, whatever the PvP mode. PvP zone: players can hit each other inside when PvP is set to PvP zones only.\",\"baseLabel\":\"Follow a base\",\"baseHint\":\"The zone covers that base's box and moves when the base grows or shrinks; no centre or radius needed.\",\"noBase\":\"No: a sphere or box of its own\",\"kindsLabel\":\"Open & use, loot and item moves cover\",\"kindsHint\":\"Tick nothing for every kind of thing. Building and the other actions are not limited by this.\",\"orWhere\":\"or where a player stands:\",\"kind\":{\"label\":\"Kind of zone\",\"pvpText\":\"Players may fight each other here. Nothing else changes.\",\"safeBoth\":\"No PvP. Heals players inside; enemies leave them alone.\",\"safeHeal\":\"No PvP. Heals players inside.\",\"safeCalm\":\"No PvP. Enemies leave players inside alone.\",\"safePlain\":\"No PvP: players cannot hurt each other here.\",\"custom\":\"Custom\",\"customText\":\"Choose what the zone refuses, who owns it and the rest yourself.\",\"advanced\":\"Advanced…\"},\"fx\":{\"title\":\"For players inside\",\"heal\":\"Heal players inside\",\"healHint\":\"{n} % of their health every 2 s\",\"healRate\":\"Health regained every 2 s\",\"calm\":\"Enemies leave players alone\",\"calmHint\":\"Bosses too. Enemies still spawn.\",\"calmOff\":\"Enemies are not kept off here now.\",\"calmOffWhy\":\"Enemies are not kept off here now: {reason}\",\"heals\":\"heals\",\"healsRate\":\"heals {n} %\",\"calms\":\"calm\",\"calmIdle\":\"calm (not working)\",\"followsBase\":\"follows a base\",\"refuses\":\"refuses {deny}\",\"refusesNothing\":\"Nothing\"},\"shape\":{\"label\":\"Shape\",\"sphere\":\"Sphere\",\"sphereText\":\"A centre and one radius.\",\"box\":\"Box\",\"boxText\":\"A size per side, lined up with the map.\",\"needsKiln\":\"Box zones need Kiln 0.2.0-dev.32.3 on the server.\",\"sizeRange\":\"A box's sides: 1 to 4000 m each.\",\"ew\":\"East–west\",\"ns\":\"North–south\",\"height\":\"Height\",\"boxSize\":\"{x} × {z} m, {y} m high\",\"boxShort\":\"{x} × {z} × {y} m\",\"area\":\"{n} m² of ground\",\"plan\":\"The box seen from above. Drag a side or a corner (Shift keeps it square, Alt leaves the 1 m steps).\",\"chipHint\":\"Scroll or drag sideways to change it. Shift: 10 m steps. Alt: tenths.\",\"heightHint\":\"The box stands around its centre: half above it, half below.\",\"preset\":{\"low\":\"Low · 10 m\",\"house\":\"House · 30 m\",\"tower\":\"Tower · 100 m\",\"sky\":\"Ground to sky\"},\"skyHint\":\"4000 m: everything above and below the centre\",\"onMap\":\"Shape it on the map\",\"onMapHint\":\"Drag its sides and corners on the map.\",\"keptBox\":\"A box, {size}. Saving keeps its shape and size.\",\"colSize\":\"Size\",\"north\":\"N\",\"grip\":{\"e\":\"East side\",\"w\":\"West side\",\"n\":\"North side\",\"s\":\"South side\",\"ne\":\"North-east corner\",\"nw\":\"North-west corner\",\"se\":\"South-east corner\",\"sw\":\"South-west corner\",\"move\":\"Move the box\"}},\"pvpNote\":{\"off\":\"PvP is off on this server, so nobody can fight here yet.\",\"offAsk\":\"PvP is off on this server, so nobody can fight here yet. An admin can allow it on the {page} page.\",\"allow\":\"Allow PvP in PvP zones\",\"allowed\":\"PvP is now allowed in PvP zones.\",\"everywhere\":\"PvP is on everywhere, so this zone changes nothing now. It matters when PvP is set to “{mode}”.\",\"unavailable\":\"PvP cannot be turned on here: {reason}\"}},\"history\":{\"waypointName\":\"Waypoint names: 1 to 40 characters.\",\"waypointNoPos\":\"No position for that waypoint.\"},\"catalog\":{\"creature\":\"Creature\"},\"pages\":{\"players\":\"Players\",\"map\":\"Map\",\"zones\":\"Zones\",\"items\":\"Items\",\"spawn\":\"Spawn\",\"world\":\"World\",\"combat\":\"Combat\",\"creatures\":\"Creatures\",\"gamedata\":\"Game data\",\"permissions\":\"Permissions\",\"content\":\"Content\",\"saves\":\"Saves\",\"crashes\":\"Crashes\",\"spawners\":\"Spawners\",\"raids\":\"Raids\",\"teams\":\"Teams & PvP\",\"bases\":\"Bases\"},\"common\":{\"whatNeedsNewer\":\"{what} needs a newer Kiln.Admin\",\"needsNewer\":\"Needs a newer Kiln.Admin\",\"noOpYet\":\"This server's Kiln.Admin has no {ops} op yet. Update Kiln.Admin on the server (Servers, Mods) and restart it.\",\"playerEntity\":\"Player {entity}\",\"someone\":\"someone\",\"pickPlayer\":\"Pick a player\",\"nobodyOnline\":\"nobody online\",\"searchItems\":\"Search the server's items…\",\"noItemSearch\":\"item_search is not available\",\"enterXyz\":\"Enter x, y and z.\",\"coordsRange\":\"Coordinates out of range.\",\"yHeight\":\"y (height)\",\"steamIdFormat\":\"A SteamID64 has 17 digits (7656119…).\",\"nodeNoMinus\":\"Give the node without '-'; choose Deny instead.\",\"nodeFormat\":\"Permission nodes are dot-separated words of a-z 0-9 _ - : (a final .* matches everything below).\"},\"gameSettings\":{\"minutes\":\"Minutes\",\"playerHealthFactor\":\"Health\",\"playerManaFactor\":\"Mana\",\"playerStaminaFactor\":\"Stamina\",\"playerBodyHeatFactor\":\"Body heat\",\"playerBodyHeatFactorHint\":\"How long you stay warm in the cold\",\"playerDivingTimeFactor\":\"Diving time\",\"shroudTimeFactor\":\"Time in the Shroud\",\"enableDurability\":\"Item durability\",\"enableStarvingDebuff\":\"Starving debuff\",\"foodBuffDurationFactor\":\"Food buff duration\",\"fromHungerToStarving\":\"Hunger to starving\",\"tombstoneMode\":\"On death\",\"tombstoneModeHint\":\"What goes into your tombstone\",\"enableGliderTurbulences\":\"Glider turbulence\",\"weatherFrequency\":\"Weather\",\"randomSpawnerAmount\":\"Random enemy spawns\",\"flameLevelFogRemoval\":\"Fog removal flame level\",\"flameLevelFogRemovalHint\":\"Flame level at which Shroud fog lifts\",\"dayTimeDuration\":\"Day length\",\"nightTimeDuration\":\"Night length\",\"miningDamageFactor\":\"Mining damage\",\"plantGrowthSpeedFactor\":\"Plant growth\",\"resourceDropStackAmountFactor\":\"Resource drops\",\"factoryProductionSpeedFactor\":\"Crafting station speed\",\"perkUpgradeRecyclingFactor\":\"Perk recycling refund\",\"perkCostFactor\":\"Perk cost\",\"experienceCombatFactor\":\"Combat XP\",\"experienceMiningFactor\":\"Mining XP\",\"experienceExplorationQuestsFactor\":\"Exploration & quest XP\",\"aggroPoolAmount\":\"Simultaneous attackers\",\"enemyDamageFactor\":\"Enemy damage\",\"enemyHealthFactor\":\"Enemy health\",\"enemyStaminaFactor\":\"Enemy stamina\",\"enemyPerceptionRangeFactor\":\"Enemy perception\",\"bossDamageFactor\":\"Boss damage\",\"bossHealthFactor\":\"Boss health\",\"threatBonus\":\"Threat bonus\",\"pacifyAllEnemies\":\"Pacify all enemies\",\"pacifyAllEnemiesHint\":\"Enemies only fight back\",\"curseModifier\":\"Curse strength\",\"tamingStartleRepercussion\":\"Startling a tame\",\"fishingDifficulty\":\"Fishing difficulty\",\"group\":{\"player\":\"Player\",\"survival\":\"Survival\",\"world\":\"World\",\"time\":\"Time\",\"rates\":\"Rates\",\"enemies\":\"Enemies\",\"others\":\"Other\"},\"option\":{\"addBackpackMaterials\":\"Add Backpack Materials\",\"everything\":\"Everything\",\"noTombstone\":\"No Tombstone\",\"disabled\":\"Disabled\",\"rare\":\"Rare\",\"normal\":\"Normal\",\"often\":\"Often\",\"extreme\":\"Extreme\",\"automatic\":\"Automatic\",\"easy\":\"Easy\",\"hard\":\"Hard\",\"keepProgress\":\"Keep Progress\",\"loseSomeProgress\":\"Lose Some Progress\",\"loseAllProgress\":\"Lose All Progress\",\"veryEasy\":\"Very Easy\",\"veryHard\":\"Very Hard\",\"fewAmount\":\"Few\",\"manyAmount\":\"Many\"},\"errOnOff\":\"{label}: on or off.\",\"errOption\":\"{label}: unknown option.\",\"errMinutes\":\"{label}: {min} to {max} minutes.\",\"errRange\":\"{label}: {min} to {max}.\"},\"world\":{\"title\":\"World\",\"sub\":\"Time, weather and the world's settings, live on the running server.\",\"timeOfDay\":\"Time of day\",\"broadcast\":\"Broadcast\",\"liveSettings\":\"Live world settings\",\"dawn\":\"Dawn\",\"morning\":\"Morning\",\"noon\":\"Noon\",\"dusk\":\"Dusk\",\"night\":\"Night\",\"midnight\":\"Midnight\",\"timeNow\":\"Time is now {clock}\",\"weatherReset\":\"Weather reset\",\"timeFormat\":\"The time looks like 19:45.\",\"dayNight\":\"Day {day} min · night {night} min\",\"badgeDay\":\"day\",\"badgeNight\":\"night\",\"hour\":\"Hour\",\"clock\":\"Clock\",\"setTime\":\"Set time\",\"resetClock\":\"Reset the game's clock\",\"resetClockHint\":\"Off: the world jumps forward to that time (plants grow, stations run).\",\"resetWeather\":\"Reset weather\",\"resetWeatherHint\":\"Ends the current weather; the game rolls new weather as usual.\",\"sentTo\":{\"one\":\"Sent to {count} player\",\"other\":\"Sent to {count} players\"},\"messageRange\":\"A message of 1 to 500 characters.\",\"broadcastSub\":\"A chat line every player in the world sees\",\"broadcastText\":\"Broadcast text\",\"broadcastPlaceholder\":\"Server restarts in 5 minutes.\",\"sendEveryone\":\"Send to everyone\",\"savedConfig\":\"Saved to the server config\",\"settingNow\":\"{label}: now {value} (live)\",\"minutesValue\":\"{n} min\",\"permanentTitle\":\"Make the live values permanent?\",\"permanentBody\":\"Kiln writes the current values into the server's config (enshrouded_server.json), so they survive restarts.\",\"saveToConfig\":\"Save to config\",\"settingsTitle\":\"World settings\",\"settingsSub\":\"Changes apply at once and last until the server restarts, unless you make them permanent.\",\"reread\":\"Re-read\",\"makePermanent\":\"Make permanent\",\"readOnly\":\"This server build reports the settings as read-only right now (the world may still be loading).\",\"readingSettings\":\"Reading the live settings…\",\"notReported\":\"Not reported by the game\",\"on\":\"On\",\"off\":\"Off\",\"reset\":{\"title\":\"Reset the world\",\"text\":\"Deletes this world, and the server makes a fresh one at its next start. The current world goes into Backups first.\",\"button\":\"Reset the world…\",\"busy\":\"Wait for the server's current action to finish.\",\"rentedText\":\"Your game host runs this server: reset its world from the host's panel, and back it up there first.\",\"openPanel\":\"Open the host's panel\",\"remoteText\":\"This server runs on another machine: reset its world there (stop it, back up its savegame folder, then empty it).\",\"dialogTitle\":\"Reset the world of {name}?\",\"dialogIntro\":\"This happens in order:\",\"stepStop\":\"The server stops. Players online are disconnected.\",\"stepBackup\":\"The world is backed up. You find the backup on the Backups tab.\",\"stepDelete\":\"The world is deleted: its save and Kiln's records of it. The next start makes a fresh world.\",\"startAfter\":\"Start the server again afterwards\",\"action\":\"Reset the world\"}},\"ui\":{\"confirm\":\"Confirm\",\"healthTitle\":\"{health} / {max} health\",\"online\":\"online\",\"durS\":\"{s}s\",\"durDH\":\"{d}d {h}h\",\"durHM\":\"{h}h {m}m\",\"durM\":\"{m}m\",\"justNow\":\"just now\",\"ago\":\"{dur} ago\"},\"map\":{\"labelSize\":\"Label text size\",\"iconSize\":\"Icon size\",\"labelFont\":\"Label font\",\"size\":{\"s\":\"Small\",\"m\":\"Medium\",\"l\":\"Large\",\"xl\":\"Extra large\"},\"font\":{\"original\":\"Original\",\"sans\":\"Sans\",\"system\":\"System\"},\"chestGold\":\"Gold chest\",\"chestSilver\":\"Silver chest\",\"chestWood\":\"Wooden chest\",\"chest\":\"Chest\",\"posXZ\":\"X {x} · Z {z}\",\"posXZH\":\"X {x} · Z {z} · H {h}\",\"withLevel\":\"{label} · level {level}\",\"loadingRelief\":\"Loading the game map relief…\",\"loadingReliefPct\":\"Loading the game map relief… {pct}%\",\"reliefUnavailable\":\"Map relief unavailable ({reason}); showing the low-detail map.\",\"noMarkerData\":\"no marker data (game/markers.json, data/markers.json)\",\"finderData\":\"Finder data: {message}\",\"boss\":\"Boss\",\"creatureSpawn\":\"Creature spawn\",\"ore\":\"Ore\",\"drops\":\"Drops: {list}\",\"chestOf\":\"{chest} ({item})\",\"oreVolume\":\"Volume {vol}\",\"oreBuried\":\"Volume {vol} · buried\",\"oreDepth\":\"Volume {vol} · {depth} m below the surface\",\"oreBuriedDepth\":\"Volume {vol} · buried · {depth} m below the surface\",\"healthTip\":\"Health {health} / {max}\",\"waypoint\":\"Waypoint\",\"graveOf\":\"{name}'s grave\",\"graveSomeone\":\"A player's grave\",\"enemy\":\"Enemy\",\"entity\":\"Entity {entity}\",\"noWebgl2\":\"WebGL2 is not available\",\"contextLost\":\"The graphics context was lost; reopen the page.\",\"km\":\"{n} km\",\"metres\":\"{n} m\",\"metreUnit\":\"m\",\"dir\":{\"n\":\"N\",\"ne\":\"NE\",\"e\":\"E\",\"se\":\"SE\",\"s\":\"S\",\"sw\":\"SW\",\"w\":\"W\",\"nw\":\"NW\"},\"countSpawns\":\"{n} spawn points\",\"countGather\":\"{n} locations\",\"countOre\":\"{n} deposits\",\"countChests\":\"{n} chests\",\"tpItemHere\":\"Teleport {who} here\",\"tpItemTo\":\"Teleport {who} to {name}\",\"tpItemGrave\":\"Teleport {who} to this grave\",\"moveHere\":\"Move {who} here.\",\"moveTo\":\"Move {who} to {name}.\",\"moveGrave\":\"Move {who} to this grave.\",\"moveAtHere\":\"Move {who} here (X {x}, Z {z}, height {h}). The server looks for a safe spot near the target.\",\"moveAtTo\":\"Move {who} to {name} (X {x}, Z {z}, height {h}). The server looks for a safe spot near the target.\",\"moveAtGrave\":\"Move {who} to this grave (X {x}, Z {z}, height {h}). The server looks for a safe spot near the target.\",\"teleportedHere\":\"Teleported {who} here\",\"teleportedTo\":\"Teleported {who} to {name}\",\"teleportedGrave\":\"Teleported {who} to this grave\",\"teleportTitle\":\"Teleport {who}?\",\"teleport\":\"Teleport\",\"noHeightRelief\":\"No height known for that spot yet (the map relief is still loading, or there is no relief).\",\"noHeight\":\"No height known for that spot yet.\",\"routeFromHere\":\"Route from {from} to here\",\"routeFromMarked\":\"Route from the marked point to here\",\"measureFromHere\":\"Measure from here\",\"startSet\":\"Start point set\",\"startSetDetail\":\"Click another spot and pick “Route from … to here”.\",\"saveWaypoint\":\"Save waypoint\",\"protectHere\":\"New zone here\",\"zoneAddedDetail\":\"Owners and details on the Zones page.\",\"spotSubGround\":\"X {x} · Z {z} · ground ≈{h} m\",\"thisSpot\":\"This spot\",\"saveWaypointHere\":\"Save waypoint here…\",\"protectHereMenu\":\"New zone here…\",\"copyCoords\":\"Copy coordinates\",\"coordsCopied\":\"Coordinates copied\",\"unmarkFound\":\"Unmark found\",\"markFound\":\"Mark as found\",\"playerSubHealth\":\"{pos} · health {health}/{max}\",\"stopFollowing\":\"Stop following\",\"followOnMap\":\"Follow on the map\",\"routeFromTo\":\"Route from {from} to …\",\"clickDestination\":\"Now click the destination and pick the route entry.\",\"routeFromToName\":\"Route from {from} to {to}\",\"saveWaypointAt\":\"Save waypoint at {name}…\",\"openPlayers\":\"Open on the Players page\",\"waypointSub\":\"Waypoint · {pos}\",\"deleteWaypoint\":\"Delete waypoint\",\"deleteWaypointTitle\":\"Delete waypoint?\",\"graveWaypoint\":\"{name} grave\",\"graveWaypointNone\":\"Grave grave\",\"zoneSub\":\"{radius} m · refuses {deny}\",\"zoneSubSize\":\"{size} · refuses {deny}\",\"changeRadius\":\"Change the radius…\",\"radiusOf\":\"Radius of {name}\",\"zoneRadiusSet\":\"{name}: {radius} m\",\"changeSize\":\"Change the size…\",\"sizeOf\":\"Size of {name}\",\"zoneSizeSet\":\"{name}: {size}\",\"dragBox\":\"Or drag its sides and corners on the map. Shift keeps it square, Alt leaves the 1 m steps.\",\"editOnZones\":\"Edit on the Zones page\",\"removeZone\":\"Remove zone\",\"removeZoneTitle\":\"Remove the zone {name}?\",\"mapData\":\"Map data: {message}\",\"noMarkerTexts\":\"No marker texts for {code}.\",\"markerTexts\":\"Marker texts: {message}\",\"secDropped\":\"Dropped by creatures\",\"droppedBy\":\"Dropped by {list} · show all on the map\",\"showingDrops\":\"Showing where {count} creature types that drop {item} spawn.\",\"secWhere\":\"Where to find\",\"chestsHold\":\"{n} chests can hold it\",\"bossTag\":\" · boss\",\"hitOn\":\"{what} · on the map (click to remove)\",\"hitOff\":\"{what} · show on the map\",\"playerSub\":\"Player · {pos}\",\"zoneSearchSub\":\"Protection zone · {radius} m\",\"zoneSearchSubSize\":\"Protection zone · {size}\",\"secLive\":\"Live\",\"secPlaces\":\"Places\",\"placeSub\":\"Place · {pos}\",\"secMarkers\":\"Markers\",\"searchLabel\":\"Search the map\",\"searchPlaceholder\":\"Search items, creatures, places, players…\",\"nothingMatches\":\"Nothing matches.\",\"tabMarkers\":\"Markers\",\"tabFind\":\"Find & filter\",\"tabLive\":\"Live\",\"credit\":\"Map, names and icons: game data © Keen Games. Map and search built on the {map} by Nicolas Ferreira (MIT). Leaflet (BSD-2).\",\"creditMap\":\"Enshrouded Interactive Map\",\"artNeedsClient\":\"Map art needs the Enshrouded client\",\"artPreparing\":\"Preparing map art…\",\"toggleSide\":\"Show or hide the side panel\",\"start\":\"start\",\"point\":\"point\",\"player\":\"player\",\"routeStartGone\":\"Route start ({start}) is not in the world\",\"clearRouteTip\":\"Clear the route\",\"zoomIn\":\"Zoom in\",\"zoomOut\":\"Zoom out\",\"wholeWorld\":\"Whole world\",\"heightReadout\":\"Height {h} m\",\"namePlaceholder\":\"Name\",\"zoneNamePlaceholder\":\"Zone name\",\"ownersMore\":\"Owners…\",\"noMapData\":\"No map data yet: the launcher prepares it from your installed game (Preparing game art in the top bar).\",\"loadingMarkers\":\"Loading the markers…\",\"showAll\":\"Show all\",\"hideAll\":\"Hide all\",\"placeNames\":\"Place names\",\"hideFound\":\"Hide found\",\"chestLevel\":\"Chest level\",\"chestLevelTo\":\"to\",\"toggleGroup\":\"Show or hide the whole group\",\"mapLook\":\"Map look\",\"contourEvery\":\"Contour lines every\",\"shroudZones\":\"Shroud zones\",\"animateShroud\":\"Animate the Shroud\",\"flameLevelTip\":\"Shroud zones above this Flame level are drawn as dangerous (red, hatched)\",\"flameLevel\":\"Flame level\",\"namesInTip\":\"The game's own texts for marker names, categories and place names\",\"namesIn\":\"Names in\",\"markersOn\":\"{shown} of {total} markers on · {found} marked found. Click a marker to mark it found.\",\"sourceGame\":\"Markers from your game's data.\",\"sourceGameBuild\":\"Markers from your game's data (build {build}).\",\"sourceCopy\":\"Markers from a local copy (the game's own are made when the launcher prepares the map art).\",\"finderMissing\":\"The finder's data (creature spawns, plants, ore, chest loot) is not extracted from the game yet; without a local copy of it, the Find tab stays empty.\",\"loading\":\"Loading…\",\"itemDroppedBy\":\"{item}: dropped by\",\"oreGroup\":\"Ore and deposits\",\"surfaceOnly\":\"Surface only\",\"bosses\":\"Bosses\",\"creatures\":\"Creatures\",\"otherGroup\":\"Other\",\"inChests\":\"Found in chests\",\"myFilter\":\"My filter\",\"clear\":\"Clear\",\"filterEmpty\":\"Pick creatures, plants, ore or chest items below (or search an item at the top) to show where they are.\",\"filterLabel\":\"Filter the lists\",\"filterPlaceholder\":\"Filter the lists below…\",\"nOn\":\"{n} on · \",\"moreItems\":\"{n} items in total; type to narrow the list.\",\"liveConnected\":\"Kiln.Admin connected · {n} in the world\",\"liveNotConnected\":\"Live tools not connected.\",\"playerRowPos\":\"{x}, {z} · H {h}\",\"following\":\"Following\",\"follow\":\"Follow\",\"zonesEmpty\":\"Click the map and pick “New zone here…”.\",\"waypoints\":\"Waypoints\",\"waypointsEmpty\":\"Click the map and pick “Save waypoint here”.\",\"graves\":\"Graves\",\"aPlayer\":\"A player\",\"noDeaths\":\"No deaths recorded.\",\"livingEnemies\":\"Living enemies\",\"off\":\"off\",\"showEnemies\":\"Show enemies within 80 m of each player (asks the server every 5 s)\",\"route\":\"Route\",\"clearRoute\":\"Clear route\",\"routeEmpty\":\"Click a marker or the map and pick “Route …” to measure the distance from a player or a point.\",\"tpItemMe\":\"Teleport me here\",\"tpItemMeTo\":\"Teleport me to {name}\",\"dragRadius\":\"Or drag the yellow handle on the map.\",\"dragHandle\":\"Or drag the handle on the map.\",\"altar\":\"Flame Altar\",\"altars\":\"Flame Altars\",\"altarZone\":\"{x} × {z} m build zone\",\"altarLevelZone\":\"Level {level} · {zone}\",\"altarBaseOf\":{\"one\":\"One base with {count} altar\",\"other\":\"One base with {count} altars\"},\"altarOfBase\":\"{base} · altar {n} of {of}\",\"showBase\":\"Show base\",\"altarsOther\":\"Other Flame Altars\",\"baseTeam\":\"Team: {name}\",\"baseProtected\":\"Protected base\",\"altarAbandoned\":\"Abandoned\",\"altarsCount\":{\"one\":\"{count} Flame Altar\",\"other\":\"{count} Flame Altars\"},\"altarsCountLimit\":{\"one\":\"{count} Flame Altar · Flame level {level} allows {limit}\",\"other\":\"{count} Flame Altars · Flame level {level} allows {limit}\"},\"altarsNeedKilnRuns\":\"Flame Altars need Kiln {version} or later on the server (it runs {kiln}).\",\"altarsNeedKiln\":\"Flame Altars need Kiln {version} or later on the server.\",\"altarsError\":\"Flame Altars: {message}\",\"showAltars\":\"Show Flame Altars and their build zones\",\"altarsLegendAltar\":\"Altar\",\"altarsLegendZone\":\"Build zone\",\"altarsLegendAbandoned\":\"Abandoned\",\"altarsEmpty\":\"No Flame Altars placed yet.\",\"altarSearchSub\":\"Flame Altar · {pos}\"},\"pick\":{\"rawToggle\":\"Advanced: paste a raw id\",\"listToggle\":\"Back to the list\",\"useTyped\":\"Use “{text}” as typed (a raw id)\",\"loading\":\"Loading the list…\",\"searching\":\"Searching…\",\"none\":\"Nothing matches. Try another word, or paste the id.\",\"typeMore\":\"Type {n} letters or more to search.\",\"more\":\"{n} more. Type to narrow the list.\",\"notListed\":\"not in this server's list\",\"noCatalog\":\"This server doesn't offer a list here (an older Kiln.Admin, or your role can't read it): type the id.\",\"results\":\"Matches\",\"stepLess\":\"Less: {label}\",\"stepMore\":\"More: {label}\",\"stepClear\":\"Back to the game's value: {label}\",\"swatchCustom\":\"Another colour\",\"choose\":\"Choose…\",\"removeRow\":\"Remove {value}\",\"addRow\":\"Add a value\",\"advancedJson\":\"Advanced: raw JSON\",\"advancedPath\":\"Advanced: set a path by hand\",\"badJson\":\"That isn't JSON.\",\"on\":\"On\",\"off\":\"Off\",\"unit\":{\"seconds\":\"s\",\"minutes\":\"min\",\"metres\":\"m\",\"times\":\"×\"},\"creature\":{\"placeholder\":\"Search creatures by name\",\"browse\":\"Browse\",\"browseTitle\":\"Browse all creatures and pick one\",\"noTemplateId\":\"This creature has no template id. Try another creature or refresh the creature list.\",\"noCatalog\":\"This server doesn't list its creatures (an older Kiln.Admin, or your role can't read the catalog): type a template name or a variant id.\",\"level\":\"level {level}\",\"levels\":\"level {min}–{max}\",\"boss\":\"boss\",\"modded\":\"added by a mod\",\"kind\":{\"enemy\":\"Enemies\",\"wildlife\":\"Wildlife\",\"animal\":\"Animals\",\"villager\":\"Villagers\",\"misc\":\"Other creatures\"},\"emptyHint\":\"This server listed no creatures. A template name works with the # button.\"},\"spot\":{\"button\":\"Pick on the map\",\"title\":\"Pick a spot on the map\",\"titleFor\":\"Pick a spot on the map: {what}\",\"hint\":\"Click a spot, a marker, a player, a waypoint or an altar on the map, then choose “Use this spot”.\",\"use\":\"Use this spot\",\"noHeight\":\"The map has no height for this spot: enter y (the height) yourself.\"},\"player\":{\"placeholder\":\"Search players by name\",\"raw\":\"SteamID64 (17 digits)\",\"online\":\"online\",\"inWorld\":\"In the world\",\"seen\":\"Seen before\",\"add\":\"Add a player: search by name, or paste a SteamID64\",\"open\":\"Open a player: search by name, or paste a SteamID64\",\"emptyHint\":\"Players show here once they have been on the server. A SteamID64 works with the # button.\",\"here\":\"Where a player stands\"},\"node\":{\"placeholder\":\"Search permission nodes\",\"raw\":\"A node, e.g. claims.command.claim or claims.*\"},\"entry\":{\"raw\":\"Entry name or 0x id\",\"all\":\"All\"},\"item\":{\"raw\":\"Item number, e.g. #471823515\",\"rawName\":\"Debug name, or a Kiln id (mod:name)\",\"stack\":\"stacks to {n}\",\"blueprint\":\"blueprint\",\"category\":{\"Customization\":\"Customization\",\"Equipment\":\"Armor\",\"Weapons\":\"Weapons\",\"Tools\":\"Tools\",\"Instrument\":\"Instruments\",\"FishingRod\":\"Fishing rods\",\"BuildTools\":\"Building tools\",\"Consumables\":\"Consumables\",\"Ammunition\":\"Ammunition\",\"Materials\":\"Materials\",\"Blueprints\":\"Blueprints\",\"Currency\":\"Currency\",\"Collectibles\":\"Collectibles\",\"AnimalFood\":\"Animal food\",\"WeaponGem\":\"Weapon gems\",\"ColorPalette\":\"Dyes\"}},\"name\":{\"guess\":\"A readable guess made from the game's internal name: no display name is known for this one.\"},\"typeHint\":\"By name. An id works too: paste it, or use the # button.\",\"noneTitle\":\"No match for “{text}”\",\"emptyTitle\":\"Nothing to choose from yet\",\"emptyHint\":\"If you know the id, the # button takes it as it is.\",\"noneClosed\":\"Nothing matches. Try another word.\",\"team\":{\"members\":\"{n} member(s)\"}},\"crashes\":{\"title\":\"Crash reports\",\"sub\":\"Kiln writes one when a mod or Kiln itself faults: the mod, the exception, the mod list and the log around it.\",\"noOp\":\"This server's Kiln.Admin has no 'crash_reports' op; the list comes from the server folder.\",\"reports\":\"Reports\",\"reportsSub\":\"{n} · newest first\",\"new\":\"new\",\"empty\":\"No crash reports\",\"emptyHint\":\"kiln/crash-reports is empty. That's good.\",\"filterLabel\":\"Filter lines\",\"filterPlaceholder\":\"Filter lines…\",\"openOnServer\":\"Open kiln/crash-reports/{name} on the server to read it (the text needs Kiln.Admin's crash_reports op).\",\"first200\":\"The first 200 KB.\",\"pick\":\"Pick a report\"},\"saves\":{\"matchExact\":\"mod data matches the world file\",\"matchNone\":\"no mod data yet\",\"matchOlder\":\"mod data is older than the world file\",\"matchNewer\":\"mod data is newer than the world file\",\"saved\":\"World saved (revision {revision}, {ms} ms)\",\"backedUp\":\"Backed up: {folder}\",\"revisionDetail\":\"revision {revision}\",\"restoreStaged\":\"Restore of {folder} staged\",\"restoreStagedDetail\":\"It applies at the next server start.\",\"restoreCanceled\":\"Staged restore canceled\",\"nothingStaged\":\"Nothing was staged\",\"nameRule\":\"Backup names: letters, digits, - _ . (up to 64), not starting with a dot.\",\"restoreTitle\":\"Restore this world at the next start?\",\"stageRestore\":\"Stage the restore\",\"restoreBody\":\"Nothing changes now. The {next}, Kiln replaces the world with {folder} (revision {revision}, {time}) before the game opens it.\",\"restoreNext\":\"next time the server starts\",\"restoreLost\":\"Everything built, mined or found since then is lost\",\"restoreLostBody\":\"{lost}. The files it replaces are kept in {path}.\",\"restoreLostPlayers\":{\"one\":\"{lost}, including what the {count} player online now are doing. The files it replaces are kept in {path}.\",\"other\":\"{lost}, including what the {count} players online now are doing. The files it replaces are kept in {path}.\"},\"restoreCancelHint\":\"Until then you can cancel it here. Restart the server to restore now.\",\"restartTitle\":\"Restart the server?\",\"restartOnline\":{\"one\":\"{count} player is online and will be disconnected. \",\"other\":\"{count} players are online and will be disconnected. \"},\"restartBody\":\"It saves, shuts down and starts again.\",\"restartBodyRestore\":\"It saves, shuts down and starts again, restoring {name}.\",\"restart\":\"Restart\",\"restarting\":\"Restarting the server\",\"restartFailed\":\"Couldn't restart from here\",\"title\":\"Saves\",\"sub\":\"The world file together with the mod data that belongs to it (kiln.saves).\",\"saveNowTip\":\"Ask the game to save the world now\",\"saveNow\":\"Save now\",\"what\":\"Kiln saves\",\"stagedTitle\":\"A restore is staged: {name}\",\"cancelRestore\":\"Cancel restore\",\"restartNow\":\"Restart now\",\"stagedBody\":\"Nothing has changed yet. At the next server start Kiln puts that world back before the game opens it; the files it replaces are kept in kiln/backups/_before-restore-….\",\"worldSave\":\"World save\",\"kvWorld\":\"World\",\"worldValue\":\"{world} · revision {revision} · {state}\",\"kvLastSaved\":\"Last saved\",\"lastSavedDetail\":\"({reason}; the game saves every {seconds} s)\",\"kvModData\":\"Mod data\",\"generation\":\"· generation {generation}\",\"kvSession\":\"This session\",\"written\":\"{written} saves written\",\"failed\":\", {failed} failed\",\"backups\":\"Kiln backups\",\"backupsSub\":\"kiln/backups: saves first, then copies the world file and its mod data\",\"backupName\":\"Backup name\",\"backUp\":\"Back up\",\"backupsTable\":\"Backups\",\"colWhen\":\"When\",\"colBackup\":\"Backup\",\"staged\":\"staged\",\"colRevision\":\"Revision\",\"colSize\":\"Size\",\"size\":\"{bytes} · {files} files\",\"sizeData\":\"{bytes} · {files} files · {data} data\",\"restoreAtNext\":\"Restore at next start…\",\"empty\":\"No Kiln backups yet\",\"emptyHint\":\"Back up now, before trying something risky.\"},\"items\":{\"searching\":\"Searching\",\"found\":\"{n} found\",\"foundMore\":\"{n}+ found\",\"what\":\"Item search\",\"pickAside\":\"Pick an item, then give it to a player or drop it into the world.\",\"searchLabel\":\"Search items\",\"colItem\":\"Item\",\"colKind\":\"Kind\",\"gear\":\"gear\",\"stacks\":\"stacks\",\"colId\":\"Id\",\"searchingDot\":\"Searching.\",\"noMatch\":\"No item matches that.\",\"typeTwo\":\"Type two letters or more: wood, sword, shroud.\",\"onlyRoom\":\"Only room for {given}.\",\"dropped\":\"Dropped {item}\",\"entityDetail\":\"Entity {entity}.\",\"pickPlayer\":\"Pick a player.\",\"giveTo\":\"Give to\",\"levelPlaceholder\":\"item's\",\"rarityOwn\":\"Item's own\",\"needsOnline\":\"Needs someone online.\",\"toPlayer\":\"To {name}.\",\"noGiveOp\":\"This Kiln.Admin has no give_item op.\",\"dropTitle\":\"Drop into the world\",\"dropHint\":\"A loot bag on the ground.\",\"where\":\"Where\",\"atPlayer\":\"At {name}\",\"atCoords\":\"At coordinates\",\"amountDrop\":\"Amount to drop\",\"drop\":\"Drop\"},\"gameData\":{\"title\":\"Game data\",\"section\":\"{section} {count}\",\"sectionChanged\":\"{section} {count} ({changed} changed)\",\"sub\":\"Templates, arsenals, sequences, buffs, perks, skills and item data\",\"search\":\"Search\",\"searchSub\":\"By name, 0x id or GUID\",\"sectionLabel\":\"Section\",\"pickPlaceholder\":\"Search entries by name, 0x id or GUID\",\"browseHint\":\"Search every section above, or pick a section to list its entries.\",\"resetAll\":\"Reset the entry\",\"resetAllTip\":\"Take every change Kiln.Admin made to this entry off\",\"entries\":\"Entries\",\"nothingFound\":\"Nothing found\",\"nothingFoundHint\":\"Try a shorter name.\",\"entry\":\"Entry\",\"changed\":\"changed\",\"clone\":\"clone\",\"noEntry\":\"No entry picked\",\"noEntryHint\":\"Search a section and click an entry.\",\"valuesHint\":\"Values are pack JSON: numbers, names, flag lists, objects, {{\\\"mul\\\": 1.5}}. They are Kiln.Admin's: they go back when Kiln.Admin reloads or the server restarts.\",\"setDone\":\"Set: {n} value(s) changed\",\"nothingToReset\":\"Nothing of Kiln.Admin's to reset\",\"path\":\"Path\",\"pathPlaceholder\":\"path (e.g. Health.max)\",\"value\":\"Value\",\"valuePlaceholder\":\"value: 120, {{\\\"mul\\\": 1.5}}\",\"set\":\"Set\",\"fieldInfo\":\"{type}: {value} (game: {original})\",\"fieldInfoRo\":\"{type}: {value} (game: {original}) · read-only\",\"filterFields\":\"Filter fields\",\"filterFieldsPlaceholder\":\"filter fields…\"},\"spawn\":{\"removed\":\"Removed {n}\",\"countRange\":\"Spawn 1 to {max} at a time.\",\"countMin\":\"Spawn 1 or more at a time.\",\"notGuid\":\"That isn't a creature template GUID.\",\"strengthIgnored\":\"This server's Kiln is too old to set a level, health or damage when spawning, so they were spawned without. Update Kiln on the server.\",\"spawned\":\"Spawned {spawned} × {label}\",\"spawnedFailed\":\"Spawned {spawned} × {label}, {failed} failed\",\"title\":\"Spawn\",\"sub\":\"{alive} spawned from here alive, {known} creature types known. Everything spawned here can be removed again.\",\"subLoaded\":\"{alive} spawned from here alive, {known} creature types known, {loaded} enemies loaded. Everything spawned here can be removed again.\",\"what\":\"Spawning\",\"pickCreature\":\"Pick a creature from the list, or paste a template GUID.\",\"formTitle\":\"Spawn a creature\",\"creature\":\"Creature\",\"searchCreatures\":\"Search {n} creatures, or a GUID\",\"pasteGuid\":\"Paste a template GUID\",\"nextTo\":\"Next to {name}\",\"howMany\":\"How many, 1 to 20\",\"spread\":\"Spread, metres\",\"noCatalog\":\"No local creature catalog: the list holds the enemy types the server has seen near players.\",\"alive\":{\"one\":\"{count} spawned from here is alive.\",\"other\":\"{count} spawned from here are alive.\"},\"removeTitle\":\"Remove spawned creatures?\",\"removeBody\":\"Removes every creature spawned through Kiln.Admin since it loaded ({n} alive).\",\"removeN\":\"Remove {n} spawned\",\"removeNone\":\"Remove  spawned\",\"seenTitle\":\"Seen near players\",\"seenSub\":\"Enemy types the server reported. Name them for the picker.\",\"seenTable\":\"Seen enemy types\",\"colName\":\"Name\",\"nameFor\":\"Name for {name}\",\"colTemplate\":\"Template\",\"colSeen\":\"Seen\",\"spawnOne\":\"Spawn 1\",\"seenEmpty\":\"No enemies seen yet. The server learns the types it sees around the spawn point.\",\"notScanned\":\"Not scanned yet.\"},\"combat\":{\"originGame\":\"in combat\",\"originKiln\":\"by an admin action\",\"originOther\":\"fall, drowning or the like\",\"title\":\"Combat\",\"sub\":\"Health, healing, god mode and kills; who died to what.\",\"what\":\"Combat tools\",\"inWorld\":\"In the world\",\"inWorldSub\":\"Health updates with every state push\",\"nobody\":\"Nobody is in the world\",\"nobodyHint\":\"Players show up here while they're connected. Use the entity tools below for NPCs and creatures.\",\"footHint\":\"God mode is held by Kiln.Admin: it ends when Kiln.Admin reloads or the server restarts. Killing leaves the usual tombstone.\",\"healed\":\"Healed {name} (+{n})\",\"noEffect\":\"{name}: no effect\",\"godBadge\":\"god mode\",\"dead\":\"dead\",\"healthUnknown\":\"health unknown\",\"fullHealth\":\"Already at full health\",\"killBody\":\"{name} dies at once and respawns as after any death, leaving a tombstone with their things as the server's death rules say.\",\"killMore\":\"Kill…\",\"hit\":\"Hit: {state}, health {health}\",\"hitKilled\":\"Hit: {state}, health {health} (killed)\",\"entityKilled\":\"Entity {entity} killed\",\"anyEntity\":\"Any entity\",\"anyEntitySub\":\"NPCs, villagers, creatures: by entity id (from Spawn, the map or the creature list)\",\"entityId\":\"Entity id\",\"entityIdPlaceholder\":\"entity id\",\"readHealth\":\"Read health\",\"invulnerable\":\"invulnerable\",\"damage\":\"Damage\",\"killEntityTitle\":\"Kill entity {entity}?\",\"killEntityBody\":\"A killing blow without credit. Players respawn; creatures drop their loot as usual.\",\"radiusRange\":\"Radius: 1 to 500 m.\",\"nearby\":\"Creatures nearby\",\"nearbySub\":\"{n} within {radius} m · {total} loaded on the server\",\"nearbyHint\":\"Scans NetworkEnemy entities around a point\",\"around\":\"Around\",\"aroundPlayer\":\"Around {name}\",\"aroundCoords\":\"Around coordinates\",\"scan\":\"Scan\",\"colEntity\":\"Entity\",\"noCreatures\":\"No creatures there\",\"nobodyKiller\":\"nobody ({origin})\",\"entityLower\":\"entity {entity}\",\"deaths\":\"Deaths\",\"deathsSub\":\"Kept by the launcher from kiln.combat's death events; newest first\",\"playerLower\":\"player {entity}\",\"killedBy\":\"Killed by\",\"noDeathsHint\":\"Kiln reports each player death with who or what dealt the killing blow.\"},\"creatures\":{\"lootMin\":\"Loot slots, at least\",\"lootMax\":\"Loot slots, at most\",\"targetPick\":\"A player, or an entity id\",\"anyKind\":\"Any kind\",\"title\":\"Creatures\",\"sub\":\"{templates} templates, {creatures} changed, {changes} by mods.\",\"creatureCount\":{\"one\":\"{count} creature\",\"other\":\"{count} creatures\"},\"changeCount\":{\"one\":\"{count} change\",\"other\":\"{count} changes\"},\"subNone\":\"Kiln.Creatures: catalog, values, AI and commands.\",\"what\":\"Creature tools\",\"footHint\":\"Values set here are Kiln.Admin's: they go back to the game's (or another mod's) when Kiln.Admin reloads or the server restarts. Spawned creatures stay.\",\"nearby\":\"Nearby\",\"nearbySub\":\"{n} within {radius} m\",\"nearbyHint\":\"Creatures, villagers and animals around a point\",\"nothingHere\":\"Nothing here\",\"nothingHereHint\":\"Try a larger radius or another spot.\",\"fieldSet\":\"{field} set\",\"resetDone\":\"Reset: {n} change(s) undone\",\"actionSent\":\"{action} sent\",\"enterValue\":\"Enter a value.\",\"giveTarget\":\"Give the target entity.\",\"attackTitle\":\"Send {name} to attack {target}?\",\"attackBody\":\"The creature attacks that entity at once.\",\"attack\":\"Attack\",\"inspect\":\"Inspect\",\"inspectSub\":\"Click a creature in the list, or give an entity id\",\"layers\":\"{n} change(s)\",\"levelUpTo\":\"{level} (up to {max})\",\"kvStats\":\"Scale · XP · speed · damage\",\"kvHome\":\"Home\",\"kvTarget\":\"Target\",\"kvFeaturesOff\":\"Features off\",\"kvLoot\":\"Loot\",\"lootSlots\":\"{min}-{max} slot(s)\",\"field\":\"Field\",\"valuePlaceholder\":\"value\",\"command\":\"Command\",\"targetEntity\":\"Target entity\",\"targetPlaceholder\":\"target entity\",\"noneTitle\":\"No creature picked\",\"noneHint\":\"Scan nearby or spawn one from the catalog.\",\"spawned\":\"Spawned {n}: {list}\",\"catalog\":\"Catalog\",\"templates\":\"{n} template(s)\",\"catalogHint\":\"Every creature and NPC template the server knows\",\"searchNames\":\"Search names\",\"count\":\"Count\",\"catalogTable\":\"Creature catalog\",\"faction\":\"Faction\",\"boss\":\"boss\"},\"spawners\":{\"title\":\"Spawners\",\"sub\":\"{n} spawners · {alive} creatures alive\",\"subNone\":\"Spots that keep creatures alive while players are near\",\"what_\":\"Spawners and places\",\"listTitle\":\"Spawners\",\"listSub\":\"Each keeps its creatures up while a player is within its radius\",\"add\":\"Add spawner\",\"noneTitle\":\"No spawners yet\",\"noneHint\":\"Add one: what, where, how many, and how soon a dead one comes back.\",\"name\":\"Name\",\"what\":\"Creature\",\"whatPlaceholder\":\"Variant id or template name\",\"whatHint\":\"Search the server's creatures by name; variants a mod registered are listed too. The # button takes a template name or a variant id as it is.\",\"where\":\"Where\",\"whereHint\":\"A saved place moves the spawner with it; a player's position is taken now.\",\"place\":\"Place\",\"count\":\"Count\",\"level\":\"Level\",\"health\":\"Health\",\"damage\":\"Damage\",\"gameValue\":\"game\",\"respawn\":\"Respawn delay\",\"radius\":\"Radius\",\"radiusM\":\"Radius (m)\",\"spread\":\"Spread\",\"enabled\":\"On\",\"alive\":\"Alive\",\"active\":\"Player near\",\"asleep\":\"Waiting for a player\",\"nextRespawn\":\"Next respawn\",\"soon\":\"any moment\",\"inDur\":\"in {dur}\",\"edit\":\"Edit\",\"resetDone\":\"Spawner reset: it starts over with the next player\",\"removed\":\"Spawner removed\",\"removeTitle\":\"Remove spawner {name}?\",\"removeBody\":\"Its creatures go now.\",\"newTitle\":\"New spawner\",\"editTitle\":\"Edit {name}\",\"formSub\":\"Changing the creature, where, count or level/health/damage replaces its creatures\",\"rulesHint\":\"A dead creature comes back after {respawn} while a player is within {radius} m. Its creatures go 2 minutes after the last player is more than {keep} m away. They are never saved.\",\"saved\":\"Spawner {name} saved\",\"outOfRange\":\"{field}: {min} to {max}\",\"atLeast\":\"{field}: {min} or more\",\"above\":\"{field}: more than {min}\",\"nameRule\":\"{field}: 1 to {max} characters\",\"fieldMissing\":\"Give a {field}\",\"playerGone\":\"That player is not in the world any more\",\"atPlace\":\"At place {name}\",\"placesTitle\":\"Places\",\"placesSub\":\"{n} of {max} · named spots for spawners, raids and teleports\",\"placeName\":\"Place name\",\"note\":\"Note\",\"noteLong\":\"A note is at most {max} characters\",\"savePlace\":\"Save place\",\"placeSaved\":\"Place {name} saved\",\"position\":\"Position\",\"teleport\":\"Teleport here\",\"teleported\":\"Teleported\",\"teleportWho\":\"Teleport:\",\"noPlaces\":\"No places yet\",\"noPlacesHint\":\"Save the spot a player stands on, or type coordinates.\",\"removePlaceTitle\":\"Remove place {name}?\",\"removePlaceBody\":\"A place a spawner or raid uses cannot be removed: change those first.\",\"summonTitle\":\"Summon now\",\"summonSub\":\"Creatures right away, with their own level, health and damage\",\"summonHint\":\"Summoned creatures stay until they die (they are saved like any creature the game keeps). Level, health and damage go back to the game's if Kiln.Admin unloads.\",\"summon\":\"Summon\",\"footHint\":\"Spawners and raids together bring at most 16 new creatures a second. Their creatures are not saved and disappear when Kiln.Admin unloads.\"},\"raids\":{\"title\":\"Raids\",\"sub\":\"{groups} groups · {raids} raids · {running} running\",\"what_\":\"Raids and groups\",\"activeTitle\":\"Running now\",\"activeSub\":\"{n} running\",\"noneRunning\":\"No raid is running\",\"noneRunningHint\":\"Launch a raid or a group below.\",\"stopAll\":\"Stop all\",\"stopAllTitle\":\"Stop every raid?\",\"stopBody\":\"Their creatures go now.\",\"stop\":\"Stop\",\"stopped\":\"Raid stopped\",\"name\":\"Name\",\"when\":\"When\",\"aliveOf\":\"{alive} up of {total} · {killed} down\",\"endsIn\":\"ends in {dur}\",\"phaseWarning\":\"Warning\",\"phaseSpawning\":\"Arriving\",\"phaseFighting\":\"Fighting\",\"phaseOver\":\"Over\",\"raidsTitle\":\"Raids\",\"raidsSub\":\"A group sent at a zone or a place, by hand or on a schedule\",\"addRaid\":\"Add raid\",\"noRaids\":\"No raids yet\",\"noRaidsHint\":\"Add one: a group, a target and, if you like, a schedule.\",\"groupsFirst\":\"Make a group first (below).\",\"schedule\":\"Schedule\",\"byHand\":\"by hand\",\"waiting\":\"Due: waiting for a player\",\"everyN\":\"every {dur}\",\"launch\":\"Launch\",\"launchTitle\":\"Launch {name} now?\",\"launchBody\":\"Players get a {warn}-second warning first (0: none).\",\"launched\":\"{name} launched: {n} creatures\",\"removeRaidTitle\":\"Remove raid {name}?\",\"removeRaidBody\":\"If it is running, its creatures go now.\",\"newRaidTitle\":\"New raid\",\"editRaidTitle\":\"Edit {name}\",\"raidFormSub\":\"A raid ends when its creatures are all dead, or after 15 minutes\",\"group\":\"Group\",\"groupOption\":\"{name} ({n})\",\"target\":\"Target\",\"pickTarget\":\"Pick a zone or place\",\"noTargets\":\"Add a zone or a place first\",\"zoneOption\":\"Zone {name}\",\"scheduled\":\"On a schedule\",\"every\":\"Every\",\"everyHint\":\"{min} to {max} minutes\",\"everyHintMin\":\"{min} or more minutes\",\"onlyOccupied\":\"Only while a player is there\",\"onlyOccupiedHint\":\"When it is due and nobody is inside, it waits for the next player.\",\"warn\":\"Warning\",\"warnS\":\"Warning (s)\",\"warnHint\":\"A broadcast to everyone this long before the creatures come (0: none).\",\"saved\":\"Raid {name} saved\",\"groupsTitle\":\"Groups\",\"groupsSub\":\"{n} of {max} · enemy groups for raids\",\"groupsCount\":{\"one\":\"{count} enemy group for raids\",\"other\":\"{count} enemy groups for raids\"},\"addGroup\":\"Add group\",\"launchAt\":\"Launch a group at:\",\"launchNow\":\"Launch now\",\"noGroups\":\"No groups yet\",\"noGroupsHint\":\"A group is a list of creatures: what, how many, level, health, damage and loot.\",\"lines\":\"Creatures\",\"loot\":\"Loot\",\"lootGame\":\"The game's\",\"lootNone\":\"None\",\"lootLabels\":\"Loot labels (GUID)\",\"newGroupTitle\":\"New group\",\"editGroupTitle\":\"Edit {name}\",\"groupFormSub\":\"Up to {max} lines\",\"addLine\":\"Add a line\",\"groupSaved\":\"Group {name} saved\",\"footHint\":\"Raids spawn at the target and go for the nearest player inside it (or close by). A raid that is not over after {minutes} minutes ends and takes its creatures away.\",\"lineN\":\"Line {n}\",\"removeLine\":\"Remove line {n}\"},\"configs\":{\"empty\":\"(empty)\",\"on\":\"on\",\"off\":\"off\",\"reread\":\"Re-read {id}\",\"badPath\":\"Unexpected characters in the setting's path.\",\"listMax\":\"Lists hold up to 500 values.\",\"textMax\":\"Text up to 2000 characters.\",\"appliesNext\":\"applies when the mod loads next\",\"title\":\"Mod configs\",\"sub\":\"Settings of the Kiln mods on the server, from their config files. Each change is checked by Kiln and applied while the server runs.\",\"tabs\":\"Configs\",\"tabError\":\" error\",\"tabCorrected\":\" corrected\",\"none\":\"No mod configs\",\"noneHint\":\"Mods that register a config show up here.\",\"cardSub\":\"config {id} of mod {mod} · {kind} · {file}\",\"cardSubRead\":\"config {id} of mod {mod} · {kind} · {file} · read {ago}\",\"filterLabel\":\"Filter settings\",\"filterPlaceholder\":\"Filter…\",\"rereadTip\":\"Read the file again (Kiln also does this by itself when it changes)\",\"rereadFile\":\"Re-read file\",\"errorTitle\":\"The file has an error, so Kiln keeps the previous values\",\"errorBody\":\"{error} Fix the file by hand, or set a value here: Kiln then writes the file again in full.\",\"correctedTitle\":\"Kiln corrected the file when it read it\",\"pendingNote\":\"Saved values marked “pending” keep their running value until the mod loads again (reload it on the Mods page).\",\"pick\":\"Pick a config\",\"pickHint\":\"Changes are checked by Kiln (types, ranges, options), written to the file with its comments and applied at once.\"},\"locks\":{\"view\":\"Settings or locked for players\",\"tabSettings\":\"Settings\",\"tabLocks\":\"Locked for players\",\"sub\":\"Lock the mod settings players have to take from this server. A locked setting runs with the server’s value on every Kiln player while they are connected.\",\"subStopped\":\"The server is stopped: changes go to its locked-settings file and apply at the next start.\",\"lockAll\":\"Lock all mod settings\",\"lockAllSub\":\"Players on this server use the server’s values while they are connected; their own come back when they leave.\",\"errorTitle\":\"The lock file has an error\",\"errorBody\":\"{error}\",\"skippedTitle\":\"Too big to send\",\"skippedBody\":\"These configs are over the size of one message, so players keep their own: {ids}\",\"filterLabel\":\"Filter mods and settings\",\"filterPlaceholder\":\"Filter…\",\"summary\":\"{locked} of {total} settings locked\",\"serving\":{\"one\":\"{count} config sent to players now\",\"other\":\"{count} configs sent to players now\"},\"none\":\"No mod settings to lock\",\"noneHint\":\"Mods that register a config show up here.\",\"noMatch\":\"Nothing matches that.\",\"noSettings\":\"No settings\",\"showMod\":\"Show the configs of {name}\",\"showConfig\":\"Show the settings in {name}\",\"count\":\"{locked} of {total} locked\",\"lockThing\":\"Lock {name}\",\"kindCommon\":\"Shared\",\"kindServer\":\"Server\",\"kindClient\":\"Each player’s own\",\"kindCommonTip\":\"A config the server and every player read\",\"kindServerTip\":\"A config only the server reads\",\"kindClientTip\":\"A config each player keeps on their own PC; a player normally keeps their own values\",\"perWorld\":\"Per world\",\"perWorldTip\":\"This config has its own values for each world\",\"srcFile\":\"From the server’s file\",\"srcDefaults\":\"Defaults: no file on the server yet\",\"cfgError\":\"Can’t be read\",\"notOnServer\":\"Not on the server: players keep their own\",\"useMine\":\"Use my settings\",\"copied\":\"Copied {id} to the server\",\"copiedLater\":\"It shows here in a few seconds.\",\"hintPersonal\":\"The mod’s author: the player’s own choice\",\"hintPersonalWhy\":\"The mod’s author: the player’s own choice ({why})\",\"hintSynced\":\"Synced by the mod\",\"by\":{\"lockAll\":\"Locked because Lock all is on\",\"mod\":\"Set for the whole mod\",\"config\":\"Set for the whole config\",\"entry\":\"Set for this setting\",\"synced\":\"Locked because the mod syncs it\",\"never\":\"Kiln never locks this\",\"none\":\"Not locked: the player’s own\"},\"said\":{\"locked\":\"{name}: locked\",\"unlocked\":\"{name}: unlocked\",\"allOn\":\"All mod settings locked\",\"allOff\":\"Lock all is off\"},\"fileNote\":\"The rules are saved in {file}.\",\"cantRead\":\"Can’t read the server’s configs\"},\"content\":{\"kindItems\":\"Items\",\"kindRecipes\":\"Recipes\",\"kindLoot\":\"Loot\",\"kindDrops\":\"Drop tables\",\"title\":\"Content\",\"sub\":\"The game's items, recipes, loot and drop tables as Kiln sees them: what mods and data packs changed, and single values to try out.\",\"what\":\"Content tools\",\"tempTitle\":\"Changes made here are temporary\",\"tempBody\":\"They belong to Kiln.Admin and come off when it reloads or the server restarts. Some (stack sizes, recipes, item stats) also look different on players' unmodded games. For a lasting change, put it in a mod's {path} data pack.\",\"statRegistries\":\"Registries\",\"ready\":\"ready\",\"loadingState\":\"loading\",\"statLoot\":\"{n} with random loot\",\"statDrops\":\"{n} drop tables loaded\",\"statChanged\":\"Changed fields\",\"statChangedSub\":\"by mods, packs and here\",\"dataPacks\":\"Data packs\",\"statPacks\":\"{errors} errors · {conflicts} conflicts\",\"statPacksGuard\":\"{errors} errors · {conflicts} conflicts · stack guard on\",\"lookUp\":\"Look up\",\"newContent\":\"New content\",\"registry\":\"Registry\",\"pickPlaceholder\":\"Search entries by name\",\"anyOfCategory\":\"any item of category {category}\",\"languages\":\"Languages\",\"debugHint\":\"By the name players see or the game's own debug name; ids work too.\",\"lookEmpty\":\"Look something up\",\"lookEmptyHint\":\"Search above, then read and change its fields.\",\"readingName\":\"Reading {name}…\",\"untilReload\":\"until Kiln.Admin reloads or the server restarts\",\"changedTip\":\"At least one field differs from the game's value\",\"needs\":\"Needs\",\"makes\":\"Makes\",\"chance\":\"Chance\",\"weight\":\"Weight\",\"filterFieldsPlaceholder\":\"Filter fields…\",\"changeableOnly\":\"Changeable only\",\"changedOnly\":\"Changed only\",\"fieldsCount\":\"{n} of {total} fields\",\"now\":\"Now\",\"gameValue\":\"Game's value\",\"typeReadOnly\":\"{type} · read-only\",\"none\":\"(none)\",\"resetTip\":\"Take Kiln.Admin's change off (changes by other mods stay)\",\"backTo\":\"{name}.{path} back to {value}\",\"noFieldMatches\":\"No field matches\",\"first200\":\"The first 200 of {n}; filter to narrow it down.\",\"needNumber\":\"A number, please\",\"needWhole\":\"A whole number, please\",\"textMax\":\"Text up to 2000 characters\",\"setTemporary\":\"{entry}.{field} = {value} (temporary)\",\"fieldRule\":\"Field: a path like maxStackSize or equipment.slot\",\"singleSub\":\"This server's Kiln.Admin can't list fields yet: one field at a time\",\"fieldPlaceholder\":\"field (maxStackSize)\",\"read\":\"Read\",\"nowGame\":\"Now {value}, game's {original}\",\"newValue\":\"New value\",\"newValuePlaceholder\":\"new value\",\"packsApplied\":\"Data packs applied again\",\"packsSub\":\"Every mod's content/*.json\",\"reapplyTip\":\"Read every mod's content/*.json again and re-apply\",\"reapply\":\"Re-apply packs\",\"applied\":\"{n} applied\",\"errors\":\"{n} errors\",\"warnings\":\"{n} warnings\",\"noPacks\":\"No data packs\",\"noPacksHint\":\"No mod ships content/*.json.\",\"skipped\":\"Skipped: {list}\",\"conflicts\":\"Conflicts\",\"conflictsSub\":\"Two owners set one field; the later one wins\",\"conflict\":\"{winnerValue} from {winner} · beats {loserValue} from {loser}\",\"noConflicts\":\"No conflicts\",\"syncTitle\":\"Content sync to Kiln clients\",\"syncServing\":\"Serving state {state}: {fields} fields, {bytes} bytes in {parts} parts.\",\"syncNothing\":\"Nothing to send: no content changes need syncing right now.\",\"defsTitle\":\"New content from mods\",\"defsSub\":\"Items and recipes mods define (kiln.content definitions)\",\"defsTable\":\"Definitions\",\"basedOn\":\"Based on\",\"mod\":\"Mod\",\"noDefs\":\"No mod defines new content\",\"noDefsOp\":\"content_definitions is not available\"},\"permissions\":{\"title\":\"Permissions\",\"sub\":\"Who may use which mod features and commands. Kiln groups hold rules; players get groups through their server user group or one by one.\",\"tabGroups\":\"Groups\",\"tabCheck\":\"Check\",\"tabNodes\":\"Nodes\",\"readFailed\":\"Couldn't read the permissions\",\"everyNodeOf\":\"every node of {mod}\",\"everyNode\":\"every node (not console-only ones)\",\"noRules\":\"no rules\",\"denied\":\"denied\",\"allowed\":\"allowed\",\"removeRule\":\"Remove this rule\",\"node\":\"Node\",\"nodePlaceholder\":\"mymod.command.home or mymod.*\",\"allowOrDeny\":\"Allow or deny\",\"allow\":\"Allow\",\"deny\":\"Deny\",\"addRule\":\"Add rule\",\"groupRule\":\"Group names: 1 to 40 of A-Z a-z 0-9 _ : -\",\"created\":\"Created group {group}\",\"kilnGroups\":\"Kiln groups\",\"newGroup\":\"New group\",\"newGroupPlaceholder\":\"new group name\",\"create\":\"Create\",\"everyPlayerTip\":\"Every player is in it\",\"everyPlayer\":\"every player\",\"countsAdmin\":\"counts as admin\",\"groupAdminOn\":\"{group}: counts as admin\",\"groupAdminOff\":\"{group}: no longer admin\",\"defaultNoRemove\":\"The default group can't be removed\",\"removeGroupTitle\":\"Remove the group {group}?\",\"removeGroupBody\":\"Its rules go, and players and user groups lose their membership.\",\"removedGroup\":\"Removed group {group}\",\"inherits\":\"Inherits\",\"stopInheriting\":\"Stop inheriting\",\"noLongerInherits\":\"{group} no longer inherits {other}\",\"nothing\":\"nothing\",\"inherit\":\"Inherit\",\"nowInherits\":\"{group} now inherits {other}\",\"inheritAdd\":\"+ inherit…\",\"rules\":\"Rules\",\"removedRule\":\"{who}: removed {node}\",\"groupAllows\":\"{group}: allows {node}\",\"groupDenies\":\"{group}: denys {node}\",\"serverUserGroups\":\"Server user groups\",\"serverUserGroupsSub\":\"The password groups of enshrouded_server.json, mapped to Kiln groups\",\"userGroups\":\"User groups\",\"userGroup\":\"User group\",\"noRights\":\"no rights\",\"sameRights\":\"Same rights as {list}: Kiln can't tell them apart\",\"userGroupMapped\":\"User group {name} → {groups}\",\"noKilnGroup\":\"no Kiln group\",\"noUserGroups\":\"No user groups\",\"noUserGroupsHint\":\"The server config has no user groups.\",\"howItWorks\":\"A player's own rules come first, then their groups': their own, the ones their user group maps to, {group}, and what those inherit. The most specific rule wins (exact, then the longest {prefix}, then {star}); a deny wins a tie. No rule: the node's own level decides.\",\"kickBanAdmin\":\"Players whose user group may kick and ban count as admins.\",\"theFile\":\"The file\",\"reread\":\"Re-read permissions.json\",\"rereadNow\":\"Re-read now\",\"fileHint\":\"You can also edit it by hand: Kiln reads it again within a second.\",\"on\":\"on\",\"noPlayers\":\"No players\",\"noPlayersHint\":\"Players appear once they have joined while the launcher watched, or once they have rules.\",\"sidNote\":\"{sid} · note \\\"{note}\\\"\",\"checkNode\":\"Check a node…\",\"adminBadge\":\"admin\",\"ugVia\":\"{group} → {via}\",\"ugNone\":\"{group} (mapped to no Kiln group)\",\"ambiguous\":\"ambiguous: {list}\",\"orSep\":\" or \",\"noneMatches\":\"none matches these rights\",\"lastSeen\":\"Last seen {ago}\",\"takeOut\":\"Take out of this group\",\"left\":\"{who} left {group}\",\"onlyEveryone\":\"only the groups everyone gets\",\"addToGroup\":\"Add to group\",\"joined\":\"{who} joined {group}\",\"addToGroupOption\":\"+ add to group…\",\"ownRules\":\"Own rules\",\"playerAllowed\":\"{who}: allowed {node}\",\"playerDenied\":\"{who}: denyed {node}\",\"ownBeats\":\"A player's own rules beat every group rule.\",\"fromDefault\":\"the node's default: {level}\",\"fromPlayer\":\"the player's own rule\",\"fromGroup\":\"group {group}\",\"pickOrSid\":\"Pick a player or give a SteamID64.\",\"checkTitle\":\"Check a permission\",\"checkSub\":\"As Kiln decides it right now\",\"playerOption\":\"Player…\",\"nodeCheckPlaceholder\":\"node, e.g. mymod.command.home\",\"allowedCap\":\"Allowed\",\"deniedCap\":\"Denied\",\"forWho\":\"for {who}\",\"decidedBy\":\"Decided by\",\"ruleX\":\"rule {rule}\",\"noRuleMatched\":\"no rule matched\",\"nodeLevel\":\"Node level\",\"registered\":\"Registered nodes\",\"registeredSub\":\"What loaded mods ask for; commands register <mod>.command.<name>\",\"default\":\"Default\",\"what\":\"What\",\"checkMore\":\"Check…\",\"noNodes\":\"No nodes registered\"},\"teams\":{\"title\":\"Teams & PvP\",\"sub\":\"{n} of {max} teams. Teams own bases and locks, and decide who can hit whom when PvP is on.\",\"subCount\":{\"one\":\"{count} team. Teams own bases and locks, and decide who can hit whom when PvP is on.\",\"other\":\"{count} teams. Teams own bases and locks, and decide who can hit whom when PvP is on.\"},\"nameRule\":\"Team name: 1 to {max} characters, no control characters.\",\"colorRule\":\"The colour is #rrggbb.\",\"membersMax\":\"At most {max} members.\",\"leadersRule\":\"Every leader must be a member.\",\"mode\":{\"label\":\"PvP\",\"off\":\"Off\",\"everywhere\":\"Everywhere\",\"arenas\":\"PvP zones only\"},\"modeHint\":{\"off\":\"Players never hurt each other (the game's own rule).\",\"everywhere\":\"Players of different teams, and players with no team, can hurt each other anywhere but in safe zones.\",\"arenas\":\"Players can hurt each other only inside PvP zones, never in safe zones.\"},\"listTitle\":\"Teams\",\"listSub\":\"Members by Steam account; ★ marks a leader.\",\"add\":\"New team\",\"removed\":\"Team removed\",\"noneTitle\":\"No teams yet\",\"noneHint\":\"Make one here, or let players make their own with /team create.\",\"name\":\"Name\",\"byPlayer\":\"made by {name}\",\"members\":\"Members\",\"nobody\":\"Nobody\",\"online\":\"Online\",\"friendlyFire\":\"Friendly fire\",\"on\":\"On\",\"off\":\"Off\",\"edit\":\"Edit\",\"removeTitle\":\"Remove team {name}?\",\"removeBody\":\"Its bases and locks lose their owner and stay protected for admins only. Players keep everything they have.\",\"saved\":\"Saved {name}\",\"inOther\":\"{name} is in team {team}: take them out there first.\",\"editTitle\":\"Team {name}\",\"newTitle\":\"New team\",\"formSub\":\"A player is in one team at most.\",\"color\":\"Colour\",\"membersHint\":\"Leaders can invite and remove members and make other leaders with the /team commands.\",\"leader\":\"Leader\",\"addById\":\"Add by SteamID64\",\"pvpSaved\":\"PvP: {mode}\",\"pvpTitle\":\"PvP\",\"pvpSub\":\"Who can hurt other players. Safe zones always win; set them up on the Zones page.\",\"pvpUnavailable\":\"PvP cannot be turned on here\",\"pvpProblem\":\"PvP has a problem\",\"pvpOnTitle\":\"Turn PvP on ({mode})?\",\"pvpOnBody\":\"Players' weapon, arrow and spell hits will hurt other players. Area spells and summons do not hit players yet.\",\"turnOn\":\"Turn on\",\"playersMayCreate\":\"Players may make teams (/team create)\",\"pvpHint\":\"Checked every few steps from where players stand. Friendly fire is set per team.\",\"pvpStatus\":\"{pairs} hostile pair(s) now; {hits} hit(s) let through since the server started.\",\"nowTitle\":\"Players now\",\"nowSub\":\"Where each player stands for PvP right now.\",\"nowNone\":\"Nobody is online.\",\"player\":\"Player\",\"team\":\"Team\",\"solo\":\"No team\",\"where\":\"Where\",\"whereSafe\":\"Safe zone\",\"whereArena\":\"PvP zone\",\"whereOpen\":\"Open\",\"canHit\":\"Can be hit\",\"yes\":\"Yes\",\"no\":\"No\",\"cmdTitle\":\"Chat commands\",\"cmdSub\":\"Every player can use these; answers are private. Invites last {minutes} minutes.\",\"cmd\":{\"show\":\"your team, its members and your invites\",\"create\":\"make a team you lead (when players may make teams)\",\"invite\":\"invite an online player (leaders)\",\"join\":\"accept an invite\",\"decline\":\"decline an invite\",\"leave\":\"leave your team\",\"remove\":\"take a member out (leaders)\",\"lead\":\"make a member a leader too (leaders)\",\"list\":\"every team on the server\"}},\"bases\":{\"title\":\"Bases\",\"sub\":\"{n} base(s) in the world, {on} protected.\",\"kind\":{\"container\":\"Chests\",\"door\":\"Doors\",\"station\":\"Stations\",\"altar\":\"Flame Altars\",\"bed\":\"Beds\",\"switch\":\"Switches\",\"portal\":\"Portals\",\"npc\":\"NPCs\",\"creature\":\"Animals\",\"misc\":\"Other things\"},\"deny\":{\"interact\":\"Open & use\",\"loot\":\"Loot\",\"transfer\":\"Move items\",\"break\":\"Pick up / dismantle\",\"altar\":\"Flame Altar actions\",\"craft\":\"Craft\"},\"pickDeny\":\"Pick at least one thing the lock refuses.\",\"teamOrPlayers\":\"Give it to a team or to players, not both.\",\"slotsRule\":\"Slots: numbers from 0, like 0, 2-5.\",\"labelRule\":\"Label: up to {max} characters.\",\"teamOwner\":\"team {name}\",\"noOwner\":\"no owner\",\"footHint\":\"The game keeps no owner for a base: these owners are the server's own records, kept by each Flame Altar's id.\",\"listTitle\":\"Bases\",\"listSub\":\"Every base the game knows now, with its Flame Altars.\",\"noneTitle\":\"No bases\",\"noneHint\":\"A base appears when a player places a Flame Altar.\",\"name\":\"Base\",\"unnamed\":\"(no name)\",\"altarsCount\":{\"one\":\"{count} altar\",\"other\":\"{count} altars\"},\"altarsOf\":\"Flame Altars of {name}\",\"altarN\":\"Flame Altar {n}/{of}\",\"altarLevel\":\"Level {level}\",\"altarsNoList\":\"Positions and levels come with the Flame Altars list: it needs Kiln {version} or later on the server and a role that may read it.\",\"sortByName\":\"Sort by name\",\"gone\":\"gone\",\"where\":\"Where\",\"owner\":\"Owner\",\"founder\":\"Founder\",\"unknown\":\"not known\",\"protection\":\"Protection\",\"protected\":\"Protected\",\"open\":\"Open\",\"edit\":\"Edit\",\"saved\":\"Saved {name}\",\"noOwnerTitle\":\"Protect a base with no owner?\",\"noOwnerAdmins\":\"Only admins will be able to use what you make private.\",\"noOwnerBody\":\"Nobody will be able to use what you make private.\",\"protectAnyway\":\"Protect anyway\",\"editTitle\":\"Base {name}\",\"formSub\":\"Protection is off until you turn it on here.\",\"ownerTeam\":\"Owner team\",\"noTeam\":\"No team\",\"ownerPlayers\":\"Owner players\",\"addPlayer\":\"Add a player\",\"founderHint\":\"Recorded when a player places the altar while the server runs; you can set it.\",\"protectOn\":\"Protected\",\"buildMembers\":\"Only the owners may build, dismantle and dig inside\",\"private\":\"Private to the owners\",\"privateHint\":\"Strangers cannot open or use these inside the base.\",\"transfer\":\"Strangers cannot move items into or out of private chests\",\"altarActions\":\"Strangers cannot use the Flame Altar's actions\",\"adminsToo\":\"Admins may too\",\"stockHint\":\"Crafting takes from the base's storage without opening a chest: with chests or stations private, strangers cannot craft inside. A locked chest in a base whose stations are open still feeds their crafts.\",\"buildFreeHint\":\"Admins who want to build without materials can use Creative's building costs effect.\",\"offHint\":\"Not protected: anyone may build and use things here, as in the game.\",\"locksTitle\":\"Locked objects\",\"locksSub\":\"{n} of {max}. Found again after a restart by what they are and where they stand.\",\"locksCount\":{\"one\":\"{count} locked object. Found again after a restart by what they are and where they stand.\",\"other\":\"{count} locked objects. Found again after a restart by what they are and where they stand.\"},\"lockNew\":\"Lock an object\",\"noLocks\":\"Nothing locked\",\"noLocksHint\":\"Lock a chest, a door or any prop by its entity id.\",\"object\":\"Object\",\"refuses\":\"Refuses strangers\",\"slotsShort\":\"slots {list}\",\"state\":\"State\",\"locked\":\"Locked\",\"missing\":\"Not found\",\"unlocked\":\"Unlocked\",\"unlockTitle\":\"Unlock {name}?\",\"unlockBody\":\"Anyone will be able to use it again.\",\"unlock\":\"Unlock\",\"lockSaved\":\"Locked\",\"needEntity\":\"Give the entity id.\",\"needTemplate\":\"Give the template's GUID and the position (x, y, z).\",\"lockEditTitle\":\"Lock: {name}\",\"lockNewTitle\":\"Lock an object\",\"lockSub\":\"Strangers are refused what you tick, before any zone.\",\"byEntity\":\"By entity id\",\"entity\":\"Entity\",\"entityHint\":\"Pick one of the world's chests below. For anything else (a chest a player built, a door, a prop) type its id: the server lists no such objects by place, the map and the world's chests show the id.\",\"template\":\"Template GUID\",\"position\":\"Position\",\"slots\":\"Only these slots\",\"slotsHint\":\"For item moves: these slots are the owners'; empty means every slot.\",\"allSlots\":\"every slot\",\"label\":\"Label\",\"labelHint\":\"Shown to a refused player.\",\"lock\":\"Lock\",\"labelled\":\"Named {label}\",\"labelCleared\":\"Name cleared\",\"chestLabelTitle\":\"Name a chest\",\"chestLabelSub\":\"The game's own rename: players see it in the game.\",\"labelClears\":\"empty clears the name\",\"rename\":\"Rename\",\"unavailable\":\"Bases cannot be read here\",\"entityWhy\":\"This server can't list objects near a spot (its Kiln.Admin has no world_chests, or your role can't use it), so the id is typed. The map and the world's chests show it.\",\"nearTitle\":\"World chests near\",\"nearPlayer\":\"World chests near {name}\",\"nearHint\":\"Pick a player or a spot: the world's chests within 64 m are listed.\",\"nearNobody\":\"Nobody is in the world to look near.\",\"nearLooking\":\"Looking…\",\"nearNone\":\"No chest within 64 m of there.\",\"nearChest\":\"Chest\",\"nearNotLoaded\":\"not loaded\",\"nearNotLoadedTip\":\"Nobody is near it, so it has no entity now: stand next to it and look again.\",\"nearOpened\":\"opened\",\"nearLooted\":\"looted\"},\"powers\":{\"title\":\"Powers\",\"endsOnLeave\":\"Every power ends when the player leaves.\",\"noOp\":\"This Kiln.Admin has no powers ops (Kiln 0.2.0-dev.31.33 or later).\",\"failed\":\"Could not change {name}'s powers\",\"god\":\"God\",\"godHint\":\"No damage from anything.\",\"stamina\":\"Stamina\",\"staminaHint\":\"Stamina never runs out.\",\"mana\":\"Mana\",\"manaHint\":\"Mana never runs out.\",\"noFall\":\"No fall damage\",\"noFallHint\":\"Falls from any height do nothing.\",\"aura\":\"Heal aura\",\"auraHint\":\"Players within 12 m regain 4 % of their health every 2 s.\",\"healNow\":\"Heal now\",\"healed\":\"{name} healed\"},\"itemEdits\":{\"noOp\":\"This Kiln.Admin has no item edit ops (Kiln 0.2.0-dev.31.33 or later).\",\"item\":\"Item\",\"itemHint\":\"The item's Kiln id, as the items registry names it.\",\"field\":\"Field\",\"pickField\":\"Pick a field\",\"value\":\"Value\",\"range\":\"{min} to {max}\",\"yes\":\"Yes\",\"no\":\"No\",\"save\":\"Save edit\",\"saved\":\"Saved edits\",\"appliedNow\":\"It applies now, and again at every start.\",\"atRestart\":\"It applies at the next restart, and at every start after it.\",\"when\":\"Applies\",\"revert\":\"Revert\",\"reverted\":\"Edit reverted\",\"revertRestart\":\"The game's value comes back at the next restart.\",\"none\":\"No saved edits.\",\"applies\":{\"now\":\"now\",\"worldLoad\":\"at world load\",\"restart\":\"at restart\"}},\"progressionRules\":{\"noOp\":\"This Kiln.Admin has no progression rule ops (Kiln 0.2.0-dev.31.33 or later).\",\"levelCap\":\"Level cap\",\"points\":\"Skill points per level\",\"games\":\"the game's\",\"running\":\"This start runs with {n}.\",\"skillCost\":\"Skill unlocks cost\",\"skillCostHint\":\"For everyone. Players need Kiln on their game for its skill screen to allow the cheaper unlocks.\",\"normal\":\"Normal\",\"half\":\"Half\",\"free\":\"Free\"}}"),
+	deck: /* @__PURE__ */ JSON.parse("{\"shared\":{\"addAgain\":\"Add again\",\"adding\":\"Adding\",\"beta\":\"Beta {beta}\",\"change\":\"Change\",\"checking\":\"Checking\",\"closeGameFirst\":\"Close the game first\",\"closeGameFirstDot\":\"Close the game first.\",\"desktopUi\":\"Desktop UI\",\"home\":\"Home\",\"installKiln\":\"Install Kiln\",\"isOn\":\"{name} is on\",\"kilnNotInGame\":\"Kiln is not in the game yet.\",\"kilnNotInstalled\":\"Kiln not installed\",\"modsOn\":{\"one\":\"{count} mod on\",\"other\":\"{count} mods on\"},\"modsOnOff\":{\"one\":\"{count} mod on, {off} off\",\"other\":\"{count} mods on, {off} off\"},\"noGame\":\"No game yet.\",\"off\":\"Off\",\"on\":\"On\",\"places\":\"Places\",\"read\":\"Read\",\"reading\":\"Reading…\",\"starting\":\"Starting\",\"steamSetting\":\"One Steam setting\",\"steamUpdating\":\"Steam is updating the game\",\"testBuild\":\"Test build {beta} of {current}\",\"up\":\"Up\",\"updateTo\":\"Update to {version}\",\"whatFailed\":\"{what} failed\"},\"modeCard\":{\"title\":\"Steam Deck\",\"open\":\"Open Deck mode\",\"startIn\":\"Start in\",\"auto\":\"Auto\",\"deck\":\"Deck mode\",\"desktop\":\"Desktop\",\"forced\":\"This start: {flag}.\",\"found\":\"Steam Deck found ({signals}).\",\"notFound\":\"No Steam Deck found.\"},\"app\":{\"tabs\":{\"home\":\"Home\",\"mods\":\"Mods\",\"addMods\":\"Add mods\",\"catalog\":\"Catalog\",\"kiln\":\"Kiln\",\"editor\":\"Editor\",\"help\":\"Help\",\"settings\":\"Settings\"},\"docTitle\":\"{tab} · Kiln\",\"select\":\"Select\",\"openingEditor\":\"Opening the save editor…\",\"startingPct\":\"Starting · {pct}%\",\"startingLeft\":\"Starting · {left}\",\"stateTime\":\"{state} {time}\",\"tabsAria\":\"Deck tabs\",\"previousTab\":\"Previous tab\",\"nextTab\":\"Next tab\",\"buttonsAria\":\"Buttons\",\"move\":\"Move\",\"menu\":\"Menu\",\"here\":\"here\",\"quitKiln\":\"Quit Kiln\"},\"ui\":{\"hold\":\"Hold\",\"wentWrong\":\"Something went wrong\",\"wentWrongTimes\":\"Something went wrong ({count} times)\",\"titleTimes\":\"{title} ({count} times)\"},\"status\":{\"noStart\":\"No start with Kiln yet\",\"lastVanilla\":\"Last start: vanilla\",\"safeIdle\":\"Safe idle: {reason}\",\"listUnreadable\":\"Mod list unreadable: no mods loaded\",\"lastNoMods\":\"Last start: without mods\",\"bootedFailed\":\"Booted, {count} failed\",\"bootedErrors\":{\"one\":\"Booted, {count} error\",\"other\":\"Booted, {count} errors\"},\"bootedClean\":\"Booted, no errors\",\"bytes\":\"{n} B\",\"kb\":\"{n} KB\",\"mb\":\"{n} MB\",\"justNow\":\"just now\",\"minAgo\":\"{n} min ago\",\"hoursAgo\":\"{n} h ago\",\"daysAgo\":\"{n} days ago\"},\"kinds\":{\"kiln\":\"Kiln mod\",\"native\":\"Native mod\",\"plugin\":\"Plugin\",\"emf\":\"EMF mod\",\"modpack\":\"Modpack\",\"runtime\":\"Kiln runtime\",\"bareDll\":\"DLL mod\",\"unknown\":\"Mods\",\"eml\":\"EML mod\",\"xhl\":\"XHL companion (requires XHL-Core)\",\"shroudforge\":\"ShroudForge mod\",\"set\":\"SET mod\",\"enshwick\":\"Enshwick mod\",\"greeneye\":\"Greeneye mod\",\"shroudtopia\":\"Shroudtopia mod\",\"flame\":\"Flame mod\",\"shroudlink\":\"shroudlink mod\",\"ember\":\"Ember mod (doesn't run yet)\",\"dllmod\":\"Enshrouded ModLoader mod\",\"proxy\":\"Loader\",\"data\":\"Game data\",\"save\":\"Save file\",\"reshade\":\"ReShade preset\",\"cheatTable\":\"Cheat table\",\"asi\":\"ASI plugin\",\"addon\":\"Add-on\"},\"dialogs\":{\"loaded\":\"{name} is loaded\",\"noneLoaded\":\"No profile is loaded\",\"profile\":\"Profile\",\"profileMods\":{\"one\":\"{count} mod\",\"other\":\"{count} mods\"},\"profileModsFor\":{\"one\":\"{count} mod · for {server}\",\"other\":\"{count} mods · for {server}\"},\"loadedWord\":\"Loaded\",\"load\":\"Load\",\"noProfile\":\"No profile\",\"noProfileSub\":\"The game folder decides: its mods load as they are\",\"closeToSwitch\":\"Close the game to switch.\",\"listNotPrepared\":\"Kiln installed, but your mod list could not be prepared\",\"updateKiln\":\"Update Kiln?\",\"installKiln\":\"Install Kiln?\",\"noRuntime\":\"No Kiln runtime in this launcher.\",\"playOnce\":\"Play once\",\"withoutMods\":\"Without mods\",\"withoutModsSub\":\"Kiln runs, no mods load\",\"play\":\"Play\",\"vanilla\":\"Vanilla\",\"vanillaSub\":\"No Kiln. Use another character.\",\"gameFound\":\"Game found\",\"findGameAria\":\"Find the game folder\",\"findGame\":\"Find Enshrouded\",\"useFolder\":\"Use this folder\",\"noFolders\":\"No folders here.\",\"modpackInstalled\":\"Modpack installed\",\"modpackTitle\":\"Install this modpack?\",\"runsCode\":\"It runs code on your PC\",\"quitTitle\":\"Quit Kiln?\",\"quit\":\"Quit\",\"unsavedNamed\":\"Your changes to {name} in the save editor are not saved.\",\"unsaved\":\"Your changes to the character in the save editor are not saved.\",\"busy\":\"The save editor is writing a save right now. Wait until it is done before you quit.\"},\"dataFolder\":{\"title\":\"Data folder\",\"restarting\":\"Restarting\",\"moved\":\"Data folder moved\",\"restartKiln\":\"Restart Kiln\",\"restart\":\"Restart\",\"moving\":\"Moving the data folder\",\"canceling\":\"Canceling\"},\"home\":{\"looking\":\"Looking\",\"lookingSub\":\"for Enshrouded\",\"findGame\":\"Find game\",\"findGameSub\":\"In your Steam libraries\",\"play\":\"Play\",\"checkingGame\":\"Checking the game\",\"updating\":\"Updating\",\"installing\":\"Installing\",\"intoFolder\":\"Kiln goes into the game folder\",\"shroudforge\":\"ShroudForge\",\"shroudforgeSub\":\"Kiln can take over: switch in the desktop UI\",\"install\":\"Install\",\"waitingKiln\":\"Waiting for Kiln\",\"gameNotFound\":\"Game not found\",\"shroudforgeHere\":\"ShroudForge is in this game\",\"kilnFromBeta\":\"Kiln {version} · from the beta, Play installs {to}\",\"kilnUpdateReady\":\"Kiln {version} · update ready\",\"kilnVersion\":\"Kiln {version}\",\"build\":\"Enshrouded · build {build}\",\"modsLabel\":\"Mods\",\"profile\":\"· Profile: {name}\",\"lastBoot\":\"Last boot\",\"sfModsFailed\":\"mods did not load\",\"sfPassFailed\":\"startup pass failed\",\"sfModSkipped\":{\"one\":\"one mod left out, the others loaded\",\"other\":\"{count} mods left out, the others loaded\"},\"sfWhy\":\"ShroudForge: why, and what to do\",\"pickFolder\":\"Pick folder\",\"updateKiln\":\"Update Kiln\",\"how\":\"How\",\"steamSettingAsi\":\"One Steam setting for Ultimate ASI Loader\",\"notLoading\":\"Kiln is not loading\",\"mouthAria\":\"{word}: {sub}\",\"sfModsTitle\":\"ShroudForge mods did not load\",\"sfPassTitle\":\"ShroudForge's startup pass failed\",\"sfSkippedTitle\":\"ShroudForge left a mod out\"},\"mods\":{\"notTaken\":\"not taken\",\"notTakenTitle\":\"The Library did not take {name}\",\"couldNotAdd\":\"Could not add {name}\",\"switchedOn\":{\"one\":\"Switched {count} mod on\",\"other\":\"Switched {count} mods on\"},\"switchedOff\":{\"one\":\"Switched {count} mod off\",\"other\":\"Switched {count} mods off\"},\"skippedWhy\":\"{count} skipped: {why}.\",\"cantUndo\":\"Can't undo that\",\"undoKept\":\"Undo kept later changes\",\"undoKeptDetail\":{\"one\":\"{count} mod was switched since.\",\"other\":\"{count} mods were switched since.\"},\"unselect\":\"Unselect\",\"selected\":\"{count} selected\",\"cooking\":\"Cooking\",\"cookAgain\":\"Cook again\",\"noProfile\":\"No profile is loaded: the mods in the game folder load as they are.\",\"notReadable\":\"Your mods are not readable: {error}\",\"reading\":\"Reading your mods.\",\"appliesNext\":\"{mods} · applies at the next start\",\"gameFolder\":\"Game folder\",\"showAll\":\"Show all mods\",\"loadKind\":\"Load {kind} mods\",\"foundAria\":\"{name}: in the game folder, {note}\",\"foundAriaSelected\":\"{name}: in the game folder, {note}, selected\",\"turnOff\":\"Turn off\",\"turnOn\":\"Turn on\",\"ariaOn\":\"{name}: on\",\"ariaOff\":\"{name}: off\",\"ariaOnSelected\":\"{name}: on, selected\",\"ariaOffSelected\":\"{name}: off, selected\",\"selectedAria\":\"Selected mods\",\"switchOn\":\"Switch on\",\"switchOff\":\"Switch off\",\"of\":\"{n} of {total}\",\"ofSkipped\":\"{n} of {total} · {skipped} skipped: {why}\",\"removeEllipsis\":\"Remove…\",\"clear\":\"Clear\",\"unselectAll\":\"Unselect all {count}\",\"removeManyTitle\":{\"one\":\"Remove {count} mod?\",\"other\":\"Remove {count} mods?\"},\"removedMany\":{\"one\":\"Removed {count} mod\",\"other\":\"Removed {count} mods\"},\"removedLeft\":\"Removed {removed}, {left} left\",\"nothingRemoved\":\"Nothing removed\",\"leftDetail\":{\"one\":\"{lines} It is out of your list and still in the Library.\",\"other\":\"{lines} They are out of your list and still in the Library.\"},\"removeCount\":\"Remove {count}\",\"checkingUses\":\"Checking what uses them.\",\"checkFailed\":\"Kiln could not check what else uses some of them ({error}).\",\"filesLeave\":\"Their files leave the Library.\",\"toRemoveAria\":\"Mods to remove\",\"listsItToo\":{\"one\":\"· {names} lists it too\",\"other\":\"· {names} list it too\"},\"removeTitle\":\"Remove {name}?\",\"removed\":\"Removed {name}\"},\"catalog\":{\"filterKiln\":\"Kiln mods\",\"filterAll\":\"All Enshrouded\",\"filterInstalled\":\"Installed\",\"sortEndorsed\":\"Most endorsed\",\"sortUpdated\":\"Recently updated\",\"sortName\":\"Name\",\"installed\":\"Installed\",\"asking\":\"Asking Nexus Mods…\",\"signInToFind\":\"Sign in to Nexus Mods to find Kiln mods\",\"say\":\"{filter} · {sort} · {total}\",\"sayLooking\":\"{filter} · {sort} · {total} · looking at {more} more\",\"signIn\":\"Sign in to Nexus Mods\",\"showAll\":\"Show all Enshrouded mods\",\"more\":\"More\",\"nothingInstalled\":\"Nothing installed from Nexus Mods yet.\",\"noModsYet\":\"No mods here yet.\",\"opened\":\"Opened on Nexus Mods\",\"mod\":\"Mod\",\"adding\":\"Adding…\",\"openOnNexus\":\"Open on Nexus Mods\",\"updateReady\":\"Update ready: {version}\",\"installedVersion\":\"Installed {version}\",\"needs\":\"Needs {mods}\",\"needInstalled\":\"{name} (installed)\",\"freeAccounts\":\"Free accounts download on the site.\",\"added\":\"Added {name}\",\"inListOff\":\"{name} is in your list, off\",\"get\":\"Get {name}\",\"typeNative\":\"Native\",\"typeEmf\":\"EMF\",\"typeDll\":\"DLL\",\"typeModpack\":\"Modpack\"},\"help\":{\"addXinput\":\"Add xinput9_1_0\",\"needed\":\"Needed for this game\",\"alreadySet\":\"Already set\",\"notNeeded\":\"Not needed with your Proton\",\"loadedWithout\":\"Kiln loaded without it on your last start.\",\"screenAction\":\"Screen's action\",\"scroll\":\"Scroll\",\"asiNeeds\":\"Ultimate ASI Loader and its .asi plugins may not start under Valve’s Proton without xinput9_1_0 set to native, builtin. Add the full option below; GE-Proton loads the loader without it.\",\"ifNotLoading\":\"If Kiln does not load with your Proton build, add this to Enshrouded's launch options. GE-Proton 11-11 and newer, and Valve's Proton 11, load it without this setting.\",\"steamStep1\":\"Press the {steam} button, open {library}.\",\"library\":\"Library\",\"steamStep2\":\"Select {game}, press the {gear} (or the Menu button {glyph}), then {properties}.\",\"gear\":\"gear\",\"properties\":\"Properties\",\"steamStep3\":\"In {general}, select {launchOptions}.\",\"general\":\"General\",\"launchOptions\":\"Launch Options\",\"steamStep4\":\"Type the line above. {keys} opens the keyboard.\",\"steamStep5\":\"Back out. The next Play uses it.\",\"neverChanges\":\"Kiln never changes Steam's settings itself.\",\"notLoadingTitle\":\"Kiln not loading?\",\"homeSaysNoKiln\":\"Home says {noKiln} when the game runs but Kiln didn't load into it. Close the game, check the launch option above, and play again.\",\"noKiln\":\"No Kiln\",\"sendUs\":\"Still no Kiln? Send us, from the game folder: {proxyLog} (no such file: Steam never loaded Kiln) and {kilnLog}, and the launcher's log ({launcherLogs}), with your Proton version and Game or Desktop Mode.\",\"gameModeTitle\":\"Kiln in Game Mode\",\"gameModeStep1\":\"Press {steam}, {power}, {toDesktop}.\",\"power\":\"Power\",\"switchToDesktop\":\"Switch to Desktop\",\"gameModeStep2\":\"Open Steam. In {library}, choose {addGame} (bottom left), then {addNonSteam}.\",\"addGame\":\"Add a game\",\"addNonSteam\":\"Add a Non-Steam Game\",\"gameModeStep3\":\"{browse} to the Kiln Launcher AppImage, tick it, {addSelected}.\",\"browse\":\"Browse\",\"addSelected\":\"Add Selected Programs\",\"gameModeStep4\":\"Back in Game Mode it is in {library}, {nonSteam}. Deck mode opens by itself.\",\"nonSteam\":\"Non-Steam\",\"layout\":\"Controller layout: Steam's default {gamepad} template. Optional launch option: {flag}.\",\"gamepad\":\"Gamepad\",\"controls\":\"Controls\",\"touch\":\"The touchscreen works everywhere. Keyboard: arrows, Enter, Escape, Q and E for tabs.\"},\"addMods\":{\"fileMods\":\"{file} ({count} mods)\",\"noGame\":\"No game yet\",\"installFirst\":\"Install Kiln first\",\"notAdded\":\"Not added\",\"addedOn\":\"Added and switched on\",\"alreadyOn\":\"Already on\",\"addedOff\":\"Added, switched off\",\"nothingAdded\":\"Nothing was added\",\"addedOne\":\"Added {name}\",\"addedMany\":\"Added {count} mods\",\"updatedOne\":\"Updated {name}: {from} → {to}\",\"updatedName\":\"Updated {name}\",\"updatedMany\":\"Updated {count} mods\",\"addedAndUpdated\":\"{added} added, {updated} updated\",\"needs\":\"Needs {ids}\",\"alreadyOne\":\"{name} already on\",\"alreadyMany\":\"{count} mods already on\",\"noProfileLoaded\":\"No profile is loaded in this game: load one in Settings\",\"nothingToAdd\":\"Nothing to add\",\"modsHere\":{\"one\":\"{count} mod here\",\"other\":\"{count} mods here\"},\"noModsHere\":\"No mods here\",\"listAria\":\"Mods and folders\"},\"kiln\":{\"readingFolder\":\"Reading the game folder.\",\"inGame\":\"Kiln {version} is in the game.\",\"shroudforge\":\"ShroudForge is in this game. Switch in the desktop UI to install Kiln.\",\"whatDone\":\"{what} done\",\"factsAria\":\"Kiln in the game\",\"version\":\"Version\",\"none\":\"None\",\"updated\":\"Updated\",\"installed\":\"Installed\",\"files\":\"Files\",\"filesChanged\":\"{files}, {changed} changed\",\"runsOn\":\"Runs on\",\"uninstall\":\"Uninstall\",\"removed\":\"Kiln removed\",\"holdUninstall\":\"Hold to uninstall\",\"upToDate\":\"Up to date.\"},\"settings\":{\"auto\":\"Auto\",\"deckMode\":\"Deck mode\",\"desktop\":\"Desktop\",\"glyphDeck\":\"Steam Deck\",\"glyphXbox\":\"Xbox\",\"notSignedIn\":\"Not signed in\",\"updateFailed\":\"Update failed\",\"ready\":\"{version} ready\",\"downloading\":\"Downloading\",\"available\":\"{version} available\",\"checkFailed\":\"Check failed\",\"upToDate\":\"Up to date\",\"desktopSub\":\"Mouse and keyboard, every page\",\"switch\":\"Switch\",\"startIn\":\"Start in\",\"deckOnDevice\":\"Deck mode on this device\",\"desktopOnDevice\":\"Desktop on this device\",\"fire\":\"Animated fire\",\"fireSoftware\":\"Off: the launcher draws without the GPU\",\"fireNoWebgl\":\"Off for this start: KILN_LAUNCHER_NO_WEBGL\",\"glyphs\":\"Button glyphs\",\"fullscreen\":\"Fullscreen\",\"updates\":\"Launcher updates\",\"check\":\"Check\",\"launcherVersion\":\"Kiln Launcher {version}\",\"channel\":\"Channel\",\"switchBack\":\"Switch back\",\"newVersions\":\"New versions\",\"testBuilds\":\"Test builds\",\"testBuildsSub\":\"A launcher from the download page can switch to them\",\"downloadPage\":\"Download page\",\"signOut\":\"Sign out\",\"signIn\":\"Sign in\",\"signInUnavailable\":\"Sign-in is not available in this build.\",\"signedIn\":\"Signed in\",\"profileSub\":\"A saved set of mods and their switches; Mods shows the loaded one\",\"otherFolder\":\"Other folder\",\"notesSwitch\":\"Notes about mod folders\",\"notesSwitchSub\":\"Each note shows once when it is new. Off: only a folder that may still run a mod you switched off\",\"modNotes\":\"Mod notes\",\"modNotesSub\":\"What Kiln last said about your mod folders\",\"footVersions\":\"Launcher {launcher} · Kiln {kiln}\",\"noDeckFound\":\"no Steam Deck found\",\"notesTitle\":\"Notes about your mod folders\",\"restartNow\":\"Restart now\",\"later\":\"Later\",\"openDownloadPage\":\"Open the download page\",\"switchBackRestore\":\"Switch back, put back my setup\",\"readyTitle\":\"Ready: {version}\",\"restoreGoes\":\"Your profiles and settings from before the beta go back before the restart.\",\"settingsStay\":\"Your current profiles and settings stay.\",\"noCopy\":\"No complete copy from before the beta: {warnings}\",\"downloadingDots\":\"Downloading…\",\"upscaler\":\"Upscaler behind the game's FSR 3\",\"upscalerNow\":\"Upscaler now\"}}"),
+	mods: /* @__PURE__ */ JSON.parse("{\"engines\":{\"unreadable\":\"Could not read {path}: {reason}.\",\"truncated\":\"A folder in the game folder has more entries than Kiln lists.\",\"pluginsTitle\":\"Engine plugins\",\"pluginsSub\":\"Each one's state file from the last start.\",\"folderTitle\":\"In the game folder\",\"folderSub\":\"Other loaders next to the game.\",\"chainHint\":\"The DLLs chain.ini loads, and which load after Kiln and ShroudForge: {link}.\",\"facts\":\"Kiln runs other loaders' mods with its engine plugins; XHL companions run only through XHL-Core, installed separately; Ember mods are kept but do not run yet.\"},\"tabs\":{\"native\":\"Native and DLLs\",\"order\":\"Load order\",\"engines\":\"Engines\",\"configs\":\"Configs\"},\"order\":{\"hintXhl\":\"XHL-Core, installed separately, loads these; Kiln never runs their DLLs.\",\"hintEmber\":\"Kept, but they do not run yet: Ember has published no mod ABI.\",\"dllmainTitle\":\"In the proxy, before Kiln\",\"dllmainHint\":\"Native mods of the dllmain phase, with the DLLs chain.ini loads.\",\"earlyTitle\":\"As Kiln starts\",\"earlyHint\":\"Native mods of the early phase. They run in safe idle too.\",\"pluginsTitle\":\"Kiln's plugins\",\"pluginsHint\":\"Kiln plugins, and the plugins that run other loaders' mods; each starts its own mods.\",\"bootTitle\":\"After the plugins\",\"bootHint\":\"Native mods of the boot phase.\",\"menuTitleClient\":\"At the main menu\",\"menuTitleServer\":\"When the server world starts\",\"menuHint\":\"Kiln mods, in the order Kiln resolves from what each needs and comes after.\",\"worldTitleClient\":\"With your world\",\"worldTitleServer\":\"At the first world\",\"worldHintClient\":\"When you play alone or friends join you: Kiln mods for the server side, and native mods of the world phase.\",\"worldHintServer\":\"Native mods of the world phase.\",\"folderTitle\":\"From the game folder\",\"folderHint\":\"The game, or the mod's own loader, loads these: packages Kiln places there when it activates the profile, and mods put there by hand.\",\"placedByKiln\":\"Placed by Kiln\",\"gameFolder\":\"Game folder\",\"asideHintCopy\":\"Mods of every kind, as a start brings them up. Native mods keep their order inside a phase: drag them on Native and DLLs. Kiln copies its own mods into the game's kiln/profiles folder.\",\"asideHintLibrary\":\"Mods of every kind, as a start brings them up. Native mods keep their order inside a phase: drag them on Native and DLLs. Kiln mods load from Kiln's Library, so they are not copied into the game folder; other loaders' mods are placed where their loader reads them.\",\"orderInPhase\":\"Order in its phase\",\"showInList\":\"Show in the list\",\"loadsNum\":\"loads {num}.\",\"onClient\":\"Load order on a client\",\"onServer\":\"Load order on a server\",\"kindMods\":\"{kind} mods\",\"kilnPlugins\":\"Kiln plugins\",\"byPlugin\":\"{group}, by {plugin}\",\"withHint\":\"{group}. {hint}\",\"notLoadingTitle\":\"On, but not loading\",\"notLoadingHint\":\"Each says why.\",\"offTitle\":\"Off\",\"offHint\":\"Light one and it takes its place above.\",\"noMods\":\"No mods yet.\",\"loadOrderFor\":\"Load order for\",\"client\":\"Client\",\"server\":\"Server\",\"loadsClient\":{\"one\":\"{count} mod load on a client.\",\"other\":\"{count} mods load on a client.\"},\"loadsServer\":{\"one\":\"{count} mod load on a server.\",\"other\":\"{count} mods load on a server.\"},\"notLoadingCount\":\"{count} on but not loading.\",\"copyModList\":\"Copy mod list\",\"copied\":\"Copied\",\"copiedTitle\":\"Mod list copied\",\"copiedDetail\":{\"one\":\"{count} mod copied to the clipboard.\",\"other\":\"{count} mods copied to the clipboard.\"},\"copyFailed\":\"Could not copy the mod list\",\"noClipboard\":\"No clipboard is available here.\"},\"list\":{\"inGameFolder\":\"In the game folder\",\"moreFor\":\"More for {name}\",\"switchOff\":\"Switch off\",\"switchOn\":\"Switch on\",\"iconTurnOff\":\"Turn off {name}\",\"iconTurnOn\":\"Turn on {name}\",\"windowsDll\":\"Windows DLL\",\"replaceDllTitle\":\"Replace DLL\",\"replacedDll\":\"Replaced DLL of {name}\",\"confirmReplacement\":\"Confirm replacement?\",\"replaceDllFailed\":\"Could not replace DLL of {name}\",\"openDllFailed\":\"Could not open DLL\",\"loadProfileFirst\":\"Load a profile in Settings to switch mods\",\"bulkOnFiltered\":{\"one\":\"Switches on {count} mod of the {total} the filter shows.\",\"other\":\"Switches on {count} mods of the {total} the filter shows.\"},\"bulkOnAll\":{\"one\":\"Switches on {count} mod of the {total} in the list.\",\"other\":\"Switches on {count} mods of the {total} in the list.\"},\"bulkOffFiltered\":{\"one\":\"Switches off {count} mod of the {total} the filter shows.\",\"other\":\"Switches off {count} mods of the {total} the filter shows.\"},\"bulkOffAll\":{\"one\":\"Switches off {count} mod of the {total} in the list.\",\"other\":\"Switches off {count} mods of the {total} in the list.\"},\"everyOnFiltered\":\"Every mod the filter shows is on already.\",\"everyOnAll\":\"Every mod in the list is on already.\",\"everyOffFiltered\":\"Every mod the filter shows is off already.\",\"everyOffAll\":\"Every mod in the list is off already.\",\"cantSwitch\":\"{count} can't be switched: {why}.\",\"leftOut\":\"{count} left out: {why}.\",\"switchedOn\":{\"one\":\"Switched {count} mod on\",\"other\":\"Switched {count} mods on\"},\"switchedOff\":{\"one\":\"Switched {count} mod off\",\"other\":\"Switched {count} mods off\"},\"listNotOpen\":\"the mods list is not open\",\"cantUndo\":\"Can't undo that\",\"cantUndoDetail\":\"{why}. Switch the mods in the list instead.\",\"undoKept\":\"Undo kept later changes\",\"undoKeptDetail\":{\"one\":\"{count} mod was switched since.\",\"other\":\"{count} mods were switched since.\"},\"skipped\":\"{count} skipped: {why}.\",\"selOn\":\"Switches on {count} of the {total} selected.\",\"selOff\":\"Switches off {count} of the {total} selected.\",\"selEveryOn\":\"Every selected mod that has a switch is on already.\",\"selEveryOff\":\"Every selected mod that has a switch is off already.\",\"closeGameFirst\":\"Close the game first\",\"selRemove\":\"Removes {count} of the {total} selected.\",\"addMods\":\"Add mods\",\"openFilesFailed\":\"Could not open files\",\"libraryRefused\":\"The Library did not take {name}\",\"isOn\":\"{name} is on\",\"writtenToGame\":\"Written to the game.\",\"addFailed\":\"Could not add {name}\",\"loadDropins\":\"Load the game-folder {kind} mods\",\"addToMyMods\":\"Add to my mods\",\"openFolder\":\"Open folder\",\"openFolderHint\":\"Opens the mod's own folder in the game, where its settings and ini files are\",\"openLibraryNoFolderHint\":\"Opens the Library's copy of this mod: it is not installed in a folder of its own in the game\",\"openLibrary\":\"Open library copy\",\"openLibraryHint\":\"Opens the Library's copy of this mod, as it was added\",\"openGameFolder\":\"Open game folder\",\"openGameFolderHint\":\"Opens the game folder, where this mod can write settings and ini files next to enshrouded.exe\",\"replaceDllMenu\":\"Replace DLL…\",\"settings\":\"Settings\",\"configs\":\"Configs\",\"cookAgain\":\"Cook again\",\"useVersion\":\"Use {version}\",\"rollBack\":\"Roll back to {version}\",\"rollBackEarlier\":\"Roll back to {version} (earlier build)\",\"updates\":\"Updates…\",\"removeVersion\":\"Remove {version}\",\"filter\":\"Filter\",\"kind\":\"Kind\",\"everyKind\":\"Every kind\",\"sideFilter\":\"Runs on\",\"sideAll\":\"All\",\"sideServer\":\"Server\",\"sideBoth\":\"Both\",\"sideClient\":\"Client\",\"sideUnknown\":\"Unknown\",\"sideServerTip\":\"Mods that load on the server only.\",\"sideBothTip\":\"Mods that load on the server and in the player's game.\",\"sideClientTip\":\"Mods that load in the player's game only.\",\"sideUnknownTip\":\"Mods whose files do not say where they run.\",\"sideAllTip\":\"Every mod, wherever it runs.\",\"sideHosted\":\"Server + Both\",\"sideHostedTip\":\"Mods a dedicated server loads: the ones for the server only and the ones for both.\",\"shownOn\":\"Shown on ({count})\",\"allOn\":\"All on ({count})\",\"shownOff\":\"Shown off ({count})\",\"allOff\":\"All off ({count})\",\"moreActions\":\"More list actions\",\"moreLinks\":\"More: {links}\",\"setSelOn\":\"Switch on ({count})\",\"setSelOff\":\"Switch off ({count})\",\"setRestore\":\"Restore\",\"setOther\":\"a bulk switch\",\"restoreSet\":\"Restore the mod set from before “{action}” at {time}\",\"restoreSetHint\":{\"one\":\"Switches {count} mod back to how it was then.\",\"other\":\"Switches {count} mods back to how they were then.\"},\"restoreSetSame\":\"Your mods are on and off as they were then.\",\"restored\":{\"one\":\"Restored the earlier mod set: {count} switch changed\",\"other\":\"Restored the earlier mod set: {count} switches changed\"},\"restoreGone\":{\"one\":\"{count} mod that was on then is no longer in your list.\",\"other\":\"{count} mods that were on then are no longer in your list.\"},\"checkUpdatesHint\":\"Looks for newer versions of your mods. A notice and a link: nothing is downloaded or installed.\",\"checking\":\"Checking…\",\"checkUpdates\":\"Check for updates\",\"catalog\":\"Catalog\",\"addModsHint\":\"A zip, 7z, rar or DLL of any kind (a folder: drop it on the window)\",\"needsDesktop\":\"Needs the desktop app: drop a file instead\",\"replaceDllConfirm\":\"Replace DLL?\",\"selectedMods\":\"Selected mods\",\"selectedCount\":\"{count} selected\",\"removeMenu\":\"Remove…\",\"clear\":\"Clear\",\"notReadable\":\"Your mods are not readable.\",\"notReadableHint\":\"Nothing was changed: Play still starts the game with the mods that were on. The reason is above.\",\"firstMod\":\"Add your first mod\",\"firstModHint\":\"Drop its {files} anywhere on this window: Kiln, native, EMF, EML, ShroudForge, SET and the other loaders' mods all go here. It is on at the next Play.\",\"firstModHintCatalog\":\"Drop its {files} anywhere on this window: Kiln, native, EMF, EML, ShroudForge, SET and the other loaders' mods all go here. Or find one in the Catalog. It is on at the next Play.\",\"mods\":\"Mods\",\"select\":\"Select {name}\",\"selectHint\":\"Select (Shift+click: a range, Ctrl+A: every mod shown, Esc: none)\",\"nameWithId\":\"{name} ({id})\",\"useChangedOf\":\"{action} of {name}\",\"useChangedHint\":\"Kiln takes the files in its folder over as the mod's files, with the name and info they give now\",\"takingOver\":\"Taking over…\",\"addNamed\":\"Add {name} to my mods\",\"loadDropinsHint\":\"Load every {kind} mod in the game folder\",\"addHint\":\"Copy it into the library and switch it on\",\"adding\":\"Adding…\",\"loadThem\":\"Load them\",\"addIt\":\"Add it\",\"versionsInLibrary\":\"{count} versions in the library\",\"noMatch\":\"No mod matches that.\",\"removeCount\":\"Remove {count}\",\"removeManyTitle\":{\"one\":\"Remove {count} mod?\",\"other\":\"Remove {count} mods?\"},\"checkingUsers\":\"Checking what uses them.\",\"checkUsersFailed\":\"Kiln could not check what else uses some of them ({error}). Remove stops for a mod something uses.\",\"filesLeave\":\"Their files leave the Library.\",\"modsToRemove\":\"Mods to remove\",\"filesGone\":\"its files are gone already; it leaves your list\",\"alsoListed\":{\"one\":\"{names} lists it too and will show it as missing\",\"other\":\"{names} list it too and will show it as missing\"},\"removedMany\":{\"one\":\"Removed {count} mod\",\"other\":\"Removed {count} mods\"},\"removedSome\":\"Removed {removed}, {left} left\",\"nothingRemoved\":\"Nothing removed\",\"leftInLibrary\":{\"one\":\"{list} It is out of your list and still in the Library.\",\"other\":\"{list} They are out of your list and still in the Library.\"},\"leftItem\":\"{name}: {why}\",\"removeTitle\":\"Remove {name}?\",\"removeVersionTitle\":\"Remove {name} {version}?\",\"removedVersion\":\"Removed {name} {version}\",\"removed\":\"Removed {name}\"},\"allMods\":\"All mods\",\"foldersAndNotes\":\"Folders and notes\",\"details\":{\"menuItem\":\"Details\",\"turnOff\":\"Turn off\",\"turnOn\":\"Turn on\",\"label\":\"{name} details\",\"foldersLabel\":\"Folders\",\"noDescription\":\"No description provided by this mod.\",\"foundEmpty\":\"This mod sits directly in the game folder. Add it to your mods to read its manifest details.\",\"homepage\":\"Homepage\",\"releasesGithub\":\"Download / Releases (GitHub)\",\"releasesNexus\":\"Download / Files (Nexus Mods)\",\"author\":\"Author\",\"id\":\"ID\",\"side\":\"Side\",\"sideClient\":\"Client\",\"sideServer\":\"Server\",\"sideBoth\":\"Client & server\",\"license\":\"License\",\"source\":\"Location\",\"changelog\":\"Changelog ({version})\"}}"),
 	profiles: {
 		gameFolder: { loaderLine: "{name}'s own loader ({file}) is in the game folder and loads its mods itself." },
 		native: {
@@ -351,7 +391,7 @@ var Xe = {
 			kindCount: "{n} {kind}"
 		}
 	},
-	servers: /* @__PURE__ */ JSON.parse("{\"settings\":{\"range\":\"{min} to {max}\",\"saved\":\"Settings saved\",\"notSaved\":\"Not saved\",\"running\":\"The server is running\",\"runningText\":\"The game rewrites this file while it runs: stop it to change settings.\",\"legacyRights\":\"This file had settings saved by an older Kiln that the game ignored: check each group's rights.\",\"discard\":\"Discard\",\"leaveWhat\":\"the server's settings\",\"general\":\"General\",\"serverName\":\"Server name\",\"playerSlots\":\"Player slots\",\"queryPort\":\"Query port (UDP)\",\"preset\":\"Difficulty preset\",\"voiceMode\":\"Voice chat mode\",\"proximity\":\"Proximity\",\"global\":\"Global\",\"chat\":\"Chat\",\"voice\":\"Voice\",\"text\":\"Text\",\"playerSub\":\"Changing a value sets the preset to Custom\",\"groups\":\"User groups\",\"groupsSub\":\"The server picks a player's group from the password they type; every group needs its own.\",\"addGroup\":\"Add group\",\"name\":\"Name\",\"password\":\"Password\",\"reserved\":\"Reserved slots\",\"removeGroup\":\"Remove group\",\"banned\":\"Banned accounts\",\"bannedSub\":\"SteamID64, one per line\"},\"backups\":{\"made\":\"Backup made\",\"staged\":\"Staged: restart the server to restore it\",\"restored\":\"Restored {name}\",\"backup\":\"Backup\",\"kind\":\"Kind\",\"tarball\":\"tarball\",\"madeCol\":\"Made\",\"size\":\"Size\",\"stopToRestore\":\"Stop the server to restore a tarball\",\"stopToRestoreModsOff\":\"Stop the server to restore this backup\",\"modsOff\":\"before mods off\",\"modsOffHint\":\"Made before a start that loaded the world without Kiln's mods: the save and Kiln's world records from before that start.\",\"newBuild\":\"before a new game version\",\"newBuildHint\":\"Made by Kiln at the first start of a game version it had not verified yet, before any mod ran: the save and Kiln's world records from before that start.\",\"restore\":\"Restore\",\"title\":\"Backups\",\"subRunning\":\"A backup now is made right after a fresh save.\",\"subStopped\":\"The server is stopped: a backup is a tarball of the save.\",\"now\":\"Back up now\",\"empty\":\"No backups yet\",\"restoreTitle\":\"Restore backup\",\"stageConfirm\":\"Stage {name} for the next start? Restart the server to apply it.\",\"replaceConfirm\":\"Replace the world with {name}? The current save moves to the backup folder first.\"},\"configs\":{\"title\":\"Configs\",\"sub\":\"The server is stopped: changes go to the files and apply at the next start.\"},\"runner\":{\"kilnctl\":\"kilnctl (Wine)\",\"steam\":\"Steam\",\"windows\":\"Windows\",\"remote\":\"Remote (SSH)\",\"rented\":\"Rented (file access)\"},\"overview\":{\"fileBridge\":\"File bridge\",\"sshTunnel\":\"SSH tunnel\",\"openWebPanel\":\"Open web panel\",\"webPanelError\":\"Could not open the web panel\",\"webPanelOpen\":\"Web panel open at {origin}\",\"webPanelViaSsh\":\"through SSH\",\"webPanelNote\":{\"one\":\"Opened in your browser. It closes by itself {count} minute after its last tab.\",\"other\":\"Opened in your browser. It closes by itself {count} minutes after its last tab.\"},\"webPanelShared\":\"This system can't give each server its own address, so panels of different servers share their sign-in cookies.\",\"webPanelFingerprint\":\"Certificate {fingerprint}\",\"webPanelHosted\":\"Web panel open at {origin}, your panel's own address\",\"webPanelHostedNote\":\"Opened in your browser and signed in with a one-time login.\",\"webPanelFallbackUnreachable\":\"Your panel's own address didn't answer in time, so it opened on this computer.\",\"webPanelFallbackRefused\":\"Your panel's own address isn't ready for the launcher's sign-in, so it opened on this computer.\",\"openWebPanelHere\":\"Open on this computer instead\",\"webPanelAlwaysLocal\":\"Always open the web panel on this computer\",\"webPanelAlwaysLocalHint\":\"Hosted addresses go through frostdev.io's relay (encrypted end to end); this computer's address only works from this computer.\",\"webPanelSettingNotSaved\":\"The web panel setting wasn't saved\",\"closeWebPanel\":\"Close web panel\",\"noKiln\":\"Kiln isn't installed\",\"stopToInstall\":\"Stop the server to install it.\",\"facts\":\"Server facts\",\"steps\":\"Steps/s\",\"maxStep\":\"Max step\",\"ms\":\"{ms} ms\",\"runBy\":\"Run by\",\"port\":\"Port\",\"admin\":\"Admin\",\"noEndpoint\":\"No endpoint\",\"off\":\"Off\",\"policy\":\"Policy\",\"game\":\"Game\",\"process\":\"Process\",\"stages\":\"Start stages\",\"stage\":{\"stopping\":\"Stopping\",\"preparing\":\"Preparing\",\"wine\":\"Wine\",\"process\":\"Server process\",\"world\":\"Loading the world\",\"running\":\"Running\"},\"stageHint\":{\"stopping\":\"The world is saved first\",\"remote\":\"kilnctl starts it over SSH\",\"preparing\":\"Checks the folder and Kiln's setup\",\"wine\":\"The runner and its prefix\",\"process\":\"enshrouded_server.exe starts\",\"world\":\"The game loads the world\",\"running\":\"Players can join\"},\"elapsed\":\"Elapsed\",\"left\":\"About {left} left. The last start took {last}.\",\"longer\":\"Taking longer than the last start ({last}). The console shows what it is doing.\",\"stoppingFirst\":\"Stopping first\",\"stoppingHint\":\"The restart saves the world and stops the server, then starts it again.\",\"srStage\":\"{name} is starting: {stage}.\",\"srStopping\":\"{name} is restarting: it stops first.\",\"stageState\":\"({state})\",\"noLast\":\"The first start the launcher times; players can join when it says Running.\",\"whileStarts\":\"While it starts\",\"can\":{\"watch\":\"Watch every line\",\"watchHint\":\"The console follows the start as it happens.\",\"leave\":\"Leave this page\",\"leaveHint\":\"The start keeps going; the server's dot shows it, and a toast says when it runs.\",\"stop\":\"Stop\",\"stopHint\":\"Ends the start and shuts the server down.\",\"join\":\"Players join at Running\",\"joinHint\":\"The world is still loading.\"},\"kilnUpdate\":\"Kiln update\",\"kilnUpdateRunning\":\"{latest} is here; this server runs {current}. Update stops it, installs and starts it again; players online are disconnected meanwhile.\",\"kilnUpdateStopped\":\"{latest} is here; this server has {current}. The server is stopped, so the update only installs.\",\"stat\":{\"players\":\"Players\",\"notRunning\":\"Not running\",\"health\":\"Health\",\"stepsPerS\":\"steps/s\",\"p99\":\"Step p99 {ms} ms\",\"noTicks\":\"No step times yet\",\"uptime\":\"Uptime\",\"startedIn\":\"Started in {time}\",\"versions\":\"Kiln\",\"noKiln\":\"Not installed\",\"isOut\":\"{latest} is here.\",\"game\":\"Game {version}.\"},\"sections\":\"Sections\",\"link\":{\"consoleLive\":\"Live, with Kiln commands\",\"consoleLast\":\"The last run's output\",\"playersOff\":\"When it runs\",\"mods\":{\"one\":\"{count} mod\",\"other\":\"{count} mods\"},\"backups\":{\"one\":\"{count} backup, last {ago}\",\"other\":\"{count} backups, last {ago}\"},\"noBackups\":\"No backup yet\",\"settings\":\"UDP {port}, difficulty, groups\"}},\"head\":{\"installKiln\":\"Install Kiln\",\"navLabel\":\"Server\",\"durH\":\"{h} h {m} min\",\"durM\":\"{m} min {s} s\",\"durS\":\"{s} s\",\"nobody\":\"Nobody online\",\"online\":\"{count} online\",\"nobodyLine\":\"Nobody online.\",\"onlineLine\":\"{count} online.\",\"slotsFree\":{\"one\":\"{who}, {count} slot free.\",\"other\":\"{who}, {count} slots free.\"},\"reading\":\"Reading the server's state.\",\"running\":\"Running.\",\"runningFor\":\"Running for {time}.\",\"starting\":\"Starting.\",\"stopping\":\"Stopping.\",\"stoppedWithKiln\":\"Stopped. Start runs it with {runner}, Kiln {kiln}.\",\"stoppedWith\":\"Stopped. Start runs it with {runner}.\",\"stoppedKiln\":\"Stopped. Start runs it with Kiln {kiln}.\",\"stopped\":\"Stopped. Press Start to run it.\",\"updateGame\":\"Update the game (SteamCMD)\",\"upToDate\":\"Server files are up to date\",\"updateKilnMenu\":\"Update Kiln…\",\"installKilnMenu\":\"Install Kiln…\",\"removeMenu\":\"Remove from the launcher\",\"changeServer\":\"Server: {name}. Change server.\",\"restarted\":\"Server restarted\",\"restart\":\"Restart\",\"stoppedToast\":\"Server stopped\",\"stop\":\"Stop\",\"runningToast\":\"Server running\",\"start\":\"Start\",\"more\":\"More server actions\",\"kilnInstalled\":\"Kiln {version} installed\",\"removeTitle\":\"Remove this server?\",\"removeText\":\"The launcher forgets it. Its game files, saves and backups stay on disk.\",\"removed\":\"Removed {name}\",\"filesStay\":\"The files stay.\",\"notRemoved\":\"Not removed\",\"fileBridge\":\"file bridge\",\"auto\":\"auto\",\"connected\":\"{connected} {transport}, {ops} ops.\",\"connectedWord\":\"Connected.\",\"connecting\":\"Connecting to Kiln.Admin.\",\"notAnswering\":\"Kiln.Admin is not answering.\",\"transportAuto\":\"Auto (TCP, then file bridge)\",\"transportTcp\":\"KAP/1 over TCP\",\"reconnect\":\"Reconnect to Kiln.Admin\",\"connectOver\":\"Connect over: {transport}\",\"allServers\":\"All servers\",\"updateKiln\":\"Update Kiln\",\"bundle\":\"Runtime bundle\",\"bundleHint\":\"The server must be stopped.\",\"bundleOption\":\"{version} (Kiln {kiln})\"},\"list\":{\"running\":\"Running\",\"starting\":\"Starting\",\"stopping\":\"Stopping\",\"stopped\":\"Stopped\",\"created\":\"Server {name} created\",\"newTitle\":\"New dedicated server\",\"id\":\"Id\",\"idHint\":\"Lower-case letters, digits, - and _ (also the kilnctl instance name).\",\"idBad\":\"Not a valid id\",\"name\":\"Name\",\"nameHint\":\"Shown in the server browser.\",\"folder\":\"Folder\",\"folderHint\":\"An empty folder; SteamCMD installs the server here.\",\"port\":\"UDP port\",\"portHint\":\"The query port players connect to.\",\"copyFrom\":\"Copy game files from\",\"copyFromHint\":\"Optional: an existing install on the same btrfs/XFS disk (reflink, no extra space). SteamCMD then only checks the files.\",\"policy\":\"Kiln policy\",\"policyAsk\":\"Warn and continue (default)\",\"policyVerified\":\"verified-only: hooks on verified game builds only\",\"policyAny\":\"any: also unverified builds (labs)\",\"skipSteamcmd\":\"Skip SteamCMD\",\"skipSteamcmdHint\":\"The copied files are up to date.\",\"imported\":\"Imported {name}\",\"importFailed\":\"Import failed\",\"importTitle\":\"Import a server folder\",\"import\":\"Import\",\"serverFolder\":\"Server folder\",\"serverFolderHint\":\"The folder with enshrouded_server.exe. A Steam library install is started through Steam; any other folder becomes a kilnctl instance.\",\"serverFolderHintWin\":\"The folder with enshrouded_server.exe. A Steam library install is started through Steam; any other folder becomes a Windows server the launcher starts.\",\"server\":\"Server\",\"runsAs\":\"Runs as\",\"foundInSteam\":\"{runner}, found in Steam\",\"portCol\":\"Port\",\"online\":\"Online\",\"state\":\"State\",\"reading\":\"Reading the servers.\",\"noneYet\":\"None yet. Install one with SteamCMD, or import a server folder.\",\"count\":{\"one\":\"{count} dedicated server on this PC and over SSH.\",\"other\":\"{count} dedicated servers on this PC and over SSH.\"},\"title\":\"Servers\",\"newServer\":\"New server\",\"noServers\":\"No servers\",\"noServersHint\":\"Install one with SteamCMD, or import a folder.\",\"namePlaceholder\":\"Ember Isles\",\"durD\":\"{d} d {h} h\",\"backupTitle\":\"Backing up {name}\",\"stepBackup\":\"Back up the save\",\"health\":\"Health\",\"kiln\":\"Kiln\",\"runsOn\":\"Runs on\",\"actions\":\"Quick actions\",\"overSsh\":\"{host} over SSH\",\"since\":\"since {time}\",\"updateWord\":\"Update\",\"updateTitle\":\"Kiln {version} is out\",\"perSecond\":\"{rate}/s\",\"healthTitle\":\"Steps per second: {rate} in the last minute\",\"healthLabel\":{\"one\":\"Steps per second over the last minute: {rate}\",\"other\":\"Steps per second over the last {count} minutes, {rate} now\"},\"console\":\"Console\",\"moreFor\":\"More actions for {name}\",\"startNamed\":\"Start {name}\",\"stopNamed\":\"Stop {name}\",\"consoleNamed\":\"Open the console of {name}\",\"updateNamed\":\"Update Kiln on {name}\",\"reinstallKiln\":\"Reinstall Kiln\",\"stepOf\":\"{n} of {count}: {step}\",\"word\":{\"starting\":\"Starting\",\"stopping\":\"Stopping\",\"restarting\":\"Restarting\",\"updating\":\"Updating\",\"installing\":\"Installing\",\"backingUp\":\"Backing up\"},\"say\":{\"count\":{\"one\":\"{count} server.\",\"other\":\"{count} servers.\"},\"full\":\"{count} {rest}\",\"join1\":\"{a}.\",\"join2\":\"{a}; {b}.\",\"join3\":\"{a}; {b}; {c}.\",\"busyStart\":\"{name} is starting\",\"busyStop\":\"{name} is stopping\",\"busyRestart\":\"{name} is restarting\",\"busyUpdate\":\"{name} is updating its game files\",\"busyDeploy\":\"{name} is updating Kiln\",\"busyCreate\":\"{name} is being installed\",\"busyBackup\":\"{name} is being backed up\",\"busyMany\":\"{count} servers are busy\",\"runningPlayers\":{\"one\":\"{name} is running with {count} player\",\"other\":\"{name} is running with {count} players\"},\"runningNobody\":\"{name} is running with nobody on it\",\"runningMany\":{\"one\":\"{servers} are running with {count} player in all\",\"other\":\"{servers} are running with {count} players in all\"},\"runningManyNobody\":\"{servers} are running with nobody on them\",\"noneRunning\":\"None is running\",\"updateOne\":\"{name} has a Kiln update\",\"updateMany\":\"{count} have a Kiln update\",\"busyMods\":\"{name} is getting new mods\"},\"banner\":{\"title\":\"Update\",\"updatingTitle\":\"Updating\",\"failedTitle\":\"Failed\",\"single\":\"Kiln {version} is out. {name} runs {current}; it is stopped, so only Kiln changes.\",\"oneRunning\":\"Kiln {version} is out. {name} runs {current}; it is running, so it stops, updates and starts again.\",\"several\":\"Kiln {version} is out. {names} run an older Kiln.\",\"updateOne\":\"Update {name}\",\"updateAll\":\"Update all {count}\",\"running\":\"Updating {name}, step {n} of {count}: {step}.\",\"failed\":\"The Kiln update of {name} failed: {reason}\"},\"rented\":\"Rented: host's panel\",\"rentedState\":\"Started from its host's panel\"},\"modpackOffer\":{\"thisServer\":\"this server\",\"installed\":\"Modpack installed\",\"launchFailed\":\"Launch failed\",\"usesMods\":\"{name} uses mods\",\"launch\":\"Launch\",\"notNow\":\"Not now\",\"downloadInstall\":\"Download and install\",\"profile\":\"Profile\",\"mods\":\"Mods\",\"newInLibrary\":\"{n} new in the library\",\"saveBackup\":\"Save backup\",\"loadedHint\":\"{profile} is loaded: Play starts the game with these mods, then join {name} again.\",\"laterHint\":\"The game is running, so {profile} is not loaded yet. Close the game, then press Launch to load it and play, and join {name} again.\",\"noPack\":\"No modpack\",\"noPackText\":\"{name} did not say where to get its mods. Ask its admin.\",\"refused\":\"The server refused the join\",\"modsMissing\":\"Mods are missing.\",\"server\":\"Server\",\"serverWithId\":\"{name} ({id})\",\"modpack\":\"Modpack\",\"from\":\"From\",\"size\":\"Size\",\"unknown\":\"unknown\",\"cannotCheck\":\"Cannot check it\",\"missingHere\":\"Missing here: {list}.\",\"allThere\":\"Everything it lists is in your library already.\",\"nativeCode\":\"It contains native code (DLLs).\",\"notHttps\":\"Not https\",\"notHttpsText\":\"This modpack comes over plain http. Allow http modpacks in Settings to take it.\",\"runsCode\":\"This runs code on your PC\",\"runsCodeText\":\"Mods are programs. Install only from servers you trust. The download is checked against the hashes the server sent.\",\"trust\":\"I trust {name} and want its mods\"},\"modpack\":{\"built\":\"Modpack built\",\"published\":\"Published: players who join now get the offer\",\"notPublished\":\"Not published\",\"mod\":\"Mod\",\"kind\":\"Kind\",\"needTitle\":\"What players need\",\"needSub\":\"Mods whose manifest says clients: \\\"mod\\\"; the server checks these hashes when a player joins.\",\"needEmpty\":\"Nothing: vanilla players and any Kiln client can join\",\"required\":\"Required mods\",\"buildTitle\":\"Build\",\"buildSub\":\"A deterministic zip: the same mods give the same file and sha256.\",\"name\":\"Name\",\"version\":\"Version\",\"file\":\"File\",\"size\":\"Size\",\"mods\":\"Mods\",\"publish\":\"Publish\",\"publishSub\":\"Upload the zip somewhere players can download it (https), then enter its URL.\",\"stale\":\"The published modpack is not the last build\",\"staleText\":\"Publish again after uploading the new zip.\",\"publishedUrl\":\"Published URL\",\"downloadUrl\":\"Download URL\",\"httpHint\":\"Players' launchers refuse http:// unless they allow it in Settings.\"},\"mods\":{\"litName\":\"Lit: {name}\",\"putOutName\":\"Put out: {name}\",\"restartToApply\":\"Restart the server to apply.\",\"nextStart\":\"Applies at the next start.\",\"sayLive\":\"{loaded} of {total} loaded, {ms} ms a tick ({pct}%). The flame decides what loads at the next start.\",\"sayStopped\":\"The flame decides what loads at the next start. Reload, unload and tests need the server running.\",\"litNext\":\"Lit at the next start\",\"lit\":\"Lit\",\"out\":\"Out\",\"msTick\":\"ms/tick\",\"title\":\"Mods\",\"files\":\"Files\",\"filter\":\"Filter mods\",\"shownOf\":\"{shown} of {total}\",\"serverMods\":\"Server mods\",\"reading\":\"Reading kiln/mods.\",\"empty\":\"No mods on this server yet. Drag some from the Library.\",\"selected\":\"Selected mod\",\"startToAct\":\"Start the server to reload, unload or test it.\",\"failed\":\"Failed\",\"note\":\"Note\",\"lastFault\":\"Last fault\",\"nextStartLabel\":\"Next start\",\"loads\":\"Loads\",\"off\":\"Off\",\"loadOrder\":\"Load order\",\"cost\":\"Cost\",\"costValue\":\"{ms} ms a tick, peak {peak}\",\"faults\":\"Faults\",\"needs\":\"Needs\",\"playersNeed\":\"Players need\",\"theMod\":\"The mod\",\"nothing\":\"Nothing\",\"from\":\"From\",\"fromLibrary\":\"library +{hash}\",\"byHand\":\"Put there by hand\",\"folder\":\"Folder\",\"advanced\":\"Advanced (hooks or patches)\",\"steam\":\"Steam\",\"steamMessages\":\"Talks to other players over Steam\",\"role\":\"Role\",\"servesLive\":\"Serves the live pages\",\"also\":\"Also {list}\",\"unloadTitle\":\"Unload {name}?\",\"unloadText\":\"It stops at the start of the next tick, with the mods that depend on it. Load it again here, or restart the server.\",\"unload\":\"Unload\",\"noTestsFor\":\"{name} has no tests\",\"testLine\":\"{name}: {passed} passed, {failed} failed, {skipped} skipped\",\"runTestsHint\":\"Run this mod's tests in the running server\",\"runTests\":\"Run tests\",\"reloadHint\":\"Unload and load again from disk\",\"reload\":\"Reload\",\"tryAgain\":\"Try again\",\"load\":\"Load\",\"noTests\":\"No tests\",\"failing\":\"Failing\",\"passing\":\"Passing\",\"skipped\":\"Skipped\",\"testSummary\":\"{passed} passed, {failed} failed, {skipped} skipped in {sec} s, {ago}.\",\"skillCosts\":\"Skill costs\",\"skillCostsWhere\":\"Changes skill costs in {where}\",\"changesCharacters\":\"Changes characters\",\"changesWorld\":\"Changes the world\",\"dragMany\":{\"one\":\"{count} mod\",\"other\":\"{count} mods\"},\"pickedCount\":{\"one\":\"{count} picked\",\"other\":\"{count} picked\"},\"clearPicked\":\"Clear\",\"picked\":\"Picked server mods\",\"pickNamed\":\"Pick {name}\",\"pickColumn\":\"Pick\",\"update\":\"Update\",\"add\":\"Add\",\"moreFor\":\"More for {name}\",\"actions\":\"Actions\",\"dropRemove\":\"Drop here to take it off {server}\",\"dropAdd\":\"Drop here to put it on {server}\",\"onServer\":\"On {server}\",\"removePicked\":{\"one\":\"Remove {count}\",\"other\":\"Remove {count}\"},\"clientOnly\":\"Client only\",\"cantGo\":\"Can't go on {server}\",\"alreadyThere\":\"Already on {server}\",\"adminStays\":\"Kiln.Admin stays\",\"adminWhy\":\"Kiln.Admin is part of Kiln: it runs the launcher's live pages (players, console, configs) and Kiln's updates on this server, and it comes and goes with Kiln.\",\"stopFirst\":\"Stop the server first\",\"removeFailed\":\"Could not remove the mods\",\"removed\":\"Took {names} off {server}\",\"removedUnloaded\":\"Unloaded from the running server.\",\"settingsStay\":\"Settings and data stay on the server; the mod's files are in the launcher's backups.\",\"undo\":\"Undo\",\"undone\":\"Put back: {names}\",\"undoFailed\":\"Could not put the mods back\",\"conflictTitle\":\"{id} is there twice\",\"conflictText\":\"The folder {folder} and the package {pkg} have the same id. Kiln loads the folder, not the package.\",\"conflictFix\":\"Remove the package\",\"lib\":{\"title\":\"Library\",\"hint\":\"Drag a mod onto {server}, or drag one of its mods here to take it off.\",\"search\":\"Search the Library\",\"picked\":\"Picked Library mods\",\"addPicked\":{\"one\":\"Add {count}\",\"other\":\"Add {count}\"},\"noMatch\":\"No Library mod matches.\",\"empty\":\"The Library is empty\",\"emptyHint\":\"Drop mods on the launcher window to bring them into the Library.\",\"list\":\"Library mods\",\"updateTo\":\"Update to {version}\",\"addTo\":\"Add to {server}\",\"anotherVersion\":\"Add another version…\",\"show\":\"Show in Library\",\"updateNamed\":\"Update {name} to {version}\",\"addNamed\":\"Add {name} to {server}\",\"onServer\":\"On the server\",\"otherVersion\":\"On the server: {version}\",\"notNeeded\":\"Not needed on a server\"},\"menu\":{\"on\":\"Switch on\",\"off\":\"Switch off\",\"updateTo\":\"Update to…\",\"remove\":\"Remove\",\"removeHint\":\"Takes it off the server into the launcher's backups (Undo puts it back)\",\"show\":\"Show in files\",\"copyPath\":\"Copy path\",\"copyRemote\":\"Copy its path on the server\",\"pathCopied\":\"Path copied\",\"copyId\":\"Copy id\",\"idCopied\":\"Id copied\",\"settings\":\"Open its settings\",\"log\":\"Open its log\"},\"version\":{\"title\":\"Update {name} to…\",\"addTitle\":\"Add a version of {name} to {server}\",\"use\":\"Use {version}\",\"pick\":\"Pick a version\",\"none\":\"{name} has no versions in the Library\",\"label\":\"Versions of {name}\",\"imported\":\"Imported {ago}\",\"current\":\"On the server\",\"kept\":\"Kept\"},\"side\":{\"client\":\"client\",\"server\":\"server\",\"both\":\"client and server\"},\"match\":{\"button\":\"Match a profile…\",\"title\":\"Match a profile on {server}\",\"titleOf\":\"Match {profile} on {server}\",\"back\":\"Back\",\"apply\":{\"one\":\"Apply {count} change\",\"other\":\"Apply {count} changes\"},\"intro\":\"Pick a profile: {server} gets its server-side mods and loses the ones it doesn't have. You see every change first.\",\"noProfiles\":\"No profiles yet\",\"profiles\":\"Profiles\",\"modCount\":{\"one\":\"{count} mod\",\"other\":\"{count} mods\"},\"bound\":\"Made for a server\",\"reading\":\"Comparing the profile with the server…\",\"failed\":\"Could not compare\",\"same\":\"The server already has this profile's server-side mods.\",\"goesOn\":\"Goes on the server ({count})\",\"comesOff\":\"Comes off the server ({count})\",\"already\":\"Already there ({count}): {names}\",\"notNeeded\":\"Not needed on a server (players only): {names}\",\"refused\":\"Can't go on a server\",\"removeNote\":\"Mods that come off go into the launcher's backups; their settings and data stay.\",\"running\":\"The server is running: Kiln mods change at once. A change that needs the server stopped asks first, then stops it and starts it again.\",\"stopText\":\"Applying stops the server, makes the changes and starts it again: players on it are disconnected until it is back.\",\"stopApply\":\"Stop, apply, start again\",\"update\":\"Update {name} {from} to {to}\",\"add\":\"Add {name} {version}\",\"remove\":\"Remove {name} {version}\",\"byHandAdd\":\"Replaces a copy put there by hand (it goes into the launcher's backups).\",\"byHandRemove\":\"Put there by hand.\",\"offInProfile\":\"Off in the profile.\",\"serverOnly\":\"A server-only mod: profiles for players rarely have it.\",\"notInProfile\":\"Not in the profile.\"},\"ask\":{\"addTitle\":\"Add to {server}?\",\"onTitle\":\"Switch on for {server}?\",\"offTitle\":\"Switch off for {server}?\",\"removeTitle\":\"Remove from {server}?\",\"add\":\"Add\",\"on\":\"Switch on\",\"off\":\"Switch off\",\"remove\":\"Remove\",\"offAnyway\":\"Switch off anyway\",\"removeAnyway\":\"Remove anyway\",\"keep\":\"Keep the mod\",\"keepOn\":\"Keep it on\",\"keepThose\":\"Keep {names}, remove the rest\",\"addOthers\":\"Add only the others\",\"costsTitle\":\"{name} changes skill costs\",\"costsText\":\"Players whose talent trees rely on this mod's cheaper skills will have their whole tree reset by the game when they next join.\",\"charsTitle\":\"{name} changes characters when players join\",\"charsText\":\"It does this to each player's character when they next join this server.\",\"worldTitle\":\"{name} changes the world when players join\",\"worldText\":\"It does this to the world when players next join this server.\",\"byHandAdd\":\"Replaces the copy put there by hand ({names}): it goes into the launcher's backups, nothing is deleted.\",\"byHandRemove\":\"Put there by hand: {names}. It goes into the launcher's backups, nothing is deleted.\",\"removeNote\":\"Settings and data stay on the server. Undo puts the mod back.\"},\"flow\":{\"title\":\"Changing the mods of {name}\",\"stepRemove\":\"Taking mods off\",\"stopRemove\":\"Stop, remove and start\"}},\"console\":{\"copied\":{\"one\":\"Copied {count} line\",\"other\":\"Copied {count} lines\"},\"copyFailed\":\"Copy failed\",\"gameLog\":\"game log\",\"console\":\"console\",\"noWarnings\":\"No warnings in this run.\",\"noErrors\":\"No errors in this run.\",\"noMatch\":\"Nothing matches that filter.\",\"nothingYet\":\"Nothing written yet.\",\"level\":\"Level\",\"all\":\"All\",\"warnings\":\"Warnings\",\"errors\":\"Errors\",\"pausedNew\":\"Paused, {n} new\",\"pause\":\"Pause\",\"filter\":\"Filter\",\"more\":\"More for the console\",\"copyLines\":{\"one\":\"Copy {count} line\",\"other\":\"Copy {count} lines\"},\"kilnCommands\":\"Kiln commands\",\"outside\":\"Started outside the launcher: this is its game log. Start it here for the full output.\",\"noConsole\":\"No console\",\"noOutput\":\"No output yet. Start the server: its output shows here, without a console window.\",\"label\":\"Server console\",\"truncated\":\"Older lines are left out.\",\"follow\":\"Follow\",\"connecting\":\"Connecting to Kiln.Admin…\",\"startToSend\":\"Start the server to send Kiln commands\",\"hint\":\"command, e.g. help (Tab completes, Up and Down go through the history)\",\"noRunOp\":\"This Kiln.Admin has no command_run op\",\"notAnswering\":\"Kiln.Admin is not answering: {error}\",\"notConnected\":\"Kiln.Admin is not connected\",\"echoAs\":\"[as {who}] > {line}\",\"denied\":\"Denied: {error}\",\"noPermission\":\"no permission\",\"unknown\":\"Unknown command. {error}\",\"runAs\":\"Run as\",\"asAdmin\":\"as admin\",\"asPlayer\":\"as {name}\",\"running\":\"Running\",\"completions\":\"Completions\",\"commands\":\"Commands\",\"noCommand\":\"No command matches that.\",\"also\":\"also {list}\",\"from\":\"{description} From {owner}.\",\"noDescription\":\"No description.\",\"needs\":\"Needs {node} {permission}\"},\"activity\":{\"done\":\"Done\",\"failed\":\"Failed\",\"canceled\":\"Canceled\",\"timeTitle\":\"Time taken\",\"dismiss\":\"Dismiss\",\"step\":{\"pending\":\"waiting\",\"running\":\"running\",\"done\":\"done\",\"failed\":\"failed\",\"canceled\":\"canceled\",\"skipped\":\"skipped\"},\"waiting\":\"Waiting for the first line from the server…\",\"noReason\":\"It stopped without saying why. The console may show more.\",\"tryAgain\":\"Try again\",\"console\":\"Open the console\",\"hideDetails\":\"Hide details\",\"showDetails\":{\"one\":\"Show details ({count} line)\",\"other\":\"Show details ({count} lines)\"},\"startTitle\":\"Starting {name}\",\"stopTitle\":\"Stopping {name}\",\"restartTitle\":\"Restarting {name}\",\"updateGameTitle\":\"Updating {name}'s game files\",\"deployTitle\":\"Installing Kiln {version} on {name}\",\"updateKilnTitle\":\"Updating {name} to Kiln {version}\",\"stepStop\":\"Stop the server\",\"stepStart\":\"Start the server\",\"stepStartAgain\":\"Start it again\",\"stepRestart\":\"Restart the server\",\"stepUpdateGame\":\"Update the game files (SteamCMD)\",\"stepDeploy\":\"Install Kiln {version}\",\"stoppingButton\":\"Stopping…\",\"installedNow\":\"Installed now: Kiln {version}.\",\"notInstalled\":\"Kiln is not installed on this server yet.\",\"bundleHint\":\"The Kiln version to install.\",\"runningNote\":\"The server is running: it is stopped (the world is saved), Kiln is installed, then it starts again.\",\"startAfter\":\"Start the server afterwards\",\"planLabel\":\"What happens\",\"installStopsFirst\":\"The server is running: installing stops it first and starts it again afterwards.\",\"updating\":\"Updating.\",\"busyButton\":\"Working…\",\"stopWaiting\":\"Stop waiting\",\"cancel\":\"Cancel\",\"srRunning\":\"{title}: {step}.\",\"srDone\":\"{title}: {result}.\",\"srFailed\":\"{title} failed: {reason}\",\"srCanceled\":\"{title}: canceled.\",\"linesLabel\":\"Every line of this action\",\"failedMarker\":\"The last action failed: {reason}\"},\"frame\":{\"live\":\"live\",\"allServers\":\"‹ All servers\",\"switch\":\"Other servers\",\"switchItem\":\"{name}, {state}\",\"unknown\":\"State unknown\",\"updating\":\"Updating\"},\"still\":{\"title\":\"A server is still running from this folder\",\"noRecord\":\"This launcher did not start it: it was started from Steam, by hand or by an older launcher. Stop it, or keep it running as this server.\",\"otherProcess\":\"The server this launcher started has ended, and another server process now runs from this folder. Stop it, or keep it running as this server.\",\"rights\":\"It runs with rights this launcher does not have (it was started while the launcher ran as administrator), so Windows does not let the launcher end it. Stop asks Kiln on the server to save and stop it.\",\"hidden\":\"It runs with rights this launcher does not have, so Windows does not let the launcher look into it. Stop it, or keep it running as this server.\",\"process\":\"Process {pid}.\",\"processStarted\":\"Process {pid}, started {time}.\",\"keep\":\"Keep running\",\"keepFailed\":\"Could not keep it running\"},\"silent\":{\"title\":\"Kiln did not load on this server\",\"body\":\"Kiln {version} is installed, but this run of the server started without it: Kiln's dinput8.dll left no log in this start, so players join a server without mods.\",\"system32\":\"Windows started the server with its \\\"prefer system images\\\" setting, which can prevent Kiln from loading. Repair tries starting it from the desktop instead. If Kiln still does not load, close the launcher and open it again from the Start menu.\",\"launcherSystem32\":\"The launcher has Windows' \\\"prefer system images\\\" rule from the program that started it (often its installer), which can keep Kiln's dinput8.dll from loading. If Repair does not help, close the launcher and open it again from the Start menu.\",\"repairHint\":\"Repair stops the server, installs Kiln {version} again, checks every file and starts the server again.\",\"noBundle\":\"Repair needs a Kiln runtime for servers on the Runtime page.\",\"repair\":\"Repair\"},\"recent\":{\"title\":\"Recent\",\"hint\":\"What this launcher did on any server, newest first\",\"label\":\"Recent actions\",\"none\":\"Nothing yet. Starts, stops, Kiln updates and backups show here.\",\"noReason\":\"no reason given\",\"what\":{\"start\":\"Start\",\"stop\":\"Stop\",\"restart\":\"Restart\",\"update\":\"Game update\",\"deploy\":\"Kiln install\",\"create\":\"Install\",\"backup\":\"Backup\",\"remove\":\"Remove\",\"mods\":\"Mod install\"},\"step\":{\"stop\":\"stop\",\"deploy\":\"install\",\"start\":\"start\",\"update\":\"update\",\"create\":\"install\",\"mods\":\"mods\"},\"started\":\"Started in {time}.\",\"startedKiln\":\"Started in {time}, Kiln {kiln}.\",\"stopped\":\"Stopped by you. Saved in {time}.\",\"restarted\":\"Restarted in {time}.\",\"gameUpdated\":\"Game files updated in {time}.\",\"kilnUpdated\":\"Kiln updated from {from} to {kiln} ({steps}: {time}).\",\"kilnInstalled\":\"Kiln {kiln} installed in {time}.\",\"kilnInstalledSteps\":\"Kiln {kiln} installed ({steps}: {time}).\",\"created\":\"Installed in {time}.\",\"createdKiln\":\"Installed with Kiln {kiln} in {time}.\",\"createdStarted\":\"Installed and started in {time}.\",\"createdKilnStarted\":\"Installed with Kiln {kiln} and started in {time}.\",\"backedUp\":\"Backed up in {time}.\",\"removed\":\"Removed from the launcher. Its files stay on disk.\",\"failed\":\"{what} failed after {time}: {reason}\",\"canceled\":\"{what} canceled after {time}.\",\"modsAdded\":\"Mods added ({steps}: {time}).\"},\"wizard\":{\"title\":\"New server\",\"flowTitle\":\"Installing {name}\",\"stepper\":\"Steps\",\"s1\":\"Where and what\",\"s2\":\"Install\",\"s3\":\"Install Kiln\",\"s4\":\"Start\",\"notChosen\":\"(not chosen)\",\"stepCreate\":\"Install the server files (SteamCMD)\",\"stepCopy\":\"Copy the game files and check them (SteamCMD)\",\"stepCopyOnly\":\"Copy the game files\",\"idTaken\":\"{name} has this id already.\",\"nameLongBytes\":\"Too long: a name has at most 64 bytes (letters beyond A to Z take 2 to 4 each).\",\"idMadeUp\":\"The name has no letters an id can use, so this one is made up. Type your own if you like.\",\"folderBad\":\"An absolute folder: it starts with / (or a drive letter on Windows).\",\"portBad\":\"A port from 1024 to 65535.\",\"portFree\":\"Free\",\"portTakenWord\":\"Taken\",\"portTaken\":\"{name} uses this port too: the two cannot run at the same time.\",\"copyNone\":\"Nothing: SteamCMD downloads the files\",\"copyServer\":\"{name}: {dir}\",\"copyOther\":\"Another folder…\",\"copyFolder\":\"Folder to copy from\",\"kilnToggle\":\"Install Kiln {version} when the files are in\",\"kilnHint\":\"Recommended. You can add it later from the server's ··· menu.\",\"kilnNone\":\"Install Kiln when the files are in\",\"kilnNoneHint\":\"No Kiln runtime bundle yet: import one on the Runtime page first.\",\"startToggle\":\"Start the server when it is ready\",\"keepsGoing\":\"Close this and it keeps going: its row in the list shows it.\",\"cancelInstall\":\"Cancel install\",\"elapsed\":\"Elapsed\",\"ready\":\"The server is ready.\",\"readyRunning\":\"The server is ready and running.\",\"readyHint\":\"All done in {time}. Its page has the console, the settings and the mods.\",\"open\":\"Open the server\",\"failedAt\":\"It stopped at: {step}.\",\"halfMadeRetry\":\"The launcher now lists {id}, half made. Try again finishes it in the same folder; or remove it from its ··· menu (its files stay) and install again.\"},\"addMods\":{\"add\":\"Add mods\",\"addHint\":\"Pick mod archives, DLLs or a Kiln modpack for this server\",\"dropHint\":\"Drop mod archives, folders, DLLs or a Kiln modpack anywhere on this page to add them to {name}. You see where each one goes before anything changes.\",\"veilWord\":\"Drop to add\",\"veilHint\":\"into {name}'s folder\",\"veilRemote\":\"This server is on another computer\",\"title\":\"Add mods to {name}\",\"intro\":\"Kiln reads each file as a drop on the window does and shows where it goes in the server folder. Nothing changes until you install.\",\"reading\":\"Reading the files.\",\"cantRead\":\"Couldn't read the drop\",\"planLabel\":\"What goes where\",\"new\":\"New\",\"update\":\"Update\",\"same\":\"There already\",\"refused\":\"Can't go here\",\"replaces\":\"Replaces {version}.\",\"staysOff\":\"Stays off, as the server's copy is.\",\"itemHot\":\"Loads into the running server at once.\",\"itemRestart\":\"Loads at the next start.\",\"itemStop\":\"Needs the server stopped.\",\"nothing\":\"Nothing to install on the server: each mod is there already or can't go on it.\",\"stopTitle\":\"Stop the server first\",\"stopText\":\"{names} can't change while the server runs. Install stops it, puts the mods in and starts it again.\",\"runningTitle\":\"The server is running\",\"restartText\":\"New native mods load at its next start: restart it after the install.\",\"hotText\":\"Kiln loads the Kiln mods into it at once.\",\"profileTitle\":\"Your profile\",\"profileAlso\":\"Also add {name} to {profile}\",\"profileAlsoHint\":\"Players need this mod to join, you too.\",\"profileInstead\":\"Add {name} to {profile} instead\",\"profileInsteadHint\":\"Only the game runs this mod.\",\"noProfile\":\"Load a profile on Play to add the mods players need to it from here.\",\"profileOnly\":\"Add to my profile\",\"installCount\":\"Install ({count})\",\"stopInstall\":\"Stop, install, start again\",\"leftOut\":\"Left out and notes ({count})\",\"added\":\"Added to {name}: {mods}\",\"addedHot\":\"Loaded into the running server.\",\"addedRestart\":\"They load at the next start: restart the server to load them now.\",\"addedNext\":\"They load at the next start.\",\"restart\":\"Restart\",\"failed\":\"Mods not added\",\"profileAdded\":\"Added to {profile}: {mods}\",\"profileNextPlay\":\"The game is running: they load at the next Play.\",\"profileFailed\":\"Not added to your profile\",\"remoteTitle\":\"This server is on another computer\",\"remote\":\"Drops and Add mods put files into a server folder on this computer; this one is on {host}, reached over SSH.\",\"remoteKilnwarden\":\"Kilnwarden runs on it: drop the mods on its web panel's Mods page (Kilnwarden 0.1.5 or newer).\",\"remoteNoKilnwarden\":\"Kilnwarden 0.1.5 or newer on that server takes mods dropped on its web panel's Mods page; without it, copy them into its kiln/mods folder yourself.\",\"flowTitle\":\"Adding mods to {name}\",\"stepMods\":\"Install the mods\",\"flowDone\":\"Mods added, server running.\",\"packTitle\":\"Modpack {pack} {version}\",\"packForPlayersTitle\":\"This pack file was made for players\",\"packForPlayers\":\"Mods only a server runs are not in it. Get the server pack from its author, or make it in Pack Studio.\",\"packFormat1\":\"A server's modpack for its players: it holds the mods players need, not the mods only that server runs.\",\"packNotApplied\":\"Only the pack's mods go on the server. Not applied: {what}.\",\"packExtraSettings\":\"its game settings\",\"packExtraOverrides\":\"its config files\",\"packExtraLayer\":\"its own data changes (pack layer)\",\"packSkippedTitle\":\"Skipped from {pack} ({count})\",\"packSkipClient\":\"Client-side mods: players install these with the pack\",\"packSkipRefused\":\"Can't go on a server\",\"packSkipAbsent\":\"Not in this pack file\",\"packSkipOff\":\"Optional, off in the pack\",\"byHand\":\"Replaces a copy put there by hand: it goes into the launcher's backups.\",\"alsoReplaces\":\"Also replaces {list} (into the launcher's backups).\",\"charsTitle\":\"Changes characters when players join\",\"charsText\":\"{names}: changes every player's character at their next join (what it does is under its name above). Install only if your players agree.\",\"worldTitle\":\"Changes the world when players join\",\"worldText\":\"{names}: changes the world at the next player's join (what it does is under its name above). Install only if your players agree.\"},\"rented\":{\"link\":{\"open\":\"Link a rented server\",\"title\":\"Link a rented server\",\"editTitle\":\"Connection of {name}\",\"intro\":\"A server at a game host (GTXGaming and the like): the launcher reaches its files through the access your host gives, installs and updates Kiln and its mods there, and shows every change before it writes anything. Start and restart it from your host's panel.\",\"test\":\"Test connection\",\"testOk\":\"The connection works\",\"noGameShort\":\"No enshrouded_server.exe in that folder\",\"link\":\"Link\",\"linked\":\"Linked {name}\",\"memoryNote\":\"The password is kept until the launcher closes: there is no keyring to keep it in.\",\"saved\":\"Saved the connection of {name}\",\"failed\":\"Could not connect\",\"noGameTitle\":\"This folder has no enshrouded_server.exe\",\"noGameText\":\"{connection} does not look like the game server's folder. Check the game folder, or link it anyway.\",\"linkAnyway\":\"Link anyway\",\"name\":\"Name\",\"nameBad\":\"1 to 64 characters\",\"protocol\":\"Connection\",\"protocolHint\":\"Your host's control panel says which one it offers, usually under FTP or SFTP access.\",\"plainTitle\":\"Plain FTP is not encrypted\",\"plainText\":\"The password and every file travel readable on the way. Use SFTP or FTPS if your host has either.\",\"plainOk\":\"I understand: use plain FTP for this server\",\"host\":\"Host\",\"hostHint\":\"The address your host gives for file access, without ftp:// or sftp://.\",\"hostBad\":\"A host name or IP address\",\"port\":\"Port\",\"portBad\":\"1 to 65535\",\"user\":\"User name\",\"userBad\":\"Enter the user name\",\"useKey\":\"Sign in with a key file\",\"useKeyHint\":\"An OpenSSH private key on this PC instead of the password.\",\"keyFile\":\"Key file\",\"keyBad\":\"Choose the key file\",\"passphrase\":\"Key passphrase (if it has one)\",\"password\":\"Password\",\"passwordKeep\":\"Leave it empty to keep the one the launcher has.\",\"passwordBad\":\"Enter the password\",\"remember\":\"Keep the password in the system keyring\",\"rememberHint\":\"Off: the launcher asks again after it restarts. It never writes the password to a file.\",\"dir\":\"Game folder\",\"dirHint\":\"The folder with enshrouded_server.exe, as your host's file manager shows it (often /).\",\"dirBad\":\"A folder path with / between folders, without .. or a drive letter\",\"panel\":\"Host panel link (optional)\",\"panelHint\":\"Where you start and restart the server: the launcher shows it as a button.\",\"panelBad\":\"An http or https address\",\"limit\":\"Speed limit (KiB/s, 0: none)\",\"limitHint\":\"For hosts that share their line: the launcher sends and reads no faster.\",\"pinned\":\"Trusted key: {fingerprint}\",\"port22Hint\":\"Port 22 is usually SFTP: check the connection type.\"},\"protocol\":{\"sftp\":\"SFTP (SSH)\",\"ftpsExplicit\":\"FTPS (explicit TLS)\",\"ftpsImplicit\":\"FTPS (implicit TLS)\",\"ftp\":\"FTP (not encrypted)\"},\"trust\":{\"sshKey\":\"SSH host key\",\"tlsCert\":\"TLS certificate\",\"newTitle\":\"Check the server's {kind}\",\"changedTitle\":\"The server's {kind} changed\",\"newText\":\"The launcher has not seen this server before, and nobody vouches for its key. If your host shows this fingerprint, trust it: the launcher then refuses any other.\",\"changedText\":\"This is not the key you trusted. The host may have been reinstalled, or someone is in between. Ask your host before you trust the new one.\",\"reason\":\"Why it is not trusted: {reason}\",\"was\":\"Trusted before: {fingerprint}\",\"trust\":\"Trust this key\",\"trusted\":\"Key trusted\",\"again\":\"Press the button again to connect with it.\",\"failed\":\"The key was not saved\"},\"plan\":{\"op\":{\"add\":\"New\",\"replace\":\"Replaced\",\"remove\":\"Removed\",\"move\":\"Moved\",\"switchOff\":\"Switched off\",\"switchOn\":\"Switched on\"},\"summary\":\"{add} new, {replace} replaced, {remove} removed, {move} moved, {switch} switched; {bytes} to upload.\",\"changes\":\"What changes on the server\",\"backup\":\"A backup of everything this replaces or removes is kept on this PC first.\",\"stopped\":\"The server is stopped in my host's panel\",\"stoppedHint\":\"A running server holds these files open: stop it first, and start it again afterwards.\",\"write\":\"Write to the server\",\"written\":\"Written to the server\",\"restartHost\":\"Restart the server from your host's panel to load the change.\"},\"drop\":{\"title\":\"Add mods to the server\",\"next\":\"Plan the upload ({count})\",\"new\":\"New\",\"update\":\"Update\",\"same\":\"There already\",\"refused\":\"Can't go there\"},\"secret\":{\"title\":\"The server's password\",\"text\":\"The launcher does not have the password for this server (it was not kept, or it changed).\",\"use\":\"Connect\",\"failed\":\"Could not keep the password\",\"noKeyring\":\"This system has no keyring: the launcher keeps it until it closes.\"},\"failed\":\"Could not reach the server\",\"writeFailed\":\"The change was not written\",\"readFailed\":\"The server's files could not be read\",\"planFailed\":\"The change could not be planned\",\"refresh\":\"Read again\",\"edit\":\"Connection\",\"hostTitle\":\"Your host runs this server\",\"hostText\":\"The launcher reaches its files only: start, stop and restart it from your host's panel, and restart it there after a change.\",\"openPanel\":\"Open the host panel\",\"kilnwarden\":\"Kilnwarden {version} is installed: open its web panel for live control (players, console, restarts).\",\"kilnwardenAt\":\"Kilnwarden {version} is installed, with live control in its web panel.\",\"openKilnwarden\":\"Open Kilnwarden\",\"removeText\":\"The launcher forgets this server and its kept password. Nothing on the server changes; the backups of earlier changes stay on this PC.\",\"removedNote\":\"The server's files are as they were.\",\"kiln\":{\"title\":\"Kiln\",\"installed\":\"Kiln {version}\",\"byHand\":\"Kiln's loader {version}, put there by hand (no receipt)\",\"none\":\"Not installed\",\"otherText\":\"The launcher does not replace another loader's dinput8.dll: install Kiln there by hand, as the server pack's KILN-SERVER-README.txt says.\",\"noBundle\":\"Import a runtime bundle on the Runtime page to install Kiln here.\",\"lastBoot\":\"Last boot: {when}\",\"install\":\"Install Kiln {version}\",\"update\":\"Update to {version}\",\"repair\":\"Repair\",\"otherLoader\":\"Another loader's dinput8.dll ({loader})\"},\"mods\":{\"title\":\"Mods\",\"sub\":\"{count} on the server\",\"add\":\"Add mods\",\"none\":\"No mods on the server yet\",\"dropHint\":\"Drop mod archives, folders or DLLs here: you see where each goes before anything is written.\",\"switch\":\"{name} on or off\",\"synced\":\"from the launcher\",\"byHand\":\"put there by hand\",\"leftovers\":\"Files the host kept in use: {count} (deleted at the next change)\",\"removeTitle\":\"Remove {folder} from the server?\",\"removeText\":\"You see the plan first. A copy is kept on this PC, so the backup can put it back.\",\"planRemove\":\"Plan the removal\"},\"backups\":{\"title\":\"Backups of changes\",\"sub\":\"What each change replaced or removed, kept on this PC\",\"none\":\"None yet: each change keeps one.\",\"putBack\":\"Put back\"},\"copyFolder\":\"Copy the server's folder (host and path)\"},\"folder\":{\"label\":\"Server folder\",\"remote\":\"Remote folder\",\"open\":\"Open folder\",\"copy\":\"Copy path\",\"copied\":\"Path copied\",\"noClipboard\":\"No clipboard is available here.\",\"copyFailed\":\"Could not copy\",\"openFailed\":\"Could not open the folder\"}}"),
+	servers: /* @__PURE__ */ JSON.parse("{\"goRuntime\":\"Open the Runtime page\",\"characters\":{\"intro\":\"Progress stays on this server. Kiln returns the character the game uploaded. Back up older saves first. The game can upgrade them before upload.\",\"enabled\":\"Use server characters\",\"fresh\":\"The fresh profile keeps appearance and starts everyone at level 1 with an empty personal journal, no skills and no gear. New characters need one local save before joining.\",\"default\":\"Default profile\",\"mode\":\"Progress\",\"persist\":\"Keep progress between visits\",\"everyJoin\":\"Start over on every join\",\"recreate\":\"Every join replaces the server character and its progress with the starting profile.\",\"key\":\"One save per\",\"character\":\"Character\",\"account\":\"Account\",\"keyWarning\":\"Changing how saves are grouped can start players on a different server character.\",\"note\":\"Settings apply at the next server start. Shared quests belong to the world. The map and voiceover stay on the client.\",\"applied\":\"Server character settings saved for the next start\",\"save\":\"Save settings\",\"discard\":\"Discard changes\",\"missingOverrides\":\"A role or player uses a missing profile. Restore it or update the override before enabling server characters. Missing profiles include {names}.\",\"notStopped\":\"The server is no longer stopped. Connect to it or stop it before saving.\",\"invalidDefault\":\"Choose an existing default profile.\",\"unsafeNumber\":\"The launcher cannot preserve a large number in {part}. Choose Keep or Reset for this part, or edit the profile directly on the server.\",\"profiles\":\"Starting profiles\",\"profileHelp\":\"New profiles get the next available starter name. Select a saved profile above to use it by default.\",\"create\":\"Customize fresh\",\"edit\":\"Edit profile\",\"captureLocal\":\"Capture local character\",\"roster\":\"Saved characters\",\"lastSaved\":\"The latest save on this world\",\"refresh\":\"Refresh\",\"stopped\":\"Start this server to see its saved characters.\",\"inactive\":\"Server characters are inactive. Check the settings and restart the server after any change.\",\"noCharacters\":\"No characters saved on this world yet.\",\"levelN\":\"Level {level}\",\"xpOffline\":\"XP in level · {xp}. Changing the level starts it at zero. Connect to the server to adjust XP within that level.\",\"zeroXp\":\"Start this level at zero XP\",\"badLevel\":\"Choose a level and XP within this server’s progression limits.\",\"lastSeen\":\"Last seen {time}\",\"capture\":\"Capture profile\",\"delete\":\"Delete\",\"deleteTitle\":\"Delete {name}?\",\"deleteHelp\":\"This removes the server character and its progress. The next join creates a new character. The player’s local save stays unchanged.\",\"deleteConfirm\":\"Delete server character\",\"deleted\":\"Server character deleted\",\"resetTitle\":\"Reset {name}?\",\"resetHelp\":\"The selected parts will use their starting profile on the next join. Shared world quests stay as they are.\",\"resetConfirm\":\"Reset selected parts\",\"all\":\"All parts\",\"queued\":\"Reset scheduled for next join\",\"didReset\":\"Character reset\",\"file\":\"Local character file\",\"choose\":\"Choose a save\",\"preview\":\"Preview profile\",\"private\":\"Kiln reads this file without changing it. Only the parts you choose to set will be saved in the profile.\",\"resolve\":\"Include quests and knowledge\",\"resolveHint\":\"Preview sends the player’s knowledge entries to this server to look up their names. The character file stays on this computer.\",\"gameRunning\":\"Close Enshrouded before reading a local save.\",\"unsupportedSave\":\"The editor cannot safely interpret this character format or its mod data.\",\"unknownItem\":\"An item has no known game name. Choose Keep or Reset, or build this part with the picker.\",\"unknownBuffs\":\"The stored attributes are outside the range supported by the server.\",\"unknownSkill\":\"A skill has no known game name. Choose Keep or Reset, or build a skill tree.\",\"noSpawn\":\"Spawn points belong to a world.\",\"noMods\":\"The character file has no server mod rules.\",\"noKnowledge\":\"Connect to the server and include knowledge when previewing to capture this part.\",\"invalidOptions\":\"Check the server character settings file before editing.\",\"invalid\":\"Cannot read {file}. Check its contents before editing.\",\"invalidName\":\"Choose a valid profile name.\",\"stale\":\"Another change was saved. Discard your changes and refresh before editing again.\",\"starter\":\"Starter {n}\",\"connect\":\"Connect to Kiln.Admin on the running server to manage characters.\",\"update\":\"Update Kiln and Kiln.Admin on this server to manage server characters.\",\"loading\":\"Reading server character settings…\",\"wait\":\"Waiting for the server status…\",\"editTitle\":\"{name} · Revision {revision}\",\"upload\":\"Upload profile\",\"cancel\":\"Cancel\",\"saved\":\"Saved profile {profile}\",\"capturedFrom\":\"Captured from {name}\",\"unavailable\":\"These parts need a choice\",\"reviewed\":\"I have reviewed the choices for these parts\",\"keep\":\"Keep\",\"reset\":\"Reset\",\"set\":\"Set\",\"keepHint\":\"Copy this part from the player’s character at creation. A player can bring local edits into this part.\",\"resetHint\":\"Start this part as a new character would.\",\"needCapture\":\"Capture a character with this part to use its exact state, or choose Keep or Reset.\",\"missing\":\"Capture a value or choose another rule for {names}.\",\"overflow\":\"The selected backpack cannot fit the saved items. Equip a larger backpack or change the inventory rule.\",\"quests\":\"Quests\",\"knowledge\":\"Knowledge\",\"level\":\"Level\",\"skills\":\"Skills\",\"inventory\":\"Inventory\",\"equipment\":\"Equipment\",\"buffs\":\"Buffs\",\"appearance\":\"Appearance\",\"spawn\":\"Spawn\",\"modData\":\"Mod data\",\"modsHint\":\"Choose which mods may keep the player’s data. All others start empty. Set preserves a captured value.\",\"points\":\"The server calculates available points at login from the character’s level and knowledge.\",\"atLogin\":\"At login\",\"serverPoints\":\"This server grants {n} points for each level above 1.\",\"vanillaPoints\":\"The standard game grants {n} points for each level above 1. Connect for this server’s limits.\",\"badTree\":\"Check Skills for disconnected nodes, invalid levels or a point shortage.\",\"unknownNodes\":\"This tree contains skills outside the editor’s catalog. The saved choices will be preserved.\",\"start\":\"World starting point\",\"savedSpot\":\"Captured location ({x}, {y}, {z})\",\"capturedEntries\":\"Captured entries · {n}\",\"capturedPart\":\"Use the exact state from the captured character.\",\"bag\":\"Container\",\"main\":\"Main inventory\",\"slot\":\"Slot\",\"empty\":\"Empty\",\"remove\":\"Remove\",\"count\":\"Quantity\",\"gearLevel\":\"Item level\",\"upgrades\":\"Upgrades\",\"category\":\"Item category\",\"initial\":\"First letter\",\"anyLetter\":\"All letters\",\"prev\":\"Previous items\",\"next\":\"Next items\",\"references\":\"Equipped inventory items\",\"rangedWeapon\":\"Ranged weapon\",\"arrow\":\"Arrows\",\"spell\":\"Spell\",\"fishingBait\":\"Fishing bait\"},\"crucibleCode\":{\"button\":\"Use a Crucible code\",\"title\":\"A Crucible pack on {server}\",\"titlePack\":\"{pack} on {server}\",\"lead\":\"Enter the pack's code or link. The pack's server mods, its settings and its game settings go onto this server, so it runs the pack its players install.\",\"reading\":\"Reading the pack and downloading its server part…\",\"what\":\"Putting it on makes the server's mods the pack's: mods the pack leaves out come off into the launcher's backups (Undo puts them back).\",\"settingsTitle\":\"Settings it writes on the server\",\"gameSettings\":\"The pack's game settings (enshrouded_server.json)\",\"leftOut\":\"The server does not take: {names}\",\"anotherCode\":\"Use another code\",\"done\":\"{pack} is on {server}\",\"failed\":\"The pack was not put on the server\",\"flowTitle\":\"Putting {pack} on {server}\"},\"playersPack\":{\"title\":\"Pack code for players\",\"sub\":\"One Crucible code that installs everything this server needs: its mods, the mods players need beside them, and all their settings. Players install it, then join.\",\"summary\":\"Mods: {mods} · Settings files: {files}.\",\"withGame\":\"The server's game settings go with it.\",\"fromServer\":\"From the server\",\"noServerMods\":\"The server has no mods from the Library yet.\",\"forPlayers\":\"For players only\",\"forPlayersHint\":\"Client-only mods a dedicated server never runs, such as interface or camera mods: players get them with the pack.\",\"addMods\":\"Add mods\",\"remove\":\"Take {name} out of the pack\",\"serverOnly\":\"server only\",\"playersOnly\":\"players only\",\"clientOnly\":\"Client only\",\"leftOutTitle.one\":\"{count} mod of the server is not in the pack\",\"leftOutTitle.other\":\"{count} mods of the server are not in the pack\",\"whyByHand\":\"was put on the server by hand: add it from the Library to share it.\",\"whyNotInLibrary\":\"is no longer in the Library.\",\"whyLayer\":\"is a second pack's own data: a pack carries one.\",\"settingsTitle.one\":\"{count} settings file goes with it\",\"settingsTitle.other\":\"{count} settings files go with it\",\"settingsHint\":\"The server's settings of every mod in the pack, client mods' too: players start with them, locked or not.\",\"settingsLeftOut\":\"Left out:\",\"notInPack\":\"its mod is not in the pack\",\"full\":\"the pack's settings are full (1 MB)\",\"share\":\"Make a pack code\",\"shareHint\":\"Link-only on Crucible: anyone with the code can install it.\",\"update\":\"Update the pack\",\"changedTitle\":\"The server changed since the code was made\",\"settingsChanged\":\"settings changed\",\"giveCode\":\"Give players this code: they install it, then join {server} with everything set.\",\"codeCopied\":\"Code {code} copied\",\"shared\":\"The pack is on Crucible\",\"versionLine\":\"Version {number}\",\"failed\":\"The pack code was not made\",\"pickFailed\":\"The mods were not saved\",\"pickTitle\":\"Mods for players of {server}\",\"pickLead\":\"Tick the mods players should get with the pack. Client-only mods come first.\",\"pickSave.one\":\"Save ({count} mod)\",\"pickSave.other\":\"Save ({count} mods)\",\"pickNone\":\"No other mods in the Library.\",\"nameLabel\":\"Pack name\",\"namePlaceholder\":\"Server pack\",\"nameHint\":\"What players see on Crucible. The server's own name is never added to it.\",\"privacyHint\":\"Nothing private goes with it: keys that look like addresses, ports, passwords, bans, admins or player ids stay on the server, as do the server's name, groups and passwords.\",\"private\":\"looks private, so it stays on the server\",\"unknownSetting\":\"not one of the game's settings\",\"rentedRead\":\"Settings read from the server {when}.\",\"rentedNotRead\":\"The server's settings are not read yet: they are read (never changed) when you make the pack code.\",\"rentedReadButton\":\"Read the settings\",\"readFailed\":\"The server's settings were not read\"},\"reset\":{\"flowTitle\":\"Resetting the world of {name}\",\"step\":\"Back up and reset the world\",\"stepWord\":\"back up and reset\",\"word\":\"Resetting\",\"busy\":\"The world of {name} is being reset\",\"what\":\"World reset\",\"recent\":\"World reset in {time}.\",\"done\":\"World reset.\",\"detail\":\"The old world is in Backups: {backup}\",\"toast\":\"The world of {name} was reset\",\"backups\":\"Backups\",\"start\":\"Start\"},\"settings\":{\"range\":\"{min} to {max}\",\"saved\":\"Settings saved\",\"notSaved\":\"Not saved\",\"running\":\"The server is running\",\"runningText\":\"The game rewrites this file while it runs: stop it to change settings.\",\"legacyRights\":\"This file had settings saved by an older Kiln that the game ignored: check each group's rights.\",\"discard\":\"Discard\",\"leaveWhat\":\"the server's settings\",\"general\":\"General\",\"serverName\":\"Server name\",\"playerSlots\":\"Player slots\",\"queryPort\":\"Query port (UDP)\",\"preset\":\"Difficulty preset\",\"voiceMode\":\"Voice chat mode\",\"proximity\":\"Proximity\",\"global\":\"Global\",\"chat\":\"Chat\",\"voice\":\"Voice\",\"text\":\"Text\",\"playerSub\":\"Changing a value sets the preset to Custom\",\"groups\":\"User groups\",\"groupsSub\":\"The server picks a player's group from the password they type; every group needs its own.\",\"addGroup\":\"Add group\",\"name\":\"Name\",\"password\":\"Password\",\"reserved\":\"Reserved slots\",\"removeGroup\":\"Remove group\",\"banned\":\"Banned accounts\",\"bannedSub\":\"SteamID64, one per line\"},\"backups\":{\"made\":\"Backup made\",\"staged\":\"Staged: restart the server to restore it\",\"restored\":\"Restored {name}\",\"backup\":\"Backup\",\"kind\":\"Kind\",\"tarball\":\"tarball\",\"madeCol\":\"Made\",\"size\":\"Size\",\"stopToRestore\":\"Stop the server to restore a tarball\",\"stopToRestoreModsOff\":\"Stop the server to restore this backup\",\"modsOff\":\"before mods off\",\"modsOffHint\":\"Made before a start that loaded the world without Kiln's mods: the save and Kiln's world records from before that start.\",\"newBuild\":\"before a new game version\",\"newBuildHint\":\"Made by Kiln at the first start of a game version it had not verified yet, before any mod ran: the save and Kiln's world records from before that start.\",\"restore\":\"Restore\",\"title\":\"Backups\",\"subRunning\":\"A backup now is made right after a fresh save.\",\"subStopped\":\"The server is stopped: a backup is a tarball of the save.\",\"now\":\"Back up now\",\"empty\":\"No backups yet\",\"restoreTitle\":\"Restore backup\",\"stageConfirm\":\"Stage {name} for the next start? Restart the server to apply it.\",\"replaceConfirm\":\"Replace the world with {name}? The current save moves to the backup folder first.\"},\"configs\":{\"title\":\"Configs\",\"sub\":\"The server is stopped: changes go to the files and apply at the next start.\"},\"runner\":{\"kilnctl\":\"kilnctl (Wine)\",\"steam\":\"Steam\",\"windows\":\"Windows\",\"remote\":\"Remote (SSH)\",\"rented\":\"Rented (file access)\"},\"overview\":{\"fileBridge\":\"File bridge\",\"sshTunnel\":\"SSH tunnel\",\"openWebPanel\":\"Open web panel\",\"webPanelError\":\"Could not open the web panel\",\"webPanelOpen\":\"Web panel open at {origin}\",\"webPanelViaSsh\":\"through SSH\",\"webPanelNote\":{\"one\":\"Opened in your browser. It closes by itself {count} minute after its last tab.\",\"other\":\"Opened in your browser. It closes by itself {count} minutes after its last tab.\"},\"webPanelShared\":\"This system can't give each server its own address, so panels of different servers share their sign-in cookies.\",\"webPanelFingerprint\":\"Certificate {fingerprint}\",\"webPanelHosted\":\"Web panel open at {origin}, your panel's own address\",\"webPanelHostedNote\":\"Opened in your browser and signed in with a one-time login.\",\"webPanelFallbackUnreachable\":\"Your panel's own address didn't answer in time, so it opened on this computer.\",\"webPanelFallbackRefused\":\"Your panel's own address isn't ready for the launcher's sign-in, so it opened on this computer.\",\"openWebPanelHere\":\"Open on this computer instead\",\"webPanelAlwaysLocal\":\"Always open the web panel on this computer\",\"webPanelAlwaysLocalHint\":\"Hosted addresses go through frostdev.io's relay (encrypted end to end); this computer's address only works from this computer.\",\"webPanelSettingNotSaved\":\"The web panel setting wasn't saved\",\"closeWebPanel\":\"Close web panel\",\"noKiln\":\"Kiln isn't installed\",\"stopToInstall\":\"Stop the server to install it.\",\"facts\":\"Server facts\",\"steps\":\"Steps/s\",\"maxStep\":\"Max step\",\"ms\":\"{ms} ms\",\"runBy\":\"Run by\",\"port\":\"Port\",\"admin\":\"Admin\",\"noEndpoint\":\"No endpoint\",\"off\":\"Off\",\"policy\":\"Policy\",\"game\":\"Game\",\"process\":\"Process\",\"stages\":\"Start stages\",\"stage\":{\"stopping\":\"Stopping\",\"preparing\":\"Preparing\",\"wine\":\"Wine\",\"process\":\"Server process\",\"world\":\"Loading the world\",\"running\":\"Running\"},\"stageHint\":{\"stopping\":\"The world is saved first\",\"remote\":\"kilnctl starts it over SSH\",\"preparing\":\"Checks the folder and Kiln's setup\",\"wine\":\"The runner and its prefix\",\"process\":\"enshrouded_server.exe starts\",\"world\":\"The game loads the world\",\"running\":\"Players can join\"},\"elapsed\":\"Elapsed\",\"left\":\"About {left} left. The last start took {last}.\",\"longer\":\"Taking longer than the last start ({last}). The console shows what it is doing.\",\"stoppingFirst\":\"Stopping first\",\"stoppingHint\":\"The restart saves the world and stops the server, then starts it again.\",\"srStage\":\"{name} is starting: {stage}.\",\"srStopping\":\"{name} is restarting: it stops first.\",\"stageState\":\"({state})\",\"noLast\":\"The first start the launcher times; players can join when it says Running.\",\"whileStarts\":\"While it starts\",\"can\":{\"watch\":\"Watch every line\",\"watchHint\":\"The console follows the start as it happens.\",\"leave\":\"Leave this page\",\"leaveHint\":\"The start keeps going; the server's dot shows it, and a toast says when it runs.\",\"stop\":\"Stop\",\"stopHint\":\"Ends the start and shuts the server down.\",\"join\":\"Players join at Running\",\"joinHint\":\"The world is still loading.\"},\"kilnUpdate\":\"Kiln update\",\"kilnUpdateRunning\":\"{latest} is here; this server runs {current}. Update stops it, installs and starts it again; players online are disconnected meanwhile.\",\"kilnUpdateStopped\":\"{latest} is here; this server has {current}. The server is stopped, so the update only installs.\",\"stat\":{\"players\":\"Players\",\"notRunning\":\"Not running\",\"health\":\"Health\",\"stepsPerS\":\"steps/s\",\"p99\":\"Step p99 {ms} ms\",\"noTicks\":\"No step times yet\",\"uptime\":\"Uptime\",\"startedIn\":\"Started in {time}\",\"versions\":\"Kiln\",\"noKiln\":\"Not installed\",\"isOut\":\"{latest} is here.\",\"game\":\"Game {version}.\"},\"sections\":\"Sections\",\"link\":{\"consoleLive\":\"Live, with Kiln commands\",\"consoleLast\":\"The last run's output\",\"playersOff\":\"When it runs\",\"mods\":{\"one\":\"{count} mod\",\"other\":\"{count} mods\"},\"backups\":{\"one\":\"{count} backup, last {ago}\",\"other\":\"{count} backups, last {ago}\"},\"noBackups\":\"No backup yet\",\"settings\":\"UDP {port}, difficulty, groups\"}},\"head\":{\"installKiln\":\"Install Kiln\",\"navLabel\":\"Server\",\"durH\":\"{h} h {m} min\",\"durM\":\"{m} min {s} s\",\"durS\":\"{s} s\",\"nobody\":\"Nobody online\",\"online\":\"{count} online\",\"nobodyLine\":\"Nobody online.\",\"onlineLine\":\"{count} online.\",\"slotsFree\":{\"one\":\"{who}, {count} slot free.\",\"other\":\"{who}, {count} slots free.\"},\"reading\":\"Reading the server's state.\",\"running\":\"Running.\",\"runningFor\":\"Running for {time}.\",\"starting\":\"Starting.\",\"stopping\":\"Stopping.\",\"stoppedWithKiln\":\"Stopped. Start runs it with {runner}, Kiln {kiln}.\",\"stoppedWith\":\"Stopped. Start runs it with {runner}.\",\"stoppedKiln\":\"Stopped. Start runs it with Kiln {kiln}.\",\"stopped\":\"Stopped. Press Start to run it.\",\"updateGame\":\"Update the game (SteamCMD)\",\"upToDate\":\"Server files are up to date\",\"updateKilnMenu\":\"Update Kiln…\",\"installKilnMenu\":\"Install Kiln…\",\"removeMenu\":\"Remove from the launcher\",\"changeServer\":\"Server: {name}. Change server.\",\"restarted\":\"Server restarted\",\"restart\":\"Restart\",\"stoppedToast\":\"Server stopped\",\"stop\":\"Stop\",\"runningToast\":\"Server running\",\"start\":\"Start\",\"more\":\"More server actions\",\"kilnInstalled\":\"Kiln {version} installed\",\"removeTitle\":\"Remove this server?\",\"removeText\":\"The launcher forgets it. Its game files, saves and backups stay on disk.\",\"removed\":\"Removed {name}\",\"filesStay\":\"The files stay.\",\"notRemoved\":\"Not removed\",\"fileBridge\":\"file bridge\",\"auto\":\"auto\",\"connected\":\"{connected} {transport}, {ops} ops.\",\"connectedWord\":\"Connected.\",\"connecting\":\"Connecting to Kiln.Admin.\",\"notAnswering\":\"Kiln.Admin is not answering.\",\"transportAuto\":\"Auto (TCP, then file bridge)\",\"transportTcp\":\"KAP/1 over TCP\",\"reconnect\":\"Reconnect to Kiln.Admin\",\"connectOver\":\"Connect over: {transport}\",\"allServers\":\"All servers\",\"updateKiln\":\"Update Kiln\",\"bundle\":\"Runtime bundle\",\"bundleHint\":\"The server must be stopped.\",\"bundleOption\":\"{version} (Kiln {kiln})\"},\"list\":{\"running\":\"Running\",\"starting\":\"Starting\",\"stopping\":\"Stopping\",\"stopped\":\"Stopped\",\"created\":\"Server {name} created\",\"newTitle\":\"New dedicated server\",\"id\":\"Id\",\"idHint\":\"Lower-case letters, digits, - and _ (also the kilnctl instance name).\",\"idBad\":\"Not a valid id\",\"name\":\"Name\",\"nameHint\":\"Shown in the server browser.\",\"folder\":\"Folder\",\"folderHint\":\"An empty folder; SteamCMD installs the server here.\",\"port\":\"UDP port\",\"portHint\":\"The query port players connect to.\",\"copyFrom\":\"Copy game files from\",\"copyFromHint\":\"Optional: an existing install on the same btrfs/XFS disk (reflink, no extra space). SteamCMD then only checks the files.\",\"policy\":\"Kiln policy\",\"policyAsk\":\"Warn and continue (default)\",\"policyVerified\":\"verified-only: hooks on verified game builds only\",\"policyAny\":\"any: also unverified builds (labs)\",\"skipSteamcmd\":\"Skip SteamCMD\",\"skipSteamcmdHint\":\"The copied files are up to date.\",\"imported\":\"Imported {name}\",\"importFailed\":\"Import failed\",\"importTitle\":\"Import a server folder\",\"import\":\"Import\",\"serverFolder\":\"Server folder\",\"serverFolderHint\":\"The folder with enshrouded_server.exe. A Steam library install is started through Steam; any other folder becomes a kilnctl instance.\",\"serverFolderHintWin\":\"The folder with enshrouded_server.exe. A Steam library install is started through Steam; any other folder becomes a Windows server the launcher starts.\",\"server\":\"Server\",\"runsAs\":\"Runs as\",\"foundInSteam\":\"{runner}, found in Steam\",\"portCol\":\"Port\",\"online\":\"Online\",\"state\":\"State\",\"reading\":\"Reading the servers.\",\"noneYet\":\"None yet. Install one with SteamCMD, or import a server folder.\",\"count\":{\"one\":\"{count} dedicated server on this PC and over SSH.\",\"other\":\"{count} dedicated servers on this PC and over SSH.\"},\"title\":\"Servers\",\"newServer\":\"New server\",\"noServers\":\"No servers\",\"noServersHint\":\"Install one with SteamCMD, or import a folder.\",\"namePlaceholder\":\"Ember Isles\",\"durD\":\"{d} d {h} h\",\"backupTitle\":\"Backing up {name}\",\"stepBackup\":\"Back up the save\",\"health\":\"Health\",\"kiln\":\"Kiln\",\"runsOn\":\"Runs on\",\"actions\":\"Quick actions\",\"overSsh\":\"{host} over SSH\",\"since\":\"since {time}\",\"updateWord\":\"Update\",\"updateTitle\":\"Kiln {version} is out\",\"perSecond\":\"{rate}/s\",\"healthTitle\":\"Steps per second: {rate} in the last minute\",\"healthLabel\":{\"one\":\"Steps per second over the last minute: {rate}\",\"other\":\"Steps per second over the last {count} minutes, {rate} now\"},\"console\":\"Console\",\"moreFor\":\"More actions for {name}\",\"startNamed\":\"Start {name}\",\"stopNamed\":\"Stop {name}\",\"consoleNamed\":\"Open the console of {name}\",\"updateNamed\":\"Update Kiln on {name}\",\"reinstallKiln\":\"Reinstall Kiln\",\"stepOf\":\"{n} of {count}: {step}\",\"word\":{\"starting\":\"Starting\",\"stopping\":\"Stopping\",\"restarting\":\"Restarting\",\"updating\":\"Updating\",\"installing\":\"Installing\",\"backingUp\":\"Backing up\"},\"say\":{\"count\":{\"one\":\"{count} server.\",\"other\":\"{count} servers.\"},\"full\":\"{count} {rest}\",\"join1\":\"{a}.\",\"join2\":\"{a}; {b}.\",\"join3\":\"{a}; {b}; {c}.\",\"busyStart\":\"{name} is starting\",\"busyStop\":\"{name} is stopping\",\"busyRestart\":\"{name} is restarting\",\"busyUpdate\":\"{name} is updating its game files\",\"busyDeploy\":\"{name} is updating Kiln\",\"busyCreate\":\"{name} is being installed\",\"busyBackup\":\"{name} is being backed up\",\"busyMany\":\"{count} servers are busy\",\"runningPlayers\":{\"one\":\"{name} is running with {count} player\",\"other\":\"{name} is running with {count} players\"},\"runningNobody\":\"{name} is running with nobody on it\",\"runningMany\":{\"one\":\"{servers} are running with {count} player in all\",\"other\":\"{servers} are running with {count} players in all\"},\"runningManyNobody\":\"{servers} are running with nobody on them\",\"noneRunning\":\"None is running\",\"updateOne\":\"{name} has a Kiln update\",\"updateMany\":\"{count} have a Kiln update\",\"busyMods\":\"{name} is getting new mods\"},\"banner\":{\"title\":\"Update\",\"updatingTitle\":\"Updating\",\"failedTitle\":\"Failed\",\"single\":\"Kiln {version} is out. {name} runs {current}; it is stopped, so only Kiln changes.\",\"oneRunning\":\"Kiln {version} is out. {name} runs {current}; it is running, so it stops, updates and starts again.\",\"several\":\"Kiln {version} is out. {names} run an older Kiln.\",\"updateOne\":\"Update {name}\",\"updateAll\":\"Update all {count}\",\"running\":\"Updating {name}, step {n} of {count}: {step}.\",\"failed\":\"The Kiln update of {name} failed: {reason}\"},\"rented\":\"Rented: host's panel\",\"rentedState\":\"Started from its host's panel\"},\"modpackOffer\":{\"thisServer\":\"this server\",\"installed\":\"Modpack installed\",\"launchFailed\":\"Launch failed\",\"usesMods\":\"{name} uses mods\",\"launch\":\"Launch\",\"notNow\":\"Not now\",\"downloadInstall\":\"Download and install\",\"profile\":\"Profile\",\"mods\":\"Mods\",\"newInLibrary\":\"{n} new in the library\",\"saveBackup\":\"Save backup\",\"loadedHint\":\"{profile} is loaded: Play starts the game with these mods, then join {name} again.\",\"laterHint\":\"The game is running, so {profile} is not loaded yet. Close the game, then press Launch to load it and play, and join {name} again.\",\"noPack\":\"No modpack\",\"noPackText\":\"{name} did not say where to get its mods. Ask its admin.\",\"refused\":\"The server refused the join\",\"modsMissing\":\"Mods are missing.\",\"server\":\"Server\",\"serverWithId\":\"{name} ({id})\",\"modpack\":\"Modpack\",\"from\":\"From\",\"size\":\"Size\",\"unknown\":\"unknown\",\"cannotCheck\":\"Cannot check it\",\"missingHere\":\"Missing here: {list}.\",\"allThere\":\"Everything it lists is in your library already.\",\"nativeCode\":\"It contains native code (DLLs).\",\"notHttps\":\"Not https\",\"notHttpsText\":\"This modpack comes over plain http. Allow http modpacks in Settings to take it.\",\"runsCode\":\"This runs code on your PC\",\"runsCodeText\":\"Mods are programs. Install only from servers you trust. The download is checked against the hashes the server sent.\",\"trust\":\"I trust {name} and want its mods\"},\"modpack\":{\"built\":\"Modpack built\",\"published\":\"Published: players who join now get the offer\",\"notPublished\":\"Not published\",\"mod\":\"Mod\",\"kind\":\"Kind\",\"needTitle\":\"What players need\",\"needSub\":\"Mods whose manifest says clients: \\\"mod\\\"; the server checks these hashes when a player joins.\",\"needEmpty\":\"Nothing: vanilla players and any Kiln client can join\",\"required\":\"Required mods\",\"buildTitle\":\"Build\",\"buildSub\":\"A deterministic zip: the same mods give the same file and sha256.\",\"name\":\"Name\",\"version\":\"Version\",\"file\":\"File\",\"size\":\"Size\",\"mods\":\"Mods\",\"publish\":\"Publish\",\"publishSub\":\"Upload the zip somewhere players can download it (https), then enter its URL.\",\"stale\":\"The published modpack is not the last build\",\"staleText\":\"Publish again after uploading the new zip.\",\"publishedUrl\":\"Published URL\",\"downloadUrl\":\"Download URL\",\"httpHint\":\"Players' launchers refuse http:// unless they allow it in Settings.\"},\"mods\":{\"litName\":\"Lit: {name}\",\"putOutName\":\"Put out: {name}\",\"restartToApply\":\"Restart the server to apply.\",\"nextStart\":\"Applies at the next start.\",\"sayLive\":\"{loaded} of {total} loaded, {ms} ms a tick ({pct}%). The flame decides what loads at the next start.\",\"sayStopped\":\"The flame decides what loads at the next start. Reload, unload and tests need the server running.\",\"litNext\":\"Lit at the next start\",\"lit\":\"Lit\",\"out\":\"Out\",\"msTick\":\"ms/tick\",\"title\":\"Mods\",\"files\":\"Files\",\"filter\":\"Filter mods\",\"shownOf\":\"{shown} of {total}\",\"serverMods\":\"Server mods\",\"reading\":\"Reading kiln/mods.\",\"empty\":\"No mods on this server yet. Drag some from the Library.\",\"selected\":\"Selected mod\",\"startToAct\":\"Start the server to reload, unload or test it.\",\"failed\":\"Failed\",\"note\":\"Note\",\"lastFault\":\"Last fault\",\"nextStartLabel\":\"Next start\",\"loads\":\"Loads\",\"off\":\"Off\",\"loadOrder\":\"Load order\",\"cost\":\"Cost\",\"costValue\":\"{ms} ms a tick, peak {peak}\",\"faults\":\"Faults\",\"needs\":\"Needs\",\"playersNeed\":\"Players need\",\"theMod\":\"The mod\",\"nothing\":\"Nothing\",\"from\":\"From\",\"fromLibrary\":\"library +{hash}\",\"byHand\":\"Put there by hand\",\"folder\":\"Folder\",\"advanced\":\"Advanced (hooks or patches)\",\"steam\":\"Steam\",\"steamMessages\":\"Talks to other players over Steam\",\"role\":\"Role\",\"servesLive\":\"Serves the live pages\",\"also\":\"Also {list}\",\"unloadTitle\":\"Unload {name}?\",\"unloadText\":\"It stops at the start of the next tick, with the mods that depend on it. Load it again here, or restart the server.\",\"unload\":\"Unload\",\"noTestsFor\":\"{name} has no tests\",\"testLine\":\"{name}: {passed} passed, {failed} failed, {skipped} skipped\",\"runTestsHint\":\"Run this mod's tests in the running server\",\"runTests\":\"Run tests\",\"reloadHint\":\"Unload and load again from disk\",\"reload\":\"Reload\",\"tryAgain\":\"Try again\",\"load\":\"Load\",\"noTests\":\"No tests\",\"failing\":\"Failing\",\"passing\":\"Passing\",\"skipped\":\"Skipped\",\"testSummary\":\"{passed} passed, {failed} failed, {skipped} skipped in {sec} s, {ago}.\",\"skillCosts\":\"Skill costs\",\"skillCostsWhere\":\"Changes skill costs in {where}\",\"changesCharacters\":\"Changes characters\",\"changesWorld\":\"Changes the world\",\"dragMany\":{\"one\":\"{count} mod\",\"other\":\"{count} mods\"},\"pickedCount\":{\"one\":\"{count} picked\",\"other\":\"{count} picked\"},\"clearPicked\":\"Clear\",\"picked\":\"Picked server mods\",\"pickNamed\":\"Pick {name}\",\"pickColumn\":\"Pick\",\"update\":\"Update\",\"add\":\"Add\",\"moreFor\":\"More for {name}\",\"actions\":\"Actions\",\"dropRemove\":\"Drop here to take it off {server}\",\"dropAdd\":\"Drop here to put it on {server}\",\"onServer\":\"On {server}\",\"removePicked\":{\"one\":\"Remove {count}\",\"other\":\"Remove {count}\"},\"clientOnly\":\"Client only\",\"cantGo\":\"Can't go on {server}\",\"alreadyThere\":\"Already on {server}\",\"adminStays\":\"Kiln.Admin stays\",\"adminWhy\":\"Kiln.Admin is part of Kiln: it runs the launcher's live pages (players, console, configs) and Kiln's updates on this server, and it comes and goes with Kiln.\",\"stopFirst\":\"Stop the server first\",\"removeFailed\":\"Could not remove the mods\",\"removed\":\"Took {names} off {server}\",\"removedUnloaded\":\"Unloaded from the running server.\",\"settingsStay\":\"Settings and data stay on the server; the mod's files are in the launcher's backups.\",\"undo\":\"Undo\",\"undone\":\"Put back: {names}\",\"undoFailed\":\"Could not put the mods back\",\"conflictTitle\":\"{id} is there twice\",\"conflictText\":\"The folder {folder} and the package {pkg} have the same id. Kiln loads the folder, not the package.\",\"conflictFix\":\"Remove the package\",\"lib\":{\"title\":\"Library\",\"hint\":\"Drag a mod onto {server}, or drag one of its mods here to take it off.\",\"search\":\"Search the Library\",\"picked\":\"Picked Library mods\",\"addPicked\":{\"one\":\"Add {count}\",\"other\":\"Add {count}\"},\"noMatch\":\"No Library mod matches.\",\"empty\":\"The Library is empty\",\"emptyHint\":\"Drop mods on the launcher window to bring them into the Library.\",\"list\":\"Library mods\",\"updateTo\":\"Update to {version}\",\"addTo\":\"Add to {server}\",\"anotherVersion\":\"Add another version…\",\"show\":\"Show in Library\",\"openFolderHint\":\"Opens the mod's folder in the server's mods folder\",\"openLibraryNotOnServerHint\":\"Opens the Library's copy of this mod: it is not on this server\",\"openLibraryRemoteHint\":\"Opens the Library's copy of this mod: this server's files are not on this PC\",\"updateNamed\":\"Update {name} to {version}\",\"addNamed\":\"Add {name} to {server}\",\"onServer\":\"On the server\",\"otherVersion\":\"On the server: {version}\",\"notNeeded\":\"Not needed on a server\"},\"menu\":{\"on\":\"Switch on\",\"off\":\"Switch off\",\"updateTo\":\"Update to…\",\"remove\":\"Remove\",\"removeHint\":\"Takes it off the server into the launcher's backups (Undo puts it back)\",\"show\":\"Show in files\",\"copyPath\":\"Copy path\",\"copyRemote\":\"Copy its path on the server\",\"pathCopied\":\"Path copied\",\"copyId\":\"Copy id\",\"idCopied\":\"Id copied\",\"settings\":\"Open its settings\",\"log\":\"Open its log\"},\"version\":{\"title\":\"Update {name} to…\",\"addTitle\":\"Add a version of {name} to {server}\",\"use\":\"Use {version}\",\"pick\":\"Pick a version\",\"none\":\"{name} has no versions in the Library\",\"label\":\"Versions of {name}\",\"imported\":\"Imported {ago}\",\"current\":\"On the server\",\"kept\":\"Kept\"},\"side\":{\"client\":\"client\",\"server\":\"server\",\"both\":\"client and server\"},\"match\":{\"button\":\"Match a profile…\",\"title\":\"Match a profile on {server}\",\"titleOf\":\"Match {profile} on {server}\",\"back\":\"Back\",\"apply\":{\"one\":\"Apply {count} change\",\"other\":\"Apply {count} changes\"},\"intro\":\"Pick a profile: {server} gets its server-side mods and loses the ones it doesn't have. You see every change first.\",\"noProfiles\":\"No profiles yet\",\"profiles\":\"Profiles\",\"modCount\":{\"one\":\"{count} mod\",\"other\":\"{count} mods\"},\"bound\":\"Made for a server\",\"reading\":\"Comparing the profile with the server…\",\"failed\":\"Could not compare\",\"same\":\"The server already has this profile's server-side mods.\",\"goesOn\":\"Goes on the server ({count})\",\"comesOff\":\"Comes off the server ({count})\",\"already\":\"Already there ({count}): {names}\",\"notNeeded\":\"Not needed on a server (players only): {names}\",\"refused\":\"Can't go on a server\",\"removeNote\":\"Mods that come off go into the launcher's backups; their settings and data stay.\",\"running\":\"The server is running: Kiln mods change at once. A change that needs the server stopped asks first, then stops it and starts it again.\",\"stopText\":\"Applying stops the server, makes the changes and starts it again: players on it are disconnected until it is back.\",\"stopApply\":\"Stop, apply, start again\",\"update\":\"Update {name} {from} to {to}\",\"add\":\"Add {name} {version}\",\"remove\":\"Remove {name} {version}\",\"byHandAdd\":\"Replaces a copy put there by hand (it goes into the launcher's backups).\",\"byHandRemove\":\"Put there by hand.\",\"offInProfile\":\"Off in the profile.\",\"serverOnly\":\"A server-only mod: profiles for players rarely have it.\",\"notInProfile\":\"Not in the profile.\"},\"ask\":{\"addTitle\":\"Add to {server}?\",\"onTitle\":\"Switch on for {server}?\",\"offTitle\":\"Switch off for {server}?\",\"removeTitle\":\"Remove from {server}?\",\"add\":\"Add\",\"on\":\"Switch on\",\"off\":\"Switch off\",\"remove\":\"Remove\",\"offAnyway\":\"Switch off anyway\",\"removeAnyway\":\"Remove anyway\",\"keep\":\"Keep the mod\",\"keepOn\":\"Keep it on\",\"keepThose\":\"Keep {names}, remove the rest\",\"addOthers\":\"Add only the others\",\"costsTitle\":\"{name} changes skill costs\",\"costsText\":\"Players whose talent trees rely on this mod's cheaper skills will have their whole tree reset by the game when they next join.\",\"charsTitle\":\"{name} changes characters when players join\",\"charsText\":\"It does this to each player's character when they next join this server.\",\"worldTitle\":\"{name} changes the world when players join\",\"worldText\":\"It does this to the world when players next join this server.\",\"byHandAdd\":\"Replaces the copy put there by hand ({names}): it goes into the launcher's backups, nothing is deleted.\",\"byHandRemove\":\"Put there by hand: {names}. It goes into the launcher's backups, nothing is deleted.\",\"removeNote\":\"Settings and data stay on the server. Undo puts the mod back.\"},\"flow\":{\"title\":\"Changing the mods of {name}\",\"stepRemove\":\"Taking mods off\",\"stopRemove\":\"Stop, remove and start\"}},\"console\":{\"copied\":{\"one\":\"Copied {count} line\",\"other\":\"Copied {count} lines\"},\"copyFailed\":\"Copy failed\",\"gameLog\":\"game log\",\"console\":\"console\",\"noWarnings\":\"No warnings in this run.\",\"noErrors\":\"No errors in this run.\",\"noMatch\":\"Nothing matches that filter.\",\"nothingYet\":\"Nothing written yet.\",\"level\":\"Level\",\"all\":\"All\",\"warnings\":\"Warnings\",\"errors\":\"Errors\",\"pausedNew\":\"Paused, {n} new\",\"pause\":\"Pause\",\"filter\":\"Filter\",\"more\":\"More for the console\",\"copyLines\":{\"one\":\"Copy {count} line\",\"other\":\"Copy {count} lines\"},\"kilnCommands\":\"Kiln commands\",\"outside\":\"Started outside the launcher: this is its game log. Start it here for the full output.\",\"noConsole\":\"No console\",\"noOutput\":\"No output yet. Start the server: its output shows here, without a console window.\",\"label\":\"Server console\",\"truncated\":\"Older lines are left out.\",\"follow\":\"Follow\",\"connecting\":\"Connecting to Kiln.Admin…\",\"startToSend\":\"Start the server to send Kiln commands\",\"hint\":\"command, e.g. help (Tab completes, Up and Down go through the history)\",\"noRunOp\":\"This Kiln.Admin has no command_run op\",\"notAnswering\":\"Kiln.Admin is not answering: {error}\",\"notConnected\":\"Kiln.Admin is not connected\",\"echoAs\":\"[as {who}] > {line}\",\"denied\":\"Denied: {error}\",\"noPermission\":\"no permission\",\"unknown\":\"Unknown command. {error}\",\"runAs\":\"Run as\",\"asAdmin\":\"as admin\",\"asPlayer\":\"as {name}\",\"running\":\"Running\",\"completions\":\"Completions\",\"commands\":\"Commands\",\"noCommand\":\"No command matches that.\",\"also\":\"also {list}\",\"from\":\"{description} From {owner}.\",\"noDescription\":\"No description.\",\"needs\":\"Needs {node} {permission}\"},\"activity\":{\"done\":\"Done\",\"failed\":\"Failed\",\"canceled\":\"Canceled\",\"timeTitle\":\"Time taken\",\"dismiss\":\"Dismiss\",\"step\":{\"pending\":\"waiting\",\"running\":\"running\",\"done\":\"done\",\"failed\":\"failed\",\"canceled\":\"canceled\",\"skipped\":\"skipped\"},\"waiting\":\"Waiting for the first line from the server…\",\"noReason\":\"It stopped without saying why. The console may show more.\",\"tryAgain\":\"Try again\",\"console\":\"Open the console\",\"hideDetails\":\"Hide details\",\"showDetails\":{\"one\":\"Show details ({count} line)\",\"other\":\"Show details ({count} lines)\"},\"startTitle\":\"Starting {name}\",\"stopTitle\":\"Stopping {name}\",\"restartTitle\":\"Restarting {name}\",\"updateGameTitle\":\"Updating {name}'s game files\",\"deployTitle\":\"Installing Kiln {version} on {name}\",\"updateKilnTitle\":\"Updating {name} to Kiln {version}\",\"stepStop\":\"Stop the server\",\"stepStart\":\"Start the server\",\"stepStartAgain\":\"Start it again\",\"stepRestart\":\"Restart the server\",\"stepUpdateGame\":\"Update the game files (SteamCMD)\",\"stepDeploy\":\"Install Kiln {version}\",\"stoppingButton\":\"Stopping…\",\"installedNow\":\"Installed now: Kiln {version}.\",\"notInstalled\":\"Kiln is not installed on this server yet.\",\"bundleHint\":\"The Kiln version to install.\",\"runningNote\":\"The server is running: it is stopped (the world is saved), Kiln is installed, then it starts again.\",\"startAfter\":\"Start the server afterwards\",\"planLabel\":\"What happens\",\"installStopsFirst\":\"The server is running: installing stops it first and starts it again afterwards.\",\"updating\":\"Updating.\",\"busyButton\":\"Working…\",\"stopWaiting\":\"Stop waiting\",\"cancel\":\"Cancel\",\"srRunning\":\"{title}: {step}.\",\"srDone\":\"{title}: {result}.\",\"srFailed\":\"{title} failed: {reason}\",\"srCanceled\":\"{title}: canceled.\",\"linesLabel\":\"Every line of this action\",\"failedMarker\":\"The last action failed: {reason}\"},\"frame\":{\"live\":\"live\",\"allServers\":\"‹ All servers\",\"switch\":\"Other servers\",\"switchItem\":\"{name}, {state}\",\"unknown\":\"State unknown\",\"updating\":\"Updating\"},\"still\":{\"title\":\"A server is still running from this folder\",\"noRecord\":\"This launcher did not start it: it was started from Steam, by hand or by an older launcher. Stop it, or keep it running as this server.\",\"otherProcess\":\"The server this launcher started has ended, and another server process now runs from this folder. Stop it, or keep it running as this server.\",\"rights\":\"It runs with rights this launcher does not have (it was started while the launcher ran as administrator), so Windows does not let the launcher end it. Stop asks Kiln on the server to save and stop it.\",\"hidden\":\"It runs with rights this launcher does not have, so Windows does not let the launcher look into it. Stop it, or keep it running as this server.\",\"process\":\"Process {pid}.\",\"processStarted\":\"Process {pid}, started {time}.\",\"keep\":\"Keep running\",\"keepFailed\":\"Could not keep it running\"},\"silent\":{\"title\":\"Kiln did not load on this server\",\"body\":\"Kiln {version} is installed, but this run of the server started without it: Kiln's dinput8.dll left no log in this start, so players join a server without mods.\",\"system32\":\"Windows started the server with its \\\"prefer system images\\\" setting, which can prevent Kiln from loading. Repair tries starting it from the desktop instead. If Kiln still does not load, close the launcher and open it again from the Start menu.\",\"launcherSystem32\":\"The launcher has Windows' \\\"prefer system images\\\" rule from the program that started it (often its installer), which can keep Kiln's dinput8.dll from loading. If Repair does not help, close the launcher and open it again from the Start menu.\",\"repairHint\":\"Repair stops the server, installs Kiln {version} again, checks every file and starts the server again.\",\"noBundle\":\"Repair needs a Kiln runtime for servers on the Runtime page.\",\"repair\":\"Repair\"},\"recent\":{\"title\":\"Recent\",\"hint\":\"What this launcher did on any server, newest first\",\"label\":\"Recent actions\",\"none\":\"Nothing yet. Starts, stops, Kiln updates and backups show here.\",\"noReason\":\"no reason given\",\"what\":{\"start\":\"Start\",\"stop\":\"Stop\",\"restart\":\"Restart\",\"update\":\"Game update\",\"deploy\":\"Kiln install\",\"create\":\"Install\",\"backup\":\"Backup\",\"remove\":\"Remove\",\"mods\":\"Mod install\"},\"step\":{\"stop\":\"stop\",\"deploy\":\"install\",\"start\":\"start\",\"update\":\"update\",\"create\":\"install\",\"mods\":\"mods\"},\"started\":\"Started in {time}.\",\"startedKiln\":\"Started in {time}, Kiln {kiln}.\",\"stopped\":\"Stopped by you. Saved in {time}.\",\"restarted\":\"Restarted in {time}.\",\"gameUpdated\":\"Game files updated in {time}.\",\"kilnUpdated\":\"Kiln updated from {from} to {kiln} ({steps}: {time}).\",\"kilnInstalled\":\"Kiln {kiln} installed in {time}.\",\"kilnInstalledSteps\":\"Kiln {kiln} installed ({steps}: {time}).\",\"created\":\"Installed in {time}.\",\"createdKiln\":\"Installed with Kiln {kiln} in {time}.\",\"createdStarted\":\"Installed and started in {time}.\",\"createdKilnStarted\":\"Installed with Kiln {kiln} and started in {time}.\",\"backedUp\":\"Backed up in {time}.\",\"removed\":\"Removed from the launcher. Its files stay on disk.\",\"failed\":\"{what} failed after {time}: {reason}\",\"canceled\":\"{what} canceled after {time}.\",\"modsAdded\":\"Mods added ({steps}: {time}).\"},\"wizard\":{\"title\":\"New server\",\"flowTitle\":\"Installing {name}\",\"stepper\":\"Steps\",\"s1\":\"Where and what\",\"s2\":\"Install\",\"s3\":\"Install Kiln\",\"s4\":\"Start\",\"notChosen\":\"(not chosen)\",\"stepCreate\":\"Install the server files (SteamCMD)\",\"stepCopy\":\"Copy the game files and check them (SteamCMD)\",\"stepCopyOnly\":\"Copy the game files\",\"idTaken\":\"{name} has this id already.\",\"nameLongBytes\":\"Too long: a name has at most 64 bytes (letters beyond A to Z take 2 to 4 each).\",\"idMadeUp\":\"The name has no letters an id can use, so this one is made up. Type your own if you like.\",\"folderBad\":\"An absolute folder: it starts with / (or a drive letter on Windows).\",\"portBad\":\"A port from 1024 to 65535.\",\"portFree\":\"Free\",\"portTakenWord\":\"Taken\",\"portTaken\":\"{name} uses this port too: the two cannot run at the same time.\",\"copyNone\":\"Nothing: SteamCMD downloads the files\",\"copyServer\":\"{name}: {dir}\",\"copyOther\":\"Another folder…\",\"copyFolder\":\"Folder to copy from\",\"kilnToggle\":\"Install Kiln {version} when the files are in\",\"kilnHint\":\"Recommended. You can add it later from the server's ··· menu.\",\"kilnNone\":\"Install Kiln when the files are in\",\"kilnNoneHint\":\"No Kiln runtime bundle yet: import one on the Runtime page first.\",\"startToggle\":\"Start the server when it is ready\",\"keepsGoing\":\"Close this and it keeps going: its row in the list shows it.\",\"cancelInstall\":\"Cancel install\",\"elapsed\":\"Elapsed\",\"ready\":\"The server is ready.\",\"readyRunning\":\"The server is ready and running.\",\"readyHint\":\"All done in {time}. Its page has the console, the settings and the mods.\",\"open\":\"Open the server\",\"failedAt\":\"It stopped at: {step}.\",\"halfMadeRetry\":\"The launcher now lists {id}, half made. Try again finishes it in the same folder; or remove it from its ··· menu (its files stay) and install again.\"},\"addMods\":{\"add\":\"Add mods\",\"addHint\":\"Pick mod archives, DLLs or a Kiln modpack for this server\",\"dropHint\":\"Drop mod archives, folders, DLLs or a Kiln modpack anywhere on this page to add them to {name}. You see where each one goes before anything changes.\",\"veilWord\":\"Drop to add\",\"veilHint\":\"into {name}'s folder\",\"veilRemote\":\"This server is on another computer\",\"title\":\"Add mods to {name}\",\"intro\":\"Kiln reads each file as a drop on the window does and shows where it goes in the server folder. Nothing changes until you install.\",\"reading\":\"Reading the files.\",\"cantRead\":\"Couldn't read the drop\",\"planLabel\":\"What goes where\",\"new\":\"New\",\"update\":\"Update\",\"same\":\"There already\",\"refused\":\"Can't go here\",\"replaces\":\"Replaces {version}.\",\"staysOff\":\"Stays off, as the server's copy is.\",\"itemHot\":\"Loads into the running server at once.\",\"itemRestart\":\"Loads at the next start.\",\"itemStop\":\"Needs the server stopped.\",\"nothing\":\"Nothing to install on the server: each mod is there already or can't go on it.\",\"stopTitle\":\"Stop the server first\",\"stopText\":\"{names} can't change while the server runs. Install stops it, puts the mods in and starts it again.\",\"runningTitle\":\"The server is running\",\"restartText\":\"New native mods load at its next start: restart it after the install.\",\"hotText\":\"Kiln loads the Kiln mods into it at once.\",\"profileTitle\":\"Your profile\",\"profileAlso\":\"Also add {name} to {profile}\",\"profileAlsoHint\":\"Players need this mod to join, you too.\",\"profileInstead\":\"Add {name} to {profile} instead\",\"profileInsteadHint\":\"Only the game runs this mod.\",\"noProfile\":\"Load a profile on Play to add the mods players need to it from here.\",\"profileOnly\":\"Add to my profile\",\"installCount\":\"Install ({count})\",\"stopInstall\":\"Stop, install, start again\",\"leftOut\":\"Left out and notes ({count})\",\"added\":\"Added to {name}: {mods}\",\"addedHot\":\"Loaded into the running server.\",\"addedRestart\":\"They load at the next start: restart the server to load them now.\",\"addedNext\":\"They load at the next start.\",\"restart\":\"Restart\",\"failed\":\"Mods not added\",\"profileAdded\":\"Added to {profile}: {mods}\",\"profileNextPlay\":\"The game is running: they load at the next Play.\",\"profileFailed\":\"Not added to your profile\",\"remoteTitle\":\"This server is on another computer\",\"remote\":\"Drops and Add mods put files into a server folder on this computer; this one is on {host}, reached over SSH.\",\"remoteKilnwarden\":\"Kilnwarden runs on it: drop the mods on its web panel's Mods page (Kilnwarden 0.1.5 or newer).\",\"remoteNoKilnwarden\":\"Kilnwarden 0.1.5 or newer on that server takes mods dropped on its web panel's Mods page; without it, copy them into its kiln/mods folder yourself.\",\"flowTitle\":\"Adding mods to {name}\",\"stepMods\":\"Install the mods\",\"flowDone\":\"Mods added, server running.\",\"packTitle\":\"Modpack {pack} {version}\",\"packForPlayersTitle\":\"This pack file was made for players\",\"packForPlayers\":\"Mods only a server runs are not in it. Get the server pack from its author, or make it in Pack Studio.\",\"packFormat1\":\"A server's modpack for its players: it holds the mods players need, not the mods only that server runs.\",\"packNotApplied\":\"Only the pack's mods go on the server. Not applied: {what}.\",\"packExtraSettings\":\"its game settings\",\"packExtraOverrides\":\"its config files\",\"packExtraLayer\":\"its own data changes (pack layer)\",\"packSkippedTitle\":\"Skipped from {pack} ({count})\",\"packSkipClient\":\"Client-side mods: players install these with the pack\",\"packSkipRefused\":\"Can't go on a server\",\"packSkipAbsent\":\"Not in this pack file\",\"packSkipOff\":\"Optional, off in the pack\",\"byHand\":\"Replaces a copy put there by hand: it goes into the launcher's backups.\",\"alsoReplaces\":\"Also replaces {list} (into the launcher's backups).\",\"charsTitle\":\"Changes characters when players join\",\"charsText\":\"{names}: changes every player's character at their next join (what it does is under its name above). Install only if your players agree.\",\"worldTitle\":\"Changes the world when players join\",\"worldText\":\"{names}: changes the world at the next player's join (what it does is under its name above). Install only if your players agree.\"},\"rented\":{\"link\":{\"open\":\"Link a rented server\",\"title\":\"Link a rented server\",\"editTitle\":\"Connection of {name}\",\"intro\":\"A server at a game host (GTXGaming and the like): the launcher reaches its files through the access your host gives, installs and updates Kiln and its mods there, and shows every change before it writes anything. Start and restart it from your host's panel.\",\"test\":\"Test connection\",\"testOk\":\"The connection works\",\"noGameShort\":\"No enshrouded_server.exe in that folder\",\"link\":\"Link\",\"linked\":\"Linked {name}\",\"memoryNote\":\"The password is kept until the launcher closes: there is no keyring to keep it in.\",\"saved\":\"Saved the connection of {name}\",\"failed\":\"Could not connect\",\"noGameTitle\":\"This folder has no enshrouded_server.exe\",\"noGameText\":\"{connection} does not look like the game server's folder. Check the game folder, or link it anyway.\",\"linkAnyway\":\"Link anyway\",\"name\":\"Name\",\"nameBad\":\"1 to 64 characters\",\"protocol\":\"Connection\",\"protocolHint\":\"Your host's control panel says which one it offers, usually under FTP or SFTP access.\",\"plainTitle\":\"Plain FTP is not encrypted\",\"plainText\":\"The password and every file travel readable on the way. Use SFTP or FTPS if your host has either.\",\"plainOk\":\"I understand: use plain FTP for this server\",\"host\":\"Host\",\"hostHint\":\"The address your host gives for file access, without ftp:// or sftp://.\",\"hostBad\":\"A host name or IP address\",\"port\":\"Port\",\"portBad\":\"1 to 65535\",\"user\":\"User name\",\"userBad\":\"Enter the user name\",\"useKey\":\"Sign in with a key file\",\"useKeyHint\":\"An OpenSSH private key on this PC instead of the password.\",\"keyFile\":\"Key file\",\"keyBad\":\"Choose the key file\",\"passphrase\":\"Key passphrase (if it has one)\",\"password\":\"Password\",\"passwordKeep\":\"Leave it empty to keep the one the launcher has.\",\"passwordBad\":\"Enter the password\",\"remember\":\"Keep the password in the system keyring\",\"rememberHint\":\"Off: the launcher asks again after it restarts. It never writes the password to a file.\",\"dir\":\"Game folder\",\"dirHint\":\"The folder with enshrouded_server.exe, as your host's file manager shows it (often /).\",\"dirBad\":\"A folder path with / between folders, without .. or a drive letter\",\"panel\":\"Host panel link (optional)\",\"panelHint\":\"Where you start and restart the server: the launcher shows it as a button.\",\"panelBad\":\"An http or https address\",\"limit\":\"Speed limit (KiB/s, 0: none)\",\"limitHint\":\"For hosts that share their line: the launcher sends and reads no faster.\",\"pinned\":\"Trusted key: {fingerprint}\",\"port22Hint\":\"Port 22 is usually SFTP: check the connection type.\"},\"protocol\":{\"sftp\":\"SFTP (SSH)\",\"ftpsExplicit\":\"FTPS (explicit TLS)\",\"ftpsImplicit\":\"FTPS (implicit TLS)\",\"ftp\":\"FTP (not encrypted)\"},\"trust\":{\"sshKey\":\"SSH host key\",\"tlsCert\":\"TLS certificate\",\"newTitle\":\"Check the server's {kind}\",\"changedTitle\":\"The server's {kind} changed\",\"newText\":\"The launcher has not seen this server before, and nobody vouches for its key. If your host shows this fingerprint, trust it: the launcher then refuses any other.\",\"changedText\":\"This is not the key you trusted. The host may have been reinstalled, or someone is in between. Ask your host before you trust the new one.\",\"reason\":\"Why it is not trusted: {reason}\",\"was\":\"Trusted before: {fingerprint}\",\"trust\":\"Trust this key\",\"trusted\":\"Key trusted\",\"again\":\"Press the button again to connect with it.\",\"failed\":\"The key was not saved\"},\"plan\":{\"op\":{\"add\":\"New\",\"replace\":\"Replaced\",\"remove\":\"Removed\",\"move\":\"Moved\",\"switchOff\":\"Switched off\",\"switchOn\":\"Switched on\"},\"summary\":\"{add} new, {replace} replaced, {remove} removed, {move} moved, {switch} switched; {bytes} to upload.\",\"changes\":\"What changes on the server\",\"backup\":\"A backup of everything this replaces or removes is kept on this PC first.\",\"stopped\":\"The server is stopped in my host's panel\",\"stoppedHint\":\"A running server holds these files open: stop it first, and start it again afterwards.\",\"write\":\"Write to the server\",\"written\":\"Written to the server\",\"restartHost\":\"Restart the server from your host's panel to load the change.\"},\"drop\":{\"title\":\"Add mods to the server\",\"next\":\"Plan the upload ({count})\",\"new\":\"New\",\"update\":\"Update\",\"same\":\"There already\",\"refused\":\"Can't go there\"},\"secret\":{\"title\":\"The server's password\",\"text\":\"The launcher does not have the password for this server (it was not kept, or it changed).\",\"use\":\"Connect\",\"failed\":\"Could not keep the password\",\"noKeyring\":\"This system has no keyring: the launcher keeps it until it closes.\"},\"failed\":\"Could not reach the server\",\"writeFailed\":\"The change was not written\",\"readFailed\":\"The server's files could not be read\",\"planFailed\":\"The change could not be planned\",\"refresh\":\"Read again\",\"edit\":\"Connection\",\"hostTitle\":\"Your host runs this server\",\"hostText\":\"The launcher reaches its files only: start, stop and restart it from your host's panel, and restart it there after a change.\",\"openPanel\":\"Open the host panel\",\"kilnwarden\":\"Kilnwarden {version} is installed: open its web panel for live control (players, console, restarts).\",\"kilnwardenAt\":\"Kilnwarden {version} is installed, with live control in its web panel.\",\"openKilnwarden\":\"Open Kilnwarden\",\"removeText\":\"The launcher forgets this server and its kept password. Nothing on the server changes; the backups of earlier changes stay on this PC.\",\"removedNote\":\"The server's files are as they were.\",\"kiln\":{\"title\":\"Kiln\",\"installed\":\"Kiln {version}\",\"byHand\":\"Kiln's loader {version}, put there by hand (no receipt)\",\"none\":\"Not installed\",\"otherText\":\"The launcher does not replace another loader's dinput8.dll: install Kiln there by hand, as the server pack's KILN-SERVER-README.txt says.\",\"noBundle\":\"Import a runtime bundle on the Runtime page to install Kiln here.\",\"lastBoot\":\"Last boot: {when}\",\"install\":\"Install Kiln {version}\",\"update\":\"Update to {version}\",\"repair\":\"Repair\",\"otherLoader\":\"Another loader's dinput8.dll ({loader})\"},\"mods\":{\"title\":\"Mods\",\"sub\":\"{count} on the server\",\"add\":\"Add mods\",\"none\":\"No mods on the server yet\",\"dropHint\":\"Drop mod archives, folders or DLLs here: you see where each goes before anything is written.\",\"switch\":\"{name} on or off\",\"synced\":\"from the launcher\",\"byHand\":\"put there by hand\",\"leftovers\":\"Files the host kept in use: {count} (deleted at the next change)\",\"removeTitle\":\"Remove {folder} from the server?\",\"removeText\":\"You see the plan first. A copy is kept on this PC, so the backup can put it back.\",\"planRemove\":\"Plan the removal\"},\"backups\":{\"title\":\"Backups of changes\",\"sub\":\"What each change replaced or removed, kept on this PC\",\"none\":\"None yet: each change keeps one.\",\"putBack\":\"Put back\"},\"copyFolder\":\"Copy the server's folder (host and path)\"},\"folder\":{\"label\":\"Server folder\",\"remote\":\"Remote folder\",\"open\":\"Open folder\",\"copy\":\"Copy path\",\"copied\":\"Path copied\",\"noClipboard\":\"No clipboard is available here.\",\"copyFailed\":\"Could not copy\",\"openFailed\":\"Could not open the folder\"}}"),
 	play: {
 		label: "Play",
 		noGame: {
@@ -726,7 +766,7 @@ var Xe = {
 			core: "proxy, core, .NET host",
 			sigdbClient: "signatures for the game",
 			sigdbServer: "signatures for servers",
-			admin: "Kiln.Admin (servers)",
+			admin: "Kiln.Admin: admin tools for servers and worlds you host (Kilnwarden needs it)",
 			emf: "runs EMF mods (kiln-emf)",
 			eml: "runs EML mods (kiln-eml, GPL-3.0)",
 			shroudforge: "runs ShroudForge mods (its runtime, GPL-3.0)",
@@ -760,12 +800,15 @@ var Xe = {
 		changeDone: "{what}: done",
 		isInGame: "Kiln {version} is in the game folder.",
 		starting: "Starting",
+		versionsDiffer: "dinput8.dll and kiln-core.dll are from different Kiln versions",
+		versionsDifferText: "The proxy (dinput8.dll) is Kiln {proxy} and the core (kiln/kiln-core.dll) is Kiln {core}. One of them was not replaced or was put back by hand. Repair puts in the matching pair.",
 		chain: {
 			build: "Build {build}",
 			buildVerified: "Build {build}, verified",
 			buildNotVerified: "Build {build}, not verified yet",
 			game: "The game",
 			kilnProxy: "Kiln proxy {version}",
+			coreLastStart: "Kiln {version} (the last start ran {last})",
 			proxy: "{kind} proxy",
 			system: "System DLL",
 			chained: "{class}, chained",
@@ -775,7 +818,7 @@ var Xe = {
 			backedUp: "Backed up, not chained: {files}"
 		}
 	},
-	settings: /* @__PURE__ */ JSON.parse("{\"title\":\"Settings\",\"sub\":\"Profiles, the library, the launcher, the games it knows, and Kiln's own settings for this game.\",\"launcher\":{\"title\":\"Launcher\",\"unavailable\":\"Settings unavailable\",\"defaultGame\":\"Default game\",\"firstFound\":\"First found\",\"savesKeep\":\"Save backups to keep\",\"steamcmd\":\"SteamCMD\",\"savesKeepHint\":\"Per game.\",\"keepVersions\":\"Earlier versions to keep\",\"keepVersionsHint\":\"Per mod, at an update: its earlier version and the settings it had, for Roll back in its menu. 0 keeps none.\",\"removeReplaced\":\"Remove replaced versions\",\"addToActive\":\"Switch new mods on\",\"addToActiveHint\":\"A dropped mod is on at the next Play. Off: it joins the list switched off.\",\"folderNotes\":\"Show notes about mod folders\",\"folderNotesHint\":\"Folders Kiln left as they are, mod files it kept, your own folders: each note shows once when it is new. Off: only a folder that may still run a mod you switched off. Notes above your mods has them all.\",\"httpModpacks\":\"Allow http modpacks\",\"httpModpacksHint\":\"Off: https only.\",\"dailyUpdates\":\"Check for mod updates once a day\",\"dailyUpdatesHint\":\"Off: only when you press Check for updates above your mods. A check reads the pages your mods name (GitHub, and Nexus Mods with your sign-in) and shows a notice with a link. It never downloads or installs a mod.\",\"dailyUpdatesHintNoNexus\":\"Off: only when you press Check for updates above your mods. A check reads the GitHub pages your mods name and shows a notice with a link. It never downloads or installs a mod.\",\"steamRoots\":\"Extra Steam folders\",\"steamRootsHint\":\"Libraries Kiln does not find on its own.\"},\"appearance\":{\"nextNoGpu\":\"The next start draws without the GPU\",\"nextGpu\":\"The next start draws with the GPU\",\"title\":\"Appearance\",\"fire\":\"Animated fire\",\"fireHint\":\"The fire on Play (WebGL). Off: a plain Play button, easier on weak GPUs.\",\"festive\":\"Festive season\",\"festiveHint\":\"A winter mantel over the fire, with snow, until 7 January.\",\"festiveMore\":\"Lamps, candles and lanterns of many winter traditions on a mantel over the fire, snow outside the arch and garlands on the pages, from the Monday after Thanksgiving weekend to 7 January. Off: the usual look for the rest of this season; it comes back next season.\",\"noGpu\":\"Draw the launcher without the GPU\",\"fireOffSoftware\":\"Off while the launcher draws without the GPU.\",\"fireOffEnv\":\"Off for this start: KILN_LAUNCHER_NO_WEBGL is set.\",\"desktop\":\"Kiln Launcher in the app menu\",\"desktopHint\":\"With its icon, so the taskbar and dock show Kiln's icon too. Kiln keeps it pointed at this AppImage.\",\"desktopHintFile\":\"With its icon, so the taskbar and dock show Kiln's icon too. Kiln keeps it pointed at this AppImage. {file}\",\"desktopHintForeign\":\"With its icon, so the taskbar and dock show Kiln's icon too. Kiln keeps it pointed at this AppImage. {file} is not Kiln's: turning this on replaces it.\",\"desktopHintIntegrated\":\"Gear Lever (or another AppImage integrator) already added Kiln to the app menu: {file}. Kiln adds no second entry.\",\"desktopOn\":\"Kiln Launcher is in the app menu\",\"desktopOff\":\"Kiln Launcher is out of the app menu\"},\"sandbox\":{\"label\":\"WebKit's sandbox\",\"intro\":\"Applies at the next start. Off: the launcher's page runs without WebKit's process sandbox; it shows only the launcher's own pages and, from the internet, only images from Nexus Mods.\",\"unused\":\"This start: WebKit does not use its sandbox (its version for this launcher uses it only when WEBKIT_FORCE_SANDBOX=1 is set).\",\"on\":\"This start: WebKit's sandbox is on (WEBKIT_FORCE_SANDBOX=1 is set).\",\"off\":\"This start: WebKit's sandbox is off.\",\"argOff\":\"This start: off, because {flag} was given; it wins over this switch.\",\"argOn\":\"This start: {flag} was given and wins over this switch.\",\"env\":\"This start: KILN_LAUNCHER_WEBKIT_SANDBOX is set and wins over this switch.\",\"yours\":\"This start: WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS={value} is set in your environment and decides, whatever this switch says.\",\"probe\":\"On this system: {says}.\",\"nextOn\":\"The next start leaves WebKit's sandbox on\",\"nextOff\":\"The next start turns WebKit's sandbox off\"},\"render\":{\"intro\":\"For a window that stays black. Applies at the next start.\",\"noGpu\":\"This start draws without the GPU.\",\"noGpuMarker\":\"This start draws without the GPU because this switch is on, and every start does until you turn it off.\",\"gpu\":\"This start draws with the GPU.\",\"noGpuRestart\":\"This start draws without the GPU: the page did not start with it.\",\"gpuRestart\":\"This start draws with the GPU: the page did not start with it.\",\"noGpuEnv\":\"This start draws without the GPU: KILN_LAUNCHER_RENDER is set and wins over this switch.\",\"gpuEnv\":\"This start draws with the GPU: KILN_LAUNCHER_RENDER is set and wins over this switch.\",\"noGpuArg\":\"This start draws without the GPU: {flag} was given and wins over this switch.\",\"gpuArg\":\"This start draws with the GPU: {flag} was given and wins over this switch.\",\"x11\":\"Switch to X11 when drawing is slow on Wayland\",\"x11Intro\":\"On a HiDPI Wayland screen, when WebKit cannot use the GPU, the launcher starts once more through X11 (XWayland): it draws at a lower resolution, so it is much faster but less sharp. Applies at the next start.\",\"x11Wayland\":\"This start draws on Wayland.\",\"x11On\":\"This start draws through X11.\",\"x11Tried\":\"X11 was tried and did not help, so the launcher stays on Wayland. Turn this off and on again to try once more.\",\"x11Software\":\"Not used while the launcher draws without the GPU.\",\"x11Yours\":\"Your GDK_BACKEND={value} decides.\",\"x11NextOn\":\"The launcher may switch to X11 by itself\",\"x11NextOff\":\"The next start stays on Wayland\",\"force\":\"Force GPU drawing on NVIDIA\",\"forceIntro\":\"The Linux launcher bundles Ubuntu's WebKit, which draws without the GPU on every NVIDIA card. This switch lifts that block (WEBKIT_FORCE_DMABUF_RENDERER=1 with shared memory, WEBKIT_DMABUF_RENDERER_FORCE_SHM=1). It is off on clean starts: some NVIDIA drivers crash or show a black window with it. If a normal NVIDIA start fails to paint, the next start may try shared memory once and remember it if it works. Turning this switch off explicitly disables that recovery too. If a shared-memory start fails, the launcher turns it off by itself. Applies at the next start.\",\"forceOff\":\"This start leaves the block as it is.\",\"forceBlocked\":\"This start draws without the GPU because of that block: turn this on to try the GPU.\",\"forceOn\":\"This start draws past the block.\",\"forceFailed\":\"The start before with it failed, so this start forces nothing and the switch goes off.\",\"recoveryTitle\":\"Launcher drawing recovered\",\"forceRecovery\":\"The previous normal NVIDIA startup never confirmed a visible frame. This start is trying shared-memory GPU drawing once; a successful visible start is remembered for this installation and display backend.\",\"forceRecovered\":\"Shared memory is the last working automatic renderer for this installation and display backend. Turning this switch off disables automatic recovery too.\",\"forceUnguarded\":\"The startup crash guard could not be written, so this start forces nothing and the switch goes off.\",\"forceUnused\":\"Not used without NVIDIA, while drawing without the GPU, or without WebKit's DMA-BUF renderer.\",\"forceYours\":\"Your own WEBKIT_FORCE_DMABUF_RENDERER or WEBKIT_DMABUF_RENDERER_FORCE_SHM decides.\",\"forceNextOn\":\"The next start draws past Ubuntu WebKit's NVIDIA block\",\"forceNextOff\":\"The next start leaves Ubuntu WebKit's NVIDIA block alone\"},\"dev\":{\"mock\":\"Developer: mock data fallback\",\"mockHint\":\"Read-only screens show sample data where the backend is not done.\"},\"games\":{\"found\":\"{count} found\",\"added\":\"Added\",\"title\":\"Games\",\"detect\":\"Detect\",\"none\":\"None yet.\",\"forget\":\"Forget\",\"addFolder\":\"Add a folder\",\"forgetAsk\":\"Forget this game?\",\"forgetMessage\":\"Only the launcher's record goes. The game folder and Kiln stay.\",\"startTip\":\"How Kiln starts this game: through Steam, or directly\",\"steamcmdPath\":\"Now: steamcmd from PATH.\",\"steamcmdUses\":\"Now: {path}\",\"steamcmdSaved\":\"SteamCMD location saved.\",\"steamcmdCleared\":\"The launcher uses steamcmd from PATH again.\",\"steamcmdClear\":\"Use PATH\"},\"kilnJson\":{\"title\":\"Kiln\",\"sub\":\"{file} · applies at the next start\",\"notInstalled\":\"Kiln is not installed\",\"notInstalledHint\":\"Install it on Runtime first.\",\"unavailable\":\"kiln.json unavailable\",\"overrides\":\"\\\"client\\\" and \\\"server\\\" override sections are kept as they are.\"},\"graphics\":{\"title\":\"Graphics\",\"sub\":\"Kiln's own graphics tools in the game, also in the game's Kiln menu (Insert) under Graphics. The frame cap and the readout apply at once, DLSS settings when the game next sets up DLSS, the upscaler when the game next sets up FSR.\",\"aside\":{\"line\":\"{tool}: {effect}\",\"optiscaler\":\"OptiScaler is installed ({file})\",\"streamline\":\"NVIDIA Streamline is in the game folder ({file})\",\"vkfg\":\"A DLSS frame generation mod is installed ({file})\",\"dlsstweaks\":\"DLSSTweaks is installed ({file})\",\"nvngx\":\"Another DLSS loader is in the game folder ({file})\",\"unknown\":\"Another graphics tool is in the game folder ({file})\",\"frameCap\":\"Kiln's frame cap and DLSS settings step aside; the readout still works.\",\"frameCapUpscaler\":\"Kiln's frame cap, DLSS settings and upscaler choice step aside; the readout still works.\",\"overlay\":\"Kiln's frame cap, DLSS settings and upscaler choice step aside, and so does Kiln's overlay: its readout shows only while \\\"Draw Kiln's overlay anyway\\\" is on.\",\"dlss\":\"Kiln's DLSS settings step aside; the frame cap and the readout still work.\",\"upscaler\":\"Another upscaler tool's files are next to the game ({file})\",\"upscalerOnly\":\"Kiln's upscaler choice steps aside; the frame cap, DLSS settings and readout still work.\"},\"overlayAnyway\":{\"label\":\"Draw Kiln's overlay anyway (may crash at start with frame generation)\",\"hint\":\"From the next game start, Kiln's windows, HUDs and Mods page show next to {tools}. If the game then closes at start, switch this off: while it is on, Kiln tries again at every start.\",\"hintNoTool\":\"Kiln's overlay draws at every game start, also after one that closed while it was starting. Switch this off to let Kiln decide again.\"},\"labels\":{\"fpsCap\":\"Frame cap\",\"dlssPreset\":\"DLSS render preset\",\"dlssScale\":\"DLSS render size\",\"dlssRenderScale\":\"DLSS render scale, every mode\",\"dlssQualityScale\":\"DLSS render scale, Quality\",\"dlssBalancedScale\":\"DLSS render scale, Balanced\",\"dlssPerformanceScale\":\"DLSS render scale, Performance\",\"dlssUltraPerformanceScale\":\"DLSS render scale, Ultra Performance\",\"readout\":\"Readout\"},\"upscaler\":{\"title\":\"Behind the game's FSR 3\",\"label\":\"Upscaler\",\"hint\":\"Choose FSR 3 as the upscaler in the game's graphics settings: Kiln runs your choice in its place. A change applies at once while FSR 3 runs in a world, else when a world loads. Chosen for the first time while the game runs, it applies from the next game start.\",\"choice\":{\"game\":\"The game's own FSR 3\",\"amd\":\"AMD FSR\",\"xess\":\"Intel XeSS\"},\"choiceHint\":{\"game\":\"Nothing changes: the game's FSR 3 runs as it does without Kiln.\",\"amd\":\"AMD FSR 3.1, or FSR 4 as an experimental choice on graphics cards and drivers that run it. Needs AMD's files (70 MB).\",\"xess\":\"Intel's XeSS, on Intel, AMD and NVIDIA cards. Needs Intel's file (74 MB).\"},\"amdLabel\":\"AMD FSR version\",\"amd\":{\"auto\":\"Auto (FSR 3.1 for now)\",\"fsr3\":\"FSR 3.1\",\"fsr4\":\"FSR 4 (experimental)\"},\"amdHint\":\"Auto runs FSR 3.1 until FSR 4 is confirmed in this game. FSR 4 (experimental) lets AMD choose: FSR 4 on graphics cards and drivers that run it, FSR 3.1 on the others; it may render dark scenes too dark.\",\"heading\":{\"now\":\"Now\",\"last\":\"Last game\",\"plan\":\"When you play\"},\"offer\":\"{name}'s files are not in this game yet. Until they are, the game's own FSR 3 runs.\",\"offerDamaged\":\"Some of {name}'s files are missing or changed. Until you download them again, the game's own FSR 3 runs.\",\"offerRunning\":\"Close the game to download them: the launcher does not change the game's files while it runs.\",\"running\":{\"off\":\"Kiln's upscaler is not in use behind the game's FSR 3 now.\",\"notFsr\":\"The game is not upscaling with FSR 3 right now: FSR 3 is not chosen in the game's graphics settings, or no world is loaded.\",\"gameFsr3\":\"The game's own FSR 3 runs.\",\"amdFsr4\":\"AMD FSR 4 runs in place of the game's FSR 3.\",\"amdFsr31\":\"AMD FSR 3.1 runs in place of the game's FSR 3.\",\"xess\":\"Intel XeSS runs in place of the game's FSR 3.\",\"unknown\":\"Kiln cannot tell what upscales behind the game's FSR 3: its parts are of different versions.\"},\"version\":\"Version {version}.\",\"amdFsr3Auto\":\"AMD's selection chose FSR 3.1: FSR 4 does not run on this graphics card or driver.\",\"changedNow\":\"You have chosen {upscaler} since that game started: it applies when the game next sets FSR up, or from its next start.\",\"restartNow\":\"Restart the game to use {upscaler}. Until then the game's own FSR 3 runs.\",\"detail\":\"Details: {detail}\",\"plan\":{\"amd\":\"With FSR 3 chosen in the game's graphics settings, Kiln runs AMD FSR 3.1 in its place. FSR 4 is available as an experimental choice.\",\"amdFsr3\":\"With FSR 3 chosen in the game's graphics settings, Kiln runs AMD FSR 3.1 in its place.\",\"amdFsr4\":\"With FSR 3 chosen in the game's graphics settings, Kiln runs AMD FSR in its place: FSR 4 where your graphics card and driver run it, else FSR 3.1. FSR 4 is experimental and may render dark scenes too dark.\",\"xess\":\"With FSR 3 chosen in the game's graphics settings, Kiln runs Intel XeSS in its place.\"},\"reason\":{\"restart\":\"{upscaler} runs from the next start of the game: Kiln sets it up when the game starts.\",\"filesMissing\":\"{upscaler}'s files are not downloaded yet, so the game's own FSR 3 runs.\",\"filesBad\":\"A file of {upscaler} is not the one Kiln expects (its size or SHA-256 differs), so Kiln does not load it. Download it again.\",\"loadFailed\":\"A file of {upscaler} did not load, so the game's own FSR 3 runs.\",\"device\":\"Your graphics card or driver lacks a Vulkan feature {upscaler} needs, so the game's own FSR 3 runs.\",\"createFailed\":\"{upscaler} could not be set up for this resolution, so the game's own FSR 3 runs.\",\"runtimeFailed\":\"{upscaler} failed while it upscaled. The game's own FSR 3 runs until you restart the game.\",\"fault\":\"{upscaler} or Kiln's code around it faulted. The game's own FSR 3 runs until you restart the game.\",\"aside\":\"Kiln steps aside for {tools}, so it does not change the game's FSR 3.\",\"noSignatures\":\"Kiln does not know this game build's FSR 3 yet, so the game's own FSR 3 runs. A Kiln update for this game build fixes that.\",\"inputs\":\"The game's images are not what {upscaler} takes, so the game's own FSR 3 runs.\",\"unavailable\":\"{upscaler} is not available in this build of Kiln or on this system, so the game's own FSR 3 runs.\",\"waiting\":\"{upscaler} is ready. It starts as soon as the game runs FSR 3: load a world with FSR 3 chosen in the game's graphics settings.\",\"noVulkan\":\"Kiln did not see the game set up its graphics device in this session. Restart the game for {upscaler}.\",\"unknown\":\"{upscaler} does not run (reason {number} from a newer Kiln), so the game's own FSR 3 runs.\"},\"tools\":{\"optiscaler\":\"OptiScaler\",\"streamline\":\"NVIDIA Streamline (a frame generation mod)\",\"vkfg\":\"a DLSS frame generation mod (EnshroudedVKFG.ini)\",\"dlsstweaks\":\"DLSSTweaks\",\"nvngx\":\"another DLSS loader (nvngx.dll next to the game)\",\"ngxPatched\":\"another tool that hooks DLSS\",\"overlayOff\":\"Kiln's overlay being off\",\"upscaler\":\"another upscaler tool (AMD's or Intel's upscaler files next to the game, or a changed FSR 3 pass)\",\"unknown\":\"another graphics tool\"}}},\"upscalers\":{\"title\":\"Upscaler files\",\"sub\":\"AMD's and Intel's upscaler files, for Kiln to run behind the game's FSR 3 option. Kiln downloads them only when you ask, into the game's kiln/vendor folder.\",\"purpose\":\"Kiln checks every file against the size and SHA-256 it pinned, and the game checks them again before it loads them. Remove deletes them again.\",\"unreadable\":\"The upscaler files could not be read\",\"starting\":\"Starting the download\",\"unavailable\":\"Not available in this build of Kiln.\",\"gameRunning\":\"Close the game to download or remove these files: the launcher does not change the game's files while it runs.\",\"damaged\":\"A file of it is missing or changed. Download it again.\",\"failedUnknown\":\"The download failed.\",\"failedTitle\":\"{name} was not downloaded\",\"size\":\"{size} from {host}.\",\"partial\":\"{done} of it arrived already: the download goes on from there.\",\"installed\":\"Version {version}, {size} on disk.\",\"update\":\"Version {installed} is downloaded. Version {version} is out: {size} from {host}.\",\"state\":{\"notDownloaded\":\"Not downloaded\",\"downloading\":\"Downloading\",\"downloaded\":\"Downloaded\",\"updateAvailable\":\"Update available\",\"unavailable\":\"Not available in this build\",\"failed\":\"Failed\"},\"action\":{\"download\":\"Download\",\"continue\":\"Continue download\",\"update\":\"Update\",\"tryAgain\":\"Try again\",\"downloadAgain\":\"Download again\"},\"actionLabel\":{\"download\":\"Download {name}\",\"continue\":\"Continue the download of {name}\",\"update\":\"Update {name}\",\"tryAgain\":\"Try the download of {name} again\",\"downloadAgain\":\"Download {name} again\",\"remove\":\"Remove {name}\",\"cancel\":\"Cancel the download of {name}\"},\"done\":\"{name} is downloaded\",\"doneDetail\":\"Kiln checked every file. They are in {folder} in the game folder.\",\"removeTitle\":\"Remove {name}?\",\"removeText\":\"Kiln deletes {folder} ({size}) from the game folder. You can download it again later.\",\"removed\":\"{name} is removed\",\"removedDetail\":\"{size} freed.\",\"removeFailed\":\"{name} was not removed\",\"dialog\":{\"title\":\"Download {name}\",\"what\":\"What\",\"size\":\"Size\",\"files\":{\"one\":\"{size}, {count} file\",\"other\":\"{size}, {count} files\"},\"from\":\"From\",\"fromText\":\"{host}: {vendor}'s own repository on GitHub, version {version}\",\"to\":\"Goes to\",\"toText\":\"{folder} in the game folder\",\"licenseLead\":\"{vendor} licenses these files under the {license}. Here is its text in full. Read it before you agree.\",\"licenseFrom\":\"Where this text is\",\"unreadable\":\"The licence text could not be read\",\"privacy\":\"Kiln asks {host} for these files and sends nothing else. {host} sees your IP address and a user agent that names Kiln and its version.\",\"agree\":\"I agree, download\"}},\"art\":{\"icons\":\"{count:N0} icons\",\"ui\":\"{count:N0} ui\",\"tiles\":\"{count:N0} tiles\",\"preparing\":\"preparing\",\"missing\":\"missing\",\"updating\":\"updating\",\"ready\":\"ready\",\"title\":\"Game art\",\"sub\":\"Made from your own game, on its own. Never shipped, never downloaded.\",\"unavailable\":\"Unavailable\",\"editor\":\"Save editor\",\"noClient\":\"No Enshrouded client found\",\"fromGame\":\"From your game, build {build}\",\"fromFolder\":\"Copied from a folder\",\"modItems\":\"Mod items: {items}\",\"modItemsIcons\":\"Mod items: {items} ({icons} own icons)\",\"noMods\":\"no mods\",\"admin\":\"Admin map\",\"reliefFromGame\":\"Relief from your game, build {build}\",\"fromLocalFolder\":\"Copied from a local folder\",\"markers\":\"{count:N0} markers from your game\",\"markersLocal\":\"markers from a local copy\",\"noMarkers\":\"no marker data\"},\"typeToConfirm\":\"Type a mod's name to remove it\",\"typeToConfirmHint\":\"Off: removing a mod is one click on Remove. Uninstalling, profiles, servers and backups always ask.\",\"sections\":{\"general\":{\"title\":\"General\",\"say\":\"The launcher speaks {language}. The fire, Steam Deck and the app menu entry are here too.\"},\"mods\":{\"title\":\"Mods & profiles\",\"say\":\"{name} is loaded in this game. How new mods behave, and the library with its data folder, are here too.\",\"sayNone\":\"No profile is loaded in this game: its folder decides which mods run.\"},\"game\":{\"title\":\"Game & Kiln\",\"say\":\"Kiln {version} is in {game}.\",\"sayNoKiln\":\"Kiln is not in {game} yet: install it on Runtime.\",\"sayNoGame\":\"No game found yet: Detect it, or add its folder.\"},\"graphics\":{\"title\":\"Graphics\",\"say\":\"Kiln's frame cap, DLSS settings and upscaler for {game}.\",\"sayServer\":\"Graphics settings are for the game, not a dedicated server.\"},\"online\":{\"title\":\"Updates & online\",\"say\":\"Everything here talks to the internet: launcher updates, Nexus Mods, the Community page.\"},\"advanced\":{\"title\":\"Advanced\",\"say\":\"Rarely needed. Change these when the launcher or the game misbehaves, or when support asks you to.\"}},\"summary\":{\"fireOn\":\"fire on\",\"fireOff\":\"fire off\",\"deck\":{\"auto\":\"Deck mode: auto\",\"deck\":\"Deck mode: always\",\"desktop\":\"Deck mode: off\"},\"loaded\":\"{name} loaded\",\"mods\":{\"one\":\"{count} mod\",\"other\":\"{count} mods\"},\"noProfile\":\"No profile loaded\",\"kiln\":\"Kiln {version}\",\"noKiln\":\"Kiln not installed\",\"noGame\":\"No game found\",\"noClient\":\"No game client\",\"upscaler\":{\"game\":\"Game's FSR 3\",\"amd\":\"AMD FSR\",\"xess\":\"Intel XeSS\"},\"cap\":\"cap {fps} fps\",\"noCap\":\"no frame cap\",\"nexusBuild\":\"Updates on Nexus Mods\",\"nexusOut\":\"Nexus: not signed in\",\"advanced\":\"Drawing, sandbox, kiln.json\"},\"groups\":{\"look\":\"Look\",\"computer\":\"On this computer\",\"tray\":\"Tray and notifications\",\"assistants\":\"AI assistants\",\"adding\":\"Adding and removing mods\",\"kiln\":\"Kiln in the game\",\"kilnHint\":\"Also in the game's Kiln menu (Insert).\",\"graphics\":\"Kiln's graphics tools\",\"graphicsHint\":\"Also in the game's Kiln menu (Insert), under Graphics.\",\"graphicsMore\":\"The frame cap and the readout apply at once, DLSS settings when the game next sets up DLSS, the upscaler when the game next sets up FSR.\",\"updates\":\"Launcher updates\",\"community\":\"Discord\",\"sends\":\"What Kiln sends\",\"drawing\":\"Drawing the launcher\",\"drawingHint\":\"How WebKit draws this window on Linux. A change applies at the next start.\",\"protection\":\"Protection\",\"steam\":\"Steam folders\",\"kilnjson\":\"Kiln's file\",\"developer\":\"Developer\"},\"rows\":{\"removeReplaced\":\"When an update replaces a mod, remove the old version from the Library.\",\"removeReplacedMore\":\"Only when no profile uses that version and it is not kept for Roll back. This update also removes older roll-back copies pushed past the number to keep. Off: old versions stay until Clean up.\",\"languageLauncher\":\"The launcher's own texts. Applies at once.\",\"languageGame\":\"Kiln's own menus and messages in the game.\",\"fire\":\"The fire on Play. Off: a plain Play button.\",\"fireMore\":\"It draws with WebGL. Off is easier on weak GPUs.\",\"deck\":\"Auto opens Deck mode on a Steam Deck.\",\"desktop\":\"With Kiln's icon in the taskbar and dock.\",\"folderNotes\":\"Each note shows once, when it is new.\",\"folderNotesMore\":\"About folders Kiln left as they are, mod files it kept and your own folders. Off: only a folder that may still run a mod you switched off. Notes above your mods has them all.\",\"dailyUpdates\":\"Reads your mods' pages. Never installs anything.\",\"typeToConfirm\":\"Off: removing a mod is one click.\",\"keepVersions\":\"Per mod, for Roll back in its menu. 0 keeps none.\",\"keepVersionsMore\":\"At an update, Kiln keeps the mod's earlier version and the settings it had.\",\"games\":\"The installs the launcher knows.\",\"addFolder\":\"A copy of the game Steam does not list.\",\"defaultGame\":\"The install Play opens with.\",\"savesKeep\":\"Per game. The oldest goes first.\",\"steamcmd\":\"Installs and updates your dedicated servers.\",\"steamcmdMore\":\"The program, or the folder it is in: steamcmd.exe on Windows, steamcmd.sh or steamcmd on Linux. The launcher checks it when you save and runs nothing else. Only the launcher sets it: a server's web panel shows it but can't change it. Empty: steamcmd from PATH.\",\"amd\":\"Auto runs FSR 3.1 for now.\",\"upscalerGroup\":\"Choose FSR 3 as the upscaler in the game's graphics settings: Kiln runs your choice in its place.\",\"upscalers\":\"AMD's and Intel's files, downloaded only when you ask.\",\"channel\":\"Release, or the test builds (beta).\",\"updateState\":\"This launcher\",\"noGpu\":\"For a window that stays black.\",\"x11\":\"Much faster on a HiDPI screen, less sharp.\",\"forceDmabuf\":\"For NVIDIA cards. Off by default.\",\"sandbox\":\"Keep it on unless the window will not open.\",\"trayKeep\":\"Closing the window hides Kiln in the tray. Quit from its icon.\",\"trayKeepMore\":\"Kiln keeps checking for updates and watching your servers. Starting Kiln again brings the window back.\",\"trayNotify\":\"Only while Kiln is hidden, minimized or behind the game.\",\"trayNotifyMore\":\"For a Kiln update, mod updates, mods that did not start and a game version Kiln has not verified. Each one once. Click one to open Kiln there.\",\"mcp\":\"An AI assistant on this computer, such as Claude Code or Claude Desktop, can use Kiln's tools while the launcher is open.\",\"mcpMore\":\"Off by default. Only programs on this computer that have the access token can connect; websites cannot. It sees what the launcher shows you, as it is: logs, folders, your user name and Steam ids are not hidden from it (support reports you save or send still hide them). Anything that removes something, and mods or packs not built on this PC, ask you here first. It never gets your Nexus Mods account, server passwords or admin logins, and it never starts the game.\",\"mcpToken\":\"Kept in a file only you can read. Rotate: the old token stops working at once.\",\"mcpConnect\":\"Copies the setup to paste. The assistant starts Kiln Launcher with --mcp, which reaches this open launcher.\"},\"tag\":{\"nextStart\":\"next start\",\"thisGame\":\"this game\"},\"more\":\"More\",\"less\":\"Less\",\"show\":\"Show\",\"hide\":\"Hide\",\"for\":\"For\",\"version\":\"Launcher {version}\",\"noClient\":\"No game found\",\"noClientHint\":\"Graphics are a game client's: add one under Game & Kiln.\",\"noClientServer\":\"No game client\",\"noClientServerHint\":\"Graphics settings apply to the game itself: a dedicated server draws no frames. Add the game under Game & Kiln.\",\"openGames\":\"Open Game & Kiln\",\"failed\":\"This section failed\",\"nav\":{\"label\":\"Settings sections\",\"groups\":\"Groups of {section}\",\"hits\":{\"one\":\"{section}: {count} match\",\"other\":\"{section}: {count} matches\"}},\"search\":{\"label\":\"Search\",\"key\":\"Ctrl F\",\"clear\":\"Clear the search\",\"title\":\"Search\",\"found\":{\"one\":\"{count} setting matches “{query}”.\",\"other\":\"{count} settings match “{query}”.\"},\"allIn\":\"All in {section}.\",\"change\":{\"one\":\"Change it here, or open it where it lives.\",\"other\":\"Change them here, or open one where it lives.\"},\"none\":\"Nothing matches “{query}”.\",\"foot\":\"Search reads every setting's name, its line of help and its More text, in the launcher's language. Enter opens the best match; Esc clears the search.\",\"inMore\":\"In More:\",\"openIn\":\"Open in {section}\"},\"kilnGame\":{\"labels\":{\"look\":\"Look\",\"theme\":\"Theme\",\"background\":\"Window background\",\"scale\":\"UI size\",\"chatHistory\":\"Chat history\",\"chatCompletion\":\"Chat completion\",\"offlineChat\":\"Offline chat\",\"chatLinks\":\"Links in chat\",\"chatClicks\":\"Clickable chat lines\",\"chatLog\":\"Chat log\",\"outlines\":\"Mods' outlines\",\"kilnMenusAndNotices\":\"Show Kiln in the game's menus and notices\"}},\"kilnFile\":{\"labels\":{\"opacity\":\"Opacity of Kiln's whole UI\",\"overlay\":\"Kiln's overlay\",\"policy\":\"Game builds to hook\",\"logLevel\":\"kiln.log detail\",\"clr\":\".NET and managed mods\",\"plugins\":\"Kiln plugins\",\"nativePolicy\":\"When native mods load\",\"faultLimit\":\"Faults before a mod is switched off\",\"faultWindow\":\"Fault window\",\"stopTimeout\":\"Time a mod gets to stop\",\"testTimeout\":\"Time a mod test gets\",\"crashReports\":\"Crash reports\"}},\"tray\":{\"keep\":\"Keep running in the tray when closed\",\"notify\":\"Desktop notifications\",\"noTray\":{\"gamescope\":\"Not in Steam Deck Game Mode.\",\"noHost\":\"Your desktop shows no tray icons. On GNOME, turn on the AppIndicator extension.\",\"noLibrary\":\"This system lacks libayatana-appindicator3, which the tray needs.\",\"platform\":\"Not on this system.\"},\"noNotify\":\"This system has no desktop notifications.\"},\"mcp\":{\"enable\":\"Let AI assistants manage Kiln\",\"token\":\"Access token\",\"connect\":\"Connect an assistant\",\"show\":\"Show\",\"hide\":\"Hide\",\"copy\":\"Copy\",\"rotate\":\"Rotate\",\"rotated\":\"New token in use. Assistants set up with the buttons below pick it up by themselves.\",\"tokenCopied\":\"Access token copied\",\"claudeCode\":\"Copy for Claude Code\",\"claudeDesktop\":\"Copy for Claude Desktop\",\"copiedCode\":\"Command copied. Run it in a terminal.\",\"copiedDesktop\":\"Setup copied. Add it to Claude Desktop's claude_desktop_config.json, then restart Claude Desktop.\",\"notListening\":\"Not listening: {error}\"}}"),
+	settings: /* @__PURE__ */ JSON.parse("{\"title\":\"Settings\",\"sub\":\"Profiles, the library, the launcher, the games it knows, and Kiln's own settings for this game.\",\"launcher\":{\"title\":\"Launcher\",\"unavailable\":\"Settings unavailable\",\"defaultGame\":\"Default game\",\"firstFound\":\"First found\",\"savesKeep\":\"Save backups to keep\",\"steamcmd\":\"SteamCMD\",\"savesKeepHint\":\"Per game.\",\"keepVersions\":\"Earlier versions to keep\",\"keepVersionsHint\":\"Per mod, at an update: its earlier version and the settings it had, for Roll back in its menu. 0 keeps none.\",\"removeReplaced\":\"Remove replaced versions\",\"addToActive\":\"Switch new mods on\",\"addToActiveHint\":\"A dropped mod is on at the next Play. Off: it joins the list switched off.\",\"folderNotes\":\"Show notes about mod folders\",\"folderNotesHint\":\"Folders Kiln left as they are, mod files it kept, your own folders: each note shows once when it is new. Off: only a folder that may still run a mod you switched off. Notes above your mods has them all.\",\"httpModpacks\":\"Allow http modpacks\",\"httpModpacksHint\":\"Off: https only.\",\"dailyUpdates\":\"Check for mod updates once a day\",\"dailyUpdatesHint\":\"Off: only when you press Check for updates above your mods. A check reads the pages your mods name (GitHub, and Nexus Mods with your sign-in) and shows a notice with a link. It never downloads or installs a mod.\",\"dailyUpdatesHintNoNexus\":\"Off: only when you press Check for updates above your mods. A check reads the GitHub pages your mods name and shows a notice with a link. It never downloads or installs a mod.\",\"steamRoots\":\"Extra Steam folders\",\"steamRootsHint\":\"Libraries Kiln does not find on its own.\"},\"appearance\":{\"nextNoGpu\":\"The next start draws without the GPU\",\"nextGpu\":\"The next start draws with the GPU\",\"title\":\"Appearance\",\"fire\":\"Animated fire\",\"fireHint\":\"The fire on Play (WebGL). Off: a plain Play button, easier on weak GPUs.\",\"festive\":\"Festive season\",\"festiveHint\":\"A winter mantel over the fire, with snow, until 7 January.\",\"festiveMore\":\"Lamps, candles and lanterns of many winter traditions on a mantel over the fire, snow outside the arch and garlands on the pages, from the Monday after Thanksgiving weekend to 7 January. Off: the usual look for the rest of this season; it comes back next season.\",\"noGpu\":\"Draw the launcher without the GPU\",\"fireOffSoftware\":\"Off while the launcher draws without the GPU.\",\"fireOffEnv\":\"Off for this start: KILN_LAUNCHER_NO_WEBGL is set.\",\"desktop\":\"Kiln Launcher in the app menu\",\"desktopHint\":\"With its icon, so the taskbar and dock show Kiln's icon too. Kiln keeps it pointed at this AppImage.\",\"desktopHintFile\":\"With its icon, so the taskbar and dock show Kiln's icon too. Kiln keeps it pointed at this AppImage. {file}\",\"desktopHintForeign\":\"With its icon, so the taskbar and dock show Kiln's icon too. Kiln keeps it pointed at this AppImage. {file} is not Kiln's: turning this on replaces it.\",\"desktopHintIntegrated\":\"Gear Lever (or another AppImage integrator) already added Kiln to the app menu: {file}. Kiln adds no second entry.\",\"desktopOn\":\"Kiln Launcher is in the app menu\",\"desktopOff\":\"Kiln Launcher is out of the app menu\"},\"sandbox\":{\"label\":\"WebKit's sandbox\",\"intro\":\"Applies at the next start. Off: the launcher's page runs without WebKit's process sandbox; it shows only the launcher's own pages and, from the internet, only images from Nexus Mods.\",\"unused\":\"This start: WebKit does not use its sandbox (its version for this launcher uses it only when WEBKIT_FORCE_SANDBOX=1 is set).\",\"on\":\"This start: WebKit's sandbox is on (WEBKIT_FORCE_SANDBOX=1 is set).\",\"off\":\"This start: WebKit's sandbox is off.\",\"argOff\":\"This start: off, because {flag} was given; it wins over this switch.\",\"argOn\":\"This start: {flag} was given and wins over this switch.\",\"env\":\"This start: KILN_LAUNCHER_WEBKIT_SANDBOX is set and wins over this switch.\",\"yours\":\"This start: WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS={value} is set in your environment and decides, whatever this switch says.\",\"probe\":\"On this system: {says}.\",\"nextOn\":\"The next start leaves WebKit's sandbox on\",\"nextOff\":\"The next start turns WebKit's sandbox off\"},\"render\":{\"intro\":\"For a window that stays black. Applies at the next start.\",\"noGpu\":\"This start draws without the GPU.\",\"noGpuMarker\":\"This start draws without the GPU because this switch is on, and every start does until you turn it off.\",\"gpu\":\"This start draws with the GPU.\",\"noGpuRestart\":\"This start draws without the GPU: the page did not start with it.\",\"gpuRestart\":\"This start draws with the GPU: the page did not start with it.\",\"noGpuEnv\":\"This start draws without the GPU: KILN_LAUNCHER_RENDER is set and wins over this switch.\",\"gpuEnv\":\"This start draws with the GPU: KILN_LAUNCHER_RENDER is set and wins over this switch.\",\"noGpuArg\":\"This start draws without the GPU: {flag} was given and wins over this switch.\",\"gpuArg\":\"This start draws with the GPU: {flag} was given and wins over this switch.\",\"x11\":\"Switch to X11 when drawing is slow on Wayland\",\"x11Intro\":\"On a HiDPI Wayland screen, when WebKit cannot use the GPU, the launcher starts once more through X11 (XWayland): it draws at a lower resolution, so it is much faster but less sharp. Applies at the next start.\",\"x11Wayland\":\"This start draws on Wayland.\",\"x11On\":\"This start draws through X11.\",\"x11Tried\":\"X11 was tried and did not help, so the launcher stays on Wayland. Turn this off and on again to try once more.\",\"x11Software\":\"Not used while the launcher draws without the GPU.\",\"x11Yours\":\"Your GDK_BACKEND={value} decides.\",\"x11NextOn\":\"The launcher may switch to X11 by itself\",\"x11NextOff\":\"The next start stays on Wayland\",\"force\":\"Force GPU drawing on NVIDIA\",\"forceIntro\":\"The Linux launcher bundles Ubuntu's WebKit, which draws without the GPU on every NVIDIA card. This switch lifts that block (WEBKIT_FORCE_DMABUF_RENDERER=1 with shared memory, WEBKIT_DMABUF_RENDERER_FORCE_SHM=1). It is off on clean starts: some NVIDIA drivers crash or show a black window with it. If a normal NVIDIA start fails to paint, the next start may try shared memory once and remember it if it works. Turning this switch off explicitly disables that recovery too. If a shared-memory start fails, the launcher turns it off by itself. Applies at the next start.\",\"forceOff\":\"This start leaves the block as it is.\",\"forceBlocked\":\"This start draws without the GPU because of that block: turn this on to try the GPU.\",\"forceOn\":\"This start draws past the block.\",\"forceFailed\":\"The start before with it failed, so this start forces nothing and the switch goes off.\",\"recoveryTitle\":\"Launcher drawing recovered\",\"forceRecovery\":\"The previous normal NVIDIA startup never confirmed a visible frame. This start is trying shared-memory GPU drawing once; a successful visible start is remembered for this installation and display backend.\",\"forceRecovered\":\"Shared memory is the last working automatic renderer for this installation and display backend. Turning this switch off disables automatic recovery too.\",\"forceUnguarded\":\"The startup crash guard could not be written, so this start forces nothing and the switch goes off.\",\"forceUnused\":\"Not used without NVIDIA, while drawing without the GPU, or without WebKit's DMA-BUF renderer.\",\"forceYours\":\"Your own WEBKIT_FORCE_DMABUF_RENDERER or WEBKIT_DMABUF_RENDERER_FORCE_SHM decides.\",\"forceNextOn\":\"The next start draws past Ubuntu WebKit's NVIDIA block\",\"forceNextOff\":\"The next start leaves Ubuntu WebKit's NVIDIA block alone\"},\"dev\":{\"mock\":\"Developer: mock data fallback\",\"mockHint\":\"Read-only screens show sample data where the backend is not done.\"},\"games\":{\"found\":\"{count} found\",\"added\":\"Added\",\"title\":\"Games\",\"detect\":\"Detect\",\"none\":\"None yet.\",\"forget\":\"Forget\",\"addFolder\":\"Add a folder\",\"forgetAsk\":\"Forget this game?\",\"forgetMessage\":\"Only the launcher's record goes. The game folder and Kiln stay.\",\"startTip\":\"How Kiln starts this game: through Steam, or directly\",\"steamcmdPath\":\"Now: steamcmd from PATH.\",\"steamcmdUses\":\"Now: {path}\",\"steamcmdSaved\":\"SteamCMD location saved.\",\"steamcmdCleared\":\"The launcher uses steamcmd from PATH again.\",\"steamcmdClear\":\"Use PATH\"},\"kilnJson\":{\"title\":\"Kiln\",\"sub\":\"{file} · applies at the next start\",\"notInstalled\":\"Kiln is not installed\",\"notInstalledHint\":\"Install it on Runtime first.\",\"openRuntime\":\"Open Runtime\",\"unavailable\":\"kiln.json unavailable\",\"overrides\":\"\\\"client\\\" and \\\"server\\\" override sections are kept as they are.\"},\"graphics\":{\"title\":\"Graphics\",\"sub\":\"Kiln's own graphics tools in the game, also in the game's Kiln menu (Insert) under Graphics. The frame cap and the readout apply at once, DLSS settings when the game next sets up DLSS, the upscaler when the game next sets up FSR.\",\"aside\":{\"line\":\"{tool}: {effect}\",\"optiscaler\":\"OptiScaler is installed ({file})\",\"streamline\":\"NVIDIA Streamline is in the game folder ({file})\",\"vkfg\":\"A DLSS frame generation mod is installed ({file})\",\"dlsstweaks\":\"DLSSTweaks is installed ({file})\",\"nvngx\":\"Another DLSS loader is in the game folder ({file})\",\"unknown\":\"Another graphics tool is in the game folder ({file})\",\"frameCap\":\"Kiln's frame cap and DLSS settings step aside; the readout still works.\",\"frameCapUpscaler\":\"Kiln's frame cap, DLSS settings and upscaler choice step aside; the readout still works.\",\"overlay\":\"Kiln's frame cap, DLSS settings and upscaler choice step aside, and so does Kiln's overlay: its readout shows only while \\\"Draw Kiln's overlay anyway\\\" is on.\",\"dlss\":\"Kiln's DLSS settings step aside; the frame cap and the readout still work.\",\"upscaler\":\"Another upscaler tool's files are next to the game ({file})\",\"upscalerOnly\":\"Kiln's upscaler choice steps aside; the frame cap, DLSS settings and readout still work.\"},\"overlayAnyway\":{\"label\":\"Draw Kiln's overlay anyway (may crash at start with frame generation)\",\"hint\":\"From the next game start, Kiln's windows, HUDs and Mods page show next to {tools}. If the game then closes at start, switch this off: while it is on, Kiln tries again at every start.\",\"hintNoTool\":\"Kiln's overlay draws at every game start, also after one that closed while it was starting. Switch this off to let Kiln decide again.\"},\"labels\":{\"fpsCap\":\"Frame cap\",\"dlssPreset\":\"DLSS render preset\",\"dlssScale\":\"DLSS render size\",\"dlssRenderScale\":\"DLSS render scale, every mode\",\"dlssQualityScale\":\"DLSS render scale, Quality\",\"dlssBalancedScale\":\"DLSS render scale, Balanced\",\"dlssPerformanceScale\":\"DLSS render scale, Performance\",\"dlssUltraPerformanceScale\":\"DLSS render scale, Ultra Performance\",\"readout\":\"Readout\"},\"upscaler\":{\"title\":\"Behind the game's FSR 3\",\"label\":\"Upscaler\",\"hint\":\"Choose FSR 3 as the upscaler in the game's graphics settings: Kiln runs your choice in its place. A change applies at once while FSR 3 runs in a world, else when a world loads. Chosen for the first time while the game runs, it applies from the next game start.\",\"choice\":{\"game\":\"The game's own FSR 3\",\"amd\":\"AMD FSR\",\"xess\":\"Intel XeSS\"},\"choiceHint\":{\"game\":\"Nothing changes: the game's FSR 3 runs as it does without Kiln.\",\"amd\":\"AMD FSR 3.1, or FSR 4 as an experimental choice on graphics cards and drivers that run it. Needs AMD's files (70 MB).\",\"xess\":\"Intel's XeSS, on Intel, AMD and NVIDIA cards. Needs Intel's file (74 MB).\"},\"amdLabel\":\"AMD FSR version\",\"amd\":{\"auto\":\"Auto (FSR 3.1 for now)\",\"fsr3\":\"FSR 3.1\",\"fsr4\":\"FSR 4 (experimental)\"},\"amdHint\":\"Auto runs FSR 3.1 until FSR 4 is confirmed in this game. FSR 4 (experimental) lets AMD choose: FSR 4 on graphics cards and drivers that run it, FSR 3.1 on the others; it may render dark scenes too dark.\",\"heading\":{\"now\":\"Now\",\"last\":\"Last game\",\"plan\":\"When you play\"},\"offer\":\"{name}'s files are not in this game yet. Until they are, the game's own FSR 3 runs.\",\"offerDamaged\":\"Some of {name}'s files are missing or changed. Until you download them again, the game's own FSR 3 runs.\",\"offerRunning\":\"Close the game to download them: the launcher does not change the game's files while it runs.\",\"running\":{\"off\":\"Kiln's upscaler is not in use behind the game's FSR 3 now.\",\"notFsr\":\"The game is not upscaling with FSR 3 right now: FSR 3 is not chosen in the game's graphics settings, or no world is loaded.\",\"gameFsr3\":\"The game's own FSR 3 runs.\",\"amdFsr4\":\"AMD FSR 4 runs in place of the game's FSR 3.\",\"amdFsr31\":\"AMD FSR 3.1 runs in place of the game's FSR 3.\",\"xess\":\"Intel XeSS runs in place of the game's FSR 3.\",\"unknown\":\"Kiln cannot tell what upscales behind the game's FSR 3: its parts are of different versions.\"},\"version\":\"Version {version}.\",\"amdFsr3Auto\":\"AMD's selection chose FSR 3.1: FSR 4 does not run on this graphics card or driver.\",\"changedNow\":\"You have chosen {upscaler} since that game started: it applies when the game next sets FSR up, or from its next start.\",\"restartNow\":\"Restart the game to use {upscaler}. Until then the game's own FSR 3 runs.\",\"detail\":\"Details: {detail}\",\"asideFiles\":\"Files next to the game that Kiln steps aside for: {files}.\",\"plan\":{\"amd\":\"With FSR 3 chosen in the game's graphics settings, Kiln runs AMD FSR 3.1 in its place. FSR 4 is available as an experimental choice.\",\"amdFsr3\":\"With FSR 3 chosen in the game's graphics settings, Kiln runs AMD FSR 3.1 in its place.\",\"amdFsr4\":\"With FSR 3 chosen in the game's graphics settings, Kiln runs AMD FSR in its place: FSR 4 where your graphics card and driver run it, else FSR 3.1. FSR 4 is experimental and may render dark scenes too dark.\",\"xess\":\"With FSR 3 chosen in the game's graphics settings, Kiln runs Intel XeSS in its place.\"},\"reason\":{\"restart\":\"{upscaler} runs from the next start of the game: Kiln sets it up when the game starts.\",\"filesMissing\":\"{upscaler}'s files are not downloaded yet, so the game's own FSR 3 runs.\",\"filesBad\":\"A file of {upscaler} is not the one Kiln expects (its size or SHA-256 differs), so Kiln does not load it. Download it again.\",\"loadFailed\":\"A file of {upscaler} did not load, so the game's own FSR 3 runs.\",\"device\":\"Your graphics card or driver lacks a Vulkan feature {upscaler} needs, so the game's own FSR 3 runs.\",\"createFailed\":\"{upscaler} could not be set up for this resolution, so the game's own FSR 3 runs.\",\"runtimeFailed\":\"{upscaler} failed while it upscaled. The game's own FSR 3 runs until you restart the game.\",\"fault\":\"{upscaler} or Kiln's code around it faulted. The game's own FSR 3 runs until you restart the game.\",\"aside\":\"Kiln steps aside for {tools}, so it does not change the game's FSR 3.\",\"noSignatures\":\"Kiln does not know this game build's FSR 3 yet, so the game's own FSR 3 runs. A Kiln update for this game build fixes that.\",\"inputs\":\"The game's images are not what {upscaler} takes, so the game's own FSR 3 runs.\",\"unavailable\":\"{upscaler} is not available in this build of Kiln or on this system, so the game's own FSR 3 runs.\",\"waiting\":\"{upscaler} is ready. It starts as soon as the game runs FSR 3: load a world with FSR 3 chosen in the game's graphics settings.\",\"noVulkan\":\"Kiln did not see the game set up its graphics device in this session. Restart the game for {upscaler}.\",\"unknown\":\"{upscaler} does not run (reason {number} from a newer Kiln), so the game's own FSR 3 runs.\"},\"tools\":{\"optiscaler\":\"OptiScaler\",\"streamline\":\"NVIDIA Streamline (a frame generation mod)\",\"vkfg\":\"a DLSS frame generation mod (EnshroudedVKFG.ini)\",\"dlsstweaks\":\"DLSSTweaks\",\"nvngx\":\"another DLSS loader (nvngx.dll next to the game)\",\"ngxPatched\":\"another tool that hooks DLSS\",\"overlayOff\":\"Kiln's overlay being off\",\"upscaler\":\"another upscaler tool (AMD's or Intel's upscaler files next to the game, or a changed FSR 3 pass)\",\"unknown\":\"another graphics tool\"}}},\"upscalers\":{\"title\":\"Upscaler files\",\"sub\":\"AMD's and Intel's upscaler files, for Kiln to run behind the game's FSR 3 option. Kiln downloads them only when you ask, into the game's kiln/vendor folder.\",\"purpose\":\"Kiln checks every file against the size and SHA-256 it pinned, and the game checks them again before it loads them. Remove deletes them again.\",\"unreadable\":\"The upscaler files could not be read\",\"starting\":\"Starting the download\",\"unavailable\":\"Not available in this build of Kiln.\",\"gameRunning\":\"Close the game to download or remove these files: the launcher does not change the game's files while it runs.\",\"damaged\":\"A file of it is missing or changed. Download it again.\",\"failedUnknown\":\"The download failed.\",\"failedTitle\":\"{name} was not downloaded\",\"size\":\"{size} from {host}.\",\"partial\":\"{done} of it arrived already: the download goes on from there.\",\"files\":\"{vendor}'s upscaler files ({package} {version})\",\"filesVersion\":\"{vendor}'s upscaler files (version {version})\",\"installed\":\"Version {version}, {size} on disk.\",\"update\":\"Version {installed} is downloaded. Version {version} is out: {size} from {host}.\",\"state\":{\"notDownloaded\":\"Not downloaded\",\"downloading\":\"Downloading\",\"downloaded\":\"Downloaded\",\"updateAvailable\":\"Update available\",\"unavailable\":\"Not available in this build\",\"failed\":\"Failed\"},\"action\":{\"download\":\"Download\",\"continue\":\"Continue download\",\"update\":\"Update\",\"tryAgain\":\"Try again\",\"downloadAgain\":\"Download again\"},\"actionLabel\":{\"download\":\"Download {name}\",\"continue\":\"Continue the download of {name}\",\"update\":\"Update {name}\",\"tryAgain\":\"Try the download of {name} again\",\"downloadAgain\":\"Download {name} again\",\"remove\":\"Remove {name}\",\"cancel\":\"Cancel the download of {name}\"},\"done\":\"{name} is downloaded\",\"doneDetail\":\"Kiln checked every file. They are in {folder} in the game folder.\",\"removeTitle\":\"Remove {name}?\",\"removeText\":\"Kiln deletes {folder} ({size}) from the game folder. You can download it again later.\",\"removed\":\"{name} is removed\",\"removedDetail\":\"{size} freed.\",\"removeFailed\":\"{name} was not removed\",\"dialog\":{\"title\":\"Download {name}\",\"what\":\"What\",\"size\":\"Size\",\"files\":{\"one\":\"{size}, {count} file\",\"other\":\"{size}, {count} files\"},\"from\":\"From\",\"fromText\":\"{host}: {vendor}'s own repository on GitHub, version {version}\",\"to\":\"Goes to\",\"toText\":\"{folder} in the game folder\",\"licenseLead\":\"{vendor} licenses these files under the {license}. Here is its text in full. Read it before you agree.\",\"licenseFrom\":\"Where this text is\",\"unreadable\":\"The licence text could not be read\",\"privacy\":\"Kiln asks {host} for these files and sends nothing else. {host} sees your IP address and a user agent that names Kiln and its version.\",\"agree\":\"I agree, download\"}},\"art\":{\"icons\":\"{count:N0} icons\",\"ui\":\"{count:N0} ui\",\"tiles\":\"{count:N0} tiles\",\"preparing\":\"preparing\",\"missing\":\"missing\",\"updating\":\"updating\",\"ready\":\"ready\",\"title\":\"Game art\",\"sub\":\"Made from your own game, on its own. Never shipped, never downloaded.\",\"unavailable\":\"Unavailable\",\"editor\":\"Save editor\",\"noClient\":\"No Enshrouded client found\",\"fromGame\":\"From your game, build {build}\",\"fromFolder\":\"Copied from a folder\",\"modItems\":\"Mod items: {items}\",\"modItemsIcons\":\"Mod items: {items} ({icons} own icons)\",\"noMods\":\"no mods\",\"admin\":\"Admin map\",\"reliefFromGame\":\"Relief from your game, build {build}\",\"fromLocalFolder\":\"Copied from a local folder\",\"markers\":\"{count:N0} markers from your game\",\"markersLocal\":\"markers from a local copy\",\"noMarkers\":\"no marker data\"},\"typeToConfirm\":\"Type a mod's name to remove it\",\"typeToConfirmHint\":\"Off: removing a mod is one click on Remove. Uninstalling, profiles, servers and backups always ask.\",\"sections\":{\"general\":{\"title\":\"General\",\"say\":\"The launcher speaks {language}. The fire, Steam Deck and the app menu entry are here too.\"},\"mods\":{\"title\":\"Mods & profiles\",\"say\":\"{name} is loaded in this game. How new mods behave, and the library with its data folder, are here too.\",\"sayNone\":\"No profile is loaded in this game: its folder decides which mods run.\"},\"game\":{\"title\":\"Game & Kiln\",\"say\":\"Kiln {version} is in {game}.\",\"sayNoKiln\":\"Kiln is not in {game} yet: install it on Runtime.\",\"sayNoGame\":\"No game found yet: Detect it, or add its folder.\"},\"graphics\":{\"title\":\"Graphics\",\"say\":\"Kiln's frame cap, DLSS settings and upscaler for {game}.\",\"sayServer\":\"Graphics settings are for the game, not a dedicated server.\"},\"online\":{\"title\":\"Updates & online\",\"say\":\"Everything here talks to the internet: launcher updates, Nexus Mods, the Community page.\"},\"advanced\":{\"title\":\"Advanced\",\"say\":\"Rarely needed. Change these when the launcher or the game misbehaves, or when support asks you to.\"}},\"summary\":{\"fireOn\":\"fire on\",\"fireOff\":\"fire off\",\"deck\":{\"auto\":\"Deck mode: auto\",\"deck\":\"Deck mode: always\",\"desktop\":\"Deck mode: off\"},\"loaded\":\"{name} loaded\",\"mods\":{\"one\":\"{count} mod\",\"other\":\"{count} mods\"},\"noProfile\":\"No profile loaded\",\"kiln\":\"Kiln {version}\",\"noKiln\":\"Kiln not installed\",\"noGame\":\"No game found\",\"noClient\":\"No game client\",\"upscaler\":{\"game\":\"Game's FSR 3\",\"amd\":\"AMD FSR\",\"xess\":\"Intel XeSS\"},\"cap\":\"cap {fps} fps\",\"noCap\":\"no frame cap\",\"nexusBuild\":\"Updates on Nexus Mods\",\"nexusOut\":\"Nexus: not signed in\",\"advanced\":\"Drawing, sandbox, kiln.json\"},\"groups\":{\"look\":\"Look\",\"tabs\":\"Tabs\",\"computer\":\"On this computer\",\"tray\":\"Tray and notifications\",\"assistants\":\"AI assistants\",\"adding\":\"Adding and removing mods\",\"kiln\":\"Kiln in the game\",\"kilnHint\":\"Also in the game's Kiln menu (Insert).\",\"graphics\":\"Kiln's graphics tools\",\"graphicsHint\":\"Also in the game's Kiln menu (Insert), under Graphics.\",\"graphicsMore\":\"The frame cap and the readout apply at once, DLSS settings when the game next sets up DLSS, the upscaler when the game next sets up FSR.\",\"updates\":\"Launcher updates\",\"community\":\"Discord\",\"sends\":\"What Kiln sends\",\"drawing\":\"Drawing the launcher\",\"drawingHint\":\"How WebKit draws this window on Linux. A change applies at the next start.\",\"protection\":\"Protection\",\"steam\":\"Steam folders\",\"kilnjson\":\"Kiln's file\",\"developer\":\"Developer\"},\"rows\":{\"tabs\":\"Pick which pages have a tab. A hidden page still opens from its links.\",\"tabsMore\":\"Catalog, Runtime, Conflicts and Community start hidden. A hidden page's tab shows while that page is open, and Community's comes back while Kiln support has a new reply for you. Launcher updates keep the tabs you chose.\",\"removeReplaced\":\"When an update replaces a mod, remove the old version from the Library.\",\"removeReplacedMore\":\"Only when no profile uses that version and it is not kept for Roll back. This update also removes older roll-back copies pushed past the number to keep. Off: old versions stay until Clean up.\",\"languageLauncher\":\"The launcher's own texts. Applies at once.\",\"languageGame\":\"Kiln's own menus and messages in the game.\",\"fire\":\"The fire on Play. Off: a plain Play button.\",\"fireMore\":\"It draws with WebGL. Off is easier on weak GPUs.\",\"deck\":\"Auto opens Deck mode on a Steam Deck.\",\"desktop\":\"With Kiln's icon in the taskbar and dock.\",\"folderNotes\":\"Each note shows once, when it is new.\",\"folderNotesMore\":\"About folders Kiln left as they are, mod files it kept and your own folders. Off: only a folder that may still run a mod you switched off. Notes above your mods has them all.\",\"dailyUpdates\":\"Reads your mods' pages. Never installs anything.\",\"typeToConfirm\":\"Off: removing a mod is one click.\",\"keepVersions\":\"Per mod, for Roll back in its menu. 0 keeps none.\",\"keepVersionsMore\":\"At an update, Kiln keeps the mod's earlier version and the settings it had.\",\"games\":\"The installs the launcher knows.\",\"addFolder\":\"A copy of the game Steam does not list.\",\"defaultGame\":\"The install Play opens with.\",\"savesKeep\":\"Per game. The oldest goes first.\",\"steamcmd\":\"Installs and updates your dedicated servers.\",\"steamcmdMore\":\"The program, or the folder it is in: steamcmd.exe on Windows, steamcmd.sh or steamcmd on Linux. The launcher checks it when you save and runs nothing else. Only the launcher sets it: a server's web panel shows it but can't change it. Empty: steamcmd from PATH.\",\"amd\":\"Auto runs FSR 3.1 for now.\",\"upscalerGroup\":\"Choose FSR 3 as the upscaler in the game's graphics settings: Kiln runs your choice in its place.\",\"upscalers\":\"AMD's and Intel's files, downloaded only when you ask.\",\"channel\":\"Release, or the test builds (beta).\",\"updateState\":\"This launcher\",\"noGpu\":\"For a window that stays black.\",\"x11\":\"Much faster on a HiDPI screen, less sharp.\",\"forceDmabuf\":\"For NVIDIA cards. Off by default.\",\"sandbox\":\"Keep it on unless the window will not open.\",\"trayKeep\":\"Closing the window hides Kiln in the tray. Quit from its icon.\",\"trayKeepMore\":\"Kiln keeps checking for updates and watching your servers. Starting Kiln again brings the window back.\",\"trayNotify\":\"Only while Kiln is hidden, minimized or behind the game.\",\"trayNotifyMore\":\"For a Kiln update, mod updates, mods that did not start and a game version Kiln has not verified. Each one once. Click one to open Kiln there.\",\"mcp\":\"An AI assistant on this computer, such as Claude Code or Claude Desktop, can use Kiln's tools while the launcher is open.\",\"mcpMore\":\"Off by default. Only programs on this computer that have the access token can connect; websites cannot. It sees what the launcher shows you, as it is: logs, folders, your user name and Steam ids are not hidden from it (support reports you save or send still hide them). Anything that removes something, and mods or packs not built on this PC, ask you here first. It never gets your Nexus Mods account, server passwords or admin logins, and it never starts the game.\",\"mcpToken\":\"Kept in a file only you can read. Rotate: the old token stops working at once.\",\"mcpConnect\":\"Copies the setup to paste. The assistant starts Kiln Launcher with --mcp, which reaches this open launcher.\"},\"tag\":{\"nextStart\":\"next start\",\"thisGame\":\"this game\"},\"more\":\"More\",\"less\":\"Less\",\"show\":\"Show\",\"hide\":\"Hide\",\"for\":\"For\",\"version\":\"Launcher {version}\",\"noClient\":\"No game found\",\"noClientHint\":\"Graphics are a game client's: add one under Game & Kiln.\",\"noClientServer\":\"No game client\",\"noClientServerHint\":\"Graphics settings apply to the game itself: a dedicated server draws no frames. Add the game under Game & Kiln.\",\"openGames\":\"Open Game & Kiln\",\"failed\":\"This section failed\",\"nav\":{\"label\":\"Settings sections\",\"groups\":\"Groups of {section}\",\"hits\":{\"one\":\"{section}: {count} match\",\"other\":\"{section}: {count} matches\"}},\"search\":{\"label\":\"Search\",\"key\":\"Ctrl F\",\"clear\":\"Clear the search\",\"title\":\"Search\",\"found\":{\"one\":\"{count} setting matches “{query}”.\",\"other\":\"{count} settings match “{query}”.\"},\"allIn\":\"All in {section}.\",\"change\":{\"one\":\"Change it here, or open it where it lives.\",\"other\":\"Change them here, or open one where it lives.\"},\"none\":\"Nothing matches “{query}”.\",\"foot\":\"Search reads every setting's name, its line of help and its More text, in the launcher's language. Enter opens the best match; Esc clears the search.\",\"inMore\":\"In More:\",\"openIn\":\"Open in {section}\"},\"kilnGame\":{\"labels\":{\"look\":\"Look\",\"theme\":\"Theme\",\"background\":\"Window background\",\"scale\":\"UI size\",\"chatHistory\":\"Chat history\",\"chatCompletion\":\"Chat completion\",\"offlineChat\":\"Offline chat\",\"chatLinks\":\"Links in chat\",\"chatClicks\":\"Clickable chat lines\",\"chatLog\":\"Chat log\",\"outlines\":\"Mods' outlines\",\"kilnMenusAndNotices\":\"Show Kiln in the game's menus and notices\"}},\"kilnFile\":{\"labels\":{\"opacity\":\"Opacity of Kiln's whole UI\",\"overlay\":\"Kiln's overlay\",\"policy\":\"Game builds to hook\",\"logLevel\":\"kiln.log detail\",\"clr\":\".NET and managed mods\",\"plugins\":\"Kiln plugins\",\"nativePolicy\":\"When native mods load\",\"faultLimit\":\"Faults before a mod is switched off\",\"faultWindow\":\"Fault window\",\"stopTimeout\":\"Time a mod gets to stop\",\"testTimeout\":\"Time a mod test gets\",\"crashReports\":\"Crash reports\"}},\"tabs\":{\"label\":\"Tabs at the top\",\"showAll\":\"Show all\",\"reset\":\"Reset to default\",\"fixed\":\"Play, Settings and About always show: Play is the home page, and hidden tabs come back here.\",\"fixedTitle\":\"{tab}: always shown\",\"shownTitle\":\"{tab}: shown. Click to hide it.\",\"hiddenTitle\":\"{tab}: hidden. Click to show it.\",\"openHidden\":\"Open a hidden page:\"},\"tray\":{\"keep\":\"Keep running in the tray when closed\",\"notify\":\"Desktop notifications\",\"noTray\":{\"gamescope\":\"Not in Steam Deck Game Mode.\",\"noHost\":\"Your desktop shows no tray icons. On GNOME, turn on the AppIndicator extension.\",\"noLibrary\":\"This system lacks libayatana-appindicator3, which the tray needs.\",\"platform\":\"Not on this system.\"},\"noNotify\":\"This system has no desktop notifications.\"},\"mcp\":{\"enable\":\"Let AI assistants manage Kiln\",\"token\":\"Access token\",\"connect\":\"Connect an assistant\",\"show\":\"Show\",\"hide\":\"Hide\",\"copy\":\"Copy\",\"rotate\":\"Rotate\",\"rotated\":\"New token in use. Assistants set up with the buttons below pick it up by themselves.\",\"tokenCopied\":\"Access token copied\",\"claudeCode\":\"Copy for Claude Code\",\"claudeDesktop\":\"Copy for Claude Desktop\",\"copiedCode\":\"Command copied. Run it in a terminal.\",\"copiedDesktop\":\"Setup copied. Add it to Claude Desktop's claude_desktop_config.json, then restart Claude Desktop.\",\"notListening\":\"Not listening: {error}\"}}"),
 	configEditor: {
 		unavailable: "Configs unavailable",
 		empty: "No configs yet",
@@ -1219,6 +1262,7 @@ var Xe = {
 			state: "What Kiln saw at the last start",
 			profile: "Your profile: which mods are on",
 			chain: "Which other loaders start with the game",
+			doctor: "The repairs Kiln Doctor ran in this game",
 			"kiln-json": "Kiln's settings in the game folder",
 			receipt: "Which Kiln files are installed, with their checksums",
 			"game-folder": "The names in the game folder",
@@ -1302,6 +1346,7 @@ var Xe = {
 		catalog: "Catalog",
 		runtime: "Runtime",
 		logs: "Logs",
+		doctor: "Doctor",
 		conflicts: "Conflicts",
 		saves: "Saves",
 		editor: "Editor",
@@ -1310,7 +1355,7 @@ var Xe = {
 		about: "About",
 		mods: "Mods"
 	},
-	shell: /* @__PURE__ */ JSON.parse("{\"serverNav\":{\"groupRun\":\"Run\",\"overview\":\"Overview\",\"logs\":\"Logs\",\"tickStats\":\"Tick stats\",\"groupWorld\":\"World\",\"players\":\"Players\",\"map\":\"Map\",\"zones\":\"Zones\",\"spawn\":\"Spawn\",\"creatures\":\"Creatures\",\"combat\":\"Combat\",\"world\":\"World\",\"groupData\":\"Data\",\"items\":\"Items\",\"gameData\":\"Game data\",\"content\":\"Content\",\"permissions\":\"Permissions\",\"groupFiles\":\"Files\",\"settings\":\"Settings\",\"configs\":\"Configs\",\"mods\":\"Mods\",\"backups\":\"Backups\",\"saves\":\"Saves\",\"modpack\":\"Modpack\",\"crashes\":\"Crashes\",\"console\":\"Console\",\"worldRules\":\"World rules\"},\"notices\":{\"keptTitle\":\"Some mod folders were kept\",\"keptDetail\":\"{folders} Kiln left these folders as they are. With the game closed, move a folder out of the game folder to stop a mod that is off; your files have not been deleted.\",\"settingsKept\":\"Mod settings kept\",\"modNotes\":\"Notes on your mods\",\"listChanges\":\"Changes in your mod list\",\"runtimeKeptTitle\":\"Changed runtime files kept\",\"runtimeKeptDetail\":\"These files changed outside Kiln and were left in the game folder: {files}. With the game closed, review them before removing or replacing them.\",\"backedUpTitle\":\"Changed runtime files backed up\",\"backedUpDetailIn\":\"The install replaced these changed files: {files}. Their previous copies were kept in {backup}.\",\"backedUpDetail\":\"The install replaced these changed files: {files}. Their previous copies were kept in the game's kiln/backups folder.\",\"filesKept\":\"Some files were kept\",\"installNotes\":\"Install notes\",\"emfLoaderReplacedKiln\":\"EMF replaced Kiln's loader. Choose Repair to put Kiln back. Kiln runs EMF mods itself and keeps a backup of EMF's loader.\",\"emfLoaderNotNeeded\":\"Kiln skips EMF's loader because it runs EMF mods itself.\",\"emfBackedUp\":\"Kiln kept a backup of EMF's loader. Your EMF mods and settings stay where they are.\",\"emfListDisabled\":\"Kiln turned off EMF's loader in {file} and kept its files. To restore the entry for another loader, remove the added comment at the start of the line.\",\"emfListFull\":\"Kiln left {file} unchanged so your other mods can still load. It skips EMF's loader when the game starts.\"},\"dataFolderText\":{\"listAnd\":\"{list} and {last}\",\"envWhy\":\"Set by KILN_DATA_DIR.\",\"cannotMove\":\"This launcher cannot move its data folder.\",\"files.one\":\"{count:N0} file\",\"files.other\":\"{count:N0} files\",\"refuseTitle\":\"Kiln cannot use this folder\",\"folder\":\"Folder\",\"refuseReason\":\"This folder cannot hold the data folder.\",\"chooseAnother\":\"Choose another\",\"useTitle\":\"Use this data folder?\",\"useLine\":\"It already holds Kiln data. The current folder stays where it is.\",\"useIt\":\"Use it\",\"intoNewFolder\":\"That folder has other files in it, so the data goes into a new folder inside it.\",\"copyMode\":\"From there, mods are copied into the game folder of {games}.\",\"stays\":\"These stay in the old folder too, Kiln copies them and does not remove them: {list}.\",\"moveTitle\":\"Move the data folder?\",\"to\":\"To\",\"moves\":\"Moves\",\"movesValue.one\":\"{size}, {count:N0} file\",\"movesValue.other\":\"{size}, {count:N0} files\",\"freeThere\":\"Free there\",\"move\":\"Move\",\"removingOldCopy\":\"Removing the old copy. Cancel leaves the rest for the next start.\",\"restNextStart\":\"The data has moved. The rest of the old copy goes at the next start.\",\"moveCanceled\":\"Move canceled\",\"moveFailed\":\"Move failed\",\"staysIn\":\"Nothing changed. The data stays in\",\"undoneLine\":\"The last move did not finish. Kiln uses {folder} as before.\",\"undoneUnfinished\":\"Kiln stopped removing the unfinished copy: the rest goes at the next start.\",\"undoneKept\":\"Kiln could not remove these from the unfinished copy:\",\"undoneTitle\":\"Move not finished\",\"dataFolder\":\"Data folder\",\"unfinishedCopy\":\"Unfinished copy\",\"openUnfinished\":\"Open unfinished copy\",\"unclearTitle\":\"Kiln did not finish a move\",\"oldFolder\":\"Old folder\",\"newFolder\":\"New folder\",\"openOld\":\"Open old folder\",\"removing\":\"Kiln is removing the old copy.\",\"partStill\":\"Part of the old copy is still there: Kiln removes the rest at the next start.\",\"unknownLeft.one\":\"Kiln did not remove this, it does not know it:\",\"unknownLeft.other\":\"Kiln did not remove these, it does not know them:\",\"couldNotRemove.one\":\"Kiln could not remove this:\",\"couldNotRemove.other\":\"Kiln could not remove these:\",\"stayedOld.one\":\"This stayed in the old folder:\",\"stayedOld.other\":\"These stayed in the old folder:\",\"movedTitle\":\"Data folder moved\",\"nowIn\":\"Now in\",\"undoingTitle\":\"Removing an unfinished copy\",\"undoingCancelLine\":\"Cancel leaves the rest for the next start; Kiln opens as usual.\",\"elsewhereTitle\":\"Kiln is moving its data in another window\",\"otherFolderProfile\":\"Another data folder's profile is loaded in this game\",\"otherFolderTitleRoot\":\"Profile \\\"{id}\\\" of the data folder {root}. Loading a profile here replaces it.\",\"otherFolderTitle\":\"Profile \\\"{id}\\\" of another data folder. Loading a profile here replaces it.\",\"brokenTitle\":\"Kiln cannot open its data folder\"},\"dataFolderGate\":{\"starting\":\"Starting…\",\"restarting\":\"Restarting\",\"quit\":\"Quit\",\"startFresh\":\"Start fresh\",\"startFreshTip\":\"An empty data folder in {path}\",\"chooseFolder\":\"Choose folder\"},\"dataFolder\":{\"restartToUse\":\"Restart Kiln to use the new folder.\",\"restartFailed\":\"{error} Restart Kiln to use the new folder.\",\"checkFailed\":\"Could not check this folder\",\"cancelFailed\":\"Could not cancel the move\"},\"gameState\":{\"vanilla\":\"Vanilla\",\"startedWithoutKiln\":\"Started without Kiln\",\"noKiln\":\"No Kiln\",\"noKilnDetail\":\"The game runs without Kiln: Steam did not load it\",\"noKilnDetailDirect\":\"The game runs without Kiln: it did not load Kiln's proxy this start\",\"noKilnDetailPreferSystem32\":\"Windows blocked Kiln's DLL (Prefer System32)\",\"checking\":\"Checking\",\"noGame\":\"No game\",\"updating\":\"Updating\",\"steamUpdating\":\"Steam is updating the game\",\"stopped\":\"Stopped\",\"starting\":\"Starting\",\"waitingBoot\":\"Waiting for Kiln to boot\",\"running\":\"Running\",\"pid\":\"pid {pid}\",\"safeIdle\":\"Safe idle\",\"whatSafeIdle\":\"safe idle\",\"whatDropIns\":\"drop-ins\",\"kiln\":\"Kiln {version}\",\"kilnWhat\":\"Kiln {version} · {what}\"},\"play\":{\"applyingProfile\":\"Applying profile…\",\"queuedFailed\":\"The pack update could not finish, so the game starts with the version you had\",\"installingKiln\":\"Installing Kiln…\",\"removingKiln\":\"Removing Kiln…\",\"applyingAria\":\"{what} ({title})\",\"stoppedStart\":\"Kiln stopped the start\",\"waitingForKiln\":\"Waiting for Kiln\",\"stopWaiting\":\"Stop waiting\",\"stopWaitingTip\":\"Steam has not started the game. Stop waiting and show Play again, for example after you cancelled the launch in Steam. Nothing is closed.\",\"noWord\":\"No word from Kiln\",\"hookedNothing\":\"Kiln hooked nothing\",\"kilnStopped\":\"Kiln stopped\",\"couldNotGoOn\":\"Kiln could not go on\",\"startingVanilla\":\"Starting vanilla\",\"startingNoMods\":\"Starting without mods\",\"savesBackedUp\":\"Saves backed up first.\",\"throughSteam\":\"Through Steam.\",\"kilnInstalled\":\"Kiln {version} installed\",\"switchBackDetail\":\"This game had Kiln {from} from the beta; the release's goes with this launcher.\",\"profileNotReady\":\"The game did not start. Check your profile in Settings and try again. {reason}\",\"switchBackFailed\":\"Kiln {to} could not be installed: the game starts with Kiln {from} from the beta\",\"directly\":\"Started directly.\"},\"startProgress\":{\"quietMods\":\"The game is waiting at its menu: Kiln loads the mods when the game asks for them (on some PCs only once a world loads).\",\"quietGame\":\"Kiln has loaded the mods. The game is still loading, or it is at its menu and Kiln did not see the menu appear; this goes away once you load a world.\",\"quietLast\":\"Kiln has said nothing for {secs} s (last: {last}). A step can be slow on a busy PC; if the game does not move, close it and save a support report on the Logs page.\",\"quiet\":\"Kiln has said nothing for {secs} s. A step can be slow on a busy PC; if the game does not move, close it and save a support report on the Logs page.\",\"fewSeconds\":\"a few seconds\",\"aboutMinSec\":\"about {min} min {sec} s\",\"aboutMin\":\"about {min} min\",\"aboutSec\":\"about {sec} s\",\"sec\":\"{sec} s\",\"minSec\":\"{min} min {sec} s\",\"min\":\"{min} min\",\"basisSame.one\":\"From your last start with these mods\",\"basisSame.other\":\"From your last {count} starts with these mods\",\"basisOther.one\":\"From your last start of this game, with other mods or another Kiln\",\"basisOther.other\":\"From your last {count} starts of this game, with other mods or another Kiln\",\"stepDetailCount\":\"{label}: {detail} ({done} of {total})\",\"stepDetail\":\"{label}: {detail}\",\"stepCount\":\"{label} ({done} of {total})\",\"stepOf\":\"Step {n} of {total}\",\"stepOfShort\":\"step {n} of {total}\",\"steamSlow\":\"Steam is still preparing the game: this can take minutes the first time.\",\"steamSlowShort\":\"Steam is preparing\",\"firstStart\":\"First start with these mods on this PC: Kiln is timing it. {stepOf}.\",\"thisStep\":\"This step\",\"slow\":\"{step}: taking longer than usual (usually {usual}).\",\"slowThen\":\"{step}: taking longer than usual (usually {usual}). Then {about}.\",\"slowShort\":\"longer than usual\",\"left\":\"{about} left.\",\"leftShort\":\"{about} left\",\"valueFirst\":\"{stepOf}: {line}\",\"value\":\"{pct} percent, {short}: {line}\",\"done\":\"done\",\"usually\":\"usually {took}\",\"now\":\"now\",\"notNeeded\":\"not needed\",\"directSlow\":\"The game is still starting: a first direct start makes its prefix, which can take minutes.\",\"directSlowShort\":\"Preparing the prefix\",\"sfStartup\":\"Preparing ShroudForge mods for Kiln's interpreter.\",\"sfStartupStep\":\"Preparing ShroudForge mods for Kiln's interpreter: {step} ({n} of {total}).\",\"sfStartupStepOnly\":\"Preparing ShroudForge mods for Kiln's interpreter: {step}.\",\"sfStepChecking\":\"checking the game files\",\"sfStepMods\":\"running the mods\",\"sfStepVerify\":\"checking the prepared game data\",\"sfStepWrite\":\"writing the game data\",\"sfStepSave\":\"saving the result\"},\"appShell\":{\"thanksgiving\":\"Happy Thanksgiving\",\"festive\":\"Warm wishes for the season\",\"headStart\":\"{progress} · {step}\",\"pct\":\"{pct}%\",\"labelTime\":\"{label} {time}\",\"logoAria\":\"Kiln: Play\",\"logoTitle\":\"Kiln Launcher {version}\",\"navAria\":\"Main\",\"browserMock\":\"Browser mock\",\"mockFor\":\"Mock data for: {list}\",\"mock\":\"Mock\",\"lineLeft\":\"{line}. {left}\",\"looking\":\"Looking\",\"lookingSub\":\"for Enshrouded\",\"lookingAria\":\"Looking for Enshrouded in your Steam libraries\",\"addGame\":\"Add game\",\"addGameSub\":\"Kiln looks in every Steam library\",\"addGameAria\":\"Add game: find Enshrouded in your Steam libraries\",\"checkingGame\":\"Checking the game\",\"installing\":\"Installing\",\"installSub\":\"Kiln goes into the game folder\",\"installingAria\":\"Installing Kiln\",\"installKiln\":\"Install Kiln\",\"startingAria\":\"Starting: {line}. {left}\",\"labelFor\":\"{label} for {time}\",\"playName\":\"Play {name}\",\"docTitle\":\"{page} · Kiln\"},\"bootSnapshot\":{\"notMade\":\"The game data for OnBoot mods was not made ({reason}). The game starts without it: a mod that reads the game's data in OnBoot is told it is unavailable.\",\"noReason\":\"no reason given\",\"empty\":\"The game data for OnBoot mods has no {kinds} (the game's archive could not give them): an OnBoot read of them finds nothing.\"},\"cook\":{\"reasonNotCooked\":\"it was not cooked for this game yet\",\"reasonModChanged\":\"the mod changed since its last cook\",\"reasonGameChanged\":\"the game was updated since its last cook\",\"reasonLastFailed\":\"its last cook failed\",\"reasonFilesGone\":\"its cooked files are gone or were changed\",\"reasonAsked\":\"you asked\",\"notCookedText\":\"{name}:\\n{error}\",\"noWord\":\"the cook failed without a word\",\"oneCooked\":\"{name} cooked\",\"manyCooked\":\"{count} mods cooked\",\"cookedDetail\":\"Their models, animations and sounds are made for this game.\",\"oneNotCooked\":\"{name} was not cooked\",\"manyNotCooked\":\"{count} mods were not cooked\",\"failedRestOthers.one\":\"{count} other mod was cooked. The game starts all the same, and a mod that could not be cooked keeps running on the files it has: those of its last cook, or none if it was never cooked here. \\\"Cook again\\\" in the mod's menu tries again.\",\"failedRestOthers.other\":\"{count} other mods were cooked. The game starts all the same, and a mod that could not be cooked keeps running on the files it has: those of its last cook, or none if it was never cooked here. \\\"Cook again\\\" in the mod's menu tries again.\",\"failedRest\":\"The game starts all the same, and a mod that could not be cooked keeps running on the files it has: those of its last cook, or none if it was never cooked here. \\\"Cook again\\\" in the mod's menu tries again.\",\"cookingOne\":\"Cooking {name}\",\"cookingMany\":\"Cooking {count} mods\",\"cookingDetail\":\"Making their models, animations and sounds from your game, then the game starts.\",\"bootData\":\"Game data for OnBoot mods\",\"notCookedTitle\":\"Mods were not cooked\",\"startsAnyway\":\"{error} The game starts all the same.\",\"bootDataNotMade\":\"Game data for OnBoot mods was not made\"},\"catalogInstall\":{\"findGameFirst\":\"Find Enshrouded on Play first.\",\"installKilnFirst\":\"Install Kiln first.\",\"removed\":\"Removed {name}\",\"undoFailed\":\"Undo failed\",\"notAdded\":\"Not added\",\"needs\":\"Needs {list}.\",\"nextStart\":\"Applies at the next start.\",\"noProfile\":\"No profile is loaded: it is in your list, off.\",\"get\":\"Get {name}\",\"updated\":\"Updated {name}\",\"added\":\"Added {name}\",\"onAlready\":\"{name} is on already\",\"inListOff\":\"{name} is in your list, off\",\"downloadWaiting\":\"A Nexus Mods download is waiting\"},\"channelSwitch\":{\"openPageFailed\":\"Could not open the page\",\"nothingToSwitch\":\"Nothing to switch to\",\"switchFailed\":\"Switch failed\",\"restartFailed\":\"Restart failed\",\"later\":\"Later\",\"restartNow\":\"Restart now\",\"openDownloadPage\":\"Open the download page\",\"readyTitle\":\"Ready: {build}\",\"noCompleteCopy\":\"No complete copy from before the beta: {list}\",\"readyLine\":\"{state} {restart} {then}\",\"releaseInPlace\":\"The release is in place.\",\"testInPlace\":\"The test build is in place.\",\"verified\":\"The build is verified and ready to install.\",\"restartToRun\":\"Restart now to run it.\",\"restartRestore\":\"Restart now to run it; your profiles and settings from before the beta go back first.\",\"installTestKiln\":\"Install the test build’s Kiln on the Runtime page to use it in your game.\",\"thisIsTest\":\"This is test build {beta} of {current}.\",\"notInPlace\":\"{reason} The download page has the build; the launcher follows its channel from now on.\",\"betaTitle\":\"Test build {beta} of {current}. Click to switch back to the release.\",\"betaAria\":\"Beta {beta}: switch back to the release\",\"beta\":\"Beta {beta}\"},\"drop\":{\"undoKept\":\"Undo kept later changes\",\"undoKeptDetail.one\":\"{count} mod was changed since this add.\",\"undoKeptDetail.other\":\"{count} mods were changed since this add.\",\"oldRemoved.one\":\"Removed the old version from your Library. Undo cannot restore it.\",\"oldRemoved.other\":\"Removed {count} old versions from your Library. Undo cannot restore them.\",\"undoGone.one\":\"{count} mod stays updated: its old version is no longer in your Library.\",\"undoGone.other\":\"{count} mods stay updated: their old versions are no longer in your Library.\",\"undone\":\"Undone\",\"updatedFromTo\":\"Updated {name}: {from} → {to}\",\"addedAndUpdated\":\"Added {added}, updated {updated}\",\"noGame\":\"No game yet\",\"noGameModpack\":\"Find Enshrouded on Play before installing a modpack.\",\"headingAddedOff\":\"Added, switched off\",\"addedOff\":\"Added {names}, switched off\",\"switchOnHint\":\"Switch it on in the list on Play.\",\"nothingToImport\":\"Nothing to import\",\"importFailed\":\"Import failed\",\"loaded\":\"{name} is loaded\",\"loadedProfile\":\"The profile is loaded\",\"loadedDetail\":\"The main screen's switches show it. Steam's Play button uses it too.\",\"loadedDetailDirect\":\"The main screen's switches show it.\",\"loadFailed\":\"Could not load {name}\",\"loadFailedProfile\":\"Could not load the profile\",\"loadIt\":\"Load it\",\"notLoadedLoad\":\"{name} is not the loaded profile: Load it switches them on in this game.\",\"notLoaded\":\"{name} is not the loaded profile.\",\"itNotLoadedLoad\":\"It is not the loaded profile: Load it switches them on in this game.\",\"itNotLoaded\":\"It is not the loaded profile.\",\"addedTo\":\"Added {names} to {profile}\",\"addedToProfile\":\"Added {names} to the profile\",\"alreadyIn\":\"Already in {profile}\",\"alreadyInProfile\":\"Already in the profile\",\"notInGame\":\"Kiln is not in this game\",\"installFirst\":\"Install Kiln first\",\"resumed\":\"Your mod list is loaded again.\",\"headingAddedOn\":\"Added and switched on\",\"onNextPlay\":\"On at the next Play.\",\"headingAlreadyOn\":\"Already on\",\"alreadyOn.one\":\"{names} is on already\",\"alreadyOn.other\":\"{names} are on already\",\"noProfileLoaded\":\"No profile is loaded in this game, so nothing is switched on.\",\"addToProfile\":\"Add to a profile\",\"headingNothing\":\"Nothing was added\",\"nothingToAdd\":\"Nothing to add\",\"dropsUnavailable\":\"File drops unavailable\",\"veilOff\":\"Added switched off\",\"dropToAdd\":\"Drop to add\",\"modpackInstalled\":\"Modpack installed\",\"installModpack\":\"Install this modpack?\",\"isActive\":\"{name} is active.\",\"file\":\"File\",\"server\":\"Server\",\"modpack\":\"Modpack\",\"cantRead\":\"Can't read it\",\"newMods\":\"New: {list}.\",\"allInLibrary\":\"Everything in it is in your library already.\",\"nativeCode\":\"It contains native code (DLLs).\",\"runsCode\":\"This runs code on your PC\",\"trustOnly\":\"Install only modpacks you trust.\",\"trustToggle\":\"I trust it and want its mods\",\"closeGame\":\"Close the game first.\"},\"errorBoundary\":{\"title\":\"This page failed\",\"tryAgain\":\"Try again\"},\"firstRun\":{\"noneFound\":\"No Enshrouded found\",\"addByHand\":\"Add its folder by hand.\",\"listNotPrepared\":\"Your mod list could not be prepared\",\"dropsWaiting\":\"Dropped mods are still waiting\",\"installedNotPrepared\":\"Kiln installed, but your mod list could not be prepared\",\"noRuntime\":\"No Kiln runtime in this launcher.\"},\"importResult\":{\"namesTwo\":\"{a} and {b}\",\"namesMany\":\"{count} mods\",\"fileWhy\":\"{file}: {why}\",\"fileLeftOut\":\"{file} was left out.\",\"filesLeftOut\":\"{count} files were left out.\",\"notNeededCount\":\"{count} things in it are not needed.\",\"details\":\"Details\",\"lastAddsTip\":\"What your last adds took, and what they left out and why\",\"lastAdds\":\"Last adds\",\"lastAddsHint\":\"The last {count} times you added mods, newest first. Kiln's launcher.log has the same lines.\",\"headingList\":\"{heading}: {list}\",\"nLeftOut\":\"{count} left out\",\"nNotNeeded\":\"{count} not needed\",\"whatAdded\":\"What was added\",\"nothing\":\"Nothing.\",\"leftOut\":\"Left out\",\"notNeeded\":\"Not needed\",\"noProfileMade\":\"No profile made\",\"madeWithout\":\"{profile} was made, without {label}\",\"madeWithoutDetail\":\"{label} is in your Library. Pick {profile} here to add it again, or switch it on in the list.\",\"whichProfile\":\"Add to which profile?\",\"makeAndAdd\":\"Make and add\",\"notNow\":\"Not now\",\"newName\":\"Name of the new profile\",\"newNameHint\":\"An empty profile with {label} in it, on.\",\"inListOff\":\"{label} is in your list, off. It loads once it is on in the profile you play.\",\"loaded\":\"loaded\",\"newProfile\":\"New profile…\"},\"libraryChanged\":{\"useChanged\":\"Use the changed files\",\"uses\":\"{name} uses the changed files\",\"nowVersion\":\"Now version {version}.\",\"changedAgain\":\"{name} changed again\",\"failed\":\"Could not use the changed files of {name}\",\"title\":\"{name} was changed in its folder\",\"detail\":\"Its files are not the ones Kiln imported, so Kiln does not load it as it is. Use the changed files, or put the old files back.\",\"onlyLog\":\"Only its log file changed: the mod rewrites it itself, which is safe. \\\"Use the changed files\\\" fixes it.\"},\"modFiles\":{\"filterName\":\"Mods\",\"words\":\".kiln, zip, 7z, rar, folder or DLL\"},\"mods\":{\"emberNoAbi\":\"Ember has published no mod ABI yet\",\"notInLibraryWhy\":\"it is not in the library any more\",\"notInLibrary\":\"Not in the library\",\"notInLibraryTip\":\"Its files are gone from the Library. Add it again, or remove it.\",\"loaderCannot\":\"its loader cannot start it yet\",\"notYet\":\"Does not run yet\",\"notYetTip\":\"{why}. It stays in your list.\",\"xhlWhy\":\"it runs only with XHL-Core, installed separately\",\"needsXhl\":\"Needs XHL-Core\",\"greeneyeOff\":\"GreenEye support is turned off in Runtime\",\"greeneyeOffWhy\":\"GreenEye support is turned off in Runtime\",\"greeneyeOffTip\":\"Kiln does not run Greeneye mods without GreenEye support. Everything else works; turn the greeneye part on in Runtime to use them.\",\"xhlTip\":\"XHL companions run only through XHL-Core. Kiln never loads their DLLs.\",\"withWorld\":\"Starts with your world\",\"offHere\":\"Off in this game\",\"itNeeds\":\"it needs {dep}\",\"needs\":\"Needs {dep}\",\"willNotRun\":\"Will not run\",\"fromGameFolder\":\"Runs from the game folder\",\"failedLast\":\"Failed at the last start\",\"leftInFolder\":\"Left in the game folder\",\"partly\":\"Only partly runs\",\"changed\":\"Changed on disk\",\"changedTip\":\"Its files were changed in its folder since Kiln imported them. Use the changed files to load them, with the name and info they give now.\",\"olderGame\":\"Built before the game update\",\"olderGameLikely\":\"Likely built before the game update\",\"olderGameTip\":\"Built before the current game update. It may not work until its author updates it.\",\"olderGameLikelyTip\":\"Likely built before the current game update. It may not work until its author updates it.\",\"olderGameBuilt\":\"Built on {date}.\",\"olderGameFiles\":\"Its files are from {date}.\",\"olderGameSigs\":\"It was made for the game version of {date}.\",\"olderGameBuilds\":\"It was made for older game versions.\",\"olderGameUpdate\":\"Game build: {date}.\",\"olderGameUpdateBuild\":\"Game build: {date} (build {build}).\",\"folderWins\":\"The folder wins over this .kiln package\",\"foundLoads\":\"Loads from the game folder\",\"foundOff\":\"Does not load\",\"foundInProfile\":\"A copy is in your list\",\"foundCannotRun\":\"Can't run\",\"namesTwo\":\"{a} and {b}\",\"namesMore\":\"{a}, {b} and {more} more\",\"countOn.one\":\"{count} mod on.\",\"countOn.other\":\"{count} mods on.\",\"countOnOff.one\":\"{count} mod on, {off} off.\",\"countOnOff.other\":\"{count} mods on, {off} off.\",\"countWorld.one\":\"{names} starts with your world.\",\"countWorld.other\":\"{names} start with your world.\",\"countStays.one\":\"{names} stays off in this game.\",\"countStays.other\":\"{names} stay off in this game.\",\"countYet.one\":\"{names} does not run yet: {why}.\",\"countYet.other\":\"{names} do not run yet: {why}.\",\"countWontOne\":\"{name} will not run: {why}.\",\"countWontMany\":\"{names} will not run in this game.\",\"bulkNoSwitch\":\"in the game folder, it has no switch\",\"bulkOnlyKept\":\"only kept versions are in the Library; pick a version explicitly\",\"bulkNoVersion\":\"no version of it is in the Library\",\"emfMissing\":\"Needs {dep}, which isn't installed.\",\"emfOff\":\"Needs {dep}, which is switched off.\",\"emfNotLoading\":\"Needs {dep}, which won't load.\",\"emfTooOld\":\"Needs {dep}; you have {found}, which is too old.\",\"emfTooNew\":\"Needs {dep}; you have {found}, which is too new.\",\"emfWithEmf\":\"It comes with EMF's release: add EMF's zip with Add mods.\",\"emfUpdateWithEmf\":\"A newer one comes with EMF's release: add EMF's zip with Add mods.\",\"emfSwitchOn\":\"Switch it on in this list.\",\"emfNotLoadingTip\":\"Its own row says why.\",\"emfTooNewTip\":\"Look for an update of this mod.\",\"emfSays\":\"EMF says: {reason}.\",\"emfWhyMissing\":\"it needs {dep}, which isn't installed\",\"emfWhyOff\":\"it needs {dep}, which is switched off\",\"emfWhyNotLoading\":\"it needs {dep}, which won't load\",\"emfWhyVersion\":\"it needs {dep} and you have {found}\",\"emfWhyWithEmf\":\"{why} (it comes with EMF's release: add EMF's zip with Add mods)\",\"emfLua\":\"EMF's lua mod\",\"emfGet\":\"Get EMF\",\"emfGetTip\":\"Opens EMF's page, where its release zip is\",\"emfModPage\":\"Mod page\",\"emfModPageTip\":\"Opens the page the mod gives for {dep}\",\"emfRejectedLast\":\"Did not load at the last start\",\"emfLimitedLast\":\"Some features are not available yet\",\"emfLimitedReason\":\"This mod called functions Kiln does not have yet: {functions}. The rest of the mod can still run.\"},\"modUpdates\":{\"found.one\":\"{count} mod has an update\",\"found.other\":\"{count} mods have an update\",\"foundDetail\":\"Each one's page is a click away in the list. Nothing was downloaded.\",\"none\":\"No updates found\",\"unchecked.one\":\"{count} mod could not be checked.\",\"unchecked.other\":\"{count} mods could not be checked.\",\"checkFailed\":\"The update check failed\",\"stale\":\"Update check is stale\",\"unknown\":\"Update unknown\",\"badgeTip\":\"{detail} Opens its page; nothing is downloaded.\",\"badgeAria\":\"{word} for {name}: open its page\",\"checkedThere\":\"{name} is checked there now\",\"title\":\"Updates of {name}\",\"openPage\":\"Open page\",\"sourceRemoved\":\"Your source is removed\",\"removeSource\":\"Remove my source\",\"saveCheck\":\"Save and check\",\"state\":\"State\",\"installed\":\"Installed\",\"published\":\"Published\",\"source\":\"Source\",\"sourceValue\":\"{provider}: {destination} ({origin}, {auth})\",\"originManual\":\"set by you\",\"originReceipt\":\"from its install\",\"originManifest\":\"from its manifest\",\"withAccount\":\"with your account\",\"anonymous\":\"anonymous\",\"noSource\":\"None\",\"lastAnswer\":\"Last answer\",\"sourceChanged\":\"Its update source changed\",\"sourceAccepted\":\"The new source is accepted\",\"useNewSource\":\"Use the new source\",\"sourceChangedBody\":\"This version names {destination}. Kiln checks it there only after you say so: a copy of a mod can point at someone else's releases.\",\"changeWhere\":\"Change where this mod is checked?\",\"keepOld\":\"Keep the old source\",\"changeIt\":\"Change it\",\"notSaved\":\"Not saved\",\"where\":\"Where it is published\",\"whereHint\":\"Kiln only reads there and shows a notice with a link. It never downloads or installs a version.\",\"githubReleases\":\"GitHub releases\",\"nexusFile\":\"A file on Nexus Mods\",\"nexusOff\":\"Nexus Mods is switched off in this build\",\"nexusOffBody\":\"This mod's saved source is the Nexus Mods file {destination}. Kiln keeps it, but does not check it in this build. Save a GitHub source here to check there instead.\",\"repository\":\"Repository\",\"repositoryHint\":\"owner/repo, as in github.com/owner/repo.\",\"releaseTag\":\"Release tag\",\"releaseTagHint\":\"With {{version}} where the version stands. Empty: v{{version}}.\",\"fileName\":\"File name\",\"fileNameHint\":\"The mod's zip in a release, {{version}} allowed. Empty: a link and a version only.\",\"versions\":\"Versions\",\"stableOnly\":\"Stable only\",\"preToo\":\"Pre-releases too\",\"modPage\":\"Mod page number\",\"modPageHint\":\"The number in nexusmods.com/enshrouded/mods/<number>.\",\"fileId\":\"File id\",\"fileIdHint\":\"The id of the file whose versions are followed. Checked with your Nexus Mods sign-in, for mods installed from the Catalog.\"},\"notFound\":{\"title\":\"Nothing here\",\"hint\":\"This page does not exist.\",\"back\":\"Back to Play\"},\"placeholder\":{\"notBuilt\":\"Not built yet\"},\"serversIndex\":{\"none\":\"No servers\",\"hint\":\"Local and remote dedicated servers show here.\"},\"replaceDll\":{\"label\":\"replaced DLL, {date}\"},\"removeMod\":{\"userLoaded\":\"{name} (loaded in {game})\",\"userPlayOnce\":\"{name} (play-once in {game})\",\"goneAlready\":\"Its files are gone from the Library already; it leaves your list.\",\"checkFailed\":\"Kiln could not check what else uses it ({error}). Remove stops if something does.\",\"checking\":\"Checking what uses it.\",\"leavesListed.one\":\"Its files leave the Library. {others} lists it too and will show it as missing.\",\"leavesListed.other\":\"Its files leave the Library. {others} list it too and will show it as missing.\",\"leaves\":\"Its files leave the Library.\",\"notSaved\":\"Your mod list could not be saved; nothing was removed.\",\"notRemovable\":\"in the game folder, Kiln did not place it: remove it there\",\"settingsToo\":\"Remove its settings too\",\"settingsTooHint\":\"Its settings in this game and your profiles go too. Kiln keeps a copy in backups.\",\"settingsTooMany\":\"Remove their settings too\",\"settingsTooManyHint\":\"Their settings in this game and your profiles go too. Kiln keeps a copy in backups.\",\"settingsLeft\":\"Some settings stayed\"},\"rollback\":{\"settingsBack.one\":\"Its settings from before the update come back with it ({count} file).\",\"settingsBack.other\":\"Its settings from before the update come back with it ({count} files).\",\"kept\":\"{version} is kept: roll back again to return to it.\",\"backOn\":\"{name} is back on {version}\",\"failed\":\"Could not roll back {name}\",\"onAgain\":\"{name} is on {version} again\",\"changedSince\":\"{name} was changed since the roll back.\"},\"ownFiles\":{\"title\":{\"one\":\"A file of the launcher is missing\",\"other\":\"Files of the launcher are missing\"},\"text\":{\"one\":\"{files} is gone from the launcher's folder. An antivirus may have quarantined it. Restore it from the quarantine and add an exclusion, or install the launcher again.\",\"other\":\"{files} are gone from the launcher's folder. An antivirus may have quarantined them. Restore them from the quarantine and add an exclusion, or install the launcher again.\"}},\"runtimeBlocked\":{\"file\":\"Windows did not let Kiln write {file}.\",\"why\":\"An antivirus or another program may be blocking it.\",\"fix\":\"Add an exclusion for the game folder in your antivirus, then try again.\",\"raw\":\"Details: {error}\"},\"runtimeWithout\":{\"greeneye\":\"Your antivirus blocked GreenEye support (kiln-greeneye.dll). Kiln works without it; you only need it for Greeneye mods.\",\"greeneyeMissing\":\"Your antivirus may have removed GreenEye support (kiln-greeneye.dll). Kiln works without it; you only need it for Greeneye mods.\",\"greeneyeAction\":\"Install without GreenEye support\",\"text\":\"Your antivirus blocked a file of the {part} part. Kiln works without it.\",\"action\":\"Install without {part}\"},\"runtimeChange\":{\"alreadyRunning\":\"A runtime change is already running\",\"installOf\":\"Install of {version}\",\"rollbackTo\":\"Rollback to {version}\",\"updateTo\":\"Update to {version}\"},\"selection\":{\"dropped\":\"{count} not shown any more left the selection\"},\"sfSelfHosted\":{\"text\":\"ShroudForge's own loader is installed ({file}). If it loads, Kiln's adapter steps aside and ShroudForge reads its own mods folder. Profile switches still update copies Kiln manages. Folders you installed yourself keep their own switches. Remove that loader or let Kiln manage ShroudForge to use Kiln's adapter.\"},\"foreignClash\":{\"needs\":\"{a} changes game code that {b} looks for when it starts ({place}). This may stop part of {b} from working: {feature}.\",\"needsNoFeature\":\"{a} changes game code that {b} looks for when it starts ({place}). This may stop part of {b} from working.\",\"bytes\":\"{a} and {b} both change the same bytes of {place}: their changes may overwrite each other, though mods that chain their hooks can still work together.\",\"function\":\"{a} and {b} both change {place}. Their changes may affect each other, though they can still work together.\",\"placeArea\":\"the game's {area} code ({symbol})\",\"placeSymbol\":\"the game function {symbol}\",\"placeNone\":\"the same game code\",\"area\":{\"ui\":\"menu and on-screen text\",\"chatui\":\"chat window\",\"chat\":\"chat\",\"items\":\"item and inventory\",\"rules\":\"game rules\",\"combat\":\"combat\",\"build\":\"building\",\"players\":\"player\",\"stations\":\"crafting station\",\"gameplay\":\"gameplay\",\"net\":\"network\",\"repl\":\"network sync\",\"creatures\":\"creature\",\"gems\":\"gem\",\"speed\":\"game speed\",\"quests\":\"quest\",\"world\":\"world\",\"content\":\"game content\",\"tools\":\"tool\",\"skills\":\"skill\",\"time\":\"time of day\",\"dyes\":\"dye\",\"saves\":\"saving\",\"taming\":\"taming\",\"audio\":\"sound\",\"vfx\":\"visual effects\",\"camera\":\"camera\",\"weather\":\"weather\",\"pins\":\"map\",\"markers\":\"map marker\",\"characters\":\"character\",\"abilities\":\"ability\",\"respec\":\"respec\"}},\"shroudlinkNotice\":{\"notice\":\"Shroudlink's MODS tab comes from its client addon, which this profile does not load. Your Shroudlink mods still run; switch the addon on to get the tab.\",\"noticeDownload\":\"Shroudlink's MODS tab comes from its client addon, which this profile does not load. Your Shroudlink mods still run; switch the addon on to get the tab. Get the client addon from the Shroudlink download and add it to the Library.\"},\"alreadyRunning\":{\"title\":\"Kiln Launcher is already running\",\"titleVersion\":\"Kiln Launcher {version} is already running\",\"text\":\"Another Kiln Launcher is using your settings, profiles and mods, so this one waits. Its window may be hidden or minimised.\",\"older\":\"It is an older launcher, so it cannot be brought forward from here.\",\"unknown\":\"Kiln cannot tell which program it is. Close the other Kiln Launcher (or Kiln tool) yourself, then choose Try again.\",\"show\":\"Show it\",\"close\":\"Close it and continue\",\"tryAgain\":\"Try again\",\"quit\":\"Quit\",\"back\":\"Back\",\"closing\":\"Asking the other launcher to close…\",\"ending\":\"Ending the other launcher…\",\"noAnswer\":\"The other launcher does not answer. It may be an older version, or stuck.\",\"endText\":\"Kiln can end it the way your system ends a program. Anything it was doing stops; your saved settings, profiles and mods stay as they are.\",\"endIt\":\"End it and continue\",\"cannotEnd\":\"Close it yourself (look for it in your taskbar or tray), then choose Try again.\",\"stillRunning\":\"The other launcher is still open. It may be asking you something in its window: answer it there, then choose Try again.\",\"notShown\":\"The other launcher did not come forward. Look for it in your taskbar, or close it here.\",\"errGone\":\"The other launcher closed or changed in the meantime. Kiln looks again.\",\"errNotWaiting\":\"This launcher no longer waits for another one.\",\"errUnreachable\":\"Kiln could not reach the other launcher. Close it yourself, then choose Try again.\",\"errEndFailed\":\"Kiln could not end the other launcher. Close it yourself, then choose Try again.\",\"errStillHeld\":\"The other launcher still uses your settings, profiles and mods. Close it, then choose Try again.\",\"errFailed\":\"This launcher could not go on. The details are in the launcher's log.\"},\"snapshotGate\":{\"title\":\"The copy from before the beta could not be completed\",\"goOn\":\"Go on without a way back\",\"held\":\"Settings and profiles are held until you decide. Going on records that this beta has no complete copy to restore.\"},\"startPanel\":{\"barAria\":\"Starting the game\",\"stepsAria\":\"Steps of the start\",\"cookingMods\":\"Cooking mods\"},\"stoppedStart\":{\"rosterNames\":\"These mods add more NPCs to the Survivors roster than the game can hold: {names}\",\"roster\":\"These mods add more NPCs to the Survivors roster than the game can hold.\",\"contentNames\":\"Kiln could not build the NPCs and quests of these mods, so no world was loaded: {names}\",\"content\":\"Kiln could not build the NPCs and quests of the mods, so no world was loaded.\",\"reasonNames\":\"{reason} ({names})\",\"review\":\"Review these mods\"},\"closeGuard\":{\"title\":\"Close Kiln?\",\"busy\":\"The save editor is writing a save right now. Wait until it is done before you close Kiln.\",\"studio\":\"Pack Studio has unsaved changes. Closing Kiln now throws them away.\",\"editor\":\"An editor has unsaved changes. Closing Kiln now throws them away.\",\"saveEditor\":\"Your changes to the character in the save editor are not saved. Closing Kiln now throws them away.\",\"saveEditorNamed\":\"Your changes to {name} in the save editor are not saved. Closing Kiln now throws them away.\",\"close\":\"Close anyway\",\"stay\":\"Keep Kiln open\"},\"leaveGuard\":{\"title\":\"Leave without saving?\",\"text\":\"Not saved yet: {what}.\",\"cannotSave\":\"It cannot be saved right now. Stay to keep the changes, or discard them.\",\"stay\":\"Stay\",\"discard\":\"Discard changes\",\"save\":\"Save and leave\"},\"updateNotice\":{\"updated\":\"Updated\",\"restart\":\"Restart\",\"trayAria\":\"Launcher update: {word}\",\"updating\":\"Updating…\",\"upToDate\":\"Up to date\",\"updateFailed\":\"Update failed\",\"skipFailed\":\"Skip failed\",\"offerTitle\":\"Kiln {build}\",\"skip\":\"Skip\",\"download\":\"Download\",\"readyTitle\":\"Ready to restart\",\"waitingFor\":\"Waiting for {task}\",\"updatedTo\":\"Updated to {build}\",\"switchBack\":\"This game has Kiln {from} from the test build; this installs Kiln {to}.\",\"closeGame\":\"Close the game first\",\"updateGame\":\"Update game\",\"restartingIn\":\"Restarting by itself in {seconds} s\",\"holdGame\":\"The game is running, so the launcher does not restart by itself. Restart when you like: the new Kiln goes into the game once it closes.\",\"holdLaunch\":\"The game is starting, so the launcher waits.\",\"holdWriting\":\"The save editor is writing a save, so the launcher waits.\",\"holdStudio\":\"Pack Studio has unsaved changes, so the launcher waits. Save them, then restart.\",\"holdEditor\":\"An editor has unsaved changes, so the launcher waits. Save them, then restart.\",\"lookingAtGame\":\"Looking at the game's Kiln…\",\"applying\":\"Putting Kiln {version} into the game…\",\"afterGame\":\"The game is running: Kiln {version} goes into the game when it closes.\",\"afterSteam\":\"Steam is updating the game: Kiln {version} goes in when it is done.\",\"appliedLead\":\"It came with the launcher update to {build}.\"},\"useMods\":{\"notLoadedNow\":\"{name} is not the loaded profile now\",\"stillSaving\":\"the profile is still being saved\",\"saveFailed\":\"the save before it failed\",\"changedElsewhere\":\"{name} changed elsewhere since\",\"undoneAlready\":\"it was undone already\"},\"parts\":{\"unavailable\":\"component {name} is unavailable for the {side} side\"},\"tray\":{\"menu\":{\"open\":\"Open Kiln Launcher\",\"play\":\"Play\",\"check\":\"Check for updates\",\"quit\":\"Quit\"},\"notify\":{\"updateTitle\":\"Kiln update available\",\"updateBody\":\"Kiln {build} is ready to install.\",\"readyTitle\":\"Kiln update ready\",\"readyBody\":\"Kiln {build} is downloaded. Restart the launcher to finish.\",\"modsTitle\":{\"one\":\"New version for {count} mod\",\"other\":\"New versions for {count} mods\"},\"more\":{\"one\":\"{count} more\",\"other\":\"{count} more\"},\"buildTitle\":\"Enshrouded was updated\",\"buildBody\":\"Kiln has not verified this game version yet. Open Kiln Launcher before you play.\"}}}"),
+	shell: /* @__PURE__ */ JSON.parse("{\"serverNav\":{\"serverCharacters\":\"Server characters\",\"groupRun\":\"Run\",\"overview\":\"Overview\",\"logs\":\"Logs\",\"tickStats\":\"Tick stats\",\"groupWorld\":\"World\",\"players\":\"Players\",\"map\":\"Map\",\"zones\":\"Zones\",\"spawn\":\"Spawn\",\"creatures\":\"Creatures\",\"combat\":\"Combat\",\"world\":\"World\",\"groupData\":\"Data\",\"items\":\"Items\",\"gameData\":\"Game data\",\"content\":\"Content\",\"permissions\":\"Permissions\",\"groupFiles\":\"Files\",\"settings\":\"Settings\",\"configs\":\"Configs\",\"mods\":\"Mods\",\"backups\":\"Backups\",\"saves\":\"Saves\",\"modpack\":\"Modpack\",\"crashes\":\"Crashes\",\"console\":\"Console\",\"worldRules\":\"World rules\"},\"notices\":{\"keptTitle\":\"Some mod folders were kept\",\"keptDetail\":\"{folders} Kiln left these folders as they are. With the game closed, move a folder out of the game folder to stop a mod that is off; your files have not been deleted.\",\"settingsKept\":\"Mod settings kept\",\"modNotes\":\"Notes on your mods\",\"listChanges\":\"Changes in your mod list\",\"runtimeKeptTitle\":\"Changed runtime files kept\",\"runtimeKeptDetail\":\"These files changed outside Kiln and were left in the game folder: {files}. With the game closed, review them before removing or replacing them.\",\"backedUpTitle\":\"Changed runtime files backed up\",\"backedUpDetailIn\":\"The install replaced these changed files: {files}. Their previous copies were kept in {backup}.\",\"backedUpDetail\":\"The install replaced these changed files: {files}. Their previous copies were kept in the game's kiln/backups folder.\",\"filesKept\":\"Some files were kept\",\"installNotes\":\"Install notes\",\"emfLoaderReplacedKiln\":\"EMF replaced Kiln's loader. Choose Repair to put Kiln back. Kiln runs EMF mods itself and keeps a backup of EMF's loader.\",\"emfLoaderNotNeeded\":\"Kiln skips EMF's loader because it runs EMF mods itself.\",\"emfBackedUp\":\"Kiln kept a backup of EMF's loader. Your EMF mods and settings stay where they are.\",\"emfListDisabled\":\"Kiln turned off EMF's loader in {file} and kept its files. To restore the entry for another loader, remove the added comment at the start of the line.\",\"emfListFull\":\"Kiln left {file} unchanged so your other mods can still load. It skips EMF's loader when the game starts.\"},\"dataFolderText\":{\"listAnd\":\"{list} and {last}\",\"envWhy\":\"Set by KILN_DATA_DIR.\",\"cannotMove\":\"This launcher cannot move its data folder.\",\"files.one\":\"{count:N0} file\",\"files.other\":\"{count:N0} files\",\"refuseTitle\":\"Kiln cannot use this folder\",\"folder\":\"Folder\",\"refuseReason\":\"This folder cannot hold the data folder.\",\"chooseAnother\":\"Choose another\",\"useTitle\":\"Use this data folder?\",\"useLine\":\"It already holds Kiln data. The current folder stays where it is.\",\"useIt\":\"Use it\",\"intoNewFolder\":\"That folder has other files in it, so the data goes into a new folder inside it.\",\"copyMode\":\"From there, mods are copied into the game folder of {games}.\",\"stays\":\"These stay in the old folder too, Kiln copies them and does not remove them: {list}.\",\"moveTitle\":\"Move the data folder?\",\"to\":\"To\",\"moves\":\"Moves\",\"movesValue.one\":\"{size}, {count:N0} file\",\"movesValue.other\":\"{size}, {count:N0} files\",\"freeThere\":\"Free there\",\"move\":\"Move\",\"removingOldCopy\":\"Removing the old copy. Cancel leaves the rest for the next start.\",\"restNextStart\":\"The data has moved. The rest of the old copy goes at the next start.\",\"moveCanceled\":\"Move canceled\",\"moveFailed\":\"Move failed\",\"staysIn\":\"Nothing changed. The data stays in\",\"undoneLine\":\"The last move did not finish. Kiln uses {folder} as before.\",\"undoneUnfinished\":\"Kiln stopped removing the unfinished copy: the rest goes at the next start.\",\"undoneKept\":\"Kiln could not remove these from the unfinished copy:\",\"undoneTitle\":\"Move not finished\",\"dataFolder\":\"Data folder\",\"unfinishedCopy\":\"Unfinished copy\",\"openUnfinished\":\"Open unfinished copy\",\"unclearTitle\":\"Kiln did not finish a move\",\"oldFolder\":\"Old folder\",\"newFolder\":\"New folder\",\"openOld\":\"Open old folder\",\"removing\":\"Kiln is removing the old copy.\",\"partStill\":\"Part of the old copy is still there: Kiln removes the rest at the next start.\",\"unknownLeft.one\":\"Kiln did not remove this, it does not know it:\",\"unknownLeft.other\":\"Kiln did not remove these, it does not know them:\",\"couldNotRemove.one\":\"Kiln could not remove this:\",\"couldNotRemove.other\":\"Kiln could not remove these:\",\"stayedOld.one\":\"This stayed in the old folder:\",\"stayedOld.other\":\"These stayed in the old folder:\",\"movedTitle\":\"Data folder moved\",\"nowIn\":\"Now in\",\"undoingTitle\":\"Removing an unfinished copy\",\"undoingCancelLine\":\"Cancel leaves the rest for the next start; Kiln opens as usual.\",\"elsewhereTitle\":\"Kiln is moving its data in another window\",\"otherFolderProfile\":\"Another data folder's profile is loaded in this game\",\"otherFolderTitleRoot\":\"Profile \\\"{id}\\\" of the data folder {root}. Loading a profile here replaces it.\",\"otherFolderTitle\":\"Profile \\\"{id}\\\" of another data folder. Loading a profile here replaces it.\",\"brokenTitle\":\"Kiln cannot open its data folder\"},\"dataFolderGate\":{\"starting\":\"Starting…\",\"restarting\":\"Restarting\",\"quit\":\"Quit\",\"startFresh\":\"Start fresh\",\"startFreshTip\":\"An empty data folder in {path}\",\"chooseFolder\":\"Choose folder\"},\"dataFolder\":{\"restartToUse\":\"Restart Kiln to use the new folder.\",\"restartFailed\":\"{error} Restart Kiln to use the new folder.\",\"checkFailed\":\"Could not check this folder\",\"cancelFailed\":\"Could not cancel the move\"},\"gameState\":{\"vanilla\":\"Vanilla\",\"startedWithoutKiln\":\"Started without Kiln\",\"noKiln\":\"No Kiln\",\"noKilnDetail\":\"The game runs without Kiln: Steam did not load it\",\"noKilnDetailDirect\":\"The game runs without Kiln: it did not load Kiln's proxy this start\",\"noKilnDetailPreferSystem32\":\"Windows blocked Kiln's DLL (Prefer System32)\",\"checking\":\"Checking\",\"noGame\":\"No game\",\"updating\":\"Updating\",\"steamUpdating\":\"Steam is updating the game\",\"stopped\":\"Stopped\",\"starting\":\"Starting\",\"waitingBoot\":\"Waiting for Kiln to boot\",\"running\":\"Running\",\"pid\":\"pid {pid}\",\"safeIdle\":\"Safe idle\",\"whatSafeIdle\":\"safe idle\",\"whatDropIns\":\"drop-ins\",\"kiln\":\"Kiln {version}\",\"kilnWhat\":\"Kiln {version} · {what}\"},\"play\":{\"applyingProfile\":\"Applying profile…\",\"queuedFailed\":\"The pack update could not finish, so the game starts with the version you had\",\"installingKiln\":\"Installing Kiln…\",\"removingKiln\":\"Removing Kiln…\",\"applyingAria\":\"{what} ({title})\",\"stoppedStart\":\"Kiln stopped the start\",\"waitingForKiln\":\"Waiting for Kiln\",\"stopWaiting\":\"Stop waiting\",\"stopWaitingTip\":\"Steam has not started the game. Stop waiting and show Play again, for example after you cancelled the launch in Steam. Nothing is closed.\",\"noWord\":\"No word from Kiln\",\"hookedNothing\":\"Kiln hooked nothing\",\"kilnStopped\":\"Kiln stopped\",\"couldNotGoOn\":\"Kiln could not go on\",\"startingVanilla\":\"Starting vanilla\",\"startingNoMods\":\"Starting without mods\",\"savesBackedUp\":\"Saves backed up first.\",\"throughSteam\":\"Through Steam.\",\"kilnInstalled\":\"Kiln {version} installed\",\"switchBackDetail\":\"This game had Kiln {from} from the beta; the release's goes with this launcher.\",\"profileNotReady\":\"The game did not start. Check your profile in Settings and try again. {reason}\",\"switchBackFailed\":\"Kiln {to} could not be installed: the game starts with Kiln {from} from the beta\",\"partsAdding\":\"Adding Kiln's {parts} part before the game starts\",\"partsAdded\":\"Kiln's {parts} part added\",\"partsAddedDetail\":\"A mod you switched on needs it.\",\"partsFailed\":\"Kiln's {parts} part could not be added, so the game did not start. Switch off the mods that need it, or fix this and press Play again\",\"directly\":\"Started directly.\"},\"startProgress\":{\"quietMods\":\"The game is waiting at its menu: Kiln loads the mods when the game asks for them (on some PCs only once a world loads).\",\"quietGame\":\"Kiln has loaded the mods. The game is still loading, or it is at its menu and Kiln did not see the menu appear; this goes away once you load a world.\",\"quietLast\":\"Kiln has said nothing for {secs} s (last: {last}). A step can be slow on a busy PC; if the game does not move, close it and save a support report on the Logs page.\",\"quiet\":\"Kiln has said nothing for {secs} s. A step can be slow on a busy PC; if the game does not move, close it and save a support report on the Logs page.\",\"fewSeconds\":\"a few seconds\",\"aboutMinSec\":\"about {min} min {sec} s\",\"aboutMin\":\"about {min} min\",\"aboutSec\":\"about {sec} s\",\"sec\":\"{sec} s\",\"minSec\":\"{min} min {sec} s\",\"min\":\"{min} min\",\"basisSame.one\":\"From your last start with these mods\",\"basisSame.other\":\"From your last {count} starts with these mods\",\"basisOther.one\":\"From your last start of this game, with other mods or another Kiln\",\"basisOther.other\":\"From your last {count} starts of this game, with other mods or another Kiln\",\"stepDetailCount\":\"{label}: {detail} ({done} of {total})\",\"stepDetail\":\"{label}: {detail}\",\"stepCount\":\"{label} ({done} of {total})\",\"stepOf\":\"Step {n} of {total}\",\"stepOfShort\":\"step {n} of {total}\",\"steamSlow\":\"Steam is still preparing the game: this can take minutes the first time.\",\"steamSlowShort\":\"Steam is preparing\",\"firstStart\":\"First start with these mods on this PC: Kiln is timing it. {stepOf}.\",\"thisStep\":\"This step\",\"slow\":\"{step}: taking longer than usual (usually {usual}).\",\"slowThen\":\"{step}: taking longer than usual (usually {usual}). Then {about}.\",\"slowShort\":\"longer than usual\",\"left\":\"{about} left.\",\"leftShort\":\"{about} left\",\"valueFirst\":\"{stepOf}: {line}\",\"value\":\"{pct} percent, {short}: {line}\",\"done\":\"done\",\"usually\":\"usually {took}\",\"now\":\"now\",\"notNeeded\":\"not needed\",\"directSlow\":\"The game is still starting: a first direct start makes its prefix, which can take minutes.\",\"directSlowShort\":\"Preparing the prefix\",\"sfStartup\":\"Preparing ShroudForge mods for Kiln's interpreter.\",\"sfStartupStep\":\"Preparing ShroudForge mods for Kiln's interpreter: {step} ({n} of {total}).\",\"sfStartupStepOnly\":\"Preparing ShroudForge mods for Kiln's interpreter: {step}.\",\"sfStepChecking\":\"checking the game files\",\"sfStepMods\":\"running the mods\",\"sfStepVerify\":\"checking the prepared game data\",\"sfStepWrite\":\"writing the game data\",\"sfStepSave\":\"saving the result\"},\"appShell\":{\"thanksgiving\":\"Happy Thanksgiving\",\"festive\":\"Warm wishes for the season\",\"headStart\":\"{progress} · {step}\",\"pct\":\"{pct}%\",\"labelTime\":\"{label} {time}\",\"logoAria\":\"Kiln: Play\",\"logoTitle\":\"Kiln Launcher {version}\",\"navAria\":\"Main\",\"browserMock\":\"Browser mock\",\"mockFor\":\"Mock data for: {list}\",\"mock\":\"Mock\",\"lineLeft\":\"{line}. {left}\",\"looking\":\"Looking\",\"lookingSub\":\"for Enshrouded\",\"lookingAria\":\"Looking for Enshrouded in your Steam libraries\",\"addGame\":\"Add game\",\"addGameSub\":\"Kiln looks in every Steam library\",\"addGameAria\":\"Add game: find Enshrouded in your Steam libraries\",\"checkingGame\":\"Checking the game\",\"installing\":\"Installing\",\"installSub\":\"Kiln goes into the game folder\",\"installingAria\":\"Installing Kiln\",\"installKiln\":\"Install Kiln\",\"startingAria\":\"Starting: {line}. {left}\",\"labelFor\":\"{label} for {time}\",\"playName\":\"Play {name}\",\"docTitle\":\"{page} · Kiln\"},\"bootSnapshot\":{\"notMade\":\"The game data for OnBoot mods was not made ({reason}). The game starts without it: a mod that reads the game's data in OnBoot is told it is unavailable.\",\"noReason\":\"no reason given\",\"empty\":\"The game data for OnBoot mods has no {kinds} (the game's archive could not give them): an OnBoot read of them finds nothing.\"},\"cook\":{\"reasonNotCooked\":\"it was not cooked for this game yet\",\"reasonModChanged\":\"the mod changed since its last cook\",\"reasonGameChanged\":\"the game was updated since its last cook\",\"reasonLastFailed\":\"its last cook failed\",\"reasonFilesGone\":\"its cooked files are gone or were changed\",\"reasonAsked\":\"you asked\",\"notCookedText\":\"{name}:\\n{error}\",\"noWord\":\"the cook failed without a word\",\"oneCooked\":\"{name} cooked\",\"manyCooked\":\"{count} mods cooked\",\"cookedDetail\":\"Their models, animations and sounds are made for this game.\",\"oneNotCooked\":\"{name} was not cooked\",\"manyNotCooked\":\"{count} mods were not cooked\",\"failedRestOthers.one\":\"{count} other mod was cooked. The game starts all the same, and a mod that could not be cooked keeps running on the files it has: those of its last cook, or none if it was never cooked here. \\\"Cook again\\\" in the mod's menu tries again.\",\"failedRestOthers.other\":\"{count} other mods were cooked. The game starts all the same, and a mod that could not be cooked keeps running on the files it has: those of its last cook, or none if it was never cooked here. \\\"Cook again\\\" in the mod's menu tries again.\",\"failedRest\":\"The game starts all the same, and a mod that could not be cooked keeps running on the files it has: those of its last cook, or none if it was never cooked here. \\\"Cook again\\\" in the mod's menu tries again.\",\"cookingOne\":\"Cooking {name}\",\"cookingMany\":\"Cooking {count} mods\",\"cookingDetail\":\"Making their models, animations and sounds from your game, then the game starts.\",\"bootData\":\"Game data for OnBoot mods\",\"notCookedTitle\":\"Mods were not cooked\",\"startsAnyway\":\"{error} The game starts all the same.\",\"bootDataNotMade\":\"Game data for OnBoot mods was not made\"},\"catalogInstall\":{\"findGameFirst\":\"Find Enshrouded on Play first.\",\"installKilnFirst\":\"Install Kiln first.\",\"removed\":\"Removed {name}\",\"undoFailed\":\"Undo failed\",\"notAdded\":\"Not added\",\"needs\":\"Needs {list}.\",\"nextStart\":\"Applies at the next start.\",\"noProfile\":\"No profile is loaded: it is in your list, off.\",\"get\":\"Get {name}\",\"updated\":\"Updated {name}\",\"added\":\"Added {name}\",\"onAlready\":\"{name} is on already\",\"inListOff\":\"{name} is in your list, off\",\"downloadWaiting\":\"A Nexus Mods download is waiting\"},\"channelSwitch\":{\"openPageFailed\":\"Could not open the page\",\"nothingToSwitch\":\"Nothing to switch to\",\"switchFailed\":\"Switch failed\",\"restartFailed\":\"Restart failed\",\"later\":\"Later\",\"restartNow\":\"Restart now\",\"openDownloadPage\":\"Open the download page\",\"readyTitle\":\"Ready: {build}\",\"noCompleteCopy\":\"No complete copy from before the beta: {list}\",\"readyLine\":\"{state} {restart} {then}\",\"releaseInPlace\":\"The release is in place.\",\"testInPlace\":\"The test build is in place.\",\"verified\":\"The build is verified and ready to install.\",\"restartToRun\":\"Restart now to run it.\",\"restartRestore\":\"Restart now to run it; your profiles and settings from before the beta go back first.\",\"installTestKiln\":\"After the restart, Play shows a Runtime button: install the test build’s Kiln there to use it in your game.\",\"thisIsTest\":\"This is test build {beta} of {current}.\",\"notInPlace\":\"{reason} The download page has the build; the launcher follows its channel from now on.\",\"betaTitle\":\"Test build {beta} of {current}. Click to switch back to the release.\",\"betaAria\":\"Beta {beta}: switch back to the release\",\"beta\":\"Beta {beta}\"},\"drop\":{\"undoKept\":\"Undo kept later changes\",\"undoKeptDetail.one\":\"{count} mod was changed since this add.\",\"undoKeptDetail.other\":\"{count} mods were changed since this add.\",\"oldRemoved.one\":\"Removed the old version from your Library. Undo cannot restore it.\",\"oldRemoved.other\":\"Removed {count} old versions from your Library. Undo cannot restore them.\",\"undoGone.one\":\"{count} mod stays updated: its old version is no longer in your Library.\",\"undoGone.other\":\"{count} mods stay updated: their old versions are no longer in your Library.\",\"undone\":\"Undone\",\"updatedFromTo\":\"Updated {name}: {from} → {to}\",\"addedAndUpdated\":\"Added {added}, updated {updated}\",\"noGame\":\"No game yet\",\"noGameModpack\":\"Find Enshrouded on Play before installing a modpack.\",\"headingAddedOff\":\"Added, switched off\",\"addedOff\":\"Added {names}, switched off\",\"switchOnHint\":\"Switch it on in the list on Play.\",\"nothingToImport\":\"Nothing to import\",\"importFailed\":\"Import failed\",\"loaded\":\"{name} is loaded\",\"loadedProfile\":\"The profile is loaded\",\"loadedDetail\":\"The main screen's switches show it. Steam's Play button uses it too.\",\"loadedDetailDirect\":\"The main screen's switches show it.\",\"loadFailed\":\"Could not load {name}\",\"loadFailedProfile\":\"Could not load the profile\",\"loadIt\":\"Load it\",\"notLoadedLoad\":\"{name} is not the loaded profile: Load it switches them on in this game.\",\"notLoaded\":\"{name} is not the loaded profile.\",\"itNotLoadedLoad\":\"It is not the loaded profile: Load it switches them on in this game.\",\"itNotLoaded\":\"It is not the loaded profile.\",\"addedTo\":\"Added {names} to {profile}\",\"addedToProfile\":\"Added {names} to the profile\",\"alreadyIn\":\"Already in {profile}\",\"alreadyInProfile\":\"Already in the profile\",\"notInGame\":\"Kiln is not in this game\",\"installFirst\":\"Install Kiln first\",\"resumed\":\"Your mod list is loaded again.\",\"headingAddedOn\":\"Added and switched on\",\"onNextPlay\":\"On at the next Play.\",\"headingAlreadyOn\":\"Already on\",\"alreadyOn.one\":\"{names} is on already\",\"alreadyOn.other\":\"{names} are on already\",\"noProfileLoaded\":\"No profile is loaded in this game, so nothing is switched on.\",\"addToProfile\":\"Add to a profile\",\"headingNothing\":\"Nothing was added\",\"nothingToAdd\":\"Nothing to add\",\"dropsUnavailable\":\"File drops unavailable\",\"veilOff\":\"Added switched off\",\"dropToAdd\":\"Drop to add\",\"modpackInstalled\":\"Modpack installed\",\"installModpack\":\"Install this modpack?\",\"isActive\":\"{name} is active.\",\"file\":\"File\",\"server\":\"Server\",\"modpack\":\"Modpack\",\"cantRead\":\"Can't read it\",\"newMods\":\"New: {list}.\",\"allInLibrary\":\"Everything in it is in your library already.\",\"nativeCode\":\"It contains native code (DLLs).\",\"runsCode\":\"This runs code on your PC\",\"trustOnly\":\"Install only modpacks you trust.\",\"trustToggle\":\"I trust it and want its mods\",\"closeGame\":\"Close the game first.\"},\"errorBoundary\":{\"title\":\"This page failed\",\"tryAgain\":\"Try again\"},\"firstRun\":{\"noneFound\":\"No Enshrouded found\",\"addByHand\":\"Add its folder by hand.\",\"listNotPrepared\":\"Your mod list could not be prepared\",\"dropsWaiting\":\"Dropped mods are still waiting\",\"installedNotPrepared\":\"Kiln installed, but your mod list could not be prepared\",\"noRuntime\":\"No Kiln runtime in this launcher.\"},\"importResult\":{\"namesTwo\":\"{a} and {b}\",\"namesMany\":\"{count} mods\",\"fileWhy\":\"{file}: {why}\",\"fileLeftOut\":\"{file} was left out.\",\"filesLeftOut\":\"{count} files were left out.\",\"notNeededCount\":\"{count} things in it are not needed.\",\"details\":\"Details\",\"lastAddsTip\":\"What your last adds took, and what they left out and why\",\"lastAdds\":\"Last adds\",\"lastAddsHint\":\"The last {count} times you added mods, newest first. Kiln's launcher.log has the same lines.\",\"headingList\":\"{heading}: {list}\",\"nLeftOut\":\"{count} left out\",\"nNotNeeded\":\"{count} not needed\",\"whatAdded\":\"What was added\",\"nothing\":\"Nothing.\",\"leftOut\":\"Left out\",\"notNeeded\":\"Not needed\",\"noProfileMade\":\"No profile made\",\"madeWithout\":\"{profile} was made, without {label}\",\"madeWithoutDetail\":\"{label} is in your Library. Pick {profile} here to add it again, or switch it on in the list.\",\"whichProfile\":\"Add to which profile?\",\"makeAndAdd\":\"Make and add\",\"notNow\":\"Not now\",\"newName\":\"Name of the new profile\",\"newNameHint\":\"An empty profile with {label} in it, on.\",\"inListOff\":\"{label} is in your list, off. It loads once it is on in the profile you play.\",\"loaded\":\"loaded\",\"newProfile\":\"New profile…\"},\"libraryChanged\":{\"useChanged\":\"Use the changed files\",\"uses\":\"{name} uses the changed files\",\"nowVersion\":\"Now version {version}.\",\"changedAgain\":\"{name} changed again\",\"failed\":\"Could not use the changed files of {name}\",\"title\":\"{name} was changed in its folder\",\"detail\":\"Its files are not the ones Kiln imported, so Kiln does not load it as it is. Use the changed files, or put the old files back.\",\"onlyLog\":\"Only its log file changed: the mod rewrites it itself, which is safe. \\\"Use the changed files\\\" fixes it.\"},\"modFiles\":{\"filterName\":\"Mods\",\"words\":\".kiln, zip, 7z, rar, folder or DLL\"},\"mods\":{\"emberNoAbi\":\"Ember has published no mod ABI yet\",\"notInLibraryWhy\":\"it is not in the library any more\",\"notInLibrary\":\"Not in the library\",\"notInLibraryTip\":\"Its files are gone from the Library. Add it again, or remove it.\",\"loaderCannot\":\"its loader cannot start it yet\",\"notYet\":\"Does not run yet\",\"notYetTip\":\"{why}. It stays in your list.\",\"xhlWhy\":\"it runs only with XHL-Core, installed separately\",\"needsXhl\":\"Needs XHL-Core\",\"greeneyeOff\":\"GreenEye support is turned off in Runtime\",\"greeneyeOffWhy\":\"GreenEye support is turned off in Runtime\",\"greeneyeOffTip\":\"Kiln does not run Greeneye mods without GreenEye support. Everything else works; turn the greeneye part on in Runtime to use them.\",\"xhlTip\":\"XHL companions run only through XHL-Core. Kiln never loads their DLLs.\",\"withWorld\":\"Starts with your world\",\"offHere\":\"Off in this game\",\"itNeeds\":\"it needs {dep}\",\"needs\":\"Needs {dep}\",\"willNotRun\":\"Will not run\",\"fromGameFolder\":\"Runs from the game folder\",\"failedLast\":\"Failed at the last start\",\"leftInFolder\":\"Left in the game folder\",\"partly\":\"Only partly runs\",\"addonFor\":\"Add-on for {name}\",\"addonForTip\":\"An add-on: files for {name}, with no mod of their own. While both are on, Kiln puts them into the game's {folder} folder with that mod. Switching the add-on off or removing it takes its files out again; the mod's own files, its settings and files you added stay.\",\"addonNeedsWhy\":\"it is an add-on for {name}, which is not on in this profile\",\"addonNeedsTip\":\"An add-on for {name}: its files go into that mod's folder, so it does nothing until {name} is on in this profile too.\",\"changed\":\"Changed on disk\",\"changedTip\":\"Its files were changed in its folder since Kiln imported them. Use the changed files to load them, with the name and info they give now.\",\"olderGame\":\"Built before the game update\",\"olderGameLikely\":\"Likely built before the game update\",\"olderGameTip\":\"Built before the current game update. It may not work until its author updates it.\",\"olderGameLikelyTip\":\"Likely built before the current game update. It may not work until its author updates it.\",\"olderGameBuilt\":\"Built on {date}.\",\"olderGameFiles\":\"Its files are from {date}.\",\"olderGameSigs\":\"It was made for the game version of {date}.\",\"olderGameBuilds\":\"It was made for older game versions.\",\"olderGameUpdate\":\"Game build: {date}.\",\"olderGameUpdateBuild\":\"Game build: {date} (build {build}).\",\"folderWins\":\"The folder wins over this .kiln package\",\"foundLoads\":\"Loads from the game folder\",\"partCopy\":\"Kiln's {part} part, copied in by hand\",\"partCopyTip\":\"A copy of Kiln's own {part} part that was put in this game folder by hand or by an older Kiln. Kiln's updates and Repair don't touch it, so it may be out of date. Add the {part} part in Runtime (Play adds it by itself when a mod you switched on needs it): Kiln then puts its own in its place and keeps this copy in a backup.\",\"foundOff\":\"Does not load\",\"foundInProfile\":\"A copy is in your list\",\"foundCannotRun\":\"Can't run\",\"namesTwo\":\"{a} and {b}\",\"namesMore\":\"{a}, {b} and {more} more\",\"countOn.one\":\"{count} mod on.\",\"countOn.other\":\"{count} mods on.\",\"countOnOff.one\":\"{count} mod on, {off} off.\",\"countOnOff.other\":\"{count} mods on, {off} off.\",\"countWorld.one\":\"{names} starts with your world.\",\"countWorld.other\":\"{names} start with your world.\",\"countStays.one\":\"{names} stays off in this game.\",\"countStays.other\":\"{names} stay off in this game.\",\"countYet.one\":\"{names} does not run yet: {why}.\",\"countYet.other\":\"{names} do not run yet: {why}.\",\"countWontOne\":\"{name} will not run: {why}.\",\"countWontMany\":\"{names} will not run in this game.\",\"bulkNoSwitch\":\"in the game folder, it has no switch\",\"bulkOnlyKept\":\"only kept versions are in the Library; pick a version explicitly\",\"bulkNoVersion\":\"no version of it is in the Library\",\"emfMissing\":\"Needs {dep}, which isn't installed.\",\"emfOff\":\"Needs {dep}, which is switched off.\",\"emfNotLoading\":\"Needs {dep}, which won't load.\",\"emfTooOld\":\"Needs {dep}; you have {found}, which is too old.\",\"emfTooNew\":\"Needs {dep}; you have {found}, which is too new.\",\"emfWithEmf\":\"It comes with EMF's release: add EMF's zip with Add mods.\",\"emfUpdateWithEmf\":\"A newer one comes with EMF's release: add EMF's zip with Add mods.\",\"emfSwitchOn\":\"Switch it on in this list.\",\"emfNotLoadingTip\":\"Its own row says why.\",\"emfTooNewTip\":\"Look for an update of this mod.\",\"emfSays\":\"EMF says: {reason}.\",\"emfWhyMissing\":\"it needs {dep}, which isn't installed\",\"emfWhyOff\":\"it needs {dep}, which is switched off\",\"emfWhyNotLoading\":\"it needs {dep}, which won't load\",\"emfWhyVersion\":\"it needs {dep} and you have {found}\",\"emfWhyWithEmf\":\"{why} (it comes with EMF's release: add EMF's zip with Add mods)\",\"emfLua\":\"EMF's lua mod\",\"emfGet\":\"Get EMF\",\"emfGetTip\":\"Opens EMF's page, where its release zip is\",\"emfModPage\":\"Mod page\",\"emfModPageTip\":\"Opens the page the mod gives for {dep}\",\"emfRejectedLast\":\"Did not load at the last start\",\"emfLimitedLast\":\"Some features are not available yet\",\"emfLimitedReason\":\"This mod called functions Kiln does not have yet: {functions}. The rest of the mod can still run.\"},\"modUpdates\":{\"found.one\":\"{count} mod has an update\",\"found.other\":\"{count} mods have an update\",\"foundDetail\":\"Each one's page is a click away in the list. Nothing was downloaded.\",\"none\":\"No updates found\",\"unchecked.one\":\"{count} mod could not be checked.\",\"unchecked.other\":\"{count} mods could not be checked.\",\"checkFailed\":\"The update check failed\",\"stale\":\"Update check is stale\",\"unknown\":\"Update unknown\",\"badgeTip\":\"{detail} Opens its page; nothing is downloaded.\",\"badgeAria\":\"{word} for {name}: open its page\",\"checkedThere\":\"{name} is checked there now\",\"title\":\"Updates of {name}\",\"openPage\":\"Open page\",\"sourceRemoved\":\"Your source is removed\",\"removeSource\":\"Remove my source\",\"saveCheck\":\"Save and check\",\"state\":\"State\",\"installed\":\"Installed\",\"published\":\"Published\",\"source\":\"Source\",\"sourceValue\":\"{provider}: {destination} ({origin}, {auth})\",\"originManual\":\"set by you\",\"originReceipt\":\"from its install\",\"originManifest\":\"from its manifest\",\"withAccount\":\"with your account\",\"anonymous\":\"anonymous\",\"noSource\":\"None\",\"lastAnswer\":\"Last answer\",\"sourceChanged\":\"Its update source changed\",\"sourceAccepted\":\"The new source is accepted\",\"useNewSource\":\"Use the new source\",\"sourceChangedBody\":\"This version names {destination}. Kiln checks it there only after you say so: a copy of a mod can point at someone else's releases.\",\"changeWhere\":\"Change where this mod is checked?\",\"keepOld\":\"Keep the old source\",\"changeIt\":\"Change it\",\"notSaved\":\"Not saved\",\"where\":\"Where it is published\",\"whereHint\":\"Kiln only reads there and shows a notice with a link. It never downloads or installs a version.\",\"githubReleases\":\"GitHub releases\",\"nexusFile\":\"A file on Nexus Mods\",\"nexusOff\":\"Nexus Mods is switched off in this build\",\"nexusOffBody\":\"This mod's saved source is the Nexus Mods file {destination}. Kiln keeps it, but does not check it in this build. Save a GitHub source here to check there instead.\",\"repository\":\"Repository\",\"repositoryHint\":\"owner/repo, as in github.com/owner/repo.\",\"releaseTag\":\"Release tag\",\"releaseTagHint\":\"With {{version}} where the version stands. Empty: v{{version}}.\",\"fileName\":\"File name\",\"fileNameHint\":\"The mod's zip in a release, {{version}} allowed. Empty: a link and a version only.\",\"versions\":\"Versions\",\"stableOnly\":\"Stable only\",\"preToo\":\"Pre-releases too\",\"modPage\":\"Mod page number\",\"modPageHint\":\"The number in nexusmods.com/enshrouded/mods/<number>.\",\"fileId\":\"File id\",\"fileIdHint\":\"The id of the file whose versions are followed. Checked with your Nexus Mods sign-in, for mods installed from the Catalog.\"},\"notFound\":{\"title\":\"Nothing here\",\"hint\":\"This page does not exist.\",\"back\":\"Back to Play\"},\"placeholder\":{\"notBuilt\":\"Not built yet\"},\"serversIndex\":{\"none\":\"No servers\",\"hint\":\"Local and remote dedicated servers show here.\"},\"replaceDll\":{\"label\":\"replaced DLL, {date}\"},\"removeMod\":{\"userLoaded\":\"{name} (loaded in {game})\",\"userPlayOnce\":\"{name} (play-once in {game})\",\"goneAlready\":\"Its files are gone from the Library already; it leaves your list.\",\"checkFailed\":\"Kiln could not check what else uses it ({error}). Remove stops if something does.\",\"checking\":\"Checking what uses it.\",\"leavesListed.one\":\"Its files leave the Library. {others} lists it too and will show it as missing.\",\"leavesListed.other\":\"Its files leave the Library. {others} list it too and will show it as missing.\",\"leaves\":\"Its files leave the Library.\",\"notSaved\":\"Your mod list could not be saved; nothing was removed.\",\"notRemovable\":\"in the game folder, Kiln did not place it: remove it there\",\"settingsToo\":\"Remove its settings too\",\"settingsTooHint\":\"Its settings in this game and your profiles go too. Kiln keeps a copy in backups.\",\"settingsTooMany\":\"Remove their settings too\",\"settingsTooManyHint\":\"Their settings in this game and your profiles go too. Kiln keeps a copy in backups.\",\"settingsLeft\":\"Some settings stayed\"},\"rollback\":{\"settingsBack.one\":\"Its settings from before the update come back with it ({count} file).\",\"settingsBack.other\":\"Its settings from before the update come back with it ({count} files).\",\"kept\":\"{version} is kept: roll back again to return to it.\",\"backOn\":\"{name} is back on {version}\",\"failed\":\"Could not roll back {name}\",\"onAgain\":\"{name} is on {version} again\",\"changedSince\":\"{name} was changed since the roll back.\"},\"ownFiles\":{\"title\":{\"one\":\"A file of the launcher is missing\",\"other\":\"Files of the launcher are missing\"},\"text\":{\"one\":\"{files} is gone from the launcher's folder. An antivirus may have quarantined it. Restore it from the quarantine and add an exclusion, or install the launcher again.\",\"other\":\"{files} are gone from the launcher's folder. An antivirus may have quarantined them. Restore them from the quarantine and add an exclusion, or install the launcher again.\"}},\"runtimeBlocked\":{\"file\":\"Windows did not let Kiln write {file}.\",\"why\":\"An antivirus or another program may be blocking it.\",\"fix\":\"Add an exclusion for the game folder in your antivirus, then try again.\",\"raw\":\"Details: {error}\"},\"runtimeWithout\":{\"greeneye\":\"Your antivirus blocked GreenEye support (kiln-greeneye.dll). Kiln works without it; you only need it for Greeneye mods.\",\"greeneyeMissing\":\"Your antivirus may have removed GreenEye support (kiln-greeneye.dll). Kiln works without it; you only need it for Greeneye mods.\",\"greeneyeAction\":\"Install without GreenEye support\",\"text\":\"Your antivirus blocked a file of the {part} part. Kiln works without it.\",\"action\":\"Install without {part}\"},\"runtimeChange\":{\"alreadyRunning\":\"A runtime change is already running\",\"installOf\":\"Install of {version}\",\"rollbackTo\":\"Rollback to {version}\",\"updateTo\":\"Update to {version}\"},\"selection\":{\"dropped\":\"{count} not shown any more left the selection\"},\"sfSelfHosted\":{\"text\":\"ShroudForge's own loader is installed ({file}). If it loads, Kiln's adapter steps aside and ShroudForge reads its own mods folder. Profile switches still update copies Kiln manages. Folders you installed yourself keep their own switches. Remove that loader or let Kiln manage ShroudForge to use Kiln's adapter.\"},\"foreignClash\":{\"needs\":\"{a} changes game code that {b} looks for when it starts ({place}). This may stop part of {b} from working: {feature}.\",\"needsNoFeature\":\"{a} changes game code that {b} looks for when it starts ({place}). This may stop part of {b} from working.\",\"bytes\":\"{a} and {b} both change the same bytes of {place}: their changes may overwrite each other, though mods that chain their hooks can still work together.\",\"function\":\"{a} and {b} both change {place}. Their changes may affect each other, though they can still work together.\",\"placeArea\":\"the game's {area} code ({symbol})\",\"placeSymbol\":\"the game function {symbol}\",\"placeNone\":\"the same game code\",\"area\":{\"ui\":\"menu and on-screen text\",\"chatui\":\"chat window\",\"chat\":\"chat\",\"items\":\"item and inventory\",\"rules\":\"game rules\",\"combat\":\"combat\",\"build\":\"building\",\"players\":\"player\",\"stations\":\"crafting station\",\"gameplay\":\"gameplay\",\"net\":\"network\",\"repl\":\"network sync\",\"creatures\":\"creature\",\"gems\":\"gem\",\"speed\":\"game speed\",\"quests\":\"quest\",\"world\":\"world\",\"content\":\"game content\",\"tools\":\"tool\",\"skills\":\"skill\",\"time\":\"time of day\",\"dyes\":\"dye\",\"saves\":\"saving\",\"taming\":\"taming\",\"audio\":\"sound\",\"vfx\":\"visual effects\",\"camera\":\"camera\",\"weather\":\"weather\",\"pins\":\"map\",\"markers\":\"map marker\",\"characters\":\"character\",\"abilities\":\"ability\",\"respec\":\"respec\"}},\"shroudlinkNotice\":{\"notice\":\"Shroudlink's MODS tab comes from its client addon, which this profile does not load. Your Shroudlink mods still run; switch the addon on to get the tab.\",\"noticeDownload\":\"Shroudlink's MODS tab comes from its client addon, which this profile does not load. Your Shroudlink mods still run; switch the addon on to get the tab. Get the client addon from the Shroudlink download and add it to the Library.\"},\"alreadyRunning\":{\"title\":\"Kiln Launcher is already running\",\"titleVersion\":\"Kiln Launcher {version} is already running\",\"text\":\"Another Kiln Launcher is using your settings, profiles and mods, so this one waits. Its window may be hidden or minimised.\",\"older\":\"It is an older launcher, so it cannot be brought forward from here.\",\"unknown\":\"Kiln cannot tell which program it is. Close the other Kiln Launcher (or Kiln tool) yourself, then choose Try again.\",\"show\":\"Show it\",\"close\":\"Close it and continue\",\"tryAgain\":\"Try again\",\"quit\":\"Quit\",\"back\":\"Back\",\"closing\":\"Asking the other launcher to close…\",\"ending\":\"Ending the other launcher…\",\"noAnswer\":\"The other launcher does not answer. It may be an older version, or stuck.\",\"endText\":\"Kiln can end it the way your system ends a program. Anything it was doing stops; your saved settings, profiles and mods stay as they are.\",\"endIt\":\"End it and continue\",\"cannotEnd\":\"Close it yourself (look for it in your taskbar or tray), then choose Try again.\",\"stillRunning\":\"The other launcher is still open. It may be asking you something in its window: answer it there, then choose Try again.\",\"notShown\":\"The other launcher did not come forward. Look for it in your taskbar, or close it here.\",\"errGone\":\"The other launcher closed or changed in the meantime. Kiln looks again.\",\"errNotWaiting\":\"This launcher no longer waits for another one.\",\"errUnreachable\":\"Kiln could not reach the other launcher. Close it yourself, then choose Try again.\",\"errEndFailed\":\"Kiln could not end the other launcher. Close it yourself, then choose Try again.\",\"errStillHeld\":\"The other launcher still uses your settings, profiles and mods. Close it, then choose Try again.\",\"errFailed\":\"This launcher could not go on. The details are in the launcher's log.\"},\"snapshotGate\":{\"title\":\"The copy from before the beta could not be completed\",\"goOn\":\"Go on without a way back\",\"held\":\"Settings and profiles are held until you decide. Going on records that this beta has no complete copy to restore.\"},\"startPanel\":{\"barAria\":\"Starting the game\",\"stepsAria\":\"Steps of the start\",\"cookingMods\":\"Cooking mods\"},\"stoppedStart\":{\"rosterNames\":\"These mods add more NPCs to the Survivors roster than the game can hold: {names}\",\"roster\":\"These mods add more NPCs to the Survivors roster than the game can hold.\",\"contentNames\":\"Kiln could not build the NPCs and quests of these mods, so no world was loaded: {names}\",\"content\":\"Kiln could not build the NPCs and quests of the mods, so no world was loaded.\",\"reasonNames\":\"{reason} ({names})\",\"review\":\"Review these mods\"},\"closeGuard\":{\"title\":\"Close Kiln?\",\"busy\":\"The save editor is writing a save right now. Wait until it is done before you close Kiln.\",\"studio\":\"Pack Studio has unsaved changes. Closing Kiln now throws them away.\",\"editor\":\"An editor has unsaved changes. Closing Kiln now throws them away.\",\"saveEditor\":\"Your changes to the character in the save editor are not saved. Closing Kiln now throws them away.\",\"saveEditorNamed\":\"Your changes to {name} in the save editor are not saved. Closing Kiln now throws them away.\",\"close\":\"Close anyway\",\"stay\":\"Keep Kiln open\"},\"leaveGuard\":{\"title\":\"Leave without saving?\",\"text\":\"Not saved yet: {what}.\",\"cannotSave\":\"It cannot be saved right now. Stay to keep the changes, or discard them.\",\"stay\":\"Stay\",\"discard\":\"Discard changes\",\"save\":\"Save and leave\"},\"updateNotice\":{\"updated\":\"Updated\",\"restart\":\"Restart\",\"trayAria\":\"Launcher update: {word}\",\"updating\":\"Updating…\",\"upToDate\":\"Up to date\",\"updateFailed\":\"Update failed\",\"skipFailed\":\"Skip failed\",\"offerTitle\":\"Kiln {build}\",\"skip\":\"Skip\",\"download\":\"Download\",\"readyTitle\":\"Ready to restart\",\"waitingFor\":\"Waiting for {task}\",\"updatedTo\":\"Updated to {build}\",\"switchBack\":\"This game has Kiln {from} from the test build; this installs Kiln {to}.\",\"closeGame\":\"Close the game first\",\"updateGame\":\"Update game\",\"restartingIn\":\"Restarting by itself in {seconds} s\",\"holdGame\":\"The game is running, so the launcher does not restart by itself. Restart when you like: the new Kiln goes into the game once it closes.\",\"holdLaunch\":\"The game is starting, so the launcher waits.\",\"holdWriting\":\"The save editor is writing a save, so the launcher waits.\",\"holdStudio\":\"Pack Studio has unsaved changes, so the launcher waits. Save them, then restart.\",\"holdEditor\":\"An editor has unsaved changes, so the launcher waits. Save them, then restart.\",\"lookingAtGame\":\"Looking at the game's Kiln…\",\"applying\":\"Putting Kiln {version} into the game…\",\"afterGame\":\"The game is running: Kiln {version} goes into the game when it closes.\",\"afterSteam\":\"Steam is updating the game: Kiln {version} goes in when it is done.\",\"appliedLead\":\"It came with the launcher update to {build}.\"},\"useMods\":{\"notLoadedNow\":\"{name} is not the loaded profile now\",\"stillSaving\":\"the profile is still being saved\",\"saveFailed\":\"the save before it failed\",\"changedElsewhere\":\"{name} changed elsewhere since\",\"undoneAlready\":\"it was undone already\"},\"parts\":{\"unavailable\":\"component {name} is unavailable for the {side} side\"},\"tray\":{\"menu\":{\"open\":\"Open Kiln Launcher\",\"play\":\"Play\",\"check\":\"Check for updates\",\"quit\":\"Quit\"},\"notify\":{\"updateTitle\":\"Kiln update available\",\"updateBody\":\"Kiln {build} is ready to install.\",\"readyTitle\":\"Kiln update ready\",\"readyBody\":\"Kiln {build} is downloaded. Restart the launcher to finish.\",\"modsTitle\":{\"one\":\"New version for {count} mod\",\"other\":\"New versions for {count} mods\"},\"more\":{\"one\":\"{count} more\",\"other\":\"{count} more\"},\"buildTitle\":\"Enshrouded was updated\",\"buildBody\":\"Kiln has not verified this game version yet. Open Kiln Launcher before you play.\"}}}"),
 	format: {
 		ago: {
 			justNow: "just now",
@@ -1404,7 +1449,12 @@ var Xe = {
 			andMore: "{title} and {count} more",
 			tasks: "Tasks",
 			tasksLabel: "Tasks: {label}",
-			clearFinished: "Clear finished"
+			clearFinished: "Clear finished",
+			stepOf: "Step {n} of {count}",
+			stepWaiting: "Waiting",
+			stepFailed: "Step {n} of {count} failed",
+			stepCanceled: "Step {n} of {count} canceled",
+			stepsDone: "All steps done"
 		},
 		toast: {
 			times: " ({count} times)",
@@ -1441,7 +1491,7 @@ var Xe = {
 			worldWarning: "A world you play with a test build may not load the same way on the release, and servers and players must run the same build to play together.",
 			toBeta: {
 				title: "Switch to the beta?",
-				what: "Test builds of the next release, for testing with the Kiln Discord. The launcher installs the newest one and restarts. To test its Kiln in your game, install it on the Runtime page.",
+				what: "Test builds of the next release, for testing with the Kiln Discord. The launcher installs the newest one and restarts. To test its Kiln in your game, install it when the launcher offers it after the restart.",
 				back: "You can switch back to the release here at any time.",
 				confirm: "Switch now",
 				task: "Switch to the beta"
@@ -1833,7 +1883,7 @@ var Xe = {
 			inspector: "Kiln's archive inspector cannot be used",
 			planWarning: "Launch plan warning",
 			baseTitle: "Game files this start is based on",
-			baseRestore: "To go back to exactly these files, switch off the mods that change the game's data and start the game through Kiln once (Logs, Engines: Restore the game's data).",
+			baseRestore: "To go back to exactly these files, switch off the mods that change the game's data and start the game through Kiln once (Kiln Doctor: Restore the game's data).",
 			baseVerify: "For the game's files as Steam ships them, use Verify integrity of game files in Steam.",
 			costTitle: "Slower start",
 			noteTitle: "Note",
@@ -2079,6 +2129,7 @@ var Xe = {
 		},
 		importedBackupDetail: "Pre-import safety backup: {backupId}"
 	},
+	doctor: /* @__PURE__ */ JSON.parse("{\"title\":\"Doctor\",\"noGame\":\"Add the game first so Kiln Doctor can check its folder.\",\"partial\":\"Some checks could not finish.\",\"checking\":\"Checking the game…\",\"sub\":{\"found\":{\"one\":\"Found {count} thing to look at.\",\"other\":\"Found {count} things to look at.\"},\"clean\":\"Nothing to fix.\",\"checked\":\"Checked {ago}.\"},\"checkAgain\":\"Check again\",\"unreadable\":\"Kiln Doctor couldn't check this game\",\"clean\":{\"title\":\"Kiln Doctor found nothing to fix\",\"hint\":\"If the game still won't start with mods, save a support report on the Logs page and send it to us.\"},\"running\":{\"title\":\"The game is running\",\"text\":\"Close the game before fixing or undoing a change.\"},\"steamBusy\":{\"title\":\"Steam is busy with the game\",\"text\":\"Steam is updating or checking the game's files. Wait until it's done, then check again.\"},\"level\":{\"problem\":\"Problem\",\"warning\":\"Warning\",\"info\":\"Note\"},\"fix\":\"Fix\",\"fixAria\":\"Fix: {title}\",\"openRuntime\":\"Open Runtime\",\"openPlay\":\"Open Play\",\"blocked\":\"Not now: {why}\",\"skippedLabel\":\"What Kiln Doctor couldn't check\",\"finding\":{\"game-data\":{\"title\":\"The game may need a clean copy of its data\",\"text\":\"ShroudForge and EML mods need a clean copy. Ask Steam to check the game files and replace any that differ.\",\"startup\":\"ShroudForge couldn’t use a clean copy at the last start. The backup is incomplete.\",\"missing\":\"{file} is missing.\",\"size\":\"{file} has {size} bytes. Steam lists {steamSize} bytes.\",\"different\":\"The game data differs from Steam’s copy.\",\"missingBackup\":\"The backup is incomplete because {backupFile} is missing.\",\"changedBackup\":\"The backup also differs from Steam’s copy.\"},\"outside-loader\":{\"title\":\"{loader}'s own loader stops Kiln from loading your {loader} mods\",\"text\":\"Kiln steps aside when {loader} loads from {files}. The fix moves the loader into Kiln Doctor's backups or switches off its entry in kiln/chain.ini. Undo puts it back.\"},\"chain-missing\":{\"title\":\"Kiln's chain-load list names a file that's gone\",\"text\":\"kiln/chain.ini lists {files}, but the file is gone, so every start reports it as failed. The fix switches the line off. Nothing that loads now stops loading, and Undo switches it on again.\"},\"kiln-files\":{\"foreign\":{\"title\":\"Another mod's installer replaced Kiln's dinput8.dll\",\"text\":\"dinput8.dll in the game folder isn't Kiln's now ({proxy}), so Kiln doesn't start. Open Runtime to review the repair options for Kiln {version}.\"},\"missing\":{\"title\":\"Some of Kiln's files are missing\",\"text\":\"Files missing from Kiln {version} include {files}. Open Runtime to review the repair options.\"},\"both\":{\"title\":\"Some Kiln files are missing and others have changed\",\"text\":\"Missing files – {missing}. Changed files – {changed}. Open Runtime to review the repair options for Kiln {version}.\"},\"changed\":{\"title\":\"Some of Kiln's files changed\",\"text\":\"Files changed in Kiln {version} include {files}. Open Runtime to review the repair options.\"}},\"unlisted-mods\":{\"title\":{\"one\":\"{count} mod in the game folder doesn't load\",\"other\":\"{count} mods in the game folder don't load\"},\"text\":\"On Play, you can add the following to your profile from the game folder – {mods}.\"},\"kiln-update\":{\"title\":\"Some mods need a newer Kiln\",\"text\":\"Kiln {installed} is installed. A newer version is required for {mods}.\"},\"steam-system32\":{\"title\":\"Steam runs with a Windows setting that skips Kiln\",\"text\":\"Steam picked up Windows' \\\"prefer System32\\\" rule from an updater or installer, so games it starts load Windows' own dinput8.dll instead of Kiln's. Restarting Steam clears it.\"}},\"steps\":{\"steam-system32\":\"Close the game.\\nIn Steam, open the Steam menu and pick Exit.\\nStart Steam again.\\nPress Play in the Kiln Launcher.\",\"kiln-update\":\"Update the Kiln Launcher: the update brings the newer Kiln these mods need.\"},\"change\":{\"move\":\"Moves {file} into Kiln Doctor's backups.\",\"switchOff\":\"Switches off the line {line} in kiln/chain.ini.\",\"steamVerify\":\"Steam checks the game's files and downloads the ones that differ. Kiln records the request. Only Steam changes game data.\",\"install\":\"Installs Kiln {version} into the game folder again. Files it replaces go into kiln/backups.\",\"onlyThere\":\"These mods stop running until you add them in the Library: {names}\"},\"confirm\":{\"lead\":\"Game folder — {path}\",\"listLabel\":\"What changes\",\"undo\":\"You can undo it from the Repairs list on this page.\",\"noFiles\":\"There's nothing to undo in Kiln. Steam may replace changed game files.\",\"gameClosed\":\"Keep the game closed until it's done.\",\"cancel\":\"Cancel\",\"yes\":\"Fix it\",\"working\":\"Working…\"},\"undo\":{\"title\":\"Undo this repair?\",\"yes\":\"Undo\",\"file\":\"Puts {file} back in the game folder.\",\"chain\":\"Switches {line} back on in kiln/chain.ini.\"},\"toast\":{\"done\":\"Repair complete. Checking again…\",\"waiting\":\"Asked Steam to check the game files. Kiln Doctor will check again.\",\"undone\":\"Undone.\"},\"state\":{\"done\":\"Done\",\"waiting\":\"Waiting for Steam\",\"failed\":\"Failed\",\"undone\":\"Undone\"},\"action\":{\"steam-verify\":\"Asked Steam to check the game's files\",\"set-aside-loader\":\"Set another loader aside\",\"chain-off\":\"Switched off a chain-load line\",\"steamcmd-validate\":\"SteamCMD checked a server's files\"},\"history\":{\"title\":\"Repairs\",\"sub\":\"What Kiln Doctor did in this game, newest first.\",\"byAssistant\":\"Your AI assistant requested this repair.\",\"undo\":\"Undo\",\"undoAria\":\"Undo the repair from {when}\"},\"quick\":{\"title\":\"Kiln Doctor found something before this start\",\"lead\":{\"one\":\"Kiln Doctor's quick check before Play found {count} problem that can stop your mods from loading:\",\"other\":\"Kiln Doctor's quick check before Play found {count} problems that can stop your mods from loading:\"},\"listAria\":\"What Kiln Doctor found\",\"note\":\"Nothing was changed. Fix opens Kiln Doctor, where you see the repair before anything changes. Play anyway starts the game as it is.\",\"deck\":\"Fix opens Kiln Doctor in the desktop view. Nothing changes until you confirm.\",\"playAnyway\":\"Play anyway\",\"fix\":\"Fix\",\"open\":\"Open Kiln Doctor\",\"gone\":\"Kiln Doctor finds nothing to fix there now.\"},\"restore\":{\"sub\":\"For when another mod loader left its game data in the game folder and every EML mod fails.\",\"when\":\"Kiln looks at this only when you ask. Use it when EML mods fail after another mod loader was in the game folder.\",\"check\":\"Check the game's data\",\"again\":\"Check the game's data again\",\"checking\":\"Checking the game's data…\",\"nothing\":\"Nothing to restore: the game's data has no leftover files from another loader.\",\"pointer\":\"The last start found game data Kiln can't prove it wrote. Restoring the game's data is in Kiln Doctor now.\",\"openDoctor\":\"Open Kiln Doctor\"},\"servers\":{\"title\":\"Servers on this PC\",\"sub\":\"Kiln Doctor compares each server's files with the list SteamCMD keeps.\",\"again\":\"Check the servers again\",\"state\":{\"ok\":\"Files OK\",\"differs\":\"Files differ\",\"unknown\":\"Can't compare\"},\"differs\":{\"one\":\"{count} file of this server isn't the one Steam ships. A broken or half-finished update can do that, and the server may not start.\",\"other\":\"{count} files of this server aren't the ones Steam ships. A broken or half-finished update can do that, and the server may not start.\"},\"unknown\":\"Kiln can't compare this server's files. SteamCMD can still check them.\",\"filesLabel\":\"Files of {name} that differ\",\"fileMissing\":\"{file} is missing\",\"fileSize\":\"{file} is {size}, Steam's is {steam}\",\"more\":{\"one\":\"and {count} more file\",\"other\":\"and {count} more files\"},\"runningHint\":\"The server is running. Stop it first, then Kiln Doctor can check its files.\",\"stop\":\"Stop the server first\",\"stopAria\":\"Stop {name} first\",\"stopTitle\":\"Stop {name}?\",\"stopText\":\"{name} saves the world and stops. Players on it are disconnected. You can start it again from its page.\",\"stopYes\":\"Stop the server\",\"fixAria\":\"Fix the files of {name}\",\"fixTitle\":\"Check the files of {name}?\",\"change\":\"SteamCMD checks every file of {name} against Steam's and downloads the ones that differ. It's the same check the server's Update runs.\",\"folder\":\"Folder: {dir}\",\"backup\":\"First, Kiln copies its own files next to the server program to the launcher's data folder, in case SteamCMD replaces them:\",\"backupLabel\":\"Kiln's files copied first\",\"noBackup\":\"Kiln's own files aren't Steam's, so SteamCMD leaves them alone. Nothing needs a copy.\",\"unfinished\":\"SteamCMD didn't finish the last update. Check the server files again.\",\"unsafeBackup\":\"Kiln can't safely back up its files. Check the installation and file permissions before repairing.\",\"dataMods\":\"SteamCMD may replace modded data. Start the server with its mods enabled so EML or ShroudForge can reapply them. Check the server log before joining.\",\"keeps\":\"Your worlds and settings stay. Keep the server stopped until it's done.\",\"kilnNote\":\"Kiln isn't installed again here. If Kiln's files are gone or replaced afterwards, the server's page offers Install Kiln.\",\"flowTitle\":\"Checking the files of {name}\",\"step\":\"SteamCMD checks the files\",\"flowDone\":\"SteamCMD checked the files of {name}.\",\"fixedOk\":\"They match Steam's now.\",\"stillDiffers\":{\"one\":\"{count} file still differs. Check again later, or update the server from its page.\",\"other\":\"{count} files still differ. Check again later, or update the server from its page.\"},\"kilnMissing\":\"Kiln's files in the server are gone or replaced now: install Kiln again from the server's page.\",\"waiting\":\"SteamCMD is done, but Kiln couldn't compare the files afterwards. Check again later.\",\"openServer\":\"Open the server\",\"canceled\":\"Stopped before it was done.\",\"last\":\"Kiln Doctor's last check: {state}, {ago}.\"},\"admin\":{\"title\":\"Windows settings\",\"sub\":\"Settings outside the game folder that stop Windows from loading Kiln. Changing them needs an administrator.\",\"clean\":\"Nothing in Windows' settings stops Kiln from loading.\",\"fix\":\"Fix\",\"yes\":\"Fix it\",\"uac\":\"Windows asks for an administrator's yes. If you say No there, nothing changes.\",\"undoNote\":\"Undo puts it back as it was, from the list on this page.\",\"waitingUac\":\"Waiting for Windows…\",\"declined\":\"Nothing was changed: Windows' administrator prompt was answered No.\",\"done\":\"Fixed. Undo puts it back.\",\"doneRestart\":\"Fixed. Restart Windows for it to take effect. Undo puts it back.\",\"undone\":\"Put back as it was.\",\"changeValue\":\"Changes {name} in {key} from {from} to {to}.\",\"removeValue\":\"Removes {name} ({value}) from {key}.\",\"putBack\":\"Puts back {name} in {key}: {value}.\",\"defaultValue\":\"the default value\",\"protectionBadge\":\"Lowers a protection\",\"protectionTitle\":\"Lower a Windows protection?\",\"keep\":\"Keep the protection\",\"lowerYes\":\"Lower it and fix\",\"keepNote\":\"If you keep the protection, Kiln Doctor remembers that and shows this quietly from now on. Kiln can't load into the game while it's on.\",\"keptPill\":\"Kept\",\"keptText\":\"You chose to keep this Windows protection ({ago}). Kiln can't load into the game while it's on.\",\"showAgain\":\"Show the fix again\",\"kept\":\"Kept. Kiln Doctor won't ask again.\",\"shownAgain\":\"The fix is offered again.\",\"undoTitle\":\"Changes Kiln Doctor made in Windows\",\"undoAria\":\"Undo the Windows change from {when}\",\"undoProtection\":\"This turns the Windows protection on again, so Kiln can't load into the game.\",\"ifeo-debugger\":{\"title\":\"Windows starts another program instead of the game\",\"text\":\"A debugger setting for enshrouded.exe names {program}. Windows starts that program instead of the game, so Kiln never loads. Trainers and old tools leave this behind. The fix removes this one setting.\",\"done\":\"Removed a debugger setting for the game\"},\"ifeo-verifier\":{\"title\":\"Windows' Application Verifier is on for the game\",\"text\":\"Application Verifier is a developer tool. It loads its own checks into the game, which can stop Kiln from loading. The fix switches it off for enshrouded.exe only.\",\"done\":\"Switched off Application Verifier for the game\"},\"appcompat-layer\":{\"title\":\"The game runs in a compatibility mode for all users\",\"text\":\"Windows' compatibility settings for the game (for all users) say: {flags}. A compatibility mode or \\\"run as administrator\\\" can stop Kiln from loading. The fix clears those; display settings stay.\",\"done\":\"Cleared the game's compatibility mode\"},\"knowndlls-dinput8\":{\"title\":\"Windows always loads its own dinput8.dll\",\"text\":\"dinput8.dll was added to Windows' KnownDLLs list, so the game always loads Windows' copy and never Kiln's. Windows doesn't list it by default.\",\"done\":\"Took dinput8.dll off Windows' KnownDLLs list\",\"lowers\":\"KnownDLLs is a Windows protection: DLLs on the list always load from Windows' own folder, never from a program's folder.\",\"why\":\"Kiln is a dinput8.dll in the game folder. While dinput8.dll is on the list, the game never loads Kiln.\",\"scope\":\"This takes dinput8.dll off the list, back to Windows' default, for every program on this PC. It takes effect after a restart.\",\"tick\":\"I understand this lowers a Windows protection for dinput8.dll on this PC.\"},\"mitigation-prefer-system32\":{\"title\":\"Exploit protection makes the game load Windows' DLLs first\",\"text\":\"\\\"Prefer System32 images\\\" is on for enshrouded.exe in Windows' exploit protection, so the game loads Windows' dinput8.dll instead of Kiln's.\",\"done\":\"Switched off \\\"Prefer System32 images\\\" for the game\",\"lowers\":\"\\\"Prefer System32 images\\\" is an exploit protection: the program loads DLLs from Windows' own folder before its own folder.\",\"why\":\"Kiln is a dinput8.dll in the game folder. With this on, the game never loads Kiln.\",\"scope\":\"This switches it off for enshrouded.exe only, back to Windows' default. Your other exploit protection settings stay.\",\"tick\":\"I understand this lowers an exploit protection for enshrouded.exe.\"},\"undoneRestart\":\"Put back as it was. Restart Windows for it to take effect.\"}}"),
 	mcpConfirm: {
 		heading: "Your AI assistant asks",
 		lead: "Your AI assistant wants to do this. It happens only if you say Yes.",
@@ -2105,7 +2156,11 @@ var Xe = {
 			profile_delete: "Delete the profile {profile}?",
 			library_remove: "Remove {name} {version} from the Library?",
 			pack_uninstall: "Uninstall the pack {profile}?",
-			server_mods_remove: "Remove mods from the server {server}?"
+			server_mods_remove: "Remove mods from the server {server}?",
+			doctor_steam_verify: "Ask Steam to check the game's files?",
+			doctor_set_aside: "Set {loader}'s own loader aside?",
+			doctor_chain_off: "Switch off chain-load lines to missing files?",
+			doctor_undo: "Undo Kiln Doctor's repair from {when}?"
 		},
 		line: {
 			game: "Game: {path}",
@@ -2129,8 +2184,23 @@ var Xe = {
 			byHand: "Also mods someone put on the server by hand.",
 			skillCosts: "Players whose talent trees rely on a removed mod's cheaper skills will have their whole tree reset by the game when they next join.",
 			changesCharacters: "It adds mods that change characters when players join.",
-			replaceByHand: "It replaces mods someone put on the server by hand (they go into the launcher's backups)."
+			replaceByHand: "It replaces mods someone put on the server by hand (they go into the launcher's backups).",
+			doctorSteam: "Steam checks the game's files and downloads the ones that differ. Kiln records the request. Only Steam changes game data.",
+			doctorMove: "Moves {file} into Kiln Doctor's backups.",
+			doctorSwitchOff: "Switches off the line {line} in kiln/chain.ini.",
+			doctorOnlyThere: "These mods stop running until you add them in the Library: {names}",
+			doctorUndo: "Undo on the Doctor page puts it back.",
+			doctorPutBack: "Puts {file} back in the game folder.",
+			doctorChainBack: "Switches {line} back on in kiln/chain.ini."
 		}
+	},
+	capabilityConflicts: {
+		title: "Blocked features",
+		sub: "Another module changed game code these features need. If you recognize the mod, try disabling it and restarting the game.",
+		asOf: "Reported {time}",
+		symbol: "Game function: {symbol}",
+		changedBy: "Changed by {module}",
+		path: "File: {path}"
 	}
 };
 function Ze(e) {
@@ -4120,6 +4190,7 @@ function Qi({ options: e, value: t, onChange: n, variant: r = "line", ...i }) {
 			"aria-checked": e.id === t,
 			tabIndex: e.id === t ? 0 : -1,
 			className: e.id === t ? "on" : "",
+			title: e.title,
 			onClick: () => n(e.id),
 			children: e.label
 		}, e.id)), r === "side" && o !== null && /* @__PURE__ */ j("span", {
@@ -13936,24 +14007,32 @@ function Wd(e = "name") {
 		return (e) => n.get(e.toLowerCase()) ?? gu({ name: e });
 	}, [t, e]);
 }
+// src/admin/limits.ts
+var Gd = 2 ** 31 - 1;
+function Kd(e) {
+	return typeof e == "number" && Number.isFinite(e) && e < Gd;
+}
+function qd(e, t, n) {
+	return Kd(e) ? t(e) : n();
+}
 // src/admin/pages/AdminSpawnersPage.tsx
-function Gd(e) {
-	return e ? e.min != null && e.max != null ? P("admin.spawners.outOfRange", {
-		field: Kd(e.field),
+function Jd(e) {
+	return e ? e.min != null && Kd(e.max) ? P("admin.spawners.outOfRange", {
+		field: Yd(e.field),
 		min: e.min,
 		max: e.max
 	}) : e.field === "name" || e.field === "place" || e.field === "group" ? P("admin.spawners.nameRule", {
-		field: Kd(e.field),
+		field: Yd(e.field),
 		max: e.max ?? z.nameMax
-	}) : e.above == null ? e.min == null ? P("admin.spawners.fieldMissing", { field: Kd(e.field) }) : P("admin.spawners.atLeast", {
-		field: Kd(e.field),
+	}) : e.above == null ? e.min == null ? P("admin.spawners.fieldMissing", { field: Yd(e.field) }) : P("admin.spawners.atLeast", {
+		field: Yd(e.field),
 		min: e.min
 	}) : P("admin.spawners.above", {
-		field: Kd(e.field),
+		field: Yd(e.field),
 		min: e.above
 	}) : null;
 }
-function Kd(e) {
+function Yd(e) {
 	switch (e) {
 		case "name": return P("admin.spawners.name");
 		case "what": return P("admin.spawners.what");
@@ -13975,7 +14054,7 @@ function Kd(e) {
 		default: return e;
 	}
 }
-function qd({ value: e, onChange: t, onStrength: n, id: r }) {
+function Xd({ value: e, onChange: t, onStrength: n, id: r }) {
 	let i = F();
 	return /* @__PURE__ */ j(Ud, {
 		id: r,
@@ -13985,7 +14064,7 @@ function qd({ value: e, onChange: t, onStrength: n, id: r }) {
 		onStrength: n
 	});
 }
-function Jd(e, t, n = {}) {
+function Zd(e, t, n = {}) {
 	let r = F(), [i, a] = w(""), [o, s] = w(ao(null)), c = n.players !== !1 && e[0] ? `p:${e[0].entity}` : t[0] ? `pl:${t[0].name}` : "coords", l = i || c, u = [
 		...n.players === !1 ? [] : e.map((e) => ({
 			value: `p:${e.entity}`,
@@ -14032,7 +14111,7 @@ function Jd(e, t, n = {}) {
 		}
 	};
 }
-function Yd({ level: e, health: t, damage: n, onChange: r }) {
+function Qd({ level: e, health: t, damage: n, onChange: r }) {
 	let i = F(), a = i("admin.spawners.gameValue");
 	return /* @__PURE__ */ M("div", {
 		className: "ka-inline",
@@ -14085,15 +14164,15 @@ function Yd({ level: e, health: t, damage: n, onChange: r }) {
 		]
 	});
 }
-function Xd() {
+function $d() {
 	return R("places_list", {}, {
 		enabled: B("places_list"),
 		staleTime: 1e4
 	});
 }
-var Zd = (e, t) => e == null ? "-" : e <= t ? P("admin.spawners.soon") : P("admin.spawners.inDur", { dur: Ua((e - t) / 1e3) });
-function Qd() {
-	let e = F(), t = $a(), n = Xd(), r = R("spawners_list", {}, { refetchInterval: 1e4 }), i = yr("spawners"), a = br(r.data, i), [o, s] = w(null), c = i?.alive ?? a.reduce((e, t) => e + t.status.alive, 0), l = B("spawners_set"), u = B("places_set");
+var ef = (e, t) => e == null ? "-" : e <= t ? P("admin.spawners.soon") : P("admin.spawners.inDur", { dur: Ua((e - t) / 1e3) });
+function tf() {
+	let e = F(), t = $a(), n = $d(), r = R("spawners_list", {}, { refetchInterval: 1e4 }), i = yr("spawners"), a = br(r.data, i), [o, s] = w(null), c = i?.alive ?? a.reduce((e, t) => e + t.status.alive, 0), l = B("spawners_set"), u = B("places_set");
 	return /* @__PURE__ */ M(Na, { children: [
 		/* @__PURE__ */ j(mi, {
 			title: e("admin.spawners.title"),
@@ -14117,11 +14196,11 @@ function Qd() {
 						gap: 22,
 						minWidth: 0
 					},
-					children: [/* @__PURE__ */ j($d, {
+					children: [/* @__PURE__ */ j(nf, {
 						rows: a,
 						error: r.error?.message,
 						onEdit: s
-					}), /* @__PURE__ */ j(tf, {
+					}), /* @__PURE__ */ j(af, {
 						players: t,
 						places: n.data ?? []
 					})]
@@ -14132,13 +14211,13 @@ function Qd() {
 						minWidth: 0
 					},
 					children: [
-						o && l ? /* @__PURE__ */ j(ef, {
+						o && l ? /* @__PURE__ */ j(rf, {
 							spawner: o === "new" ? null : o,
 							players: t,
 							places: n.data ?? [],
 							onDone: () => s(null)
 						}, o === "new" ? "new" : o.id) : null,
-						/* @__PURE__ */ j(nf, {
+						/* @__PURE__ */ j(of, {
 							players: t,
 							places: n.data ?? []
 						}),
@@ -14152,7 +14231,7 @@ function Qd() {
 		})
 	] });
 }
-function $d({ rows: e, error: t, onEdit: n }) {
+function nf({ rows: e, error: t, onEdit: n }) {
 	let r = F(), i = Xa(1e3), a = Wd(), o = B("spawners_set"), s = B("spawners_reset"), c = B("spawners_remove"), l = L("spawners_set", {
 		invalidates: ["spawners_list"],
 		onError: (e) => X(e)
@@ -14242,7 +14321,7 @@ function $d({ rows: e, error: t, onEdit: n }) {
 					key: "r",
 					header: r("admin.spawners.nextRespawn"),
 					width: "110px",
-					render: (e) => Zd(e.status.nextRespawnAt, i)
+					render: (e) => ef(e.status.nextRespawnAt, i)
 				},
 				...o ? [{
 					key: "on",
@@ -14292,7 +14371,7 @@ function $d({ rows: e, error: t, onEdit: n }) {
 		})]
 	});
 }
-function ef({ spawner: e, players: t, places: n, onDone: r }) {
+function rf({ spawner: e, players: t, places: n, onDone: r }) {
 	let i = F(), [a, o] = w(() => e ? {
 		id: e.id,
 		name: e.name,
@@ -14317,7 +14396,7 @@ function ef({ spawner: e, players: t, places: n, onDone: r }) {
 		radius: z.radius.default,
 		spread: z.spread.default,
 		enabled: !0
-	}), s = Jd(t, n), [c, l] = w(!1);
+	}), s = Zd(t, n), [c, l] = w(!1);
 	e && !c && (l(!0), s.set(e));
 	let u = L("spawners_set", {
 		invalidates: ["spawners_list"],
@@ -14346,7 +14425,7 @@ function ef({ spawner: e, players: t, places: n, onDone: r }) {
 				/* @__PURE__ */ j(U, {
 					label: i("admin.spawners.what"),
 					hint: i("admin.spawners.whatHint"),
-					children: /* @__PURE__ */ j(qd, {
+					children: /* @__PURE__ */ j(Xd, {
 						value: a.what,
 						onChange: (e) => d({ what: e }),
 						onStrength: d
@@ -14415,7 +14494,7 @@ function ef({ spawner: e, players: t, places: n, onDone: r }) {
 						onCommit: (e) => d({ radius: e ?? 0 })
 					})
 				}),
-				/* @__PURE__ */ j(Yd, {
+				/* @__PURE__ */ j(Qd, {
 					level: a.level ?? null,
 					health: a.health ?? null,
 					damage: a.damage ?? null,
@@ -14450,7 +14529,7 @@ function ef({ spawner: e, players: t, places: n, onDone: r }) {
 									z: void 0
 								} : e
 							}, n = hr(t);
-							if (n) return X({ message: Gd(n) });
+							if (n) return X({ message: Jd(n) });
 							u.mutate(t);
 						},
 						children: i("common.save")
@@ -14464,8 +14543,8 @@ function ef({ spawner: e, players: t, places: n, onDone: r }) {
 		})
 	});
 }
-function tf({ players: e, places: t, at: n }) {
-	let r = F(), [i, a] = w(""), [o, s] = w(""), [c, l] = w(null), u = Jd(e, [], {}), d = I("teleport"), f = B("places_set"), p = B("places_remove"), m = L("places_set", {
+function af({ players: e, places: t, at: n }) {
+	let r = F(), [i, a] = w(""), [o, s] = w(""), [c, l] = w(null), u = Zd(e, [], {}), d = I("teleport"), f = B("places_set"), p = B("places_remove"), m = L("places_set", {
 		invalidates: ["places_list"],
 		onSuccess: () => {
 			Y(r("admin.spawners.placeSaved", { name: i })), a(""), s("");
@@ -14516,7 +14595,7 @@ function tf({ players: e, places: t, at: n }) {
 							disabled: t.length >= z.places,
 							onClick: () => {
 								let e = fr(i);
-								if (e) return X({ message: Gd(e) });
+								if (e) return X({ message: Jd(e) });
 								if (o.length > z.noteMax) return X({ message: r("admin.spawners.noteLong", { max: z.noteMax }) });
 								let t = n ?? u.resolve();
 								!t || "place" in t || m.mutate({
@@ -14609,12 +14688,12 @@ function tf({ players: e, places: t, at: n }) {
 		})
 	});
 }
-function nf({ players: e, places: t }) {
+function of({ players: e, places: t }) {
 	let n = F(), [r, i] = w(""), [a, o] = w(1), [s, c] = w({
 		level: null,
 		health: null,
 		damage: null
-	}), l = Jd(e, t), u = B("creature_spawn"), d = L("creature_spawn", {
+	}), l = Zd(e, t), u = B("creature_spawn"), d = L("creature_spawn", {
 		onSuccess: (e) => Y(n("admin.creatures.spawned", {
 			n: e.entities.length,
 			list: e.entities.join(", ")
@@ -14623,8 +14702,8 @@ function nf({ players: e, places: t }) {
 	});
 	if (!u) return null;
 	let f = () => {
-		if (!r.trim()) return X({ message: Gd({ field: "what" }) });
-		if (a < z.summonCount.min || a > z.summonCount.max) return X({ message: Gd({
+		if (!r.trim()) return X({ message: Jd({ field: "what" }) });
+		if (a < z.summonCount.min || a > z.summonCount.max) return X({ message: Jd({
 			field: "count",
 			...z.summonCount
 		}) });
@@ -14646,7 +14725,7 @@ function nf({ players: e, places: t }) {
 			children: [
 				/* @__PURE__ */ j(U, {
 					label: n("admin.spawners.what"),
-					children: /* @__PURE__ */ j(qd, {
+					children: /* @__PURE__ */ j(Xd, {
 						value: r,
 						onChange: i,
 						onStrength: (e) => c((t) => ({
@@ -14675,7 +14754,7 @@ function nf({ players: e, places: t }) {
 						})
 					})]
 				}),
-				/* @__PURE__ */ j(Yd, {
+				/* @__PURE__ */ j(Qd, {
 					...s,
 					onChange: (e) => c((t) => ({
 						...t,
@@ -14695,8 +14774,8 @@ function nf({ players: e, places: t }) {
 		})
 	});
 }
-var rf = Za(Qd), af = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/;
-function of() {
+var sf = Za(tf), cf = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/;
+function lf() {
 	let e = F(), t = Nn(), n = _o(), r = Kn(n), i = t.state?.players ?? [], a = qr(), [s, c] = w(""), l = s || (i[0] ? `p:${i[0].entity}` : "coords"), [u, d] = w(ao(null)), [f, p] = w(1), [m, h] = w(3), [g, _] = w({
 		level: null,
 		health: null,
@@ -14765,9 +14844,9 @@ function of() {
 			if (e.error) return X({ message: e.error });
 			r = e.pos;
 		}
-		if (!Number.isInteger(n) || n < 1 || n > z.summonCount.max) return X({ message: e("admin.spawn.countRange", { max: z.summonCount.max }) });
-		if (!af.test(t.guid)) return X({ message: e("admin.spawn.notGuid") });
-		let a = Gd(mr(g));
+		if (!Number.isInteger(n) || n < 1 || n > z.summonCount.max) return X({ message: qd(z.summonCount.max, (t) => e("admin.spawn.countRange", { max: t }), () => e("admin.spawn.countMin")) });
+		if (!cf.test(t.guid)) return X({ message: e("admin.spawn.notGuid") });
+		let a = Jd(mr(g));
 		if (a) return X({ message: a });
 		let o = Object.fromEntries(Object.entries(g).filter(([, e]) => e != null)), s = g.level != null || g.health != null && g.health !== 1 || g.damage != null && g.damage !== 1;
 		T.mutate({
@@ -14791,7 +14870,7 @@ function of() {
 			},
 			onError: (e) => X(e)
 		});
-	}, re = (e) => gu(O.find((t) => t.guid.toLowerCase() === e.guid.toLowerCase()) ?? { name: e.name }).name, ie = (e) => r.enemyLabels[e.guid] ?? re(e), ae = () => te && af.test(te.guid) ? te : null, k = t.state?.spawned ?? 0;
+	}, re = (e) => gu(O.find((t) => t.guid.toLowerCase() === e.guid.toLowerCase()) ?? { name: e.name }).name, ie = (e) => r.enemyLabels[e.guid] ?? re(e), ae = () => te && cf.test(te.guid) ? te : null, k = t.state?.spawned ?? 0;
 	return /* @__PURE__ */ M(Na, {
 		fill: !0,
 		children: [
@@ -14893,7 +14972,7 @@ function of() {
 									})
 								})]
 							}),
-							/* @__PURE__ */ j(Yd, {
+							/* @__PURE__ */ j(Qd, {
 								...g,
 								onChange: (e) => _((t) => ({
 									...t,
@@ -15002,7 +15081,7 @@ function of() {
 		]
 	});
 }
-var sf = Za(of), cf = (e, t, n, r, i, a) => ({
+var uf = Za(lf), df = (e, t, n, r, i, a) => ({
 	key: e,
 	group: t,
 	label: n,
@@ -15010,20 +15089,20 @@ var sf = Za(of), cf = (e, t, n, r, i, a) => ({
 	min: r,
 	max: i,
 	hint: a
-}), lf = (e, t, n, r) => ({
+}), ff = (e, t, n, r) => ({
 	key: e,
 	group: t,
 	label: n,
 	kind: "bool",
 	hint: r
-}), uf = (e, t, n, r, i) => ({
+}), pf = (e, t, n, r, i) => ({
 	key: e,
 	group: t,
 	label: n,
 	kind: "enum",
 	options: r,
 	hint: i
-}), df = (e, t, n, r, i, a) => ({
+}), mf = (e, t, n, r, i, a) => ({
 	key: e,
 	group: t,
 	label: n,
@@ -15031,30 +15110,30 @@ var sf = Za(of), cf = (e, t, n, r, i, a) => ({
 	min: r,
 	max: i,
 	hint: a
-}), ff = () => P("admin.gameSettings.minutes"), pf = [
-	cf("playerHealthFactor", "Player", () => P("admin.gameSettings.playerHealthFactor"), .25, 4),
-	cf("playerManaFactor", "Player", () => P("admin.gameSettings.playerManaFactor"), .25, 4),
-	cf("playerStaminaFactor", "Player", () => P("admin.gameSettings.playerStaminaFactor"), .25, 4),
-	cf("playerBodyHeatFactor", "Player", () => P("admin.gameSettings.playerBodyHeatFactor"), .5, 2, () => P("admin.gameSettings.playerBodyHeatFactorHint")),
-	cf("playerDivingTimeFactor", "Player", () => P("admin.gameSettings.playerDivingTimeFactor"), .75, 2),
-	cf("shroudTimeFactor", "Player", () => P("admin.gameSettings.shroudTimeFactor"), .5, 2),
-	lf("enableDurability", "Survival", () => P("admin.gameSettings.enableDurability")),
-	lf("enableStarvingDebuff", "Survival", () => P("admin.gameSettings.enableStarvingDebuff")),
-	cf("foodBuffDurationFactor", "Survival", () => P("admin.gameSettings.foodBuffDurationFactor"), .5, 2),
-	df("fromHungerToStarving", "Survival", () => P("admin.gameSettings.fromHungerToStarving"), 5, 20, ff),
-	uf("tombstoneMode", "Survival", () => P("admin.gameSettings.tombstoneMode"), [
+}), hf = () => P("admin.gameSettings.minutes"), gf = [
+	df("playerHealthFactor", "Player", () => P("admin.gameSettings.playerHealthFactor"), .25, 4),
+	df("playerManaFactor", "Player", () => P("admin.gameSettings.playerManaFactor"), .25, 4),
+	df("playerStaminaFactor", "Player", () => P("admin.gameSettings.playerStaminaFactor"), .25, 4),
+	df("playerBodyHeatFactor", "Player", () => P("admin.gameSettings.playerBodyHeatFactor"), .5, 2, () => P("admin.gameSettings.playerBodyHeatFactorHint")),
+	df("playerDivingTimeFactor", "Player", () => P("admin.gameSettings.playerDivingTimeFactor"), .75, 2),
+	df("shroudTimeFactor", "Player", () => P("admin.gameSettings.shroudTimeFactor"), .5, 2),
+	ff("enableDurability", "Survival", () => P("admin.gameSettings.enableDurability")),
+	ff("enableStarvingDebuff", "Survival", () => P("admin.gameSettings.enableStarvingDebuff")),
+	df("foodBuffDurationFactor", "Survival", () => P("admin.gameSettings.foodBuffDurationFactor"), .5, 2),
+	mf("fromHungerToStarving", "Survival", () => P("admin.gameSettings.fromHungerToStarving"), 5, 20, hf),
+	pf("tombstoneMode", "Survival", () => P("admin.gameSettings.tombstoneMode"), [
 		"AddBackpackMaterials",
 		"Everything",
 		"NoTombstone"
 	], () => P("admin.gameSettings.tombstoneModeHint")),
-	lf("enableGliderTurbulences", "Survival", () => P("admin.gameSettings.enableGliderTurbulences")),
-	uf("weatherFrequency", "World", () => P("admin.gameSettings.weatherFrequency"), [
+	ff("enableGliderTurbulences", "Survival", () => P("admin.gameSettings.enableGliderTurbulences")),
+	pf("weatherFrequency", "World", () => P("admin.gameSettings.weatherFrequency"), [
 		"Disabled",
 		"Rare",
 		"Normal",
 		"Often"
 	]),
-	uf("randomSpawnerAmount", "World", () => P("admin.gameSettings.randomSpawnerAmount"), [
+	pf("randomSpawnerAmount", "World", () => P("admin.gameSettings.randomSpawnerAmount"), [
 		"Few",
 		"Normal",
 		"Many",
@@ -15070,42 +15149,42 @@ var sf = Za(of), cf = (e, t, n, r, i, a) => ({
 		max: 11,
 		hint: () => P("admin.gameSettings.flameLevelFogRemovalHint")
 	},
-	df("dayTimeDuration", "Time", () => P("admin.gameSettings.dayTimeDuration"), 2, 60, ff),
-	df("nightTimeDuration", "Time", () => P("admin.gameSettings.nightTimeDuration"), 2, 60, ff),
-	cf("miningDamageFactor", "Rates", () => P("admin.gameSettings.miningDamageFactor"), .5, 2),
-	cf("plantGrowthSpeedFactor", "Rates", () => P("admin.gameSettings.plantGrowthSpeedFactor"), .25, 2),
-	cf("resourceDropStackAmountFactor", "Rates", () => P("admin.gameSettings.resourceDropStackAmountFactor"), .25, 2),
-	cf("factoryProductionSpeedFactor", "Rates", () => P("admin.gameSettings.factoryProductionSpeedFactor"), .25, 2),
-	cf("perkUpgradeRecyclingFactor", "Rates", () => P("admin.gameSettings.perkUpgradeRecyclingFactor"), 0, 1),
-	cf("perkCostFactor", "Rates", () => P("admin.gameSettings.perkCostFactor"), .25, 2),
-	cf("experienceCombatFactor", "Rates", () => P("admin.gameSettings.experienceCombatFactor"), .25, 2),
-	cf("experienceMiningFactor", "Rates", () => P("admin.gameSettings.experienceMiningFactor"), 0, 2),
-	cf("experienceExplorationQuestsFactor", "Rates", () => P("admin.gameSettings.experienceExplorationQuestsFactor"), .25, 2),
-	uf("aggroPoolAmount", "Enemies", () => P("admin.gameSettings.aggroPoolAmount"), [
+	mf("dayTimeDuration", "Time", () => P("admin.gameSettings.dayTimeDuration"), 2, 60, hf),
+	mf("nightTimeDuration", "Time", () => P("admin.gameSettings.nightTimeDuration"), 2, 60, hf),
+	df("miningDamageFactor", "Rates", () => P("admin.gameSettings.miningDamageFactor"), .5, 2),
+	df("plantGrowthSpeedFactor", "Rates", () => P("admin.gameSettings.plantGrowthSpeedFactor"), .25, 2),
+	df("resourceDropStackAmountFactor", "Rates", () => P("admin.gameSettings.resourceDropStackAmountFactor"), .25, 2),
+	df("factoryProductionSpeedFactor", "Rates", () => P("admin.gameSettings.factoryProductionSpeedFactor"), .25, 2),
+	df("perkUpgradeRecyclingFactor", "Rates", () => P("admin.gameSettings.perkUpgradeRecyclingFactor"), 0, 1),
+	df("perkCostFactor", "Rates", () => P("admin.gameSettings.perkCostFactor"), .25, 2),
+	df("experienceCombatFactor", "Rates", () => P("admin.gameSettings.experienceCombatFactor"), .25, 2),
+	df("experienceMiningFactor", "Rates", () => P("admin.gameSettings.experienceMiningFactor"), 0, 2),
+	df("experienceExplorationQuestsFactor", "Rates", () => P("admin.gameSettings.experienceExplorationQuestsFactor"), .25, 2),
+	pf("aggroPoolAmount", "Enemies", () => P("admin.gameSettings.aggroPoolAmount"), [
 		"Few",
 		"Normal",
 		"Many",
 		"Extreme"
 	]),
-	cf("enemyDamageFactor", "Enemies", () => P("admin.gameSettings.enemyDamageFactor"), .25, 2.5),
-	cf("enemyHealthFactor", "Enemies", () => P("admin.gameSettings.enemyHealthFactor"), .25, 4),
-	cf("enemyStaminaFactor", "Enemies", () => P("admin.gameSettings.enemyStaminaFactor"), .5, 2),
-	cf("enemyPerceptionRangeFactor", "Enemies", () => P("admin.gameSettings.enemyPerceptionRangeFactor"), .5, 2),
-	cf("bossDamageFactor", "Enemies", () => P("admin.gameSettings.bossDamageFactor"), .2, 5),
-	cf("bossHealthFactor", "Enemies", () => P("admin.gameSettings.bossHealthFactor"), .2, 4),
-	cf("threatBonus", "Enemies", () => P("admin.gameSettings.threatBonus"), .25, 4),
-	lf("pacifyAllEnemies", "Enemies", () => P("admin.gameSettings.pacifyAllEnemies"), () => P("admin.gameSettings.pacifyAllEnemiesHint")),
-	uf("curseModifier", "Enemies", () => P("admin.gameSettings.curseModifier"), [
+	df("enemyDamageFactor", "Enemies", () => P("admin.gameSettings.enemyDamageFactor"), .25, 2.5),
+	df("enemyHealthFactor", "Enemies", () => P("admin.gameSettings.enemyHealthFactor"), .25, 4),
+	df("enemyStaminaFactor", "Enemies", () => P("admin.gameSettings.enemyStaminaFactor"), .5, 2),
+	df("enemyPerceptionRangeFactor", "Enemies", () => P("admin.gameSettings.enemyPerceptionRangeFactor"), .5, 2),
+	df("bossDamageFactor", "Enemies", () => P("admin.gameSettings.bossDamageFactor"), .2, 5),
+	df("bossHealthFactor", "Enemies", () => P("admin.gameSettings.bossHealthFactor"), .2, 4),
+	df("threatBonus", "Enemies", () => P("admin.gameSettings.threatBonus"), .25, 4),
+	ff("pacifyAllEnemies", "Enemies", () => P("admin.gameSettings.pacifyAllEnemies"), () => P("admin.gameSettings.pacifyAllEnemiesHint")),
+	pf("curseModifier", "Enemies", () => P("admin.gameSettings.curseModifier"), [
 		"Easy",
 		"Normal",
 		"Hard"
 	]),
-	uf("tamingStartleRepercussion", "Other", () => P("admin.gameSettings.tamingStartleRepercussion"), [
+	pf("tamingStartleRepercussion", "Other", () => P("admin.gameSettings.tamingStartleRepercussion"), [
 		"KeepProgress",
 		"LoseSomeProgress",
 		"LoseAllProgress"
 	]),
-	uf("fishingDifficulty", "Other", () => P("admin.gameSettings.fishingDifficulty"), [
+	pf("fishingDifficulty", "Other", () => P("admin.gameSettings.fishingDifficulty"), [
 		"VeryEasy",
 		"Easy",
 		"Normal",
@@ -15113,7 +15192,7 @@ var sf = Za(of), cf = (e, t, n, r, i, a) => ({
 		"VeryHard"
 	])
 ];
-function mf(e) {
+function _f(e) {
 	switch (e) {
 		case "Player": return P("admin.gameSettings.group.player");
 		case "Survival": return P("admin.gameSettings.group.survival");
@@ -15125,7 +15204,7 @@ function mf(e) {
 		default: return e;
 	}
 }
-function hf(e) {
+function vf(e) {
 	switch (e) {
 		case "AddBackpackMaterials": return P("admin.gameSettings.option.addBackpackMaterials");
 		case "Everything": return P("admin.gameSettings.option.everything");
@@ -15148,11 +15227,11 @@ function hf(e) {
 		default: return String(e).replace(/([a-z])([A-Z])/g, "$1 $2").replace(/^./, (e) => e.toUpperCase());
 	}
 }
-var gf = 6e10;
-function _f(e, t) {
+var yf = 6e10;
+function bf(e, t) {
 	return !t || Object.keys(t).length === 0 ? e : e.filter((e) => e.key in t);
 }
-function vf(e, t) {
+function xf(e, t) {
 	if (!t || !Number.isFinite(t.min) || !Number.isFinite(t.max) || t.min > t.max) return e;
 	if (e.kind === "factor") {
 		let n = (e) => Math.round(e * 1e6) / 1e6;
@@ -15163,7 +15242,7 @@ function vf(e, t) {
 		};
 	}
 	if (e.kind === "int" || e.kind === "minutes") {
-		let n = e.kind === "minutes" ? gf : 1, r = Math.ceil(t.min / n - 1e-9), i = Math.floor(t.max / n + 1e-9);
+		let n = e.kind === "minutes" ? yf : 1, r = Math.ceil(t.min / n - 1e-9), i = Math.floor(t.max / n + 1e-9);
 		return r <= i ? {
 			...e,
 			min: r,
@@ -15172,7 +15251,7 @@ function vf(e, t) {
 	}
 	return e;
 }
-function yf(e, t, n) {
+function Sf(e, t, n) {
 	let { min: r = 0, max: i = 0 } = e, a = e.label();
 	switch (e.kind) {
 		case "bool": return typeof t == "boolean" ? { value: t } : { error: P("admin.gameSettings.errOnOff", { label: a }) };
@@ -15194,9 +15273,75 @@ function yf(e, t, n) {
 		}) } : { value: Math.round(t * 1e3) / 1e3 };
 	}
 }
-var bf = (e, t) => e.kind === "minutes" && typeof t == "number" ? Math.round(t / gf) : t;
+var Cf = (e, t) => e.kind === "minutes" && typeof t == "number" ? Math.round(t / yf) : t, wf = () => void 0;
+function Tf() {
+	let e = _o(), t = (Yt().useWorldReset ?? wf)(e);
+	return /* @__PURE__ */ j(Ef, { reset: t });
+}
+function Ef({ reset: e, open: t = !1 }) {
+	let n = F(), [r, i] = w(t), [a, o] = w(!0);
+	return e ? e.kind === "local" ? /* @__PURE__ */ M(H, {
+		title: n("admin.world.reset.title"),
+		"data-testid": "world-reset",
+		"data-kind": "local",
+		actions: /* @__PURE__ */ j(V, {
+			size: "s",
+			variant: "danger",
+			disabled: e.busy,
+			title: e.busy ? n("admin.world.reset.busy") : void 0,
+			onClick: () => {
+				o(!0), i(!0);
+			},
+			children: n("admin.world.reset.button")
+		}),
+		children: [/* @__PURE__ */ j("p", {
+			className: "k-hint",
+			children: n("admin.world.reset.text")
+		}), /* @__PURE__ */ j(Ni, {
+			open: r,
+			onClose: () => i(!1),
+			title: n("admin.world.reset.dialogTitle", { name: e.name }),
+			word: e.name,
+			action: n("admin.world.reset.action"),
+			disabled: e.busy,
+			onConfirm: () => {
+				e.reset({ startAfter: a });
+			},
+			message: /* @__PURE__ */ M("div", {
+				className: "k-stack",
+				"data-testid": "world-reset-dialog",
+				children: [
+					/* @__PURE__ */ j("p", { children: n("admin.world.reset.dialogIntro") }),
+					/* @__PURE__ */ M("ol", { children: [
+						e.running && /* @__PURE__ */ j("li", { children: n("admin.world.reset.stepStop") }),
+						/* @__PURE__ */ j("li", { children: n("admin.world.reset.stepBackup") }),
+						/* @__PURE__ */ j("li", { children: n("admin.world.reset.stepDelete") })
+					] }),
+					/* @__PURE__ */ j(G, {
+						checked: a,
+						onChange: o,
+						label: n("admin.world.reset.startAfter")
+					})
+				]
+			})
+		})]
+	}) : /* @__PURE__ */ j(H, {
+		title: n("admin.world.reset.title"),
+		"data-testid": "world-reset",
+		"data-kind": e.kind,
+		actions: e.kind === "rented" && e.openPanel ? /* @__PURE__ */ j(V, {
+			size: "s",
+			onClick: e.openPanel,
+			children: n("admin.world.reset.openPanel")
+		}) : void 0,
+		children: /* @__PURE__ */ j("p", {
+			className: "k-hint",
+			children: e.kind === "rented" ? n("admin.world.reset.rentedText") : n("admin.world.reset.remoteText")
+		})
+	}) : null;
+}
 // src/admin/pages/AdminWorldPage.tsx
-function xf() {
+function Df() {
 	let e = F();
 	return /* @__PURE__ */ M(Na, { children: [
 		/* @__PURE__ */ j(mi, {
@@ -15209,21 +15354,22 @@ function xf() {
 			children: [/* @__PURE__ */ j(Qa, {
 				ops: ["time_get", "time_set"],
 				what: e("admin.world.timeOfDay"),
-				children: /* @__PURE__ */ j(wf, {})
+				children: /* @__PURE__ */ j(Af, {})
 			}), /* @__PURE__ */ j(Qa, {
 				ops: "broadcast",
 				what: e("admin.world.broadcast"),
-				children: /* @__PURE__ */ j(Tf, {})
+				children: /* @__PURE__ */ j(jf, {})
 			})]
 		}),
 		/* @__PURE__ */ j(Qa, {
 			ops: ["settings_get", "settings_set"],
 			what: e("admin.world.liveSettings"),
-			children: /* @__PURE__ */ j(Ef, {})
-		})
+			children: /* @__PURE__ */ j(Mf, {})
+		}),
+		/* @__PURE__ */ j(Tf, {})
 	] });
 }
-var Sf = [
+var Of = [
 	6,
 	9,
 	12,
@@ -15231,7 +15377,7 @@ var Sf = [
 	22,
 	0
 ];
-function Cf(e, t) {
+function kf(e, t) {
 	switch (e) {
 		case 6: return t("admin.world.dawn");
 		case 9: return t("admin.world.morning");
@@ -15241,7 +15387,7 @@ function Cf(e, t) {
 		default: return t("admin.world.midnight");
 	}
 }
-function wf() {
+function Af() {
 	let e = F(), t = _o(), n = l(), r = R("time_get", {}, { refetchInterval: 4e3 }), i = L("time_set", {
 		onSuccess: (r) => {
 			n.setQueriesData({ queryKey: [
@@ -15283,7 +15429,7 @@ function wf() {
 						children: m?.clock ?? "--:--"
 					}), /* @__PURE__ */ j("div", {
 						className: "k-row",
-						children: Sf.map((t) => /* @__PURE__ */ j(V, {
+						children: Of.map((t) => /* @__PURE__ */ j(V, {
 							size: "s",
 							variant: "secondary",
 							disabled: i.isPending,
@@ -15291,7 +15437,7 @@ function wf() {
 								hours: t,
 								...f
 							}),
-							children: Cf(t, e)
+							children: kf(t, e)
 						}, t))
 					})]
 				}),
@@ -15348,7 +15494,7 @@ function wf() {
 		})
 	});
 }
-function Tf() {
+function jf() {
 	let e = F(), [t, n] = w(""), r = L("broadcast", {
 		onSuccess: (t) => {
 			Y(e("admin.world.sentTo", { count: t.delivered })), n("");
@@ -15390,16 +15536,16 @@ function Tf() {
 		})
 	});
 }
-function Ef() {
+function Mf() {
 	let e = F(), t = _o(), n = l(), r = R("settings_get", {}, { staleTime: 1e4 }), [i, a] = w(/* @__PURE__ */ new Set()), [o, s] = w({}), c = L("settings_set"), u = L("settings_save", {
 		onSuccess: () => Y(e("admin.world.savedConfig")),
 		onError: (e) => X(e)
 	}), d = I("settings_save"), f = r.data?.ranges, p = r.data?.values, m = x(() => {
 		let e = /* @__PURE__ */ new Map();
-		for (let t of _f(pf, p).map((e) => vf(e, f?.[e.key]))) e.set(t.group, [...e.get(t.group) ?? [], t]);
+		for (let t of bf(gf, p).map((e) => xf(e, f?.[e.key]))) e.set(t.group, [...e.get(t.group) ?? [], t]);
 		return [...e.entries()];
 	}, [f, p]), h = r.data?.values ?? {}, g = (r, i) => {
-		let o = yf(r, r.kind === "minutes" && typeof i == "number" ? Math.round(i) * gf : r.kind === "int" && typeof i == "number" ? Math.round(i) : i, h[r.key]);
+		let o = Sf(r, r.kind === "minutes" && typeof i == "number" ? Math.round(i) * yf : r.kind === "int" && typeof i == "number" ? Math.round(i) : i, h[r.key]);
 		if (o.error) return s((e) => ({
 			...e,
 			[r.key]: o.error
@@ -15421,7 +15567,7 @@ function Ef() {
 					}
 				}), Y(e("admin.world.settingNow", {
 					label: r.label(),
-					value: r.kind === "minutes" ? e("admin.world.minutesValue", { n: Math.round(Number(i.after) / gf) }) : hf(String(i.after))
+					value: r.kind === "minutes" ? e("admin.world.minutesValue", { n: Math.round(Number(i.after) / yf) }) : vf(String(i.after))
 				}));
 			},
 			onError: (e) => s((t) => ({
@@ -15481,10 +15627,10 @@ function Ef() {
 							letterSpacing: ".08em",
 							fontSize: 11
 						},
-						children: mf(e)
+						children: _f(e)
 					}), /* @__PURE__ */ j("div", {
 						className: "ka-setting-group",
-						children: t.map((e) => /* @__PURE__ */ j(Df, {
+						children: t.map((e) => /* @__PURE__ */ j(Nf, {
 							spec: e,
 							value: h[e.key],
 							busy: i.has(e.key),
@@ -15497,7 +15643,7 @@ function Ef() {
 		]
 	});
 }
-function Df({ spec: e, value: t, busy: n, error: r, onChange: i }) {
+function Nf({ spec: e, value: t, busy: n, error: r, onChange: i }) {
 	let a = F(), o = e.label(), s = /* @__PURE__ */ M("div", {
 		className: "ka-setting-lbl",
 		children: [/* @__PURE__ */ j("b", { children: o }), r ? /* @__PURE__ */ j("small", {
@@ -15528,11 +15674,11 @@ function Df({ spec: e, value: t, busy: n, error: r, onChange: i }) {
 			disabled: n,
 			options: r.map((e) => ({
 				value: e,
-				label: hf(e)
+				label: vf(e)
 			}))
 		});
 	} else {
-		let r = Number(bf(e, t)), a = e.kind === "factor" ? .05 : 1;
+		let r = Number(Cf(e, t)), a = e.kind === "factor" ? .05 : 1;
 		c = /* @__PURE__ */ j(bi, {
 			"aria-label": o,
 			value: r,
@@ -15549,34 +15695,34 @@ function Df({ spec: e, value: t, busy: n, error: r, onChange: i }) {
 		children: [s, c]
 	});
 }
-var Of = Za(xf), kf = ["server_stats", "combat_tally"], Af = ["tally"];
-function jf(e) {
+var Pf = Za(Df), Ff = ["server_stats", "combat_tally"], If = ["tally"];
+function Lf(e) {
 	return {
 		serverStats: () => e("server_stats"),
 		combatTally: () => e("combat_tally"),
 		combatTallyReset: () => e("combat_tally", { reset: !0 })
 	};
 }
-function Mf(e) {
+function Rf(e) {
 	let t = Pn(e);
-	return x(() => jf(t), [t]);
+	return x(() => Lf(t), [t]);
 }
-var Nf = /* @__PURE__ */ new Map();
-function Pf(e, t) {
+var zf = /* @__PURE__ */ new Map();
+function Bf(e, t) {
 	let n = An(t), r = Nn(n), i = r.status === "ready" ? r.session : null, a = !!i?.topics.includes(e) && ai(e), [o, s] = w(null);
 	return v(() => {
 		if (s(null), !i || !a) return;
 		let t = Jt();
 		if (!t) return;
-		let r = `${i.session}\u0000${e}`, o = Nf.get(r) ?? 0;
-		Nf.set(r, o + 1), o === 0 && t.subscribe(i.session, e).catch(() => Nf.delete(r));
+		let r = `${i.session}\u0000${e}`, o = zf.get(r) ?? 0;
+		zf.set(r, o + 1), o === 0 && t.subscribe(i.session, e).catch(() => zf.delete(r));
 		let c = _n((t, r, i) => {
 			t === n && r === e && i && typeof i == "object" && s(i);
 		});
 		return () => {
 			c();
-			let n = (Nf.get(r) ?? 1) - 1;
-			n > 0 ? Nf.set(r, n) : (Nf.delete(r), t.unsubscribe(i.session, e).catch(() => void 0));
+			let n = (zf.get(r) ?? 1) - 1;
+			n > 0 ? zf.set(r, n) : (zf.delete(r), t.unsubscribe(i.session, e).catch(() => void 0));
 		};
 	}, [
 		n,
@@ -15585,8 +15731,8 @@ function Pf(e, t) {
 		e
 	]), o;
 }
-var Ff = (e) => Pf("tally", e), If = (e) => Pf("metrics", e), Lf = (e) => e.dealtCreatures + e.dealtPlayers, Rf = (e) => e.deaths > 0 ? (e.kills + e.playerKills) / e.deaths : e.kills + e.playerKills;
-function zf(e) {
+var Vf = (e) => Bf("tally", e), Hf = (e) => Bf("metrics", e), Uf = (e) => e.dealtCreatures + e.dealtPlayers, Wf = (e) => e.deaths > 0 ? (e.kills + e.playerKills) / e.deaths : e.kills + e.playerKills;
+function Gf(e) {
 	let t = (t) => e.reduce((e, n) => e + t(n), 0);
 	return {
 		players: e.length,
@@ -15598,11 +15744,11 @@ function zf(e) {
 		deaths: t((e) => e.deaths)
 	};
 }
-function Bf(e, t) {
+function Kf(e, t) {
 	return [...e?.rows ?? t ?? []];
 }
 // src/admin/pages/CombatTally.tsx
-function Vf(e = 640) {
+function qf(e = 640) {
 	let [t, n] = w(() => typeof matchMedia == "function" && matchMedia(`(max-width: ${e}px)`).matches);
 	return v(() => {
 		if (typeof matchMedia != "function") return;
@@ -15610,9 +15756,9 @@ function Vf(e = 640) {
 		return t.addEventListener("change", r), () => t.removeEventListener("change", r);
 	}, [e]), t;
 }
-var Hf = (e) => Number(e).toLocaleString(Nt() ?? "en-US"), Uf = (e) => Rf(e).toLocaleString(Nt() ?? "en-US", { maximumFractionDigits: 1 });
-function Wf() {
-	let e = F(), t = l(), n = Vf(), r = R("combat_tally", {}, { staleTime: 1e4 }), i = Ff(), [a, o] = w(null), s = i && i !== a ? i : null, c = Bf(s, r.data), u = s?.since ?? c[0]?.since, d = zf(c), f = L("combat_tally", {
+var Jf = (e) => Number(e).toLocaleString(Nt() ?? "en-US"), Yf = (e) => Wf(e).toLocaleString(Nt() ?? "en-US", { maximumFractionDigits: 1 });
+function Xf() {
+	let e = F(), t = l(), n = qf(), r = R("combat_tally", {}, { staleTime: 1e4 }), i = Vf(), [a, o] = w(null), s = i && i !== a ? i : null, c = Kf(s, r.data), u = s?.since ?? c[0]?.since, d = Gf(c), f = L("combat_tally", {
 		onSuccess: (n) => {
 			o(i), Y(e("kwDeck.tally.resetDone")), t.setQueriesData({ predicate: (e) => e.queryKey[0] === "admin" && e.queryKey[2] === "combat_tally" }, n);
 		},
@@ -15632,7 +15778,7 @@ function Wf() {
 		sort: (e, t) => n(e) - n(t),
 		render: (e) => /* @__PURE__ */ j("span", {
 			className: "k-mono",
-			children: Hf(n(e))
+			children: Jf(n(e))
 		})
 	});
 	return /* @__PURE__ */ j(H, {
@@ -15652,24 +15798,24 @@ function Wf() {
 				c.length ? /* @__PURE__ */ M(Ba, { children: [
 					/* @__PURE__ */ j(za, {
 						k: e("kwDeck.tally.players"),
-						v: Hf(d.players)
+						v: Jf(d.players)
 					}),
 					/* @__PURE__ */ j(za, {
 						k: e("kwDeck.tally.dealtCreatures"),
-						v: Hf(d.dealtCreatures)
+						v: Jf(d.dealtCreatures)
 					}),
 					/* @__PURE__ */ j(za, {
 						k: e("kwDeck.tally.dealtPlayers"),
-						v: Hf(d.dealtPlayers)
+						v: Jf(d.dealtPlayers)
 					}),
 					/* @__PURE__ */ j(za, {
 						k: e("kwDeck.tally.kills"),
-						v: Hf(d.kills + d.playerKills),
-						s: d.playerKills ? e("kwDeck.tally.ofPlayers", { n: Hf(d.playerKills) }) : void 0
+						v: Jf(d.kills + d.playerKills),
+						s: d.playerKills ? e("kwDeck.tally.ofPlayers", { n: Jf(d.playerKills) }) : void 0
 					}),
 					/* @__PURE__ */ j(za, {
 						k: e("kwDeck.tally.deaths"),
-						v: Hf(d.deaths)
+						v: Jf(d.deaths)
 					})
 				] }) : null,
 				r.error && !c.length ? /* @__PURE__ */ j("div", {
@@ -15694,7 +15840,7 @@ function Wf() {
 									children: t.name || e("admin.players.unknown")
 								})
 							},
-							m("dealt", e("kwDeck.tally.colDealt"), Lf, "72px"),
+							m("dealt", e("kwDeck.tally.colDealt"), Uf, "72px"),
 							m("kills", e("kwDeck.tally.colKills"), (e) => e.kills + e.playerKills, "58px"),
 							m("deaths", e("kwDeck.tally.colDeaths"), (e) => e.deaths, "64px")
 						] : [
@@ -15708,7 +15854,7 @@ function Wf() {
 									id: t.steamId
 								})
 							},
-							m("dealt", e("kwDeck.tally.colDealt"), Lf, "84px"),
+							m("dealt", e("kwDeck.tally.colDealt"), Uf, "84px"),
 							m("dealtCreatures", e("kwDeck.tally.colDealtCreatures"), (e) => e.dealtCreatures, "104px"),
 							m("dealtPlayers", e("kwDeck.tally.colDealtPlayers"), (e) => e.dealtPlayers, "92px"),
 							m("taken", e("kwDeck.tally.colTaken"), (e) => e.taken, "78px"),
@@ -15720,10 +15866,10 @@ function Wf() {
 								header: e("kwDeck.tally.colKd"),
 								width: "62px",
 								align: "right",
-								sort: (e, t) => Rf(e) - Rf(t),
+								sort: (e, t) => Wf(e) - Wf(t),
 								render: (e) => /* @__PURE__ */ j("span", {
 									className: "k-mono",
-									children: Uf(e)
+									children: Yf(e)
 								})
 							}
 						],
@@ -15742,7 +15888,7 @@ function Wf() {
 	});
 }
 // src/admin/pages/AdminCombatPage.tsx
-function Gf(e) {
+function Zf(e) {
 	switch (e) {
 		case "Game": return P("admin.combat.originGame");
 		case "Kiln": return P("admin.combat.originKiln");
@@ -15750,7 +15896,7 @@ function Gf(e) {
 		default: return e;
 	}
 }
-function Kf() {
+function Qf() {
 	let e = F(), t = Nn().state?.players ?? [], n = B("combat_tally"), [r, i] = w("tools"), a = n && r === "tally";
 	return /* @__PURE__ */ M(Na, { children: [
 		/* @__PURE__ */ j(mi, {
@@ -15770,7 +15916,7 @@ function Kf() {
 				label: e("kwDeck.tally.tabTally")
 			}]
 		}) : null,
-		a ? /* @__PURE__ */ j(Wf, {}) : null,
+		a ? /* @__PURE__ */ j(Xf, {}) : null,
 		a ? null : /* @__PURE__ */ M(Qa, {
 			ops: [
 				"health",
@@ -15784,7 +15930,7 @@ function Kf() {
 				sub: e("admin.combat.inWorldSub"),
 				children: t.length ? /* @__PURE__ */ j("div", {
 					className: "ka-list",
-					children: t.map((e) => /* @__PURE__ */ j(qf, { p: e }, e.entity))
+					children: t.map((e) => /* @__PURE__ */ j($f, { p: e }, e.entity))
 				}) : /* @__PURE__ */ j(q, {
 					title: e("admin.combat.nobody"),
 					hint: e("admin.combat.nobodyHint")
@@ -15792,17 +15938,17 @@ function Kf() {
 			}), /* @__PURE__ */ M("div", {
 				className: "k-grid k-grid-2",
 				style: { alignItems: "start" },
-				children: [/* @__PURE__ */ j(Jf, {}), /* @__PURE__ */ j(Yf, { players: t })]
+				children: [/* @__PURE__ */ j(ep, {}), /* @__PURE__ */ j(tp, { players: t })]
 			})]
 		}),
-		a ? null : /* @__PURE__ */ j(Xf, {}),
+		a ? null : /* @__PURE__ */ j(np, {}),
 		a ? null : /* @__PURE__ */ j("div", {
 			className: "k-hint",
 			children: e("admin.combat.footHint")
 		})
 	] });
 }
-function qf({ p: e }) {
+function $f({ p: e }) {
 	let t = F(), n = Z(e), r = L("heal", {
 		onSuccess: (e) => Y(t("admin.combat.healed", {
 			name: n,
@@ -15888,7 +16034,7 @@ function qf({ p: e }) {
 		]
 	});
 }
-function Jf() {
+function ep() {
 	let e = F(), [t, n] = w(null), [r, i] = w(50), a = I("damage"), o = R("health", { entity: t ?? 0 }, {
 		enabled: t != null && t >= 1,
 		refetchInterval: 3e3
@@ -16001,7 +16147,7 @@ function Jf() {
 		})
 	});
 }
-function Yf({ players: e }) {
+function tp({ players: e }) {
 	let t = F(), n = Wd(), [r, i] = w(""), a = r || (e[0] ? `p:${e[0].entity}` : "coords"), [o, s] = w(ao(null)), [c, l] = w(80), [u, d] = w(null), f = R("enemies", u ?? {}, {
 		enabled: !!u,
 		refetchInterval: 5e3
@@ -16113,7 +16259,7 @@ function Yf({ players: e }) {
 		})
 	});
 }
-function Xf() {
+function np() {
 	let e = F(), t = [...Kn(_o()).deaths].reverse().slice(0, 200);
 	return /* @__PURE__ */ j(H, {
 		title: e("admin.combat.deaths"),
@@ -16145,7 +16291,7 @@ function Xf() {
 					header: e("admin.combat.killedBy"),
 					render: (t) => t.killerKind === "none" || !t.killer && !t.killerName ? /* @__PURE__ */ j("span", {
 						className: "k-muted",
-						children: e("admin.combat.nobodyKiller", { origin: Gf(t.origin) ?? "?" })
+						children: e("admin.combat.nobodyKiller", { origin: Zf(t.origin) ?? "?" })
 					}) : /* @__PURE__ */ M("span", {
 						className: "ka-death-killer",
 						children: [
@@ -16163,7 +16309,7 @@ function Xf() {
 							}) : null,
 							t.origin && t.origin !== "Game" ? /* @__PURE__ */ j("span", {
 								className: "k-muted",
-								children: Gf(t.origin)
+								children: Zf(t.origin)
 							}) : null
 						]
 					})
@@ -16185,9 +16331,9 @@ function Xf() {
 		})
 	});
 }
-var Zf = Za(Kf);
+var rp = Za(Qf);
 // src/admin/pick/EntryPicker.tsx
-function Qf(e, t) {
+function ip(e, t) {
 	let n = t || e.display || (e.displayNameDerived ? void 0 : e.displayName);
 	return {
 		...e,
@@ -16195,12 +16341,12 @@ function Qf(e, t) {
 		display: n
 	};
 }
-var $f = [
+var ap = [
 	"items",
 	"recipes",
 	"loot",
 	"drops"
-], ep = [
+], op = [
 	"templates",
 	"arsenals",
 	"sequences",
@@ -16208,8 +16354,8 @@ var $f = [
 	"perks",
 	"skills",
 	"items"
-], tp = (e, t) => `${e}/${t}`;
-function np(e, t, n = [...$f, ...ep]) {
+], sp = (e, t) => `${e}/${t}`;
+function cp(e, t, n = [...ap, ...op]) {
 	let r = e.trim();
 	if (!r) return null;
 	let i = r.indexOf("/");
@@ -16221,8 +16367,8 @@ function np(e, t, n = [...$f, ...ep]) {
 		name: r
 	};
 }
-var rp = (e) => e.icon ?? (e.kind === "items" ? e.name : null);
-function ip(e, t, n = {}) {
+var lp = (e) => e.icon ?? (e.kind === "items" ? e.name : null);
+function up(e, t, n = {}) {
 	let r = vu(e, n), i = [];
 	return e.category && !/^\d+$/.test(e.category) && i.push({ label: Mu(e.category) }), e.rarity && !/^\d+$/.test(e.rarity) && (e.gear || e.rarity !== "Common") && i.push({
 		label: Au(e.rarity),
@@ -16234,24 +16380,24 @@ function ip(e, t, n = {}) {
 		label: P("admin.gameData.clone"),
 		tone: "info"
 	}), {
-		id: tp(e.kind, e.name),
+		id: sp(e.kind, e.name),
 		name: r.name,
 		guess: r.guess,
 		ref: e.id ? `${e.name} · ${e.id}` : e.name,
 		tags: i,
 		group: t(e.kind),
 		tone: ku(e.rarity),
-		icon: rp(e),
+		icon: lp(e),
 		keywords: `${e.guid ?? ""} ${e.display ?? ""}`,
 		aliases: e.id ? [e.name, e.id] : [e.name],
 		data: e
 	};
 }
-function ap(e, t, n = {}) {
-	return e.map((e) => ip(e, t, n));
+function dp(e, t, n = {}) {
+	return e.map((e) => up(e, t, n));
 }
-function op({ hit: e, size: t = 38 }) {
-	let n = rp(e);
+function fp({ hit: e, size: t = 38 }) {
+	let n = lp(e);
 	return n ? /* @__PURE__ */ j(Zl, {
 		name: n,
 		size: t,
@@ -16263,9 +16409,9 @@ function op({ hit: e, size: t = 38 }) {
 		edge: Yl(e.rarity)
 	});
 }
-var sp = (e) => e.data ? /* @__PURE__ */ j(op, { hit: e.data }) : null;
-function cp({ kinds: e, hits: t, has: n, loading: r, minChars: i, onText: a, value: o, onChange: s, only: c, label: l, ...u }) {
-	let d = F(), f = Eu(), p = io(), m = x(() => ap(t, l, {
+var pp = (e) => e.data ? /* @__PURE__ */ j(fp, { hit: e.data }) : null;
+function mp({ kinds: e, hits: t, has: n, loading: r, minChars: i, onText: a, value: o, onChange: s, only: c, label: l, ...u }) {
+	let d = F(), f = Eu(), p = io(), m = x(() => dp(t, l, {
 		game: f,
 		mod: p
 	}), [
@@ -16274,7 +16420,7 @@ function cp({ kinds: e, hits: t, has: n, loading: r, minChars: i, onText: a, val
 		f,
 		p,
 		d
-	]), h = x(() => o ? ip(o.hit ?? {
+	]), h = x(() => o ? up(o.hit ?? {
 		kind: o.kind,
 		id: "",
 		name: o.name
@@ -16290,7 +16436,7 @@ function cp({ kinds: e, hits: t, has: n, loading: r, minChars: i, onText: a, val
 	]), g = c ?? o?.kind ?? e[0];
 	return /* @__PURE__ */ j(Rl, {
 		...u,
-		value: o ? tp(o.kind, o.name) : "",
+		value: o ? sp(o.kind, o.name) : "",
 		selected: h,
 		options: m,
 		ranked: !0,
@@ -16301,49 +16447,49 @@ function cp({ kinds: e, hits: t, has: n, loading: r, minChars: i, onText: a, val
 			kind: n.data.kind,
 			name: n.data.name,
 			hit: n.data
-		} : np(t, g, e), n?.data),
-		renderIcon: sp,
+		} : cp(t, g, e), n?.data),
+		renderIcon: pp,
 		unavailable: !n,
 		rawPlaceholder: d("admin.pick.entry.raw")
 	});
 }
-function lp(e) {
+function hp(e) {
 	let [t, n] = w(""), r = Ya(t.trim(), 200), i = I("content_search"), a = (t) => i && r.length >= 2 && (!e.only || e.only === t), o = R("content_search", {
-		kind: $f[0],
+		kind: ap[0],
 		q: r,
 		limit: 12
 	}, {
-		enabled: a($f[0]),
+		enabled: a(ap[0]),
 		staleTime: 3e4
 	}), s = R("content_search", {
-		kind: $f[1],
+		kind: ap[1],
 		q: r,
 		limit: 12
 	}, {
-		enabled: a($f[1]),
+		enabled: a(ap[1]),
 		staleTime: 3e4
 	}), c = R("content_search", {
-		kind: $f[2],
+		kind: ap[2],
 		q: r,
 		limit: 12
 	}, {
-		enabled: a($f[2]),
+		enabled: a(ap[2]),
 		staleTime: 3e4
 	}), l = R("content_search", {
-		kind: $f[3],
+		kind: ap[3],
 		q: r,
 		limit: 12
 	}, {
-		enabled: a($f[3]),
+		enabled: a(ap[3]),
 		staleTime: 3e4
 	}), u = [
 		o,
 		s,
 		c,
 		l
-	], d = x(() => r.length >= 2 ? u.flatMap((e, t) => a($f[t]) ? (e.data ?? []).map((e) => ({
+	], d = x(() => r.length >= 2 ? u.flatMap((e, t) => a(ap[t]) ? (e.data ?? []).map((e) => ({
 		...e,
-		kind: $f[t]
+		kind: ap[t]
 	})) : []) : [], [
 		o.data,
 		s.data,
@@ -16353,9 +16499,9 @@ function lp(e) {
 		e.only,
 		i
 	]);
-	return /* @__PURE__ */ j(cp, {
+	return /* @__PURE__ */ j(mp, {
 		...e,
-		kinds: $f,
+		kinds: ap,
 		hits: d,
 		has: i,
 		minChars: 2,
@@ -16363,8 +16509,8 @@ function lp(e) {
 		loading: r !== t.trim() || u.some((e) => e.isFetching)
 	});
 }
-function up(e) {
-	let [t, n] = w(""), r = Ya(t.trim(), 200), i = I("gamedata_search"), a = ep, o = (t) => i && (!e.only || e.only === t), s = e.only ? 60 : 8, c = R("gamedata_search", {
+function gp(e) {
+	let [t, n] = w(""), r = Ya(t.trim(), 200), i = I("gamedata_search"), a = op, o = (t) => i && (!e.only || e.only === t), s = e.only ? 60 : 8, c = R("gamedata_search", {
 		section: a[0],
 		q: r,
 		limit: s
@@ -16421,7 +16567,7 @@ function up(e) {
 		f,
 		p,
 		m
-	], g = Hd(), _ = x(() => new Map(g.rows.filter((e) => e.display).map((e) => [e.name.toLowerCase(), e.display])), [g.rows]), v = x(() => h.flatMap((e, t) => o(a[t]) ? (e.data ?? []).map((e) => Qf(e, e.section === "templates" ? _.get(e.name.toLowerCase()) : void 0)) : []), [
+	], g = Hd(), _ = x(() => new Map(g.rows.filter((e) => e.display).map((e) => [e.name.toLowerCase(), e.display])), [g.rows]), v = x(() => h.flatMap((e, t) => o(a[t]) ? (e.data ?? []).map((e) => ip(e, e.section === "templates" ? _.get(e.name.toLowerCase()) : void 0)) : []), [
 		c.data,
 		l.data,
 		u.data,
@@ -16433,9 +16579,9 @@ function up(e) {
 		i,
 		_
 	]);
-	return /* @__PURE__ */ j(cp, {
+	return /* @__PURE__ */ j(mp, {
 		...e,
-		kinds: ep,
+		kinds: op,
 		hits: v,
 		has: i,
 		minChars: 0,
@@ -16444,7 +16590,7 @@ function up(e) {
 	});
 }
 // src/admin/pages/AdminCreaturesPage.tsx
-var dp = () => [{
+var _p = () => [{
 	id: "",
 	label: P("admin.creatures.anyKind")
 }, ...[
@@ -16455,7 +16601,7 @@ var dp = () => [{
 ].map((e) => ({
 	id: e,
 	label: P(`admin.pick.creature.kind.${e}`)
-}))], fp = [
+}))], vp = [
 	"level",
 	"faction",
 	"scale",
@@ -16472,7 +16618,7 @@ var dp = () => [{
 	"resist:fire",
 	"resist:physical",
 	"resist:magical"
-], pp = [
+], yp = [
 	"stay",
 	"heal",
 	"moveto",
@@ -16480,7 +16626,7 @@ var dp = () => [{
 	"guard",
 	"stopguard"
 ];
-function mp() {
+function bp() {
 	let e = F(), t = $a(), [n, r] = w(null), i = R("creature_status", {}, { refetchInterval: 1e4 }).data;
 	return /* @__PURE__ */ M(Na, { children: [
 		/* @__PURE__ */ j(mi, {
@@ -16508,11 +16654,11 @@ function mp() {
 						gap: 22,
 						minWidth: 0
 					},
-					children: [/* @__PURE__ */ j(gp, {
+					children: [/* @__PURE__ */ j(Sp, {
 						players: t,
 						onPick: r,
 						picked: n
-					}), /* @__PURE__ */ j(Tp, {
+					}), /* @__PURE__ */ j(jp, {
 						players: t,
 						onSpawned: r
 					})]
@@ -16522,7 +16668,7 @@ function mp() {
 						gap: 12,
 						minWidth: 0
 					},
-					children: [/* @__PURE__ */ j(_p, {
+					children: [/* @__PURE__ */ j(Cp, {
 						entity: n,
 						setEntity: r,
 						players: t
@@ -16535,7 +16681,7 @@ function mp() {
 		})
 	] });
 }
-function hp(e) {
+function xp(e) {
 	let t = F(), [n, r] = w(""), i = n || (e[0] ? `p:${e[0].entity}` : "coords"), [a, o] = w(ao(null)), s = () => {
 		if (i.startsWith("p:")) return e.find((e) => e.entity === Number(i.slice(2)))?.pos ?? null;
 		let t = so(a);
@@ -16560,8 +16706,8 @@ function hp(e) {
 		pos: s
 	};
 }
-function gp({ players: e, onPick: t, picked: n }) {
-	let r = F(), i = Wd(), a = hp(e), [o, s] = w(60), [c, l] = w(null), u = R("creature_near", c ?? {}, {
+function Sp({ players: e, onPick: t, picked: n }) {
+	let r = F(), i = Wd(), a = xp(e), [o, s] = w(60), [c, l] = w(null), u = R("creature_near", c ?? {}, {
 		enabled: !!c,
 		refetchInterval: 5e3
 	}), d = () => {
@@ -16677,11 +16823,11 @@ function gp({ players: e, onPick: t, picked: n }) {
 		})
 	});
 }
-function _p({ entity: e, setEntity: t, players: n }) {
+function Cp({ entity: e, setEntity: t, players: n }) {
 	let r = F(), i = Wd(), a = R("creature_inspect", { entity: e ?? 0 }, {
 		enabled: e != null && e >= 1,
 		refetchInterval: 4e3
-	}), o = I("creature_set"), s = I("creature_command"), [c, l] = w("level"), [u, d] = w(""), [f, p] = w("stay"), [m, h] = w(null), g = hp(n), _ = L("creature_set", {
+	}), o = I("creature_set"), s = I("creature_command"), [c, l] = w("level"), [u, d] = w(""), [f, p] = w("stay"), [m, h] = w(null), g = xp(n), _ = L("creature_set", {
 		onSuccess: () => {
 			Y(r("admin.creatures.fieldSet", { field: c })), a.refetch();
 		},
@@ -16782,9 +16928,9 @@ function _p({ entity: e, setEntity: t, players: n }) {
 								onChange: (e) => {
 									l(e), d("");
 								},
-								options: fp
+								options: vp
 							}),
-							c === "home" ? g.ui : /* @__PURE__ */ j(Cp, {
+							c === "home" ? g.ui : /* @__PURE__ */ j(kp, {
 								field: c,
 								c: b,
 								value: u,
@@ -16828,11 +16974,11 @@ function _p({ entity: e, setEntity: t, players: n }) {
 								"aria-label": r("admin.creatures.command"),
 								value: f,
 								onChange: p,
-								options: pp,
+								options: yp,
 								segmentedMax: 6
 							}),
 							f === "moveto" ? g.ui : null,
-							f === "attack" || f === "guard" || f === "stopguard" ? /* @__PURE__ */ j(wp, {
+							f === "attack" || f === "guard" || f === "stopguard" ? /* @__PURE__ */ j(Ap, {
 								players: n,
 								value: m,
 								onChange: h
@@ -16876,8 +17022,8 @@ function _p({ entity: e, setEntity: t, players: n }) {
 		})
 	});
 }
-var vp = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, yp = Math.fround(.01) + 2 ** -30, bp = 100 - 2 ** -17, xp = (2 - 2 ** -23) * 2 ** 127, Sp = (e) => e.split(",").map((e) => e.trim()).filter((e) => e && e !== "None");
-function Cp({ field: e, c: t, value: n, onChange: r }) {
+var wp = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, Tp = Math.fround(.01) + 2 ** -30, Ep = 100 - 2 ** -17, Dp = (2 - 2 ** -23) * 2 ** 127, Op = (e) => e.split(",").map((e) => e.trim()).filter((e) => e && e !== "None");
+function kp({ field: e, c: t, value: n, onChange: r }) {
 	let i = F(), a = i("admin.gameData.value"), o = Hd(), s = x(() => [...new Set(o.rows.map((e) => e.faction).filter((e) => !!e))].sort(), [o.rows]), [c, l] = w(null), u = n.trim() === "" || !Number.isFinite(Number(n)) ? null : Number(n), d = (e) => r(e === null ? "" : String(e));
 	switch (v(() => {
 		n === "" && (e === "loot-off" ? r(String(t.loot.disabled)) : e === "loot-slots" && r(`${t.loot.min}-${t.loot.max}`));
@@ -16896,8 +17042,8 @@ function Cp({ field: e, c: t, value: n, onChange: r }) {
 		case "speed":
 		case "damage": {
 			let [t, n] = {
-				scale: [yp, bp],
-				xp: [-xp, xp],
+				scale: [Tp, Ep],
+				xp: [-Dp, Dp],
 				speed: [0, 20],
 				damage: [0, 1e3]
 			}[e];
@@ -16958,13 +17104,13 @@ function Cp({ field: e, c: t, value: n, onChange: r }) {
 		case "feature-on":
 		case "feature-off": {
 			let e = [.../* @__PURE__ */ new Set([
-				...Sp(t.features.template),
-				...Sp(t.features.enabled),
-				...Sp(t.features.disabled)
+				...Op(t.features.template),
+				...Op(t.features.enabled),
+				...Op(t.features.disabled)
 			])];
 			return e.length ? /* @__PURE__ */ j(Cs, {
 				"aria-label": a,
-				value: Sp(n),
+				value: Op(n),
 				onChange: (e) => r(e.join(", ")),
 				options: e
 			}) : /* @__PURE__ */ j(W, {
@@ -16975,7 +17121,7 @@ function Cp({ field: e, c: t, value: n, onChange: r }) {
 				style: { width: 160 }
 			});
 		}
-		case "arsenal": return /* @__PURE__ */ j(up, {
+		case "arsenal": return /* @__PURE__ */ j(gp, {
 			"aria-label": a,
 			only: "arsenals",
 			label: (e) => e,
@@ -16984,7 +17130,7 @@ function Cp({ field: e, c: t, value: n, onChange: r }) {
 				name: c
 			} : null,
 			onChange: (e, t) => {
-				l(e?.name ?? null), r(t?.guid ?? (e && vp.test(e.name) ? e.name : ""));
+				l(e?.name ?? null), r(t?.guid ?? (e && wp.test(e.name) ? e.name : ""));
 			}
 		});
 		default: return e.startsWith("resist:") ? /* @__PURE__ */ j(Q, {
@@ -17006,7 +17152,7 @@ function Cp({ field: e, c: t, value: n, onChange: r }) {
 		});
 	}
 }
-function wp({ players: e, value: t, onChange: n }) {
+function Ap({ players: e, value: t, onChange: n }) {
 	let r = F(), i = x(() => e.map((e) => ({
 		id: String(e.entity),
 		name: Z(e),
@@ -17022,8 +17168,8 @@ function wp({ players: e, value: t, onChange: n }) {
 		onChange: (e) => n(e && Number(e) >= 1 ? Number(e) : null)
 	});
 }
-function Tp({ players: e, onSpawned: t }) {
-	let n = F(), [r, i] = w(""), [a, o] = w(""), [s, c] = w(1), l = I("creature_spawn"), u = hp(e), d = R("creature_catalog", {
+function jp({ players: e, onSpawned: t }) {
+	let n = F(), [r, i] = w(""), [a, o] = w(""), [s, c] = w(1), l = I("creature_spawn"), u = xp(e), d = R("creature_catalog", {
 		...r.trim() ? { filter: r.trim() } : {},
 		...a ? { kind: a } : {}
 	}, { staleTime: 6e4 }), f = L("creature_spawn", {
@@ -17062,7 +17208,7 @@ function Tp({ players: e, onSpawned: t }) {
 							"aria-label": n("admin.items.colKind"),
 							value: a,
 							onChange: o,
-							options: dp()
+							options: _p()
 						}),
 						l ? /* @__PURE__ */ M(A, { children: [
 							/* @__PURE__ */ j("span", {
@@ -17152,9 +17298,9 @@ function Tp({ players: e, onSpawned: t }) {
 		})
 	});
 }
-var Ep = Za(mp);
+var Mp = Za(bp);
 // src/admin/pick/fields.tsx
-function Dp(e) {
+function Np(e) {
 	let t = /^(?:keen::)?(u|s)?int(8|16|32)$/i.exec(e.trim());
 	if (!t) return null;
 	let n = Number(t[2]);
@@ -17166,7 +17312,7 @@ function Dp(e) {
 		max: 2 ** (n - 1) - 1
 	};
 }
-function Op(e) {
+function Pp(e) {
 	return e.writable ? e.enumKind === "enum" ? {
 		kind: "enum",
 		options: e.options ?? []
@@ -17175,7 +17321,7 @@ function Op(e) {
 		options: e.options ?? []
 	} : e.valueType === "bool" ? { kind: "bool" } : e.valueType === "int" ? {
 		kind: "int",
-		...Dp(e.type) ?? {},
+		...Np(e.type) ?? {},
 		step: 1
 	} : e.valueType === "float" ? { kind: "float" } : e.valueType === "time" ? {
 		kind: "time",
@@ -17184,7 +17330,7 @@ function Op(e) {
 		unit: "s"
 	} : { kind: "text" } : { kind: "readonly" };
 }
-function kp(e, t) {
+function Fp(e, t) {
 	let n = String(t ?? "");
 	switch (e.kind) {
 		case "bool": return n === "true";
@@ -17195,10 +17341,10 @@ function kp(e, t) {
 		default: return n;
 	}
 }
-function Ap(e, t) {
+function Ip(e, t) {
 	return e.kind === "flags" ? (Array.isArray(t) ? t : []).join(",") : e.kind === "bool" ? t === !0 : e.kind === "int" || e.kind === "float" || e.kind === "time" ? Number(t) : String(t ?? "");
 }
-function jp(e, t) {
+function Lp(e, t) {
 	let n = e.replace(/^keen::/, "").toLowerCase();
 	if (typeof t == "boolean" || n === "bool") return { kind: "bool" };
 	if (typeof t == "number") {
@@ -17207,7 +17353,7 @@ function jp(e, t) {
 			step: .25,
 			unit: "s"
 		};
-		let r = Dp(e);
+		let r = Np(e);
 		return r ? {
 			kind: "int",
 			...r,
@@ -17230,38 +17376,38 @@ function jp(e, t) {
 	}
 	return { kind: "json" };
 }
-function Mp(e) {
+function Rp(e) {
 	let t = Math.abs(e ?? 0);
 	return t < 1 ? .05 : t < 10 ? .1 : t < 100 ? 1 : 5;
 }
-var Np = (e) => typeof e != "object" || !e;
-function Pp(e, t = "") {
-	if (Np(e)) return [{
+var zp = (e) => typeof e != "object" || !e;
+function Bp(e, t = "") {
+	if (zp(e)) return [{
 		path: t,
 		value: e
 	}];
-	if (Array.isArray(e)) return e.every(Np) ? [{
+	if (Array.isArray(e)) return e.every(zp) ? [{
 		path: t,
 		value: e
-	}] : e.flatMap((e, n) => Pp(e, `${t}[${n}]`));
+	}] : e.flatMap((e, n) => Bp(e, `${t}[${n}]`));
 	let n = Object.keys(e);
-	return n.length ? n.flatMap((n) => Pp(e[n], t ? `${t}.${n}` : n)) : [{
+	return n.length ? n.flatMap((n) => Bp(e[n], t ? `${t}.${n}` : n)) : [{
 		path: t,
 		value: e
 	}];
 }
-function Fp(e) {
+function Vp(e) {
 	let t = typeof e == "object" && e && !Array.isArray(e) && "path" in e && "type" in e && "value" in e ? e.value : e;
-	return t === void 0 ? [] : Pp(t).filter((e) => e.path).map((e) => ({
+	return t === void 0 ? [] : Bp(t).filter((e) => e.path).map((e) => ({
 		...e,
 		writable: !/(^|[.\]])\$[^.[\]]*$/.test(e.path)
 	}));
 }
-var Ip = (e, t) => JSON.stringify(e) === JSON.stringify(t);
-function Lp(e) {
-	return typeof e == "string" ? e : Array.isArray(e) && e.every(Np) ? e.map(String).join(", ") : JSON.stringify(e) ?? "";
+var Hp = (e, t) => JSON.stringify(e) === JSON.stringify(t);
+function Up(e) {
+	return typeof e == "string" ? e : Array.isArray(e) && e.every(zp) ? e.map(String).join(", ") : JSON.stringify(e) ?? "";
 }
-function Rp({ value: e, onCommit: t, mono: n, disabled: r, placeholder: i, width: a, "aria-label": o }) {
+function Wp({ value: e, onCommit: t, mono: n, disabled: r, placeholder: i, width: a, "aria-label": o }) {
 	let [s, c] = w(e);
 	v(() => c(e), [e]);
 	let l = () => {
@@ -17282,7 +17428,7 @@ function Rp({ value: e, onCommit: t, mono: n, disabled: r, placeholder: i, width
 		}
 	});
 }
-function zp({ value: e, of: t, onChange: n, disabled: r, "aria-label": i }) {
+function Gp({ value: e, of: t, onChange: n, disabled: r, "aria-label": i }) {
 	let a = F(), [o, s] = w(""), c = (t, r) => n(e.map((e, n) => n === t ? r : e)), l = () => {
 		let r = o.trim();
 		if (r) {
@@ -17302,7 +17448,7 @@ function zp({ value: e, of: t, onChange: n, disabled: r, "aria-label": i }) {
 				disabled: r,
 				onCommit: (e) => c(s, e),
 				style: { width: 110 }
-			}) : /* @__PURE__ */ j(Rp, {
+			}) : /* @__PURE__ */ j(Wp, {
 				"aria-label": `${i ?? ""} ${s + 1}`.trim(),
 				value: String(o),
 				disabled: r,
@@ -17338,7 +17484,7 @@ function zp({ value: e, of: t, onChange: n, disabled: r, "aria-label": i }) {
 		})]
 	});
 }
-function Bp({ spec: e, value: t, onChange: n, disabled: r, "aria-label": i }) {
+function Kp({ spec: e, value: t, onChange: n, disabled: r, "aria-label": i }) {
 	let a = F(), o = i ?? "";
 	switch (e.kind) {
 		case "bool": return /* @__PURE__ */ j(G, {
@@ -17381,7 +17527,7 @@ function Bp({ spec: e, value: t, onChange: n, disabled: r, "aria-label": i }) {
 				integer: e.kind === "int",
 				min: e.min,
 				max: e.max,
-				step: e.step ?? (e.kind === "int" ? 1 : Mp(i)),
+				step: e.step ?? (e.kind === "int" ? 1 : Rp(i)),
 				unit: e.unit,
 				disabled: r,
 				onCommit: (e) => {
@@ -17389,14 +17535,14 @@ function Bp({ spec: e, value: t, onChange: n, disabled: r, "aria-label": i }) {
 				}
 			});
 		}
-		case "list": return /* @__PURE__ */ j(zp, {
+		case "list": return /* @__PURE__ */ j(Gp, {
 			"aria-label": o,
 			value: Array.isArray(t) ? t : [],
 			of: e.of,
 			onChange: n,
 			disabled: r
 		});
-		case "json": return /* @__PURE__ */ j(Rp, {
+		case "json": return /* @__PURE__ */ j(Wp, {
 			"aria-label": o,
 			mono: !0,
 			value: JSON.stringify(t) ?? "",
@@ -17412,9 +17558,9 @@ function Bp({ spec: e, value: t, onChange: n, disabled: r, "aria-label": i }) {
 		});
 		case "readonly": return /* @__PURE__ */ j("span", {
 			className: "k-mono k-muted",
-			children: Lp(t)
+			children: Up(t)
 		});
-		default: return /* @__PURE__ */ j(Rp, {
+		default: return /* @__PURE__ */ j(Wp, {
 			"aria-label": o,
 			value: String(t ?? ""),
 			disabled: r,
@@ -17423,7 +17569,7 @@ function Bp({ spec: e, value: t, onChange: n, disabled: r, "aria-label": i }) {
 		});
 	}
 }
-function Vp({ value: e, send: t, ...n }) {
+function qp({ value: e, send: t, ...n }) {
 	let [r, i] = w(null), a = C(e);
 	a.current = r ? r.v : e;
 	let o = C(t);
@@ -17432,7 +17578,7 @@ function Vp({ value: e, send: t, ...n }) {
 		ms: 450,
 		send: (e) => o.current(e),
 		current: () => a.current,
-		same: Ip,
+		same: Hp,
 		idle: () => i((e) => e && {
 			...e,
 			done: !0
@@ -17449,7 +17595,7 @@ function Vp({ value: e, send: t, ...n }) {
 		onBlur: (e) => {
 			e.currentTarget.contains(e.relatedTarget) || s.flush();
 		},
-		children: /* @__PURE__ */ j(Bp, {
+		children: /* @__PURE__ */ j(Kp, {
 			...n,
 			value: r ? r.v : e,
 			onChange: (e) => {
@@ -17458,7 +17604,7 @@ function Vp({ value: e, send: t, ...n }) {
 		})
 	});
 }
-function Hp({ value: e, open: t, label: n }) {
+function Jp({ value: e, open: t, label: n }) {
 	let r = F(), [i, a] = w(!1);
 	return /* @__PURE__ */ M("div", {
 		className: "ka-advanced",
@@ -17475,22 +17621,22 @@ function Hp({ value: e, open: t, label: n }) {
 	});
 }
 // src/admin/pages/AdminGameDataPage.tsx
-var Up = (e) => e.original != null && !Ip(e.value, e.original), Wp = ep;
-function Gp() {
+var Yp = (e) => e.original != null && !Hp(e.value, e.original), Xp = op;
+function Zp() {
 	let e = Hd();
 	return x(() => {
 		let t = new Map(e.rows.filter((e) => e.display).map((e) => [e.name.toLowerCase(), e.display]));
-		return (e) => Qf(e, e.section === "templates" ? t.get(e.name.toLowerCase()) : void 0);
+		return (e) => ip(e, e.section === "templates" ? t.get(e.name.toLowerCase()) : void 0);
 	}, [e.rows]);
 }
-function Kp(e) {
+function Qp(e) {
 	try {
 		return JSON.parse(e);
 	} catch {
 		return e;
 	}
 }
-function qp() {
+function $p() {
 	let e = F(), t = R("gamedata_status", {}, { refetchInterval: 15e3 }), [n, r] = w(""), [i, a] = w(null), o = R("gamedata_search", {
 		section: n,
 		q: "",
@@ -17498,11 +17644,11 @@ function qp() {
 	}, {
 		enabled: !!n,
 		staleTime: 3e4
-	}), s = t.data?.sections, c = g((e) => e, []), l = Gp(), u = Eu(), d = (e) => vu(l(e), { game: u });
+	}), s = t.data?.sections, c = g((e) => e, []), l = Zp(), u = Eu(), d = (e) => vu(l(e), { game: u });
 	return /* @__PURE__ */ M(Na, { children: [
 		/* @__PURE__ */ j(mi, {
 			title: e("admin.gameData.title"),
-			sub: s ? Wp.filter((e) => s[e]).map((t) => s[t].changed ? e("admin.gameData.sectionChanged", {
+			sub: s ? Xp.filter((e) => s[e]).map((t) => s[t].changed ? e("admin.gameData.sectionChanged", {
 				section: t,
 				count: s[t].count,
 				changed: s[t].changed
@@ -17536,12 +17682,12 @@ function qp() {
 								options: [{
 									value: "",
 									label: e("admin.pick.entry.all")
-								}, ...Wp.map((e) => ({
+								}, ...Xp.map((e) => ({
 									value: e,
 									label: e
 								}))]
 							}),
-							/* @__PURE__ */ j(up, {
+							/* @__PURE__ */ j(gp, {
 								"aria-label": e("admin.gameData.search"),
 								only: n || null,
 								label: c,
@@ -17578,7 +17724,7 @@ function qp() {
 									header: e("admin.gameData.entry"),
 									render: (t) => /* @__PURE__ */ M("span", {
 										className: "ka-item-cell",
-										children: [/* @__PURE__ */ j(op, {
+										children: [/* @__PURE__ */ j(fp, {
 											hit: {
 												kind: t.section,
 												name: t.name
@@ -17617,7 +17763,7 @@ function qp() {
 							})
 						]
 					})
-				}), i ? /* @__PURE__ */ j(Jp, { hit: i }, i.section + i.name) : /* @__PURE__ */ j(H, {
+				}), i ? /* @__PURE__ */ j(em, { hit: i }, i.section + i.name) : /* @__PURE__ */ j(H, {
 					title: e("admin.gameData.entry"),
 					children: /* @__PURE__ */ j(q, {
 						title: e("admin.gameData.noEntry"),
@@ -17632,8 +17778,8 @@ function qp() {
 		})
 	] });
 }
-function Jp({ hit: e }) {
-	let t = F(), n = Gp(), r = Eu(), i = e.section === "templates", a = I("template_fields"), o = i && a, [s, c] = w(!1), l = R("template_fields", { entry: e.name }, { enabled: o }), u = R("gamedata_get", {
+function em({ hit: e }) {
+	let t = F(), n = Zp(), r = Eu(), i = e.section === "templates", a = I("template_fields"), o = i && a, [s, c] = w(!1), l = R("template_fields", { entry: e.name }, { enabled: o }), u = R("gamedata_get", {
 		section: e.section,
 		entry: e.name,
 		path: ""
@@ -17644,7 +17790,7 @@ function Jp({ hit: e }) {
 			Y(e.reset ? t("common.reset") : t("admin.gameData.nothingToReset")), h();
 		},
 		onError: (e) => X(e)
-	}), v = x(() => o ? l.data ?? [] : Fp(u.data).map((e) => ({
+	}), v = x(() => o ? l.data ?? [] : Vp(u.data).map((e) => ({
 		path: e.path,
 		type: "",
 		value: e.value,
@@ -17656,7 +17802,7 @@ function Jp({ hit: e }) {
 		u.data
 	]), y = d.toLowerCase(), b = v.filter((e) => !y || e.path.toLowerCase().includes(y)), S = I("gamedata_set"), C = I("gamedata_reset"), T = (n, r) => {
 		m((e) => new Set(e).add(n.path));
-		let i = o && !Up(n), a = n.value;
+		let i = o && !Yp(n), a = n.value;
 		return g.mutateAsync({
 			section: e.section,
 			entry: e.name,
@@ -17699,12 +17845,12 @@ function Jp({ hit: e }) {
 			entry: e.name,
 			path: t
 		});
-	}, D = (e) => o ? Up(e) : p.has(e.path), O = (o ? l.error : u.error)?.message;
+	}, D = (e) => o ? Yp(e) : p.has(e.path), O = (o ? l.error : u.error)?.message;
 	return /* @__PURE__ */ j(H, {
 		className: "ka-entry",
 		title: /* @__PURE__ */ M("span", {
 			className: "ka-entry-head",
-			children: [/* @__PURE__ */ j(op, {
+			children: [/* @__PURE__ */ j(fp, {
 				hit: {
 					kind: e.section,
 					name: e.name
@@ -17771,16 +17917,16 @@ function Jp({ hit: e }) {
 							}),
 							/* @__PURE__ */ j("td", {
 								className: "val",
-								children: e.writable && S ? /* @__PURE__ */ j(Vp, {
-									spec: jp(e.type, e.value),
+								children: e.writable && S ? /* @__PURE__ */ j(qp, {
+									spec: Lp(e.type, e.value),
 									value: e.value,
 									"aria-label": e.path,
 									send: (t) => T(e, t)
-								}) : Lp(e.value)
+								}) : Up(e.value)
 							}),
 							/* @__PURE__ */ j("td", {
 								className: "val k-muted",
-								children: o && D(e) ? Lp(e.original) : ""
+								children: o && D(e) ? Up(e.original) : ""
 							}),
 							/* @__PURE__ */ j("td", {
 								style: {
@@ -17802,7 +17948,7 @@ function Jp({ hit: e }) {
 					className: "k-hint",
 					children: t("admin.content.first200", { n: b.length })
 				}) : null,
-				S ? /* @__PURE__ */ j(Yp, {
+				S ? /* @__PURE__ */ j(tm, {
 					hit: e,
 					onDone: h
 				}) : null,
@@ -17823,7 +17969,7 @@ function Jp({ hit: e }) {
 		})
 	});
 }
-function Yp({ hit: e, onDone: t }) {
+function tm({ hit: e, onDone: t }) {
 	let n = F(), r = I("gamedata_reset"), [i, a] = w(!1), [o, s] = w(""), [c, l] = w(""), u = R("gamedata_get", {
 		section: e.section,
 		entry: e.name,
@@ -17877,7 +18023,7 @@ function Yp({ hit: e, onDone: t }) {
 						section: e.section,
 						entry: e.name,
 						path: o.trim(),
-						value: Kp(c.trim())
+						value: Qp(c.trim())
 					}),
 					children: n("admin.gameData.set")
 				}),
@@ -17911,19 +18057,19 @@ function Yp({ hit: e, onDone: t }) {
 		}) : null] }) : null]
 	});
 }
-var Xp = Za(qp), Zp = {
+var nm = Za($p), rm = {
 	everyone: "ok",
 	admin: "warn",
 	console: "err"
 };
-function Qp(e, t) {
+function im(e, t) {
 	let n = e.map((e) => ({
 		id: e.node,
 		name: e.node,
 		sub: e.description || e.owner || void 0,
 		tags: e.level ? [{
 			label: String(e.level).toLowerCase(),
-			tone: Zp[String(e.level).toLowerCase()] ?? "idle"
+			tone: rm[String(e.level).toLowerCase()] ?? "idle"
 		}] : [],
 		keywords: `${e.description ?? ""} ${e.owner ?? ""}`,
 		data: e
@@ -17939,12 +18085,12 @@ function Qp(e, t) {
 		sub: t.everyNode
 	}), n;
 }
-var $p = () => /* @__PURE__ */ j(Xl, {
+var am = () => /* @__PURE__ */ j(Xl, {
 	kind: "node",
 	size: 32
 });
-function em({ nodes: e, value: t, onChange: n, placeholder: r, id: i, "aria-label": a }) {
-	let o = F(), s = x(() => Qp(e, {
+function om({ nodes: e, value: t, onChange: n, placeholder: r, id: i, "aria-label": a }) {
+	let o = F(), s = x(() => im(e, {
 		everyNodeOf: (e) => o("admin.permissions.everyNodeOf", { mod: e }),
 		everyNode: o("admin.permissions.everyNode")
 	}), [e, o]);
@@ -17955,18 +18101,18 @@ function em({ nodes: e, value: t, onChange: n, placeholder: r, id: i, "aria-labe
 		onChange: (e) => n(e),
 		options: s,
 		normalizeRaw: (e) => e.trim().toLowerCase() || null,
-		renderIcon: $p,
+		renderIcon: am,
 		placeholder: r ?? o("admin.pick.node.placeholder"),
 		rawPlaceholder: o("admin.pick.node.raw")
 	});
 }
 // src/admin/pages/AdminPermissionsPage.tsx
-var tm = {
+var sm = {
 	everyone: "ok",
 	admin: "warn",
 	console: "err"
 };
-function nm() {
+function cm() {
 	let e = F(), t = _o(), n = l(), r = R("permissions_get", {}, { refetchInterval: 8e3 }), [i, a] = w("groups"), [o, s] = w(null), [c, u] = w({
 		sid: "",
 		node: ""
@@ -18022,11 +18168,11 @@ function nm() {
 					className: "k-muted",
 					children: e("admin.map.loading")
 				}),
-				f && i === "groups" ? /* @__PURE__ */ j(om, {
+				f && i === "groups" ? /* @__PURE__ */ j(fm, {
 					d: f,
 					put: d
 				}) : null,
-				f && i === "players" ? /* @__PURE__ */ j(sm, {
+				f && i === "players" ? /* @__PURE__ */ j(pm, {
 					d: f,
 					put: d,
 					person: o,
@@ -18038,11 +18184,11 @@ function nm() {
 						}), a("check");
 					}
 				}) : null,
-				f && i === "check" ? /* @__PURE__ */ j(um, {
+				f && i === "check" ? /* @__PURE__ */ j(gm, {
 					d: f,
 					initial: c
 				}) : null,
-				f && i === "nodes" ? /* @__PURE__ */ j(dm, {
+				f && i === "nodes" ? /* @__PURE__ */ j(_m, {
 					d: f,
 					check: (e) => {
 						u({
@@ -18055,13 +18201,13 @@ function nm() {
 		})
 	] });
 }
-function rm(e, t) {
+function lm(e, t) {
 	return L(e, {
 		onSuccess: (e) => t(e),
 		onError: (e) => X(e)
 	});
 }
-function im({ rules: e, onRemove: t }) {
+function um({ rules: e, onRemove: t }) {
 	let n = F();
 	return e.length ? /* @__PURE__ */ j("span", {
 		className: "ka-chips",
@@ -18091,7 +18237,7 @@ function im({ rules: e, onRemove: t }) {
 		children: n("admin.permissions.noRules")
 	});
 }
-function am({ nodes: e, onAdd: t }) {
+function dm({ nodes: e, onAdd: t }) {
 	let n = F(), [r, i] = w(""), [a, o] = w("1");
 	return /* @__PURE__ */ M("span", {
 		className: "ka-inline",
@@ -18100,7 +18246,7 @@ function am({ nodes: e, onAdd: t }) {
 			alignItems: "flex-start"
 		},
 		children: [
-			/* @__PURE__ */ j(em, {
+			/* @__PURE__ */ j(om, {
 				"aria-label": n("admin.permissions.node"),
 				nodes: e,
 				value: r,
@@ -18131,8 +18277,8 @@ function am({ nodes: e, onAdd: t }) {
 		]
 	});
 }
-function om({ d: e, put: t }) {
-	let n = F(), r = rm("permissions_group", t), i = rm("permissions_group_remove", t), a = rm("permissions_map_user_group", t), o = rm("permissions_reload", t), [s, c] = w(""), l = Object.keys(e.groups), u = (e, t) => r.mutate(e, { onSuccess: () => Y(t) }), d = () => {
+function fm({ d: e, put: t }) {
+	let n = F(), r = lm("permissions_group", t), i = lm("permissions_group_remove", t), a = lm("permissions_map_user_group", t), o = lm("permissions_reload", t), [s, c] = w(""), l = Object.keys(e.groups), u = (e, t) => r.mutate(e, { onSuccess: () => Y(t) }), d = () => {
 		let e = s.trim();
 		if (!fo.test(e)) return X({ message: n("admin.permissions.groupRule") });
 		u({ group: e }, n("admin.permissions.created", { group: e })), c("");
@@ -18261,7 +18407,7 @@ function om({ d: e, put: t }) {
 								children: [/* @__PURE__ */ j("span", {
 									className: "ka-label",
 									children: n("admin.permissions.rules")
-								}), /* @__PURE__ */ j(im, {
+								}), /* @__PURE__ */ j(um, {
 									rules: r.nodes ?? [],
 									onRemove: (e) => u({
 										group: t,
@@ -18275,7 +18421,7 @@ function om({ d: e, put: t }) {
 							}),
 							/* @__PURE__ */ M("div", {
 								className: "ka-inline",
-								children: [/* @__PURE__ */ j("span", { className: "ka-label" }), /* @__PURE__ */ j(am, {
+								children: [/* @__PURE__ */ j("span", { className: "ka-label" }), /* @__PURE__ */ j(dm, {
 									nodes: e.nodes ?? [],
 									onAdd: (e, r) => u({
 										group: t,
@@ -18395,7 +18541,7 @@ function om({ d: e, put: t }) {
 		})]
 	});
 }
-function sm({ d: e, put: t, person: n, setPerson: r, check: i }) {
+function pm({ d: e, put: t, person: n, setPerson: r, check: i }) {
 	let a = F(), o = Kn(_o()), s = Nn(), c = new Map((s.state?.players ?? []).filter((e) => e.steamId).map((e) => [e.steamId, e])), l = er(o, e.players ?? {});
 	for (let [e, t] of c) l.some((t) => t.steamId === e) || l.unshift({
 		steamId: e,
@@ -18451,7 +18597,7 @@ function sm({ d: e, put: t, person: n, setPerson: r, check: i }) {
 					hint: a("admin.permissions.noPlayersHint")
 				})
 			})]
-		}), u ? /* @__PURE__ */ j(cm, {
+		}), u ? /* @__PURE__ */ j(mm, {
 			d: e,
 			put: t,
 			sid: u,
@@ -18462,8 +18608,8 @@ function sm({ d: e, put: t, person: n, setPerson: r, check: i }) {
 		}) : /* @__PURE__ */ j(H, { children: /* @__PURE__ */ j(q, { title: a("admin.common.pickPlayer") }) })]
 	});
 }
-function cm({ d: e, put: t, sid: n, name: r, online: i, lastSeen: a, check: o }) {
-	let s = F(), c = rm("permissions_player_node", t), l = rm("permissions_player_group", t), u = e.players?.[n] ?? {
+function mm({ d: e, put: t, sid: n, name: r, online: i, lastSeen: a, check: o }) {
+	let s = F(), c = lm("permissions_player_node", t), l = lm("permissions_player_group", t), u = e.players?.[n] ?? {
 		groups: [],
 		nodes: [],
 		name: null
@@ -18560,7 +18706,7 @@ function cm({ d: e, put: t, sid: n, name: r, online: i, lastSeen: a, check: o })
 					children: [/* @__PURE__ */ j("span", {
 						className: "ka-label",
 						children: s("admin.permissions.ownRules")
-					}), /* @__PURE__ */ j(im, {
+					}), /* @__PURE__ */ j(um, {
 						rules: u.nodes,
 						onRemove: (e) => c.mutate({
 							steamId: n,
@@ -18574,7 +18720,7 @@ function cm({ d: e, put: t, sid: n, name: r, online: i, lastSeen: a, check: o })
 				}),
 				/* @__PURE__ */ M("div", {
 					className: "ka-inline",
-					children: [/* @__PURE__ */ j("span", { className: "ka-label" }), /* @__PURE__ */ j(am, {
+					children: [/* @__PURE__ */ j("span", { className: "ka-label" }), /* @__PURE__ */ j(dm, {
 						nodes: e.nodes ?? [],
 						onAdd: (e, t) => c.mutate({
 							steamId: n,
@@ -18595,12 +18741,12 @@ function cm({ d: e, put: t, sid: n, name: r, online: i, lastSeen: a, check: o })
 		})
 	});
 }
-function lm(e) {
+function hm(e) {
 	if (!e) return "";
 	let [t, n] = e.split(":");
 	return t === "default" ? P("admin.permissions.fromDefault", { level: String(n) }) : t === "player" ? P("admin.permissions.fromPlayer") : t === "group" ? P("admin.permissions.fromGroup", { group: String(n) }) : e;
 }
-function um({ d: e, initial: t }) {
+function gm({ d: e, initial: t }) {
 	let n = F(), r = er(Kn(_o()), e.players ?? {}), [i, a] = w(t.sid), [o, s] = w(t.node), [c, l] = w(null), u = L("permissions_check");
 	return /* @__PURE__ */ M(A, { children: [/* @__PURE__ */ j(H, {
 		title: n("admin.permissions.checkTitle"),
@@ -18616,7 +18762,7 @@ function um({ d: e, initial: t }) {
 					onChange: a,
 					players: r
 				}),
-				/* @__PURE__ */ j(em, {
+				/* @__PURE__ */ j(om, {
 					"aria-label": n("admin.permissions.node"),
 					nodes: e.nodes ?? [],
 					value: o,
@@ -18676,20 +18822,20 @@ function um({ d: e, initial: t }) {
 					className: "k-muted",
 					children: [
 						"(",
-						lm(c.from),
+						hm(c.from),
 						")"
 					]
 				}) : null
 			] })],
 			[n("admin.permissions.nodeLevel"), /* @__PURE__ */ j(K, {
-				tone: tm[String(c.level).toLowerCase()] ?? "idle",
+				tone: sm[String(c.level).toLowerCase()] ?? "idle",
 				children: String(c.level).toLowerCase()
 			})],
 			[n("admin.permissions.tabGroups"), c.groups.length ? c.groups.join(", ") : "-"]
 		] })]
 	}) }) : null] });
 }
-function dm({ d: e, check: t }) {
+function _m({ d: e, check: t }) {
 	let n = F();
 	return /* @__PURE__ */ j(H, {
 		title: n("admin.permissions.registered"),
@@ -18715,7 +18861,7 @@ function dm({ d: e, check: t }) {
 					header: n("admin.permissions.default"),
 					width: "110px",
 					render: (e) => /* @__PURE__ */ j(K, {
-						tone: tm[e.level] ?? "idle",
+						tone: sm[e.level] ?? "idle",
 						children: e.level
 					})
 				},
@@ -18750,7 +18896,7 @@ function dm({ d: e, check: t }) {
 		})
 	});
 }
-var fm = Za(nm), pm = () => [
+var vm = Za(cm), ym = () => [
 	{
 		id: "items",
 		label: P("admin.content.kindItems")
@@ -18768,7 +18914,7 @@ var fm = Za(nm), pm = () => [
 		label: P("admin.content.kindDrops")
 	}
 ];
-function mm() {
+function bm() {
 	let e = F(), t = R("content_status", {}, { refetchInterval: 15e3 }), [n, r] = w("lookup"), i = t.data;
 	return /* @__PURE__ */ M(Na, { children: [
 		/* @__PURE__ */ j(mi, {
@@ -18843,13 +18989,13 @@ function mm() {
 						}
 					]
 				}),
-				j(n === "lookup" ? hm : n === "packs" ? ym : xm, {})
+				j(n === "lookup" ? xm : n === "packs" ? Tm : Dm, {})
 			]
 		})
 	] });
 }
-function hm() {
-	let e = F(), [t, n] = w(""), [r, i] = w(null), a = I("content_entry"), o = g((e) => pm().find((t) => t.id === e)?.label ?? e, [e]);
+function xm() {
+	let e = F(), [t, n] = w(""), [r, i] = w(null), a = I("content_entry"), o = g((e) => ym().find((t) => t.id === e)?.label ?? e, [e]);
 	return /* @__PURE__ */ M(A, { children: [/* @__PURE__ */ M(H, {
 		title: e("admin.content.lookUp"),
 		actions: /* @__PURE__ */ j(Ss, {
@@ -18859,12 +19005,12 @@ function hm() {
 			options: [{
 				value: "",
 				label: e("admin.pick.entry.all")
-			}, ...pm().map((e) => ({
+			}, ...ym().map((e) => ({
 				value: e.id,
 				label: e.label
 			}))]
 		}),
-		children: [/* @__PURE__ */ j(lp, {
+		children: [/* @__PURE__ */ j(hp, {
 			"aria-label": e("admin.content.lookUp"),
 			value: r,
 			onChange: i,
@@ -18876,10 +19022,10 @@ function hm() {
 			style: { marginTop: 6 },
 			children: e("admin.content.debugHint")
 		})]
-	}), r ? a ? /* @__PURE__ */ j(_m, {
+	}), r ? a ? /* @__PURE__ */ j(Cm, {
 		kind: r.kind,
 		name: r.name
-	}, tp(r.kind, r.name)) : /* @__PURE__ */ j(vm, {
+	}, sp(r.kind, r.name)) : /* @__PURE__ */ j(wm, {
 		kind: r.kind,
 		entry: r.name
 	}) : /* @__PURE__ */ j(H, { children: /* @__PURE__ */ j(q, {
@@ -18887,7 +19033,7 @@ function hm() {
 		hint: e("admin.content.lookEmptyHint")
 	}) })] });
 }
-function gm({ title: e, stacks: t, prefix: n, count: r }) {
+function Sm({ title: e, stacks: t, prefix: n, count: r }) {
 	let i = F(), a = io(), o = Eu();
 	return t?.length ? /* @__PURE__ */ M("div", {
 		className: "ka-ingredients",
@@ -18934,7 +19080,7 @@ function gm({ title: e, stacks: t, prefix: n, count: r }) {
 		}, t))]
 	}) : null;
 }
-function _m({ kind: e, name: t }) {
+function Cm({ kind: e, name: t }) {
 	let n = F(), r = _o(), i = l(), a = R("content_entry", {
 		kind: e,
 		entry: t
@@ -19023,12 +19169,12 @@ function _m({ kind: e, name: t }) {
 		onError: (e) => X(e)
 	}), te = (t, r) => {
 		if (!r.changed) return O(t);
-		let i = Op(t);
+		let i = Pp(t);
 		h.mutate({
 			kind: e,
 			entry: S.name,
 			field: t.path,
-			value: Ap(i, kp(i, r.value))
+			value: Ip(i, Fp(i, r.value))
 		}, {
 			onSuccess: (e) => {
 				x(t.path, e), Y(n("admin.content.backTo", {
@@ -19041,12 +19187,12 @@ function _m({ kind: e, name: t }) {
 		});
 	}, ne = (e) => {
 		if (!_) return e.value === "" ? n("admin.content.none") : e.value;
-		let t = Op(e);
-		return /* @__PURE__ */ j(Vp, {
+		let t = Pp(e);
+		return /* @__PURE__ */ j(qp, {
 			spec: t,
-			value: kp(t, e.value),
+			value: Fp(t, e.value),
 			"aria-label": e.path,
-			send: (n) => D(e, Ap(t, n))
+			send: (n) => D(e, Ip(t, n))
 		});
 	}, re = (e, t) => {
 		let n = S.fields.find((t) => t.path === e);
@@ -19056,7 +19202,7 @@ function _m({ kind: e, name: t }) {
 		className: "ka-entry",
 		title: /* @__PURE__ */ M("span", {
 			className: "ka-entry-head",
-			children: [/* @__PURE__ */ j(op, {
+			children: [/* @__PURE__ */ j(fp, {
 				hit: {
 					kind: e,
 					name: S.name,
@@ -19082,7 +19228,7 @@ function _m({ kind: e, name: t }) {
 					children: [
 						/* @__PURE__ */ j("span", {
 							className: "k-badge k-tone-ember",
-							children: pm().find((t) => t.id === e)?.label ?? e
+							children: ym().find((t) => t.id === e)?.label ?? e
 						}),
 						S.category && !/^\d+$/.test(S.category) ? /* @__PURE__ */ j("span", {
 							className: "k-badge k-tone-idle",
@@ -19105,13 +19251,13 @@ function _m({ kind: e, name: t }) {
 			className: "k-stack",
 			style: { gap: 12 },
 			children: [
-				/* @__PURE__ */ j(gm, {
+				/* @__PURE__ */ j(Sm, {
 					title: n("admin.content.needs"),
 					stacks: S.inputs,
 					prefix: "inputs",
 					count: re
 				}),
-				/* @__PURE__ */ j(gm, {
+				/* @__PURE__ */ j(Sm, {
 					title: n("admin.content.makes"),
 					stacks: S.outputs,
 					prefix: "outputs",
@@ -19270,7 +19416,7 @@ function _m({ kind: e, name: t }) {
 		})
 	});
 }
-function vm({ kind: e, entry: t }) {
+function wm({ kind: e, entry: t }) {
 	let n = F(), r = I("content_set"), i = I("content_reset"), [a, o] = w(""), [s, c] = w(null), [l, u] = w(""), d = L("content_get", {
 		onSuccess: c,
 		onError: (e) => X(e)
@@ -19359,7 +19505,7 @@ function vm({ kind: e, entry: t }) {
 		})
 	});
 }
-function ym() {
+function Tm() {
 	let e = F(), t = _o(), n = l(), r = R("content_report", {}, {
 		enabled: I("content_report"),
 		refetchInterval: 3e4
@@ -19460,7 +19606,7 @@ function ym() {
 		})]
 	});
 }
-function bm({ title: e, list: t, names: n, defs: r }) {
+function Em({ title: e, list: t, names: n, defs: r }) {
 	if (!Array.isArray(t) || !t.length) return null;
 	let i = t.filter((e) => !!e && typeof e == "object" && typeof e.item == "string");
 	if (!i.length) return null;
@@ -19503,7 +19649,7 @@ function bm({ title: e, list: t, names: n, defs: r }) {
 		}, t))]
 	});
 }
-function xm() {
+function Dm() {
 	let e = F(), t = I("content_definitions"), n = R("content_definitions", {}, {
 		enabled: t,
 		staleTime: 3e4
@@ -19626,19 +19772,19 @@ function xm() {
 							[e("admin.players.colState"), s.state ?? "?"],
 							...s.languages?.length ? [[e("admin.content.languages"), s.languages.join(", ")]] : []
 						] }),
-						/* @__PURE__ */ j(bm, {
+						/* @__PURE__ */ j(Em, {
 							title: e("admin.content.needs"),
 							list: s.definition?.inputs,
 							names: o,
 							defs: n.data ?? []
 						}),
-						/* @__PURE__ */ j(bm, {
+						/* @__PURE__ */ j(Em, {
 							title: e("admin.content.makes"),
 							list: s.definition?.outputs,
 							names: o,
 							defs: n.data ?? []
 						}),
-						/* @__PURE__ */ j(Hp, {
+						/* @__PURE__ */ j(Jp, {
 							value: s.definition ?? null,
 							open: 2
 						})
@@ -19648,9 +19794,9 @@ function xm() {
 		]
 	});
 }
-var Sm = Za(mm);
+var Om = Za(bm);
 // src/admin/pages/AdminSavesPage.tsx
-function Cm(e) {
+function km(e) {
 	switch (e) {
 		case "Exact": return ["ok", P("admin.saves.matchExact")];
 		case "None": return ["idle", P("admin.saves.matchNone")];
@@ -19659,7 +19805,7 @@ function Cm(e) {
 		default: return ["idle", e];
 	}
 }
-function wm() {
+function Am() {
 	let e = F(), t = _o(), n = l(), r = Nn(), i = R("save_status", {}, { refetchInterval: 5e3 }), a = R("backup_list", {}, { refetchInterval: 15e3 }), [o, s] = w("before-changes"), c = () => Fn(n, t, ["save_status", "backup_list"]), u = L("save_now", {
 		onSuccess: (t) => {
 			Y(e("admin.saves.saved", {
@@ -19683,7 +19829,7 @@ function wm() {
 			Y(t.canceled ? e("admin.saves.restoreCanceled") : e("admin.saves.nothingStaged")), c();
 		},
 		onError: (e) => X(e)
-	}), m = i.data, h = m?.pendingRestore ?? null, g = r.state?.players?.length ?? 0, _ = Cm(m?.dataMatch ?? ""), v = () => {
+	}), m = i.data, h = m?.pendingRestore ?? null, g = r.state?.players?.length ?? 0, _ = km(m?.dataMatch ?? ""), v = () => {
 		let t = o.trim() || "launcher";
 		if (!po.test(t)) return X({ message: e("admin.saves.nameRule") });
 		d.mutate({ name: t });
@@ -19913,9 +20059,9 @@ function wm() {
 		})
 	] });
 }
-var Tm = Za(wm);
+var jm = Za(Am);
 // src/admin/pages/AdminCrashesPage.tsx
-function Em() {
+function Mm() {
 	let e = F(), t = _o(), n = Nn(), r = I("crash_reports"), i = R("crash_reports", {}, { refetchInterval: 2e4 }), a = Yt().crashReportsFromDisk, o = c({
 		queryKey: ["logs_crash_reports", t],
 		queryFn: () => a(t),
@@ -20031,9 +20177,9 @@ function Em() {
 		})
 	] });
 }
-var Dm = Za(Em);
+var Nm = Za(Mm);
 // src/admin/pages/AdminRaidsPage.tsx
-function Om() {
+function Pm() {
 	let e = F(), t = R("groups_list", {}, { staleTime: 1e4 }), n = R("raids_list", {}, { refetchInterval: 5e3 }), r = yr("raids")?.active ?? n.data?.active ?? [], [i, a] = w(null), [o, s] = w(null), c = B("raids_set"), l = B("groups_set"), u = B("raid_launch");
 	return /* @__PURE__ */ M(Na, { children: [
 		/* @__PURE__ */ j(mi, {
@@ -20060,16 +20206,16 @@ function Om() {
 						minWidth: 0
 					},
 					children: [
-						/* @__PURE__ */ j(Mm, {
+						/* @__PURE__ */ j(Rm, {
 							active: r,
 							recent: n.data?.recent ?? []
 						}),
-						/* @__PURE__ */ j(Nm, {
+						/* @__PURE__ */ j(zm, {
 							raids: n.data?.raids ?? [],
 							groups: t.data ?? [],
 							onEdit: s
 						}),
-						/* @__PURE__ */ j(Fm, {
+						/* @__PURE__ */ j(Vm, {
 							groups: t.data ?? [],
 							onEdit: a
 						})
@@ -20081,12 +20227,12 @@ function Om() {
 						minWidth: 0
 					},
 					children: [
-						o && c ? /* @__PURE__ */ j(Pm, {
+						o && c ? /* @__PURE__ */ j(Bm, {
 							raid: o === "new" ? null : o,
 							groups: t.data ?? [],
 							onDone: () => s(null)
 						}, o === "new" ? "new" : o.id) : null,
-						i && l ? /* @__PURE__ */ j(Lm, {
+						i && l ? /* @__PURE__ */ j(Um, {
 							group: i === "new" ? null : i,
 							onDone: () => a(null)
 						}, i === "new" ? "new" : i.name) : null,
@@ -20100,18 +20246,18 @@ function Om() {
 		})
 	] });
 }
-function km() {
+function Fm() {
 	let e = R("zones_list", {}, {
 		enabled: I("zones_list"),
 		staleTime: 15e3
-	}), t = Xd();
+	}), t = $d();
 	return {
 		zones: (e.data ?? []).map((e) => e.name),
 		places: (t.data ?? []).map((e) => e.name)
 	};
 }
-function Am({ zone: e, place: t, onChange: n }) {
-	let r = F(), { zones: i, places: a } = km(), o = e ? `z:${e}` : t ? `p:${t}` : "", s = [
+function Im({ zone: e, place: t, onChange: n }) {
+	let r = F(), { zones: i, places: a } = Fm(), o = e ? `z:${e}` : t ? `p:${t}` : "", s = [
 		{
 			value: "",
 			label: i.length || a.length ? r("admin.raids.pickTarget") : r("admin.raids.noTargets")
@@ -20141,7 +20287,7 @@ function Am({ zone: e, place: t, onChange: n }) {
 		})
 	});
 }
-function jm(e, t) {
+function Lm(e, t) {
 	switch (e.phase) {
 		case "warning": return /* @__PURE__ */ j(K, {
 			tone: "ember",
@@ -20158,7 +20304,7 @@ function jm(e, t) {
 		default: return /* @__PURE__ */ j(K, { children: e.endReason ?? t("admin.raids.phaseOver") });
 	}
 }
-function Mm({ active: e, recent: t }) {
+function Rm({ active: e, recent: t }) {
 	let n = F(), r = Xa(1e3), i = B("raid_stop"), a = L("raid_stop", {
 		invalidates: ["raids_list"],
 		onSuccess: () => Y(n("admin.raids.stopped")),
@@ -20205,7 +20351,7 @@ function Mm({ active: e, recent: t }) {
 					key: "p",
 					header: n("admin.players.colState"),
 					width: "120px",
-					render: (e) => jm(e, n)
+					render: (e) => Lm(e, n)
 				},
 				{
 					key: "a",
@@ -20248,7 +20394,7 @@ function Mm({ active: e, recent: t }) {
 		})
 	});
 }
-function Nm({ raids: e, groups: t, onEdit: n }) {
+function zm({ raids: e, groups: t, onEdit: n }) {
 	let r = F(), i = Xa(5e3), a = B("raids_set"), o = B("raids_remove"), s = B("raid_launch"), c = L("raid_launch", {
 		invalidates: ["raids_list"],
 		onSuccess: (e) => Y(r("admin.raids.launched", {
@@ -20362,7 +20508,7 @@ function Nm({ raids: e, groups: t, onEdit: n }) {
 		})
 	});
 }
-function Pm({ raid: e, groups: t, onDone: n }) {
+function Bm({ raid: e, groups: t, onDone: n }) {
 	let r = F(), [i, a] = w(() => e ? {
 		id: e.id,
 		name: e.name,
@@ -20423,7 +20569,7 @@ function Pm({ raid: e, groups: t, onDone: n }) {
 						})
 					}), /* @__PURE__ */ j(U, {
 						label: r("admin.raids.target"),
-						children: /* @__PURE__ */ j(Am, {
+						children: /* @__PURE__ */ j(Im, {
 							zone: i.zone ?? null,
 							place: i.place ?? null,
 							onChange: o
@@ -20439,10 +20585,10 @@ function Pm({ raid: e, groups: t, onDone: n }) {
 					className: "ka-inline",
 					children: [/* @__PURE__ */ j(U, {
 						label: r("admin.raids.every"),
-						hint: r("admin.raids.everyHint", {
+						hint: qd(z.everyMinutes.max, (e) => r("admin.raids.everyHint", {
 							min: z.everyMinutes.min,
-							max: z.everyMinutes.max
-						}),
+							max: e
+						}), () => r("admin.raids.everyHintMin", { min: z.everyMinutes.min })),
 						children: /* @__PURE__ */ j(Q, {
 							label: r("admin.raids.every"),
 							value: i.everyMinutes,
@@ -20485,7 +20631,7 @@ function Pm({ raid: e, groups: t, onDone: n }) {
 						loading: s.isPending,
 						onClick: () => {
 							let e = _r(i);
-							if (e) return X({ message: Gd(e) });
+							if (e) return X({ message: Jd(e) });
 							s.mutate(Object.fromEntries(Object.entries(i).filter(([, e]) => e != null)));
 						},
 						children: r("common.save")
@@ -20499,7 +20645,7 @@ function Pm({ raid: e, groups: t, onDone: n }) {
 		})
 	});
 }
-function Fm({ groups: e, onEdit: t }) {
+function Vm({ groups: e, onEdit: t }) {
 	let n = F(), r = B("groups_set"), i = B("groups_remove"), a = B("raid_launch"), o = Wd(), s = L("groups_remove", {
 		invalidates: ["groups_list"],
 		onError: (e) => X(e)
@@ -20514,7 +20660,7 @@ function Fm({ groups: e, onEdit: t }) {
 		zone: null,
 		place: null
 	}), d = (e) => {
-		if (!l.zone && !l.place) return X({ message: Gd({ field: "target" }) });
+		if (!l.zone && !l.place) return X({ message: Jd({ field: "target" }) });
 		c.mutate({
 			group: e.name,
 			...l.zone ? { zone: l.zone } : { place: l.place }
@@ -20522,10 +20668,10 @@ function Fm({ groups: e, onEdit: t }) {
 	};
 	return /* @__PURE__ */ j(H, {
 		title: n("admin.raids.groupsTitle"),
-		sub: n("admin.raids.groupsSub", {
+		sub: qd(z.groups, (t) => n("admin.raids.groupsSub", {
 			n: e.length,
-			max: z.groups
-		}),
+			max: t
+		}), () => n("admin.raids.groupsCount", { count: e.length })),
 		actions: r ? /* @__PURE__ */ j(V, {
 			size: "s",
 			disabled: e.length >= z.groups,
@@ -20539,7 +20685,7 @@ function Fm({ groups: e, onEdit: t }) {
 				children: [/* @__PURE__ */ j("span", {
 					className: "k-hint",
 					children: n("admin.raids.launchAt")
-				}), /* @__PURE__ */ j(Am, {
+				}), /* @__PURE__ */ j(Im, {
 					...l,
 					onChange: u
 				})]
@@ -20615,7 +20761,7 @@ function Fm({ groups: e, onEdit: t }) {
 		})
 	});
 }
-var Im = () => ({
+var Hm = () => ({
 	what: "",
 	count: 3,
 	level: null,
@@ -20623,8 +20769,8 @@ var Im = () => ({
 	damage: null,
 	loot: "game"
 });
-function Lm({ group: e, onDone: t }) {
-	let n = F(), [r, i] = w(e?.name ?? ""), [a, o] = w(e?.lines.map((e) => ({ ...e })) ?? [Im()]), s = L("groups_set", {
+function Um({ group: e, onDone: t }) {
+	let n = F(), [r, i] = w(e?.name ?? ""), [a, o] = w(e?.lines.map((e) => ({ ...e })) ?? [Hm()]), s = L("groups_set", {
 		invalidates: ["groups_list"],
 		onSuccess: () => {
 			Y(n("admin.raids.groupSaved", { name: r })), t();
@@ -20638,7 +20784,7 @@ function Lm({ group: e, onDone: t }) {
 			name: r.trim(),
 			lines: a
 		}, t = gr(e);
-		if (t) return X({ message: Gd(t) });
+		if (t) return X({ message: Jd(t) });
 		s.mutate({
 			name: e.name,
 			lines: a.map((e) => Object.fromEntries(Object.entries(e).filter(([, e]) => e != null)))
@@ -20646,7 +20792,7 @@ function Lm({ group: e, onDone: t }) {
 	}, u = (e) => e.loot === "game" || e.loot === "none" ? e.loot : "labels";
 	return /* @__PURE__ */ j(H, {
 		title: e ? n("admin.raids.editGroupTitle", { name: e.name }) : n("admin.raids.newGroupTitle"),
-		sub: n("admin.raids.groupFormSub", { max: z.groupLines }),
+		sub: qd(z.groupLines, (e) => n("admin.raids.groupFormSub", { max: e }), () => void 0),
 		children: /* @__PURE__ */ M("div", {
 			className: "k-stack",
 			children: [
@@ -20678,7 +20824,7 @@ function Lm({ group: e, onDone: t }) {
 						}),
 						/* @__PURE__ */ j(U, {
 							label: n("admin.spawners.what"),
-							children: /* @__PURE__ */ j(qd, {
+							children: /* @__PURE__ */ j(Xd, {
 								value: e.what,
 								onChange: (e) => c(t, { what: e }),
 								onStrength: (e) => c(t, e)
@@ -20695,7 +20841,7 @@ function Lm({ group: e, onDone: t }) {
 								onCommit: (e) => c(t, { count: e ?? z.count.min })
 							})
 						}),
-						/* @__PURE__ */ j(Yd, {
+						/* @__PURE__ */ j(Qd, {
 							level: e.level ?? null,
 							health: e.health ?? null,
 							damage: e.damage ?? null,
@@ -20739,7 +20885,7 @@ function Lm({ group: e, onDone: t }) {
 					size: "s",
 					variant: "ghost",
 					disabled: a.length >= z.groupLines,
-					onClick: () => o((e) => [...e, Im()]),
+					onClick: () => o((e) => [...e, Hm()]),
 					children: n("admin.raids.addLine")
 				}) }),
 				/* @__PURE__ */ M("div", {
@@ -20758,9 +20904,9 @@ function Lm({ group: e, onDone: t }) {
 		})
 	});
 }
-var Rm = Za(Om);
+var Wm = Za(Pm);
 // src/admin/pages/AdminTeamsPage.tsx
-function zm(e) {
+function Gm(e) {
 	if (!e) return null;
 	switch (e.field) {
 		case "name": return P("admin.teams.nameRule", { max: e.max ?? Dr.nameMax });
@@ -20770,16 +20916,16 @@ function zm(e) {
 		default: return e.field;
 	}
 }
-var Bm = (e) => P(`admin.teams.mode.${e}`);
-function Vm() {
+var Km = (e) => P(`admin.teams.mode.${e}`);
+function qm() {
 	let e = F(), t = R("teams_list", {}, { refetchInterval: 8e3 }), n = R("pvp_get", {}, { refetchInterval: 4e3 }), [r, i] = w(null), a = B("teams_set"), o = B("pvp_set"), s = t.data ?? [];
 	return /* @__PURE__ */ M(Na, { children: [
 		/* @__PURE__ */ j(mi, {
 			title: e("admin.teams.title"),
-			sub: e("admin.teams.sub", {
+			sub: qd(Dr.teams, (t) => e("admin.teams.sub", {
 				n: s.length,
-				max: Dr.teams
-			})
+				max: t
+			}), () => e("admin.teams.subCount", { count: s.length }))
 		}),
 		/* @__PURE__ */ j(Uu, {}),
 		/* @__PURE__ */ M(Qa, {
@@ -20796,11 +20942,11 @@ function Vm() {
 						gap: 22,
 						minWidth: 0
 					},
-					children: [/* @__PURE__ */ j(Hm, {
+					children: [/* @__PURE__ */ j(Jm, {
 						teams: s,
 						error: t.error?.message,
 						onEdit: i
-					}), /* @__PURE__ */ j(Gm, {
+					}), /* @__PURE__ */ j(Zm, {
 						state: n.data,
 						teams: s
 					})]
@@ -20811,20 +20957,20 @@ function Vm() {
 						minWidth: 0
 					},
 					children: [
-						r && a ? /* @__PURE__ */ j(Um, {
+						r && a ? /* @__PURE__ */ j(Ym, {
 							team: r === "new" ? null : r,
 							teams: s,
 							onDone: () => i(null)
 						}, r === "new" ? "new" : r.id) : null,
-						/* @__PURE__ */ j(Wm, { state: n.data }),
-						/* @__PURE__ */ j(Km, {})
+						/* @__PURE__ */ j(Xm, { state: n.data }),
+						/* @__PURE__ */ j(Qm, {})
 					]
 				})]
 			})]
 		})
 	] });
 }
-function Hm({ teams: e, error: t, onEdit: n }) {
+function Jm({ teams: e, error: t, onEdit: n }) {
 	let r = F(), i = B("teams_set"), a = B("teams_remove"), o = L("teams_remove", {
 		invalidates: [
 			"teams_list",
@@ -20936,7 +21082,7 @@ function Hm({ teams: e, error: t, onEdit: n }) {
 		})]
 	});
 }
-function Um({ team: e, teams: t, onDone: n }) {
+function Ym({ team: e, teams: t, onDone: n }) {
 	let r = F(), i = $a(), [a, o] = w(() => e ? {
 		id: e.id,
 		name: e.name,
@@ -21065,7 +21211,7 @@ function Um({ team: e, teams: t, onDone: n }) {
 								...a,
 								name: a.name.trim()
 							}, t = Vr(e);
-							if (t) return X({ message: zm(t) });
+							if (t) return X({ message: Gm(t) });
 							c.mutate(e);
 						},
 						children: r("common.save")
@@ -21079,10 +21225,10 @@ function Um({ team: e, teams: t, onDone: n }) {
 		})
 	});
 }
-function Wm({ state: e }) {
+function Xm({ state: e }) {
 	let t = F(), n = B("pvp_set"), r = L("pvp_set", {
 		invalidates: ["pvp_get"],
-		onSuccess: (e) => Y(t("admin.teams.pvpSaved", { mode: Bm(e.mode) })),
+		onSuccess: (e) => Y(t("admin.teams.pvpSaved", { mode: Km(e.mode) })),
 		onError: (e) => X(e)
 	});
 	return e ? /* @__PURE__ */ j(H, {
@@ -21110,14 +21256,14 @@ function Wm({ state: e }) {
 						onChange: async (n) => {
 							let i = n;
 							i !== e.mode && (i === "off" || await Fa({
-								title: t("admin.teams.pvpOnTitle", { mode: Bm(i) }),
+								title: t("admin.teams.pvpOnTitle", { mode: Km(i) }),
 								body: /* @__PURE__ */ j("p", { children: t("admin.teams.pvpOnBody") }),
 								ok: t("admin.teams.turnOn")
 							})) && r.mutate({ mode: i });
 						},
 						options: Or.map((e) => ({
 							value: e,
-							label: Bm(e)
+							label: Km(e)
 						}))
 					})
 				}),
@@ -21142,7 +21288,7 @@ function Wm({ state: e }) {
 		})
 	}) : null;
 }
-function Gm({ state: e, teams: t }) {
+function Zm({ state: e, teams: t }) {
 	let n = F();
 	return !e || e.mode === "off" ? null : /* @__PURE__ */ j(H, {
 		title: n("admin.teams.nowTitle"),
@@ -21193,7 +21339,7 @@ function Gm({ state: e, teams: t }) {
 		})
 	});
 }
-function Km() {
+function Qm() {
 	let e = F(), t = [
 		["/team", e("admin.teams.cmd.show")],
 		["/team create <name>", e("admin.teams.cmd.create")],
@@ -21221,8 +21367,8 @@ function Km() {
 		})
 	});
 }
-var qm = Za(Vm), Jm = (e) => P(`admin.bases.kind.${e === "other" ? "misc" : e}`), Ym = (e) => P(`admin.bases.deny.${e}`);
-function Xm(e) {
+var $m = Za(qm), eh = (e) => P(`admin.bases.kind.${e === "other" ? "misc" : e}`), th = (e) => P(`admin.bases.deny.${e}`);
+function nh(e) {
 	if (!e) return null;
 	switch (e.field) {
 		case "deny": return P("admin.bases.pickDeny");
@@ -21233,22 +21379,22 @@ function Xm(e) {
 		default: return e.field;
 	}
 }
-function Zm(e, t, n, r) {
+function rh(e, t, n, r) {
 	return e ? P("admin.bases.teamOwner", { name: n.find((t) => t.id === e)?.name ?? e }) : t.length ? t.map((e) => Gr(e, n, r)).join(", ") : P("admin.bases.noOwner");
 }
-var Qm = (e) => e.templateName ? {
+var ih = (e) => e.templateName ? {
 	name: pu(e.templateName),
 	guess: !0
 } : {
 	name: P("admin.bases.object"),
 	guess: !1
 };
-function $m() {
+function ah() {
 	let e = $a(), t = /* @__PURE__ */ new Map();
 	for (let n of e) n.steamId && t.set(n.steamId, Z(n));
 	return t;
 }
-function eh() {
+function oh() {
 	let e = F(), t = R("bases_list", {}, { refetchInterval: 1e4 }), n = R("teams_list", {}, { staleTime: 1e4 }), r = R("objects_list", {}, {
 		refetchInterval: 1e4,
 		enabled: B("objects_list")
@@ -21276,12 +21422,12 @@ function eh() {
 						gap: 22,
 						minWidth: 0
 					},
-					children: [/* @__PURE__ */ j(th, {
+					children: [/* @__PURE__ */ j(sh, {
 						bases: u,
 						teams: d,
 						error: t.error?.message,
 						onEdit: s
-					}), r.data ? /* @__PURE__ */ j(ih, {
+					}), r.data ? /* @__PURE__ */ j(uh, {
 						objects: r.data,
 						teams: d,
 						onEdit: l
@@ -21293,17 +21439,17 @@ function eh() {
 						minWidth: 0
 					},
 					children: [
-						o && i ? /* @__PURE__ */ j(rh, {
+						o && i ? /* @__PURE__ */ j(lh, {
 							base: o,
 							teams: d,
 							onDone: () => s(null)
 						}, o.key) : null,
-						c && a ? /* @__PURE__ */ j(ah, {
+						c && a ? /* @__PURE__ */ j(dh, {
 							lock: c === "new" ? null : c,
 							teams: d,
 							onDone: () => l(null)
 						}, c === "new" ? "new" : c.id) : null,
-						/* @__PURE__ */ j(sh, {}),
+						/* @__PURE__ */ j(ph, {}),
 						/* @__PURE__ */ j("p", {
 							className: "k-hint",
 							children: e("admin.bases.footHint")
@@ -21314,8 +21460,8 @@ function eh() {
 		})
 	] });
 }
-function th({ bases: e, teams: t, error: n, onEdit: r }) {
-	let a = F(), o = $m(), s = i(), c = ns((e) => e.set), l = B("bases_set"), u = I("altars_list"), d = R("altars_list", {}, {
+function sh({ bases: e, teams: t, error: n, onEdit: r }) {
+	let a = F(), o = ah(), s = i(), c = ns((e) => e.set), l = B("bases_set"), u = I("altars_list"), d = R("altars_list", {}, {
 		enabled: u,
 		refetchInterval: 15e3
 	}), [f, p] = w({}), [m, h] = w(0), g = m ? [...e].sort((e, t) => (e.name ?? "").localeCompare(t.name ?? "") * m) : e, _ = (e) => {
@@ -21379,7 +21525,7 @@ function th({ bases: e, teams: t, error: n, onEdit: r }) {
 				})
 			}) : /* @__PURE__ */ j("div", {
 				className: "ka-bases-body",
-				children: g.map((e) => /* @__PURE__ */ j(nh, {
+				children: g.map((e) => /* @__PURE__ */ j(ch, {
 					base: e,
 					lines: Zs(e, u ? d.data : null),
 					listed: u && !d.error,
@@ -21388,7 +21534,7 @@ function th({ bases: e, teams: t, error: n, onEdit: r }) {
 						...t,
 						[e.key]: !t[e.key]
 					})),
-					owner: Zm(e.team, e.players, t, o),
+					owner: rh(e.team, e.players, t, o),
 					founder: e.founder ? Gr(e.founder, t, o) : null,
 					onEdit: l ? () => r(e) : void 0,
 					onShow: _
@@ -21397,7 +21543,7 @@ function th({ bases: e, teams: t, error: n, onEdit: r }) {
 		})]
 	});
 }
-function nh({ base: e, lines: t, listed: n, open: r, onToggle: i, owner: a, founder: o, onEdit: s, onShow: c }) {
+function ch({ base: e, lines: t, listed: n, open: r, onToggle: i, owner: a, founder: o, onEdit: s, onShow: c }) {
 	let l = F(), u = e.name || l("admin.bases.unnamed"), d = `base-altars-${e.key}`;
 	return /* @__PURE__ */ M("div", {
 		className: J("ka-base", r && "open"),
@@ -21538,8 +21684,8 @@ function nh({ base: e, lines: t, listed: n, open: r, onToggle: i, owner: a, foun
 		}) : null]
 	});
 }
-function rh({ base: e, teams: t, onDone: n }) {
-	let r = F(), i = $m(), [a, o] = w(e.team), [s, c] = w(e.players), [l, u] = w(e.founder ?? ""), [d, f] = w(() => e.protect.on ? e.protect : {
+function lh({ base: e, teams: t, onDone: n }) {
+	let r = F(), i = ah(), [a, o] = w(e.team), [s, c] = w(e.players), [l, u] = w(e.founder ?? ""), [d, f] = w(() => e.protect.on ? e.protect : {
 		...e.protect,
 		kinds: e.protect.kinds.length ? e.protect.kinds : [...Ar]
 	}), p = L("bases_set", {
@@ -21634,7 +21780,7 @@ function rh({ base: e, teams: t, onDone: n }) {
 									onChange: (t) => m({ kinds: t.target.checked ? [...d.kinds, e] : d.kinds.filter((t) => t !== e) })
 								}),
 								" ",
-								Jm(e)
+								eh(e)
 							] }, e))
 						})
 					}),
@@ -21694,18 +21840,18 @@ function rh({ base: e, teams: t, onDone: n }) {
 		})
 	});
 }
-function ih({ objects: e, teams: t, onEdit: n }) {
-	let r = F(), i = $m(), a = B("objects_protect"), o = B("objects_remove"), s = L("objects_remove", {
+function uh({ objects: e, teams: t, onEdit: n }) {
+	let r = F(), i = ah(), a = B("objects_protect"), o = B("objects_remove"), s = L("objects_remove", {
 		invalidates: ["objects_list"],
 		onSuccess: () => Y(r("admin.bases.unlocked")),
 		onError: (e) => X(e)
 	});
 	return /* @__PURE__ */ j(H, {
 		title: r("admin.bases.locksTitle"),
-		sub: r("admin.bases.locksSub", {
+		sub: qd(Dr.objects, (t) => r("admin.bases.locksSub", {
 			n: e.length,
-			max: Dr.objects
-		}),
+			max: t
+		}), () => r("admin.bases.locksCount", { count: e.length })),
 		actions: a ? /* @__PURE__ */ j(V, {
 			size: "s",
 			disabled: e.length >= Dr.objects,
@@ -21726,11 +21872,11 @@ function ih({ objects: e, teams: t, onEdit: n }) {
 					key: "n",
 					header: r("admin.bases.object"),
 					render: (e) => /* @__PURE__ */ M("span", { children: [
-						/* @__PURE__ */ j("b", { children: e.label || /* @__PURE__ */ j(yu, { label: Qm(e) }) }),
+						/* @__PURE__ */ j("b", { children: e.label || /* @__PURE__ */ j(yu, { label: ih(e) }) }),
 						" ",
 						e.label ? /* @__PURE__ */ j("span", {
 							className: "k-hint",
-							children: /* @__PURE__ */ j(yu, { label: Qm(e) })
+							children: /* @__PURE__ */ j(yu, { label: ih(e) })
 						}) : null
 					] })
 				},
@@ -21746,7 +21892,7 @@ function ih({ objects: e, teams: t, onEdit: n }) {
 				{
 					key: "o",
 					header: r("admin.bases.owner"),
-					render: (e) => Zm(e.team, e.players, t, i)
+					render: (e) => rh(e.team, e.players, t, i)
 				},
 				{
 					key: "d",
@@ -21754,7 +21900,7 @@ function ih({ objects: e, teams: t, onEdit: n }) {
 					render: (e) => /* @__PURE__ */ M("span", {
 						className: "k-muted",
 						style: { fontSize: 15 },
-						children: [e.deny.map(Ym).join(", "), e.slots ? ` (${r("admin.bases.slotsShort", { list: Wr(e.slots) })})` : ""]
+						children: [e.deny.map(th).join(", "), e.slots ? ` (${r("admin.bases.slotsShort", { list: Wr(e.slots) })})` : ""]
 					})
 				},
 				{
@@ -21786,7 +21932,7 @@ function ih({ objects: e, teams: t, onEdit: n }) {
 							variant: "ghost",
 							onClick: async () => {
 								await Fa({
-									title: r("admin.bases.unlockTitle", { name: e.label || Qm(e).name }),
+									title: r("admin.bases.unlockTitle", { name: e.label || ih(e).name }),
 									body: /* @__PURE__ */ j("p", { children: r("admin.bases.unlockBody") }),
 									ok: r("admin.bases.unlock")
 								}) && s.mutate({ id: e.id });
@@ -21799,12 +21945,12 @@ function ih({ objects: e, teams: t, onEdit: n }) {
 		})
 	});
 }
-function ah({ lock: e, teams: t, entity: n, onDone: r }) {
+function dh({ lock: e, teams: t, entity: n, onDone: r }) {
 	let i = F(), [a, o] = w(!e || e.entity != null), [s, c] = w(e?.entity ?? n ?? null), [l, u] = w(e?.template ?? ""), [d, f] = w(e ? {
 		x: String(e.pos.x),
 		y: String(e.pos.y),
 		z: String(e.pos.z)
-	} : ao(null)), [p, m] = w(e?.deny ?? [...Nr]), [h, g] = w(e?.team ?? null), [_, v] = w(e?.players ?? []), y = $m(), [b, x] = w(Wr(e?.slots)), [S, C] = w(e?.label ?? ""), [T, E] = w(e?.allowAdmins ?? !0), ee = B("objects_protect"), D = I("world_chests"), O = L("objects_protect", {
+	} : ao(null)), [p, m] = w(e?.deny ?? [...Nr]), [h, g] = w(e?.team ?? null), [_, v] = w(e?.players ?? []), y = ah(), [b, x] = w(Wr(e?.slots)), [S, C] = w(e?.label ?? ""), [T, E] = w(e?.allowAdmins ?? !0), ee = B("objects_protect"), D = I("world_chests"), O = L("objects_protect", {
 		invalidates: ["objects_list"],
 		onSuccess: () => {
 			Y(i("admin.bases.lockSaved")), r?.();
@@ -21812,7 +21958,7 @@ function ah({ lock: e, teams: t, entity: n, onDone: r }) {
 		onError: (e) => X(e)
 	});
 	return ee ? /* @__PURE__ */ j(H, {
-		title: e ? i("admin.bases.lockEditTitle", { name: e.label || Qm(e).name }) : i("admin.bases.lockNewTitle"),
+		title: e ? i("admin.bases.lockEditTitle", { name: e.label || ih(e).name }) : i("admin.bases.lockNewTitle"),
 		sub: i("admin.bases.lockSub"),
 		children: /* @__PURE__ */ M("div", {
 			className: "k-stack",
@@ -21834,7 +21980,7 @@ function ah({ lock: e, teams: t, entity: n, onDone: r }) {
 						onCommit: (e) => c(Number.isFinite(e) ? e : null),
 						style: { width: 120 }
 					})
-				}), D && !e ? /* @__PURE__ */ j(oh, {
+				}), D && !e ? /* @__PURE__ */ j(fh, {
 					picked: s,
 					onPick: c
 				}) : null] }) : /* @__PURE__ */ M("div", {
@@ -21867,7 +22013,7 @@ function ah({ lock: e, teams: t, entity: n, onDone: r }) {
 								onChange: (t) => m(t.target.checked ? [...p, e] : p.filter((t) => t !== e))
 							}),
 							" ",
-							Ym(e)
+							th(e)
 						] }, e))
 					})
 				}),
@@ -21945,7 +22091,7 @@ function ah({ lock: e, teams: t, entity: n, onDone: r }) {
 						loading: O.isPending,
 						onClick: () => {
 							let t = Ur(b);
-							if (t === void 0) return X({ message: Xm({ field: "slots" }) });
+							if (t === void 0) return X({ message: nh({ field: "slots" }) });
 							let n = _, r;
 							if (a) {
 								if (s == null) return X({ message: i("admin.bases.needEntity") });
@@ -21970,7 +22116,7 @@ function ah({ lock: e, teams: t, entity: n, onDone: r }) {
 								label: S.trim(),
 								allowAdmins: T
 							}, c = Hr(o);
-							if (c) return X({ message: Xm(c) });
+							if (c) return X({ message: nh(c) });
 							O.mutate(o);
 						},
 						children: i(e ? "common.save" : "admin.bases.lock")
@@ -21984,7 +22130,7 @@ function ah({ lock: e, teams: t, entity: n, onDone: r }) {
 		})
 	}) : null;
 }
-function oh({ picked: e, onPick: t }) {
+function fh({ picked: e, onPick: t }) {
 	let n = F(), r = $a(), i = si((e) => e.hosted > 0), [a, o] = w(null), s = R("world_chests", a ? {
 		x: a.x,
 		y: a.y,
@@ -22085,7 +22231,7 @@ function oh({ picked: e, onPick: t }) {
 		]
 	});
 }
-function sh({ entity: e }) {
+function ph({ entity: e }) {
 	let t = F(), n = B("chest_label"), [r, i] = w(e ?? null), [a, o] = w(""), s = L("chest_label", {
 		invalidates: ["world_chests", "bases_list"],
 		onSuccess: (e) => Y(e.label ? t("admin.bases.labelled", { label: e.label }) : t("admin.bases.labelCleared")),
@@ -22126,7 +22272,7 @@ function sh({ entity: e }) {
 		})
 	}) : null;
 }
-var ch = Za(eh), lh = [
+var mh = Za(oh), hh = [
 	[
 		"players",
 		() => P("admin.pages.players"),
@@ -22150,96 +22296,96 @@ var ch = Za(eh), lh = [
 	[
 		"spawn",
 		() => P("admin.pages.spawn"),
-		sf
+		uf
 	],
 	[
 		"world",
 		() => P("admin.pages.world"),
-		Of
+		Pf
 	],
 	[
 		"combat",
 		() => P("admin.pages.combat"),
-		Zf
+		rp
 	],
 	[
 		"creatures",
 		() => P("admin.pages.creatures"),
-		Ep
+		Mp
 	],
 	[
 		"gamedata",
 		() => P("admin.pages.gamedata"),
-		Xp
+		nm
 	],
 	[
 		"permissions",
 		() => P("admin.pages.permissions"),
-		fm
+		vm
 	],
 	[
 		"content",
 		() => P("admin.pages.content"),
-		Sm
+		Om
 	],
 	[
 		"saves",
 		() => P("admin.pages.saves"),
-		Tm
+		jm
 	],
 	[
 		"crashes",
 		() => P("admin.pages.crashes"),
-		Dm
+		Nm
 	],
 	[
 		"spawners",
 		() => P("admin.pages.spawners"),
-		rf
+		sf
 	],
 	[
 		"raids",
 		() => P("admin.pages.raids"),
-		Rm
+		Wm
 	],
 	[
 		"teams",
 		() => P("admin.pages.teams"),
-		qm
+		$m
 	],
 	[
 		"bases",
 		() => P("admin.pages.bases"),
-		ch
+		mh
 	]
 ];
 Xn();
-function uh(e) {
+function gh(e) {
 	return `/servers/${encodeURIComponent(e)}/admin`;
 }
-function dh() {
+function _h() {
 	return /* @__PURE__ */ M(A, { children: [/* @__PURE__ */ j(t, {}), /* @__PURE__ */ j(Ml, {})] });
 }
-var fh = tr;
-function ph({ serverId: t }) {
+var vh = tr;
+function yh({ serverId: t }) {
 	let i = a(), o = t ?? i.id;
 	return o ? /* @__PURE__ */ j(kn, {
 		serverId: o,
 		children: /* @__PURE__ */ j(r, { children: /* @__PURE__ */ M(n, {
-			element: /* @__PURE__ */ j(dh, {}),
+			element: /* @__PURE__ */ j(_h, {}),
 			children: [
 				/* @__PURE__ */ j(n, {
 					index: !0,
 					element: /* @__PURE__ */ j(e, {
-						to: `${uh(o)}/players`,
+						to: `${gh(o)}/players`,
 						replace: !0
 					})
 				}),
-				lh.filter(([e]) => oi(e)).map(([e, , t]) => /* @__PURE__ */ j(n, {
+				hh.filter(([e]) => oi(e)).map(([e, , t]) => /* @__PURE__ */ j(n, {
 					path: e,
 					element: /* @__PURE__ */ j(t, {})
 				}, e)),
-				fh.map(([t, r]) => /* @__PURE__ */ j(n, {
+				vh.map(([t, r]) => /* @__PURE__ */ j(n, {
 					path: t,
 					element: /* @__PURE__ */ j(e, {
 						to: `/servers/${encodeURIComponent(o)}/${r}`,
@@ -22249,7 +22395,7 @@ function ph({ serverId: t }) {
 				/* @__PURE__ */ j(n, {
 					path: "*",
 					element: /* @__PURE__ */ j(e, {
-						to: `${uh(o)}/players`,
+						to: `${gh(o)}/players`,
 						replace: !0
 					})
 				})
@@ -22258,8 +22404,8 @@ function ph({ serverId: t }) {
 	}) : null;
 }
 // src/admin/configLocks.ts
-var mh = "locked-settings", hh = /* @__PURE__ */ new Set(["sync", mh]), gh = (e) => hh.has(e.trim().toLowerCase()), $ = (e) => e.trim().toLowerCase(), _h = (e) => $(e) === "kiln";
-function vh(e) {
+var bh = "locked-settings", xh = /* @__PURE__ */ new Set(["sync", bh]), Sh = (e) => xh.has(e.trim().toLowerCase()), $ = (e) => e.trim().toLowerCase(), Ch = (e) => $(e) === "kiln";
+function wh(e) {
 	let t = e.trim();
 	if (!t) return null;
 	if (t.slice(0, 4).toLowerCase() === "mod:") return {
@@ -22279,10 +22425,10 @@ function vh(e) {
 		segments: r.split(".").length
 	};
 }
-function yh(e, t, n, r) {
+function Th(e, t, n, r) {
 	if (!e) return 0;
 	switch (e.kind) {
-		case "mod": return +(!_h(t) && e.mod === $(t));
+		case "mod": return +(!Ch(t) && e.mod === $(t));
 		case "config": return e.config === $(n) ? 2 : 0;
 		case "entry": {
 			if (e.config !== $(n) || e.path === "") return 0;
@@ -22291,22 +22437,22 @@ function yh(e, t, n, r) {
 		}
 	}
 }
-function bh(e) {
-	let t = e.unlock.map(vh), n = e.lock.map(vh);
+function Eh(e) {
+	let t = e.unlock.map(wh), n = e.lock.map(wh);
 	return (r, i, a, o) => {
-		if (gh(i)) return {
+		if (Sh(i)) return {
 			locked: !1,
 			by: "never"
 		};
 		let s = 0, c = !1;
 		for (let [e, o] of [[t, !1], [n, !0]]) for (let t of e) {
-			let e = yh(t, r, i, a);
+			let e = Th(t, r, i, a);
 			e > s && (s = e, c = o);
 		}
 		return s > 0 ? {
 			locked: c,
 			by: s >= 3 ? "entry" : s === 2 ? "config" : "mod"
-		} : e.lockAll && !_h(r) ? {
+		} : e.lockAll && !Ch(r) ? {
 			locked: !0,
 			by: "lockAll"
 		} : o ? {
@@ -22318,18 +22464,18 @@ function bh(e) {
 		};
 	};
 }
-var xh = (e, t, n) => e(t.mod, t.id, n.path, n.synced && t.kind !== "client");
-function Sh(e, t) {
-	let n = bh(e);
+var Dh = (e, t, n) => e(t.mod, t.id, n.path, n.synced && t.kind !== "client");
+function Oh(e, t) {
+	let n = Eh(e);
 	return t.map((e) => ({
 		...e,
 		entries: e.entries.map((t) => ({
 			...t,
-			...xh(n, e, t)
+			...Dh(n, e, t)
 		}))
 	}));
 }
-function Ch(e, t) {
+function kh(e, t) {
 	let n = [];
 	return e.lockAll !== t.lockAll && n.push({
 		path: "lockAll",
@@ -22342,16 +22488,16 @@ function Ch(e, t) {
 		value: t.lock
 	}), n;
 }
-function wh(e) {
+function Ah(e) {
 	let t = /* @__PURE__ */ new Set();
 	return e.filter((e) => {
 		let n = e.trim().toLowerCase();
 		return !n || t.has(n) ? !1 : (t.add(n), !0);
 	});
 }
-function Th(e, t) {
+function jh(e, t) {
 	let n = (e) => e.filter((e) => {
-		let n = vh(e);
+		let n = wh(e);
 		return !n || !t(n);
 	});
 	return {
@@ -22360,78 +22506,78 @@ function Th(e, t) {
 		unlock: n(e.unlock)
 	};
 }
-function Eh(e, t, n) {
+function Mh(e, t, n) {
 	return n ? {
 		...e,
-		lock: wh([...e.lock, t])
+		lock: Ah([...e.lock, t])
 	} : {
 		...e,
-		unlock: wh([...e.unlock, t])
+		unlock: Ah([...e.unlock, t])
 	};
 }
-var Dh = (e) => gh(e.id) ? [] : e.entries;
-function Oh(e, t) {
+var Nh = (e) => Sh(e.id) ? [] : e.entries;
+function Ph(e, t) {
 	return {
 		...e,
 		lockAll: t
 	};
 }
-function kh(e, t, n, r) {
-	let i = t.filter((e) => $(e.mod) === $(n)), a = new Set(i.map((e) => $(e.id))), o = Th(e, (e) => e.kind === "mod" ? e.mod === $(n) : a.has(e.config));
-	if (_h(n)) {
-		for (let e of i) o = Ah(o, i, e.id, r);
+function Fh(e, t, n, r) {
+	let i = t.filter((e) => $(e.mod) === $(n)), a = new Set(i.map((e) => $(e.id))), o = jh(e, (e) => e.kind === "mod" ? e.mod === $(n) : a.has(e.config));
+	if (Ch(n)) {
+		for (let e of i) o = Ih(o, i, e.id, r);
 		return o;
 	}
-	let s = bh(o);
-	return i.some((e) => Dh(e).some((t) => xh(s, e, t).locked !== r)) && (o = Eh(o, `mod:${n}`, r)), o;
+	let s = Eh(o);
+	return i.some((e) => Nh(e).some((t) => Dh(s, e, t).locked !== r)) && (o = Mh(o, `mod:${n}`, r)), o;
 }
-function Ah(e, t, n, r) {
+function Ih(e, t, n, r) {
 	let i = t.find((e) => $(e.id) === $(n));
 	if (!i) return e;
-	let a = Th(e, (e) => e.kind !== "mod" && e.config === $(i.id)), o = bh(a);
-	return Dh(i).some((e) => xh(o, i, e).locked !== r) && (a = Eh(a, i.id, r)), a;
+	let a = jh(e, (e) => e.kind !== "mod" && e.config === $(i.id)), o = Eh(a);
+	return Nh(i).some((e) => Dh(o, i, e).locked !== r) && (a = Mh(a, i.id, r)), a;
 }
-function jh(e, t, n, r, i) {
+function Lh(e, t, n, r, i) {
 	let a = t.find((e) => $(e.id) === $(n)), o = a?.entries.find((e) => $(e.path) === $(r));
-	if (!a || !o || gh(a.id)) return e;
-	let s = Th(e, (e) => e.kind === "entry" && e.config === $(a.id) && e.path === $(o.path));
-	return xh(bh(s), a, o).locked !== i && (s = Eh(s, `${a.id}:${o.path}`, i)), s;
+	if (!a || !o || Sh(a.id)) return e;
+	let s = jh(e, (e) => e.kind === "entry" && e.config === $(a.id) && e.path === $(o.path));
+	return Dh(Eh(s), a, o).locked !== i && (s = Mh(s, `${a.id}:${o.path}`, i)), s;
 }
-function Mh(e) {
+function Rh(e) {
 	return e.length ? e.every(Boolean) ? "on" : e.some(Boolean) ? "mixed" : "off" : "off";
 }
-function Nh(e, t) {
-	let n = bh(e), r = 0, i = 0;
-	for (let e of t) for (let t of Dh(e)) i++, xh(n, e, t).locked && r++;
+function zh(e, t) {
+	let n = Eh(e), r = 0, i = 0;
+	for (let e of t) for (let t of Nh(e)) i++, Dh(n, e, t).locked && r++;
 	return {
 		locked: r,
 		total: i
 	};
 }
-function Ph(e, t) {
-	let n = bh(e);
-	return Mh(Dh(t).map((e) => xh(n, t, e).locked));
+function Bh(e, t) {
+	let n = Eh(e);
+	return Rh(Nh(t).map((e) => Dh(n, t, e).locked));
 }
-function Fh(e, t, n) {
-	let r = bh(e);
-	return Mh(t.filter((e) => $(e.mod) === $(n)).flatMap((e) => Dh(e).map((t) => xh(r, e, t).locked)));
+function Vh(e, t, n) {
+	let r = Eh(e);
+	return Rh(t.filter((e) => $(e.mod) === $(n)).flatMap((e) => Nh(e).map((t) => Dh(r, e, t).locked)));
 }
-var Ih = (e) => e !== "on";
-function Lh(e, t) {
+var Hh = (e) => e !== "on";
+function Uh(e, t) {
 	let n = [], r = e.sections.filter((e) => t.path.startsWith(e.path + ".")).sort((e, t) => t.path.length - e.path.length), i = t.personal ?? r.find((e) => e.personal != null)?.personal ?? null;
 	return i !== null && n.push({
 		kind: "personal",
 		reason: i
 	}), e.kind === "client" && n.push({ kind: "client" }), t.synced && e.kind !== "client" && n.push({ kind: "synced" }), n;
 }
-function Rh(e) {
+function Wh(e) {
 	let t = (e.split(".").pop() ?? e).replace(/([a-z0-9])([A-Z])/g, "$1 $2").replace(/[_-]+/g, " ").trim();
 	return t.charAt(0).toUpperCase() + t.slice(1);
 }
-function zh(e, t) {
+function Gh(e, t) {
 	let n = /* @__PURE__ */ new Map();
 	for (let r of e) {
-		if (gh(r.id)) continue;
+		if (Sh(r.id)) continue;
 		let e = $(r.mod), i = n.get(e);
 		i ? r.modName && i.name === i.mod && (i.name = r.modName) : n.set(e, i = {
 			mod: r.mod,
@@ -22441,11 +22587,11 @@ function zh(e, t) {
 	}
 	let r = [...n.values()];
 	for (let e of r) e.configs.sort((e, t) => e.id.localeCompare(t.id));
-	return r.sort((e, t) => Number(_h(e.mod)) - Number(_h(t.mod)) || e.name.localeCompare(t.name));
+	return r.sort((e, t) => Number(Ch(e.mod)) - Number(Ch(t.mod)) || e.name.localeCompare(t.name));
 }
-function Bh(e, t, n) {
-	let r = new Set(t.filter((e) => !gh(e.id)).map((e) => $(e.mod)));
-	for (let e of n ?? []) _h(e) || r.add($(e));
+function Kh(e, t, n) {
+	let r = new Set(t.filter((e) => !Sh(e.id)).map((e) => $(e.mod)));
+	for (let e of n ?? []) Ch(e) || r.add($(e));
 	let i = [], a = [];
 	for (let n of e) {
 		if (!r.has($(n.mod))) continue;
@@ -22458,7 +22604,7 @@ function Bh(e, t, n) {
 	};
 }
 // src/admin/pages/ConfigLocksPanel.tsx
-function Vh({ state: e, label: t, onClick: n, disabled: r, title: i }) {
+function qh({ state: e, label: t, onClick: n, disabled: r, title: i }) {
 	return /* @__PURE__ */ j("button", {
 		type: "button",
 		role: "switch",
@@ -22474,7 +22620,7 @@ function Vh({ state: e, label: t, onClick: n, disabled: r, title: i }) {
 		})
 	});
 }
-function Hh(e, t) {
+function Jh(e, t) {
 	switch (t) {
 		case "lockAll": return e("admin.locks.by.lockAll");
 		case "mod": return e("admin.locks.by.mod");
@@ -22485,14 +22631,14 @@ function Hh(e, t) {
 		default: return e("admin.locks.by.none");
 	}
 }
-var Uh = (e, t) => e(t === "client" ? "admin.locks.kindClient" : t === "server" ? "admin.locks.kindServer" : "admin.locks.kindCommon"), Wh = (e, t) => e(t === "client" ? "admin.locks.kindClientTip" : t === "server" ? "admin.locks.kindServerTip" : "admin.locks.kindCommonTip");
-function Gh({ rules: e, configs: t, busy: n, stopped: r, file: i, error: a, serving: o, modNames: s, own: c, onUseMine: l, onChange: u }) {
-	let d = F(), [f, p] = w(""), [m, h] = w(/* @__PURE__ */ new Set()), g = x(() => Sh(e, t), [e, t]), _ = x(() => Bh(c ?? [], g, s?.keys()), [
+var Yh = (e, t) => e(t === "client" ? "admin.locks.kindClient" : t === "server" ? "admin.locks.kindServer" : "admin.locks.kindCommon"), Xh = (e, t) => e(t === "client" ? "admin.locks.kindClientTip" : t === "server" ? "admin.locks.kindServerTip" : "admin.locks.kindCommonTip");
+function Zh({ rules: e, configs: t, busy: n, stopped: r, file: i, error: a, serving: o, modNames: s, own: c, onUseMine: l, onChange: u }) {
+	let d = F(), [f, p] = w(""), [m, h] = w(/* @__PURE__ */ new Set()), g = x(() => Oh(e, t), [e, t]), _ = x(() => Kh(c ?? [], g, s?.keys()), [
 		c,
 		g,
 		s
 	]), v = x(() => {
-		let e = zh(g, s);
+		let e = Gh(g, s);
 		for (let t of _.missing) e.some((e) => e.mod.toLowerCase() === t.mod.toLowerCase()) || e.push({
 			mod: t.mod,
 			name: t.modName || s?.get(t.mod.toLowerCase()) || t.mod,
@@ -22503,12 +22649,12 @@ function Gh({ rules: e, configs: t, busy: n, stopped: r, file: i, error: a, serv
 		g,
 		s,
 		_
-	]), y = x(() => Nh(e, g), [e, g]), b = f.trim().toLowerCase(), S = (e) => !!b && (e ?? "").toLowerCase().includes(b), C = (e) => h((t) => {
+	]), y = x(() => zh(e, g), [e, g]), b = f.trim().toLowerCase(), S = (e) => !!b && (e ?? "").toLowerCase().includes(b), C = (e) => h((t) => {
 		let n = new Set(t);
 		return n.delete(e) || n.add(e), n;
 	}), T = (e, t) => d(t ? "admin.locks.said.locked" : "admin.locks.said.unlocked", { name: e }), E = v.map((e) => {
 		let t = S(e.name) || S(e.mod), n = e.configs.map((e) => {
-			let n = t || S(e.id), r = n || !b ? e.entries : e.entries.filter((e) => S(e.path) || S(Rh(e.path)) || S(e.comment));
+			let n = t || S(e.id), r = n || !b ? e.entries : e.entries.filter((e) => S(e.path) || S(Wh(e.path)) || S(e.comment));
 			return {
 				c: e,
 				entries: r,
@@ -22532,11 +22678,11 @@ function Gh({ rules: e, configs: t, busy: n, stopped: r, file: i, error: a, serv
 			}) : null,
 			/* @__PURE__ */ M("div", {
 				className: "ka-lock-all",
-				children: [/* @__PURE__ */ j(Vh, {
+				children: [/* @__PURE__ */ j(qh, {
 					state: e.lockAll ? "on" : "off",
 					label: d("admin.locks.lockAll"),
 					disabled: n,
-					onClick: () => u(Oh(e, !e.lockAll), e.lockAll ? d("admin.locks.said.allOff") : d("admin.locks.said.allOn"))
+					onClick: () => u(Ph(e, !e.lockAll), e.lockAll ? d("admin.locks.said.allOff") : d("admin.locks.said.allOn"))
 				}), /* @__PURE__ */ M("div", {
 					className: "k-stack",
 					style: { gap: 2 },
@@ -22581,7 +22727,7 @@ function Gh({ rules: e, configs: t, busy: n, stopped: r, file: i, error: a, serv
 			/* @__PURE__ */ j("div", {
 				className: "ka-lock-list",
 				children: E.map(({ g: t, configs: i }) => {
-					let a = "m:" + t.mod.toLowerCase(), o = !!b || m.has(a), s = Fh(e, g, t.mod), c = Nh(e, t.configs), f = _.missing.filter((e) => e.mod.toLowerCase() === t.mod.toLowerCase());
+					let a = "m:" + t.mod.toLowerCase(), o = !!b || m.has(a), s = Vh(e, g, t.mod), c = zh(e, t.configs), f = _.missing.filter((e) => e.mod.toLowerCase() === t.mod.toLowerCase());
 					return /* @__PURE__ */ M("section", {
 						className: "ka-lock-mod",
 						"data-mod": t.mod,
@@ -22617,20 +22763,20 @@ function Gh({ rules: e, configs: t, busy: n, stopped: r, file: i, error: a, serv
 										total: c.total
 									}) : d("admin.locks.noSettings")
 								}),
-								/* @__PURE__ */ j(Vh, {
+								/* @__PURE__ */ j(qh, {
 									state: s,
 									label: d("admin.locks.lockThing", { name: t.name }),
 									disabled: n || !c.total,
 									onClick: () => {
-										let n = Ih(s);
-										u(kh(e, g, t.mod, n), T(t.name, n));
+										let n = Hh(s);
+										u(Fh(e, g, t.mod, n), T(t.name, n));
 									}
 								})
 							]
 						}), o ? /* @__PURE__ */ M("div", {
 							className: "ka-lock-body",
 							children: [i.map(({ c: t, entries: i }) => {
-								let a = "c:" + t.id.toLowerCase(), o = !!b || m.has(a), s = Ph(e, t), c = Nh(e, [t]), f = _.fill.find((e) => e.id.toLowerCase() === t.id.toLowerCase());
+								let a = "c:" + t.id.toLowerCase(), o = !!b || m.has(a), s = Bh(e, t), c = zh(e, [t]), f = _.fill.find((e) => e.id.toLowerCase() === t.id.toLowerCase());
 								return /* @__PURE__ */ M("div", {
 									className: "ka-lock-cfg",
 									"data-config": t.id,
@@ -22654,8 +22800,8 @@ function Gh({ rules: e, configs: t, busy: n, stopped: r, file: i, error: a, serv
 											}),
 											/* @__PURE__ */ j("span", {
 												className: "k-word-sm k-tone-idle",
-												title: Wh(d, t.kind),
-												children: Uh(d, t.kind)
+												title: Xh(d, t.kind),
+												children: Yh(d, t.kind)
 											}),
 											t.perWorld ? /* @__PURE__ */ j("span", {
 												className: "k-word-sm k-tone-idle",
@@ -22688,23 +22834,23 @@ function Gh({ rules: e, configs: t, busy: n, stopped: r, file: i, error: a, serv
 												onClick: () => l(f),
 												children: d("admin.locks.useMine")
 											}) : null,
-											/* @__PURE__ */ j(Vh, {
+											/* @__PURE__ */ j(qh, {
 												state: s,
 												label: d("admin.locks.lockThing", { name: t.id }),
 												disabled: n || !c.total,
 												onClick: () => {
-													let n = Ih(s);
-													u(Ah(e, g, t.id, n), T(t.id, n));
+													let n = Hh(s);
+													u(Ih(e, g, t.id, n), T(t.id, n));
 												}
 											})
 										]
 									}), o ? /* @__PURE__ */ M("div", {
 										className: "ka-lock-entries",
-										children: [i.map((r) => /* @__PURE__ */ j(Kh, {
+										children: [i.map((r) => /* @__PURE__ */ j(Qh, {
 											config: t,
 											entry: r,
 											busy: n,
-											onClick: () => u(jh(e, g, t.id, r.path, !r.locked), T(Rh(r.path), !r.locked))
+											onClick: () => u(Lh(e, g, t.id, r.path, !r.locked), T(Wh(r.path), !r.locked))
 										}, r.path)), i.length ? null : /* @__PURE__ */ j("div", {
 											className: "k-hint",
 											children: d("admin.locks.noSettings")
@@ -22726,8 +22872,8 @@ function Gh({ rules: e, configs: t, busy: n, stopped: r, file: i, error: a, serv
 										}),
 										/* @__PURE__ */ j("span", {
 											className: "k-word-sm k-tone-idle",
-											title: Wh(d, "client"),
-											children: Uh(d, "client")
+											title: Xh(d, "client"),
+											children: Yh(d, "client")
 										}),
 										/* @__PURE__ */ j("span", {
 											className: "k-hint ka-lock-count",
@@ -22753,8 +22899,8 @@ function Gh({ rules: e, configs: t, busy: n, stopped: r, file: i, error: a, serv
 		]
 	});
 }
-function Kh({ config: e, entry: t, busy: n, onClick: r }) {
-	let i = F(), a = Rh(t.path), o = Lh(e, t);
+function Qh({ config: e, entry: t, busy: n, onClick: r }) {
+	let i = F(), a = Wh(t.path), o = Uh(e, t);
 	return /* @__PURE__ */ M("div", {
 		className: J("ka-lock-entry", t.locked && "locked"),
 		"data-entry": t.path,
@@ -22792,10 +22938,10 @@ function Kh({ config: e, entry: t, busy: n, onClick: r }) {
 				"aria-hidden": !0,
 				children: t.locked ? /* @__PURE__ */ j(be, { size: 14 }) : /* @__PURE__ */ j(xe, { size: 14 })
 			}),
-			/* @__PURE__ */ j(Vh, {
+			/* @__PURE__ */ j(qh, {
 				state: t.locked ? "on" : "off",
 				label: i("admin.locks.lockThing", { name: a }),
-				title: Hh(i, t.by),
+				title: Jh(i, t.by),
 				disabled: n,
 				onClick: r
 			})
@@ -22803,19 +22949,19 @@ function Kh({ config: e, entry: t, busy: n, onClick: r }) {
 	});
 }
 // src/admin/pages/ConfigLocksLive.tsx
-var qh = (e) => void 0;
-function Jh({ mods: e }) {
-	let t = F(), n = _o(), r = l(), i = Pn(), a = R("config_locks", {}, { refetchInterval: 1e4 }), o = (Yt().useOwnSettings ?? qh)(n), [s, c] = w(!1), [u, d] = w(/* @__PURE__ */ new Set()), f = a.data, p = x(() => ({
+var $h = (e) => void 0;
+function eg({ mods: e }) {
+	let t = F(), n = _o(), r = l(), i = Pn(), a = R("config_locks", {}, { refetchInterval: 1e4 }), o = (Yt().useOwnSettings ?? $h)(n), [s, c] = w(!1), [u, d] = w(/* @__PURE__ */ new Set()), f = a.data, p = x(() => ({
 		lockAll: !!f?.lockAll,
 		lock: f?.lock ?? [],
 		unlock: f?.unlock ?? []
 	}), [f]), m = x(() => new Map((e ?? []).map((e) => [e.id.toLowerCase(), e.name])), [e]), h = x(() => (o?.configs ?? []).filter((e) => !u.has(e.id)), [o, u]), g = () => Fn(r, n, ["config_locks", "config_list"]), _ = async (e, t) => {
-		let n = Ch(p, e);
+		let n = kh(p, e);
 		if (n.length) {
 			c(!0);
 			try {
 				for (let e of n) await i("config_set", {
-					id: mh,
+					id: bh,
 					path: e.path,
 					value: e.value
 				});
@@ -22841,7 +22987,7 @@ function Jh({ mods: e }) {
 	return a.error ? /* @__PURE__ */ j("div", {
 		className: "k-error-text",
 		children: a.error.message
-	}) : f ? /* @__PURE__ */ j(Gh, {
+	}) : f ? /* @__PURE__ */ j(Zh, {
 		rules: p,
 		configs: f.configs,
 		busy: s,
@@ -22855,8 +23001,8 @@ function Jh({ mods: e }) {
 	}) : /* @__PURE__ */ j(Xi, { lines: 4 });
 }
 // src/admin/pages/AdminConfigsPage.tsx
-var Yh = /^[A-Za-z0-9_]{1,64}(\.[A-Za-z0-9_]{1,64}){0,8}$/;
-function Xh(e) {
+var tg = /^[A-Za-z0-9_]{1,64}(\.[A-Za-z0-9_]{1,64}){0,8}$/;
+function ng(e) {
 	return {
 		format: 1,
 		source: "kiln",
@@ -22889,7 +23035,7 @@ function Xh(e) {
 		}))
 	};
 }
-function Zh(e) {
+function rg(e) {
 	let t = {};
 	for (let n of e.entries) {
 		let e = n.path.split("."), r = t;
@@ -22898,12 +23044,12 @@ function Zh(e) {
 	}
 	return t;
 }
-function Qh(e, t) {
+function ig(e, t) {
 	let n = e.id === e.mod ? t?.find((t) => t.id === e.mod)?.name : void 0;
 	return n && n.length <= 24 ? n : e.id.charAt(0).toUpperCase() + e.id.slice(1);
 }
-var $h = (e) => Array.isArray(e) ? e.join(", ") || P("admin.configs.empty") : typeof e == "boolean" ? P(e ? "admin.configs.on" : "admin.configs.off") : String(e);
-function eg({ initial: e, view: t }) {
+var ag = (e) => Array.isArray(e) ? e.join(", ") || P("admin.configs.empty") : typeof e == "boolean" ? P(e ? "admin.configs.on" : "admin.configs.off") : String(e);
+function og({ initial: e, view: t }) {
 	let n = F(), r = _o(), i = l(), a = R("config_list", {}, { refetchInterval: 1e4 }), o = I("config_locks"), [s, c] = w(t ?? "settings"), u = o && s === "locks", d = R("mods", {}, {
 		enabled: I("mods"),
 		staleTime: 3e4
@@ -22913,9 +23059,9 @@ function eg({ initial: e, view: t }) {
 		"config_list"
 	] }, (t) => t?.map((t) => t.id === e.id ? e : t)), S = L("config_set"), C = L("config_reload", { onSuccess: (e) => {
 		b(e), Y(n("admin.configs.reread", { id: e.id }));
-	} }), T = x(() => y ? Xh(y) : null, [y]), E = x(() => y ? Zh(y) : null, [y]), ee = y?.entries.filter((e) => e.fileValue !== void 0 && JSON.stringify(e.fileValue) !== JSON.stringify(e.value)).map((e) => e.path) ?? [], D = (e, t) => {
+	} }), T = x(() => y ? ng(y) : null, [y]), E = x(() => y ? rg(y) : null, [y]), ee = y?.entries.filter((e) => e.fileValue !== void 0 && JSON.stringify(e.fileValue) !== JSON.stringify(e.value)).map((e) => e.path) ?? [], D = (e, t) => {
 		if (!y || !T) return;
-		let r = T.entries.find((t) => t.path === e), i = Yh.test(e) ? r ? ua(r, t) : null : n("admin.configs.badPath"), a = Array.isArray(t) && t.length > 500 ? n("admin.configs.listMax") : typeof t == "string" && t.length > 2e3 ? n("admin.configs.textMax") : null, o = i ?? a;
+		let r = T.entries.find((t) => t.path === e), i = tg.test(e) ? r ? ua(r, t) : null : n("admin.configs.badPath"), a = Array.isArray(t) && t.length > 500 ? n("admin.configs.listMax") : typeof t == "string" && t.length > 2e3 ? n("admin.configs.textMax") : null, o = i ?? a;
 		_((t) => [...t.filter((t) => t.path !== e), ...o ? [{
 			path: e,
 			message: o
@@ -22927,7 +23073,7 @@ function eg({ initial: e, view: t }) {
 			onSuccess: (r) => {
 				b(r);
 				let i = r.entries.find((t) => t.path === e);
-				Y(`${r.id}: ${e} = ${$h(i?.fileValue ?? i?.value ?? t)}`, i?.requiresRestart && i.fileValue !== void 0 ? n("admin.configs.appliesNext") : void 0);
+				Y(`${r.id}: ${e} = ${ag(i?.fileValue ?? i?.value ?? t)}`, i?.requiresRestart && i.fileValue !== void 0 ? n("admin.configs.appliesNext") : void 0);
 			},
 			onError: (t) => _((n) => [...n.filter((t) => t.path !== e), {
 				path: e,
@@ -22956,7 +23102,7 @@ function eg({ initial: e, view: t }) {
 		/* @__PURE__ */ j(Qa, {
 			ops: u ? ["config_locks", "config_set"] : ["config_list", "config_set"],
 			what: n("admin.configs.title"),
-			children: u ? /* @__PURE__ */ j(Jh, { mods: d.data }) : /* @__PURE__ */ M("div", {
+			children: u ? /* @__PURE__ */ j(eg, { mods: d.data }) : /* @__PURE__ */ M("div", {
 				className: "k-stack",
 				style: { gap: 18 },
 				children: [
@@ -22969,7 +23115,7 @@ function eg({ initial: e, view: t }) {
 						items: a.data.map((e) => ({
 							id: e.id,
 							count: e.entries.length,
-							label: /* @__PURE__ */ M(A, { children: [Qh(e, d.data), e.error ? /* @__PURE__ */ j("span", {
+							label: /* @__PURE__ */ M(A, { children: [ig(e, d.data), e.error ? /* @__PURE__ */ j("span", {
 								className: "k-tone-err",
 								children: n("admin.configs.tabError")
 							}) : e.warnings?.length ? /* @__PURE__ */ j("span", {
@@ -22988,7 +23134,7 @@ function eg({ initial: e, view: t }) {
 						children: a.error.message
 					}) : null,
 					y && T && E ? /* @__PURE__ */ j(H, {
-						title: Qh(y, d.data),
+						title: ig(y, d.data),
 						sub: /* @__PURE__ */ j(A, { children: y.loadedAt ? Ft("admin.configs.cardSubRead", {
 							id: /* @__PURE__ */ j("span", {
 								className: "k-mono",
@@ -23075,17 +23221,17 @@ function eg({ initial: e, view: t }) {
 		})
 	] });
 }
-var tg = Za(eg), ng = {
+var sg = Za(og), cg = {
 	maxFrame: 16 << 20,
 	maxClientFrame: 1 << 20,
 	inflight: 64,
 	pingS: 15,
 	idleS: 45
-}, rg = /* @__PURE__ */ new Set([4401, 4403]);
-function ig(e) {
+}, lg = /* @__PURE__ */ new Set([4401, 4403]);
+function ug(e) {
 	return e === "mod_test" || e === "update_stage" ? 180 : e === "backup_create" ? 90 : e === "save_now" ? 60 : e.startsWith("mod_") ? 45 : 30;
 }
-function ag(e) {
+function dg(e) {
 	switch (e) {
 		case "busy": return "busy";
 		case "timeout": return "timeout";
@@ -23099,18 +23245,18 @@ function ag(e) {
 		default: return "op_failed";
 	}
 }
-var og = (e, t, n) => n === void 0 ? {
+var fg = (e, t, n) => n === void 0 ? {
 	code: e,
 	message: t
 } : {
 	code: e,
 	message: t,
 	detail: n
-}, sg = (e) => e.replace(/[^A-Za-z0-9_-]/g, "_").slice(0, 48), cg = (e) => typeof e == "object" && !!e && !Array.isArray(e), lg = class e {
+}, pg = (e) => e.replace(/[^A-Za-z0-9_-]/g, "_").slice(0, 48), mg = (e) => typeof e == "object" && !!e && !Array.isArray(e), hg = class e {
 	ws;
 	hello = null;
 	ready;
-	limits = ng;
+	limits = cg;
 	closed = !1;
 	next = 1;
 	waiting = /* @__PURE__ */ new Map();
@@ -23129,7 +23275,7 @@ var og = (e, t, n) => n === void 0 ? {
 			try {
 				o = new t(n);
 			} catch (e) {
-				a(og("admin_unavailable", P("api.adminWs.unreachable", { reason: (e instanceof Error ? e.message : String(e)).split(n).join(n.replace(/\?.*$/, "")) })));
+				a(fg("admin_unavailable", P("api.adminWs.unreachable", { reason: (e instanceof Error ? e.message : String(e)).split(n).join(n.replace(/\?.*$/, "")) })));
 				return;
 			}
 			let s = new e(o), c = "handshake", l = (e) => {
@@ -23140,23 +23286,23 @@ var og = (e, t, n) => n === void 0 ? {
 					} catch {}
 					a(e);
 				}
-			}, u = setTimeout(() => l(og("admin_unavailable", P("api.adminWs.handshake", { seconds: Math.round(r / 100) / 10 }))), r);
-			o.binaryType = "arraybuffer", o.addEventListener("error", () => l(og("admin_unavailable", P("api.adminWs.unreachable", { reason: n.replace(/\?.*$/, "") })))), o.addEventListener("close", (e) => {
+			}, u = setTimeout(() => l(fg("admin_unavailable", P("api.adminWs.handshake", { seconds: Math.round(r / 100) / 10 }))), r);
+			o.binaryType = "arraybuffer", o.addEventListener("error", () => l(fg("admin_unavailable", P("api.adminWs.unreachable", { reason: n.replace(/\?.*$/, "") })))), o.addEventListener("close", (e) => {
 				if (c === "handshake") {
 					let t = e.reason || P("api.adminWs.closedBy", { code: e.code });
-					l(og(rg.has(e.code) ? "auth_failed" : "admin_unavailable", P("api.adminWs.closedEarly", { reason: t })));
-				} else c === "open" && (c = "done", s.shut(e.reason || P("api.adminWs.closedBy", { code: e.code }), rg.has(e.code)));
+					l(fg(lg.has(e.code) ? "auth_failed" : "admin_unavailable", P("api.adminWs.closedEarly", { reason: t })));
+				} else c === "open" && (c = "done", s.shut(e.reason || P("api.adminWs.closedBy", { code: e.code }), lg.has(e.code)));
 			}), o.addEventListener("message", (e) => {
-				let t = dg(e.data);
+				let t = _g(e.data);
 				if (s.receivedAt = Date.now(), c === "handshake") {
-					if (!t) return l(og("admin_unavailable", P("api.adminWs.closedEarly", { reason: "bad frame" })));
+					if (!t) return l(fg("admin_unavailable", P("api.adminWs.closedEarly", { reason: "bad frame" })));
 					if (t.t === "hello") {
-						if (typeof t.proto == "string" && t.proto !== "kap/1") return l(og("unsupported", `the server speaks ${t.proto}, this page kap/1`));
+						if (typeof t.proto == "string" && t.proto !== "kap/1") return l(fg("unsupported", `the server speaks ${t.proto}, this page kap/1`));
 						s.hello = t;
 					} else if (t.t === "ready") {
-						if (!Array.isArray(t.ops) || !Array.isArray(t.topics)) return l(og("admin_unavailable", P("api.adminWs.closedEarly", { reason: "bad ready" })));
-						c = "open", clearTimeout(u), s.ready = t, s.limits = ug(t.limits), s.startKeepalive(), i(s);
-					} else t.t === "error" && l(og(ag(t.code), String(t.message ?? t.code)));
+						if (!Array.isArray(t.ops) || !Array.isArray(t.topics)) return l(fg("admin_unavailable", P("api.adminWs.closedEarly", { reason: "bad ready" })));
+						c = "open", clearTimeout(u), s.ready = t, s.limits = gg(t.limits), s.startKeepalive(), i(s);
+					} else t.t === "error" && l(fg(dg(t.code), String(t.message ?? t.code)));
 				} else if (c === "open") {
 					if (!t) {
 						c = "done", s.shut("bad frame from the server", !1);
@@ -23182,7 +23328,7 @@ var og = (e, t, n) => n === void 0 ? {
 			}
 			case "error": {
 				let t = typeof e.id == "number" ? this.waiting.get(e.id) : void 0;
-				t ? this.settle(e.id, t).reject(og(ag(e.code), String(e.message ?? e.code))) : this.onError(`${String(e.code ?? "")}: ${String(e.message ?? "")}`);
+				t ? this.settle(e.id, t).reject(fg(dg(e.code), String(e.message ?? e.code))) : this.onError(`${String(e.code ?? "")}: ${String(e.message ?? "")}`);
 				break;
 			}
 			case "push":
@@ -23202,9 +23348,9 @@ var og = (e, t, n) => n === void 0 ? {
 		this.ws.send(JSON.stringify(e)), this.sentAt = Date.now();
 	}
 	request(e, t) {
-		if (this.closed) return Promise.reject(og("admin_unavailable", P("api.adminWs.connectionClosed")));
+		if (this.closed) return Promise.reject(fg("admin_unavailable", P("api.adminWs.connectionClosed")));
 		let n = this.next++, r = e(n), i = JSON.stringify(r), a = new TextEncoder().encode(i).length;
-		return a > this.limits.maxClientFrame ? Promise.reject(og("invalid_argument", P("api.adminWs.tooLarge", {
+		return a > this.limits.maxClientFrame ? Promise.reject(fg("invalid_argument", P("api.adminWs.tooLarge", {
 			bytes: a,
 			max: this.limits.maxClientFrame
 		}))) : new Promise((e, r) => {
@@ -23214,12 +23360,12 @@ var og = (e, t, n) => n === void 0 ? {
 				timer: null
 			};
 			a.timer = setTimeout(() => {
-				this.waiting.get(n) === a && this.waiting.delete(n), r(og("timeout", P("api.adminWs.timeout", { seconds: Math.round(t / 1e3) })));
+				this.waiting.get(n) === a && this.waiting.delete(n), r(fg("timeout", P("api.adminWs.timeout", { seconds: Math.round(t / 1e3) })));
 			}, t), this.waiting.set(n, a);
 			try {
 				this.ws.send(i), this.sentAt = Date.now();
 			} catch (e) {
-				this.settle(n, a).reject(og("admin_unavailable", e instanceof Error ? e.message : String(e)));
+				this.settle(n, a).reject(fg("admin_unavailable", e instanceof Error ? e.message : String(e)));
 			}
 		});
 	}
@@ -23247,14 +23393,14 @@ var og = (e, t, n) => n === void 0 ? {
 	shut(e, t) {
 		if (!this.closed) {
 			this.closed = !0, this.keepalive && clearInterval(this.keepalive);
-			for (let [e, t] of [...this.waiting]) this.settle(e, t).reject(og("admin_unavailable", P("api.adminWs.connectionClosed")));
+			for (let [e, t] of [...this.waiting]) this.settle(e, t).reject(fg("admin_unavailable", P("api.adminWs.connectionClosed")));
 			this.onClose(e, t);
 		}
 	}
 	end(e) {
 		if (!this.closed) {
 			this.closed = !0, this.keepalive && clearInterval(this.keepalive);
-			for (let [e, t] of [...this.waiting]) this.settle(e, t).reject(og("admin_unavailable", P("api.adminWs.connectionClosed")));
+			for (let [e, t] of [...this.waiting]) this.settle(e, t).reject(fg("admin_unavailable", P("api.adminWs.connectionClosed")));
 			try {
 				this.send({
 					t: "bye",
@@ -23267,15 +23413,15 @@ var og = (e, t, n) => n === void 0 ? {
 		}
 	}
 };
-function ug(e) {
-	let t = { ...ng };
-	if (cg(e)) for (let n of Object.keys(t)) {
+function gg(e) {
+	let t = { ...cg };
+	if (mg(e)) for (let n of Object.keys(t)) {
 		let r = e[n];
 		typeof r == "number" && Number.isFinite(r) && r >= 0 && (t[n] = r);
 	}
 	return t;
 }
-function dg(e) {
+function _g(e) {
 	let t;
 	if (typeof e == "string") t = e;
 	else if (e instanceof ArrayBuffer) t = new TextDecoder().decode(e);
@@ -23283,13 +23429,13 @@ function dg(e) {
 	else return null;
 	try {
 		let e = JSON.parse(t);
-		return cg(e) && typeof e.t == "string" ? e : null;
+		return mg(e) && typeof e.t == "string" ? e : null;
 	} catch {
 		return null;
 	}
 }
-function fg(e) {
-	let t = e.WebSocket ?? globalThis.WebSocket, [n, r] = e.backoffMs ?? [1e3, 3e4], i = e.handshakeMs ?? 1e4, a = e.callTimeoutMs ?? ((e) => (ig(e) + 10) * 1e3), o = /* @__PURE__ */ new Map(), s = /* @__PURE__ */ new Set(), c = 0, l = (e, t) => {
+function vg(e) {
+	let t = e.WebSocket ?? globalThis.WebSocket, [n, r] = e.backoffMs ?? [1e3, 3e4], i = e.handshakeMs ?? 1e4, a = e.callTimeoutMs ?? ((e) => (ug(e) + 10) * 1e3), o = /* @__PURE__ */ new Map(), s = /* @__PURE__ */ new Set(), c = 0, l = (e, t) => {
 		for (let n of [...s]) try {
 			n({
 				session: e.id,
@@ -23305,9 +23451,9 @@ function fg(e) {
 		try {
 			r = typeof e.url == "function" ? await e.url(n) : e.url;
 		} catch (e) {
-			throw zt(e) ? e : og("admin_unavailable", e instanceof Error ? e.message : String(e));
+			throw zt(e) ? e : fg("admin_unavailable", e instanceof Error ? e.message : String(e));
 		}
-		return lg.open(t, r, i);
+		return hg.open(t, r, i);
 	}
 	let d = (e, t) => {
 		let n = t.ready, r = t.hello, i = {
@@ -23317,9 +23463,9 @@ function fg(e) {
 			ops: n.ops.map(String),
 			topics: n.topics.map(String),
 			kiln: typeof r?.kiln == "string" ? r.kiln : null,
-			server: cg(r?.server) ? r.server : {}
+			server: mg(r?.server) ? r.server : {}
 		};
-		return cg(n.restart) && (i.restart = n.restart), i;
+		return mg(n.restart) && (i.restart = n.restart), i;
 	}, f = (e) => ({
 		kind: "ready",
 		transport: "ws",
@@ -23366,7 +23512,7 @@ function fg(e) {
 				n = await u(e.serverId);
 			} catch (n) {
 				if (e.stopped) return;
-				let i = zt(n) ? n : og("admin_unavailable", String(n));
+				let i = zt(n) ? n : fg("admin_unavailable", String(n));
 				return i.code === "auth_failed" ? m(e, i.message) : h(e, Math.min(t * 2, r));
 			}
 			if (e.stopped) return n.end("disconnect");
@@ -23405,16 +23551,16 @@ function fg(e) {
 	}
 	let g = (e) => {
 		let t = o.get(e);
-		if (!t) throw og("not_found", P("api.adminWs.noSession", { session: e }));
+		if (!t) throw fg("not_found", P("api.adminWs.noSession", { session: e }));
 		return t;
 	}, _ = (e) => {
-		if (!e.link || e.link.closed) throw og("admin_unavailable", P("api.adminWs.reconnecting"));
+		if (!e.link || e.link.closed) throw fg("admin_unavailable", P("api.adminWs.reconnecting"));
 		return e.link;
 	};
 	async function v(e, t, n) {
 		let r = g(e);
 		if (n) {
-			if (!r.info.topics.includes(t)) throw og("invalid_argument", P("api.adminWs.noTopic", { topic: t }));
+			if (!r.info.topics.includes(t)) throw fg("invalid_argument", P("api.adminWs.noTopic", { topic: t }));
 			r.topics.add(t);
 		} else r.topics.delete(t);
 		if (!r.link || r.link.closed) return;
@@ -23423,7 +23569,7 @@ function fg(e) {
 			id: e,
 			topic: t
 		}), a("sub"));
-		if (i.ok === !1) throw og(ag(i.code), String(i.error ?? P("api.adminWs.noTopic", { topic: t })));
+		if (i.ok === !1) throw fg(dg(i.code), String(i.error ?? P("api.adminWs.noTopic", { topic: t })));
 	}
 	let y = {
 		name: "websocket",
@@ -23433,7 +23579,7 @@ function fg(e) {
 			let t = await u(e);
 			for (let n of o.values()) if (n.serverId === e && !n.stopped) return t.end("disconnect"), n.info;
 			let n = {
-				id: `ws-${sg(e)}-${++c}`,
+				id: `ws-${pg(e)}-${++c}`,
 				serverId: e,
 				info: null,
 				link: null,
@@ -23461,7 +23607,7 @@ function fg(e) {
 				args: n ?? {}
 			}), a(t));
 			if (r.ok === !0) return r.data ?? null;
-			throw og(ag(r.code), typeof r.error == "string" && r.error ? r.error : P("api.adminWs.opFailed"), {
+			throw fg(dg(r.code), typeof r.error == "string" && r.error ? r.error : P("api.adminWs.opFailed"), {
 				op: t,
 				transport: "ws",
 				kapCode: r.code ?? null
@@ -23480,5 +23626,5 @@ function fg(e) {
 	};
 	return y;
 }
-export { lh as ADMIN_PAGES, nn as ADMIN_STALE_MS, ch as AdminBasesPage, Zf as AdminCombatPage, tg as AdminConfigsPage, Sm as AdminContentPage, Dm as AdminCrashesPage, Ep as AdminCreaturesPage, Xp as AdminGameDataPage, Md as AdminItemsPage, ud as AdminMapPage, fm as AdminPermissionsPage, cd as AdminPlayersPage, kn as AdminProvider, Rm as AdminRaidsPage, ph as AdminRoutes, Tm as AdminSavesPage, sf as AdminSpawnPage, rf as AdminSpawnersPage, qm as AdminTeamsPage, Of as AdminWorldPage, Td as AdminZonesPage, rr as CREATURES_ADMIN_OPS, nr as CREATURES_ADMIN_PAGES, ir as CREATURES_ADMIN_TOPICS, La as ConfirmHost, Xr as ITEM_EDITS_ADMIN_OPS, Vt as KAP_PROTOCOL, $r as KILNWARDEN_ONLY_OPS, ti as KILNWARDEN_ONLY_PAGES, ei as KILNWARDEN_ONLY_TOPICS, Ml as MapPickHost, Uu as OfflineNote, Yr as POWERS_ADMIN_OPS, Zr as PROGRESSION_RULES_ADMIN_OPS, Sr as PROTECT_ADMIN_OPS, xr as PROTECT_ADMIN_PAGES, Cr as PROTECT_SENSITIVE_OPS, kf as STATS_ADMIN_OPS, Af as STATS_ADMIN_TOPICS, Yi as Toaster, Sn as acquireAdmin, uh as adminBase, Yt as adminHost, Jt as adminTransport, Kr as assetsRoot, Dn as callAdmin, Kt as configureAdmin, fg as createWebSocketTransport, sr as creaturesAdmin, jt as currentLanguage, Lf as dealt, ii as hostAllowsOp, ai as hostAllowsTopic, ri as hostHasFeature, ni as hostIsKilnwarden, Fn as invalidateAdmin, zt as isKilnError, In as kapOps, Rf as killsPerDeath, wt as languages, En as needsNewer, gn as onAdminState, _n as onAdminTopic, ig as opBudgetS, oi as pageListed, Fr as protectAdmin, wn as reconnectAdmin, Ct as registerLocale, Cn as releaseAdmin, At as setLanguage, Tr as setProtectFeaturesShown, jf as statsOps, P as t, Bf as tallyRows, zf as tallyTotals, Bt as toKilnError, qi as toast, L as useAdminCall, Pn as useAdminCaller, Zt as useAdminHub, R as useAdminQuery, An as useAdminServerId, Nn as useAdminState, yr as useAdminTopic, cr as useCreaturesAdmin, I as useHasOp, B as useHostOp, jn as useInAdminProvider, Ln as useKap, Pf as useKapTopic, If as useMetricsTopic, Ir as useProtectAdmin, Er as useProtectFeatures, Mf as useStatsOps, F as useT, Ff as useTallyTopic };
+export { hh as ADMIN_PAGES, nn as ADMIN_STALE_MS, mh as AdminBasesPage, rp as AdminCombatPage, sg as AdminConfigsPage, Om as AdminContentPage, Nm as AdminCrashesPage, Mp as AdminCreaturesPage, nm as AdminGameDataPage, Md as AdminItemsPage, ud as AdminMapPage, vm as AdminPermissionsPage, cd as AdminPlayersPage, kn as AdminProvider, Wm as AdminRaidsPage, yh as AdminRoutes, jm as AdminSavesPage, uf as AdminSpawnPage, sf as AdminSpawnersPage, $m as AdminTeamsPage, Pf as AdminWorldPage, Td as AdminZonesPage, rr as CREATURES_ADMIN_OPS, nr as CREATURES_ADMIN_PAGES, ir as CREATURES_ADMIN_TOPICS, La as ConfirmHost, Xr as ITEM_EDITS_ADMIN_OPS, Vt as KAP_PROTOCOL, $r as KILNWARDEN_ONLY_OPS, ti as KILNWARDEN_ONLY_PAGES, ei as KILNWARDEN_ONLY_TOPICS, Ml as MapPickHost, Uu as OfflineNote, Yr as POWERS_ADMIN_OPS, Zr as PROGRESSION_RULES_ADMIN_OPS, Sr as PROTECT_ADMIN_OPS, xr as PROTECT_ADMIN_PAGES, Cr as PROTECT_SENSITIVE_OPS, Ff as STATS_ADMIN_OPS, If as STATS_ADMIN_TOPICS, Yi as Toaster, Sn as acquireAdmin, gh as adminBase, Yt as adminHost, Jt as adminTransport, Kr as assetsRoot, Dn as callAdmin, Kt as configureAdmin, vg as createWebSocketTransport, sr as creaturesAdmin, jt as currentLanguage, Uf as dealt, ii as hostAllowsOp, ai as hostAllowsTopic, ri as hostHasFeature, ni as hostIsKilnwarden, Fn as invalidateAdmin, zt as isKilnError, In as kapOps, Wf as killsPerDeath, wt as languages, En as needsNewer, gn as onAdminState, _n as onAdminTopic, ug as opBudgetS, oi as pageListed, Fr as protectAdmin, wn as reconnectAdmin, Ct as registerLocale, Cn as releaseAdmin, At as setLanguage, Tr as setProtectFeaturesShown, Lf as statsOps, P as t, Kf as tallyRows, Gf as tallyTotals, Bt as toKilnError, qi as toast, L as useAdminCall, Pn as useAdminCaller, Zt as useAdminHub, R as useAdminQuery, An as useAdminServerId, Nn as useAdminState, yr as useAdminTopic, cr as useCreaturesAdmin, I as useHasOp, B as useHostOp, jn as useInAdminProvider, Ln as useKap, Bf as useKapTopic, Hf as useMetricsTopic, Ir as useProtectAdmin, Er as useProtectFeatures, Rf as useStatsOps, F as useT, Vf as useTallyTopic };
 

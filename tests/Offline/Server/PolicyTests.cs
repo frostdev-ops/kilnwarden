@@ -85,6 +85,61 @@ public class PolicyTests
             Assert.Throws<HttpError>(() => on.Resolve(Req($"GET / HTTP/1.1\r\nHost: panel.example.com\r\n{partial}\r\n"), IPAddress.Loopback, false));
     }
 
+    // Traefik sends X-Forwarded-Proto: wss (TLS) or ws (plain) on WebSocket upgrades instead of https/http.
+    private const string ProxiedWs = "GET /api/core/ws HTTP/1.1\r\nHost: panel.example.com\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n" +
+        "Sec-WebSocket-Version: 13\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nOrigin: https://panel.example.com\r\nX-Forwarded-For: 203.0.113.9\r\n";
+
+    private static ServerPolicy DockerProxy() =>
+        Policy(s => { s.ReverseProxy.Enabled = true; s.ReverseProxy.TrustedProxies = ["127.0.0.1", "172.16.0.0/12"]; });
+
+    private static object Outcome(ServerPolicy p, string proto, IPAddress peer, bool isTls, string head = ProxiedWs)
+    {
+        try { return p.Resolve(Req(head + $"X-Forwarded-Proto: {proto}\r\n\r\n"), peer, isTls); }
+        catch (HttpError e) { return (e.Status, e.Message); }
+    }
+
+    [Theory]
+    [InlineData("wss")]
+    [InlineData("WSS")]
+    public void Wss_on_a_websocket_upgrade_is_https_behind_a_trusted_proxy(string proto)
+    {
+        var p = DockerProxy();
+        foreach (var (peer, isTls) in new[] { (IPAddress.Parse("172.18.0.2"), false), (IPAddress.Parse("172.18.0.2"), true), (IPAddress.Loopback, false) })
+        {
+            var req = Req(ProxiedWs + $"X-Forwarded-Proto: {proto}\r\n\r\n");
+            var wss = p.Resolve(req, peer, isTls);
+            Assert.Equal((IPAddress.Parse("203.0.113.9"), "https", "panel.example.com"), (wss.Client, wss.Scheme, wss.Host));
+            Assert.Equal(Outcome(p, "https", peer, isTls), wss);
+            // the browser's Origin on the upgrade is https://..., the same-origin check compares it with scheme://host
+            Assert.True(WebSocketUpgrade.Check(req, $"{wss.Scheme}://{wss.Host}").Ok);
+        }
+    }
+
+    [Theory]
+    [InlineData("http", "ws")]
+    [InlineData("HTTP", "WS")]
+    [InlineData("https", "wss")]
+    public void Ws_schemes_get_the_same_answer_as_http_and_https(string http, string ws)
+    {
+        var traefik = IPAddress.Parse("172.18.0.2");
+        var stranger = IPAddress.Parse("198.51.100.1");
+        foreach (var p in new[] { DockerProxy(), Policy(s => s.ReverseProxy.Enabled = true), Policy() })
+            foreach (var (peer, isTls) in new[] { (traefik, false), (traefik, true), (IPAddress.Loopback, false), (IPAddress.Loopback, true), (stranger, true) })
+                Assert.Equal(Outcome(p, http, peer, isTls), Outcome(p, ws, peer, isTls));
+        // behind a trusted proxy plain ws is refused exactly like plain http
+        Assert.Equal((400, "proxy must send one X-Forwarded-For chain and X-Forwarded-Proto: https"),
+            Outcome(DockerProxy(), "ws", traefik, false));
+    }
+
+    [Theory]
+    [InlineData("wss")]
+    [InlineData("ws")]
+    public void Ws_schemes_only_count_on_a_websocket_upgrade(string proto)
+    {
+        var plain = "GET / HTTP/1.1\r\nHost: panel.example.com\r\nX-Forwarded-For: 203.0.113.9\r\n";
+        Assert.Equal((400, "invalid proxy scheme"), Outcome(DockerProxy(), proto, IPAddress.Parse("172.18.0.2"), false, plain));
+    }
+
     [Fact]
     public void Allowlist_always_lets_loopback_in()
     {

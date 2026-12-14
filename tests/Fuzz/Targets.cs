@@ -58,8 +58,9 @@ public static class Targets
         new("ip-range", IpTarget, [], ["10.0.0.0/8", "fd00::/8", "1.2.3.4, ::ffff:10.0.0.1"], ["/", ":", ".", "%", ",", "::ffff:", "/33", "/0"]),
         new("host", HostTarget, [], ["localhost:15737", "[::1]:1", "panel.example.com"], ["[", "]", ":", "@", "%", ".", "localhost"]),
         new("forwarded", ForwardedTarget, [typeof(HttpError)],
-            ["GET / HTTP/1.1\r\nHost: h\r\nX-Forwarded-For: 203.0.113.7, 10.0.0.1\r\nX-Forwarded-Proto: https\r\nX-Forwarded-Host: p.example\r\n\r\n"],
-            [.. HttpDict, "X-Forwarded-For: ", "X-Forwarded-Proto: ", "X-Forwarded-Host: ", ", ", "::1"]),
+            ["GET / HTTP/1.1\r\nHost: h\r\nX-Forwarded-For: 203.0.113.7, 10.0.0.1\r\nX-Forwarded-Proto: https\r\nX-Forwarded-Host: p.example\r\n\r\n",
+             "GET /ws HTTP/1.1\r\nHost: h\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nX-Forwarded-For: 203.0.113.7\r\nX-Forwarded-Proto: wss\r\n\r\n"],
+            [.. HttpDict, "X-Forwarded-For: ", "X-Forwarded-Proto: ", "X-Forwarded-Host: ", ", ", "::1", "wss", "ws"]),
     ];
 
     private static void Check(bool ok, string what)

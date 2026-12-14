@@ -27,6 +27,7 @@ export interface SegmentedProps<T extends string> {
     options: {
         id: T;
         label: ReactNode;
+        title?: string;
     }[];
     value: T;
     onChange: (id: T) => void;

@@ -67,8 +67,8 @@ public sealed class ServerPolicy
     /// <summary>The client address, scheme and host as the browser sees them. X-Forwarded-For/-Proto/-Host count only
     /// when the reverse-proxy switch is on and the TCP peer is a trusted proxy; the client is the rightmost address in
     /// X-Forwarded-For that is not a trusted proxy; without X-Forwarded-Host the Host header the proxy passed on counts.
-    /// A proxy that forwards anything must send one X-Forwarded-For chain and X-Forwarded-Proto https; ambiguous or
-    /// unreadable trusted values fail closed.</summary>
+    /// A proxy that forwards anything must send one X-Forwarded-For chain and X-Forwarded-Proto https (wss on a WebSocket
+    /// upgrade); ambiguous or unreadable trusted values fail closed.</summary>
     public (IPAddress Client, string Scheme, string Host) Resolve(HttpRequest req, IPAddress peer, bool isTls, bool allowProxyHeaders = true)
     {
         var client = peer.IsIPv4MappedToIPv6 ? peer.MapToIPv4() : peer;
@@ -94,7 +94,7 @@ public sealed class ServerPolicy
                 if (!IsTrustedProxy(client)) break;
             }
         }
-        var proto = req.Headers.Get("X-Forwarded-Proto")?.Trim().ToLowerInvariant();
+        var proto = ForwardedProto(req);
         if (proto is not null && proto is not ("https" or "http")) throw new HttpError(400, "invalid proxy scheme");
         if (proto is "https" or "http") scheme = proto;
         if (req.Headers.Get("X-Forwarded-Host")?.Trim() is { } fh)
@@ -107,6 +107,16 @@ public sealed class ServerPolicy
             throw new HttpError(400, "proxy must send one X-Forwarded-For chain and X-Forwarded-Proto: https");
         if (!ClientAllowed(client)) throw new HttpError(403, "client address is not allowed");
         return (client, scheme, host);
+    }
+
+    /// <summary>X-Forwarded-Proto, lower-case. On a WebSocket upgrade, wss counts as https and ws as http: Traefik sends
+    /// those there (the browser still sends Origin: https://...), and mapping them before any check means ws is refused
+    /// wherever http is. Elsewhere ws and wss stay unknown schemes (400).</summary>
+    private static string? ForwardedProto(HttpRequest req)
+    {
+        var proto = req.Headers.Get("X-Forwarded-Proto")?.Trim().ToLowerInvariant();
+        if (!req.IsWebSocketUpgrade) return proto;
+        return proto switch { "wss" => "https", "ws" => "http", _ => proto };
     }
 
     /// <summary>X-Forwarded-For as addresses (left = original client); null when any element is unreadable.</summary>

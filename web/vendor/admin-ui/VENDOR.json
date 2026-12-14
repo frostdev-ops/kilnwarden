@@ -1,11 +1,11 @@
 {
   "package": "@kiln/admin-ui",
-  "kilnCommit": "f9da3feed1ccf1703f242792b5723104047d2e8d",
-  "kilnSubject": "config locks review: plural serving count, lockAll comment names Kiln's own settings, API version notes, steadier screenshots",
+  "kilnCommit": "d1db5fd866bc913cf74ea14d7700e0bb92889933",
+  "kilnSubject": "33.1 notes: the admin count fix reaches Kilnwarden's panel with Kilnwarden 0.3.3",
   "built": "bun run build:admin-ui (launcher/)",
   "files": {
-    "dist/admin-ui.css": "2724a06238b26ffb480da7eed8d8e9a4a23b8414936cd90a7d3142b6b782adbb",
-    "dist/admin-ui.js": "3cfb8cf65ff46c76ec4c4cfaa71733688e500e70e75703f46d8964b403493c99",
+    "dist/admin-ui.css": "0f5b6263124213066362d06557e2a219c063911b80b26d9bf3a9fd68a81bfd3c",
+    "dist/admin-ui.js": "8908663fa667bd28702a3a18cf8f39d3b1cb50cf0f659edcf096e2eb26ab0e62",
     "dist/types/admin/ConnectionBar.d.ts": "03a11bad2cb8b183db26d4947c95a65ac6348466808d41a89816621c64aa4b90",
     "dist/types/admin/api/creatures-admin.d.ts": "f9f7a2340bcaff9d6c254b63aed9059aba457bc946bac9d2bfe8d0e2ec2d3255",
     "dist/types/admin/api/protect-admin.d.ts": "1e9ef8b7a9de0e02504dbdf1dd809e97108245571c176933debef3d18e096d68",
@@ -38,7 +38,7 @@
     "dist/types/admin/types.d.ts": "b372792b8e989fbf8c82ea4c92e6fa38edf7fe8426cd71afa1d23490eab8bb1e",
     "dist/types/admin/ui/index.d.ts": "1f18ab9fc221fe82c35bc850f9f34835fcb07e3cb68b9335dd04735d2554b09b",
     "dist/types/admin/web.d.ts": "e7509deabd39994b76166496388b51fb33b56aa358382575dab6f6a5b99e870e",
-    "dist/types/api/admin.d.ts": "659e006832dbde52e0d34d32c6be10a358dbb4819de7be4e49597515b3d47a01",
+    "dist/types/api/admin.d.ts": "29456d0465058d22e1d706e016bb2aa07bbccf1142c19fb14716315e37829446",
     "dist/types/api/adminWs.d.ts": "44ae0dcf3d5ee7ca4225092b8269f1ae30dc999b206e08e35e3ac4e1a26a6ce4",
     "dist/types/api/shared.d.ts": "28e396171a2041a53722c85d8bcbee2469471abd6009621006194d9a3a498d91",
     "dist/types/i18n/format.d.ts": "bb4391df71bf0b2fa20204bccd78af6c338c850f13f7b08ca23184741a033656",
@@ -56,7 +56,7 @@
     "dist/types/ui/SortableList.d.ts": "04d37882848e7b28ea34b4742bd48df563e8dff458f7ea5985aab4f7804cb134",
     "dist/types/ui/StatusPill.d.ts": "05a0142d8d3769d897d1ba30f19d6c70fc1caf488a23afafea201f4e4717fb48",
     "dist/types/ui/Table.d.ts": "d6736b67365c22087ed598c1720395a7f6de82e002f3fb9538c58a4a37dcc151",
-    "dist/types/ui/Tabs.d.ts": "4ce2830c30d968ba85a2c69233a808e1ea51f1abccd0ef1f89eb8e2732621b69",
+    "dist/types/ui/Tabs.d.ts": "13680b02c62ecd263e360fe7a299607eb154f83f231582303e6fcbb0d17ac1c5",
     "dist/types/ui/Toast.d.ts": "3245a12b2ce721683e3d0bd52b3990b7f2361444aa27edefb7775ff1d5b78f26",
     "dist/types/ui/format.d.ts": "39c1df8f269cf8b7055d9b7ccb16e96142584eb556ca67b9c0e5da45b37273e6",
     "package.json": "a6d99e69b33a4a069cd4f051451bdefcb44c3cb4ffa22aa0dc68679109438714"

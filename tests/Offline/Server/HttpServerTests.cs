@@ -264,6 +264,23 @@ public class HttpServerTests
         Assert.Equal("203.0.113.7 https localhost:443", r.Body);
     }
 
+    [Theory]
+    [InlineData("wss", 101)]
+    [InlineData("https", 101)]
+    [InlineData("ws", 400)]
+    public async Task WebSocket_upgrade_behind_traefik_that_sends_ws_schemes(string proto, int status)
+    {
+        // Traefik passes the browser's Host and sets X-Forwarded-Proto: wss on a WebSocket upgrade over TLS
+        using var f = new ServerFixture(s => s.ReverseProxy.Enabled = true);
+        using var c = f.Connect();
+        var r = await ServerFixture.SendAsync(c.GetStream(),
+            "GET /api/t/ws HTTP/1.1\r\nHost: localhost\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Version: 13\r\n" +
+            $"Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nOrigin: https://localhost\r\nX-Forwarded-For: 203.0.113.7\r\nX-Forwarded-Proto: {proto}\r\n" +
+            "X-Forwarded-Host: localhost\r\n\r\n");
+        Assert.Equal(status, r.Status);
+        if (status == 101) Assert.Equal("s3pPLMBiTxaQ9kYGzzhZRbK+xOo=", r.Headers["Sec-WebSocket-Accept"]);
+    }
+
     [Fact]
     public async Task WebSocket_echo_and_close_1001_on_stop()
     {

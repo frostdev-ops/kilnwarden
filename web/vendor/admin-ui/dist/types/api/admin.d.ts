@@ -170,7 +170,7 @@ export interface AdminState {
     [key: string]: unknown;
 }
 /** Ops every page can rely on (Ops*.cs); check others with useHasOp. */
-export type KnownOp = "ping" | "status" | "players" | "enemies" | "teleport" | "teleport_to_player" | "inventory" | "give_item" | "item_search" | "spawn" | "spawn_item" | "despawn_spawned" | "settings_get" | "settings_set" | "settings_save" | "broadcast" | "tell" | "command" | "command_run" | "commands" | "time_get" | "time_set" | "weather_reset" | "health" | "heal" | "god" | "kill" | "damage" | "save_now" | "save_status" | "backup_list" | "backup_create" | "backup_restore" | "backup_cancel_restore" | "gameplay_status" | "zones_list" | "zones_add" | "zones_remove" | "altars_list" | "content_status" | "content_get" | "content_set" | "content_reset" | "content_fields" | "content_search" | "content_entry" | "content_recipe" | "content_definitions" | "content_report" | "content_dump" | "content_reload" | "sync_status" | "config_list" | "config_get" | "config_set" | "config_locks" | "config_reload" | "permissions_get" | "permissions_check" | "permissions_player_node" | "permissions_player_group" | "permissions_group" | "permissions_group_remove" | "permissions_map_user_group" | "permissions_reload" | "commands_describe" | "command_complete" | "events_stats" | "mods" | "mod_load" | "mod_reload" | "mod_unload" | "mod_test" | "crash_reports" | "server_stats" | "combat_tally" | "admin_info" | "network_status" | "network_reload" | "native_status" | "log_tail" | "admin_token_rotate" | "server_restart" | "server_restart_cancel" | "login_mint" | "login_redeem" | "update_list" | "update_stage" | "update_cancel" | "update_rollback";
+export type KnownOp = "ping" | "status" | "players" | "enemies" | "teleport" | "teleport_to_player" | "inventory" | "give_item" | "item_search" | "spawn" | "spawn_item" | "despawn_spawned" | "settings_get" | "settings_set" | "settings_save" | "broadcast" | "tell" | "command" | "command_run" | "commands" | "time_get" | "time_set" | "weather_reset" | "health" | "heal" | "god" | "kill" | "damage" | "save_now" | "save_status" | "backup_list" | "backup_create" | "backup_restore" | "backup_cancel_restore" | "gameplay_status" | "zones_list" | "zones_add" | "zones_remove" | "altars_list" | "content_status" | "content_get" | "content_set" | "content_reset" | "content_fields" | "content_search" | "content_entry" | "content_recipe" | "content_definitions" | "content_report" | "content_dump" | "content_reload" | "sync_status" | "config_list" | "config_get" | "config_set" | "config_locks" | "server_characters" | "server_character_options" | "server_character_reset" | "server_character_delete" | "character_profile_level" | "character_profile_get" | "character_profile_save" | "character_profile_capture" | "character_profile_knowledge" | "config_reload" | "permissions_get" | "permissions_check" | "permissions_player_node" | "permissions_player_group" | "permissions_group" | "permissions_group_remove" | "permissions_map_user_group" | "permissions_reload" | "commands_describe" | "command_complete" | "events_stats" | "mods" | "mod_load" | "mod_reload" | "mod_unload" | "mod_test" | "crash_reports" | "server_stats" | "combat_tally" | "admin_info" | "network_status" | "network_reload" | "native_status" | "log_tail" | "admin_token_rotate" | "server_restart" | "server_restart_cancel" | "login_mint" | "login_redeem" | "update_list" | "update_stage" | "update_cancel" | "update_rollback";
 /** What the launcher may ask its backend for (Rust `Transport`): automatic, Kiln.Admin's TCP listener, the file bridge,
  * an SSH tunnel to a remote server. A transport lists the ones it offers in `kinds`. */
 export type AdminTransportKind = "auto" | "tcp" | "file" | "ssh";
@@ -413,6 +413,29 @@ export interface AdminHost {
      *  (0.2.0-dev.32.37). Absent, or undefined for this server (a remote one, or no profile): no such button. Kilnwarden has
      *  none. Called on every render of that view, whatever the answer. */
     useOwnSettings?: (serverId: ServerId) => AdminOwnSettings | undefined;
+    /** A hook: "Reset the world" on the World rules page (0.2.0-dev.32.37), for a server the host manages; shown while the
+     *  server is stopped too. Absent, or undefined for this server (not loaded yet): no such card. Kilnwarden has none.
+     *  Called on every render of the page. */
+    useWorldReset?: (serverId: ServerId) => AdminWorldReset | undefined;
+}
+/** What the World rules page's "Reset the world" card needs from the host (AdminHost.useWorldReset). */
+export interface AdminWorldReset {
+    /** "local": the host resets it (stop, back up, delete the world, start again); "rented": the game host's panel does;
+     *  "remote": it is done on that machine (the card says so, no button). */
+    kind: "local" | "rented" | "remote";
+    /** The server's name: the dialog names it and asks for it typed. */
+    name: string;
+    /** It runs now: the reset stops it first (players are disconnected). */
+    running: boolean;
+    /** Another action of this server runs: the button waits. */
+    busy: boolean;
+    /** Opens the game host's panel (a rented server whose panel address is known). */
+    openPanel?: () => void;
+    /** Runs the reset (kind "local"): a stop when it runs, the backup and the reset, a start when `startAfter`. Resolves
+     *  true when every step is done; the host shows the progress and the result. */
+    reset: (o: {
+        startAfter: boolean;
+    }) => Promise<boolean>;
 }
 /** Sets what the hub talks through and the app around the pages. Sessions of a previous transport are dropped (their
  * timers stopped; nothing is sent to it). The launcher calls this once (./adminTauri.ts); a web page before it renders

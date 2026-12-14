@@ -38,6 +38,11 @@
 #          the Configs page's "Locked for players", config_locks; built on the hz1 runner, whose Node 18 is too old for
 #          vite, with a `node` that runs `bun` first on PATH). Vendor again from the merged 0.2.0-dev.32.37 commit before the
 #          release, so VENDOR.json names a commit on Kiln's main.
+#   0.3.3: web/scripts/refresh-admin-ui.sh --export <kiln repo> d1db5fd8 (no patch: the build commit of Kiln v0.2.0-dev.33.1,
+#          on Kiln's main; launcher/src/admin/limits.ts shows a count with no Kiln-side limit alone, "3 teams", not "3 of
+#          2147483647 teams", and the World page's reset card, which only a host with useWorldReset shows, so not
+#          Kilnwarden; no new ops or args since f9da3fee. Built on the PC runner, tools/run exec --need local-fs, since the
+#          export reads the local kiln repo, with its bun)
 set -euo pipefail
 here=$(cd "$(dirname "$0")/.." && pwd)
 dest="$here/vendor/admin-ui"
