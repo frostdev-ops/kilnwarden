@@ -23,7 +23,7 @@ import { LauncherPage, OwnerResetPage, SignInPage } from "./pages/Public";
 import { SetupWizard } from "./setup/SetupWizard";
 import { SetupPending } from "./setup/SetupPending";
 import { ModsPage } from "./pages/Mods";
-import { MapArtNotice, useNoMapArt } from "./pages/MapArt";
+import { MapArtNotice, useNoMapArt } from "./pages/MapArtNotice";
 import { SeamHosts } from "./seams/SeamHosts";
 import { SavedCommandsPage } from "./pages/SavedCommands";
 import { SchedulesPage } from "./pages/Schedules";

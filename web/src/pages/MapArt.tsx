@@ -6,8 +6,11 @@
 // <data>/admin-assets/map/; the data root is %LOCALAPPDATA%\Kiln, ~/.local/share/kiln, or where Settings moved it), and
 // where to copy it. The admin pages' own banner never says "Preparing…" here: the panel prepares
 // nothing, so the art's state it reports says it cannot make art (useMapArtStatus).
+// 0.3.5: with the asset API on (gameArt.cdn), a server without map art gets the hosted art at its own data build
+// (AdminHost.mapArtRoot, main.tsx). The notice (MapArtNotice.tsx) then stays away while the Map page draws that art, and
+// comes back when the page has none (nothing hosted for the build, or the API did not answer).
+import type { MapArtSource } from "@kiln/admin-ui";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useLocation } from "react-router-dom";
 import { useSession } from "../app/context";
 import { panel } from "../app/panel";
 import { SERVER_ID } from "../api/kapSocket";
@@ -79,27 +82,10 @@ export function MapArtFix({ status }: { status: MapAssetsStatus }) {
   );
 }
 
-/** Above the Map page when the server has no map art (only there). */
-export function MapArtNotice() {
-  const loc = useLocation();
-  const onMap = loc.pathname === MAP_PATH;
-  const q = useMapArt(onMap);
-  const d = q.data;
-  if (!onMap || !d || d.present) return null;
-  return (
-    <div className="wa-map-note" data-testid="map-art-note">
-      <Banner tone="info" title="This server has no map art yet">
-        {NO_ART_BODY}
-        <MapArtFix status={d} />
-      </Banner>
-    </div>
-  );
-}
-
-/** Whether the Map page shows the notice (the wrapper hides the admin pages' own banner then). */
-export function useNoMapArt(): boolean {
-  const loc = useLocation();
-  const onMap = loc.pathname === MAP_PATH;
-  const q = useMapArt(onMap);
-  return onMap && !!q.data && !q.data.present;
-}
+/** Whether the hosted map art keeps the notice away: the asset API is on (`on`) and the open Map page draws its hosted art
+ *  (`remote`) or has not decided yet (`null`: its probe takes at most 10 s, less than a second offline, so the notice
+ *  waits for that answer instead of flashing on and then off). The notice shows when the page has none (`false`: nothing
+ *  hosted, or the API did not answer, where the page offers Retry) or draws the panel's own copy; if Retry then draws the
+ *  hosted art, the notice goes. */
+export const hostedArtHidesNotice = (on: boolean, shown: MapArtSource | false | null): boolean =>
+  on && (shown === null || (shown !== false && shown.remote));

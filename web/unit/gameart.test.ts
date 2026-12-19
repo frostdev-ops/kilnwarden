@@ -1,9 +1,10 @@
 // The admin pages' game art (src/api/gameArt.ts): the roots and the names' URL from the panel's answer, the
 // language, what a names file may hold, the loader (the setting off asks the API nothing; creatures only once a pack is
 // published; a later load wins) and the names seam (AdminHost.gameNames: asked by a page, per language, never before;
-// it waits for the panel's answer).   bun test unit/gameart.test.ts
+// it waits for the panel's answer). 0.3.5: the Map page's seams (AdminHost.mapArtRoot at the server's build,
+// mapFinderRoot and mapFinderIconsRoot at latest) follow the same setting.   bun test unit/gameart.test.ts
 import { beforeEach, expect, test } from "bun:test";
-import { clearGameArt, gameArt, gameArtRoots, gameLanguage, gameNamesSeam, hostCreatureIconsRoot, hostItemIconsRoot, loadGameArt, namesUrl, shapeNames, usableBase, type GameArtConfig } from "../src/api/gameArt";
+import { clearGameArt, gameArt, gameArtRoots, gameLanguage, gameNamesSeam, hostCreatureIconsRoot, hostItemIconsRoot, hostMapArtRoot, hostMapFinderIconsRoot, hostMapFinderRoot, loadGameArt, namesUrl, shapeNames, usableBase, type GameArtConfig } from "../src/api/gameArt";
 
 const ON: GameArtConfig = { cdn: true, base: "https://assets.kiln.nexus/v1/", build: "1287369" };
 beforeEach(() => clearGameArt());
@@ -174,4 +175,44 @@ test("a names request still in flight when game art clears cannot restore the ol
   clearGameArt();
   reply(Response.json({ format: 1, names: { items: { "1": "Sword" } } }));
   expect(await result).toBeNull();
+});
+
+const MAP_SEAMS = () => [hostMapArtRoot(), hostMapFinderRoot(), hostMapFinderIconsRoot()];
+
+test("0.3.5 the Map's seams: the map art at the server's build (latest without a usable one), Find & filter at latest", async () => {
+  const { f, asked } = fakeApi({});
+  await loadGameArt(async () => ON, f);
+  expect(MAP_SEAMS()).toEqual([
+    "https://assets.kiln.nexus/v1/map-art/1287369/",
+    // the finder data has its own build (the Interactive Map's): the page follows latest once and keeps where it lands
+    "https://assets.kiln.nexus/v1/map-finder/latest/",
+    "https://assets.kiln.nexus/v1/map-finder-icons/latest/",
+  ]);
+  for (const build of [null, "", "../1287369", "1287369/x", "latest", "1234567890123"]) {
+    await loadGameArt(async () => ({ ...ON, build }), f);
+    expect(hostMapArtRoot()).toBe("https://assets.kiln.nexus/v1/map-art/latest/");
+  }
+  await loadGameArt(async () => ({ ...ON, base: "http://127.0.0.1:18080/v1/", build: "1326332" }), f);
+  expect(MAP_SEAMS()).toEqual(["http://127.0.0.1:18080/v1/map-art/1326332/", "http://127.0.0.1:18080/v1/map-finder/latest/", "http://127.0.0.1:18080/v1/map-finder-icons/latest/"]);
+  // the seams only name roots: the Map page asks the API itself, the panel's loader asks it for no map file
+  expect(asked.some((a) => a.url.includes("/map-"))).toBe(false);
+});
+
+test("0.3.5 the Map's seams: nothing while the setting is off, the base is not usable, before the panel's answer or signed out", async () => {
+  const { f } = fakeApi({});
+  await loadGameArt(async () => ({ ...ON, cdn: false }), f);
+  expect(MAP_SEAMS()).toEqual([undefined, undefined, undefined]);
+  for (const base of ["http://assets.kiln.nexus/v1/", "https://assets.kiln.nexus/v1", "https://u:p@assets.kiln.nexus/v1/", "/v1/"]) {
+    await loadGameArt(async () => ({ ...ON, base }), f);
+    expect(MAP_SEAMS()).toEqual([undefined, undefined, undefined]);
+  }
+  // the Map page reads them at each render: undefined until the panel answers after the sign-in, then the roots
+  let release!: () => void;
+  const loading = loadGameArt(() => new Promise((r) => { release = () => r(ON); }), f);
+  expect(MAP_SEAMS()).toEqual([undefined, undefined, undefined]);
+  release();
+  await loading;
+  expect(hostMapArtRoot()).toBe("https://assets.kiln.nexus/v1/map-art/1287369/");
+  clearGameArt();
+  expect(MAP_SEAMS()).toEqual([undefined, undefined, undefined]);
 });

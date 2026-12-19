@@ -6,7 +6,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { session, useSession } from "./app/context";
 import { reloadGameArt } from "./app/gameArt";
-import { clearGameArt, gameNamesSeam, hostCreatureIconsRoot, hostItemIconsRoot } from "./api/gameArt";
+import { clearGameArt, gameNamesSeam, hostCreatureIconsRoot, hostItemIconsRoot, hostMapArtRoot, hostMapFinderIconsRoot, hostMapFinderRoot } from "./api/gameArt";
 import { kapUrl, trackingWebSocket } from "./api/kapSocket";
 import { App } from "./App";
 import { useMapArtStatus, useMapNoArt } from "./pages/MapArt";
@@ -28,10 +28,15 @@ const useSelfSteamId = () => useSession((s) => s.me?.steamId ?? null);
 // 0.2.7 (Kiln 0.2.0-dev.32.17's seams): creatureBrowse, the panel's creature browser behind every creature picker's
 // "Browse" button, and mapSpotItems, "Place a Flame Altar here…" in the map's "This spot" menu (seams/api.ts; what they
 // open is drawn by <SeamHosts /> in the admin frame).
+// 0.3.5 (Kiln 0.2.0-dev.33.18's seams, behind the same gameArt setting): mapFinderRoot and mapFinderIconsRoot, the Map's
+// Find & filter from the asset API where the panel has no copy of the finder's data, and mapArtRoot, the map art at the
+// server's own data build (its .kfc) where the panel has none (api/gameArt.ts; MapArt.tsx hides the panel's "no map art"
+// notice while the page draws it).
 const altarIcon = <Flame size={18} aria-hidden />;
 const HOST = {
   kind: "kilnwarden" as const, assetsRoot: () => "/api/core/map-assets/", useArtStatus: useMapArtStatus, useMapNoArt, useSelfSteamId, usePlayerActivity,
   itemIconsRoot: hostItemIconsRoot, creatureIconsRoot: hostCreatureIconsRoot,
+  mapFinderRoot: hostMapFinderRoot, mapFinderIconsRoot: hostMapFinderIconsRoot, mapArtRoot: hostMapArtRoot,
   creatureBrowse, mapSpotItems: (spot: Parameters<typeof mapSpotItems>[0]) => mapSpotItems(spot, altarIcon),
 };
 

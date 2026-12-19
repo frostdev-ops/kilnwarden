@@ -324,9 +324,13 @@ which Cloudflare serves for frostdev. Cloudflare sees each browser's IP address 
 with any website. The API sets no cookies and keeps no log of who asked: it counts requests, and its rate limit counts
 them per address for a minute only. The panel sends no Referer, so a picture's request does not tell the API your
 panel's address; its JSON requests (whether creature pictures are published, and a page's names file when the page
-shows the game's names) carry your panel's origin, as every cross-origin fetch does. To turn it off:
+shows the game's names) carry your panel's origin, as every cross-origin fetch does. Since 0.3.5 the same setting also
+gives the Map page, where the server has no map art of its own, the map art for your server's game build (terrain,
+markers and their icons, never the game's fonts) and Find & filter's data from the same API; those requests carry your
+panel's origin too, and no cookies. To turn it off:
 Panel settings > Map art > **Load item and creature pictures from frostdev's CDN** (`settings.json`
-`"gameArt": {"cdn": false}`). The pages then show plain tiles and type glyphs, and nothing is fetched.
+`"gameArt": {"cdn": false}`). The pages then show plain tiles and type glyphs, the Map a plain background, and nothing
+is fetched.
 
 ## For mod authors: the extension API
 

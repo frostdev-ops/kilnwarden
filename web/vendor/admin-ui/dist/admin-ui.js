@@ -306,7 +306,7 @@ var Ye = {
 		gameNoKiln: "Install Kiln on Runtime first.",
 		gameNoGame: "No game selected."
 	},
-	admin: /* @__PURE__ */ JSON.parse("{\"players\":{\"title\":\"Players\",\"sub\":\"Live from the server, every second. Actions run at once.\",\"needsWhat\":\"The player list\",\"nobodyAside\":\"Nobody is in the world. Players show here while they are connected.\",\"pickInWorld\":\"Pick In the world to act on a player.\",\"tabWorld\":\"In the world {count}\",\"tabSeen\":\"Everyone seen {count}\",\"worldTable\":\"Players in the world\",\"knownTable\":\"Known players\",\"colPlayer\":\"Player\",\"colState\":\"State\",\"colHealth\":\"Health\",\"colPosition\":\"Position\",\"colLastSeen\":\"Last seen\",\"colFirstSeen\":\"First seen\",\"entityId\":\"entity {entity}\",\"stateDead\":\"Dead\",\"godMode\":\"God mode\",\"stateAdmin\":\"Admin\",\"statePlaying\":\"Playing\",\"nobody\":\"Nobody is in the world.\",\"unknown\":\"Unknown\",\"online\":\"Online\",\"inPermissions\":\"In permissions\",\"knownEmpty\":\"Players are remembered once they join while the launcher is connected.\",\"killTitle\":\"Kill {name}?\",\"killBody\":\"{name} dies at once and respawns as after any death, leaving a tombstone as the server's death rules say.\",\"kill\":\"Kill\",\"killed\":\"{name} was killed\",\"saveSpot\":\"Save this spot as a waypoint\",\"waypointPlaceholder\":\"Home base\",\"spotName\":\"{name} spot\",\"savedWaypoint\":\"Saved waypoint {name}\",\"rightsNone\":\"none\",\"idLine\":\"{id}, entity {entity}\",\"noSteamId\":\"no SteamID\",\"where\":\"At {pos}. Rights: {rights}.\",\"whereHealth\":\"At {pos}, health {health}. Rights: {rights}.\",\"combat\":\"Combat\",\"healed\":\"Healed {name}\",\"healFull\":\"Heal to full\",\"godOn\":\"God mode on for {name}\",\"godOff\":\"God mode off for {name}\",\"inventory\":\"Inventory\",\"inventoryOf\":\"{name}'s inventory\",\"teleportTo\":\"Teleport to…\",\"tpPlayer\":\"Player: {name}\",\"tpWaypoint\":\"Waypoint: {name}\",\"tpGrave\":\"Grave: {name} ({ago})\",\"tpCoords\":\"Coordinates…\",\"teleported\":\"Teleported {name}\",\"pickTarget\":\"Pick where to teleport to.\",\"unknownTarget\":\"Unknown target.\",\"teleport\":\"Teleport\",\"go\":\"Go\",\"findGround\":\"Find ground\",\"pickItem\":\"Pick an item from the list.\",\"amountRange\":\"Amount: 1 to 10000.\",\"levelRange\":\"Level: 1 to 100.\",\"gave\":\"Gave {given} × {item}\",\"gavePartial\":\"Gave {given} × {item} (only room for {given})\",\"giveItem\":\"Give an item\",\"searchItems\":\"Search the server's items\",\"amount\":\"Amount\",\"level\":\"Level\",\"levelPlaceholder\":\"level\",\"rarity\":\"Rarity\",\"rarities\":{\"common\":\"Common\",\"uncommon\":\"Uncommon\",\"rare\":\"Rare\",\"epic\":\"Epic\",\"legendary\":\"Legendary\"},\"give\":\"Give\",\"levelToCap\":\"Level: 1 to {cap}.\",\"levelToTheCap\":\"Level: 1 to the cap.\",\"isLevel\":\"{name} is level {level}\",\"respecTitle\":\"Respec {name}?\",\"respecBody\":\"Every skill node of {name} is locked again and all spent skill points come back. It is free, like the game's own reset.\",\"respec\":\"Respec\",\"respecDone\":\"Skill points reset for {name}\",\"progression\":\"Progression\",\"levelOf\":\"Level {level} of {cap}\",\"atCap\":\", at the cap\",\"xpOf\":\", {xp:N0} of {needed:N0} XP\",\"xpPending\":\" (+{pending:N0})\",\"pointsUnspent\":\". {points} of {total} skill points unspent.\",\"overBudget\":\" Over budget: the game resets the tree at the next login.\",\"noProgression\":\"No progression data.\",\"reading\":\"Reading…\",\"setLevel\":\"Set level\",\"experience\":\"Experience\",\"gaveXp\":\"Gave {xp} XP for {name}\",\"giveXp\":\"Give XP\",\"skillPoints\":\"Skill points\",\"givePointsTip\":\"Given as the game's skill-point knowledge: {count} more can be given; for more, raise the level\",\"gavePoints\":\"Gave {points} skill point(s) for {name}\",\"givePoints\":\"Give points\",\"respecTree\":\"Respec the skill tree\",\"messageRange\":\"A message of 1 to 500 characters.\",\"told\":\"Told {name}\",\"message\":\"Message\",\"onlySees\":\"Only {name} sees it\",\"send\":\"Send\",\"readingInventory\":\"Reading the inventory…\",\"noInventories\":\"No inventories reported.\",\"slotsUsed\":\"{slots} slots used\",\"levelBadge\":\"Level {level}\",\"equipped\":\"equipped\",\"giveWhat\":\"Give {count} × {item}\",\"levelOwn\":\"item's own\"},\"connection\":{\"transportAuto\":\"Auto (TCP, then file bridge)\",\"transportTcp\":\"KAP/1 over TCP\",\"transportFile\":\"File bridge\",\"transportSsh\":\"SSH tunnel\",\"connecting\":\"Connecting to the server's Kiln.Admin…\",\"notConnected\":\"Not connected\",\"transport\":\"Transport\",\"reconnect\":\"Reconnect\",\"notAnswering\":\"Kiln.Admin isn't answering.\",\"offline\":\"{reason} The live tools need the server running with Kiln and its Kiln.Admin mod.\"},\"zoneHooks\":{\"build\":\"Building and breaking\",\"terraform\":\"Digging\",\"spawn\":\"Enemy spawns\",\"idle\":\"{label}: not in use yet.\",\"waiting\":\"{label}: waiting: {reason}.\",\"refused\":\"{label}: refused: {reason}.\",\"unknown\":\"{label}: installation status unknown on this server version.\",\"noIntercept\":\"Opening, looting and crafting: Pre interception unavailable.\"},\"zones\":{\"action\":{\"build\":\"Build\",\"break\":\"Dismantle\",\"terraform\":\"Dig & terraform\",\"interact\":\"Open & use\",\"loot\":\"Loot & harvest\",\"craft\":\"Craft\",\"spawn\":\"Enemy spawns\",\"transfer\":\"Move items\",\"altar\":\"Flame Altar\"},\"actionHint\":{\"build\":\"place blocks and props\",\"break\":\"take blocks and props down\",\"terraform\":\"dig, add or flatten terrain\",\"interact\":\"chests, doors, stations, beds, portals, NPCs\",\"loot\":\"loot, harvest, pick items up\",\"craft\":\"craft at stations inside\",\"spawn\":\"enemies spawning inside\",\"transfer\":\"put items into or take them out of containers, sort them, upgrade them\",\"altar\":\"the Flame Altar's menu: abandon, reclaim, remove water, set as spawn\"},\"nameRange\":\"Zone name: 1 to 64 characters.\",\"needCentre\":\"Give the centre (x, y and z), or take it from a player or the map.\",\"centreRange\":\"The centre is out of range.\",\"radiusRange\":\"Radius: 1 to 2000 m.\",\"pickDeny\":\"Pick what the zone refuses: {actions}.\",\"ownersMax\":\"At most 64 owners.\",\"healRange\":\"Healing: {min} to {max} % of a player's health every 2 s.\",\"centreFromMap\":\"Centre taken from the map\",\"centreFromMapDetail\":\"Name the zone and pick what it refuses.\",\"saved\":\"Saved {name}\",\"added\":\"Added {name}\",\"noOwnersTitle\":\"A zone without owners?\",\"noOwnersBody\":\"Nobody may do the ticked things inside it.\",\"noOwnersAdmins\":\"Nobody but admins may do the ticked things inside it.\",\"addAnyway\":\"Add anyway\",\"title\":\"Protection zones\",\"sub\":\"Only owners may build, dig, open, loot or craft inside. Zones are spheres and take effect at once.\",\"subDenied\":\"Only owners may build, dig, open, loot or craft inside. Zones are spheres and take effect at once. {count} refused so far.\",\"subShapes\":\"Only owners may build, dig, open, loot or craft inside. Zones are spheres or boxes and take effect at once.\",\"subDeniedShapes\":\"Only owners may build, dig, open, loot or craft inside. Zones are spheres or boxes and take effect at once. {count} refused so far.\",\"notAvailable\":\"Not available\",\"noGameplay\":\"kiln.gameplay didn't start on this server build.\",\"status\":\"Protection status\",\"tableLabel\":\"Zones\",\"colZone\":\"Zone\",\"inactive\":\"inactive\",\"colRefuses\":\"Refuses\",\"colOwners\":\"Owners\",\"nobody\":\"Nobody\",\"andAdmins\":\", admins\",\"colRadius\":\"Radius\",\"metres\":\"{n} m\",\"colActions\":\"Actions\",\"moreFor\":\"More for {name}\",\"showOnMap\":\"Show on the map\",\"change\":\"Change\",\"removeTitle\":\"Remove {name}?\",\"removeBody\":\"Its protection ends at once.\",\"removed\":\"Removed {name}\",\"empty\":\"No protection zones. Add one here, or right-click the map and pick Protect an area.\",\"changeName\":\"Change {name}\",\"addZoneTitle\":\"Add a zone\",\"formHint\":\"Kiln refuses these in the game's own code. Not every action has been tried in a real game yet.\",\"name\":\"Name\",\"nameHintEdit\":\"Saving keeps the name and replaces the rest.\",\"nameHintAdd\":\"The name of an existing zone replaces it.\",\"namePlaceholder\":\"Main base\",\"radiusLabel\":\"Radius in metres, 1 to 2000\",\"centre\":\"Centre\",\"player\":\"Player\",\"whereStands\":\"Where {name} stands\",\"noPlayerPos\":\"No position for that player.\",\"use\":\"Use\",\"refuseInside\":\"Refuse inside\",\"ownersLabel\":\"Owners, who may do everything inside\",\"noKnownPlayers\":\"No known players yet.\",\"addOwner\":\"Add an owner by SteamID64\",\"adminsToo\":\"Admins may act inside too\",\"saveZone\":\"Save zone\",\"addZone\":\"Add zone\",\"pvp\":{\"none\":\"No PvP meaning\",\"safe\":\"Safe zone\",\"arena\":\"PvP zone\"},\"pvpLabel\":\"PvP\",\"pvpHint\":\"Safe zone: nobody can hit another player inside, whatever the PvP mode. PvP zone: players can hit each other inside when PvP is set to PvP zones only.\",\"baseLabel\":\"Follow a base\",\"baseHint\":\"The zone covers that base's box and moves when the base grows or shrinks; no centre or radius needed.\",\"noBase\":\"No: a sphere or box of its own\",\"kindsLabel\":\"Open & use, loot and item moves cover\",\"kindsHint\":\"Tick nothing for every kind of thing. Building and the other actions are not limited by this.\",\"orWhere\":\"or where a player stands:\",\"kind\":{\"label\":\"Kind of zone\",\"pvpText\":\"Players may fight each other here. Nothing else changes.\",\"safeBoth\":\"No PvP. Heals players inside; enemies leave them alone.\",\"safeHeal\":\"No PvP. Heals players inside.\",\"safeCalm\":\"No PvP. Enemies leave players inside alone.\",\"safePlain\":\"No PvP: players cannot hurt each other here.\",\"custom\":\"Custom\",\"customText\":\"Choose what the zone refuses, who owns it and the rest yourself.\",\"advanced\":\"Advanced…\"},\"fx\":{\"title\":\"For players inside\",\"heal\":\"Heal players inside\",\"healHint\":\"{n} % of their health every 2 s\",\"healRate\":\"Health regained every 2 s\",\"calm\":\"Enemies leave players alone\",\"calmHint\":\"Bosses too. Enemies still spawn.\",\"calmOff\":\"Enemies are not kept off here now.\",\"calmOffWhy\":\"Enemies are not kept off here now: {reason}\",\"heals\":\"heals\",\"healsRate\":\"heals {n} %\",\"calms\":\"calm\",\"calmIdle\":\"calm (not working)\",\"followsBase\":\"follows a base\",\"refuses\":\"refuses {deny}\",\"refusesNothing\":\"Nothing\"},\"shape\":{\"label\":\"Shape\",\"sphere\":\"Sphere\",\"sphereText\":\"A centre and one radius.\",\"box\":\"Box\",\"boxText\":\"A size per side, lined up with the map.\",\"needsKiln\":\"Box zones need Kiln 0.2.0-dev.32.3 on the server.\",\"sizeRange\":\"A box's sides: 1 to 4000 m each.\",\"ew\":\"East–west\",\"ns\":\"North–south\",\"height\":\"Height\",\"boxSize\":\"{x} × {z} m, {y} m high\",\"boxShort\":\"{x} × {z} × {y} m\",\"area\":\"{n} m² of ground\",\"plan\":\"The box seen from above. Drag a side or a corner (Shift keeps it square, Alt leaves the 1 m steps).\",\"chipHint\":\"Scroll or drag sideways to change it. Shift: 10 m steps. Alt: tenths.\",\"heightHint\":\"The box stands around its centre: half above it, half below.\",\"preset\":{\"low\":\"Low · 10 m\",\"house\":\"House · 30 m\",\"tower\":\"Tower · 100 m\",\"sky\":\"Ground to sky\"},\"skyHint\":\"4000 m: everything above and below the centre\",\"onMap\":\"Shape it on the map\",\"onMapHint\":\"Drag its sides and corners on the map.\",\"keptBox\":\"A box, {size}. Saving keeps its shape and size.\",\"colSize\":\"Size\",\"north\":\"N\",\"grip\":{\"e\":\"East side\",\"w\":\"West side\",\"n\":\"North side\",\"s\":\"South side\",\"ne\":\"North-east corner\",\"nw\":\"North-west corner\",\"se\":\"South-east corner\",\"sw\":\"South-west corner\",\"move\":\"Move the box\"}},\"pvpNote\":{\"off\":\"PvP is off on this server, so nobody can fight here yet.\",\"offAsk\":\"PvP is off on this server, so nobody can fight here yet. An admin can allow it on the {page} page.\",\"allow\":\"Allow PvP in PvP zones\",\"allowed\":\"PvP is now allowed in PvP zones.\",\"everywhere\":\"PvP is on everywhere, so this zone changes nothing now. It matters when PvP is set to “{mode}”.\",\"unavailable\":\"PvP cannot be turned on here: {reason}\"}},\"history\":{\"waypointName\":\"Waypoint names: 1 to 40 characters.\",\"waypointNoPos\":\"No position for that waypoint.\"},\"catalog\":{\"creature\":\"Creature\"},\"pages\":{\"players\":\"Players\",\"map\":\"Map\",\"zones\":\"Zones\",\"items\":\"Items\",\"spawn\":\"Spawn\",\"world\":\"World\",\"combat\":\"Combat\",\"creatures\":\"Creatures\",\"gamedata\":\"Game data\",\"permissions\":\"Permissions\",\"content\":\"Content\",\"saves\":\"Saves\",\"crashes\":\"Crashes\",\"spawners\":\"Spawners\",\"raids\":\"Raids\",\"teams\":\"Teams & PvP\",\"bases\":\"Bases\"},\"common\":{\"whatNeedsNewer\":\"{what} needs a newer Kiln.Admin\",\"needsNewer\":\"Needs a newer Kiln.Admin\",\"noOpYet\":\"This server's Kiln.Admin has no {ops} op yet. Update Kiln.Admin on the server (Servers, Mods) and restart it.\",\"playerEntity\":\"Player {entity}\",\"someone\":\"someone\",\"pickPlayer\":\"Pick a player\",\"nobodyOnline\":\"nobody online\",\"searchItems\":\"Search the server's items…\",\"noItemSearch\":\"item_search is not available\",\"enterXyz\":\"Enter x, y and z.\",\"coordsRange\":\"Coordinates out of range.\",\"yHeight\":\"y (height)\",\"steamIdFormat\":\"A SteamID64 has 17 digits (7656119…).\",\"nodeNoMinus\":\"Give the node without '-'; choose Deny instead.\",\"nodeFormat\":\"Permission nodes are dot-separated words of a-z 0-9 _ - : (a final .* matches everything below).\"},\"gameSettings\":{\"minutes\":\"Minutes\",\"playerHealthFactor\":\"Health\",\"playerManaFactor\":\"Mana\",\"playerStaminaFactor\":\"Stamina\",\"playerBodyHeatFactor\":\"Body heat\",\"playerBodyHeatFactorHint\":\"How long you stay warm in the cold\",\"playerDivingTimeFactor\":\"Diving time\",\"shroudTimeFactor\":\"Time in the Shroud\",\"enableDurability\":\"Item durability\",\"enableStarvingDebuff\":\"Starving debuff\",\"foodBuffDurationFactor\":\"Food buff duration\",\"fromHungerToStarving\":\"Hunger to starving\",\"tombstoneMode\":\"On death\",\"tombstoneModeHint\":\"What goes into your tombstone\",\"enableGliderTurbulences\":\"Glider turbulence\",\"weatherFrequency\":\"Weather\",\"randomSpawnerAmount\":\"Random enemy spawns\",\"flameLevelFogRemoval\":\"Fog removal flame level\",\"flameLevelFogRemovalHint\":\"Flame level at which Shroud fog lifts\",\"dayTimeDuration\":\"Day length\",\"nightTimeDuration\":\"Night length\",\"miningDamageFactor\":\"Mining damage\",\"plantGrowthSpeedFactor\":\"Plant growth\",\"resourceDropStackAmountFactor\":\"Resource drops\",\"factoryProductionSpeedFactor\":\"Crafting station speed\",\"perkUpgradeRecyclingFactor\":\"Perk recycling refund\",\"perkCostFactor\":\"Perk cost\",\"experienceCombatFactor\":\"Combat XP\",\"experienceMiningFactor\":\"Mining XP\",\"experienceExplorationQuestsFactor\":\"Exploration & quest XP\",\"aggroPoolAmount\":\"Simultaneous attackers\",\"enemyDamageFactor\":\"Enemy damage\",\"enemyHealthFactor\":\"Enemy health\",\"enemyStaminaFactor\":\"Enemy stamina\",\"enemyPerceptionRangeFactor\":\"Enemy perception\",\"bossDamageFactor\":\"Boss damage\",\"bossHealthFactor\":\"Boss health\",\"threatBonus\":\"Threat bonus\",\"pacifyAllEnemies\":\"Pacify all enemies\",\"pacifyAllEnemiesHint\":\"Enemies only fight back\",\"curseModifier\":\"Curse strength\",\"tamingStartleRepercussion\":\"Startling a tame\",\"fishingDifficulty\":\"Fishing difficulty\",\"group\":{\"player\":\"Player\",\"survival\":\"Survival\",\"world\":\"World\",\"time\":\"Time\",\"rates\":\"Rates\",\"enemies\":\"Enemies\",\"others\":\"Other\"},\"option\":{\"addBackpackMaterials\":\"Add Backpack Materials\",\"everything\":\"Everything\",\"noTombstone\":\"No Tombstone\",\"disabled\":\"Disabled\",\"rare\":\"Rare\",\"normal\":\"Normal\",\"often\":\"Often\",\"extreme\":\"Extreme\",\"automatic\":\"Automatic\",\"easy\":\"Easy\",\"hard\":\"Hard\",\"keepProgress\":\"Keep Progress\",\"loseSomeProgress\":\"Lose Some Progress\",\"loseAllProgress\":\"Lose All Progress\",\"veryEasy\":\"Very Easy\",\"veryHard\":\"Very Hard\",\"fewAmount\":\"Few\",\"manyAmount\":\"Many\"},\"errOnOff\":\"{label}: on or off.\",\"errOption\":\"{label}: unknown option.\",\"errMinutes\":\"{label}: {min} to {max} minutes.\",\"errRange\":\"{label}: {min} to {max}.\"},\"world\":{\"title\":\"World\",\"sub\":\"Time, weather and the world's settings, live on the running server.\",\"timeOfDay\":\"Time of day\",\"broadcast\":\"Broadcast\",\"liveSettings\":\"Live world settings\",\"dawn\":\"Dawn\",\"morning\":\"Morning\",\"noon\":\"Noon\",\"dusk\":\"Dusk\",\"night\":\"Night\",\"midnight\":\"Midnight\",\"timeNow\":\"Time is now {clock}\",\"weatherReset\":\"Weather reset\",\"timeFormat\":\"The time looks like 19:45.\",\"dayNight\":\"Day {day} min · night {night} min\",\"badgeDay\":\"day\",\"badgeNight\":\"night\",\"hour\":\"Hour\",\"clock\":\"Clock\",\"setTime\":\"Set time\",\"resetClock\":\"Reset the game's clock\",\"resetClockHint\":\"Off: the world jumps forward to that time (plants grow, stations run).\",\"resetWeather\":\"Reset weather\",\"resetWeatherHint\":\"Ends the current weather; the game rolls new weather as usual.\",\"sentTo\":{\"one\":\"Sent to {count} player\",\"other\":\"Sent to {count} players\"},\"messageRange\":\"A message of 1 to 500 characters.\",\"broadcastSub\":\"A chat line every player in the world sees\",\"broadcastText\":\"Broadcast text\",\"broadcastPlaceholder\":\"Server restarts in 5 minutes.\",\"sendEveryone\":\"Send to everyone\",\"savedConfig\":\"Saved to the server config\",\"settingNow\":\"{label}: now {value} (live)\",\"minutesValue\":\"{n} min\",\"permanentTitle\":\"Make the live values permanent?\",\"permanentBody\":\"Kiln writes the current values into the server's config (enshrouded_server.json), so they survive restarts.\",\"saveToConfig\":\"Save to config\",\"settingsTitle\":\"World settings\",\"settingsSub\":\"Changes apply at once and last until the server restarts, unless you make them permanent.\",\"reread\":\"Re-read\",\"makePermanent\":\"Make permanent\",\"readOnly\":\"This server build reports the settings as read-only right now (the world may still be loading).\",\"readingSettings\":\"Reading the live settings…\",\"notReported\":\"Not reported by the game\",\"on\":\"On\",\"off\":\"Off\",\"reset\":{\"title\":\"Reset the world\",\"text\":\"Deletes this world, and the server makes a fresh one at its next start. The current world goes into Backups first.\",\"button\":\"Reset the world…\",\"busy\":\"Wait for the server's current action to finish.\",\"rentedText\":\"Your game host runs this server: reset its world from the host's panel, and back it up there first.\",\"openPanel\":\"Open the host's panel\",\"remoteText\":\"This server runs on another machine: reset its world there (stop it, back up its savegame folder, then empty it).\",\"dialogTitle\":\"Reset the world of {name}?\",\"dialogIntro\":\"This happens in order:\",\"stepStop\":\"The server stops. Players online are disconnected.\",\"stepBackup\":\"The world is backed up. You find the backup on the Backups tab.\",\"stepDelete\":\"The world is deleted: its save and Kiln's records of it. The next start makes a fresh world.\",\"startAfter\":\"Start the server again afterwards\",\"action\":\"Reset the world\"}},\"ui\":{\"confirm\":\"Confirm\",\"healthTitle\":\"{health} / {max} health\",\"online\":\"online\",\"durS\":\"{s}s\",\"durDH\":\"{d}d {h}h\",\"durHM\":\"{h}h {m}m\",\"durM\":\"{m}m\",\"justNow\":\"just now\",\"ago\":\"{dur} ago\"},\"map\":{\"labelSize\":\"Label text size\",\"iconSize\":\"Icon size\",\"labelFont\":\"Label font\",\"size\":{\"s\":\"Small\",\"m\":\"Medium\",\"l\":\"Large\",\"xl\":\"Extra large\"},\"font\":{\"original\":\"Original\",\"sans\":\"Sans\",\"system\":\"System\"},\"chestGold\":\"Gold chest\",\"chestSilver\":\"Silver chest\",\"chestWood\":\"Wooden chest\",\"chest\":\"Chest\",\"posXZ\":\"X {x} · Z {z}\",\"posXZH\":\"X {x} · Z {z} · H {h}\",\"withLevel\":\"{label} · level {level}\",\"loadingRelief\":\"Loading the game map relief…\",\"loadingReliefPct\":\"Loading the game map relief… {pct}%\",\"reliefUnavailable\":\"Map relief unavailable ({reason}); showing the low-detail map.\",\"noMarkerData\":\"no marker data (game/markers.json, data/markers.json)\",\"finderData\":\"Finder data: {message}\",\"boss\":\"Boss\",\"creatureSpawn\":\"Creature spawn\",\"ore\":\"Ore\",\"drops\":\"Drops: {list}\",\"chestOf\":\"{chest} ({item})\",\"oreVolume\":\"Volume {vol}\",\"oreBuried\":\"Volume {vol} · buried\",\"oreDepth\":\"Volume {vol} · {depth} m below the surface\",\"oreBuriedDepth\":\"Volume {vol} · buried · {depth} m below the surface\",\"healthTip\":\"Health {health} / {max}\",\"waypoint\":\"Waypoint\",\"graveOf\":\"{name}'s grave\",\"graveSomeone\":\"A player's grave\",\"enemy\":\"Enemy\",\"entity\":\"Entity {entity}\",\"noWebgl2\":\"WebGL2 is not available\",\"contextLost\":\"The graphics context was lost; reopen the page.\",\"km\":\"{n} km\",\"metres\":\"{n} m\",\"metreUnit\":\"m\",\"dir\":{\"n\":\"N\",\"ne\":\"NE\",\"e\":\"E\",\"se\":\"SE\",\"s\":\"S\",\"sw\":\"SW\",\"w\":\"W\",\"nw\":\"NW\"},\"countSpawns\":\"{n} spawn points\",\"countGather\":\"{n} locations\",\"countOre\":\"{n} deposits\",\"countChests\":\"{n} chests\",\"tpItemHere\":\"Teleport {who} here\",\"tpItemTo\":\"Teleport {who} to {name}\",\"tpItemGrave\":\"Teleport {who} to this grave\",\"moveHere\":\"Move {who} here.\",\"moveTo\":\"Move {who} to {name}.\",\"moveGrave\":\"Move {who} to this grave.\",\"moveAtHere\":\"Move {who} here (X {x}, Z {z}, height {h}). The server looks for a safe spot near the target.\",\"moveAtTo\":\"Move {who} to {name} (X {x}, Z {z}, height {h}). The server looks for a safe spot near the target.\",\"moveAtGrave\":\"Move {who} to this grave (X {x}, Z {z}, height {h}). The server looks for a safe spot near the target.\",\"teleportedHere\":\"Teleported {who} here\",\"teleportedTo\":\"Teleported {who} to {name}\",\"teleportedGrave\":\"Teleported {who} to this grave\",\"teleportTitle\":\"Teleport {who}?\",\"teleport\":\"Teleport\",\"noHeightRelief\":\"No height known for that spot yet (the map relief is still loading, or there is no relief).\",\"noHeight\":\"No height known for that spot yet.\",\"routeFromHere\":\"Route from {from} to here\",\"routeFromMarked\":\"Route from the marked point to here\",\"measureFromHere\":\"Measure from here\",\"startSet\":\"Start point set\",\"startSetDetail\":\"Click another spot and pick “Route from … to here”.\",\"saveWaypoint\":\"Save waypoint\",\"protectHere\":\"New zone here\",\"zoneAddedDetail\":\"Owners and details on the Zones page.\",\"spotSubGround\":\"X {x} · Z {z} · ground ≈{h} m\",\"thisSpot\":\"This spot\",\"saveWaypointHere\":\"Save waypoint here…\",\"protectHereMenu\":\"New zone here…\",\"copyCoords\":\"Copy coordinates\",\"coordsCopied\":\"Coordinates copied\",\"unmarkFound\":\"Unmark found\",\"markFound\":\"Mark as found\",\"playerSubHealth\":\"{pos} · health {health}/{max}\",\"stopFollowing\":\"Stop following\",\"followOnMap\":\"Follow on the map\",\"routeFromTo\":\"Route from {from} to …\",\"clickDestination\":\"Now click the destination and pick the route entry.\",\"routeFromToName\":\"Route from {from} to {to}\",\"saveWaypointAt\":\"Save waypoint at {name}…\",\"openPlayers\":\"Open on the Players page\",\"waypointSub\":\"Waypoint · {pos}\",\"deleteWaypoint\":\"Delete waypoint\",\"deleteWaypointTitle\":\"Delete waypoint?\",\"graveWaypoint\":\"{name} grave\",\"graveWaypointNone\":\"Grave grave\",\"zoneSub\":\"{radius} m · refuses {deny}\",\"zoneSubSize\":\"{size} · refuses {deny}\",\"changeRadius\":\"Change the radius…\",\"radiusOf\":\"Radius of {name}\",\"zoneRadiusSet\":\"{name}: {radius} m\",\"changeSize\":\"Change the size…\",\"sizeOf\":\"Size of {name}\",\"zoneSizeSet\":\"{name}: {size}\",\"dragBox\":\"Or drag its sides and corners on the map. Shift keeps it square, Alt leaves the 1 m steps.\",\"editOnZones\":\"Edit on the Zones page\",\"removeZone\":\"Remove zone\",\"removeZoneTitle\":\"Remove the zone {name}?\",\"mapData\":\"Map data: {message}\",\"noMarkerTexts\":\"No marker texts for {code}.\",\"markerTexts\":\"Marker texts: {message}\",\"secDropped\":\"Dropped by creatures\",\"droppedBy\":\"Dropped by {list} · show all on the map\",\"showingDrops\":\"Showing where {count} creature types that drop {item} spawn.\",\"secWhere\":\"Where to find\",\"chestsHold\":\"{n} chests can hold it\",\"bossTag\":\" · boss\",\"hitOn\":\"{what} · on the map (click to remove)\",\"hitOff\":\"{what} · show on the map\",\"playerSub\":\"Player · {pos}\",\"zoneSearchSub\":\"Protection zone · {radius} m\",\"zoneSearchSubSize\":\"Protection zone · {size}\",\"secLive\":\"Live\",\"secPlaces\":\"Places\",\"placeSub\":\"Place · {pos}\",\"secMarkers\":\"Markers\",\"searchLabel\":\"Search the map\",\"searchPlaceholder\":\"Search items, creatures, places, players…\",\"nothingMatches\":\"Nothing matches.\",\"tabMarkers\":\"Markers\",\"tabFind\":\"Find & filter\",\"tabLive\":\"Live\",\"credit\":\"Map, names and icons: game data © Keen Games. Map and search built on the {map} by Nicolas Ferreira (MIT). Leaflet (BSD-2).\",\"creditMap\":\"Enshrouded Interactive Map\",\"artNeedsClient\":\"Map art needs the Enshrouded client\",\"artPreparing\":\"Preparing map art…\",\"toggleSide\":\"Show or hide the side panel\",\"start\":\"start\",\"point\":\"point\",\"player\":\"player\",\"routeStartGone\":\"Route start ({start}) is not in the world\",\"clearRouteTip\":\"Clear the route\",\"zoomIn\":\"Zoom in\",\"zoomOut\":\"Zoom out\",\"wholeWorld\":\"Whole world\",\"heightReadout\":\"Height {h} m\",\"namePlaceholder\":\"Name\",\"zoneNamePlaceholder\":\"Zone name\",\"ownersMore\":\"Owners…\",\"noMapData\":\"No map data yet: the launcher prepares it from your installed game (Preparing game art in the top bar).\",\"loadingMarkers\":\"Loading the markers…\",\"showAll\":\"Show all\",\"hideAll\":\"Hide all\",\"placeNames\":\"Place names\",\"hideFound\":\"Hide found\",\"chestLevel\":\"Chest level\",\"chestLevelTo\":\"to\",\"toggleGroup\":\"Show or hide the whole group\",\"mapLook\":\"Map look\",\"contourEvery\":\"Contour lines every\",\"shroudZones\":\"Shroud zones\",\"animateShroud\":\"Animate the Shroud\",\"flameLevelTip\":\"Shroud zones above this Flame level are drawn as dangerous (red, hatched)\",\"flameLevel\":\"Flame level\",\"namesInTip\":\"The game's own texts for marker names, categories and place names\",\"namesIn\":\"Names in\",\"markersOn\":\"{shown} of {total} markers on · {found} marked found. Click a marker to mark it found.\",\"sourceGame\":\"Markers from your game's data.\",\"sourceGameBuild\":\"Markers from your game's data (build {build}).\",\"sourceCopy\":\"Markers from a local copy (the game's own are made when the launcher prepares the map art).\",\"finderMissing\":\"The finder's data (creature spawns, plants, ore, chest loot) is not extracted from the game yet; without a local copy of it, the Find tab stays empty.\",\"loading\":\"Loading…\",\"itemDroppedBy\":\"{item}: dropped by\",\"oreGroup\":\"Ore and deposits\",\"surfaceOnly\":\"Surface only\",\"bosses\":\"Bosses\",\"creatures\":\"Creatures\",\"otherGroup\":\"Other\",\"inChests\":\"Found in chests\",\"myFilter\":\"My filter\",\"clear\":\"Clear\",\"filterEmpty\":\"Pick creatures, plants, ore or chest items below (or search an item at the top) to show where they are.\",\"filterLabel\":\"Filter the lists\",\"filterPlaceholder\":\"Filter the lists below…\",\"nOn\":\"{n} on · \",\"moreItems\":\"{n} items in total; type to narrow the list.\",\"liveConnected\":\"Kiln.Admin connected · {n} in the world\",\"liveNotConnected\":\"Live tools not connected.\",\"playerRowPos\":\"{x}, {z} · H {h}\",\"following\":\"Following\",\"follow\":\"Follow\",\"zonesEmpty\":\"Click the map and pick “New zone here…”.\",\"waypoints\":\"Waypoints\",\"waypointsEmpty\":\"Click the map and pick “Save waypoint here”.\",\"graves\":\"Graves\",\"aPlayer\":\"A player\",\"noDeaths\":\"No deaths recorded.\",\"showGraves\":\"Show graves on the map\",\"clearGraves\":\"Clear graves\",\"clearGravesTitle\":\"Clear the graves?\",\"clearGravesBody\":{\"one\":\"This removes {count} grave from this server's map. Tombstones in the game are not touched. You can't undo this. Waypoints and the rest of the history stay, and new deaths still show.\",\"other\":\"This removes {count} graves from this server's map. Tombstones in the game are not touched. You can't undo this. Waypoints and the rest of the history stay, and new deaths still show.\"},\"gravesCleared\":\"Graves cleared\",\"gravesClearedNone\":\"No new graves since they were cleared.\",\"livingEnemies\":\"Living enemies\",\"off\":\"off\",\"showEnemies\":\"Show enemies within 80 m of each player (asks the server every 5 s)\",\"route\":\"Route\",\"clearRoute\":\"Clear route\",\"routeEmpty\":\"Click a marker or the map and pick “Route …” to measure the distance from a player or a point.\",\"tpItemMe\":\"Teleport me here\",\"tpItemMeTo\":\"Teleport me to {name}\",\"dragRadius\":\"Or drag the yellow handle on the map.\",\"dragHandle\":\"Or drag the handle on the map.\",\"altar\":\"Flame Altar\",\"altars\":\"Flame Altars\",\"altarZone\":\"{x} × {z} m build zone\",\"altarLevelZone\":\"Level {level} · {zone}\",\"altarBaseOf\":{\"one\":\"One base with {count} altar\",\"other\":\"One base with {count} altars\"},\"altarOfBase\":\"{base} · altar {n} of {of}\",\"showBase\":\"Show base\",\"altarsOther\":\"Other Flame Altars\",\"baseTeam\":\"Team: {name}\",\"baseProtected\":\"Protected base\",\"altarAbandoned\":\"Abandoned\",\"altarsCount\":{\"one\":\"{count} Flame Altar\",\"other\":\"{count} Flame Altars\"},\"altarsCountLimit\":{\"one\":\"{count} Flame Altar · Flame level {level} allows {limit}\",\"other\":\"{count} Flame Altars · Flame level {level} allows {limit}\"},\"altarsNeedKilnRuns\":\"Flame Altars need Kiln {version} or later on the server (it runs {kiln}).\",\"altarsNeedKiln\":\"Flame Altars need Kiln {version} or later on the server.\",\"altarsError\":\"Flame Altars: {message}\",\"showAltars\":\"Show Flame Altars and their build zones\",\"altarsLegendAltar\":\"Altar\",\"altarsLegendZone\":\"Build zone\",\"altarsLegendAbandoned\":\"Abandoned\",\"altarsEmpty\":\"No Flame Altars placed yet.\",\"altarSearchSub\":\"Flame Altar · {pos}\"},\"pick\":{\"rawToggle\":\"Advanced: paste a raw id\",\"listToggle\":\"Back to the list\",\"useTyped\":\"Use “{text}” as typed (a raw id)\",\"loading\":\"Loading the list…\",\"searching\":\"Searching…\",\"none\":\"Nothing matches. Try another word, or paste the id.\",\"typeMore\":\"Type {n} letters or more to search.\",\"more\":\"{n} more. Type to narrow the list.\",\"notListed\":\"not in this server's list\",\"noCatalog\":\"This server doesn't offer a list here (an older Kiln.Admin, or your role can't read it): type the id.\",\"results\":\"Matches\",\"stepLess\":\"Less: {label}\",\"stepMore\":\"More: {label}\",\"stepClear\":\"Back to the game's value: {label}\",\"swatchCustom\":\"Another colour\",\"choose\":\"Choose…\",\"removeRow\":\"Remove {value}\",\"addRow\":\"Add a value\",\"advancedJson\":\"Advanced: raw JSON\",\"advancedPath\":\"Advanced: set a path by hand\",\"badJson\":\"That isn't JSON.\",\"on\":\"On\",\"off\":\"Off\",\"unit\":{\"seconds\":\"s\",\"minutes\":\"min\",\"metres\":\"m\",\"times\":\"×\"},\"creature\":{\"placeholder\":\"Search creatures by name\",\"browse\":\"Browse\",\"browseTitle\":\"Browse all creatures and pick one\",\"noTemplateId\":\"This creature has no template id. Try another creature or refresh the creature list.\",\"noCatalog\":\"This server doesn't list its creatures (an older Kiln.Admin, or your role can't read the catalog): type a template name or a variant id.\",\"level\":\"level {level}\",\"levels\":\"level {min}–{max}\",\"boss\":\"boss\",\"modded\":\"added by a mod\",\"kind\":{\"enemy\":\"Enemies\",\"wildlife\":\"Wildlife\",\"animal\":\"Animals\",\"villager\":\"Villagers\",\"misc\":\"Other creatures\"},\"emptyHint\":\"This server listed no creatures. A template name works with the # button.\"},\"spot\":{\"button\":\"Pick on the map\",\"title\":\"Pick a spot on the map\",\"titleFor\":\"Pick a spot on the map: {what}\",\"hint\":\"Click a spot, a marker, a player, a waypoint or an altar on the map, then choose “Use this spot”.\",\"use\":\"Use this spot\",\"noHeight\":\"The map has no height for this spot: enter y (the height) yourself.\"},\"player\":{\"placeholder\":\"Search players by name\",\"raw\":\"SteamID64 (17 digits)\",\"online\":\"online\",\"inWorld\":\"In the world\",\"seen\":\"Seen before\",\"add\":\"Add a player: search by name, or paste a SteamID64\",\"open\":\"Open a player: search by name, or paste a SteamID64\",\"emptyHint\":\"Players show here once they have been on the server. A SteamID64 works with the # button.\",\"here\":\"Where a player stands\"},\"node\":{\"placeholder\":\"Search permission nodes\",\"raw\":\"A node, e.g. claims.command.claim or claims.*\"},\"entry\":{\"raw\":\"Entry name or 0x id\",\"all\":\"All\"},\"item\":{\"raw\":\"Item number, e.g. #471823515\",\"rawName\":\"Debug name, or a Kiln id (mod:name)\",\"stack\":\"stacks to {n}\",\"blueprint\":\"blueprint\",\"category\":{\"Customization\":\"Customization\",\"Equipment\":\"Armor\",\"Weapons\":\"Weapons\",\"Tools\":\"Tools\",\"Instrument\":\"Instruments\",\"FishingRod\":\"Fishing rods\",\"BuildTools\":\"Building tools\",\"Consumables\":\"Consumables\",\"Ammunition\":\"Ammunition\",\"Materials\":\"Materials\",\"Blueprints\":\"Blueprints\",\"Currency\":\"Currency\",\"Collectibles\":\"Collectibles\",\"AnimalFood\":\"Animal food\",\"WeaponGem\":\"Weapon gems\",\"ColorPalette\":\"Dyes\"}},\"name\":{\"guess\":\"A readable guess made from the game's internal name: no display name is known for this one.\"},\"typeHint\":\"By name. An id works too: paste it, or use the # button.\",\"noneTitle\":\"No match for “{text}”\",\"emptyTitle\":\"Nothing to choose from yet\",\"emptyHint\":\"If you know the id, the # button takes it as it is.\",\"noneClosed\":\"Nothing matches. Try another word.\",\"team\":{\"members\":\"{n} member(s)\"}},\"crashes\":{\"title\":\"Crash reports\",\"sub\":\"Kiln writes one when a mod or Kiln itself faults: the mod, the exception, the mod list and the log around it.\",\"noOp\":\"This server's Kiln.Admin has no 'crash_reports' op; the list comes from the server folder.\",\"reports\":\"Reports\",\"reportsSub\":\"{n} · newest first\",\"new\":\"new\",\"empty\":\"No crash reports\",\"emptyHint\":\"kiln/crash-reports is empty. That's good.\",\"filterLabel\":\"Filter lines\",\"filterPlaceholder\":\"Filter lines…\",\"openOnServer\":\"Open kiln/crash-reports/{name} on the server to read it (the text needs Kiln.Admin's crash_reports op).\",\"first200\":\"The first 200 KB.\",\"pick\":\"Pick a report\"},\"saves\":{\"matchExact\":\"mod data matches the world file\",\"matchNone\":\"no mod data yet\",\"matchOlder\":\"mod data is older than the world file\",\"matchNewer\":\"mod data is newer than the world file\",\"saved\":\"World saved (revision {revision}, {ms} ms)\",\"backedUp\":\"Backed up: {folder}\",\"revisionDetail\":\"revision {revision}\",\"restoreStaged\":\"Restore of {folder} staged\",\"restoreStagedDetail\":\"It applies at the next server start.\",\"restoreCanceled\":\"Staged restore canceled\",\"nothingStaged\":\"Nothing was staged\",\"nameRule\":\"Backup names: letters, digits, - _ . (up to 64), not starting with a dot.\",\"restoreTitle\":\"Restore this world at the next start?\",\"stageRestore\":\"Stage the restore\",\"restoreBody\":\"Nothing changes now. The {next}, Kiln replaces the world with {folder} (revision {revision}, {time}) before the game opens it.\",\"restoreNext\":\"next time the server starts\",\"restoreLost\":\"Everything built, mined or found since then is lost\",\"restoreLostBody\":\"{lost}. The files it replaces are kept in {path}.\",\"restoreLostPlayers\":{\"one\":\"{lost}, including what the {count} player online now are doing. The files it replaces are kept in {path}.\",\"other\":\"{lost}, including what the {count} players online now are doing. The files it replaces are kept in {path}.\"},\"restoreCancelHint\":\"Until then you can cancel it here. Restart the server to restore now.\",\"restartTitle\":\"Restart the server?\",\"restartOnline\":{\"one\":\"{count} player is online and will be disconnected. \",\"other\":\"{count} players are online and will be disconnected. \"},\"restartBody\":\"It saves, shuts down and starts again.\",\"restartBodyRestore\":\"It saves, shuts down and starts again, restoring {name}.\",\"restart\":\"Restart\",\"restarting\":\"Restarting the server\",\"restartFailed\":\"Couldn't restart from here\",\"title\":\"Saves\",\"sub\":\"The world file together with the mod data that belongs to it (kiln.saves).\",\"saveNowTip\":\"Ask the game to save the world now\",\"saveNow\":\"Save now\",\"what\":\"Kiln saves\",\"stagedTitle\":\"A restore is staged: {name}\",\"cancelRestore\":\"Cancel restore\",\"restartNow\":\"Restart now\",\"stagedBody\":\"Nothing has changed yet. At the next server start Kiln puts that world back before the game opens it; the files it replaces are kept in kiln/backups/_before-restore-….\",\"worldSave\":\"World save\",\"kvWorld\":\"World\",\"worldValue\":\"{world} · revision {revision} · {state}\",\"kvLastSaved\":\"Last saved\",\"lastSavedDetail\":\"({reason}; the game saves every {seconds} s)\",\"kvModData\":\"Mod data\",\"generation\":\"· generation {generation}\",\"kvSession\":\"This session\",\"written\":\"{written} saves written\",\"failed\":\", {failed} failed\",\"backups\":\"Kiln backups\",\"backupsSub\":\"kiln/backups: saves first, then copies the world file and its mod data\",\"backupName\":\"Backup name\",\"backUp\":\"Back up\",\"backupsTable\":\"Backups\",\"colWhen\":\"When\",\"colBackup\":\"Backup\",\"staged\":\"staged\",\"colRevision\":\"Revision\",\"colSize\":\"Size\",\"size\":\"{bytes} · {files} files\",\"sizeData\":\"{bytes} · {files} files · {data} data\",\"restoreAtNext\":\"Restore at next start…\",\"empty\":\"No Kiln backups yet\",\"emptyHint\":\"Back up now, before trying something risky.\"},\"items\":{\"searching\":\"Searching\",\"found\":\"{n} found\",\"foundMore\":\"{n}+ found\",\"what\":\"Item search\",\"pickAside\":\"Pick an item, then give it to a player or drop it into the world.\",\"searchLabel\":\"Search items\",\"colItem\":\"Item\",\"colKind\":\"Kind\",\"gear\":\"gear\",\"stacks\":\"stacks\",\"colId\":\"Id\",\"searchingDot\":\"Searching.\",\"noMatch\":\"No item matches that.\",\"typeTwo\":\"Type two letters or more: wood, sword, shroud.\",\"onlyRoom\":\"Only room for {given}.\",\"dropped\":\"Dropped {item}\",\"entityDetail\":\"Entity {entity}.\",\"pickPlayer\":\"Pick a player.\",\"giveTo\":\"Give to\",\"levelPlaceholder\":\"item's\",\"rarityOwn\":\"Item's own\",\"needsOnline\":\"Needs someone online.\",\"toPlayer\":\"To {name}.\",\"noGiveOp\":\"This Kiln.Admin has no give_item op.\",\"dropTitle\":\"Drop into the world\",\"dropHint\":\"A loot bag on the ground.\",\"where\":\"Where\",\"atPlayer\":\"At {name}\",\"atCoords\":\"At coordinates\",\"amountDrop\":\"Amount to drop\",\"drop\":\"Drop\"},\"gameData\":{\"title\":\"Game data\",\"section\":\"{section} {count}\",\"sectionChanged\":\"{section} {count} ({changed} changed)\",\"sub\":\"Templates, arsenals, sequences, buffs, perks, skills and item data\",\"search\":\"Search\",\"searchSub\":\"By name, 0x id or GUID\",\"sectionLabel\":\"Section\",\"pickPlaceholder\":\"Search entries by name, 0x id or GUID\",\"browseHint\":\"Search every section above, or pick a section to list its entries.\",\"resetAll\":\"Reset the entry\",\"resetAllTip\":\"Take every change Kiln.Admin made to this entry off\",\"entries\":\"Entries\",\"nothingFound\":\"Nothing found\",\"nothingFoundHint\":\"Try a shorter name.\",\"entry\":\"Entry\",\"changed\":\"changed\",\"clone\":\"clone\",\"noEntry\":\"No entry picked\",\"noEntryHint\":\"Search a section and click an entry.\",\"valuesHint\":\"Values are pack JSON: numbers, names, flag lists, objects, {{\\\"mul\\\": 1.5}}. They are Kiln.Admin's: they go back when Kiln.Admin reloads or the server restarts.\",\"setDone\":\"Set: {n} value(s) changed\",\"nothingToReset\":\"Nothing of Kiln.Admin's to reset\",\"path\":\"Path\",\"pathPlaceholder\":\"path (e.g. Health.max)\",\"value\":\"Value\",\"valuePlaceholder\":\"value: 120, {{\\\"mul\\\": 1.5}}\",\"set\":\"Set\",\"fieldInfo\":\"{type}: {value} (game: {original})\",\"fieldInfoRo\":\"{type}: {value} (game: {original}) · read-only\",\"filterFields\":\"Filter fields\",\"filterFieldsPlaceholder\":\"filter fields…\"},\"spawn\":{\"removed\":\"Removed {n}\",\"countRange\":\"Spawn 1 to {max} at a time.\",\"countMin\":\"Spawn 1 or more at a time.\",\"notGuid\":\"That isn't a creature template GUID.\",\"strengthIgnored\":\"This server's Kiln is too old to set a level, health or damage when spawning, so they were spawned without. Update Kiln on the server.\",\"spawned\":\"Spawned {spawned} × {label}\",\"spawnedFailed\":\"Spawned {spawned} × {label}, {failed} failed\",\"title\":\"Spawn\",\"sub\":\"{alive} spawned from here alive, {known} creature types known. Everything spawned here can be removed again.\",\"subLoaded\":\"{alive} spawned from here alive, {known} creature types known, {loaded} enemies loaded. Everything spawned here can be removed again.\",\"what\":\"Spawning\",\"pickCreature\":\"Pick a creature from the list, or paste a template GUID.\",\"formTitle\":\"Spawn a creature\",\"creature\":\"Creature\",\"searchCreatures\":\"Search {n} creatures, or a GUID\",\"pasteGuid\":\"Paste a template GUID\",\"nextTo\":\"Next to {name}\",\"howMany\":\"How many, 1 to 20\",\"spread\":\"Spread, metres\",\"noCatalog\":\"No local creature catalog: the list holds the enemy types the server has seen near players.\",\"alive\":{\"one\":\"{count} spawned from here is alive.\",\"other\":\"{count} spawned from here are alive.\"},\"removeTitle\":\"Remove spawned creatures?\",\"removeBody\":\"Removes every creature spawned through Kiln.Admin since it loaded ({n} alive).\",\"removeN\":\"Remove {n} spawned\",\"removeNone\":\"Remove  spawned\",\"seenTitle\":\"Seen near players\",\"seenSub\":\"Enemy types the server reported. Name them for the picker.\",\"seenTable\":\"Seen enemy types\",\"colName\":\"Name\",\"nameFor\":\"Name for {name}\",\"colTemplate\":\"Template\",\"colSeen\":\"Seen\",\"spawnOne\":\"Spawn 1\",\"seenEmpty\":\"No enemies seen yet. The server learns the types it sees around the spawn point.\",\"notScanned\":\"Not scanned yet.\"},\"combat\":{\"originGame\":\"in combat\",\"originKiln\":\"by an admin action\",\"originOther\":\"fall, drowning or the like\",\"title\":\"Combat\",\"sub\":\"Health, healing, god mode and kills; who died to what.\",\"what\":\"Combat tools\",\"inWorld\":\"In the world\",\"inWorldSub\":\"Health updates with every state push\",\"nobody\":\"Nobody is in the world\",\"nobodyHint\":\"Players show up here while they're connected. Use the entity tools below for NPCs and creatures.\",\"footHint\":\"God mode is held by Kiln.Admin: it ends when Kiln.Admin reloads or the server restarts. Killing leaves the usual tombstone.\",\"healed\":\"Healed {name} (+{n})\",\"noEffect\":\"{name}: no effect\",\"godBadge\":\"god mode\",\"dead\":\"dead\",\"healthUnknown\":\"health unknown\",\"fullHealth\":\"Already at full health\",\"killBody\":\"{name} dies at once and respawns as after any death, leaving a tombstone with their things as the server's death rules say.\",\"killMore\":\"Kill…\",\"hit\":\"Hit: {state}, health {health}\",\"hitKilled\":\"Hit: {state}, health {health} (killed)\",\"entityKilled\":\"Entity {entity} killed\",\"anyEntity\":\"Any entity\",\"anyEntitySub\":\"NPCs, villagers, creatures: by entity id (from Spawn, the map or the creature list)\",\"entityId\":\"Entity id\",\"entityIdPlaceholder\":\"entity id\",\"readHealth\":\"Read health\",\"invulnerable\":\"invulnerable\",\"damage\":\"Damage\",\"killEntityTitle\":\"Kill entity {entity}?\",\"killEntityBody\":\"A killing blow without credit. Players respawn; creatures drop their loot as usual.\",\"radiusRange\":\"Radius: 1 to 500 m.\",\"nearby\":\"Creatures nearby\",\"nearbySub\":\"{n} within {radius} m · {total} loaded on the server\",\"nearbyHint\":\"Scans NetworkEnemy entities around a point\",\"around\":\"Around\",\"aroundPlayer\":\"Around {name}\",\"aroundCoords\":\"Around coordinates\",\"scan\":\"Scan\",\"colEntity\":\"Entity\",\"noCreatures\":\"No creatures there\",\"nobodyKiller\":\"nobody ({origin})\",\"entityLower\":\"entity {entity}\",\"deaths\":\"Deaths\",\"deathsSub\":\"Kept by the launcher from kiln.combat's death events; newest first\",\"playerLower\":\"player {entity}\",\"killedBy\":\"Killed by\",\"noDeathsHint\":\"Kiln reports each player death with who or what dealt the killing blow.\"},\"creatures\":{\"lootMin\":\"Loot slots, at least\",\"lootMax\":\"Loot slots, at most\",\"targetPick\":\"A player, or an entity id\",\"anyKind\":\"Any kind\",\"title\":\"Creatures\",\"sub\":\"{templates} templates, {creatures} changed, {changes} by mods.\",\"creatureCount\":{\"one\":\"{count} creature\",\"other\":\"{count} creatures\"},\"changeCount\":{\"one\":\"{count} change\",\"other\":\"{count} changes\"},\"subNone\":\"Kiln.Creatures: catalog, values, AI and commands.\",\"what\":\"Creature tools\",\"footHint\":\"Values set here are Kiln.Admin's: they go back to the game's (or another mod's) when Kiln.Admin reloads or the server restarts. Spawned creatures stay.\",\"nearby\":\"Nearby\",\"nearbySub\":\"{n} within {radius} m\",\"nearbyHint\":\"Creatures, villagers and animals around a point\",\"nothingHere\":\"Nothing here\",\"nothingHereHint\":\"Try a larger radius or another spot.\",\"fieldSet\":\"{field} set\",\"resetDone\":\"Reset: {n} change(s) undone\",\"actionSent\":\"{action} sent\",\"enterValue\":\"Enter a value.\",\"giveTarget\":\"Give the target entity.\",\"attackTitle\":\"Send {name} to attack {target}?\",\"attackBody\":\"The creature attacks that entity at once.\",\"attack\":\"Attack\",\"inspect\":\"Inspect\",\"inspectSub\":\"Click a creature in the list, or give an entity id\",\"layers\":\"{n} change(s)\",\"levelUpTo\":\"{level} (up to {max})\",\"kvStats\":\"Scale · XP · speed · damage\",\"kvHome\":\"Home\",\"kvTarget\":\"Target\",\"kvFeaturesOff\":\"Features off\",\"kvLoot\":\"Loot\",\"lootSlots\":\"{min}-{max} slot(s)\",\"field\":\"Field\",\"valuePlaceholder\":\"value\",\"command\":\"Command\",\"targetEntity\":\"Target entity\",\"targetPlaceholder\":\"target entity\",\"noneTitle\":\"No creature picked\",\"noneHint\":\"Scan nearby or spawn one from the catalog.\",\"spawned\":\"Spawned {n}: {list}\",\"catalog\":\"Catalog\",\"templates\":\"{n} template(s)\",\"catalogHint\":\"Every creature and NPC template the server knows\",\"searchNames\":\"Search names\",\"count\":\"Count\",\"catalogTable\":\"Creature catalog\",\"faction\":\"Faction\",\"boss\":\"boss\"},\"spawners\":{\"title\":\"Spawners\",\"sub\":\"{n} spawners · {alive} creatures alive\",\"subNone\":\"Spots that keep creatures alive while players are near\",\"what_\":\"Spawners and places\",\"listTitle\":\"Spawners\",\"listSub\":\"Each keeps its creatures up while a player is within its radius\",\"add\":\"Add spawner\",\"noneTitle\":\"No spawners yet\",\"noneHint\":\"Add one: what, where, how many, and how soon a dead one comes back.\",\"name\":\"Name\",\"what\":\"Creature\",\"whatPlaceholder\":\"Variant id or template name\",\"whatHint\":\"Search the server's creatures by name; variants a mod registered are listed too. The # button takes a template name or a variant id as it is.\",\"where\":\"Where\",\"whereHint\":\"A saved place moves the spawner with it; a player's position is taken now.\",\"place\":\"Place\",\"count\":\"Count\",\"level\":\"Level\",\"health\":\"Health\",\"damage\":\"Damage\",\"gameValue\":\"game\",\"respawn\":\"Respawn delay\",\"radius\":\"Radius\",\"radiusM\":\"Radius (m)\",\"spread\":\"Spread\",\"enabled\":\"On\",\"alive\":\"Alive\",\"active\":\"Player near\",\"asleep\":\"Waiting for a player\",\"nextRespawn\":\"Next respawn\",\"soon\":\"any moment\",\"inDur\":\"in {dur}\",\"edit\":\"Edit\",\"resetDone\":\"Spawner reset: it starts over with the next player\",\"removed\":\"Spawner removed\",\"removeTitle\":\"Remove spawner {name}?\",\"removeBody\":\"Its creatures go now.\",\"newTitle\":\"New spawner\",\"editTitle\":\"Edit {name}\",\"formSub\":\"Changing the creature, where, count or level/health/damage replaces its creatures\",\"rulesHint\":\"A dead creature comes back after {respawn} while a player is within {radius} m. Its creatures go 2 minutes after the last player is more than {keep} m away. They are never saved.\",\"saved\":\"Spawner {name} saved\",\"outOfRange\":\"{field}: {min} to {max}\",\"atLeast\":\"{field}: {min} or more\",\"above\":\"{field}: more than {min}\",\"nameRule\":\"{field}: 1 to {max} characters\",\"fieldMissing\":\"Give a {field}\",\"playerGone\":\"That player is not in the world any more\",\"atPlace\":\"At place {name}\",\"placesTitle\":\"Places\",\"placesSub\":\"{n} of {max} · named spots for spawners, raids and teleports\",\"placeName\":\"Place name\",\"note\":\"Note\",\"noteLong\":\"A note is at most {max} characters\",\"savePlace\":\"Save place\",\"placeSaved\":\"Place {name} saved\",\"position\":\"Position\",\"teleport\":\"Teleport here\",\"teleported\":\"Teleported\",\"teleportWho\":\"Teleport:\",\"noPlaces\":\"No places yet\",\"noPlacesHint\":\"Save the spot a player stands on, or type coordinates.\",\"removePlaceTitle\":\"Remove place {name}?\",\"removePlaceBody\":\"A place a spawner or raid uses cannot be removed: change those first.\",\"summonTitle\":\"Summon now\",\"summonSub\":\"Creatures right away, with their own level, health and damage\",\"summonHint\":\"Summoned creatures stay until they die (they are saved like any creature the game keeps). Level, health and damage go back to the game's if Kiln.Admin unloads.\",\"summon\":\"Summon\",\"footHint\":\"Spawners and raids together bring at most 16 new creatures a second. Their creatures are not saved and disappear when Kiln.Admin unloads.\"},\"raids\":{\"title\":\"Raids\",\"sub\":\"{groups} groups · {raids} raids · {running} running\",\"what_\":\"Raids and groups\",\"activeTitle\":\"Running now\",\"activeSub\":\"{n} running\",\"noneRunning\":\"No raid is running\",\"noneRunningHint\":\"Launch a raid or a group below.\",\"stopAll\":\"Stop all\",\"stopAllTitle\":\"Stop every raid?\",\"stopBody\":\"Their creatures go now.\",\"stop\":\"Stop\",\"stopped\":\"Raid stopped\",\"name\":\"Name\",\"when\":\"When\",\"aliveOf\":\"{alive} up of {total} · {killed} down\",\"endsIn\":\"ends in {dur}\",\"phaseWarning\":\"Warning\",\"phaseSpawning\":\"Arriving\",\"phaseFighting\":\"Fighting\",\"phaseOver\":\"Over\",\"raidsTitle\":\"Raids\",\"raidsSub\":\"A group sent at a zone or a place, by hand or on a schedule\",\"addRaid\":\"Add raid\",\"noRaids\":\"No raids yet\",\"noRaidsHint\":\"Add one: a group, a target and, if you like, a schedule.\",\"groupsFirst\":\"Make a group first (below).\",\"schedule\":\"Schedule\",\"byHand\":\"by hand\",\"waiting\":\"Due: waiting for a player\",\"everyN\":\"every {dur}\",\"launch\":\"Launch\",\"launchTitle\":\"Launch {name} now?\",\"launchBody\":\"Players get a {warn}-second warning first (0: none).\",\"launched\":\"{name} launched: {n} creatures\",\"removeRaidTitle\":\"Remove raid {name}?\",\"removeRaidBody\":\"If it is running, its creatures go now.\",\"newRaidTitle\":\"New raid\",\"editRaidTitle\":\"Edit {name}\",\"raidFormSub\":\"A raid ends when its creatures are all dead, or after 15 minutes\",\"group\":\"Group\",\"groupOption\":\"{name} ({n})\",\"target\":\"Target\",\"pickTarget\":\"Pick a zone or place\",\"noTargets\":\"Add a zone or a place first\",\"zoneOption\":\"Zone {name}\",\"scheduled\":\"On a schedule\",\"every\":\"Every\",\"everyHint\":\"{min} to {max} minutes\",\"everyHintMin\":\"{min} or more minutes\",\"onlyOccupied\":\"Only while a player is there\",\"onlyOccupiedHint\":\"When it is due and nobody is inside, it waits for the next player.\",\"warn\":\"Warning\",\"warnS\":\"Warning (s)\",\"warnHint\":\"A broadcast to everyone this long before the creatures come (0: none).\",\"saved\":\"Raid {name} saved\",\"groupsTitle\":\"Groups\",\"groupsSub\":\"{n} of {max} · enemy groups for raids\",\"groupsCount\":{\"one\":\"{count} enemy group for raids\",\"other\":\"{count} enemy groups for raids\"},\"addGroup\":\"Add group\",\"launchAt\":\"Launch a group at:\",\"launchNow\":\"Launch now\",\"noGroups\":\"No groups yet\",\"noGroupsHint\":\"A group is a list of creatures: what, how many, level, health, damage and loot.\",\"lines\":\"Creatures\",\"loot\":\"Loot\",\"lootGame\":\"The game's\",\"lootNone\":\"None\",\"lootLabels\":\"Loot labels (GUID)\",\"newGroupTitle\":\"New group\",\"editGroupTitle\":\"Edit {name}\",\"groupFormSub\":\"Up to {max} lines\",\"addLine\":\"Add a line\",\"groupSaved\":\"Group {name} saved\",\"footHint\":\"Raids spawn at the target and go for the nearest player inside it (or close by). A raid that is not over after {minutes} minutes ends and takes its creatures away.\",\"lineN\":\"Line {n}\",\"removeLine\":\"Remove line {n}\"},\"configs\":{\"empty\":\"(empty)\",\"on\":\"on\",\"off\":\"off\",\"reread\":\"Re-read {id}\",\"badPath\":\"Unexpected characters in the setting's path.\",\"listMax\":\"Lists hold up to 500 values.\",\"textMax\":\"Text up to 2000 characters.\",\"appliesNext\":\"applies when the mod loads next\",\"title\":\"Mod configs\",\"sub\":\"Settings of the Kiln mods on the server, from their config files. Each change is checked by Kiln and applied while the server runs.\",\"tabs\":\"Configs\",\"tabError\":\" error\",\"tabCorrected\":\" corrected\",\"none\":\"No mod configs\",\"noneHint\":\"Mods that register a config show up here.\",\"cardSub\":\"config {id} of mod {mod} · {kind} · {file}\",\"cardSubRead\":\"config {id} of mod {mod} · {kind} · {file} · read {ago}\",\"filterLabel\":\"Filter settings\",\"filterPlaceholder\":\"Filter…\",\"rereadTip\":\"Read the file again (Kiln also does this by itself when it changes)\",\"rereadFile\":\"Re-read file\",\"errorTitle\":\"The file has an error, so Kiln keeps the previous values\",\"errorBody\":\"{error} Fix the file by hand, or set a value here: Kiln then writes the file again in full.\",\"correctedTitle\":\"Kiln corrected the file when it read it\",\"pendingNote\":\"Saved values marked “pending” keep their running value until the mod loads again (reload it on the Mods page).\",\"pick\":\"Pick a config\",\"pickHint\":\"Changes are checked by Kiln (types, ranges, options), written to the file with its comments and applied at once.\"},\"locks\":{\"view\":\"Settings or locked for players\",\"tabSettings\":\"Settings\",\"tabLocks\":\"Locked for players\",\"sub\":\"Lock the mod settings players have to take from this server. A locked setting runs with the server’s value on every Kiln player while they are connected.\",\"subStopped\":\"The server is stopped: changes go to its locked-settings file and apply at the next start.\",\"lockAll\":\"Lock all mod settings\",\"lockAllSub\":\"Players on this server use the server’s values while they are connected; their own come back when they leave.\",\"errorTitle\":\"The lock file has an error\",\"errorBody\":\"{error}\",\"skippedTitle\":\"Too big to send\",\"skippedBody\":\"These configs are over the size of one message, so players keep their own: {ids}\",\"filterLabel\":\"Filter mods and settings\",\"filterPlaceholder\":\"Filter…\",\"summary\":\"{locked} of {total} settings locked\",\"serving\":{\"one\":\"{count} config sent to players now\",\"other\":\"{count} configs sent to players now\"},\"none\":\"No mod settings to lock\",\"noneHint\":\"Mods that register a config show up here.\",\"noMatch\":\"Nothing matches that.\",\"noSettings\":\"No settings\",\"showMod\":\"Show the configs of {name}\",\"showConfig\":\"Show the settings in {name}\",\"count\":\"{locked} of {total} locked\",\"lockThing\":\"Lock {name}\",\"kindCommon\":\"Shared\",\"kindServer\":\"Server\",\"kindClient\":\"Each player’s own\",\"kindCommonTip\":\"A config the server and every player read\",\"kindServerTip\":\"A config only the server reads\",\"kindClientTip\":\"A config each player keeps on their own PC; a player normally keeps their own values\",\"perWorld\":\"Per world\",\"perWorldTip\":\"This config has its own values for each world\",\"srcFile\":\"From the server’s file\",\"srcDefaults\":\"Defaults: no file on the server yet\",\"cfgError\":\"Can’t be read\",\"notOnServer\":\"Not on the server: players keep their own\",\"useMine\":\"Use my settings\",\"copied\":\"Copied {id} to the server\",\"copiedLater\":\"It shows here in a few seconds.\",\"hintPersonal\":\"The mod’s author: the player’s own choice\",\"hintPersonalWhy\":\"The mod’s author: the player’s own choice ({why})\",\"hintSynced\":\"Synced by the mod\",\"by\":{\"lockAll\":\"Locked because Lock all is on\",\"mod\":\"Set for the whole mod\",\"config\":\"Set for the whole config\",\"entry\":\"Set for this setting\",\"synced\":\"Locked because the mod syncs it\",\"never\":\"Kiln never locks this\",\"none\":\"Not locked: the player’s own\"},\"said\":{\"locked\":\"{name}: locked\",\"unlocked\":\"{name}: unlocked\",\"allOn\":\"All mod settings locked\",\"allOff\":\"Lock all is off\"},\"fileNote\":\"The rules are saved in {file}.\",\"cantRead\":\"Can’t read the server’s configs\"},\"content\":{\"kindItems\":\"Items\",\"kindRecipes\":\"Recipes\",\"kindLoot\":\"Loot\",\"kindDrops\":\"Drop tables\",\"title\":\"Content\",\"sub\":\"The game's items, recipes, loot and drop tables as Kiln sees them: what mods and data packs changed, and single values to try out.\",\"what\":\"Content tools\",\"tempTitle\":\"Changes made here are temporary\",\"tempBody\":\"They belong to Kiln.Admin and come off when it reloads or the server restarts. Some (stack sizes, recipes, item stats) also look different on players' unmodded games. For a lasting change, put it in a mod's {path} data pack.\",\"statRegistries\":\"Registries\",\"ready\":\"ready\",\"loadingState\":\"loading\",\"statLoot\":\"{n} with random loot\",\"statDrops\":\"{n} drop tables loaded\",\"statChanged\":\"Changed fields\",\"statChangedSub\":\"by mods, packs and here\",\"dataPacks\":\"Data packs\",\"statPacks\":\"{errors} errors · {conflicts} conflicts\",\"statPacksGuard\":\"{errors} errors · {conflicts} conflicts · stack guard on\",\"lookUp\":\"Look up\",\"newContent\":\"New content\",\"registry\":\"Registry\",\"pickPlaceholder\":\"Search entries by name\",\"anyOfCategory\":\"any item of category {category}\",\"languages\":\"Languages\",\"debugHint\":\"By the name players see or the game's own debug name; ids work too.\",\"lookEmpty\":\"Look something up\",\"lookEmptyHint\":\"Search above, then read and change its fields.\",\"readingName\":\"Reading {name}…\",\"untilReload\":\"until Kiln.Admin reloads or the server restarts\",\"changedTip\":\"At least one field differs from the game's value\",\"needs\":\"Needs\",\"makes\":\"Makes\",\"chance\":\"Chance\",\"weight\":\"Weight\",\"filterFieldsPlaceholder\":\"Filter fields…\",\"changeableOnly\":\"Changeable only\",\"changedOnly\":\"Changed only\",\"fieldsCount\":\"{n} of {total} fields\",\"now\":\"Now\",\"gameValue\":\"Game's value\",\"typeReadOnly\":\"{type} · read-only\",\"none\":\"(none)\",\"resetTip\":\"Take Kiln.Admin's change off (changes by other mods stay)\",\"backTo\":\"{name}.{path} back to {value}\",\"noFieldMatches\":\"No field matches\",\"first200\":\"The first 200 of {n}; filter to narrow it down.\",\"needNumber\":\"A number, please\",\"needWhole\":\"A whole number, please\",\"textMax\":\"Text up to 2000 characters\",\"setTemporary\":\"{entry}.{field} = {value} (temporary)\",\"fieldRule\":\"Field: a path like maxStackSize or equipment.slot\",\"singleSub\":\"This server's Kiln.Admin can't list fields yet: one field at a time\",\"fieldPlaceholder\":\"field (maxStackSize)\",\"read\":\"Read\",\"nowGame\":\"Now {value}, game's {original}\",\"newValue\":\"New value\",\"newValuePlaceholder\":\"new value\",\"packsApplied\":\"Data packs applied again\",\"packsSub\":\"Every mod's content/*.json\",\"reapplyTip\":\"Read every mod's content/*.json again and re-apply\",\"reapply\":\"Re-apply packs\",\"applied\":\"{n} applied\",\"errors\":\"{n} errors\",\"warnings\":\"{n} warnings\",\"noPacks\":\"No data packs\",\"noPacksHint\":\"No mod ships content/*.json.\",\"skipped\":\"Skipped: {list}\",\"conflicts\":\"Conflicts\",\"conflictsSub\":\"Two owners set one field; the later one wins\",\"conflict\":\"{winnerValue} from {winner} · beats {loserValue} from {loser}\",\"noConflicts\":\"No conflicts\",\"syncTitle\":\"Content sync to Kiln clients\",\"syncServing\":\"Serving state {state}: {fields} fields, {bytes} bytes in {parts} parts.\",\"syncNothing\":\"Nothing to send: no content changes need syncing right now.\",\"defsTitle\":\"New content from mods\",\"defsSub\":\"Items and recipes mods define (kiln.content definitions)\",\"defsTable\":\"Definitions\",\"basedOn\":\"Based on\",\"mod\":\"Mod\",\"noDefs\":\"No mod defines new content\",\"noDefsOp\":\"content_definitions is not available\"},\"permissions\":{\"title\":\"Permissions\",\"sub\":\"Who may use which mod features and commands. Kiln groups hold rules; players get groups through their server user group or one by one.\",\"tabGroups\":\"Groups\",\"tabCheck\":\"Check\",\"tabNodes\":\"Nodes\",\"readFailed\":\"Couldn't read the permissions\",\"everyNodeOf\":\"every node of {mod}\",\"everyNode\":\"every node (not console-only ones)\",\"noRules\":\"no rules\",\"denied\":\"denied\",\"allowed\":\"allowed\",\"removeRule\":\"Remove this rule\",\"node\":\"Node\",\"nodePlaceholder\":\"mymod.command.home or mymod.*\",\"allowOrDeny\":\"Allow or deny\",\"allow\":\"Allow\",\"deny\":\"Deny\",\"addRule\":\"Add rule\",\"groupRule\":\"Group names: 1 to 40 of A-Z a-z 0-9 _ : -\",\"created\":\"Created group {group}\",\"kilnGroups\":\"Kiln groups\",\"newGroup\":\"New group\",\"newGroupPlaceholder\":\"new group name\",\"create\":\"Create\",\"everyPlayerTip\":\"Every player is in it\",\"everyPlayer\":\"every player\",\"countsAdmin\":\"counts as admin\",\"groupAdminOn\":\"{group}: counts as admin\",\"groupAdminOff\":\"{group}: no longer admin\",\"defaultNoRemove\":\"The default group can't be removed\",\"removeGroupTitle\":\"Remove the group {group}?\",\"removeGroupBody\":\"Its rules go, and players and user groups lose their membership.\",\"removedGroup\":\"Removed group {group}\",\"inherits\":\"Inherits\",\"stopInheriting\":\"Stop inheriting\",\"noLongerInherits\":\"{group} no longer inherits {other}\",\"nothing\":\"nothing\",\"inherit\":\"Inherit\",\"nowInherits\":\"{group} now inherits {other}\",\"inheritAdd\":\"+ inherit…\",\"rules\":\"Rules\",\"removedRule\":\"{who}: removed {node}\",\"groupAllows\":\"{group}: allows {node}\",\"groupDenies\":\"{group}: denys {node}\",\"serverUserGroups\":\"Server user groups\",\"serverUserGroupsSub\":\"The password groups of enshrouded_server.json, mapped to Kiln groups\",\"userGroups\":\"User groups\",\"userGroup\":\"User group\",\"noRights\":\"no rights\",\"sameRights\":\"Same rights as {list}: Kiln can't tell them apart\",\"userGroupMapped\":\"User group {name} → {groups}\",\"noKilnGroup\":\"no Kiln group\",\"noUserGroups\":\"No user groups\",\"noUserGroupsHint\":\"The server config has no user groups.\",\"howItWorks\":\"A player's own rules come first, then their groups': their own, the ones their user group maps to, {group}, and what those inherit. The most specific rule wins (exact, then the longest {prefix}, then {star}); a deny wins a tie. No rule: the node's own level decides.\",\"kickBanAdmin\":\"Players whose user group may kick and ban count as admins.\",\"theFile\":\"The file\",\"reread\":\"Re-read permissions.json\",\"rereadNow\":\"Re-read now\",\"fileHint\":\"You can also edit it by hand: Kiln reads it again within a second.\",\"on\":\"on\",\"noPlayers\":\"No players\",\"noPlayersHint\":\"Players appear once they have joined while the launcher watched, or once they have rules.\",\"sidNote\":\"{sid} · note \\\"{note}\\\"\",\"checkNode\":\"Check a node…\",\"adminBadge\":\"admin\",\"ugVia\":\"{group} → {via}\",\"ugNone\":\"{group} (mapped to no Kiln group)\",\"ambiguous\":\"ambiguous: {list}\",\"orSep\":\" or \",\"noneMatches\":\"none matches these rights\",\"lastSeen\":\"Last seen {ago}\",\"takeOut\":\"Take out of this group\",\"left\":\"{who} left {group}\",\"onlyEveryone\":\"only the groups everyone gets\",\"addToGroup\":\"Add to group\",\"joined\":\"{who} joined {group}\",\"addToGroupOption\":\"+ add to group…\",\"ownRules\":\"Own rules\",\"playerAllowed\":\"{who}: allowed {node}\",\"playerDenied\":\"{who}: denyed {node}\",\"ownBeats\":\"A player's own rules beat every group rule.\",\"fromDefault\":\"the node's default: {level}\",\"fromPlayer\":\"the player's own rule\",\"fromGroup\":\"group {group}\",\"pickOrSid\":\"Pick a player or give a SteamID64.\",\"checkTitle\":\"Check a permission\",\"checkSub\":\"As Kiln decides it right now\",\"playerOption\":\"Player…\",\"nodeCheckPlaceholder\":\"node, e.g. mymod.command.home\",\"allowedCap\":\"Allowed\",\"deniedCap\":\"Denied\",\"forWho\":\"for {who}\",\"decidedBy\":\"Decided by\",\"ruleX\":\"rule {rule}\",\"noRuleMatched\":\"no rule matched\",\"nodeLevel\":\"Node level\",\"registered\":\"Registered nodes\",\"registeredSub\":\"What loaded mods ask for; commands register <mod>.command.<name>\",\"default\":\"Default\",\"what\":\"What\",\"checkMore\":\"Check…\",\"noNodes\":\"No nodes registered\"},\"teams\":{\"title\":\"Teams & PvP\",\"sub\":\"{n} of {max} teams. Teams own bases and locks, and decide who can hit whom when PvP is on.\",\"subCount\":{\"one\":\"{count} team. Teams own bases and locks, and decide who can hit whom when PvP is on.\",\"other\":\"{count} teams. Teams own bases and locks, and decide who can hit whom when PvP is on.\"},\"nameRule\":\"Team name: 1 to {max} characters, no control characters.\",\"colorRule\":\"The colour is #rrggbb.\",\"membersMax\":\"At most {max} members.\",\"leadersRule\":\"Every leader must be a member.\",\"mode\":{\"label\":\"PvP\",\"off\":\"Off\",\"everywhere\":\"Everywhere\",\"arenas\":\"PvP zones only\"},\"modeHint\":{\"off\":\"Players never hurt each other (the game's own rule).\",\"everywhere\":\"Players of different teams, and players with no team, can hurt each other anywhere but in safe zones.\",\"arenas\":\"Players can hurt each other only inside PvP zones, never in safe zones.\"},\"listTitle\":\"Teams\",\"listSub\":\"Members by Steam account; ★ marks a leader.\",\"add\":\"New team\",\"removed\":\"Team removed\",\"noneTitle\":\"No teams yet\",\"noneHint\":\"Make one here, or let players make their own with /team create.\",\"name\":\"Name\",\"byPlayer\":\"made by {name}\",\"members\":\"Members\",\"nobody\":\"Nobody\",\"online\":\"Online\",\"friendlyFire\":\"Friendly fire\",\"on\":\"On\",\"off\":\"Off\",\"edit\":\"Edit\",\"removeTitle\":\"Remove team {name}?\",\"removeBody\":\"Its bases and locks lose their owner and stay protected for admins only. Players keep everything they have.\",\"saved\":\"Saved {name}\",\"inOther\":\"{name} is in team {team}: take them out there first.\",\"editTitle\":\"Team {name}\",\"newTitle\":\"New team\",\"formSub\":\"A player is in one team at most.\",\"color\":\"Colour\",\"membersHint\":\"Leaders can invite and remove members and make other leaders with the /team commands.\",\"leader\":\"Leader\",\"addById\":\"Add by SteamID64\",\"pvpSaved\":\"PvP: {mode}\",\"pvpTitle\":\"PvP\",\"pvpSub\":\"Who can hurt other players. Safe zones always win; set them up on the Zones page.\",\"pvpUnavailable\":\"PvP cannot be turned on here\",\"pvpProblem\":\"PvP has a problem\",\"pvpOnTitle\":\"Turn PvP on ({mode})?\",\"pvpOnBody\":\"Players' weapon, arrow and spell hits will hurt other players. Area spells and summons do not hit players yet.\",\"turnOn\":\"Turn on\",\"playersMayCreate\":\"Players may make teams (/team create)\",\"pvpHint\":\"Checked every few steps from where players stand. Friendly fire is set per team.\",\"pvpStatus\":\"{pairs} hostile pair(s) now; {hits} hit(s) let through since the server started.\",\"nowTitle\":\"Players now\",\"nowSub\":\"Where each player stands for PvP right now.\",\"nowNone\":\"Nobody is online.\",\"player\":\"Player\",\"team\":\"Team\",\"solo\":\"No team\",\"where\":\"Where\",\"whereSafe\":\"Safe zone\",\"whereArena\":\"PvP zone\",\"whereOpen\":\"Open\",\"canHit\":\"Can be hit\",\"yes\":\"Yes\",\"no\":\"No\",\"cmdTitle\":\"Chat commands\",\"cmdSub\":\"Every player can use these; answers are private. Invites last {minutes} minutes.\",\"cmd\":{\"show\":\"your team, its members and your invites\",\"create\":\"make a team you lead (when players may make teams)\",\"invite\":\"invite an online player (leaders)\",\"join\":\"accept an invite\",\"decline\":\"decline an invite\",\"leave\":\"leave your team\",\"remove\":\"take a member out (leaders)\",\"lead\":\"make a member a leader too (leaders)\",\"list\":\"every team on the server\"}},\"bases\":{\"title\":\"Bases\",\"sub\":\"{n} base(s) in the world, {on} protected.\",\"kind\":{\"container\":\"Chests\",\"door\":\"Doors\",\"station\":\"Stations\",\"altar\":\"Flame Altars\",\"bed\":\"Beds\",\"switch\":\"Switches\",\"portal\":\"Portals\",\"npc\":\"NPCs\",\"creature\":\"Animals\",\"misc\":\"Other things\"},\"deny\":{\"interact\":\"Open & use\",\"loot\":\"Loot\",\"transfer\":\"Move items\",\"break\":\"Pick up / dismantle\",\"altar\":\"Flame Altar actions\",\"craft\":\"Craft\"},\"pickDeny\":\"Pick at least one thing the lock refuses.\",\"teamOrPlayers\":\"Give it to a team or to players, not both.\",\"slotsRule\":\"Slots: numbers from 0, like 0, 2-5.\",\"labelRule\":\"Label: up to {max} characters.\",\"teamOwner\":\"team {name}\",\"noOwner\":\"no owner\",\"footHint\":\"The game keeps no owner for a base: these owners are the server's own records, kept by each Flame Altar's id.\",\"listTitle\":\"Bases\",\"listSub\":\"Every base the game knows now, with its Flame Altars.\",\"noneTitle\":\"No bases\",\"noneHint\":\"A base appears when a player places a Flame Altar.\",\"name\":\"Base\",\"unnamed\":\"(no name)\",\"altarsCount\":{\"one\":\"{count} altar\",\"other\":\"{count} altars\"},\"altarsOf\":\"Flame Altars of {name}\",\"altarN\":\"Flame Altar {n}/{of}\",\"altarLevel\":\"Level {level}\",\"altarsNoList\":\"Positions and levels come with the Flame Altars list: it needs Kiln {version} or later on the server and a role that may read it.\",\"sortByName\":\"Sort by name\",\"gone\":\"gone\",\"where\":\"Where\",\"owner\":\"Owner\",\"founder\":\"Founder\",\"unknown\":\"not known\",\"protection\":\"Protection\",\"protected\":\"Protected\",\"open\":\"Open\",\"edit\":\"Edit\",\"saved\":\"Saved {name}\",\"noOwnerTitle\":\"Protect a base with no owner?\",\"noOwnerAdmins\":\"Only admins will be able to use what you make private.\",\"noOwnerBody\":\"Nobody will be able to use what you make private.\",\"protectAnyway\":\"Protect anyway\",\"editTitle\":\"Base {name}\",\"formSub\":\"Protection is off until you turn it on here.\",\"ownerTeam\":\"Owner team\",\"noTeam\":\"No team\",\"ownerPlayers\":\"Owner players\",\"addPlayer\":\"Add a player\",\"founderHint\":\"Recorded when a player places the altar while the server runs; you can set it.\",\"protectOn\":\"Protected\",\"buildMembers\":\"Only the owners may build, dismantle and dig inside\",\"private\":\"Private to the owners\",\"privateHint\":\"Strangers cannot open or use these inside the base.\",\"transfer\":\"Strangers cannot move items into or out of private chests\",\"altarActions\":\"Strangers cannot use the Flame Altar's actions\",\"adminsToo\":\"Admins may too\",\"stockHint\":\"Crafting takes from the base's storage without opening a chest: with chests or stations private, strangers cannot craft inside. A locked chest in a base whose stations are open still feeds their crafts.\",\"buildFreeHint\":\"Admins who want to build without materials can use Creative's building costs effect.\",\"offHint\":\"Not protected: anyone may build and use things here, as in the game.\",\"locksTitle\":\"Locked objects\",\"locksSub\":\"{n} of {max}. Found again after a restart by what they are and where they stand.\",\"locksCount\":{\"one\":\"{count} locked object. Found again after a restart by what they are and where they stand.\",\"other\":\"{count} locked objects. Found again after a restart by what they are and where they stand.\"},\"lockNew\":\"Lock an object\",\"noLocks\":\"Nothing locked\",\"noLocksHint\":\"Lock a chest, a door or any prop by its entity id.\",\"object\":\"Object\",\"refuses\":\"Refuses strangers\",\"slotsShort\":\"slots {list}\",\"state\":\"State\",\"locked\":\"Locked\",\"missing\":\"Not found\",\"unlocked\":\"Unlocked\",\"unlockTitle\":\"Unlock {name}?\",\"unlockBody\":\"Anyone will be able to use it again.\",\"unlock\":\"Unlock\",\"lockSaved\":\"Locked\",\"needEntity\":\"Give the entity id.\",\"needTemplate\":\"Give the template's GUID and the position (x, y, z).\",\"lockEditTitle\":\"Lock: {name}\",\"lockNewTitle\":\"Lock an object\",\"lockSub\":\"Strangers are refused what you tick, before any zone.\",\"byEntity\":\"By entity id\",\"entity\":\"Entity\",\"entityHint\":\"Pick one of the world's chests below. For anything else (a chest a player built, a door, a prop) type its id: the server lists no such objects by place, the map and the world's chests show the id.\",\"template\":\"Template GUID\",\"position\":\"Position\",\"slots\":\"Only these slots\",\"slotsHint\":\"For item moves: these slots are the owners'; empty means every slot.\",\"allSlots\":\"every slot\",\"label\":\"Label\",\"labelHint\":\"Shown to a refused player.\",\"lock\":\"Lock\",\"labelled\":\"Named {label}\",\"labelCleared\":\"Name cleared\",\"chestLabelTitle\":\"Name a chest\",\"chestLabelSub\":\"The game's own rename: players see it in the game.\",\"labelClears\":\"empty clears the name\",\"rename\":\"Rename\",\"unavailable\":\"Bases cannot be read here\",\"entityWhy\":\"This server can't list objects near a spot (its Kiln.Admin has no world_chests, or your role can't use it), so the id is typed. The map and the world's chests show it.\",\"nearTitle\":\"World chests near\",\"nearPlayer\":\"World chests near {name}\",\"nearHint\":\"Pick a player or a spot: the world's chests within 64 m are listed.\",\"nearNobody\":\"Nobody is in the world to look near.\",\"nearLooking\":\"Looking…\",\"nearNone\":\"No chest within 64 m of there.\",\"nearChest\":\"Chest\",\"nearNotLoaded\":\"not loaded\",\"nearNotLoadedTip\":\"Nobody is near it, so it has no entity now: stand next to it and look again.\",\"nearOpened\":\"opened\",\"nearLooted\":\"looted\"},\"powers\":{\"title\":\"Powers\",\"endsOnLeave\":\"Every power ends when the player leaves.\",\"noOp\":\"This Kiln.Admin has no powers ops (Kiln 0.2.0-dev.31.33 or later).\",\"failed\":\"Could not change {name}'s powers\",\"god\":\"God\",\"godHint\":\"No damage from anything.\",\"stamina\":\"Stamina\",\"staminaHint\":\"Stamina never runs out.\",\"mana\":\"Mana\",\"manaHint\":\"Mana never runs out.\",\"noFall\":\"No fall damage\",\"noFallHint\":\"Falls from any height do nothing.\",\"aura\":\"Heal aura\",\"auraHint\":\"Players within 12 m regain 4 % of their health every 2 s.\",\"healNow\":\"Heal now\",\"healed\":\"{name} healed\"},\"itemEdits\":{\"noOp\":\"This Kiln.Admin has no item edit ops (Kiln 0.2.0-dev.31.33 or later).\",\"item\":\"Item\",\"itemHint\":\"The item's Kiln id, as the items registry names it.\",\"field\":\"Field\",\"pickField\":\"Pick a field\",\"value\":\"Value\",\"range\":\"{min} to {max}\",\"yes\":\"Yes\",\"no\":\"No\",\"save\":\"Save edit\",\"saved\":\"Saved edits\",\"appliedNow\":\"It applies now, and again at every start.\",\"atRestart\":\"It applies at the next restart, and at every start after it.\",\"when\":\"Applies\",\"revert\":\"Revert\",\"reverted\":\"Edit reverted\",\"revertRestart\":\"The game's value comes back at the next restart.\",\"none\":\"No saved edits.\",\"applies\":{\"now\":\"now\",\"worldLoad\":\"at world load\",\"restart\":\"at restart\"}},\"progressionRules\":{\"noOp\":\"This Kiln.Admin has no progression rule ops (Kiln 0.2.0-dev.31.33 or later).\",\"levelCap\":\"Level cap\",\"points\":\"Skill points per level\",\"games\":\"the game's\",\"running\":\"This start runs with {n}.\",\"skillCost\":\"Skill unlocks cost\",\"skillCostHint\":\"For everyone. Players need Kiln on their game for its skill screen to allow the cheaper unlocks.\",\"normal\":\"Normal\",\"half\":\"Half\",\"free\":\"Free\"}}"),
+	admin: /* @__PURE__ */ JSON.parse("{\"players\":{\"title\":\"Players\",\"sub\":\"Live from the server, every second. Actions run at once.\",\"needsWhat\":\"The player list\",\"nobodyAside\":\"Nobody is in the world. Players show here while they are connected.\",\"pickInWorld\":\"Pick In the world to act on a player.\",\"tabWorld\":\"In the world {count}\",\"tabSeen\":\"Everyone seen {count}\",\"worldTable\":\"Players in the world\",\"knownTable\":\"Known players\",\"colPlayer\":\"Player\",\"colState\":\"State\",\"colHealth\":\"Health\",\"colPosition\":\"Position\",\"colLastSeen\":\"Last seen\",\"colFirstSeen\":\"First seen\",\"entityId\":\"entity {entity}\",\"stateDead\":\"Dead\",\"godMode\":\"God mode\",\"stateAdmin\":\"Admin\",\"statePlaying\":\"Playing\",\"nobody\":\"Nobody is in the world.\",\"unknown\":\"Unknown\",\"online\":\"Online\",\"inPermissions\":\"In permissions\",\"knownEmpty\":\"Players are remembered once they join while the launcher is connected.\",\"killTitle\":\"Kill {name}?\",\"killBody\":\"{name} dies at once and respawns as after any death, leaving a tombstone as the server's death rules say.\",\"kill\":\"Kill\",\"killed\":\"{name} was killed\",\"saveSpot\":\"Save this spot as a waypoint\",\"waypointPlaceholder\":\"Home base\",\"spotName\":\"{name} spot\",\"savedWaypoint\":\"Saved waypoint {name}\",\"rightsNone\":\"none\",\"idLine\":\"{id}, entity {entity}\",\"noSteamId\":\"no SteamID\",\"where\":\"At {pos}. Rights: {rights}.\",\"whereHealth\":\"At {pos}, health {health}. Rights: {rights}.\",\"combat\":\"Combat\",\"healed\":\"Healed {name}\",\"healFull\":\"Heal to full\",\"godOn\":\"God mode on for {name}\",\"godOff\":\"God mode off for {name}\",\"inventory\":\"Inventory\",\"inventoryOf\":\"{name}'s inventory\",\"teleportTo\":\"Teleport to…\",\"tpPlayer\":\"Player: {name}\",\"tpWaypoint\":\"Waypoint: {name}\",\"tpGrave\":\"Grave: {name} ({ago})\",\"tpCoords\":\"Coordinates…\",\"teleported\":\"Teleported {name}\",\"pickTarget\":\"Pick where to teleport to.\",\"unknownTarget\":\"Unknown target.\",\"teleport\":\"Teleport\",\"go\":\"Go\",\"findGround\":\"Find ground\",\"pickItem\":\"Pick an item from the list.\",\"amountRange\":\"Amount: 1 to 10000.\",\"levelRange\":\"Level: 1 to 100.\",\"gave\":\"Gave {given} × {item}\",\"gavePartial\":\"Gave {given} × {item} (only room for {given})\",\"giveItem\":\"Give an item\",\"searchItems\":\"Search the server's items\",\"amount\":\"Amount\",\"level\":\"Level\",\"levelPlaceholder\":\"level\",\"rarity\":\"Rarity\",\"rarities\":{\"common\":\"Common\",\"uncommon\":\"Uncommon\",\"rare\":\"Rare\",\"epic\":\"Epic\",\"legendary\":\"Legendary\"},\"give\":\"Give\",\"levelToCap\":\"Level: 1 to {cap}.\",\"levelToTheCap\":\"Level: 1 to the cap.\",\"isLevel\":\"{name} is level {level}\",\"respecTitle\":\"Respec {name}?\",\"respecBody\":\"Every skill node of {name} is locked again and all spent skill points come back. It is free, like the game's own reset.\",\"respec\":\"Respec\",\"respecDone\":\"Skill points reset for {name}\",\"progression\":\"Progression\",\"levelOf\":\"Level {level} of {cap}\",\"atCap\":\", at the cap\",\"xpOf\":\", {xp:N0} of {needed:N0} XP\",\"xpPending\":\" (+{pending:N0})\",\"pointsUnspent\":\". {points} of {total} skill points unspent.\",\"overBudget\":\" Over budget: the game resets the tree at the next login.\",\"noProgression\":\"No progression data.\",\"reading\":\"Reading…\",\"setLevel\":\"Set level\",\"experience\":\"Experience\",\"gaveXp\":\"Gave {xp} XP for {name}\",\"giveXp\":\"Give XP\",\"skillPoints\":\"Skill points\",\"givePointsTip\":\"Given as the game's skill-point knowledge: {count} more can be given; for more, raise the level\",\"gavePoints\":\"Gave {points} skill point(s) for {name}\",\"givePoints\":\"Give points\",\"respecTree\":\"Respec the skill tree\",\"messageRange\":\"A message of 1 to 500 characters.\",\"told\":\"Told {name}\",\"message\":\"Message\",\"onlySees\":\"Only {name} sees it\",\"send\":\"Send\",\"readingInventory\":\"Reading the inventory…\",\"noInventories\":\"No inventories reported.\",\"slotsUsed\":\"{slots} slots used\",\"levelBadge\":\"Level {level}\",\"equipped\":\"equipped\",\"giveWhat\":\"Give {count} × {item}\",\"levelOwn\":\"item's own\"},\"connection\":{\"transportAuto\":\"Auto (TCP, then file bridge)\",\"transportTcp\":\"KAP/1 over TCP\",\"transportFile\":\"File bridge\",\"transportSsh\":\"SSH tunnel\",\"connecting\":\"Connecting to the server's Kiln.Admin…\",\"notConnected\":\"Not connected\",\"transport\":\"Transport\",\"reconnect\":\"Reconnect\",\"notAnswering\":\"Kiln.Admin isn't answering.\",\"offline\":\"{reason} The live tools need the server running with Kiln and its Kiln.Admin mod.\"},\"zoneHooks\":{\"build\":\"Building and breaking\",\"terraform\":\"Digging\",\"spawn\":\"Enemy spawns\",\"idle\":\"{label}: not in use yet.\",\"waiting\":\"{label}: waiting: {reason}.\",\"refused\":\"{label}: refused: {reason}.\",\"unknown\":\"{label}: installation status unknown on this server version.\",\"noIntercept\":\"Opening, looting and crafting: Pre interception unavailable.\"},\"zones\":{\"action\":{\"build\":\"Build\",\"break\":\"Dismantle\",\"terraform\":\"Dig & terraform\",\"interact\":\"Open & use\",\"loot\":\"Loot & harvest\",\"craft\":\"Craft\",\"spawn\":\"Enemy spawns\",\"transfer\":\"Move items\",\"altar\":\"Flame Altar\"},\"actionHint\":{\"build\":\"place blocks and props\",\"break\":\"take blocks and props down\",\"terraform\":\"dig, add or flatten terrain\",\"interact\":\"chests, doors, stations, beds, portals, NPCs\",\"loot\":\"loot, harvest, pick items up\",\"craft\":\"craft at stations inside\",\"spawn\":\"enemies spawning inside\",\"transfer\":\"put items into or take them out of containers, sort them, upgrade them\",\"altar\":\"the Flame Altar's menu: abandon, reclaim, remove water, set as spawn\"},\"nameRange\":\"Zone name: 1 to 64 characters.\",\"needCentre\":\"Give the centre (x, y and z), or take it from a player or the map.\",\"centreRange\":\"The centre is out of range.\",\"radiusRange\":\"Radius: 1 to 2000 m.\",\"pickDeny\":\"Pick what the zone refuses: {actions}.\",\"ownersMax\":\"At most 64 owners.\",\"healRange\":\"Healing: {min} to {max} % of a player's health every 2 s.\",\"centreFromMap\":\"Centre taken from the map\",\"centreFromMapDetail\":\"Name the zone and pick what it refuses.\",\"saved\":\"Saved {name}\",\"added\":\"Added {name}\",\"noOwnersTitle\":\"A zone without owners?\",\"noOwnersBody\":\"Nobody may do the ticked things inside it.\",\"noOwnersAdmins\":\"Nobody but admins may do the ticked things inside it.\",\"addAnyway\":\"Add anyway\",\"title\":\"Protection zones\",\"sub\":\"Only owners may build, dig, open, loot or craft inside. Zones are spheres and take effect at once.\",\"subDenied\":\"Only owners may build, dig, open, loot or craft inside. Zones are spheres and take effect at once. {count} refused so far.\",\"subShapes\":\"Only owners may build, dig, open, loot or craft inside. Zones are spheres or boxes and take effect at once.\",\"subDeniedShapes\":\"Only owners may build, dig, open, loot or craft inside. Zones are spheres or boxes and take effect at once. {count} refused so far.\",\"notAvailable\":\"Not available\",\"noGameplay\":\"kiln.gameplay didn't start on this server build.\",\"status\":\"Protection status\",\"tableLabel\":\"Zones\",\"colZone\":\"Zone\",\"inactive\":\"inactive\",\"colRefuses\":\"Refuses\",\"colOwners\":\"Owners\",\"nobody\":\"Nobody\",\"andAdmins\":\", admins\",\"colRadius\":\"Radius\",\"metres\":\"{n} m\",\"colActions\":\"Actions\",\"moreFor\":\"More for {name}\",\"showOnMap\":\"Show on the map\",\"change\":\"Change\",\"removeTitle\":\"Remove {name}?\",\"removeBody\":\"Its protection ends at once.\",\"removed\":\"Removed {name}\",\"empty\":\"No protection zones. Add one here, or right-click the map and pick Protect an area.\",\"changeName\":\"Change {name}\",\"addZoneTitle\":\"Add a zone\",\"formHint\":\"Kiln refuses these in the game's own code. Not every action has been tried in a real game yet.\",\"name\":\"Name\",\"nameHintEdit\":\"Saving keeps the name and replaces the rest.\",\"nameHintAdd\":\"The name of an existing zone replaces it.\",\"namePlaceholder\":\"Main base\",\"radiusLabel\":\"Radius in metres, 1 to 2000\",\"centre\":\"Centre\",\"player\":\"Player\",\"whereStands\":\"Where {name} stands\",\"noPlayerPos\":\"No position for that player.\",\"use\":\"Use\",\"refuseInside\":\"Refuse inside\",\"ownersLabel\":\"Owners, who may do everything inside\",\"noKnownPlayers\":\"No known players yet.\",\"addOwner\":\"Add an owner by SteamID64\",\"adminsToo\":\"Admins may act inside too\",\"saveZone\":\"Save zone\",\"addZone\":\"Add zone\",\"pvp\":{\"none\":\"No PvP meaning\",\"safe\":\"Safe zone\",\"arena\":\"PvP zone\"},\"pvpLabel\":\"PvP\",\"pvpHint\":\"Safe zone: nobody can hit another player inside, whatever the PvP mode. PvP zone: players can hit each other inside when PvP is set to PvP zones only.\",\"baseLabel\":\"Follow a base\",\"baseHint\":\"The zone covers that base's box and moves when the base grows or shrinks; no centre or radius needed.\",\"noBase\":\"No: a sphere or box of its own\",\"kindsLabel\":\"Open & use, loot and item moves cover\",\"kindsHint\":\"Tick nothing for every kind of thing. Building and the other actions are not limited by this.\",\"orWhere\":\"or where a player stands:\",\"kind\":{\"label\":\"Kind of zone\",\"pvpText\":\"Players may fight each other here. Nothing else changes.\",\"safeBoth\":\"No PvP. Heals players inside; enemies leave them alone.\",\"safeHeal\":\"No PvP. Heals players inside.\",\"safeCalm\":\"No PvP. Enemies leave players inside alone.\",\"safePlain\":\"No PvP: players cannot hurt each other here.\",\"custom\":\"Custom\",\"customText\":\"Choose what the zone refuses, who owns it and the rest yourself.\",\"advanced\":\"Advanced…\"},\"fx\":{\"title\":\"For players inside\",\"heal\":\"Heal players inside\",\"healHint\":\"{n} % of their health every 2 s\",\"healRate\":\"Health regained every 2 s\",\"calm\":\"Enemies leave players alone\",\"calmHint\":\"Bosses too. Enemies still spawn.\",\"calmOff\":\"Enemies are not kept off here now.\",\"calmOffWhy\":\"Enemies are not kept off here now: {reason}\",\"heals\":\"heals\",\"healsRate\":\"heals {n} %\",\"calms\":\"calm\",\"calmIdle\":\"calm (not working)\",\"followsBase\":\"follows a base\",\"refuses\":\"refuses {deny}\",\"refusesNothing\":\"Nothing\"},\"shape\":{\"label\":\"Shape\",\"sphere\":\"Sphere\",\"sphereText\":\"A centre and one radius.\",\"box\":\"Box\",\"boxText\":\"A size per side, lined up with the map.\",\"needsKiln\":\"Box zones need Kiln 0.2.0-dev.32.3 on the server.\",\"sizeRange\":\"A box's sides: 1 to 4000 m each.\",\"ew\":\"East–west\",\"ns\":\"North–south\",\"height\":\"Height\",\"boxSize\":\"{x} × {z} m, {y} m high\",\"boxShort\":\"{x} × {z} × {y} m\",\"area\":\"{n} m² of ground\",\"plan\":\"The box seen from above. Drag a side or a corner (Shift keeps it square, Alt leaves the 1 m steps).\",\"chipHint\":\"Scroll or drag sideways to change it. Shift: 10 m steps. Alt: tenths.\",\"heightHint\":\"The box stands around its centre: half above it, half below.\",\"preset\":{\"low\":\"Low · 10 m\",\"house\":\"House · 30 m\",\"tower\":\"Tower · 100 m\",\"sky\":\"Ground to sky\"},\"skyHint\":\"4000 m: everything above and below the centre\",\"onMap\":\"Shape it on the map\",\"onMapHint\":\"Drag its sides and corners on the map.\",\"keptBox\":\"A box, {size}. Saving keeps its shape and size.\",\"colSize\":\"Size\",\"north\":\"N\",\"grip\":{\"e\":\"East side\",\"w\":\"West side\",\"n\":\"North side\",\"s\":\"South side\",\"ne\":\"North-east corner\",\"nw\":\"North-west corner\",\"se\":\"South-east corner\",\"sw\":\"South-west corner\",\"move\":\"Move the box\"}},\"pvpNote\":{\"off\":\"PvP is off on this server, so nobody can fight here yet.\",\"offAsk\":\"PvP is off on this server, so nobody can fight here yet. An admin can allow it on the {page} page.\",\"allow\":\"Allow PvP in PvP zones\",\"allowed\":\"PvP is now allowed in PvP zones.\",\"everywhere\":\"PvP is on everywhere, so this zone changes nothing now. It matters when PvP is set to “{mode}”.\",\"unavailable\":\"PvP cannot be turned on here: {reason}\"}},\"history\":{\"waypointName\":\"Waypoint names: 1 to 40 characters.\",\"waypointNoPos\":\"No position for that waypoint.\"},\"catalog\":{\"creature\":\"Creature\"},\"pages\":{\"players\":\"Players\",\"map\":\"Map\",\"zones\":\"Zones\",\"items\":\"Items\",\"spawn\":\"Spawn\",\"world\":\"World\",\"combat\":\"Combat\",\"creatures\":\"Creatures\",\"gamedata\":\"Game data\",\"permissions\":\"Permissions\",\"content\":\"Content\",\"saves\":\"Saves\",\"crashes\":\"Crashes\",\"spawners\":\"Spawners\",\"raids\":\"Raids\",\"teams\":\"Teams & PvP\",\"bases\":\"Bases\"},\"common\":{\"whatNeedsNewer\":\"{what} needs a newer Kiln.Admin\",\"needsNewer\":\"Needs a newer Kiln.Admin\",\"noOpYet\":\"This server's Kiln.Admin has no {ops} op yet. Update Kiln.Admin on the server (Servers, Mods) and restart it.\",\"playerEntity\":\"Player {entity}\",\"someone\":\"someone\",\"pickPlayer\":\"Pick a player\",\"nobodyOnline\":\"nobody online\",\"searchItems\":\"Search the server's items…\",\"noItemSearch\":\"item_search is not available\",\"enterXyz\":\"Enter x, y and z.\",\"coordsRange\":\"Coordinates out of range.\",\"yHeight\":\"y (height)\",\"steamIdFormat\":\"A SteamID64 has 17 digits (7656119…).\",\"nodeNoMinus\":\"Give the node without '-'; choose Deny instead.\",\"nodeFormat\":\"Permission nodes are dot-separated words of a-z 0-9 _ - : (a final .* matches everything below).\"},\"gameSettings\":{\"minutes\":\"Minutes\",\"playerHealthFactor\":\"Health\",\"playerManaFactor\":\"Mana\",\"playerStaminaFactor\":\"Stamina\",\"playerBodyHeatFactor\":\"Body heat\",\"playerBodyHeatFactorHint\":\"How long you stay warm in the cold\",\"playerDivingTimeFactor\":\"Diving time\",\"shroudTimeFactor\":\"Time in the Shroud\",\"enableDurability\":\"Item durability\",\"enableStarvingDebuff\":\"Starving debuff\",\"foodBuffDurationFactor\":\"Food buff duration\",\"fromHungerToStarving\":\"Hunger to starving\",\"tombstoneMode\":\"On death\",\"tombstoneModeHint\":\"What goes into your tombstone\",\"enableGliderTurbulences\":\"Glider turbulence\",\"weatherFrequency\":\"Weather\",\"randomSpawnerAmount\":\"Random enemy spawns\",\"flameLevelFogRemoval\":\"Fog removal flame level\",\"flameLevelFogRemovalHint\":\"Flame level at which Shroud fog lifts\",\"dayTimeDuration\":\"Day length\",\"nightTimeDuration\":\"Night length\",\"miningDamageFactor\":\"Mining damage\",\"plantGrowthSpeedFactor\":\"Plant growth\",\"resourceDropStackAmountFactor\":\"Resource drops\",\"factoryProductionSpeedFactor\":\"Crafting station speed\",\"perkUpgradeRecyclingFactor\":\"Perk recycling refund\",\"perkCostFactor\":\"Perk cost\",\"experienceCombatFactor\":\"Combat XP\",\"experienceMiningFactor\":\"Mining XP\",\"experienceExplorationQuestsFactor\":\"Exploration & quest XP\",\"aggroPoolAmount\":\"Simultaneous attackers\",\"enemyDamageFactor\":\"Enemy damage\",\"enemyHealthFactor\":\"Enemy health\",\"enemyStaminaFactor\":\"Enemy stamina\",\"enemyPerceptionRangeFactor\":\"Enemy perception\",\"bossDamageFactor\":\"Boss damage\",\"bossHealthFactor\":\"Boss health\",\"threatBonus\":\"Threat bonus\",\"pacifyAllEnemies\":\"Pacify all enemies\",\"pacifyAllEnemiesHint\":\"Enemies only fight back\",\"curseModifier\":\"Curse strength\",\"tamingStartleRepercussion\":\"Startling a tame\",\"fishingDifficulty\":\"Fishing difficulty\",\"group\":{\"player\":\"Player\",\"survival\":\"Survival\",\"world\":\"World\",\"time\":\"Time\",\"rates\":\"Rates\",\"enemies\":\"Enemies\",\"others\":\"Other\"},\"option\":{\"addBackpackMaterials\":\"Add Backpack Materials\",\"everything\":\"Everything\",\"noTombstone\":\"No Tombstone\",\"disabled\":\"Disabled\",\"rare\":\"Rare\",\"normal\":\"Normal\",\"often\":\"Often\",\"extreme\":\"Extreme\",\"automatic\":\"Automatic\",\"easy\":\"Easy\",\"hard\":\"Hard\",\"keepProgress\":\"Keep Progress\",\"loseSomeProgress\":\"Lose Some Progress\",\"loseAllProgress\":\"Lose All Progress\",\"veryEasy\":\"Very Easy\",\"veryHard\":\"Very Hard\",\"fewAmount\":\"Few\",\"manyAmount\":\"Many\"},\"errOnOff\":\"{label}: on or off.\",\"errOption\":\"{label}: unknown option.\",\"errMinutes\":\"{label}: {min} to {max} minutes.\",\"errRange\":\"{label}: {min} to {max}.\"},\"world\":{\"title\":\"World\",\"sub\":\"Time, weather and the world's settings, live on the running server.\",\"timeOfDay\":\"Time of day\",\"broadcast\":\"Broadcast\",\"liveSettings\":\"Live world settings\",\"dawn\":\"Dawn\",\"morning\":\"Morning\",\"noon\":\"Noon\",\"dusk\":\"Dusk\",\"night\":\"Night\",\"midnight\":\"Midnight\",\"timeNow\":\"Time is now {clock}\",\"weatherReset\":\"Weather reset\",\"timeFormat\":\"The time looks like 19:45.\",\"dayNight\":\"Day {day} min · night {night} min\",\"badgeDay\":\"day\",\"badgeNight\":\"night\",\"hour\":\"Hour\",\"clock\":\"Clock\",\"setTime\":\"Set time\",\"resetClock\":\"Reset the game's clock\",\"resetClockHint\":\"Off: the world jumps forward to that time (plants grow, stations run).\",\"resetWeather\":\"Reset weather\",\"resetWeatherHint\":\"Ends the current weather; the game rolls new weather as usual.\",\"sentTo\":{\"one\":\"Sent to {count} player\",\"other\":\"Sent to {count} players\"},\"messageRange\":\"A message of 1 to 500 characters.\",\"broadcastSub\":\"A chat line every player in the world sees\",\"broadcastText\":\"Broadcast text\",\"broadcastPlaceholder\":\"Server restarts in 5 minutes.\",\"sendEveryone\":\"Send to everyone\",\"savedConfig\":\"Saved to the server config\",\"settingNow\":\"{label}: now {value} (live)\",\"minutesValue\":\"{n} min\",\"permanentTitle\":\"Make the live values permanent?\",\"permanentBody\":\"Kiln writes the current values into the server's config (enshrouded_server.json), so they survive restarts.\",\"saveToConfig\":\"Save to config\",\"settingsTitle\":\"World settings\",\"settingsSub\":\"Changes apply at once and last until the server restarts, unless you make them permanent.\",\"reread\":\"Re-read\",\"makePermanent\":\"Make permanent\",\"readOnly\":\"This server build reports the settings as read-only right now (the world may still be loading).\",\"readingSettings\":\"Reading the live settings…\",\"notReported\":\"Not reported by the game\",\"on\":\"On\",\"off\":\"Off\",\"reset\":{\"title\":\"Reset the world\",\"text\":\"Deletes this world, and the server makes a fresh one at its next start. The current world goes into Backups first.\",\"button\":\"Reset the world…\",\"busy\":\"Wait for the server's current action to finish.\",\"rentedText\":\"Your game host runs this server: reset its world from the host's panel, and back it up there first.\",\"openPanel\":\"Open the host's panel\",\"remoteText\":\"This server runs on another machine: reset its world there (stop it, back up its savegame folder, then empty it).\",\"dialogTitle\":\"Reset the world of {name}?\",\"dialogIntro\":\"This happens in order:\",\"stepStop\":\"The server stops. Players online are disconnected.\",\"stepBackup\":\"The world is backed up. You find the backup on the Backups tab.\",\"stepDelete\":\"The world is deleted: its save and Kiln's records of it. The next start makes a fresh world.\",\"startAfter\":\"Start the server again afterwards\",\"action\":\"Reset the world\"}},\"ui\":{\"confirm\":\"Confirm\",\"healthTitle\":\"{health} / {max} health\",\"online\":\"online\",\"durS\":\"{s}s\",\"durDH\":\"{d}d {h}h\",\"durHM\":\"{h}h {m}m\",\"durM\":\"{m}m\",\"justNow\":\"just now\",\"ago\":\"{dur} ago\"},\"map\":{\"labelSize\":\"Label text size\",\"iconSize\":\"Icon size\",\"labelFont\":\"Label font\",\"size\":{\"s\":\"Small\",\"m\":\"Medium\",\"l\":\"Large\",\"xl\":\"Extra large\"},\"font\":{\"original\":\"Original\",\"sans\":\"Sans\",\"system\":\"System\"},\"chestGold\":\"Gold chest\",\"chestSilver\":\"Silver chest\",\"chestWood\":\"Wooden chest\",\"chest\":\"Chest\",\"posXZ\":\"X {x} · Z {z}\",\"posXZH\":\"X {x} · Z {z} · H {h}\",\"withLevel\":\"{label} · level {level}\",\"loadingRelief\":\"Loading the game map relief…\",\"loadingReliefPct\":\"Loading the game map relief… {pct}%\",\"reliefUnavailable\":\"Map relief unavailable ({reason}); showing the low-detail map.\",\"noMarkerData\":\"no marker data (game/markers.json, data/markers.json)\",\"finderData\":\"Finder data: {message}\",\"boss\":\"Boss\",\"creatureSpawn\":\"Creature spawn\",\"ore\":\"Ore\",\"drops\":\"Drops: {list}\",\"chestOf\":\"{chest} ({item})\",\"oreVolume\":\"Volume {vol}\",\"oreBuried\":\"Volume {vol} · buried\",\"oreDepth\":\"Volume {vol} · {depth} m below the surface\",\"oreBuriedDepth\":\"Volume {vol} · buried · {depth} m below the surface\",\"healthTip\":\"Health {health} / {max}\",\"waypoint\":\"Waypoint\",\"graveOf\":\"{name}'s grave\",\"graveSomeone\":\"A player's grave\",\"enemy\":\"Enemy\",\"entity\":\"Entity {entity}\",\"noWebgl2\":\"WebGL2 is not available\",\"contextLost\":\"The graphics context was lost; reopen the page.\",\"km\":\"{n} km\",\"metres\":\"{n} m\",\"metreUnit\":\"m\",\"dir\":{\"n\":\"N\",\"ne\":\"NE\",\"e\":\"E\",\"se\":\"SE\",\"s\":\"S\",\"sw\":\"SW\",\"w\":\"W\",\"nw\":\"NW\"},\"countSpawns\":\"{n} spawn points\",\"countGather\":\"{n} locations\",\"countOre\":\"{n} deposits\",\"countChests\":\"{n} chests\",\"tpItemHere\":\"Teleport {who} here\",\"tpItemTo\":\"Teleport {who} to {name}\",\"tpItemGrave\":\"Teleport {who} to this grave\",\"moveHere\":\"Move {who} here.\",\"moveTo\":\"Move {who} to {name}.\",\"moveGrave\":\"Move {who} to this grave.\",\"moveAtHere\":\"Move {who} here (X {x}, Z {z}, height {h}). The server looks for a safe spot near the target.\",\"moveAtTo\":\"Move {who} to {name} (X {x}, Z {z}, height {h}). The server looks for a safe spot near the target.\",\"moveAtGrave\":\"Move {who} to this grave (X {x}, Z {z}, height {h}). The server looks for a safe spot near the target.\",\"teleportedHere\":\"Teleported {who} here\",\"teleportedTo\":\"Teleported {who} to {name}\",\"teleportedGrave\":\"Teleported {who} to this grave\",\"teleportTitle\":\"Teleport {who}?\",\"teleport\":\"Teleport\",\"noHeightRelief\":\"No height known for that spot yet (the map relief is still loading, or there is no relief).\",\"noHeight\":\"No height known for that spot yet.\",\"routeFromHere\":\"Route from {from} to here\",\"routeFromMarked\":\"Route from the marked point to here\",\"measureFromHere\":\"Measure from here\",\"startSet\":\"Start point set\",\"startSetDetail\":\"Click another spot and pick “Route from … to here”.\",\"saveWaypoint\":\"Save waypoint\",\"protectHere\":\"New zone here\",\"zoneAddedDetail\":\"Owners and details on the Zones page.\",\"spotSubGround\":\"X {x} · Z {z} · ground ≈{h} m\",\"thisSpot\":\"This spot\",\"saveWaypointHere\":\"Save waypoint here…\",\"protectHereMenu\":\"New zone here…\",\"copyCoords\":\"Copy coordinates\",\"coordsCopied\":\"Coordinates copied\",\"unmarkFound\":\"Unmark found\",\"markFound\":\"Mark as found\",\"playerSubHealth\":\"{pos} · health {health}/{max}\",\"stopFollowing\":\"Stop following\",\"followOnMap\":\"Follow on the map\",\"routeFromTo\":\"Route from {from} to …\",\"clickDestination\":\"Now click the destination and pick the route entry.\",\"routeFromToName\":\"Route from {from} to {to}\",\"saveWaypointAt\":\"Save waypoint at {name}…\",\"openPlayers\":\"Open on the Players page\",\"waypointSub\":\"Waypoint · {pos}\",\"deleteWaypoint\":\"Delete waypoint\",\"deleteWaypointTitle\":\"Delete waypoint?\",\"graveWaypoint\":\"{name} grave\",\"graveWaypointNone\":\"Grave grave\",\"zoneSub\":\"{radius} m · refuses {deny}\",\"zoneSubSize\":\"{size} · refuses {deny}\",\"changeRadius\":\"Change the radius…\",\"radiusOf\":\"Radius of {name}\",\"zoneRadiusSet\":\"{name}: {radius} m\",\"changeSize\":\"Change the size…\",\"sizeOf\":\"Size of {name}\",\"zoneSizeSet\":\"{name}: {size}\",\"dragBox\":\"Or drag its sides and corners on the map. Shift keeps it square, Alt leaves the 1 m steps.\",\"editOnZones\":\"Edit on the Zones page\",\"removeZone\":\"Remove zone\",\"removeZoneTitle\":\"Remove the zone {name}?\",\"mapData\":\"Map data: {message}\",\"noMarkerTexts\":\"No marker texts for {code}.\",\"markerTexts\":\"Marker texts: {message}\",\"secDropped\":\"Dropped by creatures\",\"droppedBy\":\"Dropped by {list} · show all on the map\",\"showingDrops\":\"Showing where {count} creature types that drop {item} spawn.\",\"secWhere\":\"Where to find\",\"chestsHold\":\"{n} chests can hold it\",\"bossTag\":\" · boss\",\"hitOn\":\"{what} · on the map (click to remove)\",\"hitOff\":\"{what} · show on the map\",\"playerSub\":\"Player · {pos}\",\"zoneSearchSub\":\"Protection zone · {radius} m\",\"zoneSearchSubSize\":\"Protection zone · {size}\",\"secLive\":\"Live\",\"secPlaces\":\"Places\",\"placeSub\":\"Place · {pos}\",\"secMarkers\":\"Markers\",\"searchLabel\":\"Search the map\",\"searchPlaceholder\":\"Search items, creatures, places, players…\",\"nothingMatches\":\"Nothing matches.\",\"tabMarkers\":\"Markers\",\"tabFind\":\"Find & filter\",\"tabLive\":\"Live\",\"credit\":\"Map, names and icons: game data © Keen Games. Map and search built on the {map} by Nicolas Ferreira (MIT). Leaflet (BSD-2).\",\"creditMap\":\"Enshrouded Interactive Map\",\"artNeedsClient\":\"Map art needs the Enshrouded client\",\"artPreparing\":\"Preparing map art…\",\"toggleSide\":\"Show or hide the side panel\",\"start\":\"start\",\"point\":\"point\",\"player\":\"player\",\"routeStartGone\":\"Route start ({start}) is not in the world\",\"clearRouteTip\":\"Clear the route\",\"zoomIn\":\"Zoom in\",\"zoomOut\":\"Zoom out\",\"wholeWorld\":\"Whole world\",\"heightReadout\":\"Height {h} m\",\"namePlaceholder\":\"Name\",\"zoneNamePlaceholder\":\"Zone name\",\"ownersMore\":\"Owners…\",\"noMapData\":\"No map data yet: the launcher prepares it from your installed game (Preparing game art in the top bar).\",\"loadingMarkers\":\"Loading the markers…\",\"showAll\":\"Show all\",\"hideAll\":\"Hide all\",\"placeNames\":\"Place names\",\"hideFound\":\"Hide found\",\"chestLevel\":\"Chest level\",\"chestLevelTo\":\"to\",\"toggleGroup\":\"Show or hide the whole group\",\"mapLook\":\"Map look\",\"contourEvery\":\"Contour lines every\",\"shroudZones\":\"Shroud zones\",\"animateShroud\":\"Animate the Shroud\",\"flameLevelTip\":\"Shroud zones above this Flame level are drawn as dangerous (red, hatched)\",\"flameLevel\":\"Flame level\",\"namesInTip\":\"The game's own texts for marker names, categories and place names\",\"namesIn\":\"Names in\",\"markersOn\":\"{shown} of {total} markers on · {found} marked found. Click a marker to mark it found.\",\"sourceGame\":\"Markers from your game's data.\",\"sourceGameBuild\":\"Markers from your game's data (build {build}).\",\"sourceApiBuild\":\"Map art and markers from Kiln's asset API (game build {build}).\",\"artFallback\":\"No map art for this server's game build ({wanted}) yet: showing build {build}.\",\"artUnreachable\":\"The map art did not come from Kiln's asset API. Check the connection, then try again.\",\"sourceCopy\":\"Markers from a local copy (the game's own are made when the launcher prepares the map art).\",\"finderMissing\":\"The finder's data (creature spawns, plants, ore, chest loot) is not extracted from the game yet; without a local copy of it, the Find tab stays empty.\",\"finderUnreachable\":\"The finder's data (creature spawns, plants, ore, chest loot) did not come from Kiln's asset API. Check the connection, then try again.\",\"findSourceApi\":\"Spawns, plants, ore and chest loot from Kiln's asset API (assets.kiln.nexus).\",\"findSourceArt\":\"Spawns, plants, ore and chest loot from the map art's local copy.\",\"loading\":\"Loading…\",\"itemDroppedBy\":\"{item}: dropped by\",\"oreGroup\":\"Ore and deposits\",\"surfaceOnly\":\"Surface only\",\"bosses\":\"Bosses\",\"creatures\":\"Creatures\",\"otherGroup\":\"Other\",\"inChests\":\"Found in chests\",\"myFilter\":\"My filter\",\"clear\":\"Clear\",\"filterEmpty\":\"Pick creatures, plants, ore or chest items below (or search an item at the top) to show where they are.\",\"filterLabel\":\"Filter the lists\",\"filterPlaceholder\":\"Filter the lists below…\",\"nOn\":\"{n} on · \",\"moreItems\":\"{n} items in total; type to narrow the list.\",\"liveConnected\":\"Kiln.Admin connected · {n} in the world\",\"liveNotConnected\":\"Live tools not connected.\",\"playerRowPos\":\"{x}, {z} · H {h}\",\"following\":\"Following\",\"follow\":\"Follow\",\"zonesEmpty\":\"Click the map and pick “New zone here…”.\",\"waypoints\":\"Waypoints\",\"waypointsEmpty\":\"Click the map and pick “Save waypoint here”.\",\"graves\":\"Graves\",\"aPlayer\":\"A player\",\"noDeaths\":\"No deaths recorded.\",\"showGraves\":\"Show graves on the map\",\"clearGraves\":\"Clear graves\",\"clearGravesTitle\":\"Clear the graves?\",\"clearGravesBody\":{\"one\":\"This removes {count} grave from this server's map. Tombstones in the game are not touched. You can't undo this. Waypoints and the rest of the history stay, and new deaths still show.\",\"other\":\"This removes {count} graves from this server's map. Tombstones in the game are not touched. You can't undo this. Waypoints and the rest of the history stay, and new deaths still show.\"},\"gravesCleared\":\"Graves cleared\",\"gravesClearedNone\":\"No new graves since they were cleared.\",\"livingEnemies\":\"Living enemies\",\"off\":\"off\",\"showEnemies\":\"Show enemies within 80 m of each player (asks the server every 5 s)\",\"route\":\"Route\",\"clearRoute\":\"Clear route\",\"routeEmpty\":\"Click a marker or the map and pick “Route …” to measure the distance from a player or a point.\",\"tpItemMe\":\"Teleport me here\",\"tpItemMeTo\":\"Teleport me to {name}\",\"dragRadius\":\"Or drag the yellow handle on the map.\",\"dragHandle\":\"Or drag the handle on the map.\",\"altar\":\"Flame Altar\",\"altars\":\"Flame Altars\",\"altarZone\":\"{x} × {z} m build zone\",\"altarLevelZone\":\"Level {level} · {zone}\",\"altarBaseOf\":{\"one\":\"One base with {count} altar\",\"other\":\"One base with {count} altars\"},\"altarOfBase\":\"{base} · altar {n} of {of}\",\"showBase\":\"Show base\",\"altarsOther\":\"Other Flame Altars\",\"baseTeam\":\"Team: {name}\",\"baseProtected\":\"Protected base\",\"altarAbandoned\":\"Abandoned\",\"altarsCount\":{\"one\":\"{count} Flame Altar\",\"other\":\"{count} Flame Altars\"},\"altarsCountLimit\":{\"one\":\"{count} Flame Altar · Flame level {level} allows {limit}\",\"other\":\"{count} Flame Altars · Flame level {level} allows {limit}\"},\"altarsNeedKilnRuns\":\"Flame Altars need Kiln {version} or later on the server (it runs {kiln}).\",\"altarsNeedKiln\":\"Flame Altars need Kiln {version} or later on the server.\",\"altarsError\":\"Flame Altars: {message}\",\"showAltars\":\"Show Flame Altars and their build zones\",\"altarsLegendAltar\":\"Altar\",\"altarsLegendZone\":\"Build zone\",\"altarsLegendAbandoned\":\"Abandoned\",\"altarsEmpty\":\"No Flame Altars placed yet.\",\"altarSearchSub\":\"Flame Altar · {pos}\"},\"pick\":{\"rawToggle\":\"Advanced: paste a raw id\",\"listToggle\":\"Back to the list\",\"useTyped\":\"Use “{text}” as typed (a raw id)\",\"loading\":\"Loading the list…\",\"searching\":\"Searching…\",\"none\":\"Nothing matches. Try another word, or paste the id.\",\"typeMore\":\"Type {n} letters or more to search.\",\"more\":\"{n} more. Type to narrow the list.\",\"notListed\":\"not in this server's list\",\"noCatalog\":\"This server doesn't offer a list here (an older Kiln.Admin, or your role can't read it): type the id.\",\"results\":\"Matches\",\"stepLess\":\"Less: {label}\",\"stepMore\":\"More: {label}\",\"stepClear\":\"Back to the game's value: {label}\",\"swatchCustom\":\"Another colour\",\"choose\":\"Choose…\",\"removeRow\":\"Remove {value}\",\"addRow\":\"Add a value\",\"advancedJson\":\"Advanced: raw JSON\",\"advancedPath\":\"Advanced: set a path by hand\",\"badJson\":\"That isn't JSON.\",\"on\":\"On\",\"off\":\"Off\",\"unit\":{\"seconds\":\"s\",\"minutes\":\"min\",\"metres\":\"m\",\"times\":\"×\"},\"creature\":{\"placeholder\":\"Search creatures by name\",\"browse\":\"Browse\",\"browseTitle\":\"Browse all creatures and pick one\",\"noTemplateId\":\"This creature has no template id. Try another creature or refresh the creature list.\",\"noCatalog\":\"This server doesn't list its creatures (an older Kiln.Admin, or your role can't read the catalog): type a template name or a variant id.\",\"level\":\"level {level}\",\"levels\":\"level {min}–{max}\",\"boss\":\"boss\",\"modded\":\"added by a mod\",\"kind\":{\"enemy\":\"Enemies\",\"wildlife\":\"Wildlife\",\"animal\":\"Animals\",\"villager\":\"Villagers\",\"misc\":\"Other creatures\"},\"emptyHint\":\"This server listed no creatures. A template name works with the # button.\"},\"spot\":{\"button\":\"Pick on the map\",\"title\":\"Pick a spot on the map\",\"titleFor\":\"Pick a spot on the map: {what}\",\"hint\":\"Click a spot, a marker, a player, a waypoint or an altar on the map, then choose “Use this spot”.\",\"use\":\"Use this spot\",\"noHeight\":\"The map has no height for this spot: enter y (the height) yourself.\"},\"player\":{\"placeholder\":\"Search players by name\",\"raw\":\"SteamID64 (17 digits)\",\"online\":\"online\",\"inWorld\":\"In the world\",\"seen\":\"Seen before\",\"add\":\"Add a player: search by name, or paste a SteamID64\",\"open\":\"Open a player: search by name, or paste a SteamID64\",\"emptyHint\":\"Players show here once they have been on the server. A SteamID64 works with the # button.\",\"here\":\"Where a player stands\"},\"node\":{\"placeholder\":\"Search permission nodes\",\"raw\":\"A node, e.g. claims.command.claim or claims.*\"},\"entry\":{\"raw\":\"Entry name or 0x id\",\"all\":\"All\"},\"item\":{\"raw\":\"Item number, e.g. #471823515\",\"rawName\":\"Debug name, or a Kiln id (mod:name)\",\"stack\":\"stacks to {n}\",\"blueprint\":\"blueprint\",\"category\":{\"Customization\":\"Customization\",\"Equipment\":\"Armor\",\"Weapons\":\"Weapons\",\"Tools\":\"Tools\",\"Instrument\":\"Instruments\",\"FishingRod\":\"Fishing rods\",\"BuildTools\":\"Building tools\",\"Consumables\":\"Consumables\",\"Ammunition\":\"Ammunition\",\"Materials\":\"Materials\",\"Blueprints\":\"Blueprints\",\"Currency\":\"Currency\",\"Collectibles\":\"Collectibles\",\"AnimalFood\":\"Animal food\",\"WeaponGem\":\"Weapon gems\",\"ColorPalette\":\"Dyes\"}},\"name\":{\"guess\":\"A readable guess made from the game's internal name: no display name is known for this one.\"},\"typeHint\":\"By name. An id works too: paste it, or use the # button.\",\"noneTitle\":\"No match for “{text}”\",\"emptyTitle\":\"Nothing to choose from yet\",\"emptyHint\":\"If you know the id, the # button takes it as it is.\",\"noneClosed\":\"Nothing matches. Try another word.\",\"team\":{\"members\":\"{n} member(s)\"}},\"crashes\":{\"title\":\"Crash reports\",\"sub\":\"Kiln writes one when a mod or Kiln itself faults: the mod, the exception, the mod list and the log around it.\",\"noOp\":\"This server's Kiln.Admin has no 'crash_reports' op; the list comes from the server folder.\",\"reports\":\"Reports\",\"reportsSub\":\"{n} · newest first\",\"new\":\"new\",\"empty\":\"No crash reports\",\"emptyHint\":\"kiln/crash-reports is empty. That's good.\",\"filterLabel\":\"Filter lines\",\"filterPlaceholder\":\"Filter lines…\",\"openOnServer\":\"Open kiln/crash-reports/{name} on the server to read it (the text needs Kiln.Admin's crash_reports op).\",\"first200\":\"The first 200 KB.\",\"pick\":\"Pick a report\"},\"saves\":{\"matchExact\":\"mod data matches the world file\",\"matchNone\":\"no mod data yet\",\"matchOlder\":\"mod data is older than the world file\",\"matchNewer\":\"mod data is newer than the world file\",\"saved\":\"World saved (revision {revision}, {ms} ms)\",\"backedUp\":\"Backed up: {folder}\",\"revisionDetail\":\"revision {revision}\",\"restoreStaged\":\"Restore of {folder} staged\",\"restoreStagedDetail\":\"It applies at the next server start.\",\"restoreCanceled\":\"Staged restore canceled\",\"nothingStaged\":\"Nothing was staged\",\"nameRule\":\"Backup names: letters, digits, - _ . (up to 64), not starting with a dot.\",\"restoreTitle\":\"Restore this world at the next start?\",\"stageRestore\":\"Stage the restore\",\"restoreBody\":\"Nothing changes now. The {next}, Kiln replaces the world with {folder} (revision {revision}, {time}) before the game opens it.\",\"restoreNext\":\"next time the server starts\",\"restoreLost\":\"Everything built, mined or found since then is lost\",\"restoreLostBody\":\"{lost}. The files it replaces are kept in {path}.\",\"restoreLostPlayers\":{\"one\":\"{lost}, including what the {count} player online now are doing. The files it replaces are kept in {path}.\",\"other\":\"{lost}, including what the {count} players online now are doing. The files it replaces are kept in {path}.\"},\"restoreCancelHint\":\"Until then you can cancel it here. Restart the server to restore now.\",\"restartTitle\":\"Restart the server?\",\"restartOnline\":{\"one\":\"{count} player is online and will be disconnected. \",\"other\":\"{count} players are online and will be disconnected. \"},\"restartBody\":\"It saves, shuts down and starts again.\",\"restartBodyRestore\":\"It saves, shuts down and starts again, restoring {name}.\",\"restart\":\"Restart\",\"restarting\":\"Restarting the server\",\"restartFailed\":\"Couldn't restart from here\",\"title\":\"Saves\",\"sub\":\"The world file together with the mod data that belongs to it (kiln.saves).\",\"saveNowTip\":\"Ask the game to save the world now\",\"saveNow\":\"Save now\",\"what\":\"Kiln saves\",\"stagedTitle\":\"A restore is staged: {name}\",\"cancelRestore\":\"Cancel restore\",\"restartNow\":\"Restart now\",\"stagedBody\":\"Nothing has changed yet. At the next server start Kiln puts that world back before the game opens it; the files it replaces are kept in kiln/backups/_before-restore-….\",\"worldSave\":\"World save\",\"kvWorld\":\"World\",\"worldValue\":\"{world} · revision {revision} · {state}\",\"kvLastSaved\":\"Last saved\",\"lastSavedDetail\":\"({reason}; the game saves every {seconds} s)\",\"kvModData\":\"Mod data\",\"generation\":\"· generation {generation}\",\"kvSession\":\"This session\",\"written\":\"{written} saves written\",\"failed\":\", {failed} failed\",\"backups\":\"Kiln backups\",\"backupsSub\":\"kiln/backups: saves first, then copies the world file and its mod data\",\"backupName\":\"Backup name\",\"backUp\":\"Back up\",\"backupsTable\":\"Backups\",\"colWhen\":\"When\",\"colBackup\":\"Backup\",\"staged\":\"staged\",\"colRevision\":\"Revision\",\"colSize\":\"Size\",\"size\":\"{bytes} · {files} files\",\"sizeData\":\"{bytes} · {files} files · {data} data\",\"restoreAtNext\":\"Restore at next start…\",\"empty\":\"No Kiln backups yet\",\"emptyHint\":\"Back up now, before trying something risky.\"},\"items\":{\"searching\":\"Searching\",\"found\":\"{n} found\",\"foundMore\":\"{n}+ found\",\"what\":\"Item search\",\"pickAside\":\"Pick an item, then give it to a player or drop it into the world.\",\"searchLabel\":\"Search items\",\"colItem\":\"Item\",\"colKind\":\"Kind\",\"gear\":\"gear\",\"stacks\":\"stacks\",\"colId\":\"Id\",\"searchingDot\":\"Searching.\",\"noMatch\":\"No item matches that.\",\"typeTwo\":\"Type two letters or more: wood, sword, shroud.\",\"onlyRoom\":\"Only room for {given}.\",\"dropped\":\"Dropped {item}\",\"entityDetail\":\"Entity {entity}.\",\"pickPlayer\":\"Pick a player.\",\"giveTo\":\"Give to\",\"levelPlaceholder\":\"item's\",\"rarityOwn\":\"Item's own\",\"needsOnline\":\"Needs someone online.\",\"toPlayer\":\"To {name}.\",\"noGiveOp\":\"This Kiln.Admin has no give_item op.\",\"dropTitle\":\"Drop into the world\",\"dropHint\":\"A loot bag on the ground.\",\"where\":\"Where\",\"atPlayer\":\"At {name}\",\"atCoords\":\"At coordinates\",\"amountDrop\":\"Amount to drop\",\"drop\":\"Drop\"},\"gameData\":{\"title\":\"Game data\",\"section\":\"{section} {count}\",\"sectionChanged\":\"{section} {count} ({changed} changed)\",\"sub\":\"Templates, arsenals, sequences, buffs, perks, skills and item data\",\"search\":\"Search\",\"searchSub\":\"By name, 0x id or GUID\",\"sectionLabel\":\"Section\",\"pickPlaceholder\":\"Search entries by name, 0x id or GUID\",\"browseHint\":\"Search every section above, or pick a section to list its entries.\",\"resetAll\":\"Reset the entry\",\"resetAllTip\":\"Take every change Kiln.Admin made to this entry off\",\"entries\":\"Entries\",\"nothingFound\":\"Nothing found\",\"nothingFoundHint\":\"Try a shorter name.\",\"entry\":\"Entry\",\"changed\":\"changed\",\"clone\":\"clone\",\"noEntry\":\"No entry picked\",\"noEntryHint\":\"Search a section and click an entry.\",\"valuesHint\":\"Values are pack JSON: numbers, names, flag lists, objects, {{\\\"mul\\\": 1.5}}. They are Kiln.Admin's: they go back when Kiln.Admin reloads or the server restarts.\",\"setDone\":\"Set: {n} value(s) changed\",\"nothingToReset\":\"Nothing of Kiln.Admin's to reset\",\"path\":\"Path\",\"pathPlaceholder\":\"path (e.g. Health.max)\",\"value\":\"Value\",\"valuePlaceholder\":\"value: 120, {{\\\"mul\\\": 1.5}}\",\"set\":\"Set\",\"fieldInfo\":\"{type}: {value} (game: {original})\",\"fieldInfoRo\":\"{type}: {value} (game: {original}) · read-only\",\"filterFields\":\"Filter fields\",\"filterFieldsPlaceholder\":\"filter fields…\"},\"spawn\":{\"removed\":\"Removed {n}\",\"countRange\":\"Spawn 1 to {max} at a time.\",\"countMin\":\"Spawn 1 or more at a time.\",\"notGuid\":\"That isn't a creature template GUID.\",\"strengthIgnored\":\"This server's Kiln is too old to set a level, health or damage when spawning, so they were spawned without. Update Kiln on the server.\",\"spawned\":\"Spawned {spawned} × {label}\",\"spawnedFailed\":\"Spawned {spawned} × {label}, {failed} failed\",\"title\":\"Spawn\",\"sub\":\"{alive} spawned from here alive, {known} creature types known. Everything spawned here can be removed again.\",\"subLoaded\":\"{alive} spawned from here alive, {known} creature types known, {loaded} enemies loaded. Everything spawned here can be removed again.\",\"what\":\"Spawning\",\"pickCreature\":\"Pick a creature from the list, or paste a template GUID.\",\"formTitle\":\"Spawn a creature\",\"creature\":\"Creature\",\"searchCreatures\":\"Search {n} creatures, or a GUID\",\"pasteGuid\":\"Paste a template GUID\",\"nextTo\":\"Next to {name}\",\"howMany\":\"How many, 1 to 20\",\"spread\":\"Spread, metres\",\"noCatalog\":\"No local creature catalog: the list holds the enemy types the server has seen near players.\",\"alive\":{\"one\":\"{count} spawned from here is alive.\",\"other\":\"{count} spawned from here are alive.\"},\"removeTitle\":\"Remove spawned creatures?\",\"removeBody\":\"Removes every creature spawned through Kiln.Admin since it loaded ({n} alive).\",\"removeN\":\"Remove {n} spawned\",\"removeNone\":\"Remove  spawned\",\"seenTitle\":\"Seen near players\",\"seenSub\":\"Enemy types the server reported. Name them for the picker.\",\"seenTable\":\"Seen enemy types\",\"colName\":\"Name\",\"nameFor\":\"Name for {name}\",\"colTemplate\":\"Template\",\"colSeen\":\"Seen\",\"spawnOne\":\"Spawn 1\",\"seenEmpty\":\"No enemies seen yet. The server learns the types it sees around the spawn point.\",\"notScanned\":\"Not scanned yet.\"},\"combat\":{\"originGame\":\"in combat\",\"originKiln\":\"by an admin action\",\"originOther\":\"fall, drowning or the like\",\"title\":\"Combat\",\"sub\":\"Health, healing, god mode and kills; who died to what.\",\"what\":\"Combat tools\",\"inWorld\":\"In the world\",\"inWorldSub\":\"Health updates with every state push\",\"nobody\":\"Nobody is in the world\",\"nobodyHint\":\"Players show up here while they're connected. Use the entity tools below for NPCs and creatures.\",\"footHint\":\"God mode is held by Kiln.Admin: it ends when Kiln.Admin reloads or the server restarts. Killing leaves the usual tombstone.\",\"healed\":\"Healed {name} (+{n})\",\"noEffect\":\"{name}: no effect\",\"godBadge\":\"god mode\",\"dead\":\"dead\",\"healthUnknown\":\"health unknown\",\"fullHealth\":\"Already at full health\",\"killBody\":\"{name} dies at once and respawns as after any death, leaving a tombstone with their things as the server's death rules say.\",\"killMore\":\"Kill…\",\"hit\":\"Hit: {state}, health {health}\",\"hitKilled\":\"Hit: {state}, health {health} (killed)\",\"entityKilled\":\"Entity {entity} killed\",\"anyEntity\":\"Any entity\",\"anyEntitySub\":\"NPCs, villagers, creatures: by entity id (from Spawn, the map or the creature list)\",\"entityId\":\"Entity id\",\"entityIdPlaceholder\":\"entity id\",\"readHealth\":\"Read health\",\"invulnerable\":\"invulnerable\",\"damage\":\"Damage\",\"killEntityTitle\":\"Kill entity {entity}?\",\"killEntityBody\":\"A killing blow without credit. Players respawn; creatures drop their loot as usual.\",\"radiusRange\":\"Radius: 1 to 500 m.\",\"nearby\":\"Creatures nearby\",\"nearbySub\":\"{n} within {radius} m · {total} loaded on the server\",\"nearbyHint\":\"Scans NetworkEnemy entities around a point\",\"around\":\"Around\",\"aroundPlayer\":\"Around {name}\",\"aroundCoords\":\"Around coordinates\",\"scan\":\"Scan\",\"colEntity\":\"Entity\",\"noCreatures\":\"No creatures there\",\"nobodyKiller\":\"nobody ({origin})\",\"entityLower\":\"entity {entity}\",\"deaths\":\"Deaths\",\"deathsSub\":\"Kept by the launcher from kiln.combat's death events; newest first\",\"playerLower\":\"player {entity}\",\"killedBy\":\"Killed by\",\"noDeathsHint\":\"Kiln reports each player death with who or what dealt the killing blow.\"},\"creatures\":{\"lootMin\":\"Loot slots, at least\",\"lootMax\":\"Loot slots, at most\",\"targetPick\":\"A player, or an entity id\",\"anyKind\":\"Any kind\",\"title\":\"Creatures\",\"sub\":\"{templates} templates, {creatures} changed, {changes} by mods.\",\"creatureCount\":{\"one\":\"{count} creature\",\"other\":\"{count} creatures\"},\"changeCount\":{\"one\":\"{count} change\",\"other\":\"{count} changes\"},\"subNone\":\"Kiln.Creatures: catalog, values, AI and commands.\",\"what\":\"Creature tools\",\"footHint\":\"Values set here are Kiln.Admin's: they go back to the game's (or another mod's) when Kiln.Admin reloads or the server restarts. Spawned creatures stay.\",\"nearby\":\"Nearby\",\"nearbySub\":\"{n} within {radius} m\",\"nearbyHint\":\"Creatures, villagers and animals around a point\",\"nothingHere\":\"Nothing here\",\"nothingHereHint\":\"Try a larger radius or another spot.\",\"fieldSet\":\"{field} set\",\"resetDone\":\"Reset: {n} change(s) undone\",\"actionSent\":\"{action} sent\",\"enterValue\":\"Enter a value.\",\"giveTarget\":\"Give the target entity.\",\"attackTitle\":\"Send {name} to attack {target}?\",\"attackBody\":\"The creature attacks that entity at once.\",\"attack\":\"Attack\",\"inspect\":\"Inspect\",\"inspectSub\":\"Click a creature in the list, or give an entity id\",\"layers\":\"{n} change(s)\",\"levelUpTo\":\"{level} (up to {max})\",\"kvStats\":\"Scale · XP · speed · damage\",\"kvHome\":\"Home\",\"kvTarget\":\"Target\",\"kvFeaturesOff\":\"Features off\",\"kvLoot\":\"Loot\",\"lootSlots\":\"{min}-{max} slot(s)\",\"field\":\"Field\",\"valuePlaceholder\":\"value\",\"command\":\"Command\",\"targetEntity\":\"Target entity\",\"targetPlaceholder\":\"target entity\",\"noneTitle\":\"No creature picked\",\"noneHint\":\"Scan nearby or spawn one from the catalog.\",\"spawned\":\"Spawned {n}: {list}\",\"catalog\":\"Catalog\",\"templates\":\"{n} template(s)\",\"catalogHint\":\"Every creature and NPC template the server knows\",\"searchNames\":\"Search names\",\"count\":\"Count\",\"catalogTable\":\"Creature catalog\",\"faction\":\"Faction\",\"boss\":\"boss\"},\"spawners\":{\"title\":\"Spawners\",\"sub\":\"{n} spawners · {alive} creatures alive\",\"subNone\":\"Spots that keep creatures alive while players are near\",\"what_\":\"Spawners and places\",\"listTitle\":\"Spawners\",\"listSub\":\"Each keeps its creatures up while a player is within its radius\",\"add\":\"Add spawner\",\"noneTitle\":\"No spawners yet\",\"noneHint\":\"Add one: what, where, how many, and how soon a dead one comes back.\",\"name\":\"Name\",\"what\":\"Creature\",\"whatPlaceholder\":\"Variant id or template name\",\"whatHint\":\"Search the server's creatures by name; variants a mod registered are listed too. The # button takes a template name or a variant id as it is.\",\"where\":\"Where\",\"whereHint\":\"A saved place moves the spawner with it; a player's position is taken now.\",\"place\":\"Place\",\"count\":\"Count\",\"level\":\"Level\",\"health\":\"Health\",\"damage\":\"Damage\",\"gameValue\":\"game\",\"respawn\":\"Respawn delay\",\"radius\":\"Radius\",\"radiusM\":\"Radius (m)\",\"spread\":\"Spread\",\"enabled\":\"On\",\"alive\":\"Alive\",\"active\":\"Player near\",\"asleep\":\"Waiting for a player\",\"nextRespawn\":\"Next respawn\",\"soon\":\"any moment\",\"inDur\":\"in {dur}\",\"edit\":\"Edit\",\"resetDone\":\"Spawner reset: it starts over with the next player\",\"removed\":\"Spawner removed\",\"removeTitle\":\"Remove spawner {name}?\",\"removeBody\":\"Its creatures go now.\",\"newTitle\":\"New spawner\",\"editTitle\":\"Edit {name}\",\"formSub\":\"Changing the creature, where, count or level/health/damage replaces its creatures\",\"rulesHint\":\"A dead creature comes back after {respawn} while a player is within {radius} m. Its creatures go 2 minutes after the last player is more than {keep} m away. They are never saved.\",\"saved\":\"Spawner {name} saved\",\"outOfRange\":\"{field}: {min} to {max}\",\"atLeast\":\"{field}: {min} or more\",\"above\":\"{field}: more than {min}\",\"nameRule\":\"{field}: 1 to {max} characters\",\"fieldMissing\":\"Give a {field}\",\"playerGone\":\"That player is not in the world any more\",\"atPlace\":\"At place {name}\",\"placesTitle\":\"Places\",\"placesSub\":\"{n} of {max} · named spots for spawners, raids and teleports\",\"placeName\":\"Place name\",\"note\":\"Note\",\"noteLong\":\"A note is at most {max} characters\",\"savePlace\":\"Save place\",\"placeSaved\":\"Place {name} saved\",\"position\":\"Position\",\"teleport\":\"Teleport here\",\"teleported\":\"Teleported\",\"teleportWho\":\"Teleport:\",\"noPlaces\":\"No places yet\",\"noPlacesHint\":\"Save the spot a player stands on, or type coordinates.\",\"removePlaceTitle\":\"Remove place {name}?\",\"removePlaceBody\":\"A place a spawner or raid uses cannot be removed: change those first.\",\"summonTitle\":\"Summon now\",\"summonSub\":\"Creatures right away, with their own level, health and damage\",\"summonHint\":\"Summoned creatures stay until they die (they are saved like any creature the game keeps). Level, health and damage go back to the game's if Kiln.Admin unloads.\",\"summon\":\"Summon\",\"footHint\":\"Spawners and raids together bring at most 16 new creatures a second. Their creatures are not saved and disappear when Kiln.Admin unloads.\"},\"raids\":{\"title\":\"Raids\",\"sub\":\"{groups} groups · {raids} raids · {running} running\",\"what_\":\"Raids and groups\",\"activeTitle\":\"Running now\",\"activeSub\":\"{n} running\",\"noneRunning\":\"No raid is running\",\"noneRunningHint\":\"Launch a raid or a group below.\",\"stopAll\":\"Stop all\",\"stopAllTitle\":\"Stop every raid?\",\"stopBody\":\"Their creatures go now.\",\"stop\":\"Stop\",\"stopped\":\"Raid stopped\",\"name\":\"Name\",\"when\":\"When\",\"aliveOf\":\"{alive} up of {total} · {killed} down\",\"endsIn\":\"ends in {dur}\",\"phaseWarning\":\"Warning\",\"phaseSpawning\":\"Arriving\",\"phaseFighting\":\"Fighting\",\"phaseOver\":\"Over\",\"raidsTitle\":\"Raids\",\"raidsSub\":\"A group sent at a zone or a place, by hand or on a schedule\",\"addRaid\":\"Add raid\",\"noRaids\":\"No raids yet\",\"noRaidsHint\":\"Add one: a group, a target and, if you like, a schedule.\",\"groupsFirst\":\"Make a group first (below).\",\"schedule\":\"Schedule\",\"byHand\":\"by hand\",\"waiting\":\"Due: waiting for a player\",\"everyN\":\"every {dur}\",\"launch\":\"Launch\",\"launchTitle\":\"Launch {name} now?\",\"launchBody\":\"Players get a {warn}-second warning first (0: none).\",\"launched\":\"{name} launched: {n} creatures\",\"removeRaidTitle\":\"Remove raid {name}?\",\"removeRaidBody\":\"If it is running, its creatures go now.\",\"newRaidTitle\":\"New raid\",\"editRaidTitle\":\"Edit {name}\",\"raidFormSub\":\"A raid ends when its creatures are all dead, or after 15 minutes\",\"group\":\"Group\",\"groupOption\":\"{name} ({n})\",\"target\":\"Target\",\"pickTarget\":\"Pick a zone or place\",\"noTargets\":\"Add a zone or a place first\",\"zoneOption\":\"Zone {name}\",\"scheduled\":\"On a schedule\",\"every\":\"Every\",\"everyHint\":\"{min} to {max} minutes\",\"everyHintMin\":\"{min} or more minutes\",\"onlyOccupied\":\"Only while a player is there\",\"onlyOccupiedHint\":\"When it is due and nobody is inside, it waits for the next player.\",\"warn\":\"Warning\",\"warnS\":\"Warning (s)\",\"warnHint\":\"A broadcast to everyone this long before the creatures come (0: none).\",\"saved\":\"Raid {name} saved\",\"groupsTitle\":\"Groups\",\"groupsSub\":\"{n} of {max} · enemy groups for raids\",\"groupsCount\":{\"one\":\"{count} enemy group for raids\",\"other\":\"{count} enemy groups for raids\"},\"addGroup\":\"Add group\",\"launchAt\":\"Launch a group at:\",\"launchNow\":\"Launch now\",\"noGroups\":\"No groups yet\",\"noGroupsHint\":\"A group is a list of creatures: what, how many, level, health, damage and loot.\",\"lines\":\"Creatures\",\"loot\":\"Loot\",\"lootGame\":\"The game's\",\"lootNone\":\"None\",\"lootLabels\":\"Loot labels (GUID)\",\"newGroupTitle\":\"New group\",\"editGroupTitle\":\"Edit {name}\",\"groupFormSub\":\"Up to {max} lines\",\"addLine\":\"Add a line\",\"groupSaved\":\"Group {name} saved\",\"footHint\":\"Raids spawn at the target and go for the nearest player inside it (or close by). A raid that is not over after {minutes} minutes ends and takes its creatures away.\",\"lineN\":\"Line {n}\",\"removeLine\":\"Remove line {n}\"},\"configs\":{\"empty\":\"(empty)\",\"on\":\"on\",\"off\":\"off\",\"reread\":\"Re-read {id}\",\"badPath\":\"Unexpected characters in the setting's path.\",\"listMax\":\"Lists hold up to 500 values.\",\"textMax\":\"Text up to 2000 characters.\",\"appliesNext\":\"applies when the mod loads next\",\"title\":\"Mod configs\",\"sub\":\"Settings of the Kiln mods on the server, from their config files. Each change is checked by Kiln and applied while the server runs.\",\"tabs\":\"Configs\",\"tabError\":\" error\",\"tabCorrected\":\" corrected\",\"none\":\"No mod configs\",\"noneHint\":\"Mods that register a config show up here.\",\"cardSub\":\"config {id} of mod {mod} · {kind} · {file}\",\"cardSubRead\":\"config {id} of mod {mod} · {kind} · {file} · read {ago}\",\"filterLabel\":\"Filter settings\",\"filterPlaceholder\":\"Filter…\",\"rereadTip\":\"Read the file again (Kiln also does this by itself when it changes)\",\"rereadFile\":\"Re-read file\",\"errorTitle\":\"The file has an error, so Kiln keeps the previous values\",\"errorBody\":\"{error} Fix the file by hand, or set a value here: Kiln then writes the file again in full.\",\"correctedTitle\":\"Kiln corrected the file when it read it\",\"pendingNote\":\"Saved values marked “pending” keep their running value until the mod loads again (reload it on the Mods page).\",\"pick\":\"Pick a config\",\"pickHint\":\"Changes are checked by Kiln (types, ranges, options), written to the file with its comments and applied at once.\"},\"locks\":{\"view\":\"Settings or locked for players\",\"tabSettings\":\"Settings\",\"tabLocks\":\"Locked for players\",\"sub\":\"Lock the mod settings players have to take from this server. A locked setting runs with the server’s value on every Kiln player while they are connected.\",\"subStopped\":\"The server is stopped: changes go to its locked-settings file and apply at the next start.\",\"lockAll\":\"Lock all mod settings\",\"lockAllSub\":\"Players on this server use the server’s values while they are connected; their own come back when they leave.\",\"errorTitle\":\"The lock file has an error\",\"errorBody\":\"{error}\",\"skippedTitle\":\"Too big to send\",\"skippedBody\":\"These configs are over the size of one message, so players keep their own: {ids}\",\"filterLabel\":\"Filter mods and settings\",\"filterPlaceholder\":\"Filter…\",\"summary\":\"{locked} of {total} settings locked\",\"serving\":{\"one\":\"{count} config sent to players now\",\"other\":\"{count} configs sent to players now\"},\"none\":\"No mod settings to lock\",\"noneHint\":\"Mods that register a config show up here.\",\"noMatch\":\"Nothing matches that.\",\"noSettings\":\"No settings\",\"showMod\":\"Show the configs of {name}\",\"showConfig\":\"Show the settings in {name}\",\"count\":\"{locked} of {total} locked\",\"lockThing\":\"Lock {name}\",\"kindCommon\":\"Shared\",\"kindServer\":\"Server\",\"kindClient\":\"Each player’s own\",\"kindCommonTip\":\"A config the server and every player read\",\"kindServerTip\":\"A config only the server reads\",\"kindClientTip\":\"A config each player keeps on their own PC; a player normally keeps their own values\",\"perWorld\":\"Per world\",\"perWorldTip\":\"This config has its own values for each world\",\"srcFile\":\"From the server’s file\",\"srcDefaults\":\"Defaults: no file on the server yet\",\"cfgError\":\"Can’t be read\",\"notOnServer\":\"Not on the server: players keep their own\",\"useMine\":\"Use my settings\",\"copied\":\"Copied {id} to the server\",\"copiedLater\":\"It shows here in a few seconds.\",\"hintPersonal\":\"The mod’s author: the player’s own choice\",\"hintPersonalWhy\":\"The mod’s author: the player’s own choice ({why})\",\"hintSynced\":\"Synced by the mod\",\"by\":{\"lockAll\":\"Locked because Lock all is on\",\"mod\":\"Set for the whole mod\",\"config\":\"Set for the whole config\",\"entry\":\"Set for this setting\",\"synced\":\"Locked because the mod syncs it\",\"never\":\"Kiln never locks this\",\"none\":\"Not locked: the player’s own\"},\"said\":{\"locked\":\"{name}: locked\",\"unlocked\":\"{name}: unlocked\",\"allOn\":\"All mod settings locked\",\"allOff\":\"Lock all is off\"},\"fileNote\":\"The rules are saved in {file}.\",\"cantRead\":\"Can’t read the server’s configs\"},\"content\":{\"kindItems\":\"Items\",\"kindRecipes\":\"Recipes\",\"kindLoot\":\"Loot\",\"kindDrops\":\"Drop tables\",\"title\":\"Content\",\"sub\":\"The game's items, recipes, loot and drop tables as Kiln sees them: what mods and data packs changed, and single values to try out.\",\"what\":\"Content tools\",\"tempTitle\":\"Changes made here are temporary\",\"tempBody\":\"They belong to Kiln.Admin and come off when it reloads or the server restarts. Some (stack sizes, recipes, item stats) also look different on players' unmodded games. For a lasting change, put it in a mod's {path} data pack.\",\"statRegistries\":\"Registries\",\"ready\":\"ready\",\"loadingState\":\"loading\",\"statLoot\":\"{n} with random loot\",\"statDrops\":\"{n} drop tables loaded\",\"statChanged\":\"Changed fields\",\"statChangedSub\":\"by mods, packs and here\",\"dataPacks\":\"Data packs\",\"statPacks\":\"{errors} errors · {conflicts} conflicts\",\"statPacksGuard\":\"{errors} errors · {conflicts} conflicts · stack guard on\",\"lookUp\":\"Look up\",\"newContent\":\"New content\",\"registry\":\"Registry\",\"pickPlaceholder\":\"Search entries by name\",\"anyOfCategory\":\"any item of category {category}\",\"languages\":\"Languages\",\"debugHint\":\"By the name players see or the game's own debug name; ids work too.\",\"lookEmpty\":\"Look something up\",\"lookEmptyHint\":\"Search above, then read and change its fields.\",\"readingName\":\"Reading {name}…\",\"untilReload\":\"until Kiln.Admin reloads or the server restarts\",\"changedTip\":\"At least one field differs from the game's value\",\"needs\":\"Needs\",\"makes\":\"Makes\",\"chance\":\"Chance\",\"weight\":\"Weight\",\"filterFieldsPlaceholder\":\"Filter fields…\",\"changeableOnly\":\"Changeable only\",\"changedOnly\":\"Changed only\",\"fieldsCount\":\"{n} of {total} fields\",\"now\":\"Now\",\"gameValue\":\"Game's value\",\"typeReadOnly\":\"{type} · read-only\",\"none\":\"(none)\",\"resetTip\":\"Take Kiln.Admin's change off (changes by other mods stay)\",\"backTo\":\"{name}.{path} back to {value}\",\"noFieldMatches\":\"No field matches\",\"first200\":\"The first 200 of {n}; filter to narrow it down.\",\"needNumber\":\"A number, please\",\"needWhole\":\"A whole number, please\",\"textMax\":\"Text up to 2000 characters\",\"setTemporary\":\"{entry}.{field} = {value} (temporary)\",\"fieldRule\":\"Field: a path like maxStackSize or equipment.slot\",\"singleSub\":\"This server's Kiln.Admin can't list fields yet: one field at a time\",\"fieldPlaceholder\":\"field (maxStackSize)\",\"read\":\"Read\",\"nowGame\":\"Now {value}, game's {original}\",\"newValue\":\"New value\",\"newValuePlaceholder\":\"new value\",\"packsApplied\":\"Data packs applied again\",\"packsSub\":\"Every mod's content/*.json\",\"reapplyTip\":\"Read every mod's content/*.json again and re-apply\",\"reapply\":\"Re-apply packs\",\"applied\":\"{n} applied\",\"errors\":\"{n} errors\",\"warnings\":\"{n} warnings\",\"noPacks\":\"No data packs\",\"noPacksHint\":\"No mod ships content/*.json.\",\"skipped\":\"Skipped: {list}\",\"conflicts\":\"Conflicts\",\"conflictsSub\":\"Two owners set one field; the later one wins\",\"conflict\":\"{winnerValue} from {winner} · beats {loserValue} from {loser}\",\"noConflicts\":\"No conflicts\",\"syncTitle\":\"Content sync to Kiln clients\",\"syncServing\":\"Serving state {state}: {fields} fields, {bytes} bytes in {parts} parts.\",\"syncNothing\":\"Nothing to send: no content changes need syncing right now.\",\"defsTitle\":\"New content from mods\",\"defsSub\":\"Items and recipes mods define (kiln.content definitions)\",\"defsTable\":\"Definitions\",\"basedOn\":\"Based on\",\"mod\":\"Mod\",\"noDefs\":\"No mod defines new content\",\"noDefsOp\":\"content_definitions is not available\"},\"permissions\":{\"title\":\"Permissions\",\"sub\":\"Who may use which mod features and commands. Kiln groups hold rules; players get groups through their server user group or one by one.\",\"tabGroups\":\"Groups\",\"tabCheck\":\"Check\",\"tabNodes\":\"Nodes\",\"readFailed\":\"Couldn't read the permissions\",\"everyNodeOf\":\"every node of {mod}\",\"everyNode\":\"every node (not console-only ones)\",\"noRules\":\"no rules\",\"denied\":\"denied\",\"allowed\":\"allowed\",\"removeRule\":\"Remove this rule\",\"node\":\"Node\",\"nodePlaceholder\":\"mymod.command.home or mymod.*\",\"allowOrDeny\":\"Allow or deny\",\"allow\":\"Allow\",\"deny\":\"Deny\",\"addRule\":\"Add rule\",\"groupRule\":\"Group names: 1 to 40 of A-Z a-z 0-9 _ : -\",\"created\":\"Created group {group}\",\"kilnGroups\":\"Kiln groups\",\"newGroup\":\"New group\",\"newGroupPlaceholder\":\"new group name\",\"create\":\"Create\",\"everyPlayerTip\":\"Every player is in it\",\"everyPlayer\":\"every player\",\"countsAdmin\":\"counts as admin\",\"groupAdminOn\":\"{group}: counts as admin\",\"groupAdminOff\":\"{group}: no longer admin\",\"defaultNoRemove\":\"The default group can't be removed\",\"removeGroupTitle\":\"Remove the group {group}?\",\"removeGroupBody\":\"Its rules go, and players and user groups lose their membership.\",\"removedGroup\":\"Removed group {group}\",\"inherits\":\"Inherits\",\"stopInheriting\":\"Stop inheriting\",\"noLongerInherits\":\"{group} no longer inherits {other}\",\"nothing\":\"nothing\",\"inherit\":\"Inherit\",\"nowInherits\":\"{group} now inherits {other}\",\"inheritAdd\":\"+ inherit…\",\"rules\":\"Rules\",\"removedRule\":\"{who}: removed {node}\",\"groupAllows\":\"{group}: allows {node}\",\"groupDenies\":\"{group}: denys {node}\",\"serverUserGroups\":\"Server user groups\",\"serverUserGroupsSub\":\"The password groups of enshrouded_server.json, mapped to Kiln groups\",\"userGroups\":\"User groups\",\"userGroup\":\"User group\",\"noRights\":\"no rights\",\"sameRights\":\"Same rights as {list}: Kiln can't tell them apart\",\"userGroupMapped\":\"User group {name} → {groups}\",\"noKilnGroup\":\"no Kiln group\",\"noUserGroups\":\"No user groups\",\"noUserGroupsHint\":\"The server config has no user groups.\",\"howItWorks\":\"A player's own rules come first, then their groups': their own, the ones their user group maps to, {group}, and what those inherit. The most specific rule wins (exact, then the longest {prefix}, then {star}); a deny wins a tie. No rule: the node's own level decides.\",\"kickBanAdmin\":\"Players whose user group may kick and ban count as admins.\",\"theFile\":\"The file\",\"reread\":\"Re-read permissions.json\",\"rereadNow\":\"Re-read now\",\"fileHint\":\"You can also edit it by hand: Kiln reads it again within a second.\",\"on\":\"on\",\"noPlayers\":\"No players\",\"noPlayersHint\":\"Players appear once they have joined while the launcher watched, or once they have rules.\",\"sidNote\":\"{sid} · note \\\"{note}\\\"\",\"checkNode\":\"Check a node…\",\"adminBadge\":\"admin\",\"ugVia\":\"{group} → {via}\",\"ugNone\":\"{group} (mapped to no Kiln group)\",\"ambiguous\":\"ambiguous: {list}\",\"orSep\":\" or \",\"noneMatches\":\"none matches these rights\",\"lastSeen\":\"Last seen {ago}\",\"takeOut\":\"Take out of this group\",\"left\":\"{who} left {group}\",\"onlyEveryone\":\"only the groups everyone gets\",\"addToGroup\":\"Add to group\",\"joined\":\"{who} joined {group}\",\"addToGroupOption\":\"+ add to group…\",\"ownRules\":\"Own rules\",\"playerAllowed\":\"{who}: allowed {node}\",\"playerDenied\":\"{who}: denyed {node}\",\"ownBeats\":\"A player's own rules beat every group rule.\",\"fromDefault\":\"the node's default: {level}\",\"fromPlayer\":\"the player's own rule\",\"fromGroup\":\"group {group}\",\"pickOrSid\":\"Pick a player or give a SteamID64.\",\"checkTitle\":\"Check a permission\",\"checkSub\":\"As Kiln decides it right now\",\"playerOption\":\"Player…\",\"nodeCheckPlaceholder\":\"node, e.g. mymod.command.home\",\"allowedCap\":\"Allowed\",\"deniedCap\":\"Denied\",\"forWho\":\"for {who}\",\"decidedBy\":\"Decided by\",\"ruleX\":\"rule {rule}\",\"noRuleMatched\":\"no rule matched\",\"nodeLevel\":\"Node level\",\"registered\":\"Registered nodes\",\"registeredSub\":\"What loaded mods ask for; commands register <mod>.command.<name>\",\"default\":\"Default\",\"what\":\"What\",\"checkMore\":\"Check…\",\"noNodes\":\"No nodes registered\"},\"teams\":{\"title\":\"Teams & PvP\",\"sub\":\"{n} of {max} teams. Teams own bases and locks, and decide who can hit whom when PvP is on.\",\"subCount\":{\"one\":\"{count} team. Teams own bases and locks, and decide who can hit whom when PvP is on.\",\"other\":\"{count} teams. Teams own bases and locks, and decide who can hit whom when PvP is on.\"},\"nameRule\":\"Team name: 1 to {max} characters, no control characters.\",\"colorRule\":\"The colour is #rrggbb.\",\"membersMax\":\"At most {max} members.\",\"leadersRule\":\"Every leader must be a member.\",\"mode\":{\"label\":\"PvP\",\"off\":\"Off\",\"everywhere\":\"Everywhere\",\"arenas\":\"PvP zones only\"},\"modeHint\":{\"off\":\"Players never hurt each other (the game's own rule).\",\"everywhere\":\"Players of different teams, and players with no team, can hurt each other anywhere but in safe zones.\",\"arenas\":\"Players can hurt each other only inside PvP zones, never in safe zones.\"},\"listTitle\":\"Teams\",\"listSub\":\"Members by Steam account; ★ marks a leader.\",\"add\":\"New team\",\"removed\":\"Team removed\",\"noneTitle\":\"No teams yet\",\"noneHint\":\"Make one here, or let players make their own with /team create.\",\"name\":\"Name\",\"byPlayer\":\"made by {name}\",\"members\":\"Members\",\"nobody\":\"Nobody\",\"online\":\"Online\",\"friendlyFire\":\"Friendly fire\",\"on\":\"On\",\"off\":\"Off\",\"edit\":\"Edit\",\"removeTitle\":\"Remove team {name}?\",\"removeBody\":\"Its bases and locks lose their owner and stay protected for admins only. Players keep everything they have.\",\"saved\":\"Saved {name}\",\"inOther\":\"{name} is in team {team}: take them out there first.\",\"editTitle\":\"Team {name}\",\"newTitle\":\"New team\",\"formSub\":\"A player is in one team at most.\",\"color\":\"Colour\",\"membersHint\":\"Leaders can invite and remove members and make other leaders with the /team commands.\",\"leader\":\"Leader\",\"addById\":\"Add by SteamID64\",\"pvpSaved\":\"PvP: {mode}\",\"pvpTitle\":\"PvP\",\"pvpSub\":\"Who can hurt other players. Safe zones always win; set them up on the Zones page.\",\"pvpUnavailable\":\"PvP cannot be turned on here\",\"pvpProblem\":\"PvP has a problem\",\"pvpOnTitle\":\"Turn PvP on ({mode})?\",\"pvpOnBody\":\"Players' weapon, arrow and spell hits will hurt other players. Area spells and summons do not hit players yet.\",\"turnOn\":\"Turn on\",\"playersMayCreate\":\"Players may make teams (/team create)\",\"pvpHint\":\"Checked every few steps from where players stand. Friendly fire is set per team.\",\"pvpStatus\":\"{pairs} hostile pair(s) now; {hits} hit(s) let through since the server started.\",\"nowTitle\":\"Players now\",\"nowSub\":\"Where each player stands for PvP right now.\",\"nowNone\":\"Nobody is online.\",\"player\":\"Player\",\"team\":\"Team\",\"solo\":\"No team\",\"where\":\"Where\",\"whereSafe\":\"Safe zone\",\"whereArena\":\"PvP zone\",\"whereOpen\":\"Open\",\"canHit\":\"Can be hit\",\"yes\":\"Yes\",\"no\":\"No\",\"cmdTitle\":\"Chat commands\",\"cmdSub\":\"Every player can use these; answers are private. Invites last {minutes} minutes.\",\"cmd\":{\"show\":\"your team, its members and your invites\",\"create\":\"make a team you lead (when players may make teams)\",\"invite\":\"invite an online player (leaders)\",\"join\":\"accept an invite\",\"decline\":\"decline an invite\",\"leave\":\"leave your team\",\"remove\":\"take a member out (leaders)\",\"lead\":\"make a member a leader too (leaders)\",\"list\":\"every team on the server\"}},\"bases\":{\"title\":\"Bases\",\"sub\":\"{n} base(s) in the world, {on} protected.\",\"kind\":{\"container\":\"Chests\",\"door\":\"Doors\",\"station\":\"Stations\",\"altar\":\"Flame Altars\",\"bed\":\"Beds\",\"switch\":\"Switches\",\"portal\":\"Portals\",\"npc\":\"NPCs\",\"creature\":\"Animals\",\"misc\":\"Other things\"},\"deny\":{\"interact\":\"Open & use\",\"loot\":\"Loot\",\"transfer\":\"Move items\",\"break\":\"Pick up / dismantle\",\"altar\":\"Flame Altar actions\",\"craft\":\"Craft\"},\"pickDeny\":\"Pick at least one thing the lock refuses.\",\"teamOrPlayers\":\"Give it to a team or to players, not both.\",\"slotsRule\":\"Slots: numbers from 0, like 0, 2-5.\",\"labelRule\":\"Label: up to {max} characters.\",\"teamOwner\":\"team {name}\",\"noOwner\":\"no owner\",\"footHint\":\"The game keeps no owner for a base: these owners are the server's own records, kept by each Flame Altar's id.\",\"listTitle\":\"Bases\",\"listSub\":\"Every base the game knows now, with its Flame Altars.\",\"noneTitle\":\"No bases\",\"noneHint\":\"A base appears when a player places a Flame Altar.\",\"name\":\"Base\",\"unnamed\":\"(no name)\",\"altarsCount\":{\"one\":\"{count} altar\",\"other\":\"{count} altars\"},\"altarsOf\":\"Flame Altars of {name}\",\"altarN\":\"Flame Altar {n}/{of}\",\"altarLevel\":\"Level {level}\",\"altarsNoList\":\"Positions and levels come with the Flame Altars list: it needs Kiln {version} or later on the server and a role that may read it.\",\"sortByName\":\"Sort by name\",\"gone\":\"gone\",\"where\":\"Where\",\"owner\":\"Owner\",\"founder\":\"Founder\",\"unknown\":\"not known\",\"protection\":\"Protection\",\"protected\":\"Protected\",\"open\":\"Open\",\"edit\":\"Edit\",\"saved\":\"Saved {name}\",\"noOwnerTitle\":\"Protect a base with no owner?\",\"noOwnerAdmins\":\"Only admins will be able to use what you make private.\",\"noOwnerBody\":\"Nobody will be able to use what you make private.\",\"protectAnyway\":\"Protect anyway\",\"editTitle\":\"Base {name}\",\"formSub\":\"Protection is off until you turn it on here.\",\"ownerTeam\":\"Owner team\",\"noTeam\":\"No team\",\"ownerPlayers\":\"Owner players\",\"addPlayer\":\"Add a player\",\"founderHint\":\"Recorded when a player places the altar while the server runs; you can set it.\",\"protectOn\":\"Protected\",\"buildMembers\":\"Only the owners may build, dismantle and dig inside\",\"private\":\"Private to the owners\",\"privateHint\":\"Strangers cannot open or use these inside the base.\",\"transfer\":\"Strangers cannot move items into or out of private chests\",\"altarActions\":\"Strangers cannot use the Flame Altar's actions\",\"adminsToo\":\"Admins may too\",\"stockHint\":\"Crafting takes from the base's storage without opening a chest: with chests or stations private, strangers cannot craft inside. A locked chest in a base whose stations are open still feeds their crafts.\",\"buildFreeHint\":\"Admins who want to build without materials can use Creative's building costs effect.\",\"offHint\":\"Not protected: anyone may build and use things here, as in the game.\",\"locksTitle\":\"Locked objects\",\"locksSub\":\"{n} of {max}. Found again after a restart by what they are and where they stand.\",\"locksCount\":{\"one\":\"{count} locked object. Found again after a restart by what they are and where they stand.\",\"other\":\"{count} locked objects. Found again after a restart by what they are and where they stand.\"},\"lockNew\":\"Lock an object\",\"noLocks\":\"Nothing locked\",\"noLocksHint\":\"Lock a chest, a door or any prop by its entity id.\",\"object\":\"Object\",\"refuses\":\"Refuses strangers\",\"slotsShort\":\"slots {list}\",\"state\":\"State\",\"locked\":\"Locked\",\"missing\":\"Not found\",\"unlocked\":\"Unlocked\",\"unlockTitle\":\"Unlock {name}?\",\"unlockBody\":\"Anyone will be able to use it again.\",\"unlock\":\"Unlock\",\"lockSaved\":\"Locked\",\"needEntity\":\"Give the entity id.\",\"needTemplate\":\"Give the template's GUID and the position (x, y, z).\",\"lockEditTitle\":\"Lock: {name}\",\"lockNewTitle\":\"Lock an object\",\"lockSub\":\"Strangers are refused what you tick, before any zone.\",\"byEntity\":\"By entity id\",\"entity\":\"Entity\",\"entityHint\":\"Pick one of the world's chests below. For anything else (a chest a player built, a door, a prop) type its id: the server lists no such objects by place, the map and the world's chests show the id.\",\"template\":\"Template GUID\",\"position\":\"Position\",\"slots\":\"Only these slots\",\"slotsHint\":\"For item moves: these slots are the owners'; empty means every slot.\",\"allSlots\":\"every slot\",\"label\":\"Label\",\"labelHint\":\"Shown to a refused player.\",\"lock\":\"Lock\",\"labelled\":\"Named {label}\",\"labelCleared\":\"Name cleared\",\"chestLabelTitle\":\"Name a chest\",\"chestLabelSub\":\"The game's own rename: players see it in the game.\",\"labelClears\":\"empty clears the name\",\"rename\":\"Rename\",\"unavailable\":\"Bases cannot be read here\",\"entityWhy\":\"This server can't list objects near a spot (its Kiln.Admin has no world_chests, or your role can't use it), so the id is typed. The map and the world's chests show it.\",\"nearTitle\":\"World chests near\",\"nearPlayer\":\"World chests near {name}\",\"nearHint\":\"Pick a player or a spot: the world's chests within 64 m are listed.\",\"nearNobody\":\"Nobody is in the world to look near.\",\"nearLooking\":\"Looking…\",\"nearNone\":\"No chest within 64 m of there.\",\"nearChest\":\"Chest\",\"nearNotLoaded\":\"not loaded\",\"nearNotLoadedTip\":\"Nobody is near it, so it has no entity now: stand next to it and look again.\",\"nearOpened\":\"opened\",\"nearLooted\":\"looted\"},\"powers\":{\"title\":\"Powers\",\"endsOnLeave\":\"Every power ends when the player leaves.\",\"noOp\":\"This Kiln.Admin has no powers ops (Kiln 0.2.0-dev.31.33 or later).\",\"failed\":\"Could not change {name}'s powers\",\"god\":\"God\",\"godHint\":\"No damage from anything.\",\"stamina\":\"Stamina\",\"staminaHint\":\"Stamina never runs out.\",\"mana\":\"Mana\",\"manaHint\":\"Mana never runs out.\",\"noFall\":\"No fall damage\",\"noFallHint\":\"Falls from any height do nothing.\",\"aura\":\"Heal aura\",\"auraHint\":\"Players within 12 m regain 4 % of their health every 2 s.\",\"healNow\":\"Heal now\",\"healed\":\"{name} healed\"},\"itemEdits\":{\"noOp\":\"This Kiln.Admin has no item edit ops (Kiln 0.2.0-dev.31.33 or later).\",\"item\":\"Item\",\"itemHint\":\"The item's Kiln id, as the items registry names it.\",\"field\":\"Field\",\"pickField\":\"Pick a field\",\"value\":\"Value\",\"range\":\"{min} to {max}\",\"yes\":\"Yes\",\"no\":\"No\",\"save\":\"Save edit\",\"saved\":\"Saved edits\",\"appliedNow\":\"It applies now, and again at every start.\",\"atRestart\":\"It applies at the next restart, and at every start after it.\",\"when\":\"Applies\",\"revert\":\"Revert\",\"reverted\":\"Edit reverted\",\"revertRestart\":\"The game's value comes back at the next restart.\",\"none\":\"No saved edits.\",\"applies\":{\"now\":\"now\",\"worldLoad\":\"at world load\",\"restart\":\"at restart\"}},\"progressionRules\":{\"noOp\":\"This Kiln.Admin has no progression rule ops (Kiln 0.2.0-dev.31.33 or later).\",\"levelCap\":\"Level cap\",\"points\":\"Skill points per level\",\"games\":\"the game's\",\"running\":\"This start runs with {n}.\",\"skillCost\":\"Skill unlocks cost\",\"skillCostHint\":\"For everyone. Players need Kiln on their game for its skill screen to allow the cheaper unlocks.\",\"normal\":\"Normal\",\"half\":\"Half\",\"free\":\"Free\"}}"),
 	deck: /* @__PURE__ */ JSON.parse("{\"shared\":{\"addAgain\":\"Add again\",\"adding\":\"Adding\",\"beta\":\"Beta {beta}\",\"change\":\"Change\",\"checking\":\"Checking\",\"closeGameFirst\":\"Close the game first\",\"closeGameFirstDot\":\"Close the game first.\",\"desktopUi\":\"Desktop UI\",\"home\":\"Home\",\"installKiln\":\"Install Kiln\",\"isOn\":\"{name} is on\",\"kilnNotInGame\":\"Kiln is not in the game yet.\",\"kilnNotInstalled\":\"Kiln not installed\",\"modsOn\":{\"one\":\"{count} mod on\",\"other\":\"{count} mods on\"},\"modsOnOff\":{\"one\":\"{count} mod on, {off} off\",\"other\":\"{count} mods on, {off} off\"},\"noGame\":\"No game yet.\",\"off\":\"Off\",\"on\":\"On\",\"places\":\"Places\",\"read\":\"Read\",\"reading\":\"Reading…\",\"starting\":\"Starting\",\"steamSetting\":\"One Steam setting\",\"steamUpdating\":\"Steam is updating the game\",\"testBuild\":\"Test build {beta} of {current}\",\"up\":\"Up\",\"updateTo\":\"Update to {version}\",\"whatFailed\":\"{what} failed\"},\"modeCard\":{\"title\":\"Steam Deck\",\"open\":\"Open Deck mode\",\"startIn\":\"Start in\",\"auto\":\"Auto\",\"deck\":\"Deck mode\",\"desktop\":\"Desktop\",\"forced\":\"This start: {flag}.\",\"found\":\"Steam Deck found ({signals}).\",\"notFound\":\"No Steam Deck found.\"},\"app\":{\"tabs\":{\"home\":\"Home\",\"mods\":\"Mods\",\"addMods\":\"Add mods\",\"catalog\":\"Catalog\",\"kiln\":\"Kiln\",\"editor\":\"Editor\",\"help\":\"Help\",\"settings\":\"Settings\"},\"docTitle\":\"{tab} · Kiln\",\"select\":\"Select\",\"openingEditor\":\"Opening the save editor…\",\"startingPct\":\"Starting · {pct}%\",\"startingLeft\":\"Starting · {left}\",\"stateTime\":\"{state} {time}\",\"tabsAria\":\"Deck tabs\",\"previousTab\":\"Previous tab\",\"nextTab\":\"Next tab\",\"buttonsAria\":\"Buttons\",\"move\":\"Move\",\"menu\":\"Menu\",\"here\":\"here\",\"quitKiln\":\"Quit Kiln\"},\"ui\":{\"hold\":\"Hold\",\"wentWrong\":\"Something went wrong\",\"wentWrongTimes\":\"Something went wrong ({count} times)\",\"titleTimes\":\"{title} ({count} times)\"},\"status\":{\"noStart\":\"No start with Kiln yet\",\"lastVanilla\":\"Last start: vanilla\",\"safeIdle\":\"Safe idle: {reason}\",\"listUnreadable\":\"Mod list unreadable: no mods loaded\",\"lastNoMods\":\"Last start: without mods\",\"bootedFailed\":\"Booted, {count} failed\",\"bootedErrors\":{\"one\":\"Booted, {count} error\",\"other\":\"Booted, {count} errors\"},\"bootedClean\":\"Booted, no errors\",\"bytes\":\"{n} B\",\"kb\":\"{n} KB\",\"mb\":\"{n} MB\",\"justNow\":\"just now\",\"minAgo\":\"{n} min ago\",\"hoursAgo\":\"{n} h ago\",\"daysAgo\":\"{n} days ago\"},\"kinds\":{\"kiln\":\"Kiln mod\",\"native\":\"Native mod\",\"plugin\":\"Plugin\",\"emf\":\"EMF mod\",\"modpack\":\"Modpack\",\"runtime\":\"Kiln runtime\",\"bareDll\":\"DLL mod\",\"unknown\":\"Mods\",\"eml\":\"EML mod\",\"xhl\":\"XHL companion (requires XHL-Core)\",\"shroudforge\":\"ShroudForge mod\",\"set\":\"SET mod\",\"enshwick\":\"Enshwick mod\",\"greeneye\":\"Greeneye mod\",\"shroudtopia\":\"Shroudtopia mod\",\"flame\":\"Flame mod\",\"shroudlink\":\"shroudlink mod\",\"ember\":\"Ember mod (doesn't run yet)\",\"dllmod\":\"Enshrouded ModLoader mod\",\"proxy\":\"Loader\",\"data\":\"Game data\",\"save\":\"Save file\",\"reshade\":\"ReShade preset\",\"cheatTable\":\"Cheat table\",\"asi\":\"ASI plugin\",\"addon\":\"Add-on\"},\"dialogs\":{\"loaded\":\"{name} is loaded\",\"noneLoaded\":\"No profile is loaded\",\"profile\":\"Profile\",\"profileMods\":{\"one\":\"{count} mod\",\"other\":\"{count} mods\"},\"profileModsFor\":{\"one\":\"{count} mod · for {server}\",\"other\":\"{count} mods · for {server}\"},\"loadedWord\":\"Loaded\",\"load\":\"Load\",\"noProfile\":\"No profile\",\"noProfileSub\":\"The game folder decides: its mods load as they are\",\"closeToSwitch\":\"Close the game to switch.\",\"listNotPrepared\":\"Kiln installed, but your mod list could not be prepared\",\"updateKiln\":\"Update Kiln?\",\"installKiln\":\"Install Kiln?\",\"noRuntime\":\"No Kiln runtime in this launcher.\",\"playOnce\":\"Play once\",\"withoutMods\":\"Without mods\",\"withoutModsSub\":\"Kiln runs, no mods load\",\"play\":\"Play\",\"vanilla\":\"Vanilla\",\"vanillaSub\":\"No Kiln. Use another character.\",\"gameFound\":\"Game found\",\"findGameAria\":\"Find the game folder\",\"findGame\":\"Find Enshrouded\",\"useFolder\":\"Use this folder\",\"noFolders\":\"No folders here.\",\"modpackInstalled\":\"Modpack installed\",\"modpackTitle\":\"Install this modpack?\",\"runsCode\":\"It runs code on your PC\",\"quitTitle\":\"Quit Kiln?\",\"quit\":\"Quit\",\"unsavedNamed\":\"Your changes to {name} in the save editor are not saved.\",\"unsaved\":\"Your changes to the character in the save editor are not saved.\",\"busy\":\"The save editor is writing a save right now. Wait until it is done before you quit.\"},\"dataFolder\":{\"title\":\"Data folder\",\"restarting\":\"Restarting\",\"moved\":\"Data folder moved\",\"restartKiln\":\"Restart Kiln\",\"restart\":\"Restart\",\"moving\":\"Moving the data folder\",\"canceling\":\"Canceling\"},\"home\":{\"looking\":\"Looking\",\"lookingSub\":\"for Enshrouded\",\"findGame\":\"Find game\",\"findGameSub\":\"In your Steam libraries\",\"play\":\"Play\",\"checkingGame\":\"Checking the game\",\"updating\":\"Updating\",\"installing\":\"Installing\",\"intoFolder\":\"Kiln goes into the game folder\",\"shroudforge\":\"ShroudForge\",\"shroudforgeSub\":\"Kiln can take over: switch in the desktop UI\",\"install\":\"Install\",\"waitingKiln\":\"Waiting for Kiln\",\"gameNotFound\":\"Game not found\",\"shroudforgeHere\":\"ShroudForge is in this game\",\"kilnFromBeta\":\"Kiln {version} · from the beta, Play installs {to}\",\"kilnUpdateReady\":\"Kiln {version} · update ready\",\"kilnVersion\":\"Kiln {version}\",\"build\":\"Enshrouded · build {build}\",\"modsLabel\":\"Mods\",\"profile\":\"· Profile: {name}\",\"lastBoot\":\"Last boot\",\"sfModsFailed\":\"mods did not load\",\"sfPassFailed\":\"startup pass failed\",\"sfModSkipped\":{\"one\":\"one mod left out, the others loaded\",\"other\":\"{count} mods left out, the others loaded\"},\"sfWhy\":\"ShroudForge: why, and what to do\",\"pickFolder\":\"Pick folder\",\"updateKiln\":\"Update Kiln\",\"how\":\"How\",\"steamSettingAsi\":\"One Steam setting for Ultimate ASI Loader\",\"notLoading\":\"Kiln is not loading\",\"mouthAria\":\"{word}: {sub}\",\"sfModsTitle\":\"ShroudForge mods did not load\",\"sfPassTitle\":\"ShroudForge's startup pass failed\",\"sfSkippedTitle\":\"ShroudForge left a mod out\"},\"mods\":{\"notTaken\":\"not taken\",\"notTakenTitle\":\"The Library did not take {name}\",\"couldNotAdd\":\"Could not add {name}\",\"switchedOn\":{\"one\":\"Switched {count} mod on\",\"other\":\"Switched {count} mods on\"},\"switchedOff\":{\"one\":\"Switched {count} mod off\",\"other\":\"Switched {count} mods off\"},\"skippedWhy\":\"{count} skipped: {why}.\",\"cantUndo\":\"Can't undo that\",\"undoKept\":\"Undo kept later changes\",\"undoKeptDetail\":{\"one\":\"{count} mod was switched since.\",\"other\":\"{count} mods were switched since.\"},\"unselect\":\"Unselect\",\"selected\":\"{count} selected\",\"cooking\":\"Cooking\",\"cookAgain\":\"Cook again\",\"noProfile\":\"No profile is loaded: the mods in the game folder load as they are.\",\"notReadable\":\"Your mods are not readable: {error}\",\"reading\":\"Reading your mods.\",\"appliesNext\":\"{mods} · applies at the next start\",\"gameFolder\":\"Game folder\",\"showAll\":\"Show all mods\",\"loadKind\":\"Load {kind} mods\",\"foundAria\":\"{name}: in the game folder, {note}\",\"foundAriaSelected\":\"{name}: in the game folder, {note}, selected\",\"turnOff\":\"Turn off\",\"turnOn\":\"Turn on\",\"ariaOn\":\"{name}: on\",\"ariaOff\":\"{name}: off\",\"ariaOnSelected\":\"{name}: on, selected\",\"ariaOffSelected\":\"{name}: off, selected\",\"selectedAria\":\"Selected mods\",\"switchOn\":\"Switch on\",\"switchOff\":\"Switch off\",\"of\":\"{n} of {total}\",\"ofSkipped\":\"{n} of {total} · {skipped} skipped: {why}\",\"removeEllipsis\":\"Remove…\",\"clear\":\"Clear\",\"unselectAll\":\"Unselect all {count}\",\"removeManyTitle\":{\"one\":\"Remove {count} mod?\",\"other\":\"Remove {count} mods?\"},\"removedMany\":{\"one\":\"Removed {count} mod\",\"other\":\"Removed {count} mods\"},\"removedLeft\":\"Removed {removed}, {left} left\",\"nothingRemoved\":\"Nothing removed\",\"leftDetail\":{\"one\":\"{lines} It is out of your list and still in the Library.\",\"other\":\"{lines} They are out of your list and still in the Library.\"},\"removeCount\":\"Remove {count}\",\"checkingUses\":\"Checking what uses them.\",\"checkFailed\":\"Kiln could not check what else uses some of them ({error}).\",\"filesLeave\":\"Their files leave the Library.\",\"toRemoveAria\":\"Mods to remove\",\"listsItToo\":{\"one\":\"· {names} lists it too\",\"other\":\"· {names} list it too\"},\"removeTitle\":\"Remove {name}?\",\"removed\":\"Removed {name}\"},\"catalog\":{\"filterKiln\":\"Kiln mods\",\"filterAll\":\"All Enshrouded\",\"filterInstalled\":\"Installed\",\"sortEndorsed\":\"Most endorsed\",\"sortUpdated\":\"Recently updated\",\"sortName\":\"Name\",\"installed\":\"Installed\",\"asking\":\"Asking Nexus Mods…\",\"signInToFind\":\"Sign in to Nexus Mods to find Kiln mods\",\"say\":\"{filter} · {sort} · {total}\",\"sayLooking\":\"{filter} · {sort} · {total} · looking at {more} more\",\"signIn\":\"Sign in to Nexus Mods\",\"showAll\":\"Show all Enshrouded mods\",\"more\":\"More\",\"nothingInstalled\":\"Nothing installed from Nexus Mods yet.\",\"noModsYet\":\"No mods here yet.\",\"opened\":\"Opened on Nexus Mods\",\"mod\":\"Mod\",\"adding\":\"Adding…\",\"openOnNexus\":\"Open on Nexus Mods\",\"updateReady\":\"Update ready: {version}\",\"installedVersion\":\"Installed {version}\",\"needs\":\"Needs {mods}\",\"needInstalled\":\"{name} (installed)\",\"freeAccounts\":\"Free accounts download on the site.\",\"added\":\"Added {name}\",\"inListOff\":\"{name} is in your list, off\",\"get\":\"Get {name}\",\"typeNative\":\"Native\",\"typeEmf\":\"EMF\",\"typeDll\":\"DLL\",\"typeModpack\":\"Modpack\"},\"help\":{\"addXinput\":\"Add xinput9_1_0\",\"needed\":\"Needed for this game\",\"alreadySet\":\"Already set\",\"notNeeded\":\"Not needed with your Proton\",\"loadedWithout\":\"Kiln loaded without it on your last start.\",\"screenAction\":\"Screen's action\",\"scroll\":\"Scroll\",\"asiNeeds\":\"Ultimate ASI Loader and its .asi plugins may not start under Valve’s Proton without xinput9_1_0 set to native, builtin. Add the full option below; GE-Proton loads the loader without it.\",\"ifNotLoading\":\"If Kiln does not load with your Proton build, add this to Enshrouded's launch options. GE-Proton 11-11 and newer, and Valve's Proton 11, load it without this setting.\",\"steamStep1\":\"Press the {steam} button, open {library}.\",\"library\":\"Library\",\"steamStep2\":\"Select {game}, press the {gear} (or the Menu button {glyph}), then {properties}.\",\"gear\":\"gear\",\"properties\":\"Properties\",\"steamStep3\":\"In {general}, select {launchOptions}.\",\"general\":\"General\",\"launchOptions\":\"Launch Options\",\"steamStep4\":\"Type the line above. {keys} opens the keyboard.\",\"steamStep5\":\"Back out. The next Play uses it.\",\"neverChanges\":\"Kiln never changes Steam's settings itself.\",\"notLoadingTitle\":\"Kiln not loading?\",\"homeSaysNoKiln\":\"Home says {noKiln} when the game runs but Kiln didn't load into it. Close the game, check the launch option above, and play again.\",\"noKiln\":\"No Kiln\",\"sendUs\":\"Still no Kiln? Send us, from the game folder: {proxyLog} (no such file: Steam never loaded Kiln) and {kilnLog}, and the launcher's log ({launcherLogs}), with your Proton version and Game or Desktop Mode.\",\"gameModeTitle\":\"Kiln in Game Mode\",\"gameModeStep1\":\"Press {steam}, {power}, {toDesktop}.\",\"power\":\"Power\",\"switchToDesktop\":\"Switch to Desktop\",\"gameModeStep2\":\"Open Steam. In {library}, choose {addGame} (bottom left), then {addNonSteam}.\",\"addGame\":\"Add a game\",\"addNonSteam\":\"Add a Non-Steam Game\",\"gameModeStep3\":\"{browse} to the Kiln Launcher AppImage, tick it, {addSelected}.\",\"browse\":\"Browse\",\"addSelected\":\"Add Selected Programs\",\"gameModeStep4\":\"Back in Game Mode it is in {library}, {nonSteam}. Deck mode opens by itself.\",\"nonSteam\":\"Non-Steam\",\"layout\":\"Controller layout: Steam's default {gamepad} template. Optional launch option: {flag}.\",\"gamepad\":\"Gamepad\",\"controls\":\"Controls\",\"touch\":\"The touchscreen works everywhere. Keyboard: arrows, Enter, Escape, Q and E for tabs.\"},\"addMods\":{\"fileMods\":\"{file} ({count} mods)\",\"noGame\":\"No game yet\",\"installFirst\":\"Install Kiln first\",\"notAdded\":\"Not added\",\"addedOn\":\"Added and switched on\",\"alreadyOn\":\"Already on\",\"addedOff\":\"Added, switched off\",\"nothingAdded\":\"Nothing was added\",\"addedOne\":\"Added {name}\",\"addedMany\":\"Added {count} mods\",\"updatedOne\":\"Updated {name}: {from} → {to}\",\"updatedName\":\"Updated {name}\",\"updatedMany\":\"Updated {count} mods\",\"addedAndUpdated\":\"{added} added, {updated} updated\",\"needs\":\"Needs {ids}\",\"alreadyOne\":\"{name} already on\",\"alreadyMany\":\"{count} mods already on\",\"noProfileLoaded\":\"No profile is loaded in this game: load one in Settings\",\"nothingToAdd\":\"Nothing to add\",\"modsHere\":{\"one\":\"{count} mod here\",\"other\":\"{count} mods here\"},\"noModsHere\":\"No mods here\",\"listAria\":\"Mods and folders\"},\"kiln\":{\"readingFolder\":\"Reading the game folder.\",\"inGame\":\"Kiln {version} is in the game.\",\"shroudforge\":\"ShroudForge is in this game. Switch in the desktop UI to install Kiln.\",\"whatDone\":\"{what} done\",\"factsAria\":\"Kiln in the game\",\"version\":\"Version\",\"none\":\"None\",\"updated\":\"Updated\",\"installed\":\"Installed\",\"files\":\"Files\",\"filesChanged\":\"{files}, {changed} changed\",\"runsOn\":\"Runs on\",\"uninstall\":\"Uninstall\",\"removed\":\"Kiln removed\",\"holdUninstall\":\"Hold to uninstall\",\"upToDate\":\"Up to date.\"},\"settings\":{\"auto\":\"Auto\",\"deckMode\":\"Deck mode\",\"desktop\":\"Desktop\",\"glyphDeck\":\"Steam Deck\",\"glyphXbox\":\"Xbox\",\"notSignedIn\":\"Not signed in\",\"updateFailed\":\"Update failed\",\"ready\":\"{version} ready\",\"downloading\":\"Downloading\",\"available\":\"{version} available\",\"checkFailed\":\"Check failed\",\"upToDate\":\"Up to date\",\"desktopSub\":\"Mouse and keyboard, every page\",\"switch\":\"Switch\",\"startIn\":\"Start in\",\"deckOnDevice\":\"Deck mode on this device\",\"desktopOnDevice\":\"Desktop on this device\",\"fire\":\"Animated fire\",\"fireSoftware\":\"Off: the launcher draws without the GPU\",\"fireNoWebgl\":\"Off for this start: KILN_LAUNCHER_NO_WEBGL\",\"glyphs\":\"Button glyphs\",\"fullscreen\":\"Fullscreen\",\"updates\":\"Launcher updates\",\"check\":\"Check\",\"launcherVersion\":\"Kiln Launcher {version}\",\"channel\":\"Channel\",\"switchBack\":\"Switch back\",\"newVersions\":\"New versions\",\"testBuilds\":\"Test builds\",\"testBuildsSub\":\"A launcher from the download page can switch to them\",\"downloadPage\":\"Download page\",\"signOut\":\"Sign out\",\"signIn\":\"Sign in\",\"signInUnavailable\":\"Sign-in is not available in this build.\",\"signedIn\":\"Signed in\",\"profileSub\":\"A saved set of mods and their switches; Mods shows the loaded one\",\"otherFolder\":\"Other folder\",\"notesSwitch\":\"Notes about mod folders\",\"notesSwitchSub\":\"Each note shows once when it is new. Off: only a folder that may still run a mod you switched off\",\"modNotes\":\"Mod notes\",\"modNotesSub\":\"What Kiln last said about your mod folders\",\"footVersions\":\"Launcher {launcher} · Kiln {kiln}\",\"noDeckFound\":\"no Steam Deck found\",\"notesTitle\":\"Notes about your mod folders\",\"restartNow\":\"Restart now\",\"later\":\"Later\",\"openDownloadPage\":\"Open the download page\",\"switchBackRestore\":\"Switch back, put back my setup\",\"readyTitle\":\"Ready: {version}\",\"restoreGoes\":\"Your profiles and settings from before the beta go back before the restart.\",\"settingsStay\":\"Your current profiles and settings stay.\",\"noCopy\":\"No complete copy from before the beta: {warnings}\",\"downloadingDots\":\"Downloading…\",\"upscaler\":\"Upscaler behind the game's FSR 3\",\"upscalerNow\":\"Upscaler now\"}}"),
 	mods: /* @__PURE__ */ JSON.parse("{\"engines\":{\"unreadable\":\"Could not read {path}: {reason}.\",\"truncated\":\"A folder in the game folder has more entries than Kiln lists.\",\"pluginsTitle\":\"Engine plugins\",\"pluginsSub\":\"Each one's state file from the last start.\",\"folderTitle\":\"In the game folder\",\"folderSub\":\"Other loaders next to the game.\",\"chainHint\":\"The DLLs chain.ini loads, and which load after Kiln and ShroudForge: {link}.\",\"facts\":\"Kiln runs other loaders' mods with its engine plugins; XHL companions run only through XHL-Core, installed separately; Ember mods are kept but do not run yet.\"},\"tabs\":{\"native\":\"Native and DLLs\",\"order\":\"Load order\",\"engines\":\"Engines\",\"configs\":\"Configs\"},\"order\":{\"hintXhl\":\"XHL-Core, installed separately, loads these; Kiln never runs their DLLs.\",\"hintEmber\":\"Kept, but they do not run yet: Ember has published no mod ABI.\",\"dllmainTitle\":\"In the proxy, before Kiln\",\"dllmainHint\":\"Native mods of the dllmain phase, with the DLLs chain.ini loads.\",\"earlyTitle\":\"As Kiln starts\",\"earlyHint\":\"Native mods of the early phase. They run in safe idle too.\",\"pluginsTitle\":\"Kiln's plugins\",\"pluginsHint\":\"Kiln plugins, and the plugins that run other loaders' mods; each starts its own mods.\",\"bootTitle\":\"After the plugins\",\"bootHint\":\"Native mods of the boot phase.\",\"menuTitleClient\":\"At the main menu\",\"menuTitleServer\":\"When the server world starts\",\"menuHint\":\"Kiln mods, in the order Kiln resolves from what each needs and comes after.\",\"worldTitleClient\":\"With your world\",\"worldTitleServer\":\"At the first world\",\"worldHintClient\":\"When you play alone or friends join you: Kiln mods for the server side, and native mods of the world phase.\",\"worldHintServer\":\"Native mods of the world phase.\",\"folderTitle\":\"From the game folder\",\"folderHint\":\"The game, or the mod's own loader, loads these: packages Kiln places there when it activates the profile, and mods put there by hand.\",\"placedByKiln\":\"Placed by Kiln\",\"gameFolder\":\"Game folder\",\"asideHintCopy\":\"Mods of every kind, as a start brings them up. Native mods keep their order inside a phase: drag them on Native and DLLs. Kiln copies its own mods into the game's kiln/profiles folder.\",\"asideHintLibrary\":\"Mods of every kind, as a start brings them up. Native mods keep their order inside a phase: drag them on Native and DLLs. Kiln mods load from Kiln's Library, so they are not copied into the game folder; other loaders' mods are placed where their loader reads them.\",\"orderInPhase\":\"Order in its phase\",\"showInList\":\"Show in the list\",\"loadsNum\":\"loads {num}.\",\"onClient\":\"Load order on a client\",\"onServer\":\"Load order on a server\",\"kindMods\":\"{kind} mods\",\"kilnPlugins\":\"Kiln plugins\",\"byPlugin\":\"{group}, by {plugin}\",\"withHint\":\"{group}. {hint}\",\"notLoadingTitle\":\"On, but not loading\",\"notLoadingHint\":\"Each says why.\",\"offTitle\":\"Off\",\"offHint\":\"Light one and it takes its place above.\",\"noMods\":\"No mods yet.\",\"loadOrderFor\":\"Load order for\",\"client\":\"Client\",\"server\":\"Server\",\"loadsClient\":{\"one\":\"{count} mod load on a client.\",\"other\":\"{count} mods load on a client.\"},\"loadsServer\":{\"one\":\"{count} mod load on a server.\",\"other\":\"{count} mods load on a server.\"},\"notLoadingCount\":\"{count} on but not loading.\",\"copyModList\":\"Copy mod list\",\"copied\":\"Copied\",\"copiedTitle\":\"Mod list copied\",\"copiedDetail\":{\"one\":\"{count} mod copied to the clipboard.\",\"other\":\"{count} mods copied to the clipboard.\"},\"copyFailed\":\"Could not copy the mod list\",\"noClipboard\":\"No clipboard is available here.\"},\"list\":{\"inGameFolder\":\"In the game folder\",\"moreFor\":\"More for {name}\",\"switchOff\":\"Switch off\",\"switchOn\":\"Switch on\",\"iconTurnOff\":\"Turn off {name}\",\"iconTurnOn\":\"Turn on {name}\",\"windowsDll\":\"Windows DLL\",\"replaceDllTitle\":\"Replace DLL\",\"replacedDll\":\"Replaced DLL of {name}\",\"confirmReplacement\":\"Confirm replacement?\",\"replaceDllFailed\":\"Could not replace DLL of {name}\",\"openDllFailed\":\"Could not open DLL\",\"loadProfileFirst\":\"Load a profile in Settings to switch mods\",\"bulkOnFiltered\":{\"one\":\"Switches on {count} mod of the {total} the filter shows.\",\"other\":\"Switches on {count} mods of the {total} the filter shows.\"},\"bulkOnAll\":{\"one\":\"Switches on {count} mod of the {total} in the list.\",\"other\":\"Switches on {count} mods of the {total} in the list.\"},\"bulkOffFiltered\":{\"one\":\"Switches off {count} mod of the {total} the filter shows.\",\"other\":\"Switches off {count} mods of the {total} the filter shows.\"},\"bulkOffAll\":{\"one\":\"Switches off {count} mod of the {total} in the list.\",\"other\":\"Switches off {count} mods of the {total} in the list.\"},\"everyOnFiltered\":\"Every mod the filter shows is on already.\",\"everyOnAll\":\"Every mod in the list is on already.\",\"everyOffFiltered\":\"Every mod the filter shows is off already.\",\"everyOffAll\":\"Every mod in the list is off already.\",\"cantSwitch\":\"{count} can't be switched: {why}.\",\"leftOut\":\"{count} left out: {why}.\",\"switchedOn\":{\"one\":\"Switched {count} mod on\",\"other\":\"Switched {count} mods on\"},\"switchedOff\":{\"one\":\"Switched {count} mod off\",\"other\":\"Switched {count} mods off\"},\"listNotOpen\":\"the mods list is not open\",\"cantUndo\":\"Can't undo that\",\"cantUndoDetail\":\"{why}. Switch the mods in the list instead.\",\"undoKept\":\"Undo kept later changes\",\"undoKeptDetail\":{\"one\":\"{count} mod was switched since.\",\"other\":\"{count} mods were switched since.\"},\"skipped\":\"{count} skipped: {why}.\",\"selOn\":\"Switches on {count} of the {total} selected.\",\"selOff\":\"Switches off {count} of the {total} selected.\",\"selEveryOn\":\"Every selected mod that has a switch is on already.\",\"selEveryOff\":\"Every selected mod that has a switch is off already.\",\"closeGameFirst\":\"Close the game first\",\"selRemove\":\"Removes {count} of the {total} selected.\",\"addMods\":\"Add mods\",\"openFilesFailed\":\"Could not open files\",\"libraryRefused\":\"The Library did not take {name}\",\"isOn\":\"{name} is on\",\"writtenToGame\":\"Written to the game.\",\"addFailed\":\"Could not add {name}\",\"loadDropins\":\"Load the game-folder {kind} mods\",\"addToMyMods\":\"Add to my mods\",\"openFolder\":\"Open folder\",\"openFolderHint\":\"Opens the mod's own folder in the game, where its settings and ini files are\",\"openLibraryNoFolderHint\":\"Opens the Library's copy of this mod: it is not installed in a folder of its own in the game\",\"openLibrary\":\"Open library copy\",\"openLibraryHint\":\"Opens the Library's copy of this mod, as it was added\",\"openGameFolder\":\"Open game folder\",\"openGameFolderHint\":\"Opens the game folder, where this mod can write settings and ini files next to enshrouded.exe\",\"replaceDllMenu\":\"Replace DLL…\",\"settings\":\"Settings\",\"configs\":\"Configs\",\"cookAgain\":\"Cook again\",\"useVersion\":\"Use {version}\",\"rollBack\":\"Roll back to {version}\",\"rollBackEarlier\":\"Roll back to {version} (earlier build)\",\"updates\":\"Updates…\",\"removeVersion\":\"Remove {version}\",\"filter\":\"Filter\",\"kind\":\"Kind\",\"everyKind\":\"Every kind\",\"sideFilter\":\"Runs on\",\"sideAll\":\"All\",\"sideServer\":\"Server\",\"sideBoth\":\"Both\",\"sideClient\":\"Client\",\"sideUnknown\":\"Unknown\",\"sideServerTip\":\"Mods that load on the server only.\",\"sideBothTip\":\"Mods that load on the server and in the player's game.\",\"sideClientTip\":\"Mods that load in the player's game only.\",\"sideUnknownTip\":\"Mods whose files do not say where they run.\",\"sideAllTip\":\"Every mod, wherever it runs.\",\"sideHosted\":\"Server + Both\",\"sideHostedTip\":\"Mods a dedicated server loads: the ones for the server only and the ones for both.\",\"shownOn\":\"Shown on ({count})\",\"allOn\":\"All on ({count})\",\"shownOff\":\"Shown off ({count})\",\"allOff\":\"All off ({count})\",\"moreActions\":\"More list actions\",\"moreLinks\":\"More: {links}\",\"setSelOn\":\"Switch on ({count})\",\"setSelOff\":\"Switch off ({count})\",\"setRestore\":\"Restore\",\"setOther\":\"a bulk switch\",\"restoreSet\":\"Restore the mod set from before “{action}” at {time}\",\"restoreSetHint\":{\"one\":\"Switches {count} mod back to how it was then.\",\"other\":\"Switches {count} mods back to how they were then.\"},\"restoreSetSame\":\"Your mods are on and off as they were then.\",\"restored\":{\"one\":\"Restored the earlier mod set: {count} switch changed\",\"other\":\"Restored the earlier mod set: {count} switches changed\"},\"restoreGone\":{\"one\":\"{count} mod that was on then is no longer in your list.\",\"other\":\"{count} mods that were on then are no longer in your list.\"},\"checkUpdatesHint\":\"Looks for newer versions of your mods. A notice and a link: nothing is downloaded or installed.\",\"checking\":\"Checking…\",\"checkUpdates\":\"Check for updates\",\"catalog\":\"Catalog\",\"addModsHint\":\"A zip, 7z, rar or DLL of any kind (a folder: drop it on the window)\",\"needsDesktop\":\"Needs the desktop app: drop a file instead\",\"replaceDllConfirm\":\"Replace DLL?\",\"selectedMods\":\"Selected mods\",\"selectedCount\":\"{count} selected\",\"removeMenu\":\"Remove…\",\"clear\":\"Clear\",\"notReadable\":\"Your mods are not readable.\",\"notReadableHint\":\"Nothing was changed: Play still starts the game with the mods that were on. The reason is above.\",\"firstMod\":\"Add your first mod\",\"firstModHint\":\"Drop its {files} anywhere on this window: Kiln, native, EMF, EML, ShroudForge, SET and the other loaders' mods all go here. It is on at the next Play.\",\"firstModHintCatalog\":\"Drop its {files} anywhere on this window: Kiln, native, EMF, EML, ShroudForge, SET and the other loaders' mods all go here. Or find one in the Catalog. It is on at the next Play.\",\"mods\":\"Mods\",\"select\":\"Select {name}\",\"selectHint\":\"Select (Shift+click: a range, Ctrl+A: every mod shown, Esc: none)\",\"nameWithId\":\"{name} ({id})\",\"useChangedOf\":\"{action} of {name}\",\"useChangedHint\":\"Kiln takes the files in its folder over as the mod's files, with the name and info they give now\",\"takingOver\":\"Taking over…\",\"addNamed\":\"Add {name} to my mods\",\"loadDropinsHint\":\"Load every {kind} mod in the game folder\",\"addHint\":\"Copy it into the library and switch it on\",\"adding\":\"Adding…\",\"loadThem\":\"Load them\",\"addIt\":\"Add it\",\"versionsInLibrary\":\"{count} versions in the library\",\"noMatch\":\"No mod matches that.\",\"removeCount\":\"Remove {count}\",\"removeManyTitle\":{\"one\":\"Remove {count} mod?\",\"other\":\"Remove {count} mods?\"},\"checkingUsers\":\"Checking what uses them.\",\"checkUsersFailed\":\"Kiln could not check what else uses some of them ({error}). Remove stops for a mod something uses.\",\"filesLeave\":\"Their files leave the Library.\",\"modsToRemove\":\"Mods to remove\",\"filesGone\":\"its files are gone already; it leaves your list\",\"alsoListed\":{\"one\":\"{names} lists it too and will show it as missing\",\"other\":\"{names} list it too and will show it as missing\"},\"removedMany\":{\"one\":\"Removed {count} mod\",\"other\":\"Removed {count} mods\"},\"removedSome\":\"Removed {removed}, {left} left\",\"nothingRemoved\":\"Nothing removed\",\"leftInLibrary\":{\"one\":\"{list} It is out of your list and still in the Library.\",\"other\":\"{list} They are out of your list and still in the Library.\"},\"leftItem\":\"{name}: {why}\",\"removeTitle\":\"Remove {name}?\",\"removeVersionTitle\":\"Remove {name} {version}?\",\"removedVersion\":\"Removed {name} {version}\",\"removed\":\"Removed {name}\"},\"allMods\":\"All mods\",\"foldersAndNotes\":\"Folders and notes\",\"details\":{\"menuItem\":\"Details\",\"turnOff\":\"Turn off\",\"turnOn\":\"Turn on\",\"label\":\"{name} details\",\"foldersLabel\":\"Folders\",\"noDescription\":\"No description provided by this mod.\",\"foundEmpty\":\"This mod sits directly in the game folder. Add it to your mods to read its manifest details.\",\"declaredLibraries\":\"Declared integrations\",\"libraryPreview\":\"These are imported requirements. Only a matching host can confirm availability. Restart after changing a required package.\",\"libraryNeeds\":\"Needs {owner} {range}\",\"libraryOptional\":\"Optional · {owner} {range}\",\"libraryUnspecified\":\"Check the dependency on {owner}\",\"libraryProfile\":\"Profile copy · {id} {version}\",\"libraryCopy\":\"Library copy · {id} {version}\",\"libraryDeclaredVersion\":\"Declares {member} {version}\",\"libraryConsumer\":\"Used by {id} {version}\",\"libraryMissing\":\"No local copy\",\"libraryMissingMember\":\"No matching member declaration\",\"libraryLostPin\":\"Pinned copy missing. Restore the selected version and hash.\",\"libraryOff\":\"Off in this profile\",\"libraryUnselected\":\"Outside this profile\",\"libraryChanged\":\"Files changed since import. Review the copy before starting.\",\"libraryBlocked\":\"Blocked in the launch preview\",\"libraryWithWorld\":\"Starts with your world\",\"libraryDropin\":\"Game folder copy. Check the host report for the selected member.\",\"libraryAmbiguous\":\"Multiple local sources. Check the selected copy before starting.\",\"libraryModpack\":\"Mod pack\",\"libraryFile\":\"Imported file\",\"libraryFolder\":\"Imported folder\",\"libraryDataPack\":\"Data pack · {id} {range}\",\"libraryColdPack\":\"Restart to apply changes to {id}.\",\"libraryClient\":\"Required on each client · {id} {range}\",\"libraryWire\":\"{protocol} · wire {wire}\",\"librarySupported\":\"Client protocol · {protocol} · wire {wire}\",\"libraryClientProof\":\"Each joining client must confirm its own copy.\",\"libraryProvides\":\"Provides {member} {version}\",\"libraryUses\":\"Uses {member} {version}\",\"libraryObservation\":\"Backed by observation {member}\",\"libraryStart\":\"Last start · {side} · Kiln {build}\",\"libraryLive\":\"Live session · {side} · Kiln {build}\",\"libraryStaleMeta\":\"Previous run (not running) · {version} · API {api} · gen {generation}\",\"libraryLiveMeta\":\"Running now · {version} · API {api} · gen {generation}\",\"libraryCounts\":\"{calls} calls · {refusals} refusals · {result}\",\"libraryOwners\":\"caller {caller} · executes as {owner}\",\"libraryNoCaller\":\"none\",\"librarySharedSite\":\"Shared site · {aliases}\",\"libraryViaMember\":\"via {member}\",\"libraryListenerCalls.one\":\"{count} call\",\"libraryListenerCalls.other\":\"{count} calls\",\"libraryNeverCalled\":\"No call recorded\",\"libraryRefusal\":\"{reason} from {caller}\",\"libraryEarlier.one\":\"{count} earlier call omitted\",\"libraryEarlier.other\":\"{count} earlier calls omitted\",\"libraryReentryAdvice\":\"Finish the active call before invoking the same member again.\",\"libraryDepthAdvice\":\"Shorten the call chain. At most 32 calls can be active at once.\",\"libraryPriority\":\"priority {value}\",\"libraryBefore\":\"before {owners}\",\"libraryAfter\":\"after {owners}\",\"libraryUnmatchedBefore.one\":\"{count} unmatched “before” request\",\"libraryUnmatchedBefore.other\":\"{count} unmatched “before” requests\",\"libraryUnmatchedAfter.one\":\"{count} unmatched “after” request\",\"libraryUnmatchedAfter.other\":\"{count} unmatched “after” requests\",\"libraryTruncated\":\"Some details were omitted.\",\"homepage\":\"Homepage\",\"releasesGithub\":\"Download / Releases (GitHub)\",\"releasesNexus\":\"Download / Files (Nexus Mods)\",\"author\":\"Author\",\"id\":\"ID\",\"side\":\"Side\",\"sideClient\":\"Client\",\"sideServer\":\"Server\",\"sideBoth\":\"Client & server\",\"license\":\"License\",\"source\":\"Location\",\"changelog\":\"Changelog ({version})\"}}"),
 	profiles: {
@@ -7421,18 +7421,27 @@ function Zc(e, t, n) {
 	}
 	e.texParameteri(e.TEXTURE_2D_ARRAY, e.TEXTURE_BASE_LEVEL, 0), e.texParameteri(e.TEXTURE_2D_ARRAY, e.TEXTURE_MAX_LEVEL, 3), e.bindFramebuffer(e.FRAMEBUFFER, null), e.deleteFramebuffer(i), e.deleteProgram(r);
 }
-async function Qc(e) {
-	let t = await fetch(e);
-	if (!t.ok) throw Error(`${e}: ${t.status}`);
-	return createImageBitmap(await t.blob(), {
+function Qc(e, t) {
+	let n = AbortSignal.timeout;
+	return e && t && typeof n == "function" ? {
+		...e,
+		signal: n.call(AbortSignal, t)
+	} : e;
+}
+async function $c(e, t, n) {
+	let r = await fetch(e, Qc(t, n));
+	if (!r.ok) throw Error(`${e}: ${r.status}`);
+	return createImageBitmap(await r.blob(), {
 		premultiplyAlpha: "none",
 		colorSpaceConversion: "none"
 	});
 }
-var $c = {
+var el = {
 	base: null,
 	tiles: /* @__PURE__ */ new Map(),
 	root: "",
+	init: void 0,
+	timeoutMs: void 0,
 	tileKey(e, t) {
 		let n = e / Wc, r = (Wc - t) / Wc, i = Math.min(9, Math.max(0, Math.floor(n * Uc))), a = Math.min(9, Math.max(0, Math.floor(r * Uc)));
 		return {
@@ -7458,7 +7467,7 @@ var $c = {
 		if (!r) {
 			let e;
 			e = (async () => {
-				let t = await Qc(`${this.root}gpu/d/${n.key}.webp`), r = new OffscreenCanvas(1024, 1024).getContext("2d", { willReadFrequently: !0 });
+				let t = await $c(`${this.root}gpu/d/${n.key}.webp`, this.init, this.timeoutMs), r = new OffscreenCanvas(1024, 1024).getContext("2d", { willReadFrequently: !0 });
 				r.drawImage(t, 0, 0);
 				let i = r.getImageData(0, 0, 1024, 1024).data, a = /* @__PURE__ */ new Uint8Array(1048576);
 				for (let e = 0, t = 0; e < i.length; e += 4) a[t++] = i[e];
@@ -7472,7 +7481,7 @@ var $c = {
 		}
 		return this.quick(e, t);
 	}
-}, el = class extends P.Layer {
+}, tl = class extends P.Layer {
 	canvas;
 	gl;
 	prog;
@@ -7508,7 +7517,7 @@ var $c = {
 		}
 		this.prog = r, n.useProgram(r);
 		let i = /* @__PURE__ */ new Map();
-		return this.u = (e) => (i.has(e) || i.set(e, n.getUniformLocation(r, e)), i.get(e)), $c.root = this.options.root, this.load().then(() => {
+		return this.u = (e) => (i.has(e) || i.set(e, n.getUniformLocation(r, e)), i.get(e)), el.root !== this.options.root && (el.tiles.clear(), el.base = null), el.root = this.options.root, el.init = this.options.init, el.timeoutMs = this.options.timeoutMs, this.load().then(() => {
 			this.ready = !0, t.style.visibility = "", this.redraw(), this.options.onReady?.();
 		}).catch((e) => {
 			console.error(e), this.options.onError?.(String(e?.message ?? e));
@@ -7537,36 +7546,36 @@ var $c = {
 		P.setOptions(this, e), this.redraw();
 	}
 	async load() {
-		let e = this.gl, t = this.options.root, n = 0, r = () => this.options.onProgress?.(++n, 204);
+		let e = this.gl, t = this.options.root, n = this.options.init, r = this.options.timeoutMs, i = 0, a = () => this.options.onProgress?.(++i, 204);
 		e.pixelStorei(e.UNPACK_ALIGNMENT, 1), e.pixelStorei(e.UNPACK_COLORSPACE_CONVERSION_WEBGL, e.NONE), e.pixelStorei(e.UNPACK_PREMULTIPLY_ALPHA_WEBGL, !1);
-		let i = await fetch(`${t}gpu/base.bin`);
-		if (!i.ok || !i.body) throw Error(`gpu/base.bin: ${i.status}`);
-		r();
-		let a = new Uint16Array(await new Response(i.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer()), o = new Float32Array(a.length);
-		for (let e = 0; e < a.length; e++) o[e] = a[e] / 65535;
-		$c.base = o, e.activeTexture(e.TEXTURE0), e.bindTexture(e.TEXTURE_2D, e.createTexture()), e.texImage2D(e.TEXTURE_2D, 0, e.R32F, 1280, 1280, 0, e.RED, e.FLOAT, o), e.texParameteri(e.TEXTURE_2D, e.TEXTURE_MIN_FILTER, e.NEAREST), e.texParameteri(e.TEXTURE_2D, e.TEXTURE_MAG_FILTER, e.NEAREST), e.activeTexture(e.TEXTURE1), Xc(e, o, 1280), r();
-		let s = async (n, i, a, o, s, c) => {
-			e.activeTexture(e.TEXTURE0 + n);
-			let l = e.createTexture();
-			e.bindTexture(e.TEXTURE_2D_ARRAY, l), e.texStorage3D(e.TEXTURE_2D_ARRAY, o, s, a, a, 100), e.texParameteri(e.TEXTURE_2D_ARRAY, e.TEXTURE_MIN_FILTER, e.NEAREST_MIPMAP_NEAREST), e.texParameteri(e.TEXTURE_2D_ARRAY, e.TEXTURE_MAG_FILTER, e.NEAREST);
-			let u = [];
-			for (let e = 0; e < Uc; e++) for (let t = 0; t < Uc; t++) u.push([e, t]);
-			let d = 0, f = async () => {
-				for (; d < u.length;) {
-					let [o, s] = u[d++], f = await Qc(`${t}gpu/${i}/${o}_${s}.webp`);
-					e.activeTexture(e.TEXTURE0 + n), e.bindTexture(e.TEXTURE_2D_ARRAY, l), e.texSubImage3D(e.TEXTURE_2D_ARRAY, 0, 0, 0, (9 - s) * Uc + o, a, a, 1, c, e.UNSIGNED_BYTE, f), f.close?.(), r();
+		let o = await fetch(`${t}gpu/base.bin`, Qc(n, r));
+		if (!o.ok || !o.body) throw Error(`gpu/base.bin: ${o.status}`);
+		a();
+		let s = new Uint16Array(await new Response(o.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer()), c = new Float32Array(s.length);
+		for (let e = 0; e < s.length; e++) c[e] = s[e] / 65535;
+		el.root === t && (el.base = c), e.activeTexture(e.TEXTURE0), e.bindTexture(e.TEXTURE_2D, e.createTexture()), e.texImage2D(e.TEXTURE_2D, 0, e.R32F, 1280, 1280, 0, e.RED, e.FLOAT, c), e.texParameteri(e.TEXTURE_2D, e.TEXTURE_MIN_FILTER, e.NEAREST), e.texParameteri(e.TEXTURE_2D, e.TEXTURE_MAG_FILTER, e.NEAREST), e.activeTexture(e.TEXTURE1), Xc(e, c, 1280), a();
+		let l = async (i, o, s, c, l, u) => {
+			e.activeTexture(e.TEXTURE0 + i);
+			let d = e.createTexture();
+			e.bindTexture(e.TEXTURE_2D_ARRAY, d), e.texStorage3D(e.TEXTURE_2D_ARRAY, c, l, s, s, 100), e.texParameteri(e.TEXTURE_2D_ARRAY, e.TEXTURE_MIN_FILTER, e.NEAREST_MIPMAP_NEAREST), e.texParameteri(e.TEXTURE_2D_ARRAY, e.TEXTURE_MAG_FILTER, e.NEAREST);
+			let f = [];
+			for (let e = 0; e < Uc; e++) for (let t = 0; t < Uc; t++) f.push([e, t]);
+			let p = 0, m = async () => {
+				for (; p < f.length;) {
+					let [c, l] = f[p++], m = await $c(`${t}gpu/${o}/${c}_${l}.webp`, n, r);
+					e.activeTexture(e.TEXTURE0 + i), e.bindTexture(e.TEXTURE_2D_ARRAY, d), e.texSubImage3D(e.TEXTURE_2D_ARRAY, 0, 0, 0, (9 - l) * Uc + c, s, s, 1, u, e.UNSIGNED_BYTE, m), m.close?.(), a();
 				}
 			};
 			return await Promise.all([
-				f(),
-				f(),
-				f(),
-				f(),
-				f(),
-				f()
-			]), l;
+				m(),
+				m(),
+				m(),
+				m(),
+				m(),
+				m()
+			]), d;
 		};
-		await s(2, "d", 1024, Gc, e.R8, e.RED), e.activeTexture(e.TEXTURE2), e.generateMipmap(e.TEXTURE_2D_ARRAY), r(), Zc(e, await s(3, "f", Kc, qc, e.RG8, e.RG), 3), r(), e.useProgram(this.prog), [
+		await l(2, "d", 1024, Gc, e.R8, e.RED), e.activeTexture(e.TEXTURE2), e.generateMipmap(e.TEXTURE_2D_ARRAY), a(), Zc(e, await l(3, "f", Kc, qc, e.RG8, e.RG), 3), a(), e.useProgram(this.prog), [
 			"u_nodes",
 			"u_cells",
 			"u_fine",
@@ -7592,45 +7601,489 @@ var $c = {
 		let u = this.u;
 		n.uniform2f(u("u_origin"), a.x, a.y), n.uniform1f(u("u_metresPerPixel"), o), n.uniform1f(u("u_canvasHeight"), t.height), n.uniform1f(u("u_pixelRatio"), i), n.uniform1i(u("u_smoothLevel"), c), n.uniform1i(u("u_fineLevel"), l), n.uniform1i(u("u_zoneLevel"), Math.max(0, Math.min(3, Math.round(s - 1)))), n.uniform1f(u("u_reliefGain"), 1.22 ** (c - 2) * 1.5), n.uniform1f(u("u_contourStep"), this.options.isolineSpacing), n.uniform1f(u("u_flame"), this.options.playerFogLevel), n.uniform1i(u("u_showZones"), +!!this.options.showFog), n.uniform1f(u("u_clock"), this.t / 1e3), n.drawArrays(n.TRIANGLES, 0, 3), this.fence || (this.fence = n.fenceSync(n.SYNC_GPU_COMMANDS_COMPLETE, 0), n.flush());
 	}
-}, tl = "kiln.admin.map.readability.v1", nl = {
+}, nl = "kiln.admin.map.readability.v1", rl = {
 	s: .8,
 	m: 1,
 	l: 1.3,
 	xl: 1.6
-}, rl = {
+}, il = {
 	labelSize: "m",
 	iconSize: "m",
 	font: "original"
-}, il = [
+}, al = [
 	"original",
 	"sans",
 	"system"
-], al = (e) => typeof e == "string" && Object.hasOwn(nl, e), ol = (e) => typeof e == "string" && il.includes(e);
-function sl(e) {
+], ol = (e) => typeof e == "string" && Object.hasOwn(rl, e), sl = (e) => typeof e == "string" && al.includes(e);
+function cl(e) {
 	try {
 		let t = JSON.parse((e ?? localStorage).getItem("kiln.admin.map.readability.v1") ?? "null");
 		if (t && typeof t == "object" && !Array.isArray(t)) {
 			let e = t;
 			return {
-				labelSize: al(e.labelSize) ? e.labelSize : rl.labelSize,
-				iconSize: al(e.iconSize) ? e.iconSize : rl.iconSize,
-				font: ol(e.font) ? e.font : rl.font
+				labelSize: ol(e.labelSize) ? e.labelSize : il.labelSize,
+				iconSize: ol(e.iconSize) ? e.iconSize : il.iconSize,
+				font: sl(e.font) ? e.font : il.font
 			};
 		}
 	} catch {}
-	return { ...rl };
+	return { ...il };
 }
-function cl(e, t) {
+function ll(e, t) {
 	try {
-		(t ?? localStorage).setItem(tl, JSON.stringify(e));
+		(t ?? localStorage).setItem(nl, JSON.stringify(e));
 	} catch {}
 }
-function ll(e, t, n) {
-	return Math.max(12, Math.min(40, 6 + e * 5)) * t * nl[n] / 2;
+function ul(e, t, n) {
+	return Math.max(12, Math.min(40, 6 + e * 5)) * t * rl[n] / 2;
 }
-// src/admin/map/engine.ts
-var ul = 5;
-function dl(e, t) {
+// src/admin/pick/icons.tsx
+function dl() {
+	let e = Zt().itemIconsRoot?.();
+	return e ? e.endsWith("/") ? e : `${e}/` : null;
+}
+function fl(e, t, n) {
+	if (!/^[A-Za-z0-9_.-]{1,160}$/.test(t) || t.includes("..")) return null;
+	let r = n?.[t];
+	return r && /^[A-Za-z0-9_./-]+$/.test(r) && !r.includes("..") && !r.startsWith("/") ? e + r : `${e}icons/${t}_icon.webp`;
+}
+var pl = /* @__PURE__ */ new Map(), ml = /* @__PURE__ */ new Map(), hl = 3;
+function gl(e, t = typeof location > "u" ? null : location.origin) {
+	if (!/^https?:\/\//i.test(e)) return !1;
+	try {
+		let n = new URL(e);
+		return n.hostname === "localhost" || n.hostname.endsWith(".localhost") ? !1 : n.origin !== t;
+	} catch {
+		return !1;
+	}
+}
+function _l(e) {
+	let t = pl.get(e);
+	return !t && gl(e) && (t = Promise.resolve({}), pl.set(e, t)), t || (t = fetch(`${e}modded/items.json`).then((e) => e.ok && (e.headers.get("content-type") ?? "").includes("json") ? e.json() : null).then((e) => {
+		let t = {};
+		for (let n of e?.items ?? []) n.debug && n.icon && (t[n.debug] = n.icon);
+		return t;
+	}).catch(() => ({})), pl.set(e, t)), t;
+}
+var vl = {
+	Customization: Ie,
+	Equipment: Pe,
+	Weapons: Ve,
+	Tools: Oe,
+	Instrument: we,
+	FishingRod: oe,
+	BuildTools: fe,
+	Consumables: ce,
+	Ammunition: Ue,
+	Materials: k,
+	Blueprints: je,
+	Currency: A,
+	Collectibles: le,
+	AnimalFood: Ge,
+	WeaponGem: le,
+	ColorPalette: Ee,
+	items: Te,
+	recipes: D,
+	loot: O,
+	drops: ae,
+	templates: De,
+	arsenals: He,
+	sequences: ve,
+	buffs: ze,
+	perks: Be,
+	skills: de,
+	enemy: Le,
+	wildlife: De,
+	animal: Ae,
+	villager: We,
+	creature: ue,
+	node: he,
+	item: Te,
+	base: ee
+}, yl = (e) => e && vl[e] || Te, bl = [
+	"common",
+	"uncommon",
+	"rare",
+	"epic",
+	"legendary",
+	"boss",
+	"mod"
+], xl = (e) => {
+	let t = (e ?? "").toLowerCase();
+	return bl.includes(t) ? t : void 0;
+};
+function Sl({ size: e = 38, edge: t, kind: n, children: r, className: i, drawing: a, glyph: o }) {
+	let s = yl(n);
+	return /* @__PURE__ */ M("span", {
+		className: Y("ka-tile", t && `ka-edge-${t}`, !r && "ka-icon-none", i),
+		style: {
+			width: e,
+			height: e
+		},
+		"aria-hidden": !0,
+		"data-glyph": o ?? void 0,
+		children: r ?? a ?? /* @__PURE__ */ M(s, {
+			size: Math.round(e * .52),
+			strokeWidth: 1.6,
+			focusable: !1
+		})
+	});
+}
+function Cl({ name: e, size: t = 38, rarity: n, category: r }) {
+	let i = dl(), [a, o] = w(null), [s, c] = w(null), [l, u] = w(null);
+	v(() => {
+		if (!i) return;
+		let e = !0;
+		return _l(i).then((t) => {
+			e && o(t);
+		}), () => {
+			e = !1;
+		};
+	}, [i]);
+	let d = i ? ml.get(i) : void 0, f = !!d && d.ok === 0 && d.bad >= hl, p = i && e && a && !f ? fl(i, e, a) : null, m = xl(n), h = r && vl[r] ? r : "item";
+	if (!p || s === p) return /* @__PURE__ */ M(Sl, {
+		size: t,
+		edge: m,
+		kind: h
+	});
+	let g = (e) => {
+		let t = ml.get(i) ?? {
+			ok: 0,
+			bad: 0
+		};
+		ml.set(i, e ? {
+			...t,
+			ok: t.ok + 1
+		} : {
+			...t,
+			bad: t.bad + 1
+		});
+	}, _ = Math.max(16, Math.round(t * .84 / 2) * 2);
+	return /* @__PURE__ */ M(Sl, {
+		size: t,
+		edge: m,
+		kind: h,
+		children: /* @__PURE__ */ M("img", {
+			className: Y("ka-icon", l === p && "on"),
+			src: p,
+			alt: "",
+			width: _,
+			height: _,
+			loading: "lazy",
+			decoding: "async",
+			draggable: !1,
+			onLoad: () => {
+				g(!0), u(p);
+			},
+			onError: () => {
+				g(!1), c(p);
+			}
+		})
+	});
+}
+function wl() {
+	let e = Zt().creatureIconsRoot?.();
+	return e ? e.endsWith("/") ? e : `${e}/` : null;
+}
+function Tl(e, t) {
+	return !/^[A-Za-z0-9_][A-Za-z0-9_.-]{0,159}$/.test(t) || t.includes("..") ? null : `${e}${t}@64.webp`;
+}
+var El = /* @__PURE__ */ new Set(["skeleton", "fogger"]), Dl = /* @__PURE__ */ new Set([
+	"wildlife",
+	"wildbeast",
+	"farmanimal",
+	"vukah"
+]), Ol = /* @__PURE__ */ new Set([
+	"scavenger",
+	"cyclops",
+	"drak",
+	"player",
+	"automatedplayer",
+	"playerally"
+]);
+function kl(e) {
+	if (!e) return null;
+	if (e.boss) return "boss";
+	let t = (e.faction ?? "").toLowerCase();
+	if (El.has(t)) return "undead";
+	if (Dl.has(t)) return "beast";
+	if (Ol.has(t)) return "humanoid";
+	let n = (e.kind ?? "").toLowerCase();
+	return n === "wildlife" || n === "animal" ? "beast" : n === "villager" ? "humanoid" : null;
+}
+var Al = {
+	beast: [
+		"M32 50c-9 0-15-5-15-11 0-5 6-9 15-9s15 4 15 9c0 6-6 11-15 11z",
+		"M17 31a5 6 0 1 0 0.1 0z",
+		"M26 24a5 6 0 1 0 0.1 0z",
+		"M38 24a5 6 0 1 0 0.1 0z",
+		"M47 31a5 6 0 1 0 0.1 0z"
+	],
+	humanoid: ["M32 34a9 9 0 1 0 0.1 0z", "M15 52c1-9 8-14 17-14s16 5 17 14z"],
+	undead: ["M32 13c-10 0-17 7-17 16 0 6 3 10 7 12v6h20v-6c4-2 7-6 7-12 0-9-7-16-17-16zm-7 13a4 4 0 1 1-0.1 0zm14 0a4 4 0 1 1-0.1 0z", "M25 49h4v4h-4zm6 0h4v4h-4zm6 0h4v4h-4z"],
+	boss: ["M14 44l3-22 9 9 6-13 6 13 9-9 3 22z", "M14 47h36v5H14z"]
+};
+function jl({ type: e, size: t = 28 }) {
+	return /* @__PURE__ */ N("svg", {
+		className: `ka-glyph ka-glyph-${e}`,
+		width: t,
+		height: t,
+		viewBox: "0 0 64 64",
+		"aria-hidden": !0,
+		focusable: "false",
+		"data-glyph": e,
+		children: [/* @__PURE__ */ M("rect", {
+			x: "4",
+			y: "4",
+			width: "56",
+			height: "56",
+			rx: "8"
+		}), Al[e].map((e, t) => /* @__PURE__ */ M("path", {
+			d: e,
+			fillRule: "evenodd"
+		}, t))]
+	});
+}
+function Ml({ creature: e, kind: t, boss: n, modded: r, size: i = 38 }) {
+	let a = {
+		...e,
+		kind: e?.kind ?? t ?? void 0,
+		boss: e?.boss ?? n
+	}, o = wl(), [s, c] = w(null), [l, u] = w(null), d = o ? ml.get(o) : void 0, f = !!d && d.ok === 0 && d.bad >= hl, p = o && a.name && !f ? Tl(o, a.name) : null, m = kl(a), h = a.boss ? "boss" : r ? "mod" : void 0, g = a.kind && vl[a.kind] ? a.kind : null;
+	if (!p || s === p) {
+		let e = !g && m ? /* @__PURE__ */ M(jl, {
+			type: m,
+			size: Math.round(i * .62)
+		}) : void 0;
+		return /* @__PURE__ */ M(Sl, {
+			size: i,
+			edge: h,
+			kind: g ?? "creature",
+			drawing: e,
+			glyph: m
+		});
+	}
+	let _ = (e) => {
+		let t = ml.get(o) ?? {
+			ok: 0,
+			bad: 0
+		};
+		ml.set(o, e ? {
+			...t,
+			ok: t.ok + 1
+		} : {
+			...t,
+			bad: t.bad + 1
+		});
+	}, v = Math.max(16, Math.round(i * .84 / 2) * 2);
+	return /* @__PURE__ */ M(Sl, {
+		size: i,
+		edge: h,
+		kind: g ?? "creature",
+		glyph: m,
+		children: /* @__PURE__ */ M("img", {
+			className: Y("ka-icon", l === p && "on"),
+			src: p,
+			alt: "",
+			width: v,
+			height: v,
+			loading: "lazy",
+			decoding: "async",
+			draggable: !1,
+			onLoad: () => {
+				_(!0), u(p);
+			},
+			onError: () => {
+				_(!1), c(p);
+			}
+		})
+	});
+}
+var Nl = {
+	credentials: "omit",
+	referrerPolicy: "no-referrer"
+}, Pl = /^(?!.*\.\.)[A-Za-z0-9_][A-Za-z0-9_.-]{0,199}$/, Fl = (e) => typeof e == "string" && Pl.test(e) ? e : null, Il = (e) => e ? e.endsWith("/") ? e : `${e}/` : null, Ll = /* @__PURE__ */ new Map();
+function Rl(e, t = Date.now()) {
+	Ll.set(e, t);
+}
+function zl(e, t = Date.now()) {
+	return e.filter((e) => {
+		let n = Ll.get(e);
+		return n === void 0 ? !0 : t - n < 3e5 ? !1 : (Ll.delete(e), !0);
+	});
+}
+function Bl() {
+	Ll.clear();
+}
+function Vl(e, t) {
+	let n = Fl(t);
+	return n ? [...new Set(e.map((e) => e + n))] : [];
+}
+var Hl = (e, t) => e ? Vl(e.icons, t) : [], Ul = {
+	1: "gold",
+	2: "silver",
+	3: "wood"
+};
+function Wl(e, t, n) {
+	let r = Ul[n] ?? "wood";
+	return [.../* @__PURE__ */ new Set([`${e}i/g-icon_chest-${r}.webp`, ...Hl(t, `p-chest-${r}.webp`)])];
+}
+var Gl = (e) => gl(e);
+function Kl(e, t, n) {
+	if (!t || !t.endsWith(`/${n}`)) return e;
+	try {
+		let n = typeof location > "u" ? "http://localhost/" : location.href;
+		if (new URL(t, n).origin !== new URL(e, n).origin) return e;
+	} catch {
+		return e;
+	}
+	return t.slice(0, -n.length);
+}
+var ql = [
+	"spawns",
+	"gather",
+	"ore",
+	"chests"
+], Jl = (e) => typeof e == "object" && !!e && !Array.isArray(e), Yl = /^#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/;
+function Xl(e) {
+	if (!Jl(e) || !ql.some((t) => Jl(e[t]))) return null;
+	let t = {
+		spawns: {},
+		gather: {},
+		ore: {},
+		chests: {},
+		drops: {}
+	};
+	for (let n of ql) {
+		let r = e[n];
+		if (Jl(r)) for (let [e, i] of Object.entries(r)) {
+			if (!Jl(i) || typeof i.n != "string" || typeof i.c != "number") continue;
+			let r = { ...i };
+			r.color !== void 0 && !(typeof r.color == "string" && Yl.test(r.color)) && delete r.color, t[n][e] = r;
+		}
+	}
+	if (Jl(e.drops)) for (let [n, r] of Object.entries(e.drops)) Jl(r) && Array.isArray(r.by) && (t.drops[n] = {
+		by: r.by.filter((e) => typeof e == "string"),
+		img: typeof r.img == "string" ? r.img : void 0
+	});
+	return t;
+}
+function Zl(e) {
+	for (let t of ql) for (let n of Object.values(e[t])) {
+		let e = Fl(n.img);
+		if (e) return e;
+	}
+	return null;
+}
+var Ql = (e) => (e.headers.get("content-type") ?? "").includes("json"), $l = 3e4, eu = 1e4;
+async function tu(e, t) {
+	let n = new AbortController(), r = setTimeout(() => n.abort(), e);
+	try {
+		return await t(n.signal);
+	} finally {
+		clearTimeout(r);
+	}
+}
+var nu = class extends Error {
+	problem;
+	constructor(e, t) {
+		super(t), this.problem = e;
+	}
+};
+async function ru(e, t, n = fetch, r = {
+	find: $l,
+	probe: eu
+}) {
+	let i = `${e}i/`, a = Il(t.data), o = Il(t.icons), s = await n(`${e}data/find.json`).catch(() => null);
+	if (s?.ok && Ql(s)) {
+		let t = Xl(await s.json().catch(() => null));
+		if (t) return {
+			F: t,
+			src: {
+				data: `${e}data/`,
+				remote: !1,
+				icons: o ? [i, o] : [i]
+			}
+		};
+	}
+	if (!a) throw new nu("missing", `data/find.json: ${s ? s.status : "no answer"}`);
+	let { F: c, url: l } = await tu(r.find, async (e) => {
+		let t = await n(`${a}find.json`, {
+			...Nl,
+			signal: e
+		}).catch((e) => {
+			throw new nu("unreachable", `find.json: ${e.name === "AbortError" ? "timed out" : e.message}`);
+		});
+		if (!t.ok || !Ql(t)) throw new nu("unreachable", `find.json: ${t.status}`);
+		let r = Xl(await t.json().catch(() => null));
+		if (!r) throw new nu("unreachable", "find.json: not finder data");
+		return {
+			F: r,
+			url: t.url
+		};
+	}), u = o, d = u && Zl(c);
+	if (u && d) {
+		let e = u, t = await tu(r.probe, (t) => n(`${e}${d}`, {
+			...Nl,
+			method: "HEAD",
+			signal: t
+		})).catch(() => null);
+		t?.ok && (u = Kl(u, t.url, d));
+	}
+	return {
+		F: c,
+		src: {
+			data: Kl(a, l, "find.json"),
+			remote: !0,
+			icons: u ? [u, i] : [i]
+		}
+	};
+}
+// src/admin/map/artSource.ts
+var iu = "gpu/d/0_0.webp", au = 1e4, ou = 3e4, su = 12e4, cu = /^[0-9]{1,12}$/;
+function lu(e) {
+	let t = e ? /\/([0-9]{1,12})\/$/.exec(e) : null;
+	return t ? t[1] : null;
+}
+var uu = (e) => !!e?.ok && (e.headers.get("content-type") ?? "").startsWith("image"), du = (e, t) => e === t || !!e && !!t && e.root === t.root && e.remote === t.remote && e.build === t.build && e.wanted === t.wanted;
+function fu(e) {
+	let t = AbortSignal.timeout;
+	return typeof t == "function" ? {
+		...Nl,
+		signal: t.call(AbortSignal, e)
+	} : { ...Nl };
+}
+async function pu(e, t, n, r = fetch, i = au) {
+	if (uu(await r(`${e}${iu}`, { method: "HEAD" }).catch(() => null))) return {
+		root: e,
+		remote: !1,
+		build: null,
+		wanted: null
+	};
+	let a = Il(t);
+	if (n || !a) return !1;
+	let o = new AbortController(), s = setTimeout(() => o.abort(), i), c;
+	try {
+		c = await r(`${a}${iu}`, {
+			...Nl,
+			method: "HEAD",
+			signal: o.signal
+		}).catch(() => null);
+	} finally {
+		clearTimeout(s);
+	}
+	if (!c || c.status >= 500 || c.status === 429) return "unreachable";
+	if (!uu(c)) return !1;
+	let l = Kl(a, c.url, iu), u = c.headers.get("Kiln-Asset-Build"), d = u && cu.test(u) ? u : lu(l), f = lu(a);
+	return {
+		root: l,
+		remote: !0,
+		build: d,
+		wanted: f && d && f !== d ? f : null
+	};
+}
+var mu = E(() => ({ src: null })), hu = (e) => mu.setState({ src: e }), gu = () => mu((e) => e.src), _u = 5;
+function vu(e, t) {
 	let n = (e.langs ?? []).map((e) => e.code);
 	if (t && n.includes(t)) return t;
 	let r = typeof navigator < "u" ? [...navigator.languages ?? [], navigator.language].filter(Boolean) : [];
@@ -7642,15 +8095,15 @@ function dl(e, t) {
 	}
 	return e.lang;
 }
-var fl = (e) => e.source === "game" ? `game:${e.build ?? ""}` : "copy", pl = {
+var yu = (e) => e.source === "game" ? `game:${e.build ?? ""}` : "copy", bu = {
 	pvp: "#ff7f3c",
 	safe: "#7fd99a",
 	plain: "#8cbbe3"
-}, ml = {
+}, xu = {
 	pvp: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 4l11 11M20 4L9 15M6.5 13.5l4 4M17.5 13.5l-4 4M5 19l2.5-2.5M19 19l-2.5-2.5\" /></svg>",
 	safe: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3l7 2.8v5.4c0 4.4-2.9 7.9-7 9.8-4.1-1.9-7-5.4-7-9.8V5.8z\" /><path d=\"M9 11.8l2.2 2.2 3.9-4.2\" /></svg>",
 	plain: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3l7 2.8v5.4c0 4.4-2.9 7.9-7 9.8-4.1-1.9-7-5.4-7-9.8V5.8z\" /></svg>"
-}, hl = [
+}, Su = [
 	"e",
 	"w",
 	"n",
@@ -7660,17 +8113,17 @@ var fl = (e) => e.source === "game" ? `game:${e.build ?? ""}` : "copy", pl = {
 	"se",
 	"sw",
 	"move"
-], gl = "#f9c74f", _l = {
+], Cu = "#f9c74f", wu = {
 	spawns: "#e0533a",
 	gather: "#f2c14e",
 	ore: "#5fd3c4",
 	chests: "#f2c14e"
-}, vl = {
-	1: "p-chest-gold.webp",
-	2: "p-chest-silver.webp",
-	3: "p-chest-wood.webp"
+}, Tu = {
+	1: "#f2c14e",
+	2: "#c9d1d9",
+	3: "#b07a45"
 };
-function yl(e) {
+function Eu(e) {
 	switch (e) {
 		case 1: return F("admin.map.chestGold");
 		case 2: return F("admin.map.chestSilver");
@@ -7678,23 +8131,23 @@ function yl(e) {
 		default: return F("admin.map.chest");
 	}
 }
-var bl = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
+var Du = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 	"&": "&amp;",
 	"<": "&lt;",
 	">": "&gt;",
 	"\"": "&quot;",
 	"'": "&#39;"
-})[e]), xl = (e) => e.y == null ? F("admin.map.posXZ", {
+})[e]), Ou = (e) => e.y == null ? F("admin.map.posXZ", {
 	x: Math.round(e.x),
 	z: Math.round(e.z)
 }) : F("admin.map.posXZH", {
 	x: Math.round(e.x),
 	z: Math.round(e.z),
 	h: Math.round(e.y)
-}), Sl = (e, t) => t ? F("admin.map.withLevel", {
+}), ku = (e, t) => t ? F("admin.map.withLevel", {
 	label: e,
 	level: t
-}) : e, Cl = (e, t = "", n = "") => `<b>${bl(e)}</b>${t ? `<span>${t}</span>` : ""}${n}`, wl = class extends P.DivIcon {
+}) : e, Au = (e, t = "", n = "") => `<b>${Du(e)}</b>${t ? `<span>${t}</span>` : ""}${n}`, ju = class extends P.DivIcon {
 	hp;
 	team;
 	constructor(e, t, n = null) {
@@ -7704,7 +8157,7 @@ var bl = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 		let t = super.createIcon(e);
 		return this.hp != null && t.querySelector("em")?.style.setProperty("--hp", this.hp), this.team != null && (t.style.setProperty("--tc", this.team), t.dataset.team = "1"), t;
 	}
-}, Tl = P.CircleMarker.extend({
+}, Mu = P.CircleMarker.extend({
 	options: {
 		scale: 1,
 		stroke: !1,
@@ -7715,7 +8168,7 @@ var bl = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 		dot: null
 	},
 	_project() {
-		this._radius = ll(this._map.getZoom(), this.options.scale ?? 1, this.options.size?.() ?? "m"), P.CircleMarker.prototype._project.call(this);
+		this._radius = ul(this._map.getZoom(), this.options.scale ?? 1, this.options.size?.() ?? "m"), P.CircleMarker.prototype._project.call(this);
 	},
 	_clickTolerance() {
 		return P.CircleMarker.prototype._clickTolerance.call(this) + ((this.options.size?.() ?? "m") !== "m" && (this.options.item || this.options.ring) ? this._radius * .1 : 0);
@@ -7723,13 +8176,10 @@ var bl = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 	_updatePath() {
 		let e = this.options, t = this._point, n = this._renderer._ctx, r = this._radius * 2;
 		if (!n) return;
-		if (n.save(), n.globalAlpha = e.opacity ?? 1, e.dot && !e.img) {
-			n.beginPath(), n.arc(t.x, t.y, Math.max(4, r * .22), 0, Math.PI * 2), n.fillStyle = e.dot, n.fill(), n.lineWidth = 1.2, n.strokeStyle = "#0b0b0b", n.stroke(), n.restore();
-			return;
-		}
+		n.save(), n.globalAlpha = e.opacity ?? 1;
 		let i = e.img;
-		if (!i) {
-			n.restore();
+		if (!i || i.failed) {
+			n.beginPath(), n.arc(t.x, t.y, Math.max(4, r * .22), 0, Math.PI * 2), n.fillStyle = e.dot ?? e.fallback ?? "#d8c9a6", n.fill(), n.lineWidth = 1.2, n.strokeStyle = "#0b0b0b", n.stroke(), n.restore();
 			return;
 		}
 		if (!i.complete || !i.naturalWidth) {
@@ -7740,13 +8190,20 @@ var bl = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 		let a = e.item || e.ring ? .82 : 1;
 		n.drawImage(i, t.x - r * a / 2, t.y - r * a / 2, r * a, r * a), n.restore();
 	}
-}), El = class {
+}), Nu = class {
 	map;
 	root;
+	localRoot;
+	remote;
+	tiles;
 	cb;
 	game = null;
 	D = null;
 	F = null;
+	findSrc = null;
+	findGen = 0;
+	waypointsShown = [];
+	waypointWatch = !1;
 	dropsBy = {};
 	PTS = null;
 	CH = null;
@@ -7768,7 +8225,7 @@ var bl = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 	draftHandle = null;
 	draftAt = null;
 	draftDragging = !1;
-	draftTint = gl;
+	draftTint = Cu;
 	boxRect = null;
 	boxGrips = /* @__PURE__ */ new Map();
 	boxPlan = null;
@@ -7787,9 +8244,9 @@ var bl = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 	active = !0;
 	chestLv = [5, 50];
 	surfaceOnly = !1;
-	readability = { ...rl };
+	readability = { ...il };
 	constructor(e, t, n, r) {
-		this.root = t, this.cb = n;
+		this.root = t, this.localRoot = r.localRoot ?? t, this.remote = !!r.remote, this.cb = n;
 		let i = this.map = P.map(e, {
 			crs: P.CRS.Simple,
 			minZoom: 1,
@@ -7805,30 +8262,34 @@ var bl = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 			fadeAnimation: !1,
 			doubleClickZoom: !0
 		}), a = this.bounds();
-		i.setMaxBounds(a.pad(.15)), P.tileLayer(`${t}tiles/{z}/{x}_{y}.webp`, {
+		i.setMaxBounds(a.pad(.15));
+		let o = {
 			tileSize: 256,
 			minNativeZoom: 0,
 			maxNativeZoom: 3,
 			noWrap: !0,
 			bounds: a,
 			keepBuffer: 4
-		}).addTo(i), P.rectangle(a, {
+		};
+		this.remote && (o.referrerPolicy = "no-referrer", o.crossOrigin = "anonymous"), this.tiles = P.tileLayer(`${t}tiles/{z}/{x}_{y}.webp`, o).addTo(i), P.rectangle(a, {
 			color: "#4d413a",
 			weight: 1,
 			fill: !1,
 			interactive: !1
-		}).addTo(i), r.relief && document.createElement("canvas").getContext("webgl2") && (n.loading(F("admin.map.loadingRelief")), this.game = new el({
+		}).addTo(i), r.relief && document.createElement("canvas").getContext("webgl2") && (n.loading(F("admin.map.loadingRelief")), this.game = new tl({
 			root: t,
 			isolineSpacing: r.look.spacing,
 			playerFogLevel: r.look.flame,
 			showFog: r.look.fog,
 			animate: r.look.animate,
+			init: this.remote ? Nl : void 0,
+			timeoutMs: this.remote ? su : void 0,
 			onProgress: (e, t) => n.loading(F("admin.map.loadingReliefPct", { pct: Math.round(e / t * 100) })),
 			onReady: () => {
-				n.loading(""), e.dataset.relief = "ready";
+				n.loading(""), e.dataset.relief = "ready", this.remote && this.tiles.remove();
 			},
 			onError: (t) => {
-				n.loading(""), e.dataset.relief = "error", n.error(F("admin.map.reliefUnavailable", { reason: t }));
+				n.loading(""), e.dataset.relief = "error", i.hasLayer(this.tiles) || this.tiles.addTo(i), n.error(F("admin.map.reliefUnavailable", { reason: t }));
 			}
 		}), this.game.addTo(i)), i.createPane("decor"), i.getPane("decor").style.zIndex = "450", i.getPane("decor").style.pointerEvents = "none", i.createPane("live"), i.getPane("live").style.zIndex = "650", this.decor = P.svg({ pane: "decor" }), this.icons = P.canvas({
 			padding: .3,
@@ -7843,25 +8304,25 @@ var bl = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 		}), i.on("dragstart", () => {
 			this.follow != null && n.stopFollow(), n.closeMenu();
 		}), i.on("zoomstart movestart", () => n.closeMenu()), i.on("mousemove", (e) => this.showCoords(this.fromLL(e.latlng))), i.on("mouseout", () => n.coords(null)), i.on("contextmenu", (e) => this.spot(e)), i.on("click", (e) => this.spot(e));
-		let o = () => {
+		let s = () => {
 			let t = i.getZoom();
 			e.dataset.ltier = String(t >= 5.08 ? 3 : t >= 4.28 ? 2 : +(t >= 3.28)), this.layoutLabels();
 		};
-		i.on("zoomend", o), o(), i.on("layeradd", (e) => {
+		i.on("zoomend", s), s(), i.on("layeradd", (e) => {
 			e.layer instanceof P.Marker && this.sizeMarker(e.layer);
-		}), this.setReadability(r.readability ?? rl);
+		}), this.setReadability(r.readability ?? il);
 	}
 	destroy() {
 		this.active = !1, cancelAnimationFrame(this.raf), this.game?.pause(), this.map.remove();
 	}
 	bounds() {
-		return P.latLngBounds(this.map.unproject([0, Wc], ul), this.map.unproject([Wc, 0], ul));
+		return P.latLngBounds(this.map.unproject([0, Wc], _u), this.map.unproject([Wc, 0], _u));
 	}
 	toLL(e, t) {
-		return this.map.unproject([e, Wc - t], ul);
+		return this.map.unproject([e, Wc - t], _u);
 	}
 	fromLL(e) {
-		let t = this.map.project(e, ul);
+		let t = this.map.project(e, _u);
 		return {
 			x: t.x,
 			z: Wc - t.y
@@ -7884,11 +8345,11 @@ var bl = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 		if (e.x < 0 || e.z < 0 || e.x > 10240 || e.z > 10240) return this.cb.coords(null);
 		this.cb.coords({
 			...e,
-			y: $c.quick(e.x, e.z)
+			y: el.quick(e.x, e.z)
 		});
 		let t = ++this.coordReq;
-		$c.base && setTimeout(() => {
-			t === this.coordReq && $c.exact(e.x, e.z);
+		el.base && setTimeout(() => {
+			t === this.coordReq && el.exact(e.x, e.z);
 		}, 250);
 	}
 	spot(e) {
@@ -7899,7 +8360,7 @@ var bl = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 			pos: {
 				x: Math.round(t.x * 10) / 10,
 				z: Math.round(t.z * 10) / 10,
-				y: $c.quick(t.x, t.z)
+				y: el.quick(t.x, t.z)
 			}
 		}, this.point(e));
 	}
@@ -7914,8 +8375,8 @@ var bl = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 	setReadability(e) {
 		this.readability = { ...e };
 		let t = this.map.getContainer();
-		t.style.setProperty("--map-text-scale", String(nl[e.labelSize])), t.style.setProperty("--map-icon-scale", String(nl[e.iconSize])), e.labelSize === "m" ? delete t.dataset.labelSize : t.dataset.labelSize = e.labelSize, e.iconSize === "m" ? delete t.dataset.iconSize : t.dataset.iconSize = e.iconSize, e.font === "original" ? delete t.dataset.labelFont : t.dataset.labelFont = e.font, this.map.eachLayer((t) => {
-			t instanceof P.Marker ? this.sizeMarker(t) : t instanceof P.CircleMarker && (t.options.className === "ka-enemy" ? t.setRadius(5 * nl[e.iconSize]) : t.redraw());
+		t.style.setProperty("--map-text-scale", String(rl[e.labelSize])), t.style.setProperty("--map-icon-scale", String(rl[e.iconSize])), e.labelSize === "m" ? delete t.dataset.labelSize : t.dataset.labelSize = e.labelSize, e.iconSize === "m" ? delete t.dataset.iconSize : t.dataset.iconSize = e.iconSize, e.font === "original" ? delete t.dataset.labelFont : t.dataset.labelFont = e.font, this.map.eachLayer((t) => {
+			t instanceof P.Marker ? this.sizeMarker(t) : t instanceof P.CircleMarker && (t.options.className === "ka-enemy" ? t.setRadius(5 * rl[e.iconSize]) : t.redraw());
 		}), this.layoutLabels();
 	}
 	sizeMarker(e) {
@@ -7923,7 +8384,7 @@ var bl = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 		if (!t || !n || !/^(ka-player|ka-wp|ka-grave|ka-altar)(?: |$)/.test(t.options.className ?? "")) return;
 		let r = t.options.iconSize, i = t.options.iconAnchor;
 		if (!r || !i) return;
-		let a = P.point(r), o = P.point(i), s = nl[this.readability.iconSize];
+		let a = P.point(r), o = P.point(i), s = rl[this.readability.iconSize];
 		n.style.width = `${a.x * s}px`, n.style.height = `${a.y * s}px`, n.style.marginLeft = `${-o.x * s}px`, n.style.marginTop = `${-o.y * s}px`;
 	}
 	pause() {
@@ -7935,23 +8396,36 @@ var bl = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 		}, 0), this.startAnim();
 	}
 	img(e) {
-		let t = this.imgs.get(e);
-		if (!t) {
-			t = new Image(), t.waiting = /* @__PURE__ */ new Set();
-			let n = t;
-			t.onload = () => {
-				for (let e of n.waiting) e._map && e.redraw();
-				n.waiting.clear();
-			}, t.src = `${this.root}i/${e}`, this.imgs.set(e, t);
+		if (!e.length) return null;
+		let t = e.join("\n"), n = this.imgs.get(t);
+		if (!n) {
+			let r = n = new Image();
+			r.waiting = /* @__PURE__ */ new Set(), r.urls = zl(e), r.at = 0, r.failed = !r.urls.length, r.referrerPolicy = "no-referrer";
+			let i = () => {
+				for (let e of r.waiting) e._map && e.redraw();
+				r.waiting.clear();
+			}, a = () => {
+				let e = r.urls[r.at];
+				r.crossOrigin = Gl(e) ? "anonymous" : null, r.src = e;
+			};
+			r.onload = i, r.onerror = () => {
+				Rl(r.urls[r.at]), ++r.at < r.urls.length ? a() : (r.failed = !0, i());
+			}, r.failed || a(), this.imgs.set(t, r);
 		}
-		return t;
+		return n;
 	}
-	async getJson(e) {
-		let t = await fetch(this.root + e).catch(() => null);
-		return !t || !t.ok || !(t.headers.get("content-type") ?? "").includes("json") ? null : await t.json();
+	forgetFailedImgs() {
+		for (let [e, t] of this.imgs) t.failed && this.imgs.delete(e);
+	}
+	artImg(e) {
+		return this.img(Vl([`${this.root}i/`], e));
+	}
+	async getJson(e, t = this.root) {
+		let n = t === this.root && this.remote, r = await fetch(t + e, n ? fu(ou) : void 0).catch(() => null);
+		return !r || !r.ok || !(r.headers.get("content-type") ?? "").includes("json") ? null : n ? await r.json().catch(() => null) : await r.json();
 	}
 	async loadMarkers(e) {
-		let t = await this.getJson("game/markers.json") ?? await this.getJson("data/markers.json");
+		let t = await this.getJson("game/markers.json") ?? await this.getJson("data/markers.json", this.localRoot);
 		if (!t || !Array.isArray(t.points)) throw Error(F("admin.map.noMarkerData"));
 		this.D = t, this.lang = t.lang, this.english = {
 			cats: t.cats.map((e) => e.label),
@@ -7960,15 +8434,15 @@ var bl = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 		};
 		for (let e of t.cats) this.catLayers[e.id] = P.layerGroup();
 		t.points.forEach((e, n) => {
-			let [r, i, a, o, , , , s] = e, c = t.cats[r], l = new Tl(this.toLL(i, a), {
+			let [r, i, a, o, , , , s] = e, c = t.cats[r], l = new Mu(this.toLL(i, a), {
 				renderer: this.icons,
 				size: () => this.readability.iconSize,
-				img: this.img(s || c.icon),
+				img: this.artImg(s || c.icon),
 				item: !!s
 			});
 			l.bindTooltip(() => {
 				let [, , , , e, s, c] = t.points[n];
-				return Cl(e, `${bl(Sl(t.cats[r].label, c))}${s ? ` · ${bl(s)}` : ""}`, `<em>${bl(xl({
+				return Au(e, `${Du(ku(t.cats[r].label, c))}${s ? ` · ${Du(s)}` : ""}`, `<em>${Du(Ou({
 					x: i,
 					z: a,
 					y: o
@@ -7993,7 +8467,7 @@ var bl = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 			};
 			l.on("click", u), l.on("contextmenu", u), this.pointMk[n] = l;
 		}), this.buildLabels();
-		let n = dl(t, e);
+		let n = vu(t, e);
 		return n && n !== t.lang && await this.setLang(n), t;
 	}
 	english = null;
@@ -8022,7 +8496,7 @@ var bl = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 				keyboard: !1,
 				icon: P.divIcon({
 					className: `ka-place t${i || 1}`,
-					html: `<span>${bl(t)}</span>`,
+					html: `<span>${Du(t)}</span>`,
 					iconSize: void 0
 				})
 			}).addTo(this.labelLayer);
@@ -8047,29 +8521,37 @@ var bl = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 	lvOut(e) {
 		return !!e && (e < this.chestLv[0] || e > this.chestLv[1]);
 	}
-	async loadFind() {
-		let e = await fetch(`${this.root}data/find.json`);
-		if (!e.ok) throw Error(`data/find.json: ${e.status}`);
-		let t = this.F = await e.json();
-		this.dropsBy = {};
-		for (let [e, n] of Object.entries(t.drops)) for (let t of n.by) (this.dropsBy[t] ??= []).push(e);
-		return t;
+	async loadFind(e = {}) {
+		let t = ++this.findGen, { F: n, src: r } = await ru(this.localRoot, e);
+		if (t !== this.findGen) throw Error("superseded");
+		this.findSrc?.data !== r.data && (this.PTS = null, this.CH = null, this.ORE = null), this.F = n, this.findSrc = r, this.dropsBy = {};
+		for (let [e, t] of Object.entries(n.drops)) for (let n of t.by) (this.dropsBy[n] ??= []).push(e);
+		return n;
 	}
 	async needFinderData(e) {
-		let t = async (e) => {
-			let t = await fetch(this.root + e);
-			if (!t.ok) throw Error(`${e}: ${t.status}`);
-			return t;
-		}, n = new Set(e.map((e) => e.kind));
-		if ((n.has("spawns") || n.has("gather")) && !this.PTS && (this.PTS = new Uint16Array(await (await t("data/pts.bin")).arrayBuffer())), n.has("chests") && !this.CH) {
-			let e = await (await t("data/chests.json")).json();
+		let t = this.findSrc;
+		if (!t) return;
+		let n = async (e) => {
+			let n = await fetch(t.data + e, t.remote ? Nl : void 0);
+			if (!n.ok) throw Error(`${e}: ${n.status}`);
+			return n;
+		}, r = () => this.findSrc === t, i = new Set(e.map((e) => e.kind));
+		if ((i.has("spawns") || i.has("gather")) && !this.PTS) {
+			let e = new Uint16Array(await (await n("pts.bin")).arrayBuffer());
+			r() && (this.PTS = e);
+		}
+		if (i.has("chests") && !this.CH) {
+			let e = await (await n("chests.json")).json();
 			for (let t of Object.keys(e.items)) {
 				let n = e.items[t];
 				for (let e = 1; e < n.length; e++) n[e] += n[e - 1];
 			}
-			this.CH = e;
+			r() && (this.CH = e);
 		}
-		n.has("ore") && !this.ORE && (this.ORE = await (await t("data/ore.json")).json());
+		if (i.has("ore") && !this.ORE) {
+			let e = await (await n("ore.json")).json();
+			r() && (this.ORE = e);
+		}
 	}
 	async setFinders(e, t) {
 		let n = ++this.finderGen;
@@ -8087,12 +8569,13 @@ var bl = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 		for (let n of e) {
 			let e = r[n.kind]?.[n.slug];
 			if (!e) continue;
-			let a = e.img ? this.img(e.img) : null, o = e.color || _l[n.kind], s = (t, n, r, s) => {
-				let c = new Tl(this.toLL(t, n), {
+			let a = this.img(Hl(this.findSrc, e.img)), o = e.color || wu[n.kind], s = (t, n, r, s) => {
+				let c = new Mu(this.toLL(t, n), {
 					renderer: this.icons,
 					size: () => this.readability.iconSize,
 					img: a,
 					dot: a ? null : o,
+					fallback: o,
 					...r
 				});
 				c.bindTooltip(s, {
@@ -8115,55 +8598,58 @@ var bl = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 				c.on("click", l), c.on("contextmenu", l), i.addLayer(c);
 			};
 			if ((n.kind === "spawns" || n.kind === "gather") && this.PTS && e.o) {
-				let [t, r] = e.o, i = n.kind === "spawns" ? this.dropsBy[n.slug] ?? [] : [], a = n.kind === "spawns" ? e.boss ? F("admin.map.boss") : F("admin.map.creatureSpawn") : e.g ?? "", o = () => Cl(e.n, bl(a), i.length ? `<em>${bl(F("admin.map.drops", { list: `${i.slice(0, 8).join(", ")}${i.length > 8 ? "…" : ""}` }))}</em>` : "");
+				let [t, r] = e.o, i = n.kind === "spawns" ? this.dropsBy[n.slug] ?? [] : [], a = n.kind === "spawns" ? e.boss ? F("admin.map.boss") : F("admin.map.creatureSpawn") : e.g ?? "", o = () => Au(e.n, Du(a), i.length ? `<em>${Du(F("admin.map.drops", { list: `${i.slice(0, 8).join(", ")}${i.length > 8 ? "…" : ""}` }))}</em>` : "");
 				for (let i = t; i < t + r; i++) s(this.PTS[2 * i] / 6, this.PTS[2 * i + 1] / 6, {
 					item: n.kind === "gather",
 					scale: e.boss ? 1.2 : .9,
 					sub: a
 				}, o);
-			} else if (n.kind === "chests" && this.CH) for (let t of this.CH.items[n.slug] ?? []) {
-				let [n, r, a, o, s] = this.CH.chests[t];
-				if (this.lvOut(s)) continue;
-				let c = new Tl(this.toLL(n, r), {
-					renderer: this.icons,
-					size: () => this.readability.iconSize,
-					img: this.img(vl[o] ?? "p-chest-wood.webp"),
-					scale: .9
-				});
-				c.bindTooltip(() => `${e.img ? `<img class="ka-tipimg" src="${this.root}i/${e.img}" alt="">` : ""}${Cl(e.n, bl(Sl(yl(o), s)), `<em>${bl(xl({
-					x: n,
-					z: r,
-					y: a
-				}))}</em>`)}`, {
-					direction: "top",
-					offset: [0, -8],
-					className: "ka-tip"
-				});
-				let l = (t) => {
-					this.stop(t), this.cb.menu({
-						kind: "marker",
-						pos: {
-							x: n,
-							z: r,
-							y: a
-						},
-						name: F("admin.map.chestOf", {
-							chest: yl(o),
-							item: e.n
-						}),
-						sub: ""
-					}, this.point(t));
-				};
-				c.on("click", l), c.on("contextmenu", l), i.addLayer(c);
-			}
-			else if (n.kind === "ore" && this.ORE) for (let [r, i, a, o, c] of this.ORE[n.slug] ?? []) (!t || o) && s(r, i, {
+			} else if (n.kind === "chests" && this.CH) {
+				let t = a, r = /* @__PURE__ */ new Map(), o = (e) => (r.has(e) || r.set(e, this.img(Wl(this.root, this.findSrc, e))), r.get(e));
+				for (let r of this.CH.items[n.slug] ?? []) {
+					let [n, a, s, c, l] = this.CH.chests[r];
+					if (this.lvOut(l)) continue;
+					let u = new Mu(this.toLL(n, a), {
+						renderer: this.icons,
+						size: () => this.readability.iconSize,
+						img: o(c),
+						fallback: Tu[c] ?? wu.chests,
+						scale: .9
+					});
+					u.bindTooltip(() => `${t && !t.failed && t.complete && t.naturalWidth ? `<img class="ka-tipimg" src="${Du(t.currentSrc || t.src)}" alt="">` : ""}${Au(e.n, Du(ku(Eu(c), l)), `<em>${Du(Ou({
+						x: n,
+						z: a,
+						y: s
+					}))}</em>`)}`, {
+						direction: "top",
+						offset: [0, -8],
+						className: "ka-tip"
+					});
+					let d = (t) => {
+						this.stop(t), this.cb.menu({
+							kind: "marker",
+							pos: {
+								x: n,
+								z: a,
+								y: s
+							},
+							name: F("admin.map.chestOf", {
+								chest: Eu(c),
+								item: e.n
+							}),
+							sub: ""
+						}, this.point(t));
+					};
+					u.on("click", d), u.on("contextmenu", d), i.addLayer(u);
+				}
+			} else if (n.kind === "ore" && this.ORE) for (let [r, i, a, o, c] of this.ORE[n.slug] ?? []) (!t || o) && s(r, i, {
 				scale: (16 + 10 * Math.min(1, Math.log10(Math.max(1, a)) / 4)) / 24,
 				opacity: o ? 1 : .45,
 				ring: n.slug.startsWith("archaic-essence") ? "#ff5ad8" : null,
 				sub: F("admin.map.ore")
 			}, () => {
 				let t = a.toLocaleString(Ft() ?? "en-US");
-				return Cl(e.n, bl(c > 0 ? F(o ? "admin.map.oreDepth" : "admin.map.oreBuriedDepth", {
+				return Au(e.n, Du(c > 0 ? F(o ? "admin.map.oreDepth" : "admin.map.oreBuriedDepth", {
 					vol: t,
 					depth: c
 				}) : F(o ? "admin.map.oreVolume" : "admin.map.oreBuried", { vol: t })));
@@ -8201,11 +8687,11 @@ var bl = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 	}
 	playerIcon(e) {
 		let t = e.healthMax ? Math.max(0, Math.min(1, (e.health ?? 0) / e.healthMax)) : null;
-		return new wl({
+		return new ju({
 			className: "ka-player",
 			iconSize: [16, 16],
 			iconAnchor: [8, 8],
-			html: `<i></i><span>${bl(e.name || F("admin.common.playerEntity", { entity: e.entity }))}${t == null ? "" : "<em></em>"}</span>`
+			html: `<i></i><span>${Du(e.name || F("admin.common.playerEntity", { entity: e.entity }))}${t == null ? "" : "<em></em>"}</span>`
 		}, t == null ? null : `${Math.round(t * 100)}%`, qr(e.team?.color));
 	}
 	setPlayers(e) {
@@ -8221,7 +8707,7 @@ var bl = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 					keyboard: !1
 				}).bindTooltip(() => {
 					let t = this.players.get(e.entity)?.p ?? e;
-					return Cl(t.name || F("admin.common.playerEntity", { entity: t.entity }), bl(xl(t.pos)), t.healthMax ? `<em>${bl(F("admin.map.healthTip", {
+					return Au(t.name || F("admin.common.playerEntity", { entity: t.entity }), Du(Ou(t.pos)), t.healthMax ? `<em>${Du(F("admin.map.healthTip", {
 						health: Math.round(t.health ?? 0),
 						max: Math.round(t.healthMax)
 					}))}</em>` : "");
@@ -8297,7 +8783,12 @@ var bl = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 		}
 	}
 	setWaypoints(e) {
-		this.worldLayer.clearLayers();
+		this.waypointsShown = e, this.worldLayer.clearLayers();
+		let t = this.artImg("g-mapmarker_waypoint.webp");
+		t && !t.failed && !t.complete && !this.waypointWatch && (this.waypointWatch = !0, t.addEventListener("error", () => {
+			t.failed && this.setWaypoints(this.waypointsShown);
+		}));
+		let n = t && !t.failed ? `<img src="${Du(t.urls[0])}" alt="">` : "<i class=\"ka-wp-dot\"></i>";
 		for (let t of e) {
 			let e = P.marker(this.toLL(t.pos.x, t.pos.z), {
 				pane: "live",
@@ -8307,20 +8798,20 @@ var bl = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 					className: "ka-wp",
 					iconSize: [26, 26],
 					iconAnchor: [13, 24],
-					html: `<img src="${this.root}i/g-mapmarker_waypoint.webp" alt=""><span>${bl(t.name)}</span>`
+					html: `${n}<span>${Du(t.name)}</span>`
 				})
-			}).bindTooltip(() => Cl(t.name, bl(F("admin.map.waypoint")), `<em>${bl(xl(t.pos))}</em>`), {
+			}).bindTooltip(() => Au(t.name, Du(F("admin.map.waypoint")), `<em>${Du(Ou(t.pos))}</em>`), {
 				direction: "top",
 				offset: [0, -24],
 				className: "ka-tip"
-			}).addTo(this.worldLayer), n = (e) => {
+			}).addTo(this.worldLayer), r = (e) => {
 				this.stop(e), this.cb.menu({
 					kind: "waypoint",
 					name: t.name,
 					pos: t.pos
 				}, this.point(e));
 			};
-			e.on("click", n), e.on("contextmenu", n);
+			e.on("click", r), e.on("contextmenu", r);
 		}
 	}
 	setGraves(e) {
@@ -8336,7 +8827,7 @@ var bl = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 					iconAnchor: [11, 11],
 					html: "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M7 21V9a5 5 0 0 1 10 0v12z\" /><path d=\"M12 9v6M9.5 11.5h5\" /></svg>"
 				})
-			}).bindTooltip(() => Cl(t.name == null ? F("admin.map.graveSomeone") : F("admin.map.graveOf", { name: t.name }), "", `<em>${bl(xl(t.pos))}</em>`), {
+			}).bindTooltip(() => Au(t.name == null ? F("admin.map.graveSomeone") : F("admin.map.graveOf", { name: t.name }), "", `<em>${Du(Ou(t.pos))}</em>`), {
 				direction: "top",
 				offset: [0, -10],
 				className: "ka-tip"
@@ -8353,7 +8844,7 @@ var bl = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 		this.zoneLayer.clearLayers();
 		for (let t of e) {
 			if (!t.pos) continue;
-			let e = t.look ? pl[t.look] : null, n = {
+			let e = t.look ? bu[t.look] : null, n = {
 				color: t.active === !1 ? "#94857a" : e ?? "#ff8540",
 				weight: 2,
 				dashArray: "6 4",
@@ -8365,7 +8856,7 @@ var bl = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 			};
 			(t.box ? P.rectangle(P.latLngBounds(this.toLL(t.box.min.x, t.box.min.z), this.toLL(t.box.max.x, t.box.max.z)), n) : P.circle(this.toLL(t.pos.x, t.pos.z), {
 				...n,
-				radius: t.radius / 2 ** ul
+				radius: t.radius / 2 ** _u
 			})).addTo(this.zoneLayer);
 			let r = P.marker(this.toLL(t.pos.x, t.pos.z), {
 				pane: "live",
@@ -8373,11 +8864,11 @@ var bl = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 				icon: P.divIcon(t.look ? {
 					className: `ka-zone ka-zone-${t.look}${t.active === !1 ? " off" : ""}`,
 					iconSize: [0, 0],
-					html: `<span>${ml[t.look]}${bl(t.name)}</span>`
+					html: `<span>${xu[t.look]}${Du(t.name)}</span>`
 				} : {
 					className: "ka-zone",
 					iconSize: [0, 0],
-					html: `<span>⛉ ${bl(t.name)}</span>`
+					html: `<span>⛉ ${Du(t.name)}</span>`
 				})
 			}).addTo(this.zoneLayer), i = (e) => {
 				this.stop(e), this.cb.menu({
@@ -8390,7 +8881,7 @@ var bl = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 	}
 	setDraft(e) {
 		let t = e?.shape === "box" && e.size ? e.size : null;
-		if ((!e || (t ? this.draftCircle : this.boxRect)) && (cancelAnimationFrame(this.boxAnim), this.draftLayer.clearLayers(), this.draftCircle = this.draftHandle = this.draftAt = null, this.draftDragging = !1, this.boxRect = this.boxPlan = this.boxDragging = null, this.boxGrips.clear(), this.draftTint = gl), !e) return;
+		if ((!e || (t ? this.draftCircle : this.boxRect)) && (cancelAnimationFrame(this.boxAnim), this.draftLayer.clearLayers(), this.draftCircle = this.draftHandle = this.draftAt = null, this.draftDragging = !1, this.boxRect = this.boxPlan = this.boxDragging = null, this.boxGrips.clear(), this.draftTint = Cu), !e) return;
 		if (t) return this.setBoxDraft({
 			cx: e.pos.x,
 			cz: e.pos.z,
@@ -8400,9 +8891,9 @@ var bl = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 		let n = {
 			x: e.pos.x,
 			z: e.pos.z
-		}, r = (e) => this.toLL(n.x - e, n.z), i = e.look ? pl[e.look] : gl;
+		}, r = (e) => this.toLL(n.x - e, n.z), i = e.look ? bu[e.look] : Cu;
 		if (this.draftCircle && this.draftHandle && this.draftAt && this.draftAt.x === n.x && this.draftAt.z === n.z) {
-			this.draftCircle.setRadius(e.radius / 2 ** ul), this.draftDragging || this.draftHandle.setLatLng(r(e.radius)), i !== this.draftTint && (this.draftTint = i, this.draftCircle.setStyle({
+			this.draftCircle.setRadius(e.radius / 2 ** _u), this.draftDragging || this.draftHandle.setLatLng(r(e.radius)), i !== this.draftTint && (this.draftTint = i, this.draftCircle.setStyle({
 				color: i,
 				fillColor: i
 			}), this.tintHandle(this.draftHandle, e.look ?? null));
@@ -8410,7 +8901,7 @@ var bl = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 		}
 		this.draftLayer.clearLayers(), this.draftAt = n, this.draftTint = i;
 		let a = this.draftCircle = P.circle(this.toLL(n.x, n.z), {
-			radius: e.radius / 2 ** ul,
+			radius: e.radius / 2 ** _u,
 			color: i,
 			weight: 2,
 			dashArray: "2 4",
@@ -8431,7 +8922,7 @@ var bl = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 				iconSize: [16, 16],
 				iconAnchor: [8, 8]
 			})
-		}).bindTooltip(() => bl(F("admin.map.dragRadius")), {
+		}).bindTooltip(() => Du(F("admin.map.dragRadius")), {
 			direction: "left",
 			offset: [-10, 0],
 			className: "ka-tip"
@@ -8440,13 +8931,13 @@ var bl = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 			this.draftDragging = !0;
 		}), o.on("drag", () => {
 			let e = zc(n, this.fromLL(o.getLatLng()));
-			a.setRadius(e / 2 ** ul), this.cb.draftRadius?.(e);
+			a.setRadius(e / 2 ** _u), this.cb.draftRadius?.(e);
 		}), o.on("dragend", () => {
-			this.draftDragging = !1, o.setLatLng(r(a.getRadius() * 2 ** ul));
+			this.draftDragging = !1, o.setLatLng(r(a.getRadius() * 2 ** _u));
 		}), o.on("click contextmenu", (e) => this.stop(e));
 	}
 	setBoxDraft(e, t) {
-		let n = t ? pl[t] : gl;
+		let n = t ? bu[t] : Cu;
 		if (this.boxRect && this.boxPlan) {
 			if (n !== this.draftTint) {
 				this.draftTint = n, this.boxRect.setStyle({
@@ -8475,7 +8966,7 @@ var bl = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 			renderer: this.decor,
 			interactive: !1
 		}).addTo(this.draftLayer);
-		for (let n of hl) {
+		for (let n of Su) {
 			let r = n.length === 1, i = P.marker(this.toLL(as(e, n).x, as(e, n).z), {
 				pane: "live",
 				zIndexOffset: n === "move" ? 9400 : 9500,
@@ -8488,7 +8979,7 @@ var bl = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 					iconSize: n === "move" ? [20, 20] : [14, 14],
 					iconAnchor: n === "move" ? [10, 10] : [7, 7]
 				})
-			}).bindTooltip(() => bl(F(`admin.zones.shape.grip.${n}`)), {
+			}).bindTooltip(() => Du(F(`admin.zones.shape.grip.${n}`)), {
 				direction: n.includes("w") ? "left" : n.includes("e") ? "right" : n === "n" ? "top" : "bottom",
 				offset: [0, 0],
 				className: "ka-tip"
@@ -8547,7 +9038,7 @@ var bl = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 	}
 	tintHandle(e, t) {
 		let n = e.getElement();
-		n && (t ? (n.dataset.look = t, n.style.setProperty("--zc", pl[t])) : (delete n.dataset.look, n.style.removeProperty("--zc")));
+		n && (t ? (n.dataset.look = t, n.style.setProperty("--zc", bu[t])) : (delete n.dataset.look, n.style.removeProperty("--zc")));
 	}
 	setAltars(e) {
 		this.altarLayer.clearLayers(), this.altarMarks.clear();
@@ -8570,9 +9061,9 @@ var bl = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 					className: "ka-altar" + (t.abandoned ? " off" : ""),
 					iconSize: [20, 20],
 					iconAnchor: [10, 12],
-					html: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 2 3 3 3-1-3 0-6 0-8z" /></svg><span>${bl(t.title)}</span>`
+					html: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 2 3 3 3-1-3 0-6 0-8z" /></svg><span>${Du(t.title)}</span>`
 				})
-			}).bindTooltip(() => Cl(t.title, bl(t.sub), t.more.map((e) => `<em>${bl(e)}</em>`).join("")), {
+			}).bindTooltip(() => Au(t.title, Du(t.sub), t.more.map((e) => `<em>${Du(e)}</em>`).join("")), {
 				direction: "top",
 				offset: [0, -12],
 				className: "ka-tip"
@@ -8592,12 +9083,12 @@ var bl = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 		for (let t of e) P.circleMarker(this.toLL(t.pos.x, t.pos.z), {
 			renderer: this.icons,
 			className: "ka-enemy",
-			radius: 5 * nl[this.readability.iconSize],
+			radius: 5 * rl[this.readability.iconSize],
 			color: "#1a0805",
 			weight: 1.5,
 			fillColor: "#e0533a",
 			fillOpacity: .95
-		}).bindTooltip(() => Cl(t.label ?? t.name ?? F("admin.map.enemy"), bl(F("admin.map.entity", { entity: t.entity })), `<em>${bl(xl(t.pos))}</em>`), {
+		}).bindTooltip(() => Au(t.label ?? t.name ?? F("admin.map.enemy"), Du(F("admin.map.entity", { entity: t.entity })), `<em>${Du(Ou(t.pos))}</em>`), {
 			direction: "top",
 			className: "ka-tip"
 		}).addTo(this.enemyLayer);
@@ -8646,7 +9137,7 @@ var bl = (e) => String(e ?? "").replace(/[&<>"']/g, (e) => ({
 	}
 };
 // src/admin/map/hostSpot.ts
-function Dl(e) {
+function Pu(e) {
 	return typeof e.y == "number" && Number.isFinite(e.y) ? {
 		x: e.x,
 		z: e.z,
@@ -8656,9 +9147,9 @@ function Dl(e) {
 		z: e.z
 	};
 }
-function Ol(e, t, n = kl) {
+function Fu(e, t, n = Iu) {
 	if (!e) return [];
-	let r = Dl(t), i;
+	let r = Pu(t), i;
 	try {
 		i = e({ ...r });
 	} catch (e) {
@@ -8685,22 +9176,40 @@ function Ol(e, t, n = kl) {
 	}
 	return a;
 }
-function kl(e, t) {
+function Iu(e, t) {
 	console.error(`[admin map] ${e}`, t);
 }
 // src/admin/map/MapView.tsx
-var Al = () => `${$r()}map/`, jl = "kiln.admin.map.v1", Ml = E((e) => ({
+var Lu = () => `${$r()}map/`, Ru = (e, t) => Vl([`${e}i/`], t);
+function zu({ urls: e, color: t, ...n }) {
+	let [, r] = w(0), i = zl(e)[0];
+	return i ? /* @__PURE__ */ M("img", {
+		...n,
+		src: i,
+		alt: "",
+		referrerPolicy: "no-referrer",
+		crossOrigin: Gl(i) ? "anonymous" : void 0,
+		onError: () => {
+			Rl(i), r((e) => e + 1);
+		}
+	}) : /* @__PURE__ */ M("i", {
+		className: "ka-dot",
+		style: { background: t ?? "#d8c9a6" },
+		"data-icon-fallback": ""
+	});
+}
+var Bu = "kiln.admin.map.v1", Vu = E((e) => ({
 	d: null,
 	set: (t) => e({ d: t })
-})), Nl = (e) => {
-	let t = Ml.getState().d;
-	t && t.radius !== e && Ml.getState().set({
+})), Hu = (e) => {
+	let t = Vu.getState().d;
+	t && t.radius !== e && Vu.getState().set({
 		...t,
 		radius: e
 	});
-}, Pl = (e) => {
-	let t = Ml.getState().d;
-	t?.size && Ml.getState().set({
+}, Uu = (e) => {
+	let t = Vu.getState().d;
+	t?.size && Vu.getState().set({
 		...t,
 		pos: {
 			...t.pos,
@@ -8713,26 +9222,26 @@ var Al = () => `${$r()}map/`, jl = "kiln.admin.map.v1", Ml = E((e) => ({
 			z: e.sz
 		}
 	});
-}, Fl = (e) => {
-	let t = Ml.getState().d;
-	t && Ml.getState().set({
+}, Wu = (e) => {
+	let t = Vu.getState().d;
+	t && Vu.getState().set({
 		...t,
 		size: e
 	});
-}, Il = (e) => {
-	let t = Ml.getState().d;
-	t && (t.shape ?? "sphere") !== e && Ml.getState().set({
+}, Gu = (e) => {
+	let t = Vu.getState().d;
+	t && (t.shape ?? "sphere") !== e && Vu.getState().set({
 		...t,
 		shape: e,
 		size: t.size ?? rs(t.radius)
 	});
-}, Ll = (e) => {
-	let t = Ml.getState().d;
-	t && (t.look ?? null) !== e && Ml.getState().set({
+}, Ku = (e) => {
+	let t = Vu.getState().d;
+	t && (t.look ?? null) !== e && Vu.getState().set({
 		...t,
 		look: e
 	});
-}, Rl = () => null, zl = {
+}, qu = () => null, Ju = {
 	vis: null,
 	names: !0,
 	hideFound: !1,
@@ -8756,34 +9265,34 @@ var Al = () => `${$r()}map/`, jl = "kiln.admin.map.v1", Ml = E((e) => ({
 	open: {},
 	lang: null,
 	foundKey: null
-}, Bl = () => {
+}, Yu = () => {
 	try {
 		return {
-			...zl,
-			...JSON.parse(localStorage.getItem(jl) ?? "{}")
+			...Ju,
+			...JSON.parse(localStorage.getItem(Bu) ?? "{}")
 		};
 	} catch {
-		return { ...zl };
+		return { ...Ju };
 	}
-}, Vl = (e) => (e || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(), Hl = (e) => Vl(e).split(/[^a-z0-9]+/).filter(Boolean), Ul = (e, t) => {
+}, Xu = (e) => (e || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(), Zu = (e) => Xu(e).split(/[^a-z0-9]+/).filter(Boolean), Qu = (e, t) => {
 	let n = 0;
 	for (; n < e.length && n < t.length && e[n] === t[n];) n++;
 	return n;
-}, Wl = (e, t) => t.startsWith(e) || e.length >= 4 && Ul(e, t) >= Math.max(4, Math.min(e.length, t.length) - 2);
-function Gl(e, ...t) {
-	let n = Vl(e).trim();
+}, $u = (e, t) => t.startsWith(e) || e.length >= 4 && Qu(e, t) >= Math.max(4, Math.min(e.length, t.length) - 2);
+function ed(e, ...t) {
+	let n = Xu(e).trim();
 	if (!n) return !0;
-	let r = Hl(e);
+	let r = Zu(e);
 	for (let e of t) {
 		if (!e) continue;
-		if (Vl(e).includes(n)) return !0;
-		let t = Hl(e);
-		if (r.every((e) => t.some((t) => Wl(e, t)))) return !0;
+		if (Xu(e).includes(n)) return !0;
+		let t = Zu(e);
+		if (r.every((e) => t.some((t) => $u(e, t)))) return !0;
 	}
 	return !1;
 }
-var Kl = (e) => Number(e).toLocaleString(Ft() ?? "en-US"), ql = (e) => e >= 1e3 ? F("admin.map.km", { n: (e / 1e3).toFixed(2) }) : F("admin.map.metres", { n: Math.round(e) });
-function Jl(e, t) {
+var td = (e) => Number(e).toLocaleString(Ft() ?? "en-US"), nd = (e) => e >= 1e3 ? F("admin.map.km", { n: (e / 1e3).toFixed(2) }) : F("admin.map.metres", { n: Math.round(e) });
+function rd(e, t) {
 	switch (Math.round((Math.atan2(t.x - e.x, t.z - e.z) * 180 / Math.PI + 360) % 360 / 45) % 8) {
 		case 0: return F("admin.map.dir.n");
 		case 1: return F("admin.map.dir.ne");
@@ -8795,21 +9304,21 @@ function Jl(e, t) {
 		default: return F("admin.map.dir.nw");
 	}
 }
-function Yl(e, t) {
+function id(e, t) {
 	switch (e) {
-		case "spawns": return F("admin.map.countSpawns", { n: Kl(t) });
-		case "gather": return F("admin.map.countGather", { n: Kl(t) });
-		case "ore": return F("admin.map.countOre", { n: Kl(t) });
-		default: return F("admin.map.countChests", { n: Kl(t) });
+		case "spawns": return F("admin.map.countSpawns", { n: td(t) });
+		case "gather": return F("admin.map.countGather", { n: td(t) });
+		case "ore": return F("admin.map.countOre", { n: td(t) });
+		default: return F("admin.map.countChests", { n: td(t) });
 	}
 }
-var Xl = (e, t) => t.kind === "here" ? F("admin.map.tpItemHere", { who: e }) : t.kind === "grave" ? F("admin.map.tpItemGrave", { who: e }) : F("admin.map.tpItemTo", {
+var ad = (e, t) => t.kind === "here" ? F("admin.map.tpItemHere", { who: e }) : t.kind === "grave" ? F("admin.map.tpItemGrave", { who: e }) : F("admin.map.tpItemTo", {
 	who: e,
 	name: t.name
-}), Zl = (e, t) => t.kind === "here" ? F("admin.map.moveHere", { who: e }) : t.kind === "grave" ? F("admin.map.moveGrave", { who: e }) : F("admin.map.moveTo", {
+}), od = (e, t) => t.kind === "here" ? F("admin.map.moveHere", { who: e }) : t.kind === "grave" ? F("admin.map.moveGrave", { who: e }) : F("admin.map.moveTo", {
 	who: e,
 	name: t.name
-}), Ql = (e, t, n, r, i) => t.kind === "here" ? F("admin.map.moveAtHere", {
+}), sd = (e, t, n, r, i) => t.kind === "here" ? F("admin.map.moveAtHere", {
 	who: e,
 	x: n,
 	z: r,
@@ -8825,15 +9334,15 @@ var Xl = (e, t) => t.kind === "here" ? F("admin.map.tpItemHere", { who: e }) : t
 	x: n,
 	z: r,
 	h: i
-}), $l = (e, t) => t.kind === "here" ? F("admin.map.teleportedHere", { who: e }) : t.kind === "grave" ? F("admin.map.teleportedGrave", { who: e }) : F("admin.map.teleportedTo", {
+}), cd = (e, t) => t.kind === "here" ? F("admin.map.teleportedHere", { who: e }) : t.kind === "grave" ? F("admin.map.teleportedGrave", { who: e }) : F("admin.map.teleportedTo", {
 	who: e,
 	name: t.name
 });
-function eu({ height: e, pick: t }) {
-	let n = I(), r = Zo(), a = i(), o = l(), s = Fn(), c = Jn(r), u = x(() => (s.state?.players ?? []).filter((e) => e.pos), [s.state]), d = x(() => nr(c), [c.graves, c.gravesClearedAt]), f = rr(c), [p, m] = w(Bl), [h, _] = w(sl), y = C(h);
+function ld({ height: e, pick: t }) {
+	let n = I(), r = Zo(), a = i(), o = l(), s = Fn(), c = Jn(r), u = x(() => (s.state?.players ?? []).filter((e) => e.pos), [s.state]), d = x(() => nr(c), [c.graves, c.gravesClearedAt]), f = rr(c), [p, m] = w(Yu), [h, _] = w(cl), y = C(h);
 	y.current = h;
 	let b = (e) => {
-		_(e), cl(e);
+		_(e), ll(e);
 	}, S = C(p);
 	S.current = p;
 	let T = g((e) => m((t) => ({
@@ -8843,76 +9352,91 @@ function eu({ height: e, pick: t }) {
 	v(() => {
 		let e = setTimeout(() => {
 			try {
-				localStorage.setItem(jl, JSON.stringify(p));
+				localStorage.setItem(Bu, JSON.stringify(p));
 			} catch {}
 		}, 200);
 		return () => clearTimeout(e);
 	}, [p]);
-	let E = C(null), D = C(null), [O, k] = w(null), ee = Zt().useArtStatus(), te = Zt().useMapNoArt(ee), ne = `${ee?.extracted ?? ""}|${ee?.map ?? ""}`, [re, ie] = w(null), [A, ae] = w(null), [oe, se] = w(!1), [ce, le] = w(null), [ue, de] = w(""), [fe, pe] = w(null), [me, he] = w(null), [ge, _e] = w(""), [ve, ye] = w(""), [be, xe] = w(!1), [Se, Ce] = w([]), [we, Te] = w(""), Ee = Ml((e) => e.d), De = Ml((e) => e.set), Oe = z("zones_list", {}, { refetchInterval: 6e3 }), ke = L("altars_list"), Ae = z("altars_list", {}, {
+	let E = C(null), D = C(null), [O, k] = w(null), [ee, te] = w(!1), [ne, re] = w(0), ie = O === null ? null : O !== !1, A = O ? O.root : Lu(), ae = Zt().useArtStatus(), oe = Zt().useMapNoArt(ae), se = `${ae?.extracted ?? ""}|${ae?.map ?? ""}`, ce = Il(Zt().mapArtRoot?.()) ?? "", le = ae?.canExtract !== !1, [ue, de] = w(null), [fe, pe] = w(null), [me, he] = w(null), [ge, _e] = w(null), [ve, ye] = w(0), be = Zt(), xe = `${Il(be.mapFinderRoot?.()) ?? ""}\n${Il(be.mapFinderIconsRoot?.()) ?? ""}`, [Se, Ce] = w(null), [we, Te] = w(""), [Ee, De] = w(null), [Oe, ke] = w(null), [Ae, je] = w(""), [Me, Ne] = w(""), [Pe, Fe] = w(!1), [Ie, Le] = w([]), [Re, ze] = w(""), Be = Vu((e) => e.d), Ve = Vu((e) => e.set), He = z("zones_list", {}, { refetchInterval: 6e3 }), Ue = L("altars_list"), We = z("altars_list", {}, {
 		refetchInterval: 15e3,
 		enabled: p.altars
-	}), je = V("bases_list"), Me = V("teams_list"), Ne = je && Me, Pe = z("bases_list", {}, {
+	}), Ge = V("bases_list"), Ke = V("teams_list"), qe = Ge && Ke, Je = z("bases_list", {}, {
 		refetchInterval: 15e3,
-		enabled: Ne && p.altars
-	}), Fe = z("teams_list", {}, {
+		enabled: qe && p.altars
+	}), P = z("teams_list", {}, {
 		refetchInterval: 15e3,
-		enabled: Ne && p.altars
-	}), Ie = x(() => {
-		let e = ke ? Pc(Ae.data) : [];
-		return Ne ? Oc(e, Pe.data, Fe.data) : e;
+		enabled: qe && p.altars
+	}), Ye = x(() => {
+		let e = Ue ? Pc(We.data) : [];
+		return qe ? Oc(e, Je.data, P.data) : e;
 	}, [
-		Ae.data,
-		ke,
-		Ne,
-		Pe.data,
-		Fe.data
-	]), Le = x(() => Ac(Ie, Ne ? Pe.data : null), [
-		Ie,
-		Ne,
-		Pe.data
-	]), Re = Nr(), ze = V("places_list"), Be = V("places_set"), Ve = z("places_list", {}, {
+		We.data,
+		Ue,
+		qe,
+		Je.data,
+		P.data
+	]), Xe = x(() => Ac(Ye, qe ? Je.data : null), [
+		Ye,
+		qe,
+		Je.data
+	]), Ze = Nr(), Qe = V("places_list"), $e = V("places_set"), et = z("places_list", {}, {
 		refetchInterval: 2e4,
-		enabled: ze
-	}), He = R("places_set", { invalidates: ["places_list"] }), Ue = ui("protect"), We = C(Ie);
-	We.current = Ie;
-	let Ge = {
+		enabled: Qe
+	}), tt = R("places_set", { invalidates: ["places_list"] }), nt = ui("protect"), rt = C(Ye);
+	rt.current = Ye;
+	let it = {
 		ready: s.ready,
-		hasOp: ke,
+		hasOp: Ue,
 		kiln: s.session?.kiln,
-		error: Ae.error?.message
-	}, Ke = Lc(Ge), qe = Rc(Ge), Je = (Zt().useSelfSteamId ?? Rl)(), P = L("zones_add"), Ye = L("teleport"), Xe = R("teleport"), Ze = R("teleport_to_player"), Qe = (e) => o.setQueriesData({ queryKey: [
+		error: We.error?.message
+	}, at = Lc(it), ot = Rc(it), st = (Zt().useSelfSteamId ?? qu)(), ct = L("zones_add"), lt = L("teleport"), ut = R("teleport"), dt = R("teleport_to_player"), ft = (e) => o.setQueriesData({ queryKey: [
 		"admin",
 		r,
 		"zones_list"
-	] }, e), $e = R("zones_add", {
-		onSuccess: Qe,
+	] }, e), pt = R("zones_add", {
+		onSuccess: ft,
 		onError: (e) => Z(e),
 		invalidates: ["gameplay_status"]
-	}), et = R("zones_remove", {
-		onSuccess: Qe,
+	}), mt = R("zones_remove", {
+		onSuccess: ft,
 		onError: (e) => Z(e),
 		invalidates: ["gameplay_status"]
-	}), tt = g(() => {
-		he(null), De(null);
-	}, [De]);
+	}), ht = g(() => {
+		ke(null), Ve(null);
+	}, [Ve]);
 	v(() => {
 		let e = !0;
-		return fetch(`${Al()}gpu/d/0_0.webp`, { method: "HEAD" }).then((t) => e && k(t.ok && (t.headers.get("content-type") ?? "").startsWith("image"))).catch(() => e && k(!1)), () => {
+		return pu(Lu(), ce || null, le).then((t) => {
+			if (!e) return;
+			let n = t !== "unreachable" && t;
+			te(t === "unreachable"), k((e) => du(e, n) ? e : n);
+		}, () => {
+			e && (te(!1), k((e) => e === !1 && e));
+		}), () => {
 			e = !1;
 		};
-	}, [ne]);
-	let nt = C(() => void 0);
+	}, [
+		se,
+		ce,
+		le,
+		ne
+	]), v(() => {
+		hu(O);
+	}, [O]), v(() => () => hu(null), []);
+	let gt = g(() => {
+		te(!1), re((e) => e + 1);
+	}, []), _t = C(() => void 0);
 	v(() => {
 		if (O === null || !E.current) return;
-		let e = new El(E.current, Al(), {
-			menu: (e, t) => nt.current(e, t),
+		let e = new Nu(E.current, O ? O.root : Lu(), {
+			menu: (e, t) => _t.current(e, t),
 			closeMenu: () => {
-				he(null), Ml.getState().set(null);
+				ke(null), Vu.getState().set(null);
 			},
-			draftRadius: Nl,
-			draftBox: Pl,
-			coords: pe,
-			loading: de,
+			draftRadius: Hu,
+			draftBox: Uu,
+			coords: De,
+			loading: Te,
 			view: (e) => T({ view: e }),
 			stopFollow: () => {
 				T({ follow: null });
@@ -8921,51 +9445,73 @@ function eu({ height: e, pick: t }) {
 		}, {
 			look: S.current.look,
 			view: S.current.view,
-			relief: O,
-			readability: y.current
+			relief: !!O,
+			readability: y.current,
+			remote: !!O && O.remote,
+			localRoot: Lu()
 		});
 		D.current = e;
 		let t = new ResizeObserver(() => {
 			e.map.invalidateSize(), e.game?.redraw();
 		});
 		return t.observe(E.current), O && e.loadMarkers(S.current.lang).then((t) => {
-			ie(t), le(e.lang ?? null);
+			de(t), Ce(e.lang ?? null);
 			let n = S.current, r = { ...n.vis ?? {} };
 			for (let e of t.cats) e.id in r || (r[e.id] = e.on);
-			let i = fl(t), a = n.foundKey === i || n.foundKey == null && i === "copy";
+			let i = yu(t), a = n.foundKey === i || n.foundKey == null && i === "copy";
 			T({
 				vis: r,
 				foundKey: i,
 				...a ? {} : { found: [] }
-			}), e.loadFind().then((e) => {
-				ae(e), se(!1);
-			}, () => se(!0));
+			});
 		}).catch((e) => Z({ message: F("admin.map.mapData", { message: e.message }) })), () => {
 			t.disconnect(), e.destroy(), D.current = null;
 		};
 	}, [O]), v(() => {
+		let e = D.current;
+		if (!e) return;
+		let t = !0, [n, r] = xe.split("\n");
+		return e.F || he(null), e.loadFind({
+			data: n || null,
+			icons: r || null
+		}).then((n) => {
+			t && D.current === e && (pe(n), _e(e.findSrc), he(null));
+		}, (n) => {
+			t && D.current === e && !e.F && he(n instanceof nu ? n.problem : "missing");
+		}), () => {
+			t = !1;
+		};
+	}, [
+		O,
+		xe,
+		ve
+	]);
+	let vt = g(() => {
+		Bl(), D.current?.forgetFailedImgs(), he(null), ye((e) => e + 1);
+	}, []);
+	v(() => {
 		D.current?.map.invalidateSize();
 	}, [e, p.side]);
-	let rt = g((e) => {
+	let yt = g((e) => {
 		let t = D.current;
 		t && t.setLang(e).then((t) => {
 			if (!t) return Z({ message: F("admin.map.noMarkerTexts", { code: e }) });
-			T({ lang: e }), le(e), ie((e) => e && { ...e });
+			T({ lang: e }), Ce(e), de((e) => e && { ...e });
 		}, (e) => Z({ message: F("admin.map.markerTexts", { message: e.message }) }));
 	}, [T]);
 	v(() => {
-		re && p.vis && D.current?.applyMarkers(p.vis, p.names, p.found, p.hideFound, p.chestLv);
+		ue && p.vis && D.current?.applyMarkers(p.vis, p.names, p.found, p.hideFound, p.chestLv);
 	}, [
-		re,
+		ue,
 		p.vis,
 		p.names,
 		p.found,
 		p.hideFound,
 		p.chestLv
 	]), v(() => {
-		A && D.current?.setFinders(p.finders, p.surfaceOnly);
+		fe && D.current?.setFinders(p.finders, p.surfaceOnly);
 	}, [
-		A,
+		fe,
 		p.finders,
 		p.surfaceOnly,
 		p.chestLv
@@ -8974,14 +9520,14 @@ function eu({ height: e, pick: t }) {
 	}, [p.look]), v(() => {
 		D.current?.setReadability(h);
 	}, [h, O]), v(() => {
-		D.current?.setPlayers(Ue ? u : u.map((e) => e.team ? {
+		D.current?.setPlayers(nt ? u : u.map((e) => e.team ? {
 			...e,
 			team: void 0
 		} : e));
 	}, [
 		u,
 		O,
-		Ue
+		nt
 	]), v(() => {
 		D.current && (D.current.follow = p.follow);
 	}, [p.follow, O]), v(() => {
@@ -8993,50 +9539,50 @@ function eu({ height: e, pick: t }) {
 		f,
 		O
 	]), v(() => {
-		D.current?.setZones((Oe.data ?? []).map((e) => ({
+		D.current?.setZones((He.data ?? []).map((e) => ({
 			...e,
 			box: Ts(e),
-			...Re ? { look: As(e) } : {}
+			...Ze ? { look: As(e) } : {}
 		})));
 	}, [
-		Oe.data,
-		Re,
+		He.data,
+		Ze,
 		O
 	]), v(() => {
-		D.current?.setDraft(Ee);
-	}, [Ee, O]), v(() => () => Ml.getState().set(null), []), v(() => {
-		D.current?.setAltars(p.altars && ke ? Ie : []);
+		D.current?.setDraft(Be);
+	}, [Be, O]), v(() => () => Vu.getState().set(null), []), v(() => {
+		D.current?.setAltars(p.altars && Ue ? Ye : []);
 	}, [
-		Ie,
+		Ye,
 		p.altars,
-		ke,
+		Ue,
 		O
 	]), v(() => {
 		D.current?.setRoute(p.route);
 	}, [p.route, O]), v(() => {
-		D.current?.setEnemies(p.enemies ? Se.map((e) => ({
+		D.current?.setEnemies(p.enemies ? Ie.map((e) => ({
 			...e,
 			label: c.enemyLabels[e.guid ?? ""] || ti(e.name)
 		})) : []);
 	}, [
-		Se,
+		Ie,
 		p.enemies,
 		c.enemyLabels,
 		O
 	]);
-	let it = Is(), [at, ot] = w(null);
+	let bt = Is(), [xt, St] = w(null);
 	v(() => {
-		it.focus && D.current && (D.current.flyTo(it.focus.x, it.focus.z, it.focus.zoom ?? 5.5), it.focus.altar != null && (ot(it.focus.altar), p.altars || T({ altars: !0 })), it.set(null));
-	}, [it, O]), v(() => {
-		at != null && D.current && Ie.some((e) => e.entity === at) && (D.current.flashAltar(at), ot(null));
+		bt.focus && D.current && (D.current.flyTo(bt.focus.x, bt.focus.z, bt.focus.zoom ?? 5.5), bt.focus.altar != null && (St(bt.focus.altar), p.altars || T({ altars: !0 })), bt.set(null));
+	}, [bt, O]), v(() => {
+		xt != null && D.current && Ye.some((e) => e.entity === xt) && (D.current.flashAltar(xt), St(null));
 	}, [
-		at,
-		Ie,
+		xt,
+		Ye,
 		O
 	]);
-	let st = L("enemies");
+	let Ct = L("enemies");
 	v(() => {
-		if (!p.enemies || !st) return;
+		if (!p.enemies || !Ct) return;
 		let e = !1, t = async () => {
 			let t = /* @__PURE__ */ new Map(), n = "";
 			for (let e of u) try {
@@ -9052,7 +9598,7 @@ function eu({ height: e, pick: t }) {
 			} catch (e) {
 				n = e.message;
 			}
-			e || (Ce([...t.values()]), Te(n));
+			e || (Le([...t.values()]), ze(n));
 		};
 		t();
 		let n = setInterval(t, 5e3);
@@ -9061,28 +9607,28 @@ function eu({ height: e, pick: t }) {
 		};
 	}, [
 		p.enemies,
-		st,
+		Ct,
 		u.length,
 		r
 	]);
-	let ct = async (e, t) => {
+	let wt = async (e, t) => {
 		if (e.y != null) return e.y;
-		let n = await $c.exact(e.x, e.z);
+		let n = await el.exact(e.x, e.z);
 		return n == null ? null : n + t;
-	}, lt = async (e, t, r) => {
+	}, Tt = async (e, t, r) => {
 		let i = Q(e);
 		if ("player" in t) return await go({
 			title: n("admin.map.teleportTitle", { who: i }),
-			body: /* @__PURE__ */ M("p", { children: Zl(i, r) }),
+			body: /* @__PURE__ */ M("p", { children: od(i, r) }),
 			ok: n("admin.map.teleport")
-		}) ? Ze.mutate({
+		}) ? dt.mutate({
 			entity: e.entity,
 			target: t.player
 		}, {
-			onSuccess: () => X($l(i, r)),
+			onSuccess: () => X(cd(i, r)),
 			onError: (e) => Z(e)
 		}) : void 0;
-		let a = await ct(t, 3);
+		let a = await wt(t, 3);
 		if (a == null) return Z({ message: n("admin.map.noHeightRelief") });
 		let o = {
 			x: +t.x.toFixed(2),
@@ -9091,20 +9637,20 @@ function eu({ height: e, pick: t }) {
 		};
 		await go({
 			title: n("admin.map.teleportTitle", { who: i }),
-			body: /* @__PURE__ */ M("p", { children: Ql(i, r, Math.round(o.x), Math.round(o.z), Math.round(o.y)) }),
+			body: /* @__PURE__ */ M("p", { children: sd(i, r, Math.round(o.x), Math.round(o.z), Math.round(o.y)) }),
 			ok: n("admin.map.teleport")
-		}) && Xe.mutate({
+		}) && ut.mutate({
 			entity: e.entity,
 			...o,
 			safe: !0
 		}, {
-			onSuccess: () => X($l(i, r)),
+			onSuccess: () => X(cd(i, r)),
 			onError: (e) => Z(e)
 		});
-	}, ut = (e) => T({ route: e }), dt = (e) => {
+	}, Et = (e) => T({ route: e }), Dt = (e) => {
 		let t = u.map((t) => ({
 			t: n("admin.map.routeFromHere", { from: Q(t) }),
-			fn: () => ut({
+			fn: () => Et({
 				from: {
 					kind: "player",
 					entity: t.entity,
@@ -9115,14 +9661,14 @@ function eu({ height: e, pick: t }) {
 		})), r = S.current.route;
 		return r && r.from.kind === "point" && t.push({
 			t: r.from.name ? n("admin.map.routeFromHere", { from: r.from.name }) : n("admin.map.routeFromMarked"),
-			fn: () => ut({
+			fn: () => Et({
 				from: r.from,
 				to: e
 			})
 		}), t.push({
 			t: n("admin.map.measureFromHere"),
 			fn: () => {
-				ut({
+				Et({
 					from: {
 						kind: "point",
 						x: e.x,
@@ -9134,27 +9680,27 @@ function eu({ height: e, pick: t }) {
 				}), X(n("admin.map.startSet"), n("admin.map.startSetDetail"));
 			}
 		}), t;
-	}, ft = (e, t, r) => {
-		if (!Ye) return [];
-		let i = u.filter((e) => e.entity !== r), a = Je ? i.find((e) => e.steamId === Je) : void 0;
+	}, Ot = (e, t, r) => {
+		if (!lt) return [];
+		let i = u.filter((e) => e.entity !== r), a = st ? i.find((e) => e.steamId === st) : void 0;
 		return [...a ? [{
-			t: t.kind === "here" ? n("admin.map.tpItemMe") : t.kind === "to" ? n("admin.map.tpItemMeTo", { name: t.name }) : Xl(Q(a), t),
-			fn: () => lt(a, e, t)
+			t: t.kind === "here" ? n("admin.map.tpItemMe") : t.kind === "to" ? n("admin.map.tpItemMeTo", { name: t.name }) : ad(Q(a), t),
+			fn: () => Tt(a, e, t)
 		}] : [], ...i.filter((e) => e !== a).map((n) => ({
-			t: Xl(Q(n), t),
-			fn: () => lt(n, e, t)
+			t: ad(Q(n), t),
+			fn: () => Tt(n, e, t)
 		}))];
-	}, pt = (e, t, i) => {
-		he({
+	}, kt = (e, t, i) => {
+		ke({
 			title: n("admin.map.saveWaypoint"),
-			sub: xl(e),
+			sub: Ou(e),
 			point: i,
 			items: [],
-			form: /* @__PURE__ */ M(nu, {
+			form: /* @__PURE__ */ M(dd, {
 				initial: t,
-				onCancel: tt,
+				onCancel: ht,
 				onSave: async (t) => {
-					let i = await ct(e, 1);
+					let i = await wt(e, 1);
 					if (i == null) return Z({ message: n("admin.map.noHeight") });
 					let a = $n(r, t, {
 						x: e.x,
@@ -9162,49 +9708,49 @@ function eu({ height: e, pick: t }) {
 						z: e.z
 					});
 					if (a) return Z({ message: a });
-					X(n("admin.players.savedWaypoint", { name: t })), tt();
+					X(n("admin.players.savedWaypoint", { name: t })), ht();
 				}
 			})
 		});
-	}, mt = async () => {
+	}, At = async () => {
 		await go({
 			title: n("admin.map.clearGravesTitle"),
 			body: /* @__PURE__ */ M("p", { children: n("admin.map.clearGravesBody", { count: d.length }) }),
 			ok: n("admin.map.clearGraves"),
 			danger: !0
 		}) && (ar(r, !!s.state), X(n("admin.map.gravesCleared")));
-	}, ht = (e, t) => {
-		he({
+	}, jt = (e, t) => {
+		ke({
 			title: n("kwDeck.map.savePlace"),
-			sub: xl(e),
+			sub: Ou(e),
 			point: t,
 			items: [],
-			form: /* @__PURE__ */ M(nu, {
+			form: /* @__PURE__ */ M(dd, {
 				initial: "",
-				onCancel: tt,
+				onCancel: ht,
 				onSave: async (t) => {
-					let r = await ct(e, 1) ?? e.y ?? 0;
-					He.mutate({
+					let r = await wt(e, 1) ?? e.y ?? 0;
+					tt.mutate({
 						name: t,
 						x: e.x,
 						y: r,
 						z: e.z
 					}, {
 						onSuccess: () => {
-							X(n("kwDeck.map.placeSaved", { name: t })), tt();
+							X(n("kwDeck.map.placeSaved", { name: t })), ht();
 						},
 						onError: (e) => Z(e)
 					});
 				}
 			})
 		});
-	}, gt = (e, t, r = "") => {
-		De({
+	}, Mt = (e, t, r = "") => {
+		Ve({
 			pos: e,
 			radius: 30
 		});
 		let i = async (t, r) => {
-			let i = Ml.getState().d, a = r && i?.shape === "box" && i.size ? i : null, o = a ? a.pos : e, s = await ct(o, 0), c = Ns({
+			let i = Vu.getState().d, a = r && i?.shape === "box" && i.size ? i : null, o = a ? a.pos : e, s = await wt(o, 0), c = Ns({
 				owners: [],
 				allowAdmins: !0,
 				...t,
@@ -9218,43 +9764,43 @@ function eu({ height: e, pick: t }) {
 				} : {}
 			}, !!r, r?.effects ?? [], r?.shapes ?? []);
 			if (c.error) return Z({ message: c.error });
-			$e.mutate(c.args, { onSuccess: () => {
-				X(n("admin.zones.added", { name: t.name }), r?.preset ? void 0 : n("admin.map.zoneAddedDetail")), tt();
+			pt.mutate(c.args, { onSuccess: () => {
+				X(n("admin.zones.added", { name: t.name }), r?.preset ? void 0 : n("admin.map.zoneAddedDetail")), ht();
 			} });
 		}, o = async () => {
-			let t = await ct(e, 0);
+			let t = await wt(e, 0);
 			Fs.getState().set({
 				x: e.x,
 				y: t ?? 0,
 				z: e.z
 			}), a("../zones");
 		};
-		he({
+		ke({
 			title: n("admin.map.protectHere"),
-			sub: xl(e),
+			sub: Ou(e),
 			point: t,
 			items: [],
-			form: Re ? /* @__PURE__ */ M(au, {
+			form: Ze ? /* @__PURE__ */ M(md, {
 				initial: r,
-				onRadius: Nl,
-				onCancel: tt,
+				onRadius: Hu,
+				onCancel: ht,
 				onSave: i,
 				onMore: o
-			}) : /* @__PURE__ */ M(iu, {
+			}) : /* @__PURE__ */ M(pd, {
 				initial: r,
-				onRadius: (t) => De({
+				onRadius: (t) => Ve({
 					pos: e,
 					radius: t
 				}),
-				onCancel: tt,
+				onCancel: ht,
 				onSave: (e) => i(e),
 				onMore: o
 			})
 		});
-	}, _t = (e) => t ? [{
+	}, Nt = (e) => t ? [{
 		t: n("admin.pick.spot.use"),
 		fn: async () => {
-			let n = await ct(e, 1) ?? e.y ?? null;
+			let n = await wt(e, 1) ?? e.y ?? null;
 			t({
 				x: +e.x.toFixed(2),
 				y: n === null ? null : +n.toFixed(2),
@@ -9265,8 +9811,8 @@ function eu({ height: e, pick: t }) {
 		sep: !0,
 		t: ""
 	}] : [];
-	nt.current = (e, i) => {
-		if (De(null), e.kind === "spot") {
+	_t.current = (e, i) => {
+		if (Ve(null), e.kind === "spot") {
 			let r = e.pos, a = {
 				...r,
 				name: `${Math.round(r.x)}, ${Math.round(r.z)}`
@@ -9277,7 +9823,7 @@ function eu({ height: e, pick: t }) {
 				x: Math.round(r.x),
 				z: Math.round(r.z),
 				h: Math.round(e)
-			}), s = (e) => t ? [] : Ol(Zt().mapSpotItems, {
+			}), s = (e) => t ? [] : Fu(Zt().mapSpotItems, {
 				...r,
 				y: e
 			}).map((e) => ({
@@ -9286,42 +9832,42 @@ function eu({ height: e, pick: t }) {
 				host: e.id,
 				fn: e.run
 			})), c = (e) => [
-				..._t(r),
+				...Nt(r),
 				{
 					t: n("admin.map.saveWaypointHere"),
 					keep: !0,
-					fn: () => pt(r, "", i)
+					fn: () => kt(r, "", i)
 				},
-				...Be ? [{
+				...$e ? [{
 					t: n("kwDeck.map.savePlaceHere"),
 					keep: !0,
-					fn: () => ht(r, i)
+					fn: () => jt(r, i)
 				}] : [],
-				...P ? [{
+				...ct ? [{
 					t: n("admin.map.protectHereMenu"),
 					keep: !0,
-					fn: () => gt(r, i)
+					fn: () => Mt(r, i)
 				}] : [],
-				...ft(r, { kind: "here" }),
+				...Ot(r, { kind: "here" }),
 				...s(e),
 				{
 					sep: !0,
 					t: ""
 				},
-				...dt(a),
+				...Dt(a),
 				{
 					t: n("admin.map.copyCoords"),
 					fn: () => navigator.clipboard?.writeText(`X ${r.x} Z ${r.z}${r.y == null ? "" : ` H ${Math.round(r.y)}`}`).then(() => X(n("admin.map.coordsCopied")))
 				}
 			];
-			he({
+			ke({
 				title: n("admin.map.thisSpot"),
 				spot: !0,
 				sub: o(r.y),
 				point: i,
 				items: c(r.y)
-			}), $c.exact(r.x, r.z).then((e) => {
-				e != null && he((t) => t && t.spot && t.point === i ? {
+			}), el.exact(r.x, r.z).then((e) => {
+				e != null && ke((t) => t && t.spot && t.point === i ? {
 					...t,
 					sub: o(e),
 					items: c(e)
@@ -9329,8 +9875,8 @@ function eu({ height: e, pick: t }) {
 			});
 		} else if (e.kind === "marker") {
 			let t = e.pos, r = [
-				..._t(t),
-				...dt({
+				...Nt(t),
+				...Dt({
 					...t,
 					name: e.name
 				}),
@@ -9341,14 +9887,14 @@ function eu({ height: e, pick: t }) {
 				{
 					t: n("admin.map.saveWaypointHere"),
 					keep: !0,
-					fn: () => pt(t, e.name.slice(0, 40), i)
+					fn: () => kt(t, e.name.slice(0, 40), i)
 				},
-				...P ? [{
+				...ct ? [{
 					t: n("admin.map.protectHereMenu"),
 					keep: !0,
-					fn: () => gt(t, i, e.name.slice(0, 64))
+					fn: () => Mt(t, i, e.name.slice(0, 64))
 				}] : [],
-				...ft(t, {
+				...Ot(t, {
 					kind: "to",
 					name: e.name
 				})
@@ -9363,9 +9909,9 @@ function eu({ height: e, pick: t }) {
 					fn: () => T({ found: t ? S.current.found.filter((t) => t !== e.idx) : [...S.current.found, e.idx] })
 				});
 			}
-			he({
+			ke({
 				title: e.name,
-				sub: `${e.sub ? e.sub + " · " : ""}${xl(t)}`,
+				sub: `${e.sub ? e.sub + " · " : ""}${Ou(t)}`,
 				point: i,
 				items: r
 			});
@@ -9373,16 +9919,16 @@ function eu({ height: e, pick: t }) {
 			let t = u.find((t) => t.entity === e.entity);
 			if (!t?.pos) return;
 			let r = Q(t), o = u.filter((t) => t.entity !== e.entity);
-			he({
+			ke({
 				title: r,
 				sub: t.healthMax ? n("admin.map.playerSubHealth", {
-					pos: xl(t.pos),
+					pos: Ou(t.pos),
 					health: Math.round(t.health ?? 0),
 					max: Math.round(t.healthMax)
-				}) : xl(t.pos),
+				}) : Ou(t.pos),
 				point: i,
 				items: [
-					..._t(t.pos),
+					...Nt(t.pos),
 					{
 						t: S.current.follow === e.entity ? n("admin.map.stopFollowing") : n("admin.map.followOnMap"),
 						fn: () => T({ follow: S.current.follow === e.entity ? null : e.entity })
@@ -9391,7 +9937,7 @@ function eu({ height: e, pick: t }) {
 						t: n("admin.map.routeFromTo", { from: r }),
 						keep: !0,
 						fn: () => {
-							ut({
+							Et({
 								from: {
 									kind: "player",
 									entity: e.entity,
@@ -9409,7 +9955,7 @@ function eu({ height: e, pick: t }) {
 							from: Q(e),
 							to: r
 						}),
-						fn: () => ut({
+						fn: () => Et({
 							from: {
 								kind: "player",
 								entity: e.entity,
@@ -9424,9 +9970,9 @@ function eu({ height: e, pick: t }) {
 					{
 						t: n("admin.map.saveWaypointAt", { name: r }),
 						keep: !0,
-						fn: () => pt(t.pos, n("admin.players.spotName", { name: r }).slice(0, 40), i)
+						fn: () => kt(t.pos, n("admin.players.spotName", { name: r }).slice(0, 40), i)
 					},
-					...ft({ player: e.entity }, {
+					...Ot({ player: e.entity }, {
 						kind: "to",
 						name: r
 					}, e.entity),
@@ -9440,17 +9986,17 @@ function eu({ height: e, pick: t }) {
 					}
 				]
 			});
-		} else if (e.kind === "waypoint") he({
+		} else if (e.kind === "waypoint") ke({
 			title: e.name,
-			sub: n("admin.map.waypointSub", { pos: xl(e.pos) }),
+			sub: n("admin.map.waypointSub", { pos: Ou(e.pos) }),
 			point: i,
 			items: [
-				..._t(e.pos),
-				...dt({
+				...Nt(e.pos),
+				...Dt({
 					...e.pos,
 					name: e.name
 				}),
-				...ft(e.pos, {
+				...Ot(e.pos, {
 					kind: "to",
 					name: e.name
 				}),
@@ -9473,75 +10019,75 @@ function eu({ height: e, pick: t }) {
 		});
 		else if (e.kind === "grave") {
 			let t = e.name == null ? n("admin.map.graveSomeone") : n("admin.map.graveOf", { name: e.name });
-			he({
+			ke({
 				title: t,
-				sub: `${To(e.at)} · ${xl(e.pos)}`,
+				sub: `${To(e.at)} · ${Ou(e.pos)}`,
 				point: i,
 				items: [
-					..._t(e.pos),
-					...dt({
+					...Nt(e.pos),
+					...Dt({
 						...e.pos,
 						name: t
 					}),
-					...ft({
+					...Ot({
 						...e.pos,
 						y: e.pos.y + 1
 					}, { kind: "grave" }),
 					{
 						t: n("admin.map.saveWaypointHere"),
 						keep: !0,
-						fn: () => pt(e.pos, (e.name == null ? n("admin.map.graveWaypointNone") : n("admin.map.graveWaypoint", { name: e.name })).slice(0, 40), i)
+						fn: () => kt(e.pos, (e.name == null ? n("admin.map.graveWaypointNone") : n("admin.map.graveWaypoint", { name: e.name })).slice(0, 40), i)
 					}
 				]
 			});
 		} else if (e.kind === "altar") {
-			let t = We.current.find((t) => t.entity === e.entity);
+			let t = rt.current.find((t) => t.entity === e.entity);
 			if (!t) return;
 			let r = {
 				x: t.x,
 				z: t.z,
 				y: t.y
 			};
-			he({
+			ke({
 				title: t.title,
-				sub: `${t.sub} · ${xl(r)}`,
+				sub: `${t.sub} · ${Ou(r)}`,
 				point: i,
 				items: [
-					..._t(r),
-					...ft({
+					...Nt(r),
+					...Ot({
 						...r,
 						y: t.y + 1
 					}, {
 						kind: "to",
 						name: t.title
 					}),
-					...P ? [{
+					...ct ? [{
 						t: n("admin.map.protectHereMenu"),
 						keep: !0,
-						fn: () => gt(r, i, t.title.slice(0, 64))
+						fn: () => Mt(r, i, t.title.slice(0, 64))
 					}] : [],
 					{
 						sep: !0,
 						t: ""
 					},
-					...dt({
+					...Dt({
 						...r,
 						name: t.title
 					}),
 					{
 						t: n("admin.map.saveWaypointHere"),
 						keep: !0,
-						fn: () => pt(r, t.title.slice(0, 40), i)
+						fn: () => kt(r, t.title.slice(0, 40), i)
 					}
 				]
 			});
 		} else if (e.kind === "zone") {
-			let t = (Oe.data ?? []).find((t) => t.name === e.name);
+			let t = (He.data ?? []).find((t) => t.name === e.name);
 			if (!t) return;
-			let r = Re ? As(t) : null, o = t.shape === "box" && !t.base;
-			he({
+			let r = Ze ? As(t) : null, o = t.shape === "box" && !t.base;
+			ke({
 				title: `⛉ ${t.name}`,
-				sub: Re ? Ms(t) : o ? n("admin.map.zoneSubSize", {
+				sub: Ze ? Ms(t) : o ? n("admin.map.zoneSubSize", {
 					size: Ds(t),
 					deny: t.deny.map((e) => xs(e)).join(", ")
 				}) : n("admin.map.zoneSub", {
@@ -9550,33 +10096,33 @@ function eu({ height: e, pick: t }) {
 				}),
 				point: i,
 				items: [
-					..._t(t.pos),
-					...o ? Re && gs(t.size) ? [{
+					...Nt(t.pos),
+					...o ? Ze && gs(t.size) ? [{
 						t: n("admin.map.changeSize"),
 						keep: !0,
-						fn: () => vt(t, i)
-					}] : [] : Re && t.base ? [] : [{
+						fn: () => Pt(t, i)
+					}] : [] : Ze && t.base ? [] : [{
 						t: n("admin.map.changeRadius"),
 						keep: !0,
 						fn: () => {
-							De({
+							Ve({
 								pos: t.pos,
 								radius: t.radius,
 								look: r
-							}), he({
+							}), ke({
 								title: n("admin.map.radiusOf", { name: t.name }),
-								sub: xl(t.pos),
+								sub: Ou(t.pos),
 								point: i,
 								items: [],
-								form: /* @__PURE__ */ M(su, {
+								form: /* @__PURE__ */ M(gd, {
 									initial: t.radius,
-									onRadius: (e) => De({
+									onRadius: (e) => Ve({
 										pos: t.pos,
 										radius: e,
 										look: r
 									}),
-									onCancel: tt,
-									onSave: (e) => $e.mutate({
+									onCancel: ht,
+									onSave: (e) => pt.mutate({
 										name: t.name,
 										x: t.pos.x,
 										y: t.pos.y,
@@ -9589,7 +10135,7 @@ function eu({ height: e, pick: t }) {
 										X(n("admin.map.zoneRadiusSet", {
 											name: t.name,
 											radius: e
-										})), tt();
+										})), ht();
 									} })
 								})
 							});
@@ -9599,7 +10145,7 @@ function eu({ height: e, pick: t }) {
 						t: n("admin.map.editOnZones"),
 						fn: () => a("../zones")
 					},
-					...dt({
+					...Dt({
 						...t.pos,
 						name: t.name
 					}),
@@ -9615,17 +10161,17 @@ function eu({ height: e, pick: t }) {
 								body: /* @__PURE__ */ M("p", { children: n("admin.zones.removeBody") }),
 								ok: n("common.remove"),
 								danger: !0
-							}) && et.mutate({ name: t.name }, { onSuccess: () => X(n("admin.zones.removed", { name: t.name })) });
+							}) && mt.mutate({ name: t.name }, { onSuccess: () => X(n("admin.zones.removed", { name: t.name })) });
 						}
 					}
 				]
 			});
 		}
 	};
-	let vt = (e, t) => {
+	let Pt = (e, t) => {
 		if (!gs(e.size)) return;
 		let r = As(e);
-		De({
+		Ve({
 			pos: e.pos,
 			radius: e.radius,
 			look: r,
@@ -9635,22 +10181,22 @@ function eu({ height: e, pick: t }) {
 				y: e.size.y,
 				z: e.size.z
 			}
-		}), he({
+		}), ke({
 			title: n("admin.map.sizeOf", { name: e.name }),
-			sub: xl(e.pos),
+			sub: Ou(e.pos),
 			point: t,
 			items: [],
-			form: /* @__PURE__ */ M(ou, {
-				onCancel: tt,
+			form: /* @__PURE__ */ M(hd, {
+				onCancel: ht,
 				onSave: () => {
-					let t = Ml.getState().d;
+					let t = Vu.getState().d;
 					if (!t?.size || !gs(t.size)) return;
 					let r = {
 						x: t.size.x,
 						y: t.size.y,
 						z: t.size.z
 					};
-					$e.mutate({
+					pt.mutate({
 						name: e.name,
 						x: t.pos.x,
 						y: e.pos.y,
@@ -9661,36 +10207,36 @@ function eu({ height: e, pick: t }) {
 						X(n("admin.map.zoneSizeSet", {
 							name: e.name,
 							size: ps(r)
-						})), tt();
+						})), ht();
 					} });
 				}
 			})
 		});
-	}, yt = Ps();
+	}, Ft = Ps();
 	v(() => {
-		if (!yt.name || !Oe.data || !D.current) return;
-		let e = Oe.data.find((e) => e.name === yt.name);
-		if (yt.set(null), !e || !Re || e.shape !== "box" || e.base) return;
+		if (!Ft.name || !He.data || !D.current) return;
+		let e = He.data.find((e) => e.name === Ft.name);
+		if (Ft.set(null), !e || !Ze || e.shape !== "box" || e.base) return;
 		D.current.flyTo(e.pos.x, e.pos.z, 5);
 		let t = E.current;
-		vt(e, {
+		Pt(e, {
 			x: Math.round((t?.clientWidth ?? 600) / 2),
 			y: Math.round((t?.clientHeight ?? 400) / 3)
 		});
 	}, [
-		yt.name,
-		Oe.data,
+		Ft.name,
+		He.data,
 		O,
-		Re
+		Ze
 	]);
-	let bt = (e, t) => p.finders.some((n) => n.kind === e && n.slug === t), xt = (e, t) => T({ finders: bt(e, t) ? p.finders.filter((n) => n.kind !== e || n.slug !== t) : [...p.finders, {
+	let It = (e, t) => p.finders.some((n) => n.kind === e && n.slug === t), Rt = (e, t) => T({ finders: It(e, t) ? p.finders.filter((n) => n.kind !== e || n.slug !== t) : [...p.finders, {
 		kind: e,
 		slug: t
-	}] }), St = (e) => T({ finders: [...p.finders, ...e.filter(([e, t]) => !bt(e, t)).map(([e, t]) => ({
+	}] }), zt = (e) => T({ finders: [...p.finders, ...e.filter(([e, t]) => !It(e, t)).map(([e, t]) => ({
 		kind: e,
 		slug: t
-	}))] }), Ct = x(() => {
-		let e = [], t = ge.trim();
+	}))] }), Bt = x(() => {
+		let e = [], t = Ae.trim();
 		if (t.length < 2) return e;
 		let r = (t, n) => {
 			n.length && e.push({
@@ -9698,69 +10244,69 @@ function eu({ height: e, pick: t }) {
 				items: n
 			});
 		};
-		if (A && t.length >= 3 && r(n("admin.map.secDropped"), Object.entries(A.drops).filter(([e]) => Gl(t, e)).slice(0, 5).map(([e, t]) => ({
-			img: t.img,
+		if (fe && t.length >= 3 && r(n("admin.map.secDropped"), Object.entries(fe.drops).filter(([e]) => ed(t, e)).slice(0, 5).map(([e, t]) => ({
+			urls: Hl(ge, t.img),
 			t: e,
-			s: n("admin.map.droppedBy", { list: `${t.by.slice(0, 4).map((e) => A.spawns[e]?.n ?? e).join(", ")}${t.by.length > 4 ? ` +${t.by.length - 4}` : ""}` }),
+			s: n("admin.map.droppedBy", { list: `${t.by.slice(0, 4).map((e) => fe.spawns[e]?.n ?? e).join(", ")}${t.by.length > 4 ? ` +${t.by.length - 4}` : ""}` }),
 			act: () => {
-				St(t.by.filter((e) => A.spawns[e]).map((e) => ["spawns", e])), X(n("admin.map.showingDrops", {
+				zt(t.by.filter((e) => fe.spawns[e]).map((e) => ["spawns", e])), X(n("admin.map.showingDrops", {
 					count: t.by.length,
 					item: e
 				}));
 			}
-		}))), A) {
+		}))), fe) {
 			let e = [];
 			for (let n of [
 				"spawns",
 				"gather",
 				"ore",
 				"chests"
-			]) for (let [r, i] of Object.entries(A[n])) Gl(t, i.n) && e.push({
+			]) for (let [r, i] of Object.entries(fe[n])) ed(t, i.n) && e.push({
 				...i,
 				kind: n,
 				slug: r
 			});
 			e.sort((e, t) => Number(!!t.boss) - Number(!!e.boss) || t.c - e.c), r(n("admin.map.secWhere"), e.slice(0, 8).map((e) => ({
-				img: e.img,
-				color: e.color || _l[e.kind],
+				urls: Hl(ge, e.img),
+				color: e.color || wu[e.kind],
 				t: e.n,
-				on: bt(e.kind, e.slug),
+				on: It(e.kind, e.slug),
 				s: (() => {
-					let t = `${e.kind === "chests" ? n("admin.map.chestsHold", { n: Kl(e.c) }) : Yl(e.kind, e.c)}${e.boss ? n("admin.map.bossTag") : ""}`;
-					return bt(e.kind, e.slug) ? n("admin.map.hitOn", { what: t }) : n("admin.map.hitOff", { what: t });
+					let t = `${e.kind === "chests" ? n("admin.map.chestsHold", { n: td(e.c) }) : id(e.kind, e.c)}${e.boss ? n("admin.map.bossTag") : ""}`;
+					return It(e.kind, e.slug) ? n("admin.map.hitOn", { what: t }) : n("admin.map.hitOff", { what: t });
 				})(),
-				act: () => xt(e.kind, e.slug)
+				act: () => Rt(e.kind, e.slug)
 			})));
 		}
 		let i = [];
-		for (let e of u) Gl(t, e.name) && i.push({
+		for (let e of u) ed(t, e.name) && i.push({
 			t: Q(e),
-			s: n("admin.map.playerSub", { pos: xl(e.pos) }),
+			s: n("admin.map.playerSub", { pos: Ou(e.pos) }),
 			color: "#7dff9b",
 			act: () => D.current?.flyTo(e.pos.x, e.pos.z, 5)
 		});
-		for (let e of c.waypoints) Gl(t, e.name) && i.push({
+		for (let e of c.waypoints) ed(t, e.name) && i.push({
 			t: e.name,
-			s: n("admin.map.waypointSub", { pos: xl(e.pos) }),
-			img: "g-mapmarker_waypoint.webp",
+			s: n("admin.map.waypointSub", { pos: Ou(e.pos) }),
+			urls: Ru(A, "g-mapmarker_waypoint.webp"),
 			act: () => D.current?.flyTo(e.pos.x, e.pos.z, 5)
 		});
-		for (let e of Oe.data ?? []) Gl(t, e.name) && i.push({
+		for (let e of He.data ?? []) ed(t, e.name) && i.push({
 			t: e.name,
-			s: Re ? Ms(e) : e.shape === "box" && !e.base ? n("admin.map.zoneSearchSubSize", { size: Ds(e) }) : n("admin.map.zoneSearchSub", { radius: Math.round(e.radius) }),
-			color: Re ? pl[As(e)] : "#ff8540",
+			s: Ze ? Ms(e) : e.shape === "box" && !e.base ? n("admin.map.zoneSearchSubSize", { size: Ds(e) }) : n("admin.map.zoneSearchSub", { radius: Math.round(e.radius) }),
+			color: Ze ? bu[As(e)] : "#ff8540",
 			act: () => D.current?.flyTo(e.pos.x, e.pos.z, 5)
 		});
-		if (p.altars) for (let e of Ie) Gl(t, e.title) && i.push({
+		if (p.altars) for (let e of Ye) ed(t, e.title) && i.push({
 			t: e.title,
-			s: n("admin.map.altarSearchSub", { pos: xl(e) }),
+			s: n("admin.map.altarSearchSub", { pos: Ou(e) }),
 			color: "#7cc6ff",
 			act: () => D.current?.flyTo(e.x, e.z, 5)
 		});
-		if (r(n("admin.map.secLive"), i.slice(0, 8)), re) {
-			r(n("admin.map.secPlaces"), re.labels.filter((e) => Gl(t, e[0])).slice(0, 6).map((e) => ({
+		if (r(n("admin.map.secLive"), i.slice(0, 8)), ue) {
+			r(n("admin.map.secPlaces"), ue.labels.filter((e) => ed(t, e[0])).slice(0, 6).map((e) => ({
 				t: e[0],
-				s: n("admin.map.placeSub", { pos: xl({
+				s: n("admin.map.placeSub", { pos: Ou({
 					x: e[1],
 					z: e[2]
 				}) }),
@@ -9768,12 +10314,12 @@ function eu({ height: e, pick: t }) {
 				act: () => D.current?.flyTo(e[1], e[2], 5)
 			})));
 			let e = [];
-			for (let n = 0; n < re.points.length && e.length < 10; n++) {
-				let r = re.points[n], i = re.cats[r[0]];
-				Gl(t, r[4], i.label) && e.push({
-					img: r[7] || i.icon,
+			for (let n = 0; n < ue.points.length && e.length < 10; n++) {
+				let r = ue.points[n], i = ue.cats[r[0]];
+				ed(t, r[4], i.label) && e.push({
+					urls: Ru(A, r[7] || i.icon),
 					t: r[4],
-					s: `${Sl(i.label, r[6])} · ${xl({
+					s: `${ku(i.label, r[6])} · ${Ou({
 						x: r[1],
 						z: r[2]
 					})}`,
@@ -9789,30 +10335,32 @@ function eu({ height: e, pick: t }) {
 		}
 		return e;
 	}, [
+		Ae,
+		fe,
 		ge,
+		ue,
 		A,
-		re,
 		u,
 		c.waypoints,
-		Oe.data,
-		Re,
-		Ie,
+		He.data,
+		Ze,
+		Ye,
 		p.altars,
 		p.finders,
 		p.vis,
 		n
-	]), wt = p.route, Tt = wt ? wt.from.kind === "player" ? (() => {
-		let e = u.find((e) => e.entity === wt.from.entity);
+	]), Vt = p.route, Ht = Vt ? Vt.from.kind === "player" ? (() => {
+		let e = u.find((e) => e.entity === Vt.from.entity);
 		return e?.pos ? {
 			...e.pos,
 			name: Q(e)
 		} : null;
-	})() : wt.from : null;
+	})() : Vt.from : null;
 	return /* @__PURE__ */ N("div", {
 		className: "ka-map-root" + (p.side ? "" : " noside"),
 		style: { height: e },
 		onKeyDown: (e) => {
-			e.key === "Escape" && (tt(), xe(!1));
+			e.key === "Escape" && (ht(), Fe(!1));
 		},
 		children: [/* @__PURE__ */ N("aside", {
 			className: "ka-map-side",
@@ -9823,32 +10371,29 @@ function eu({ height: e, pick: t }) {
 						type: "search",
 						"aria-label": n("admin.map.searchLabel"),
 						placeholder: n("admin.map.searchPlaceholder"),
-						value: ge,
+						value: Ae,
 						autoComplete: "off",
 						spellCheck: !1,
 						onChange: (e) => {
-							_e(e.target.value), xe(!0);
+							je(e.target.value), Fe(!0);
 						},
-						onFocus: () => xe(!0),
+						onFocus: () => Fe(!0),
 						onKeyDown: (e) => {
-							e.key === "Enter" && Ct[0]?.items[0] && (Ct[0].items[0].act(), xe(!1));
+							e.key === "Enter" && Bt[0]?.items[0] && (Bt[0].items[0].act(), Fe(!1));
 						}
-					}), be && ge.trim().length >= 2 ? /* @__PURE__ */ M("div", {
+					}), Pe && Ae.trim().length >= 2 ? /* @__PURE__ */ M("div", {
 						className: "ka-map-results",
 						onMouseLeave: () => void 0,
-						children: Ct.length ? Ct.map((e) => /* @__PURE__ */ N("div", { children: [/* @__PURE__ */ M("h4", { children: e.sec }), e.items.map((e, t) => /* @__PURE__ */ N("button", {
+						children: Bt.length ? Bt.map((e) => /* @__PURE__ */ N("div", { children: [/* @__PURE__ */ M("h4", { children: e.sec }), e.items.map((e, t) => /* @__PURE__ */ N("button", {
 							type: "button",
 							className: e.on ? "on" : "",
 							onClick: () => {
-								e.act(), xe(!1);
+								e.act(), Fe(!1);
 							},
 							children: [
-								e.img ? /* @__PURE__ */ M("img", {
-									src: `${Al()}i/${e.img}`,
-									alt: ""
-								}) : /* @__PURE__ */ M("i", {
-									className: "ka-dot",
-									style: { background: e.color ?? "#d8c9a6" }
+								/* @__PURE__ */ M(zu, {
+									urls: e.urls ?? [],
+									color: e.color
 								}),
 								/* @__PURE__ */ M("b", { children: e.t }),
 								/* @__PURE__ */ M("small", { children: e.s })
@@ -9875,32 +10420,37 @@ function eu({ height: e, pick: t }) {
 				}),
 				/* @__PURE__ */ N("div", {
 					className: "ka-map-panel",
-					onClick: () => xe(!1),
+					onClick: () => Fe(!1),
 					children: [
-						p.tab === "layers" ? /* @__PURE__ */ M(lu, {
-							D: re,
+						p.tab === "layers" ? /* @__PURE__ */ M(vd, {
+							D: ue,
 							ui: p,
 							setUi: T,
-							assets: O,
-							noArt: te?.markers ?? te?.title ?? void 0,
-							lang: ce,
-							onLang: rt,
+							assets: ie,
+							artRoot: A,
+							hosted: O ? O.remote : !1,
+							noArt: oe?.markers ?? oe?.title ?? void 0,
+							lang: Se,
+							onLang: yt,
 							readability: h,
 							onReadability: b
 						}) : null,
-						p.tab === "find" ? /* @__PURE__ */ M(uu, {
-							F: A,
-							missing: oe,
+						p.tab === "find" ? /* @__PURE__ */ M(yd, {
+							F: fe,
+							src: ge,
+							missing: me,
+							onRetry: vt,
 							ui: p,
-							findQ: ve,
-							setFindQ: ye,
-							toggle: xt,
-							addAll: St,
+							findQ: Me,
+							setFindQ: Ne,
+							toggle: Rt,
+							addAll: zt,
 							dropsBy: D.current?.dropsBy ?? {},
 							clear: () => T({ finders: [] }),
 							setUi: T
 						}) : null,
-						p.tab === "live" ? /* @__PURE__ */ M(du, {
+						p.tab === "live" ? /* @__PURE__ */ M(bd, {
+							artRoot: A,
 							players: u,
 							connected: s.ready,
 							reason: s.error?.message,
@@ -9909,22 +10459,22 @@ function eu({ height: e, pick: t }) {
 							gravesOn: f,
 							gravesCleared: c.gravesClearedAt != null,
 							onShowGraves: (e) => ir(r, e),
-							onClearGraves: () => void mt(),
-							zones: Oe.data ?? [],
-							zoneKinds: Re,
+							onClearGraves: () => void At(),
+							zones: He.data ?? [],
+							zoneKinds: Ze,
 							ui: p,
 							setUi: T,
-							places: ze ? Ve.data ?? [] : null,
-							altars: Ie,
-							altarGroups: Le,
+							places: Qe ? et.data ?? [] : null,
+							altars: Ye,
+							altarGroups: Xe,
 							showBox: (e) => D.current?.fitBox(e),
-							altarCount: ke && Ae.data ? Fc(Ae.data) : null,
-							altarLine: Ke,
-							hideAltars: qe,
-							enemies: Se.length,
-							enemyErr: we,
-							hasEnemies: st,
-							routeFrom: Tt?.name ?? (wt?.from.kind === "point" ? wt.from.name : void 0),
+							altarCount: Ue && We.data ? Fc(We.data) : null,
+							altarLine: at,
+							hideAltars: ot,
+							enemies: Ie.length,
+							enemyErr: Re,
+							hasEnemies: Ct,
+							routeFrom: Ht?.name ?? (Vt?.from.kind === "point" ? Vt.from.name : void 0),
 							go: (e, t) => D.current?.flyTo(e, t, 5),
 							follow: (e) => {
 								let t = p.follow === e ? null : e;
@@ -9947,22 +10497,47 @@ function eu({ height: e, pick: t }) {
 					className: "ka-map",
 					ref: E
 				}),
-				O === !1 && te?.title !== null ? /* @__PURE__ */ M("div", {
+				O && O.wanted ? /* @__PURE__ */ M("div", {
+					className: "ka-map-artnote",
+					role: "status",
+					"data-art-fallback": O.wanted,
+					"data-art-build": O.build ?? "",
+					children: n("admin.map.artFallback", {
+						wanted: O.wanted,
+						build: O.build ?? "?"
+					})
+				}) : null,
+				O === !1 && ee ? /* @__PURE__ */ N("div", {
+					className: "ka-map-artnote retry",
+					role: "status",
+					"data-art-problem": "unreachable",
+					children: [
+						n("admin.map.artUnreachable"),
+						" ",
+						/* @__PURE__ */ M(H, {
+							size: "s",
+							variant: "ghost",
+							onClick: gt,
+							children: n("common.retry")
+						})
+					]
+				}) : null,
+				ie === !1 && oe?.title !== null ? /* @__PURE__ */ M("div", {
 					className: "ka-map-noart",
 					style: { zIndex: 1001 },
-					children: te ? /* @__PURE__ */ M(ia, {
+					children: oe ? /* @__PURE__ */ M(ia, {
 						tone: "info",
-						title: te.title,
-						actions: te.action ? /* @__PURE__ */ M(H, {
+						title: oe.title,
+						actions: oe.action ? /* @__PURE__ */ M(H, {
 							size: "s",
-							loading: te.action.busy,
-							onClick: te.action.onClick,
-							children: te.action.label
+							loading: oe.action.busy,
+							onClick: oe.action.onClick,
+							children: oe.action.label
 						}) : void 0,
-						children: te.body
+						children: oe.body
 					}) : /* @__PURE__ */ M(ia, {
 						tone: "info",
-						title: ee?.canExtract === !1 ? n("admin.map.artNeedsClient") : n("admin.map.artPreparing")
+						title: ae?.canExtract === !1 ? n("admin.map.artNeedsClient") : n("admin.map.artPreparing")
 					})
 				}) : null,
 				/* @__PURE__ */ M("button", {
@@ -9971,21 +10546,21 @@ function eu({ height: e, pick: t }) {
 					onClick: () => T({ side: !p.side }),
 					children: "☰"
 				}),
-				wt ? /* @__PURE__ */ N("div", {
+				Vt ? /* @__PURE__ */ N("div", {
 					className: "ka-map-route",
-					children: [Tt ? /* @__PURE__ */ N(j, { children: [
+					children: [Ht ? /* @__PURE__ */ N(j, { children: [
 						/* @__PURE__ */ N("span", { children: [
-							/* @__PURE__ */ M("b", { children: Tt.name ?? n("admin.map.start") }),
+							/* @__PURE__ */ M("b", { children: Ht.name ?? n("admin.map.start") }),
 							" → ",
-							/* @__PURE__ */ M("b", { children: wt.to.name ?? n("admin.map.point") })
+							/* @__PURE__ */ M("b", { children: Vt.to.name ?? n("admin.map.point") })
 						] }),
 						/* @__PURE__ */ M("span", {
 							className: "big",
-							children: ql(Math.hypot(wt.to.x - Tt.x, wt.to.z - Tt.z))
+							children: nd(Math.hypot(Vt.to.x - Ht.x, Vt.to.z - Ht.z))
 						}),
-						/* @__PURE__ */ M("span", { children: Jl(Tt, wt.to) }),
-						wt.to.y != null && Tt.y != null ? (() => {
-							let e = wt.to.y - Tt.y;
+						/* @__PURE__ */ M("span", { children: rd(Ht, Vt.to) }),
+						Vt.to.y != null && Ht.y != null ? (() => {
+							let e = Vt.to.y - Ht.y;
 							return /* @__PURE__ */ N("span", {
 								className: e > 2 ? "up" : e < -2 ? "down" : "",
 								children: [
@@ -9995,10 +10570,10 @@ function eu({ height: e, pick: t }) {
 								]
 							});
 						})() : null
-					] }) : /* @__PURE__ */ M("span", { children: n("admin.map.routeStartGone", { start: wt.from.kind === "player" ? wt.from.name ?? n("admin.map.player") : n("admin.map.point") }) }), /* @__PURE__ */ M("button", {
+					] }) : /* @__PURE__ */ M("span", { children: n("admin.map.routeStartGone", { start: Vt.from.kind === "player" ? Vt.from.name ?? n("admin.map.player") : n("admin.map.point") }) }), /* @__PURE__ */ M("button", {
 						className: "ka-map-x",
 						title: n("admin.map.clearRouteTip"),
-						onClick: () => ut(null),
+						onClick: () => Et(null),
 						children: "✕"
 					})]
 				}) : null,
@@ -10022,27 +10597,27 @@ function eu({ height: e, pick: t }) {
 						})
 					]
 				}),
-				fe ? /* @__PURE__ */ N("div", {
+				Ee ? /* @__PURE__ */ N("div", {
 					className: "ka-map-coords",
 					children: [
-						/* @__PURE__ */ N("span", { children: ["X ", /* @__PURE__ */ M("b", { children: Math.round(fe.x) })] }),
-						/* @__PURE__ */ N("span", { children: ["Z ", /* @__PURE__ */ M("b", { children: Math.round(fe.z) })] }),
-						fe.y == null ? null : /* @__PURE__ */ M("span", { children: Lt("admin.map.heightReadout", { h: /* @__PURE__ */ N("b", { children: ["≈", Math.round(fe.y)] }) }) })
+						/* @__PURE__ */ N("span", { children: ["X ", /* @__PURE__ */ M("b", { children: Math.round(Ee.x) })] }),
+						/* @__PURE__ */ N("span", { children: ["Z ", /* @__PURE__ */ M("b", { children: Math.round(Ee.z) })] }),
+						Ee.y == null ? null : /* @__PURE__ */ M("span", { children: Lt("admin.map.heightReadout", { h: /* @__PURE__ */ N("b", { children: ["≈", Math.round(Ee.y)] }) }) })
 					]
 				}) : null,
-				ue ? /* @__PURE__ */ M("div", {
+				we ? /* @__PURE__ */ M("div", {
 					className: "ka-map-loading",
-					children: ue
+					children: we
 				}) : null,
-				me ? /* @__PURE__ */ M(tu, {
-					menu: me,
-					close: tt
+				Oe ? /* @__PURE__ */ M(ud, {
+					menu: Oe,
+					close: ht
 				}) : null
 			]
 		})]
 	});
 }
-function tu({ menu: e, close: t }) {
+function ud({ menu: e, close: t }) {
 	let n = C(null), [r, i] = w({
 		left: e.point.x + 6,
 		top: e.point.y + 6
@@ -10095,7 +10670,7 @@ function tu({ menu: e, close: t }) {
 		]
 	});
 }
-function nu({ initial: e, onSave: t, onCancel: n }) {
+function dd({ initial: e, onSave: t, onCancel: n }) {
 	let r = I(), [i, a] = w(e);
 	return /* @__PURE__ */ M("form", {
 		className: "ka-map-form",
@@ -10122,14 +10697,14 @@ function nu({ initial: e, onSave: t, onCancel: n }) {
 		})
 	});
 }
-function ru(e) {
-	let t = Ml((e) => e.d?.radius), [n, r] = w(e);
+function fd(e) {
+	let t = Vu((e) => e.d?.radius), [n, r] = w(e);
 	return v(() => {
 		t != null && Number(n) !== t && r(String(t));
 	}, [t]), [n, r];
 }
-function iu({ initial: e, onSave: t, onCancel: n, onRadius: r, onMore: i }) {
-	let a = I(), [o, s] = w(e), [c, l] = ru("30"), [u, d] = w(bs);
+function pd({ initial: e, onSave: t, onCancel: n, onRadius: r, onMore: i }) {
+	let a = I(), [o, s] = w(e), [c, l] = fd("30"), [u, d] = w(bs);
 	return /* @__PURE__ */ N("form", {
 		className: "ka-map-form",
 		onSubmit: (e) => {
@@ -10206,10 +10781,10 @@ function iu({ initial: e, onSave: t, onCancel: n, onRadius: r, onMore: i }) {
 		]
 	});
 }
-function au({ initial: e, onSave: t, onCancel: n, onRadius: r, onMore: i }) {
-	let a = I(), [o, s] = w(e), [c, l] = ru("30"), [u, d] = w(null), [f, p] = w(cc), [m, h] = w(bs), g = sc(), _ = fc(), y = Ml((e) => e.d?.shape ?? "sphere"), b = Ml((e) => e.d?.size ?? null), x = y === "box" && b ? b : null;
+function md({ initial: e, onSave: t, onCancel: n, onRadius: r, onMore: i }) {
+	let a = I(), [o, s] = w(e), [c, l] = fd("30"), [u, d] = w(null), [f, p] = w(cc), [m, h] = w(bs), g = sc(), _ = fc(), y = Vu((e) => e.d?.shape ?? "sphere"), b = Vu((e) => e.d?.size ?? null), x = y === "box" && b ? b : null;
 	v(() => {
-		Ll(u === "pvp" || u === "safe" ? u : null);
+		Ku(u === "pvp" || u === "safe" ? u : null);
 	}, [u]);
 	let S = (e) => ({
 		preset: e,
@@ -10244,12 +10819,12 @@ function au({ initial: e, onSave: t, onCancel: n, onRadius: r, onMore: i }) {
 			}),
 			/* @__PURE__ */ M(pc, {
 				value: y,
-				onChange: Il,
+				onChange: Gu,
 				boxes: _.includes("box")
 			}),
 			x ? /* @__PURE__ */ M(Tc, {
 				size: x,
-				onSize: Fl,
+				onSize: Wu,
 				plan: !1
 			}) : /* @__PURE__ */ N("div", {
 				className: "ka-inline",
@@ -10315,8 +10890,8 @@ function au({ initial: e, onSave: t, onCancel: n, onRadius: r, onMore: i }) {
 		]
 	});
 }
-function ou({ onSave: e, onCancel: t }) {
-	let n = I(), r = Ml((e) => e.d?.size ?? null);
+function hd({ onSave: e, onCancel: t }) {
+	let n = I(), r = Vu((e) => e.d?.size ?? null);
 	return r ? /* @__PURE__ */ N("form", {
 		className: "ka-map-form ka-map-zoneform",
 		onSubmit: (t) => {
@@ -10328,7 +10903,7 @@ function ou({ onSave: e, onCancel: t }) {
 		children: [
 			/* @__PURE__ */ M(Tc, {
 				size: r,
-				onSize: Fl,
+				onSize: Wu,
 				plan: !1
 			}),
 			/* @__PURE__ */ M("p", {
@@ -10352,8 +10927,8 @@ function ou({ onSave: e, onCancel: t }) {
 		]
 	}) : null;
 }
-function su({ initial: e, onSave: t, onCancel: n, onRadius: r }) {
-	let i = I(), [a, o] = ru(String(Math.round(e))), s = Number(a);
+function gd({ initial: e, onSave: t, onCancel: n, onRadius: r }) {
+	let i = I(), [a, o] = fd(String(Math.round(e))), s = Number(a);
 	return /* @__PURE__ */ N("form", {
 		className: "ka-map-form",
 		onSubmit: (e) => {
@@ -10406,7 +10981,7 @@ function su({ initial: e, onSave: t, onCancel: n, onRadius: r }) {
 		]
 	});
 }
-function cu({ value: e, onChange: t }) {
+function _d({ value: e, onChange: t }) {
 	let n = I(), r = [
 		"s",
 		"m",
@@ -10430,7 +11005,7 @@ function cu({ value: e, onChange: t }) {
 						className: "ka-map-size-sample",
 						children: [/* @__PURE__ */ M("span", {
 							"aria-hidden": !0,
-							style: { fontSize: 15 * nl[e] },
+							style: { fontSize: 15 * rl[e] },
 							children: "Aa"
 						}), /* @__PURE__ */ M("small", { children: n(`admin.map.size.${e}`) })]
 					})
@@ -10453,8 +11028,8 @@ function cu({ value: e, onChange: t }) {
 							viewBox: "0 0 24 24",
 							"aria-hidden": !0,
 							style: {
-								width: 20 * nl[e],
-								height: 20 * nl[e]
+								width: 20 * rl[e],
+								height: 20 * rl[e]
 							},
 							children: /* @__PURE__ */ M("path", { d: "M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 2 3 3 3-1-3 0-6 0-8z" })
 						}), /* @__PURE__ */ M("small", { children: n(`admin.map.size.${e}`) })]
@@ -10484,28 +11059,28 @@ function cu({ value: e, onChange: t }) {
 		]
 	});
 }
-function lu({ D: e, ui: t, setUi: n, assets: r, noArt: i, lang: a, onLang: o, readability: s, onReadability: c }) {
-	let l = I();
+function vd({ D: e, ui: t, setUi: n, assets: r, artRoot: i, hosted: a, noArt: o, lang: s, onLang: c, readability: l, onReadability: u }) {
+	let d = I();
 	if (r === !1) return /* @__PURE__ */ N(j, { children: [/* @__PURE__ */ M("p", {
 		className: "ka-map-muted",
-		children: i ?? l("admin.map.noMapData")
-	}), /* @__PURE__ */ M(cu, {
-		value: s,
-		onChange: c
+		children: o ?? d("admin.map.noMapData")
+	}), /* @__PURE__ */ M(_d, {
+		value: l,
+		onChange: u
 	})] });
 	if (!e || !t.vis) return /* @__PURE__ */ M("p", {
 		className: "ka-map-muted",
-		children: l("admin.map.loadingMarkers")
+		children: d("admin.map.loadingMarkers")
 	});
-	let u = t.vis, d = [];
+	let f = t.vis, p = [];
 	for (let t of e.cats) {
-		let e = d.find((e) => e.name === t.group);
-		e || d.push(e = {
+		let e = p.find((e) => e.name === t.group);
+		e || p.push(e = {
 			name: t.group,
 			cats: []
 		}), e.cats.push(t);
 	}
-	let f = [
+	let m = [
 		5,
 		10,
 		13,
@@ -10517,7 +11092,7 @@ function lu({ D: e, ui: t, setUi: n, assets: r, noArt: i, lang: a, onLang: o, re
 		40,
 		45,
 		50
-	], p = e.points.filter((t) => u[e.cats[t[0]].id]).length, m = (e) => n({ look: {
+	], h = e.points.filter((t) => f[e.cats[t[0]].id]).length, g = (e) => n({ look: {
 		...t.look,
 		...e
 	} });
@@ -10529,13 +11104,13 @@ function lu({ D: e, ui: t, setUi: n, assets: r, noArt: i, lang: a, onLang: o, re
 					size: "s",
 					variant: "secondary",
 					onClick: () => n({ vis: Object.fromEntries(e.cats.map((e) => [e.id, !0])) }),
-					children: l("admin.map.showAll")
+					children: d("admin.map.showAll")
 				}),
 				/* @__PURE__ */ M(H, {
 					size: "s",
 					variant: "secondary",
 					onClick: () => n({ vis: Object.fromEntries(e.cats.map((e) => [e.id, !1])) }),
-					children: l("admin.map.hideAll")
+					children: d("admin.map.hideAll")
 				}),
 				/* @__PURE__ */ N("label", { children: [
 					/* @__PURE__ */ M("input", {
@@ -10544,7 +11119,7 @@ function lu({ D: e, ui: t, setUi: n, assets: r, noArt: i, lang: a, onLang: o, re
 						onChange: (e) => n({ names: e.target.checked })
 					}),
 					" ",
-					l("admin.map.placeNames")
+					d("admin.map.placeNames")
 				] }),
 				/* @__PURE__ */ N("label", { children: [
 					/* @__PURE__ */ M("input", {
@@ -10553,10 +11128,10 @@ function lu({ D: e, ui: t, setUi: n, assets: r, noArt: i, lang: a, onLang: o, re
 						onChange: (e) => n({ hideFound: e.target.checked })
 					}),
 					" ",
-					l("admin.map.hideFound")
+					d("admin.map.hideFound")
 				] }),
 				/* @__PURE__ */ N("label", { children: [
-					l("admin.map.chestLevel"),
+					d("admin.map.chestLevel"),
 					" ",
 					/* @__PURE__ */ M("select", {
 						value: t.chestLv[0],
@@ -10564,9 +11139,9 @@ function lu({ D: e, ui: t, setUi: n, assets: r, noArt: i, lang: a, onLang: o, re
 							let r = +e.target.value;
 							n({ chestLv: [r, Math.max(r, t.chestLv[1])] });
 						},
-						children: f.map((e) => /* @__PURE__ */ M("option", { children: e }, e))
+						children: m.map((e) => /* @__PURE__ */ M("option", { children: e }, e))
 					}),
-					l("admin.map.chestLevelTo"),
+					d("admin.map.chestLevelTo"),
 					" ",
 					/* @__PURE__ */ M("select", {
 						value: t.chestLv[1],
@@ -10574,24 +11149,24 @@ function lu({ D: e, ui: t, setUi: n, assets: r, noArt: i, lang: a, onLang: o, re
 							let r = +e.target.value;
 							n({ chestLv: [Math.min(t.chestLv[0], r), r] });
 						},
-						children: f.map((e) => /* @__PURE__ */ M("option", { children: e }, e))
+						children: m.map((e) => /* @__PURE__ */ M("option", { children: e }, e))
 					})
 				] })
 			]
 		}),
-		d.map((e) => {
-			let r = t.open[e.name] ?? !0, i = e.cats.filter((e) => u[e.id]).length;
+		p.map((e) => {
+			let r = t.open[e.name] ?? !0, a = e.cats.filter((e) => f[e.id]).length;
 			return /* @__PURE__ */ N("section", {
 				className: "ka-map-group",
 				children: [/* @__PURE__ */ N("h3", { children: [/* @__PURE__ */ M("span", {
 					onClick: () => {
-						let t = e.cats.some((e) => !u[e.id]);
+						let t = e.cats.some((e) => !f[e.id]);
 						n({ vis: {
-							...u,
+							...f,
 							...Object.fromEntries(e.cats.map((e) => [e.id, t]))
 						} });
 					},
-					title: l("admin.map.toggleGroup"),
+					title: d("admin.map.toggleGroup"),
 					children: e.name
 				}), /* @__PURE__ */ N("small", {
 					onClick: () => n({ open: {
@@ -10599,7 +11174,7 @@ function lu({ D: e, ui: t, setUi: n, assets: r, noArt: i, lang: a, onLang: o, re
 						[e.name]: !r
 					} }),
 					children: [
-						i,
+						a,
 						"/",
 						e.cats.length,
 						" ",
@@ -10609,19 +11184,16 @@ function lu({ D: e, ui: t, setUi: n, assets: r, noArt: i, lang: a, onLang: o, re
 					className: "ka-map-cats",
 					children: e.cats.map((e) => /* @__PURE__ */ N("button", {
 						type: "button",
-						className: "ka-map-cat" + (u[e.id] ? "" : " off"),
+						className: "ka-map-cat" + (f[e.id] ? "" : " off"),
 						title: e.label,
 						onClick: () => n({ vis: {
-							...u,
-							[e.id]: !u[e.id]
+							...f,
+							[e.id]: !f[e.id]
 						} }),
 						children: [
-							/* @__PURE__ */ M("img", {
-								src: `${Al()}i/${e.icon}`,
-								alt: ""
-							}),
+							/* @__PURE__ */ M(zu, { urls: Ru(i, e.icon) }),
 							/* @__PURE__ */ M("span", { children: e.label }),
-							/* @__PURE__ */ M("small", { children: Kl(e.count) })
+							/* @__PURE__ */ M("small", { children: td(e.count) })
 						]
 					}, e.id))
 				}) : null]
@@ -10630,20 +11202,20 @@ function lu({ D: e, ui: t, setUi: n, assets: r, noArt: i, lang: a, onLang: o, re
 		/* @__PURE__ */ N("section", {
 			className: "ka-map-group ka-map-look",
 			children: [
-				/* @__PURE__ */ M("h3", { children: /* @__PURE__ */ M("span", { children: l("admin.map.mapLook") }) }),
-				/* @__PURE__ */ M(cu, {
-					value: s,
-					onChange: c
+				/* @__PURE__ */ M("h3", { children: /* @__PURE__ */ M("span", { children: d("admin.map.mapLook") }) }),
+				/* @__PURE__ */ M(_d, {
+					value: l,
+					onChange: u
 				}),
 				/* @__PURE__ */ N("div", {
 					className: "ka-map-inline",
 					children: [
-						l("admin.map.contourEvery"),
+						d("admin.map.contourEvery"),
 						" ",
 						/* @__PURE__ */ M(nc, {
-							"aria-label": l("admin.map.contourEvery"),
+							"aria-label": d("admin.map.contourEvery"),
 							value: String(t.look.spacing),
-							onChange: (e) => m({ spacing: +e }),
+							onChange: (e) => g({ spacing: +e }),
 							options: [
 								4,
 								8,
@@ -10651,7 +11223,7 @@ function lu({ D: e, ui: t, setUi: n, assets: r, noArt: i, lang: a, onLang: o, re
 								32
 							].map((e) => ({
 								value: String(e),
-								label: l("admin.map.metres", { n: e })
+								label: d("admin.map.metres", { n: e })
 							}))
 						})
 					]
@@ -10660,24 +11232,24 @@ function lu({ D: e, ui: t, setUi: n, assets: r, noArt: i, lang: a, onLang: o, re
 					/* @__PURE__ */ M("input", {
 						type: "checkbox",
 						checked: t.look.fog,
-						onChange: (e) => m({ fog: e.target.checked })
+						onChange: (e) => g({ fog: e.target.checked })
 					}),
 					" ",
-					l("admin.map.shroudZones")
+					d("admin.map.shroudZones")
 				] }),
 				/* @__PURE__ */ N("label", { children: [
 					/* @__PURE__ */ M("input", {
 						type: "checkbox",
 						checked: t.look.animate,
-						onChange: (e) => m({ animate: e.target.checked })
+						onChange: (e) => g({ animate: e.target.checked })
 					}),
 					" ",
-					l("admin.map.animateShroud")
+					d("admin.map.animateShroud")
 				] }),
 				/* @__PURE__ */ N("label", {
-					title: l("admin.map.flameLevelTip"),
+					title: d("admin.map.flameLevelTip"),
 					children: [
-						l("admin.map.flameLevel"),
+						d("admin.map.flameLevel"),
 						" ",
 						/* @__PURE__ */ M("input", {
 							type: "range",
@@ -10685,20 +11257,20 @@ function lu({ D: e, ui: t, setUi: n, assets: r, noArt: i, lang: a, onLang: o, re
 							max: 12,
 							step: 1,
 							value: t.look.flame,
-							onChange: (e) => m({ flame: +e.target.value })
+							onChange: (e) => g({ flame: +e.target.value })
 						}),
 						" ",
 						/* @__PURE__ */ M("b", { children: t.look.flame })
 					]
 				}),
 				e.langs && e.langs.length > 1 ? /* @__PURE__ */ N("label", {
-					title: l("admin.map.namesInTip"),
+					title: d("admin.map.namesInTip"),
 					children: [
-						l("admin.map.namesIn"),
+						d("admin.map.namesIn"),
 						" ",
 						/* @__PURE__ */ M("select", {
-							value: a ?? e.lang ?? "",
-							onChange: (e) => o(e.target.value),
+							value: s ?? e.lang ?? "",
+							onChange: (e) => c(e.target.value),
 							children: e.langs.map((e) => /* @__PURE__ */ M("option", {
 								value: e.code,
 								children: e.name
@@ -10710,144 +11282,155 @@ function lu({ D: e, ui: t, setUi: n, assets: r, noArt: i, lang: a, onLang: o, re
 		}),
 		/* @__PURE__ */ M("p", {
 			className: "ka-map-muted",
-			children: l("admin.map.markersOn", {
-				shown: Kl(p),
-				total: Kl(e.points.length),
-				found: Kl(t.found.length)
+			children: d("admin.map.markersOn", {
+				shown: td(h),
+				total: td(e.points.length),
+				found: td(t.found.length)
 			})
 		}),
 		/* @__PURE__ */ M("p", {
 			className: "ka-map-muted",
 			"data-marker-source": e.source ?? "copy",
-			children: e.source === "game" ? e.build ? l("admin.map.sourceGameBuild", { build: e.build }) : l("admin.map.sourceGame") : l("admin.map.sourceCopy")
+			"data-art-source": a ? "api" : "local",
+			children: a && e.source === "game" ? d("admin.map.sourceApiBuild", { build: e.build ?? "?" }) : e.source === "game" ? e.build ? d("admin.map.sourceGameBuild", { build: e.build }) : d("admin.map.sourceGame") : d("admin.map.sourceCopy")
 		})
 	] });
 }
-function uu({ F: e, missing: t, ui: n, findQ: r, setFindQ: i, toggle: a, addAll: o, dropsBy: s, clear: c, setUi: l }) {
-	let u = I();
-	if (!e) return /* @__PURE__ */ M("p", {
+function yd({ F: e, src: t, missing: n, onRetry: r, ui: i, findQ: a, setFindQ: o, toggle: s, addAll: c, dropsBy: l, clear: u, setUi: d }) {
+	let f = I();
+	if (!e) return n === "unreachable" ? /* @__PURE__ */ N("p", {
 		className: "ka-map-muted",
-		children: u(t ? "admin.map.finderMissing" : "admin.map.loading")
+		"data-find-problem": "unreachable",
+		children: [
+			f("admin.map.finderUnreachable"),
+			" ",
+			/* @__PURE__ */ M(H, {
+				size: "s",
+				variant: "ghost",
+				onClick: r,
+				children: f("common.retry")
+			})
+		]
+	}) : /* @__PURE__ */ M("p", {
+		className: "ka-map-muted",
+		"data-find-problem": n ?? void 0,
+		children: f(n ? "admin.map.finderMissing" : "admin.map.loading")
 	});
-	let d = (e, t) => n.finders.some((n) => n.kind === e && n.slug === t), f = n.finders.map((t) => e[t.kind]?.[t.slug] ? {
+	let p = (e, t) => i.finders.some((n) => n.kind === e && n.slug === t), m = i.finders.map((t) => e[t.kind]?.[t.slug] ? {
 		...e[t.kind][t.slug],
 		kind: t.kind,
 		slug: t.slug
-	} : null).filter(Boolean), p = r.trim(), m = (t) => Object.entries(e[t]).map(([e, n]) => ({
+	} : null).filter(Boolean), h = a.trim(), g = (t) => Object.entries(e[t]).map(([e, n]) => ({
 		...n,
 		kind: t,
 		slug: e
-	})).filter((e) => p.length < 2 || Gl(p, e.n)), h = (e, t) => e.n.localeCompare(t.n), g = [];
-	if (p.length >= 3) for (let [t, n] of Object.entries(e.drops)) {
-		if (!Gl(p, t)) continue;
+	})).filter((e) => h.length < 2 || ed(h, e.n)), _ = (e, t) => e.n.localeCompare(t.n), v = [];
+	if (h.length >= 3) for (let [t, n] of Object.entries(e.drops)) {
+		if (!ed(h, t)) continue;
 		let r = n.by.map((t) => e.spawns[t] ? {
 			...e.spawns[t],
 			kind: "spawns",
 			slug: t
 		} : null).filter(Boolean);
-		if (g.push({
+		if (v.push({
 			id: `drop:${t}`,
-			label: u("admin.map.itemDroppedBy", { item: t }),
+			label: f("admin.map.itemDroppedBy", { item: t }),
 			img: n.img,
 			list: r,
 			all: !0
-		}), g.length > 4) break;
+		}), v.length > 4) break;
 	}
-	let _ = m("spawns"), v = m("ore").sort((e, t) => Number(e.more) - Number(t.more) || (e.order ?? 0) - (t.order ?? 0));
-	v.length && g.push({
+	let y = g("spawns"), b = g("ore").sort((e, t) => Number(e.more) - Number(t.more) || (e.order ?? 0) - (t.order ?? 0));
+	b.length && v.push({
 		id: "ore",
-		label: u("admin.map.oreGroup"),
-		list: v,
+		label: f("admin.map.oreGroup"),
+		list: b,
 		extra: /* @__PURE__ */ N("label", {
 			className: "ka-map-inline",
 			children: [
 				/* @__PURE__ */ M("input", {
 					type: "checkbox",
-					checked: n.surfaceOnly,
-					onChange: (e) => l({ surfaceOnly: e.target.checked })
+					checked: i.surfaceOnly,
+					onChange: (e) => d({ surfaceOnly: e.target.checked })
 				}),
 				" ",
-				u("admin.map.surfaceOnly")
+				f("admin.map.surfaceOnly")
 			]
 		})
 	});
-	let y = _.filter((e) => e.boss).sort(h), b = _.filter((e) => !e.boss).sort(h);
-	y.length && g.push({
+	let x = y.filter((e) => e.boss).sort(_), S = y.filter((e) => !e.boss).sort(_);
+	x.length && v.push({
 		id: "bosses",
-		label: u("admin.map.bosses"),
-		list: y
-	}), b.length && g.push({
+		label: f("admin.map.bosses"),
+		list: x
+	}), S.length && v.push({
 		id: "creatures",
-		label: u("admin.map.creatures"),
-		list: b
+		label: f("admin.map.creatures"),
+		list: S
 	});
-	let x = {};
-	for (let e of m("gather").sort(h)) (x[e.g ?? "Other"] ??= []).push(e);
-	for (let [e, t] of Object.entries(x).sort()) g.push({
+	let C = {};
+	for (let e of g("gather").sort(_)) (C[e.g ?? "Other"] ??= []).push(e);
+	for (let [e, t] of Object.entries(C).sort()) v.push({
 		id: `g:${e}`,
-		label: e === "Other" ? u("admin.map.otherGroup") : e,
+		label: e === "Other" ? f("admin.map.otherGroup") : e,
 		list: t
 	});
-	let S = m("chests").sort((e, t) => t.c - e.c), C = p.length < 2 ? 150 : 80;
-	S.length && g.push({
+	let w = g("chests").sort((e, t) => t.c - e.c), T = h.length < 2 ? 150 : 80;
+	w.length && v.push({
 		id: "chests",
-		label: u("admin.map.inChests"),
-		list: S.slice(0, C),
-		more: S.length > C ? S.length : 0
+		label: f("admin.map.inChests"),
+		list: w.slice(0, T),
+		more: w.length > T ? w.length : 0
 	});
-	let w = p.length >= 2;
+	let E = h.length >= 2;
 	return /* @__PURE__ */ N(j, { children: [
 		/* @__PURE__ */ N("section", {
 			className: "ka-map-mine",
-			children: [/* @__PURE__ */ N("h3", { children: [/* @__PURE__ */ M("span", { children: u("admin.map.myFilter") }), f.length ? /* @__PURE__ */ M(H, {
+			children: [/* @__PURE__ */ N("h3", { children: [/* @__PURE__ */ M("span", { children: f("admin.map.myFilter") }), m.length ? /* @__PURE__ */ M(H, {
 				size: "s",
 				variant: "ghost",
-				onClick: c,
+				onClick: u,
 				style: { marginLeft: "auto" },
-				children: u("admin.map.clear")
-			}) : null] }), f.length ? f.map((e) => /* @__PURE__ */ N("div", {
+				children: f("admin.map.clear")
+			}) : null] }), m.length ? m.map((e) => /* @__PURE__ */ N("div", {
 				className: "ka-map-mrow",
 				children: [
-					/* @__PURE__ */ N("span", { children: [e.img ? /* @__PURE__ */ M("img", {
-						src: `${Al()}i/${e.img}`,
-						alt: ""
-					}) : /* @__PURE__ */ M("i", {
-						className: "ka-dot",
-						style: { background: e.color ?? _l[e.kind] }
+					/* @__PURE__ */ N("span", { children: [/* @__PURE__ */ M(zu, {
+						urls: Hl(t, e.img),
+						color: e.color ?? wu[e.kind]
 					}), e.n] }),
-					/* @__PURE__ */ M("small", { children: Yl(e.kind, e.c) }),
+					/* @__PURE__ */ M("small", { children: id(e.kind, e.c) }),
 					/* @__PURE__ */ M("button", {
 						className: "ka-map-x",
-						title: u("common.remove"),
-						onClick: () => a(e.kind, e.slug),
+						title: f("common.remove"),
+						onClick: () => s(e.kind, e.slug),
 						children: "✕"
 					})
 				]
 			}, `${e.kind}:${e.slug}`)) : /* @__PURE__ */ M("p", {
 				className: "ka-map-muted",
-				children: u("admin.map.filterEmpty")
+				children: f("admin.map.filterEmpty")
 			})]
 		}),
 		/* @__PURE__ */ M(G, {
 			type: "search",
-			"aria-label": u("admin.map.filterLabel"),
-			placeholder: u("admin.map.filterPlaceholder"),
-			value: r,
-			onChange: (e) => i(e.target.value)
+			"aria-label": f("admin.map.filterLabel"),
+			placeholder: f("admin.map.filterPlaceholder"),
+			value: a,
+			onChange: (e) => o(e.target.value)
 		}),
-		g.map((e) => {
-			let t = w || e.id.startsWith("drop:") || n.open[`f:${e.id}`], r = e.list.filter((e) => d(e.kind, e.slug)).length;
+		v.map((e) => {
+			let n = E || e.id.startsWith("drop:") || i.open[`f:${e.id}`], r = e.list.filter((e) => p(e.kind, e.slug)).length;
 			return /* @__PURE__ */ N("section", {
 				className: "ka-map-group",
 				children: [/* @__PURE__ */ N("h3", { children: [
 					/* @__PURE__ */ N("span", {
-						onClick: () => l({ open: {
-							...n.open,
-							[`f:${e.id}`]: !n.open[`f:${e.id}`]
+						onClick: () => d({ open: {
+							...i.open,
+							[`f:${e.id}`]: !i.open[`f:${e.id}`]
 						} }),
-						children: [e.img ? /* @__PURE__ */ M("img", {
-							src: `${Al()}i/${e.img}`,
-							alt: "",
+						children: [e.img ? /* @__PURE__ */ M(zu, {
+							urls: Hl(t, e.img),
 							style: {
 								width: 20,
 								height: 20
@@ -10857,82 +11440,84 @@ function uu({ F: e, missing: t, ui: n, findQ: r, setFindQ: i, toggle: a, addAll:
 					e.all ? /* @__PURE__ */ M(H, {
 						size: "s",
 						variant: "ghost",
-						onClick: () => o(e.list.map((e) => [e.kind, e.slug])),
-						children: u("admin.map.showAll")
+						onClick: () => c(e.list.map((e) => [e.kind, e.slug])),
+						children: f("admin.map.showAll")
 					}) : null,
 					/* @__PURE__ */ N("small", {
-						onClick: () => l({ open: {
-							...n.open,
-							[`f:${e.id}`]: !n.open[`f:${e.id}`]
+						onClick: () => d({ open: {
+							...i.open,
+							[`f:${e.id}`]: !i.open[`f:${e.id}`]
 						} }),
 						children: [
-							r ? u("admin.map.nOn", { n: r }) : "",
-							Kl(e.list.length),
+							r ? f("admin.map.nOn", { n: r }) : "",
+							td(e.list.length),
 							" ",
-							t ? "▾" : "▸"
+							n ? "▾" : "▸"
 						]
 					})
-				] }), t ? /* @__PURE__ */ N(j, { children: [
+				] }), n ? /* @__PURE__ */ N(j, { children: [
 					e.extra,
 					/* @__PURE__ */ M("div", {
 						className: "ka-map-cats",
 						children: e.list.map((e) => /* @__PURE__ */ N("button", {
 							type: "button",
-							className: "ka-map-cat" + (d(e.kind, e.slug) ? "" : " off"),
-							onClick: () => a(e.kind, e.slug),
-							title: e.kind === "spawns" && s[e.slug] ? `${e.n}\n${u("admin.map.drops", { list: s[e.slug].join(", ") })}` : e.n,
+							className: "ka-map-cat" + (p(e.kind, e.slug) ? "" : " off"),
+							onClick: () => s(e.kind, e.slug),
+							title: e.kind === "spawns" && l[e.slug] ? `${e.n}\n${f("admin.map.drops", { list: l[e.slug].join(", ") })}` : e.n,
 							children: [
-								e.img ? /* @__PURE__ */ M("img", {
-									src: `${Al()}i/${e.img}`,
-									alt: "",
+								/* @__PURE__ */ M(zu, {
+									urls: Hl(t, e.img),
+									color: e.color ?? wu[e.kind],
 									loading: "lazy"
-								}) : /* @__PURE__ */ M("i", {
-									className: "ka-dot",
-									style: { background: e.color ?? _l[e.kind] }
 								}),
 								/* @__PURE__ */ M("span", { children: e.n }),
-								/* @__PURE__ */ M("small", { children: Kl(e.c) })
+								/* @__PURE__ */ M("small", { children: td(e.c) })
 							]
 						}, `${e.kind}:${e.slug}`))
 					}),
 					e.more ? /* @__PURE__ */ M("p", {
 						className: "ka-map-muted",
-						children: u("admin.map.moreItems", { n: Kl(e.more) })
+						children: f("admin.map.moreItems", { n: td(e.more) })
 					}) : null
 				] }) : null]
 			}, e.id);
+		}),
+		/* @__PURE__ */ M("p", {
+			className: "ka-map-muted",
+			"data-find-source": t?.remote ? "api" : "art",
+			children: t?.remote ? f("admin.map.findSourceApi") : f("admin.map.findSourceArt")
 		})
 	] });
 }
-function du({ players: e, connected: t, reason: n, waypoints: r, graves: i, gravesOn: a, gravesCleared: o, onShowGraves: s, onClearGraves: c, zones: l, zoneKinds: u, places: d, altars: f, altarGroups: p, showBox: m, altarCount: h, altarLine: g, hideAltars: _, ui: v, setUi: y, enemies: b, enemyErr: x, hasEnemies: S, routeFrom: C, go: w, follow: T }) {
-	let E = I(), D = (e, t) => /* @__PURE__ */ N("div", {
+function bd({ artRoot: e, players: t, connected: n, reason: r, waypoints: i, graves: a, gravesOn: o, gravesCleared: s, onShowGraves: c, onClearGraves: l, zones: u, zoneKinds: d, places: f, altars: p, altarGroups: m, showBox: h, altarCount: g, altarLine: _, hideAltars: v, ui: y, setUi: b, enemies: x, enemyErr: S, hasEnemies: C, routeFrom: w, go: T, follow: E }) {
+	let D = I(), O = (e, t) => /* @__PURE__ */ N("div", {
 		className: "ka-map-lrow",
 		children: [
 			/* @__PURE__ */ M("i", { className: "ka-key-altar" + (e.abandoned ? " off" : "") }),
-			/* @__PURE__ */ M("b", { children: t === void 0 ? e.title : e.name && e.name !== t ? e.name : e.base && e.base.of > 1 ? E("admin.bases.altarN", {
+			/* @__PURE__ */ M("b", { children: t === void 0 ? e.title : e.name && e.name !== t ? e.name : e.base && e.base.of > 1 ? D("admin.bases.altarN", {
 				n: e.base.index,
 				of: e.base.of
-			}) : E("admin.map.altar") }),
+			}) : D("admin.map.altar") }),
 			/* @__PURE__ */ M("small", { children: e.sub }),
 			/* @__PURE__ */ M("span", {
 				className: "ka-map-btns",
 				children: /* @__PURE__ */ M(H, {
 					size: "s",
 					variant: "ghost",
-					onClick: () => w(e.x, e.z),
-					children: E("common.show")
+					onClick: () => T(e.x, e.z),
+					children: D("common.show")
 				})
 			})
 		]
-	}, e.entity), O = p.some((e) => e.key !== null);
+	}, e.entity), k = m.some((e) => e.key !== null);
 	return /* @__PURE__ */ N(j, { children: [
 		/* @__PURE__ */ M("p", {
-			className: "ka-map-status" + (t ? " on" : ""),
-			children: t ? E("admin.map.liveConnected", { n: e.length }) : n ?? E("admin.map.liveNotConnected")
+			className: "ka-map-status" + (n ? " on" : ""),
+			children: n ? D("admin.map.liveConnected", { n: t.length }) : r ?? D("admin.map.liveNotConnected")
 		}),
 		/* @__PURE__ */ N("section", {
 			className: "ka-map-group",
-			children: [/* @__PURE__ */ N("h3", { children: [/* @__PURE__ */ M("span", { children: E("admin.pages.players") }), /* @__PURE__ */ M("small", { children: e.length })] }), e.length ? e.map((e) => /* @__PURE__ */ N("div", {
+			children: [/* @__PURE__ */ N("h3", { children: [/* @__PURE__ */ M("span", { children: D("admin.pages.players") }), /* @__PURE__ */ M("small", { children: t.length })] }), t.length ? t.map((e) => /* @__PURE__ */ N("div", {
 				className: "ka-map-lrow",
 				children: [
 					/* @__PURE__ */ M("i", {
@@ -10943,7 +11528,7 @@ function du({ players: e, connected: t, reason: n, waypoints: r, graves: i, grav
 					/* @__PURE__ */ M("b", { children: Q(e) }),
 					/* @__PURE__ */ M("small", {
 						className: "k-mono",
-						children: E("admin.map.playerRowPos", {
+						children: D("admin.map.playerRowPos", {
 							x: Math.round(e.pos.x),
 							z: Math.round(e.pos.z),
 							h: Math.round(e.pos.y)
@@ -10954,32 +11539,32 @@ function du({ players: e, connected: t, reason: n, waypoints: r, graves: i, grav
 						children: [/* @__PURE__ */ M(H, {
 							size: "s",
 							variant: "ghost",
-							onClick: () => w(e.pos.x, e.pos.z),
-							children: E("common.show")
+							onClick: () => T(e.pos.x, e.pos.z),
+							children: D("common.show")
 						}), /* @__PURE__ */ M(H, {
 							size: "s",
-							variant: v.follow === e.entity ? "secondary" : "ghost",
-							onClick: () => T(e.entity),
-							children: v.follow === e.entity ? E("admin.map.following") : E("admin.map.follow")
+							variant: y.follow === e.entity ? "secondary" : "ghost",
+							onClick: () => E(e.entity),
+							children: y.follow === e.entity ? D("admin.map.following") : D("admin.map.follow")
 						})]
 					})
 				]
 			}, e.entity)) : /* @__PURE__ */ M("p", {
 				className: "ka-map-muted",
-				children: E("admin.players.nobody")
+				children: D("admin.players.nobody")
 			})]
 		}),
 		/* @__PURE__ */ N("section", {
 			className: "ka-map-group",
-			children: [/* @__PURE__ */ N("h3", { children: [/* @__PURE__ */ M("span", { children: E("admin.zones.title") }), /* @__PURE__ */ M("small", { children: l.length })] }), l.length ? l.map((e) => /* @__PURE__ */ N("div", {
+			children: [/* @__PURE__ */ N("h3", { children: [/* @__PURE__ */ M("span", { children: D("admin.zones.title") }), /* @__PURE__ */ M("small", { children: u.length })] }), u.length ? u.map((e) => /* @__PURE__ */ N("div", {
 				className: "ka-map-lrow",
 				children: [
 					/* @__PURE__ */ M("i", {
 						className: "ka-dot",
-						style: { background: u ? pl[As(e)] : "#ff8540" }
+						style: { background: d ? bu[As(e)] : "#ff8540" }
 					}),
 					/* @__PURE__ */ M("b", { children: e.name }),
-					/* @__PURE__ */ M("small", { children: u ? Ms({
+					/* @__PURE__ */ M("small", { children: d ? Ms({
 						...e,
 						deny: []
 					}) : Ds(e) }),
@@ -10988,81 +11573,81 @@ function du({ players: e, connected: t, reason: n, waypoints: r, graves: i, grav
 						children: /* @__PURE__ */ M(H, {
 							size: "s",
 							variant: "ghost",
-							onClick: () => w(e.pos.x, e.pos.z),
-							children: E("common.show")
+							onClick: () => T(e.pos.x, e.pos.z),
+							children: D("common.show")
 						})
 					})
 				]
 			}, e.name)) : /* @__PURE__ */ M("p", {
 				className: "ka-map-muted",
-				children: E("admin.map.zonesEmpty")
+				children: D("admin.map.zonesEmpty")
 			})]
 		}),
-		_ ? null : /* @__PURE__ */ N("section", {
+		v ? null : /* @__PURE__ */ N("section", {
 			className: "ka-map-group",
 			"data-testid": "map-altars",
 			children: [
-				/* @__PURE__ */ N("h3", { children: [/* @__PURE__ */ M("span", { children: E("admin.map.altars") }), /* @__PURE__ */ M("small", { children: v.altars ? f.length : E("admin.map.off") })] }),
+				/* @__PURE__ */ N("h3", { children: [/* @__PURE__ */ M("span", { children: D("admin.map.altars") }), /* @__PURE__ */ M("small", { children: y.altars ? p.length : D("admin.map.off") })] }),
 				/* @__PURE__ */ N("label", {
 					className: "ka-map-inline",
 					children: [
 						/* @__PURE__ */ M("input", {
 							type: "checkbox",
-							checked: v.altars,
-							onChange: (e) => y({ altars: e.target.checked })
+							checked: y.altars,
+							onChange: (e) => b({ altars: e.target.checked })
 						}),
 						" ",
-						E("admin.map.showAltars")
+						D("admin.map.showAltars")
 					]
 				}),
-				g ? /* @__PURE__ */ M("p", {
+				_ ? /* @__PURE__ */ M("p", {
 					className: "ka-map-muted ka-map-warn",
 					"data-testid": "map-altars-note",
-					children: g
+					children: _
 				}) : null,
-				v.altars && !g && h != null ? /* @__PURE__ */ N(j, { children: [
+				y.altars && !_ && g != null ? /* @__PURE__ */ N(j, { children: [
 					/* @__PURE__ */ N("div", {
 						className: "ka-map-legend",
 						children: [
-							/* @__PURE__ */ N("span", { children: [/* @__PURE__ */ M("i", { className: "ka-key-altar" }), E("admin.map.altarsLegendAltar")] }),
-							/* @__PURE__ */ N("span", { children: [/* @__PURE__ */ M("i", { className: "ka-key-zone" }), E("admin.map.altarsLegendZone")] }),
-							/* @__PURE__ */ N("span", { children: [/* @__PURE__ */ M("i", { className: "ka-key-zone off" }), E("admin.map.altarsLegendAbandoned")] })
+							/* @__PURE__ */ N("span", { children: [/* @__PURE__ */ M("i", { className: "ka-key-altar" }), D("admin.map.altarsLegendAltar")] }),
+							/* @__PURE__ */ N("span", { children: [/* @__PURE__ */ M("i", { className: "ka-key-zone" }), D("admin.map.altarsLegendZone")] }),
+							/* @__PURE__ */ N("span", { children: [/* @__PURE__ */ M("i", { className: "ka-key-zone off" }), D("admin.map.altarsLegendAbandoned")] })
 						]
 					}),
 					/* @__PURE__ */ M("p", {
 						className: "ka-map-muted",
-						children: h
+						children: g
 					}),
-					f.length ? O ? p.map((e) => /* @__PURE__ */ N("div", {
+					p.length ? k ? m.map((e) => /* @__PURE__ */ N("div", {
 						className: "ka-map-base",
 						"data-testid": e.key ? `map-base-${e.key}` : "map-base-none",
 						children: [/* @__PURE__ */ N("div", {
 							className: "ka-map-basehead",
 							children: [
-								/* @__PURE__ */ M("b", { children: e.key ? e.name ?? E("admin.bases.unnamed") : E("admin.map.altarsOther") }),
-								/* @__PURE__ */ M("small", { children: E("admin.bases.altarsCount", { count: e.altars.length }) }),
+								/* @__PURE__ */ M("b", { children: e.key ? e.name ?? D("admin.bases.unnamed") : D("admin.map.altarsOther") }),
+								/* @__PURE__ */ M("small", { children: D("admin.bases.altarsCount", { count: e.altars.length }) }),
 								e.box ? /* @__PURE__ */ M("span", {
 									className: "ka-map-btns",
 									children: /* @__PURE__ */ M(H, {
 										size: "s",
 										variant: "ghost",
-										onClick: () => m(e.box),
-										children: E("admin.map.showBase")
+										onClick: () => h(e.box),
+										children: D("admin.map.showBase")
 									})
 								}) : null
 							]
-						}), e.altars.map((t) => D(t, e.key ? e.name : void 0))]
-					}, e.key ?? "")) : f.map((e) => D(e)) : /* @__PURE__ */ M("p", {
+						}), e.altars.map((t) => O(t, e.key ? e.name : void 0))]
+					}, e.key ?? "")) : p.map((e) => O(e)) : /* @__PURE__ */ M("p", {
 						className: "ka-map-muted",
-						children: E("admin.map.altarsEmpty")
+						children: D("admin.map.altarsEmpty")
 					})
 				] }) : null
 			]
 		}),
-		d ? /* @__PURE__ */ N("section", {
+		f ? /* @__PURE__ */ N("section", {
 			className: "ka-map-group",
 			"data-testid": "map-places",
-			children: [/* @__PURE__ */ N("h3", { children: [/* @__PURE__ */ M("span", { children: E("kwDeck.map.places") }), /* @__PURE__ */ M("small", { children: d.length })] }), d.length ? d.map((e) => /* @__PURE__ */ N("div", {
+			children: [/* @__PURE__ */ N("h3", { children: [/* @__PURE__ */ M("span", { children: D("kwDeck.map.places") }), /* @__PURE__ */ M("small", { children: f.length })] }), f.length ? f.map((e) => /* @__PURE__ */ N("div", {
 				className: "ka-map-lrow",
 				children: [
 					/* @__PURE__ */ M("i", {
@@ -11083,32 +11668,32 @@ function du({ players: e, connected: t, reason: n, waypoints: r, graves: i, grav
 						children: /* @__PURE__ */ M(H, {
 							size: "s",
 							variant: "ghost",
-							onClick: () => w(e.pos.x, e.pos.z),
-							children: E("common.show")
+							onClick: () => T(e.pos.x, e.pos.z),
+							children: D("common.show")
 						})
 					})
 				]
 			}, e.name)) : /* @__PURE__ */ M("p", {
 				className: "ka-map-muted",
-				children: E("kwDeck.map.placesEmpty")
+				children: D("kwDeck.map.placesEmpty")
 			})]
 		}) : null,
 		/* @__PURE__ */ N("section", {
 			className: "ka-map-group",
-			children: [/* @__PURE__ */ N("h3", { children: [/* @__PURE__ */ M("span", { children: E("admin.map.waypoints") }), /* @__PURE__ */ M("small", { children: r.length })] }), r.length ? r.map((e) => /* @__PURE__ */ N("div", {
+			children: [/* @__PURE__ */ N("h3", { children: [/* @__PURE__ */ M("span", { children: D("admin.map.waypoints") }), /* @__PURE__ */ M("small", { children: i.length })] }), i.length ? i.map((t) => /* @__PURE__ */ N("div", {
 				className: "ka-map-lrow",
 				children: [
-					/* @__PURE__ */ M("img", {
-						src: `${Al()}i/g-mapmarker_waypoint.webp`,
-						alt: ""
+					/* @__PURE__ */ M(zu, {
+						urls: Ru(e, "g-mapmarker_waypoint.webp"),
+						color: "#f9c74f"
 					}),
-					/* @__PURE__ */ M("b", { children: e.name }),
+					/* @__PURE__ */ M("b", { children: t.name }),
 					/* @__PURE__ */ N("small", {
 						className: "k-mono",
 						children: [
-							Math.round(e.pos.x),
+							Math.round(t.pos.x),
 							", ",
-							Math.round(e.pos.z)
+							Math.round(t.pos.z)
 						]
 					}),
 					/* @__PURE__ */ M("span", {
@@ -11116,105 +11701,105 @@ function du({ players: e, connected: t, reason: n, waypoints: r, graves: i, grav
 						children: /* @__PURE__ */ M(H, {
 							size: "s",
 							variant: "ghost",
-							onClick: () => w(e.pos.x, e.pos.z),
-							children: E("common.show")
+							onClick: () => T(t.pos.x, t.pos.z),
+							children: D("common.show")
 						})
 					})
 				]
-			}, e.name)) : /* @__PURE__ */ M("p", {
+			}, t.name)) : /* @__PURE__ */ M("p", {
 				className: "ka-map-muted",
-				children: E("admin.map.waypointsEmpty")
+				children: D("admin.map.waypointsEmpty")
 			})]
 		}),
 		/* @__PURE__ */ N("section", {
 			className: "ka-map-group",
 			"data-testid": "map-graves",
 			children: [
-				/* @__PURE__ */ N("h3", { children: [/* @__PURE__ */ M("span", { children: E("admin.map.graves") }), /* @__PURE__ */ M("small", { children: a ? i.length : E("admin.map.off") })] }),
+				/* @__PURE__ */ N("h3", { children: [/* @__PURE__ */ M("span", { children: D("admin.map.graves") }), /* @__PURE__ */ M("small", { children: o ? a.length : D("admin.map.off") })] }),
 				/* @__PURE__ */ N("label", {
 					className: "ka-map-inline",
 					children: [
 						/* @__PURE__ */ M("input", {
 							type: "checkbox",
-							checked: a,
-							onChange: (e) => s(e.target.checked)
+							checked: o,
+							onChange: (e) => c(e.target.checked)
 						}),
 						" ",
-						E("admin.map.showGraves")
+						D("admin.map.showGraves")
 					]
 				}),
-				a ? i.length ? [...i].reverse().slice(0, 12).map((e) => /* @__PURE__ */ N("div", {
+				o ? a.length ? [...a].reverse().slice(0, 12).map((e) => /* @__PURE__ */ N("div", {
 					className: "ka-map-lrow",
 					children: [
 						/* @__PURE__ */ M("i", {
 							className: "ka-dot",
 							style: { background: "#b9a7d6" }
 						}),
-						/* @__PURE__ */ M("b", { children: e.name ?? E("admin.map.aPlayer") }),
+						/* @__PURE__ */ M("b", { children: e.name ?? D("admin.map.aPlayer") }),
 						/* @__PURE__ */ M("small", { children: To(e.at) }),
 						/* @__PURE__ */ M("span", {
 							className: "ka-map-btns",
 							children: /* @__PURE__ */ M(H, {
 								size: "s",
 								variant: "ghost",
-								onClick: () => w(e.pos.x, e.pos.z),
-								children: E("common.show")
+								onClick: () => T(e.pos.x, e.pos.z),
+								children: D("common.show")
 							})
 						})
 					]
 				}, e.key)) : /* @__PURE__ */ M("p", {
 					className: "ka-map-muted",
-					children: E(o ? "admin.map.gravesClearedNone" : "admin.map.noDeaths")
+					children: D(s ? "admin.map.gravesClearedNone" : "admin.map.noDeaths")
 				}) : null,
-				i.length ? /* @__PURE__ */ M(H, {
+				a.length ? /* @__PURE__ */ M(H, {
 					size: "s",
-					onClick: c,
-					children: E("admin.map.clearGraves")
+					onClick: l,
+					children: D("admin.map.clearGraves")
 				}) : null
 			]
 		}),
 		/* @__PURE__ */ N("section", {
 			className: "ka-map-group",
 			children: [
-				/* @__PURE__ */ N("h3", { children: [/* @__PURE__ */ M("span", { children: E("admin.map.livingEnemies") }), /* @__PURE__ */ M("small", { children: v.enemies ? b : E("admin.map.off") })] }),
+				/* @__PURE__ */ N("h3", { children: [/* @__PURE__ */ M("span", { children: D("admin.map.livingEnemies") }), /* @__PURE__ */ M("small", { children: y.enemies ? x : D("admin.map.off") })] }),
 				/* @__PURE__ */ N("label", {
 					className: "ka-map-inline",
 					children: [
 						/* @__PURE__ */ M("input", {
 							type: "checkbox",
-							disabled: !S,
-							checked: v.enemies,
-							onChange: (e) => y({ enemies: e.target.checked })
+							disabled: !C,
+							checked: y.enemies,
+							onChange: (e) => b({ enemies: e.target.checked })
 						}),
 						" ",
-						E("admin.map.showEnemies")
+						D("admin.map.showEnemies")
 					]
 				}),
-				v.enemies && x ? /* @__PURE__ */ M("p", {
+				y.enemies && S ? /* @__PURE__ */ M("p", {
 					className: "ka-map-muted ka-map-warn",
-					children: x
+					children: S
 				}) : null
 			]
 		}),
 		/* @__PURE__ */ N("section", {
 			className: "ka-map-group",
-			children: [/* @__PURE__ */ M("h3", { children: /* @__PURE__ */ M("span", { children: E("admin.map.route") }) }), v.route ? /* @__PURE__ */ N(j, { children: [/* @__PURE__ */ N("p", { children: [
-				C ?? E("admin.map.start"),
+			children: [/* @__PURE__ */ M("h3", { children: /* @__PURE__ */ M("span", { children: D("admin.map.route") }) }), y.route ? /* @__PURE__ */ N(j, { children: [/* @__PURE__ */ N("p", { children: [
+				w ?? D("admin.map.start"),
 				" → ",
-				v.route.to.name ?? E("admin.map.point")
+				y.route.to.name ?? D("admin.map.point")
 			] }), /* @__PURE__ */ M(H, {
 				size: "s",
-				onClick: () => y({ route: null }),
-				children: E("admin.map.clearRoute")
+				onClick: () => b({ route: null }),
+				children: D("admin.map.clearRoute")
 			})] }) : /* @__PURE__ */ M("p", {
 				className: "ka-map-muted",
-				children: E("admin.map.routeEmpty")
+				children: D("admin.map.routeEmpty")
 			})]
 		})
 	] });
 }
 // src/admin/pick/MapPick.tsx
-function fu() {
+function xd() {
 	let e = I(), t = mi((e) => e.req);
 	v(() => hi(), []);
 	let [n, r] = w(520);
@@ -11237,7 +11822,7 @@ function fu() {
 			children: [/* @__PURE__ */ M("p", {
 				className: "k-hint ka-mappick-hint",
 				children: e("admin.pick.spot.hint")
-			}), /* @__PURE__ */ M(eu, {
+			}), /* @__PURE__ */ M(ld, {
 				height: n,
 				pick: (e) => _i(t, e)
 			})]
@@ -11245,7 +11830,7 @@ function fu() {
 	});
 }
 // src/admin/pick/EntityPicker.tsx
-function pu({ tags: e }) {
+function Sd({ tags: e }) {
 	return e?.length ? /* @__PURE__ */ M("span", {
 		className: "ka-pick-tags",
 		children: e.map((e, t) => /* @__PURE__ */ M("span", {
@@ -11255,8 +11840,8 @@ function pu({ tags: e }) {
 		}, t))
 	}) : null;
 }
-var mu = typeof window > "u" ? v : b, hu = () => typeof matchMedia == "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
-function gu({ icons: e, n: t = 4 }) {
+var Cd = typeof window > "u" ? v : b, wd = () => typeof matchMedia == "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+function Td({ icons: e, n: t = 4 }) {
 	return /* @__PURE__ */ M("div", {
 		className: "ka-pick-skeletons",
 		"aria-hidden": !0,
@@ -11270,7 +11855,7 @@ function gu({ icons: e, n: t = 4 }) {
 		}, n))
 	});
 }
-function _u({ icon: e, title: t, hint: n }) {
+function Ed({ icon: e, title: t, hint: n }) {
 	return /* @__PURE__ */ N("div", {
 		className: "ka-pick-empty",
 		children: [/* @__PURE__ */ M("span", {
@@ -11283,7 +11868,7 @@ function _u({ icon: e, title: t, hint: n }) {
 		})]
 	});
 }
-function vu(e) {
+function Dd(e) {
 	let t = I(), n = y(), r = e.id ?? n, i = `${r}-list`, [a, o] = w(!!e.defaultRaw), [s, c] = w(e.defaultText ?? null), [l, u] = w({
 		open: !!e.defaultOpen,
 		at: e.defaultAt ?? -1
@@ -11303,7 +11888,7 @@ function vu(e) {
 		l.open && l.at >= 0 && D.current?.querySelector(`[id="${r}-opt-${l.at}"]`)?.scrollIntoView?.({ block: "nearest" });
 	}, [l, r]);
 	let ue = l.open && !(a && !e.closed) && !e.unavailable;
-	mu(() => {
+	Cd(() => {
 		if (!ue || typeof window > "u") {
 			h(null);
 			return;
@@ -11346,7 +11931,7 @@ function vu(e) {
 		return () => clearTimeout(e);
 	}, [g]);
 	let de = () => {
-		l.open && !hu() && _(!0);
+		l.open && !wd() && _(!0);
 	}, fe = () => {
 		de(), c(null), u({
 			open: !1,
@@ -11481,7 +12066,7 @@ function vu(e) {
 									children: t.name
 								}), t.tags?.length || i ? /* @__PURE__ */ N("span", {
 									className: "ka-pick-meta",
-									children: [/* @__PURE__ */ M(pu, { tags: t.tags }), i ? /* @__PURE__ */ M("small", { children: i }) : null]
+									children: [/* @__PURE__ */ M(Sd, { tags: t.tags }), i ? /* @__PURE__ */ M("small", { children: i }) : null]
 								}) : null]
 							}),
 							o ? /* @__PURE__ */ M(te, {
@@ -11527,22 +12112,22 @@ function vu(e) {
 					})
 				})]
 			}) : null,
-			ne ? /* @__PURE__ */ M(_u, {
+			ne ? /* @__PURE__ */ M(Ed, {
 				icon: /* @__PURE__ */ M(Me, {}),
 				title: t("admin.pick.typeMore", { n: e.minChars ?? 0 }),
 				hint: e.closed ? void 0 : t("admin.pick.typeHint")
-			}) : Ee ? /* @__PURE__ */ N(j, { children: [/* @__PURE__ */ M(gu, { icons: !!e.renderIcon }), /* @__PURE__ */ M("div", {
+			}) : Ee ? /* @__PURE__ */ N(j, { children: [/* @__PURE__ */ M(Td, { icons: !!e.renderIcon }), /* @__PURE__ */ M("div", {
 				className: "k-sr-only",
 				role: "status",
 				children: e.ranked ? t("admin.pick.searching") : t("admin.pick.loading")
 			})] }) : A.length ? ie > 0 ? /* @__PURE__ */ M("div", {
 				className: "ka-pick-note",
 				children: t("admin.pick.more", { n: ie })
-			}) : null : ae ? /* @__PURE__ */ M(_u, {
+			}) : null : ae ? /* @__PURE__ */ M(Ed, {
 				icon: /* @__PURE__ */ M(Ne, {}),
 				title: t("admin.pick.noneTitle", { text: ae }),
 				hint: e.closed ? t("admin.pick.noneClosed") : t("admin.pick.none")
-			}) : /* @__PURE__ */ M(_u, {
+			}) : /* @__PURE__ */ M(Ed, {
 				icon: /* @__PURE__ */ M(me, {}),
 				title: t("admin.pick.emptyTitle"),
 				hint: e.emptyHint ?? (e.closed ? void 0 : t("admin.pick.emptyHint"))
@@ -11619,7 +12204,7 @@ function vu(e) {
 		}), e.value && s === null && (Se || O?.tags?.length || Ce) ? /* @__PURE__ */ N("div", {
 			className: "ka-pick-line",
 			children: [
-				O ? /* @__PURE__ */ M(pu, { tags: O.tags }) : null,
+				O ? /* @__PURE__ */ M(Sd, { tags: O.tags }) : null,
 				Se ? /* @__PURE__ */ M("small", {
 					className: "ka-pick-sub",
 					children: Se
@@ -11632,270 +12217,8 @@ function vu(e) {
 		}, e.value) : null]
 	});
 }
-// src/admin/pick/icons.tsx
-function yu() {
-	let e = Zt().itemIconsRoot?.();
-	return e ? e.endsWith("/") ? e : `${e}/` : null;
-}
-function bu(e, t, n) {
-	if (!/^[A-Za-z0-9_.-]{1,160}$/.test(t) || t.includes("..")) return null;
-	let r = n?.[t];
-	return r && /^[A-Za-z0-9_./-]+$/.test(r) && !r.includes("..") && !r.startsWith("/") ? e + r : `${e}icons/${t}_icon.webp`;
-}
-var xu = /* @__PURE__ */ new Map(), Su = /* @__PURE__ */ new Map(), Cu = 3;
-function wu(e, t = typeof location > "u" ? null : location.origin) {
-	if (!/^https?:\/\//i.test(e)) return !1;
-	try {
-		let n = new URL(e);
-		return n.hostname === "localhost" || n.hostname.endsWith(".localhost") ? !1 : n.origin !== t;
-	} catch {
-		return !1;
-	}
-}
-function Tu(e) {
-	let t = xu.get(e);
-	return !t && wu(e) && (t = Promise.resolve({}), xu.set(e, t)), t || (t = fetch(`${e}modded/items.json`).then((e) => e.ok && (e.headers.get("content-type") ?? "").includes("json") ? e.json() : null).then((e) => {
-		let t = {};
-		for (let n of e?.items ?? []) n.debug && n.icon && (t[n.debug] = n.icon);
-		return t;
-	}).catch(() => ({})), xu.set(e, t)), t;
-}
-var Eu = {
-	Customization: Ie,
-	Equipment: Pe,
-	Weapons: Ve,
-	Tools: Oe,
-	Instrument: we,
-	FishingRod: oe,
-	BuildTools: fe,
-	Consumables: ce,
-	Ammunition: Ue,
-	Materials: k,
-	Blueprints: je,
-	Currency: A,
-	Collectibles: le,
-	AnimalFood: Ge,
-	WeaponGem: le,
-	ColorPalette: Ee,
-	items: Te,
-	recipes: D,
-	loot: O,
-	drops: ae,
-	templates: De,
-	arsenals: He,
-	sequences: ve,
-	buffs: ze,
-	perks: Be,
-	skills: de,
-	enemy: Le,
-	wildlife: De,
-	animal: Ae,
-	villager: We,
-	creature: ue,
-	node: he,
-	item: Te,
-	base: ee
-}, Du = (e) => e && Eu[e] || Te, Ou = [
-	"common",
-	"uncommon",
-	"rare",
-	"epic",
-	"legendary",
-	"boss",
-	"mod"
-], ku = (e) => {
-	let t = (e ?? "").toLowerCase();
-	return Ou.includes(t) ? t : void 0;
-};
-function Au({ size: e = 38, edge: t, kind: n, children: r, className: i, drawing: a, glyph: o }) {
-	let s = Du(n);
-	return /* @__PURE__ */ M("span", {
-		className: Y("ka-tile", t && `ka-edge-${t}`, !r && "ka-icon-none", i),
-		style: {
-			width: e,
-			height: e
-		},
-		"aria-hidden": !0,
-		"data-glyph": o ?? void 0,
-		children: r ?? a ?? /* @__PURE__ */ M(s, {
-			size: Math.round(e * .52),
-			strokeWidth: 1.6,
-			focusable: !1
-		})
-	});
-}
-function ju({ name: e, size: t = 38, rarity: n, category: r }) {
-	let i = yu(), [a, o] = w(null), [s, c] = w(null), [l, u] = w(null);
-	v(() => {
-		if (!i) return;
-		let e = !0;
-		return Tu(i).then((t) => {
-			e && o(t);
-		}), () => {
-			e = !1;
-		};
-	}, [i]);
-	let d = i ? Su.get(i) : void 0, f = !!d && d.ok === 0 && d.bad >= Cu, p = i && e && a && !f ? bu(i, e, a) : null, m = ku(n), h = r && Eu[r] ? r : "item";
-	if (!p || s === p) return /* @__PURE__ */ M(Au, {
-		size: t,
-		edge: m,
-		kind: h
-	});
-	let g = (e) => {
-		let t = Su.get(i) ?? {
-			ok: 0,
-			bad: 0
-		};
-		Su.set(i, e ? {
-			...t,
-			ok: t.ok + 1
-		} : {
-			...t,
-			bad: t.bad + 1
-		});
-	}, _ = Math.max(16, Math.round(t * .84 / 2) * 2);
-	return /* @__PURE__ */ M(Au, {
-		size: t,
-		edge: m,
-		kind: h,
-		children: /* @__PURE__ */ M("img", {
-			className: Y("ka-icon", l === p && "on"),
-			src: p,
-			alt: "",
-			width: _,
-			height: _,
-			loading: "lazy",
-			decoding: "async",
-			draggable: !1,
-			onLoad: () => {
-				g(!0), u(p);
-			},
-			onError: () => {
-				g(!1), c(p);
-			}
-		})
-	});
-}
-function Mu() {
-	let e = Zt().creatureIconsRoot?.();
-	return e ? e.endsWith("/") ? e : `${e}/` : null;
-}
-function Nu(e, t) {
-	return !/^[A-Za-z0-9_][A-Za-z0-9_.-]{0,159}$/.test(t) || t.includes("..") ? null : `${e}${t}@64.webp`;
-}
-var Pu = /* @__PURE__ */ new Set(["skeleton", "fogger"]), Fu = /* @__PURE__ */ new Set([
-	"wildlife",
-	"wildbeast",
-	"farmanimal",
-	"vukah"
-]), Iu = /* @__PURE__ */ new Set([
-	"scavenger",
-	"cyclops",
-	"drak",
-	"player",
-	"automatedplayer",
-	"playerally"
-]);
-function Lu(e) {
-	if (!e) return null;
-	if (e.boss) return "boss";
-	let t = (e.faction ?? "").toLowerCase();
-	if (Pu.has(t)) return "undead";
-	if (Fu.has(t)) return "beast";
-	if (Iu.has(t)) return "humanoid";
-	let n = (e.kind ?? "").toLowerCase();
-	return n === "wildlife" || n === "animal" ? "beast" : n === "villager" ? "humanoid" : null;
-}
-var Ru = {
-	beast: [
-		"M32 50c-9 0-15-5-15-11 0-5 6-9 15-9s15 4 15 9c0 6-6 11-15 11z",
-		"M17 31a5 6 0 1 0 0.1 0z",
-		"M26 24a5 6 0 1 0 0.1 0z",
-		"M38 24a5 6 0 1 0 0.1 0z",
-		"M47 31a5 6 0 1 0 0.1 0z"
-	],
-	humanoid: ["M32 34a9 9 0 1 0 0.1 0z", "M15 52c1-9 8-14 17-14s16 5 17 14z"],
-	undead: ["M32 13c-10 0-17 7-17 16 0 6 3 10 7 12v6h20v-6c4-2 7-6 7-12 0-9-7-16-17-16zm-7 13a4 4 0 1 1-0.1 0zm14 0a4 4 0 1 1-0.1 0z", "M25 49h4v4h-4zm6 0h4v4h-4zm6 0h4v4h-4z"],
-	boss: ["M14 44l3-22 9 9 6-13 6 13 9-9 3 22z", "M14 47h36v5H14z"]
-};
-function zu({ type: e, size: t = 28 }) {
-	return /* @__PURE__ */ N("svg", {
-		className: `ka-glyph ka-glyph-${e}`,
-		width: t,
-		height: t,
-		viewBox: "0 0 64 64",
-		"aria-hidden": !0,
-		focusable: "false",
-		"data-glyph": e,
-		children: [/* @__PURE__ */ M("rect", {
-			x: "4",
-			y: "4",
-			width: "56",
-			height: "56",
-			rx: "8"
-		}), Ru[e].map((e, t) => /* @__PURE__ */ M("path", {
-			d: e,
-			fillRule: "evenodd"
-		}, t))]
-	});
-}
-function Bu({ creature: e, kind: t, boss: n, modded: r, size: i = 38 }) {
-	let a = {
-		...e,
-		kind: e?.kind ?? t ?? void 0,
-		boss: e?.boss ?? n
-	}, o = Mu(), [s, c] = w(null), [l, u] = w(null), d = o ? Su.get(o) : void 0, f = !!d && d.ok === 0 && d.bad >= Cu, p = o && a.name && !f ? Nu(o, a.name) : null, m = Lu(a), h = a.boss ? "boss" : r ? "mod" : void 0, g = a.kind && Eu[a.kind] ? a.kind : null;
-	if (!p || s === p) {
-		let e = !g && m ? /* @__PURE__ */ M(zu, {
-			type: m,
-			size: Math.round(i * .62)
-		}) : void 0;
-		return /* @__PURE__ */ M(Au, {
-			size: i,
-			edge: h,
-			kind: g ?? "creature",
-			drawing: e,
-			glyph: m
-		});
-	}
-	let _ = (e) => {
-		let t = Su.get(o) ?? {
-			ok: 0,
-			bad: 0
-		};
-		Su.set(o, e ? {
-			...t,
-			ok: t.ok + 1
-		} : {
-			...t,
-			bad: t.bad + 1
-		});
-	}, v = Math.max(16, Math.round(i * .84 / 2) * 2);
-	return /* @__PURE__ */ M(Au, {
-		size: i,
-		edge: h,
-		kind: g ?? "creature",
-		glyph: m,
-		children: /* @__PURE__ */ M("img", {
-			className: Y("ka-icon", l === p && "on"),
-			src: p,
-			alt: "",
-			width: v,
-			height: v,
-			loading: "lazy",
-			decoding: "async",
-			draggable: !1,
-			onLoad: () => {
-				_(!0), u(p);
-			},
-			onError: () => {
-				_(!1), c(p);
-			}
-		})
-	});
-}
 // src/admin/pick/itemSearch.ts
-function Vu(e, t) {
+function Od(e, t) {
 	let n = Ls(t.trim());
 	if (!e || !n) return [];
 	let r = [], i = [], a = [], o = n.split(/\s+/);
@@ -11912,7 +12235,7 @@ function Vu(e, t) {
 	].slice(0, 50);
 }
 // src/admin/pick/names.tsx
-var Hu = /* @__PURE__ */ new Set([
+var kd = /* @__PURE__ */ new Set([
 	"material",
 	"weapon",
 	"armor",
@@ -11931,7 +12254,7 @@ var Hu = /* @__PURE__ */ new Set([
 	"wildlife",
 	"wildbeast",
 	"base"
-]), Uu = /* @__PURE__ */ new Set([
+]), Ad = /* @__PURE__ */ new Set([
 	"ore",
 	"bar",
 	"ingot",
@@ -11946,26 +12269,26 @@ var Hu = /* @__PURE__ */ new Set([
 	"trophy",
 	"scroll",
 	"token"
-]), Wu = /^T(?:\d{1,2}|X)(?:-T(?:\d{1,2}|X))?$/i, Gu = /^lvl0*(\d{1,3})$/i;
-function Ku(e) {
+]), jd = /^T(?:\d{1,2}|X)(?:-T(?:\d{1,2}|X))?$/i, Md = /^lvl0*(\d{1,3})$/i;
+function Nd(e) {
 	let t = (e ?? "").trim();
 	return t.length > 0 && !/\s/.test(t) && t.includes("_");
 }
-function qu(e) {
+function Pd(e) {
 	let t = (e ?? "").trim();
 	if (!t) return "";
 	let n = [], r = [];
 	for (let e of t.split("_").filter(Boolean)) {
-		if (Wu.test(e)) {
+		if (jd.test(e)) {
 			n.push(e.toUpperCase());
 			continue;
 		}
-		let t = Gu.exec(e);
+		let t = Md.exec(e);
 		t ? n.push(F("admin.pick.creature.level", { level: Number(t[1]) })) : r.push(...e.replace(/([a-z])([A-Z][a-z])/g, "$1 $2").replace(/([a-z])(\d)/g, "$1 $2").split(/[\s-]+/).filter(Boolean));
 	}
-	for (; r.length > 1 && Hu.has(r[0].toLowerCase());) r = r.slice(1);
+	for (; r.length > 1 && kd.has(r[0].toLowerCase());) r = r.slice(1);
 	if (!r.length) return t;
-	r.length > 1 && Uu.has(r[0].toLowerCase()) && !/^\d+$/.test(r[1]) && (r = [
+	r.length > 1 && Ad.has(r[0].toLowerCase()) && !/^\d+$/.test(r[1]) && (r = [
 		r[1],
 		r[0],
 		...r.slice(2)
@@ -11973,19 +12296,19 @@ function qu(e) {
 	let i = r.map((e) => /^[a-z]/.test(e) && e === e.toLowerCase() ? e[0].toUpperCase() + e.slice(1) : e).join(" ");
 	return n.length ? `${i} (${n.join(", ")})` : i;
 }
-function Ju(e) {
+function Fd(e) {
 	if (typeof e == "number") return Number.isInteger(e) && e > 0 ? e : null;
 	let t = (e ?? "").trim();
 	return /^0x[0-9a-f]{1,8}$/i.test(t) ? parseInt(t.slice(2), 16) || null : /^#?\d{1,10}$/.test(t) && Number(t.replace("#", "")) || null;
 }
-function Yu(e, t = {}) {
-	let n = Ju(e.id), r = n == null ? void 0 : t.game?.items?.[String(n)];
+function Id(e, t = {}) {
+	let n = Fd(e.id), r = n == null ? void 0 : t.game?.items?.[String(n)];
 	if (r) return {
 		name: r,
 		guess: !1
 	};
-	let i = (e.name ?? "").trim(), a = (e.debug ?? "").trim() || (Ku(i) ? i : "");
-	if (i && i !== a && !Ku(i)) return {
+	let i = (e.name ?? "").trim(), a = (e.debug ?? "").trim() || (Nd(i) ? i : "");
+	if (i && i !== a && !Nd(i)) return {
 		name: i,
 		guess: !1
 	};
@@ -11994,45 +12317,45 @@ function Yu(e, t = {}) {
 		name: o,
 		guess: !1
 	} : a ? {
-		name: qu(a),
+		name: Pd(a),
 		guess: !0
 	} : {
 		name: i || (n == null ? "" : `#${n}`),
 		guess: !1
 	};
 }
-function Xu(e) {
+function Ld(e) {
 	let t = (e.display ?? "").trim();
-	return t && t !== e.name && !Ku(t) ? {
+	return t && t !== e.name && !Nd(t) ? {
 		name: t,
 		guess: !1
 	} : {
-		name: qu(e.name) || e.name,
+		name: Pd(e.name) || e.name,
 		guess: !0
 	};
 }
-var Zu = /* @__PURE__ */ new Set(["items", "loot"]);
-function Qu(e, t = {}) {
-	if (Zu.has(e.kind)) return Yu({
+var Rd = /* @__PURE__ */ new Set(["items", "loot"]);
+function zd(e, t = {}) {
+	if (Rd.has(e.kind)) return Id({
 		id: e.item ?? e.id,
 		debug: e.icon ?? e.name,
 		name: e.display
 	}, t);
-	if (e.kind === "recipes" && (e.item != null || e.display || e.icon)) return Yu({
+	if (e.kind === "recipes" && (e.item != null || e.display || e.icon)) return Id({
 		id: e.item,
 		debug: e.icon,
 		name: e.display
 	}, t);
 	let n = (e.display ?? "").trim();
-	return n && n !== e.name && !Ku(n) ? {
+	return n && n !== e.name && !Nd(n) ? {
 		name: n,
 		guess: !1
 	} : {
-		name: qu(e.name) || e.name,
+		name: Pd(e.name) || e.name,
 		guess: !0
 	};
 }
-function $u({ label: e, rawId: t }) {
+function Bd({ label: e, rawId: t }) {
 	let n = I(), r = t?.trim() && t.trim() !== e.name ? t.trim() : null;
 	if (!e.guess && !r) return e.name;
 	let i = n("admin.pick.name.guess");
@@ -12043,19 +12366,19 @@ function $u({ label: e, rawId: t }) {
 		children: e.name
 	});
 }
-var ed = null, td, nd = /* @__PURE__ */ new Map(), rd = /* @__PURE__ */ new Map();
-function id(e, t) {
+var Vd = null, Hd, Ud = /* @__PURE__ */ new Map(), Wd = /* @__PURE__ */ new Map();
+function Gd(e, t) {
 	let n = Zt().gameNames;
-	if ((n !== ed || t !== td) && (ed = n, td = t, nd.clear(), rd.clear()), !n) return Promise.resolve(null);
-	let r = nd.get(e);
-	return r || (r = Promise.resolve().then(() => n(e, t)).then((e) => e && e.items ? e : null, () => null).then((t) => (nd.get(e) === r && (rd.set(e, t), t || nd.delete(e)), t)), nd.set(e, r)), r;
+	if ((n !== Vd || t !== Hd) && (Vd = n, Hd = t, Ud.clear(), Wd.clear()), !n) return Promise.resolve(null);
+	let r = Ud.get(e);
+	return r || (r = Promise.resolve().then(() => n(e, t)).then((e) => e && e.items ? e : null, () => null).then((t) => (Ud.get(e) === r && (Wd.set(e, t), t || Ud.delete(e)), t)), Ud.set(e, r)), r;
 }
-var ad = () => void 0;
-function od() {
-	let e = Bt(), t = Zt(), n = (t.useGameNamesRevision ?? ad)(), r = t.gameNames, [, i] = S((e) => e + 1, 0);
+var Kd = () => void 0;
+function qd() {
+	let e = Bt(), t = Zt(), n = (t.useGameNamesRevision ?? Kd)(), r = t.gameNames, [, i] = S((e) => e + 1, 0);
 	return v(() => {
 		let t = !0;
-		return id(e, n).then(() => {
+		return Gd(e, n).then(() => {
 			t && i();
 		}), () => {
 			t = !1;
@@ -12064,16 +12387,16 @@ function od() {
 		e,
 		r,
 		n
-	]), r === ed && n === td ? rd.get(e) ?? null : null;
+	]), r === Vd && n === Hd ? Wd.get(e) ?? null : null;
 }
 // src/admin/pick/ItemPicker.tsx
-var sd = [
+var Jd = [
 	"Common",
 	"Uncommon",
 	"Rare",
 	"Epic",
 	"Legendary"
-], cd = [
+], Yd = [
 	"Customization",
 	"Equipment",
 	"Weapons",
@@ -12090,9 +12413,9 @@ var sd = [
 	"AnimalFood",
 	"WeaponGem",
 	"ColorPalette"
-], ld = (e) => e && sd.includes(e) ? `ka-rarity-${e.toLowerCase()}` : void 0, ud = Io;
-function dd({ value: e, onChange: t, own: n, id: r, disabled: i }) {
-	let a = I(), o = ["", ...sd], s = Math.max(0, o.indexOf(e)), c = (e) => e ? ud(e) : n;
+], Xd = (e) => e && Jd.includes(e) ? `ka-rarity-${e.toLowerCase()}` : void 0, Zd = Io;
+function Qd({ value: e, onChange: t, own: n, id: r, disabled: i }) {
+	let a = I(), o = ["", ...Jd], s = Math.max(0, o.indexOf(e)), c = (e) => e ? Zd(e) : n;
 	return /* @__PURE__ */ N("div", {
 		className: "ka-rarity",
 		children: [/* @__PURE__ */ M("div", {
@@ -12115,36 +12438,36 @@ function dd({ value: e, onChange: t, own: n, id: r, disabled: i }) {
 				title: c(e),
 				tabIndex: n === s ? 0 : -1,
 				disabled: i,
-				className: Y("ka-rarity-gem", e ? ld(e) : "own", n === s && "on"),
+				className: Y("ka-rarity-gem", e ? Xd(e) : "own", n === s && "on"),
 				onClick: () => t(e),
 				children: /* @__PURE__ */ M("i", { "aria-hidden": !0 })
 			}, e || "own"))
 		}), /* @__PURE__ */ M("span", {
-			className: Y("ka-rarity-word", e ? ld(e) : void 0),
+			className: Y("ka-rarity-word", e ? Xd(e) : void 0),
 			children: c(e)
 		}, e)]
 	});
 }
-function fd(e) {
-	return cd.includes(e) ? F(`admin.pick.item.category.${e}`) : ko(e);
+function $d(e) {
+	return Yd.includes(e) ? F(`admin.pick.item.category.${e}`) : ko(e);
 }
-function pd(e) {
+function ef(e) {
 	let t = [];
-	return t.push({ label: e.category && !/^\d+$/.test(e.category) ? fd(e.category) : e.gear ? F("admin.items.gear") : F("admin.items.stacks") }), e.gear && e.levelMin && t.push({ label: e.levelMax && e.levelMax !== e.levelMin ? F("admin.pick.creature.levels", {
+	return t.push({ label: e.category && !/^\d+$/.test(e.category) ? $d(e.category) : e.gear ? F("admin.items.gear") : F("admin.items.stacks") }), e.gear && e.levelMin && t.push({ label: e.levelMax && e.levelMax !== e.levelMin ? F("admin.pick.creature.levels", {
 		min: e.levelMin,
 		max: e.levelMax
 	}) : F("admin.pick.creature.level", { level: e.levelMin }) }), !e.gear && e.maxStack && e.maxStack > 1 && t.push({ label: F("admin.pick.item.stack", { n: e.maxStack }) }), e.rarity && !/^\d+$/.test(e.rarity) && (e.gear || e.rarity !== "Common") && t.push({
-		label: ud(e.rarity),
+		label: Zd(e.rarity),
 		tone: e.rarity === "Common" ? "idle" : e.rarity === "Legendary" ? "gold" : "info"
 	}), e.blueprint && t.push({ label: F("admin.pick.item.blueprint") }), t;
 }
-var md = (e, t = /* @__PURE__ */ new Map()) => e.debug ?? (t.has(e.name) || Ku(e.name) ? e.name : null);
-function hd(e, t = /* @__PURE__ */ new Map(), n = "id", r = null) {
+var tf = (e, t = /* @__PURE__ */ new Map()) => e.debug ?? (t.has(e.name) || Nd(e.name) ? e.name : null);
+function nf(e, t = /* @__PURE__ */ new Map(), n = "id", r = null) {
 	let i = [];
 	for (let a of e) {
-		let e = md(a, t);
+		let e = tf(a, t);
 		if (n === "name" && !e) continue;
-		let o = Yu({
+		let o = Id({
 			id: a.id,
 			debug: e,
 			name: a.name
@@ -12157,8 +12480,8 @@ function hd(e, t = /* @__PURE__ */ new Map(), n = "id", r = null) {
 			name: o.name,
 			guess: o.guess,
 			ref: e && e !== o.name ? `${e} · #${a.id}` : `#${a.id}`,
-			tags: pd(a),
-			tone: ld(a.rarity),
+			tags: ef(a),
+			tone: Xd(a.rarity),
 			icon: e,
 			keywords: `${e ?? ""} ${a.name}`,
 			aliases: e ? [e, a.name] : [a.name],
@@ -12170,13 +12493,13 @@ function hd(e, t = /* @__PURE__ */ new Map(), n = "id", r = null) {
 	}
 	return i;
 }
-var gd = (e) => /^#?(\d{3,})$/.exec(e.trim())?.[1] ?? null, _d = (e) => /* @__PURE__ */ M(ju, {
+var rf = (e) => /^#?(\d{3,})$/.exec(e.trim())?.[1] ?? null, af = (e) => /* @__PURE__ */ M(Cl, {
 	name: e.icon,
 	rarity: e.data?.rarity,
 	category: e.data?.category
 });
-function vd(e) {
-	let t = Ao(e.trim(), 180), n = od(), r = x(() => Vu(n, t), [n, t]), i = L("item_search"), a = t.length === 1 && r.length ? 1 : 2, o = t.length >= a, s = z("item_search", r.length ? {
+function of(e) {
+	let t = Ao(e.trim(), 180), n = qd(), r = x(() => Od(n, t), [n, t]), i = L("item_search"), a = t.length === 1 && r.length ? 1 : 2, o = t.length >= a, s = z("item_search", r.length ? {
 		q: t,
 		ids: r
 	} : { q: t }, {
@@ -12193,19 +12516,19 @@ function vd(e) {
 		loading: s.isFetching || t !== e.trim()
 	};
 }
-function yd({ value: e, onPick: t, placeholder: n, id: r, "aria-label": i }) {
-	let a = I(), [o, s] = w(""), { has: c, game: l, hits: u, loading: d, minChars: f } = vd(o), p = zo(), m = x(() => hd(u ?? [], p, "id", l), [
+function sf({ value: e, onPick: t, placeholder: n, id: r, "aria-label": i }) {
+	let a = I(), [o, s] = w(""), { has: c, game: l, hits: u, loading: d, minChars: f } = of(o), p = zo(), m = x(() => nf(u ?? [], p, "id", l), [
 		u,
 		p,
 		l,
 		a
-	]), h = x(() => e ? hd([e], p, "id", l)[0] ?? null : null, [
+	]), h = x(() => e ? nf([e], p, "id", l)[0] ?? null : null, [
 		e,
 		p,
 		l,
 		a
 	]);
-	return /* @__PURE__ */ M(vu, {
+	return /* @__PURE__ */ M(Dd, {
 		id: r,
 		"aria-label": i,
 		value: e ? String(e.id) : "",
@@ -12215,36 +12538,36 @@ function yd({ value: e, onPick: t, placeholder: n, id: r, "aria-label": i }) {
 		minChars: f,
 		loading: d,
 		onQuery: s,
-		onChange: (e, n) => t(n?.data ?? (gd(e) ? {
-			id: Number(gd(e)),
-			name: `#${gd(e)}`,
+		onChange: (e, n) => t(n?.data ?? (rf(e) ? {
+			id: Number(rf(e)),
+			name: `#${rf(e)}`,
 			gear: !1
 		} : null)),
-		normalizeRaw: gd,
-		renderIcon: _d,
+		normalizeRaw: rf,
+		renderIcon: af,
 		unavailable: !c,
 		unavailableHint: a("admin.common.noItemSearch"),
 		placeholder: n ?? a("admin.common.searchItems"),
 		rawPlaceholder: a("admin.pick.item.raw")
 	});
 }
-function bd({ value: e, onChange: t, placeholder: n, id: r, "aria-label": i, disabled: a }) {
-	let o = I(), [s, c] = w(""), { has: l, game: u, hits: d, loading: f, minChars: p } = vd(s), m = zo(), h = e.replace(/^game:/i, ""), g = z("item_search", { q: h }, {
+function cf({ value: e, onChange: t, placeholder: n, id: r, "aria-label": i, disabled: a }) {
+	let o = I(), [s, c] = w(""), { has: l, game: u, hits: d, loading: f, minChars: p } = of(s), m = zo(), h = e.replace(/^game:/i, ""), g = z("item_search", { q: h }, {
 		enabled: l && h.length >= 2 && !h.includes(":"),
 		staleTime: 6e4
-	}), _ = x(() => hd(d ?? [], m, "name", u), [
+	}), _ = x(() => nf(d ?? [], m, "name", u), [
 		d,
 		m,
 		u,
 		o
-	]), v = x(() => hd(g.data ?? [], m, "name", u).find((e) => e.id.toLowerCase() === h.toLowerCase()) ?? null, [
+	]), v = x(() => nf(g.data ?? [], m, "name", u).find((e) => e.id.toLowerCase() === h.toLowerCase()) ?? null, [
 		g.data,
 		m,
 		u,
 		h,
 		o
 	]);
-	return /* @__PURE__ */ M(vu, {
+	return /* @__PURE__ */ M(Dd, {
 		id: r,
 		"aria-label": i,
 		disabled: a,
@@ -12256,7 +12579,7 @@ function bd({ value: e, onChange: t, placeholder: n, id: r, "aria-label": i, dis
 		loading: f,
 		onQuery: c,
 		onChange: (e, n) => t(e, n?.data),
-		renderIcon: _d,
+		renderIcon: af,
 		unavailable: !l,
 		unavailableHint: o("admin.common.noItemSearch"),
 		placeholder: n ?? o("admin.common.searchItems"),
@@ -12264,23 +12587,23 @@ function bd({ value: e, onChange: t, placeholder: n, id: r, "aria-label": i, dis
 	});
 }
 // src/admin/ConnectionBar.tsx
-var xd = {
+var lf = {
 	auto: "admin.connection.transportAuto",
 	tcp: "admin.connection.transportTcp",
 	file: "admin.connection.transportFile",
 	ssh: "admin.connection.transportSsh"
-}, Sd = () => (Xt()?.kinds ?? []).map((e) => ({
+}, uf = () => (Xt()?.kinds ?? []).map((e) => ({
 	value: e,
-	label: F(xd[e])
+	label: F(lf[e])
 }));
-function Cd() {
+function df() {
 	let e = I(), t = Fn();
 	if (t.session) return null;
 	if (t.status === "connecting" || t.status === "idle") return /* @__PURE__ */ M("span", {
 		className: "k-empty-title",
 		children: e("admin.connection.connecting")
 	});
-	let n = Sd();
+	let n = uf();
 	return /* @__PURE__ */ M(ia, {
 		tone: "warn",
 		title: e("admin.connection.notConnected"),
@@ -12302,11 +12625,11 @@ function Cd() {
 	});
 }
 // src/admin/sessions.ts
-var wd = (e) => {
+var ff = (e) => {
 	let t = e ? Date.parse(e) : NaN;
 	return Number.isFinite(t) ? Math.floor(t / 1e3) : 0;
 };
-function Td(e, t) {
+function pf(e, t) {
 	if (t?.length) {
 		if (e.steamId) {
 			let n = t.find((t) => t.steamId === e.steamId);
@@ -12315,7 +12638,7 @@ function Td(e, t) {
 		return t.find((t) => !t.steamId && t.name === e.name);
 	}
 }
-function Ed(e, t, n) {
+function mf(e, t, n) {
 	let r = /* @__PURE__ */ new Map();
 	for (let t of e) r.set(t.steamId, {
 		key: t.steamId,
@@ -12334,33 +12657,33 @@ function Ed(e, t, n) {
 			firstSeen: 0,
 			lastSeen: 0
 		};
-		i.name = i.name || e.name, i.online = i.online || e.online || !!e.steamId && n.has(e.steamId), i.firstSeen = wd(e.firstSeen) || i.firstSeen, i.lastSeen = Math.max(i.lastSeen, wd(e.lastSeen)), i.joins = e.joins, i.playedSeconds = e.playedSeconds, i.playedDays = e.playedDays, i.sessionSeconds = e.sessionSeconds, r.set(t, i);
+		i.name = i.name || e.name, i.online = i.online || e.online || !!e.steamId && n.has(e.steamId), i.firstSeen = ff(e.firstSeen) || i.firstSeen, i.lastSeen = Math.max(i.lastSeen, ff(e.lastSeen)), i.joins = e.joins, i.playedSeconds = e.playedSeconds, i.playedDays = e.playedDays, i.sessionSeconds = e.sessionSeconds, r.set(t, i);
 	}
 	return [...r.values()].sort((e, t) => Number(t.online) - Number(e.online) || t.lastSeen - e.lastSeen || e.name.localeCompare(t.name));
 }
-var Dd = (e) => e.split(",").map((e) => e.trim()).filter((e) => e && e !== "None" && e !== "ReceiveExp").map((e) => e[0].toLowerCase() + e.slice(1)).sort();
-function Od(e, t, n) {
+var hf = (e) => e.split(",").map((e) => e.trim()).filter((e) => e && e !== "None" && e !== "ReceiveExp").map((e) => e[0].toLowerCase() + e.slice(1)).sort();
+function gf(e, t, n) {
 	if (e.userGroupId !== void 0 && t?.[String(e.userGroupId)]) return t[String(e.userGroupId)];
 	if (!e.rights || !n?.length) return null;
-	let r = [...e.rights].sort().join(","), i = n.filter((e) => Dd(e.rights).join(",") === r);
+	let r = [...e.rights].sort().join(","), i = n.filter((e) => hf(e.rights).join(",") === r);
 	return i.length === 1 ? i[0].name : null;
 }
 // src/admin/pages/players/SessionPanel.tsx
-var kd = {
+var _f = {
 	kickBan: "kwDeck.players.rightKickBan",
 	accessInventories: "kwDeck.players.rightAccessInventories",
 	editBase: "kwDeck.players.rightEditBase",
 	editWorld: "kwDeck.players.rightEditWorld",
 	extendBase: "kwDeck.players.rightExtendBase"
-}, Ad = {
+}, vf = {
 	god: "kwDeck.players.powerGod",
 	stamina: "kwDeck.players.powerStamina",
 	mana: "kwDeck.players.powerMana",
 	noFall: "kwDeck.players.powerNoFall",
 	aura: "kwDeck.players.powerAura"
 };
-function jd({ p: e, perms: t, activity: n }) {
-	let r = I(), i = Od(e, t?.userGroupIds, t?.serverUserGroups), a = e.steamId ? t?.players?.[e.steamId]?.groups ?? [] : [], o = Object.entries(e.powers ?? {}).filter(([, e]) => e).map(([e]) => e), s = (e) => e ? Math.floor(Date.parse(e) / 1e3) : 0, c = e.userGroupId === void 0 ? null : i ? r("kwDeck.players.groupNamed", {
+function yf({ p: e, perms: t, activity: n }) {
+	let r = I(), i = gf(e, t?.userGroupIds, t?.serverUserGroups), a = e.steamId ? t?.players?.[e.steamId]?.groups ?? [] : [], o = Object.entries(e.powers ?? {}).filter(([, e]) => e).map(([e]) => e), s = (e) => e ? Math.floor(Date.parse(e) / 1e3) : 0, c = e.userGroupId === void 0 ? null : i ? r("kwDeck.players.groupNamed", {
 		name: i,
 		id: e.userGroupId
 	}) : r("kwDeck.players.groupId", { id: e.userGroupId }), l = [
@@ -12369,7 +12692,7 @@ function jd({ p: e, perms: t, activity: n }) {
 			className: "ka-inline",
 			children: e.rights.map((e) => /* @__PURE__ */ M(q, {
 				tone: "info",
-				children: r(kd[e] ?? e)
+				children: r(_f[e] ?? e)
 			}, e))
 		}) : /* @__PURE__ */ M("span", {
 			className: "k-muted",
@@ -12401,7 +12724,7 @@ function jd({ p: e, perms: t, activity: n }) {
 			className: "ka-inline",
 			children: o.map((e) => /* @__PURE__ */ M(q, {
 				tone: "ember",
-				children: r(Ad[e] ?? e)
+				children: r(vf[e] ?? e)
 			}, e))
 		}, "pw")] : null,
 		n?.sessionSeconds == null ? null : [r("kwDeck.players.onFor"), wo(n.sessionSeconds)],
@@ -12426,14 +12749,14 @@ function jd({ p: e, perms: t, activity: n }) {
 	}) : null;
 }
 // src/admin/pages/players/PowersPanel.tsx
-var Md = [
+var bf = [
 	"god",
 	"stamina",
 	"mana",
 	"noFall",
 	"aura"
 ];
-function Nd({ entity: e, name: t }) {
+function xf({ entity: e, name: t }) {
 	let n = I(), r = V("powers_get"), i = V("powers_set"), a = V("heal"), o = z("powers_get", { entity: e }, {
 		enabled: r,
 		staleTime: 2e3
@@ -12453,7 +12776,7 @@ function Nd({ entity: e, name: t }) {
 			className: "ka-powers",
 			role: "group",
 			"aria-label": n("admin.powers.title"),
-			children: [Md.map((e) => /* @__PURE__ */ M(K, {
+			children: [bf.map((e) => /* @__PURE__ */ M(K, {
 				checked: !!l?.[e],
 				disabled: !l || s.isPending || !i,
 				onChange: (t) => u(e, t),
@@ -12472,9 +12795,9 @@ function Nd({ entity: e, name: t }) {
 	});
 }
 // src/admin/pages/AdminPlayersPage.tsx
-var Pd = () => void 0;
-function Fd() {
-	let e = I(), t = Fn(), n = Jn(Zo()), r = t.state?.players ?? [], i = z("permissions_get", {}, { staleTime: 3e4 }), a = sr(n, i.data?.players ?? {}), o = new Set(r.map((e) => e.steamId)), s = ui("playerSessions"), c = (Zt().usePlayerActivity ?? Pd)(), l = s && c ? Ed(a, c, o) : null, [u, d] = w("world"), [f, p] = w(null), m = r.find((e) => e.entity === f) ?? r[0] ?? null;
+var Sf = () => void 0;
+function Cf() {
+	let e = I(), t = Fn(), n = Jn(Zo()), r = t.state?.players ?? [], i = z("permissions_get", {}, { staleTime: 3e4 }), a = sr(n, i.data?.players ?? {}), o = new Set(r.map((e) => e.steamId)), s = ui("playerSessions"), c = (Zt().usePlayerActivity ?? Sf)(), l = s && c ? mf(a, c, o) : null, [u, d] = w("world"), [f, p] = w(null), m = r.find((e) => e.entity === f) ?? r[0] ?? null;
 	return /* @__PURE__ */ N(mo, {
 		fill: !0,
 		children: [
@@ -12482,18 +12805,18 @@ function Fd() {
 				title: e("admin.players.title"),
 				sub: e("admin.players.sub")
 			}),
-			/* @__PURE__ */ M(Cd, {}),
+			/* @__PURE__ */ M(df, {}),
 			t.session ? /* @__PURE__ */ M(No, {
 				ops: "players",
 				what: e("admin.players.needsWhat"),
 				children: /* @__PURE__ */ N(Ii, {
 					form: !0,
-					aside: m && u === "world" ? /* @__PURE__ */ M(Id, {
+					aside: m && u === "world" ? /* @__PURE__ */ M(wf, {
 						p: m,
 						players: r,
 						session: s ? {
 							perms: i.data,
-							activity: Td(m, c)
+							activity: pf(m, c)
 						} : void 0
 					}, m.entity) : /* @__PURE__ */ M("span", {
 						className: "k-empty-title",
@@ -12696,7 +13019,7 @@ function Fd() {
 		]
 	});
 }
-function Id({ p: e, players: t, session: n }) {
+function wf({ p: e, players: t, session: n }) {
 	let r = I(), i = Zo(), a = Q(e), o = R("heal"), s = R("god"), c = R("kill"), l = L("heal"), u = V("powers_get"), [d, f] = w(!1), p = async () => {
 		await go({
 			title: r("admin.players.killTitle", { name: a }),
@@ -12762,23 +13085,23 @@ function Id({ p: e, players: t, session: n }) {
 				})
 			})
 		] }),
-		n ? /* @__PURE__ */ M(jd, {
+		n ? /* @__PURE__ */ M(yf, {
 			p: e,
 			perms: n.perms,
 			activity: n.activity
 		}) : null,
 		n && ui("powers") && u ? /* @__PURE__ */ M("div", {
 			className: "ka-tool",
-			children: /* @__PURE__ */ M(Nd, {
+			children: /* @__PURE__ */ M(xf, {
 				entity: e.entity,
 				name: a
 			})
 		}) : null,
-		/* @__PURE__ */ M(Ld, {
+		/* @__PURE__ */ M(Tf, {
 			p: e,
 			players: t
 		}),
-		/* @__PURE__ */ M(Rd, { p: e }),
+		/* @__PURE__ */ M(Ef, { p: e }),
 		/* @__PURE__ */ N("div", {
 			className: "ka-tool",
 			children: [
@@ -12820,8 +13143,8 @@ function Id({ p: e, players: t, session: n }) {
 				})
 			]
 		}),
-		/* @__PURE__ */ M(zd, { p: e }),
-		/* @__PURE__ */ M(Bd, { p: e }),
+		/* @__PURE__ */ M(Df, { p: e }),
+		/* @__PURE__ */ M(Of, { p: e }),
 		/* @__PURE__ */ N("div", {
 			className: "ka-inline",
 			children: [/* @__PURE__ */ M("button", {
@@ -12846,11 +13169,11 @@ function Id({ p: e, players: t, session: n }) {
 				onClick: () => f(!1),
 				children: r("common.close")
 			}),
-			children: d && /* @__PURE__ */ M(Vd, { entity: e.entity })
+			children: d && /* @__PURE__ */ M(kf, { entity: e.entity })
 		})
 	] });
 }
-function Ld({ p: e, players: t }) {
+function Tf({ p: e, players: t }) {
 	let n = I(), r = Jn(Zo()), [i, a] = w(""), [o, s] = w(Bo(null)), [c, l] = w(!0), u = R("teleport"), d = R("teleport_to_player"), f = L("teleport"), p = t.filter((t) => t.entity !== e.entity), m = nr(r), h = [
 		{
 			value: "",
@@ -12943,7 +13266,7 @@ function Ld({ p: e, players: t }) {
 		]
 	});
 }
-function Rd({ p: e }) {
+function Ef({ p: e }) {
 	let t = I(), [n, r] = w(null), [i, a] = w(1), [o, s] = w(null), [c, l] = w(""), u = R("give_item"), d = L("give_item");
 	return /* @__PURE__ */ N("div", {
 		className: "ka-tool ka-give",
@@ -12953,7 +13276,7 @@ function Rd({ p: e }) {
 				htmlFor: `give-${e.entity}`,
 				children: t("admin.players.giveItem")
 			}),
-			/* @__PURE__ */ M(yd, {
+			/* @__PURE__ */ M(sf, {
 				id: `give-${e.entity}`,
 				value: n,
 				onPick: r,
@@ -12998,7 +13321,7 @@ function Rd({ p: e }) {
 							className: "k-label",
 							children: t("admin.players.rarity")
 						}),
-						/* @__PURE__ */ M(dd, {
+						/* @__PURE__ */ M(Qd, {
 							value: c,
 							onChange: l,
 							own: t("admin.items.rarityOwn")
@@ -13039,7 +13362,7 @@ function Rd({ p: e }) {
 		]
 	});
 }
-function zd({ p: e }) {
+function Df({ p: e }) {
 	let t = I(), n = Q(e), r = L("players_progression"), i = z("players_progression", { entity: e.entity }, { refetchInterval: 5e3 }), a = { invalidates: ["players_progression"] }, o = R("players_progression_set", a), s = R("give_xp", a), c = R("give_skill_points", a), l = R("skill_respec", a), [u, d] = w(null), [f, p] = w(1e3), [m, h] = w(1);
 	if (!r) return null;
 	let g = i.data?.progression, _ = (e) => ({
@@ -13178,7 +13501,7 @@ function zd({ p: e }) {
 		]
 	});
 }
-function Bd({ p: e }) {
+function Of({ p: e }) {
 	let t = I(), [n, r] = w(""), i = R("tell");
 	if (!L("tell")) return null;
 	let a = () => {
@@ -13219,8 +13542,8 @@ function Bd({ p: e }) {
 		})]
 	});
 }
-function Vd({ entity: e }) {
-	let t = I(), n = od(), r = z("inventory", { entity: e }, { refetchInterval: 1e4 });
+function kf({ entity: e }) {
+	let t = I(), n = qd(), r = z("inventory", { entity: e }, { refetchInterval: 1e4 });
 	if (r.error) return /* @__PURE__ */ M("div", {
 		className: "k-error-text",
 		children: r.error.message
@@ -13241,7 +13564,7 @@ function Vd({ entity: e }) {
 				children: e.slots.map((e, r) => /* @__PURE__ */ N("div", {
 					className: "ka-row-item",
 					children: [
-						/* @__PURE__ */ M("span", { children: /* @__PURE__ */ M($u, { label: Yu({
+						/* @__PURE__ */ M("span", { children: /* @__PURE__ */ M(Bd, { label: Id({
 							id: e.item,
 							name: e.name
 						}, { game: n }) }) }),
@@ -13271,9 +13594,9 @@ function Vd({ entity: e }) {
 		children: t("admin.players.noInventories")
 	});
 }
-var Hd = Mo(Fd);
+var Af = Mo(Cf);
 // src/admin/pages/AdminMapPage.tsx
-function Ud() {
+function jf() {
 	let e = I(), t = C(null), [n, r] = w(480);
 	return b(() => {
 		let e = () => {
@@ -13287,13 +13610,13 @@ function Ud() {
 		children: [/* @__PURE__ */ M("h1", {
 			className: "k-sr-only",
 			children: e("admin.pages.map")
-		}), /* @__PURE__ */ M(eu, { height: n })]
+		}), /* @__PURE__ */ M(ld, { height: n })]
 	});
 }
-var Wd = Mo(Ud), Gd = "—";
-function Kd({ teams: e, value: t, onChange: n, none: r, id: i, "aria-label": a, disabled: o }) {
+var Mf = Mo(jf), Nf = "—";
+function Pf({ teams: e, value: t, onChange: n, none: r, id: i, "aria-label": a, disabled: o }) {
 	let s = I(), c = x(() => [{
-		id: Gd,
+		id: Nf,
 		name: r,
 		ref: "",
 		data: null
@@ -13307,28 +13630,28 @@ function Kd({ teams: e, value: t, onChange: n, none: r, id: i, "aria-label": a, 
 		r,
 		s
 	]);
-	return /* @__PURE__ */ M(vu, {
+	return /* @__PURE__ */ M(Dd, {
 		id: i,
 		"aria-label": a,
 		closed: !0,
 		disabled: o,
-		value: t ?? Gd,
+		value: t ?? Nf,
 		options: c,
-		onChange: (e) => n(!e || e === Gd ? null : e),
+		onChange: (e) => n(!e || e === Nf ? null : e),
 		placeholder: r,
 		renderIcon: (e) => e.data ? /* @__PURE__ */ M("span", {
 			className: "ka-tile ka-team-tile",
 			style: { backgroundColor: qr(e.data.color) ?? void 0 },
 			"aria-hidden": !0
-		}) : /* @__PURE__ */ M(Au, {
+		}) : /* @__PURE__ */ M(Sl, {
 			size: 30,
 			kind: "villager"
 		})
 	});
 }
-function qd({ options: e, value: t, onChange: n, none: r, kind: i, id: a, "aria-label": o, disabled: s }) {
+function Ff({ options: e, value: t, onChange: n, none: r, kind: i, id: a, "aria-label": o, disabled: s }) {
 	let c = x(() => [{
-		id: Gd,
+		id: Nf,
 		name: r,
 		ref: ""
 	}, ...e.map((e) => ({
@@ -13337,29 +13660,29 @@ function qd({ options: e, value: t, onChange: n, none: r, kind: i, id: a, "aria-
 		sub: e.sub,
 		ref: e.ref
 	}))], [e, r]);
-	return /* @__PURE__ */ M(vu, {
+	return /* @__PURE__ */ M(Dd, {
 		id: a,
 		"aria-label": o,
 		closed: !0,
 		disabled: s,
-		value: t ?? Gd,
+		value: t ?? Nf,
 		options: c,
-		onChange: (e) => n(!e || e === Gd ? null : e),
+		onChange: (e) => n(!e || e === Nf ? null : e),
 		placeholder: r,
-		renderIcon: i ? (e) => /* @__PURE__ */ M(Au, {
+		renderIcon: i ? (e) => /* @__PURE__ */ M(Sl, {
 			size: 30,
-			kind: e.id === Gd ? "item" : i
+			kind: e.id === Nf ? "item" : i
 		}) : void 0
 	});
 }
-function Jd({ players: e, onPick: t, label: n, caption: r, max: i = 6 }) {
+function If({ players: e, onPick: t, label: n, caption: r, max: i = 6 }) {
 	let a = I(), o = x(() => e.map((e) => ({
 		id: String(e.entity),
 		name: Q(e),
 		ref: e.steamId ?? "",
 		data: e
 	})), [e]);
-	return e.length ? e.length > i ? /* @__PURE__ */ M(vu, {
+	return e.length ? e.length > i ? /* @__PURE__ */ M(Dd, {
 		"aria-label": a("admin.pick.player.here"),
 		closed: !0,
 		value: "",
@@ -13393,7 +13716,7 @@ function Jd({ players: e, onPick: t, label: n, caption: r, max: i = 6 }) {
 	}) : null;
 }
 // src/admin/pick/PlayerPicker.tsx
-function Yd(e, t = []) {
+function Lf(e, t = []) {
 	let n = /* @__PURE__ */ new Map();
 	for (let r of e) {
 		if (!/^\d{17}$/.test(r.steamId) || t.includes(r.steamId)) continue;
@@ -13422,11 +13745,11 @@ function Yd(e, t = []) {
 		data: e
 	}));
 }
-var Xd = (e) => /* @__PURE__ */ M(Co, {
+var Rf = (e) => /* @__PURE__ */ M(Co, {
 	name: e.name,
 	online: !!e.data?.online
-}), Zd = (e) => /^\d{17}$/.test(e.trim()) ? e.trim() : null;
-function Qd() {
+}), zf = (e) => /^\d{17}$/.test(e.trim()) ? e.trim() : null;
+function Bf() {
 	let e = Zo(), t = Fn(), n = Jn(e), r = z("permissions_get", {}, { staleTime: 3e4 });
 	return x(() => [...(t.state?.players ?? []).filter((e) => e.steamId).map((e) => ({
 		steamId: e.steamId,
@@ -13438,33 +13761,33 @@ function Qd() {
 		r.data
 	]);
 }
-function $d({ players: e, exclude: t, value: n, onChange: r, placeholder: i, ...a }) {
-	let o = I(), s = x(() => Yd(e, t), [
+function Vf({ players: e, exclude: t, value: n, onChange: r, placeholder: i, ...a }) {
+	let o = I(), s = x(() => Lf(e, t), [
 		e,
 		t,
 		o
 	]);
-	return /* @__PURE__ */ M(vu, {
+	return /* @__PURE__ */ M(Dd, {
 		...a,
 		value: n,
 		onChange: (e, t) => r(e, t?.data),
 		options: s,
-		normalizeRaw: Zd,
-		renderIcon: Xd,
+		normalizeRaw: zf,
+		renderIcon: Rf,
 		emptyHint: o("admin.pick.player.emptyHint"),
 		placeholder: i ?? o("admin.pick.player.placeholder"),
 		rawPlaceholder: o("admin.pick.player.raw")
 	});
 }
-function ef(e) {
-	let t = Qd();
-	return /* @__PURE__ */ M($d, {
+function Hf(e) {
+	let t = Bf();
+	return /* @__PURE__ */ M(Vf, {
 		...e,
 		players: t
 	});
 }
 // src/admin/zoneHookState.ts
-function tf(e) {
+function Uf(e) {
 	if (!e?.available) return [];
 	let t = [];
 	for (let [n, r] of [
@@ -13486,8 +13809,8 @@ function tf(e) {
 	return e.intercept === !1 && t.push(F("admin.zoneHooks.noIntercept")), t;
 }
 // src/admin/pages/AdminZonesPage.tsx
-var nf = (e) => e.shape === "box" && !e.base && gs(e.size);
-function rf() {
+var Wf = (e) => e.shape === "box" && !e.base && gs(e.size);
+function Gf() {
 	let e = I(), t = Zo(), n = l(), r = i(), a = Fn().state?.players ?? [], o = z("zones_list", {}, { refetchInterval: 6e3 }), s = z("gameplay_status", {}, { refetchInterval: 1e4 }), c = z("permissions_get", {}, { staleTime: 3e4 }), u = Jn(t), [d, f] = w(Cs), p = Fs(), m = Is((e) => e.set), h = Nr(), g = z("bases_list", {}, {
 		enabled: h,
 		staleTime: 1e4
@@ -13519,7 +13842,7 @@ function rf() {
 	}), re = /* @__PURE__ */ new Map();
 	for (let e of sr(u, c.data?.players ?? {})) e.name && re.set(e.steamId, e.name);
 	for (let e of a) e.steamId && e.name && re.set(e.steamId, e.name);
-	let A = s.data, ae = oc(h ? A : null), oe = ws(h ? A : null), se = d.editing && (o.data ?? []).some((e) => e.name === d.name && nf(e)), ce = async () => {
+	let A = s.data, ae = oc(h ? A : null), oe = ws(h ? A : null), se = d.editing && (o.data ?? []).some((e) => e.name === d.name && Wf(e)), ce = async () => {
 		let t = Ns(d, h, ae.list, oe);
 		if (t.error) return Z({ message: t.error });
 		let n = T.current;
@@ -13560,7 +13883,7 @@ function rf() {
 				calm: !!t.calm
 			} : D(), S.current)
 		}));
-	}, de = tf(A), fe = h ? (o.data ?? []).map((e) => js(e)).find(Boolean) : null;
+	}, de = Uf(A), fe = h ? (o.data ?? []).map((e) => js(e)).find(Boolean) : null;
 	return fe && de.push(fe), /* @__PURE__ */ N(mo, {
 		fill: !0,
 		children: [
@@ -13568,7 +13891,7 @@ function rf() {
 				title: e("admin.zones.title"),
 				sub: oe.includes("box") ? A?.available ? e("admin.zones.subDeniedShapes", { count: A.denied ?? 0 }) : e("admin.zones.subShapes") : A?.available ? e("admin.zones.subDenied", { count: A.denied ?? 0 }) : e("admin.zones.sub")
 			}),
-			/* @__PURE__ */ M(Cd, {}),
+			/* @__PURE__ */ M(df, {}),
 			/* @__PURE__ */ N(No, {
 				ops: [
 					"zones_list",
@@ -13589,7 +13912,7 @@ function rf() {
 					}) : null,
 					/* @__PURE__ */ M(Ii, {
 						form: !0,
-						aside: /* @__PURE__ */ M(af, {
+						aside: /* @__PURE__ */ M(Kf, {
 							form: d,
 							setForm: f,
 							players: a,
@@ -13719,12 +14042,12 @@ function rf() {
 								} : {
 									key: "r",
 									header: e("admin.zones.colRadius"),
-									width: (o.data ?? []).some(nf) ? "minmax(70px, auto)" : "70px",
+									width: (o.data ?? []).some(Wf) ? "minmax(70px, auto)" : "70px",
 									align: "right",
 									render: (t) => /* @__PURE__ */ M("span", {
 										className: "k-mono",
-										title: nf(t) ? ps(t.size) : void 0,
-										children: nf(t) ? ms(t.size) : e("admin.zones.metres", { n: Math.round(t.radius) })
+										title: Wf(t) ? ps(t.size) : void 0,
+										children: Wf(t) ? ms(t.size) : e("admin.zones.metres", { n: Math.round(t.radius) })
 									}),
 									sort: (e, t) => e.radius - t.radius
 								},
@@ -13782,7 +14105,7 @@ function rf() {
 		]
 	});
 }
-function af({ form: e, setForm: t, players: n, names: r, onSave: i, saving: a, extended: o, bases: s, kind: c, tiles: l, onKind: u, effects: d, healRate: f, safeFx: p, onCancel: m, shapes: h, savedBox: g, onShapeOnMap: _ }) {
+function Kf({ form: e, setForm: t, players: n, names: r, onSave: i, saving: a, extended: o, bases: s, kind: c, tiles: l, onKind: u, effects: d, healRate: f, safeFx: p, onCancel: m, shapes: h, savedBox: g, onShapeOnMap: _ }) {
 	let v = I(), y = (n) => t({
 		...e,
 		...n
@@ -13866,7 +14189,7 @@ function af({ form: e, setForm: t, players: n, names: r, onSave: i, saving: a, e
 					}), /* @__PURE__ */ M(W, {
 						label: v("admin.zones.baseLabel"),
 						hint: v("admin.zones.baseHint"),
-						children: /* @__PURE__ */ M(qd, {
+						children: /* @__PURE__ */ M(Ff, {
 							"aria-label": v("admin.zones.baseLabel"),
 							kind: "base",
 							value: e.base ?? null,
@@ -13955,7 +14278,7 @@ function af({ form: e, setForm: t, players: n, names: r, onSave: i, saving: a, e
 								},
 								onChange: (e) => y(e),
 								what: v("admin.zones.centre")
-							}), /* @__PURE__ */ M(Jd, {
+							}), /* @__PURE__ */ M(If, {
 								players: n,
 								caption: v("admin.zones.orWhere"),
 								label: (e) => v("admin.zones.whereStands", { name: e }),
@@ -14062,7 +14385,7 @@ function af({ form: e, setForm: t, players: n, names: r, onSave: i, saving: a, e
 									className: "k-hint",
 									children: v("admin.zones.noKnownPlayers")
 								})
-							}), /* @__PURE__ */ M(ef, {
+							}), /* @__PURE__ */ M(Hf, {
 								"aria-label": v("admin.zones.addOwner"),
 								placeholder: v("admin.pick.player.add"),
 								value: "",
@@ -14100,16 +14423,16 @@ function af({ form: e, setForm: t, players: n, names: r, onSave: i, saving: a, e
 		]
 	});
 }
-var of = Mo(rf);
+var qf = Mo(Gf);
 // src/admin/pages/items/ItemEditsPanel.tsx
-function sf({ applies: e }) {
+function Jf({ applies: e }) {
 	let t = I();
 	return /* @__PURE__ */ M(q, {
 		tone: e === "restart" ? "warn" : "idle",
 		children: t(`admin.itemEdits.applies.${e}`)
 	});
 }
-function cf({ item: e }) {
+function Yf({ item: e }) {
 	let t = I(), n = V("item_edits_list"), r = V("item_edits_set"), i = V("item_edits_remove"), a = z("item_edit_fields", {}, {
 		enabled: n,
 		staleTime: 6e5
@@ -14120,7 +14443,7 @@ function cf({ item: e }) {
 			/* @__PURE__ */ M(W, {
 				label: t("admin.itemEdits.item"),
 				hint: t("admin.itemEdits.itemHint"),
-				children: /* @__PURE__ */ M(bd, {
+				children: /* @__PURE__ */ M(cf, {
 					"aria-label": t("admin.itemEdits.item"),
 					value: l,
 					onChange: (e) => u(e)
@@ -14128,7 +14451,7 @@ function cf({ item: e }) {
 			}),
 			/* @__PURE__ */ M(W, {
 				label: t("admin.itemEdits.field"),
-				badges: h && /* @__PURE__ */ M(sf, { applies: h.applies }),
+				badges: h && /* @__PURE__ */ M(Jf, { applies: h.applies }),
 				children: /* @__PURE__ */ M(nc, {
 					"aria-label": t("admin.itemEdits.field"),
 					value: d,
@@ -14198,8 +14521,8 @@ function cf({ item: e }) {
 				{
 					key: "i",
 					header: t("admin.itemEdits.item"),
-					render: (e) => /* @__PURE__ */ M(Pa, { name: /* @__PURE__ */ M($u, {
-						label: Yu({ debug: e.item.replace(/^game:/i, "") }),
+					render: (e) => /* @__PURE__ */ M(Pa, { name: /* @__PURE__ */ M(Bd, {
+						label: Id({ debug: e.item.replace(/^game:/i, "") }),
 						rawId: e.item
 					}) })
 				},
@@ -14219,7 +14542,7 @@ function cf({ item: e }) {
 				{
 					key: "a",
 					header: t("admin.itemEdits.when"),
-					render: (e) => /* @__PURE__ */ M(sf, { applies: e.applies })
+					render: (e) => /* @__PURE__ */ M(Jf, { applies: e.applies })
 				},
 				...i ? [{
 					key: "x",
@@ -14248,7 +14571,7 @@ function cf({ item: e }) {
 	});
 }
 // src/admin/pages/items/ProgressionRulesPanel.tsx
-function lf() {
+function Xf() {
 	let e = I(), t = V("progression_rules_get"), n = V("progression_rules_set"), r = z("progression_rules_get", {}, { enabled: t }), i = R("progression_rules_set", { invalidates: ["progression_rules_get"] });
 	if (!t) return /* @__PURE__ */ M("p", {
 		className: "k-hint",
@@ -14260,7 +14583,7 @@ function lf() {
 		children: [
 			/* @__PURE__ */ M(W, {
 				label: e("admin.progressionRules.levelCap"),
-				badges: /* @__PURE__ */ M(sf, { applies: "restart" }),
+				badges: /* @__PURE__ */ M(Jf, { applies: "restart" }),
 				hint: a?.running ? e("admin.progressionRules.running", { n: a.running.levelCap }) : void 0,
 				children: /* @__PURE__ */ M($, {
 					label: e("admin.progressionRules.levelCap"),
@@ -14277,7 +14600,7 @@ function lf() {
 			}),
 			/* @__PURE__ */ M(W, {
 				label: e("admin.progressionRules.points"),
-				badges: /* @__PURE__ */ M(sf, { applies: "restart" }),
+				badges: /* @__PURE__ */ M(Jf, { applies: "restart" }),
 				hint: a?.running ? e("admin.progressionRules.running", { n: a.running.skillPointsPerLevel }) : void 0,
 				children: /* @__PURE__ */ M($, {
 					label: e("admin.progressionRules.points"),
@@ -14294,7 +14617,7 @@ function lf() {
 			}),
 			/* @__PURE__ */ M(W, {
 				label: e("admin.progressionRules.skillCost"),
-				badges: /* @__PURE__ */ M(sf, { applies: "now" }),
+				badges: /* @__PURE__ */ M(Jf, { applies: "now" }),
 				hint: e("admin.progressionRules.skillCostHint"),
 				children: /* @__PURE__ */ M(nc, {
 					"aria-label": e("admin.progressionRules.skillCost"),
@@ -14321,16 +14644,16 @@ function lf() {
 	});
 }
 // src/admin/pages/AdminItemsPage.tsx
-var uf = [
+var Zf = [
 	"Common",
 	"Uncommon",
 	"Rare",
 	"Epic",
 	"Legendary"
 ];
-function df() {
-	let e = I(), t = Fn().state?.players ?? [], [n, r] = w(""), { q: i, search: a, game: o, minChars: s } = vd(n), [c, l] = w(null), u = zo(), d = x(() => (a.data ?? []).map((e) => {
-		let t = md(e, u), n = Yu({
+function Qf() {
+	let e = I(), t = Fn().state?.players ?? [], [n, r] = w(""), { q: i, search: a, game: o, minChars: s } = of(n), [c, l] = w(null), u = zo(), d = x(() => (a.data ?? []).map((e) => {
+		let t = tf(e, u), n = Id({
 			id: e.id,
 			debug: t,
 			name: e.name
@@ -14357,7 +14680,7 @@ function df() {
 				className: "k-sr-only",
 				children: e("admin.pages.items")
 			}),
-			/* @__PURE__ */ M(Cd, {}),
+			/* @__PURE__ */ M(df, {}),
 			h || g ? /* @__PURE__ */ M(Ma, {
 				"aria-label": e("admin.pages.items"),
 				value: _,
@@ -14380,18 +14703,18 @@ function df() {
 			_ === "edits" && h ? /* @__PURE__ */ M(U, {
 				title: e("kwDeck.items.editsTitle"),
 				sub: e("kwDeck.items.editsSub"),
-				children: /* @__PURE__ */ M(cf, { item: f?.icon ?? void 0 }, f?.id ?? "none")
+				children: /* @__PURE__ */ M(Yf, { item: f?.icon ?? void 0 }, f?.id ?? "none")
 			}) : _ === "progression" && g ? /* @__PURE__ */ M(U, {
 				title: e("kwDeck.items.progressionTitle"),
 				sub: e("kwDeck.items.progressionSub"),
-				children: /* @__PURE__ */ M(lf, {})
+				children: /* @__PURE__ */ M(Xf, {})
 			}) : null,
 			_ === "edits" && h || _ === "progression" && g ? null : /* @__PURE__ */ M(No, {
 				ops: "item_search",
 				what: e("admin.items.what"),
 				children: /* @__PURE__ */ N(Ii, {
 					form: !0,
-					aside: f ? /* @__PURE__ */ M(ff, {
+					aside: f ? /* @__PURE__ */ M($f, {
 						item: f,
 						players: t
 					}, f.id) : /* @__PURE__ */ M("span", {
@@ -14421,14 +14744,14 @@ function df() {
 								sort: (e, t) => e.name.localeCompare(t.name),
 								render: (e) => /* @__PURE__ */ N("span", {
 									className: "ka-item-cell",
-									children: [/* @__PURE__ */ M(ju, {
+									children: [/* @__PURE__ */ M(Cl, {
 										name: e.icon,
 										size: 34,
 										rarity: e.rarity,
 										category: e.category
 									}), /* @__PURE__ */ M(Pa, { name: /* @__PURE__ */ M("span", {
-										className: ld(e.rarity),
-										children: /* @__PURE__ */ M($u, {
+										className: Xd(e.rarity),
+										children: /* @__PURE__ */ M(Bd, {
 											label: e,
 											rawId: e.debug ? `${e.debug} · #${e.id}` : `#${e.id}`
 										})
@@ -14442,16 +14765,16 @@ function df() {
 								sort: (e, t) => (e.category ?? "").localeCompare(t.category ?? ""),
 								render: (t) => /* @__PURE__ */ M("span", {
 									className: `k-badge k-tone-${t.gear ? "ember" : "idle"}`,
-									children: t.category && !/^\d+$/.test(t.category) ? fd(t.category) : t.gear ? e("admin.items.gear") : e("admin.items.stacks")
+									children: t.category && !/^\d+$/.test(t.category) ? $d(t.category) : t.gear ? e("admin.items.gear") : e("admin.items.stacks")
 								})
 							}, {
 								key: "r",
 								header: e("admin.players.rarity"),
 								width: "104px",
-								sort: (e, t) => uf.indexOf(e.rarity ?? "") - uf.indexOf(t.rarity ?? ""),
-								render: (e) => e.rarity && uf.includes(e.rarity) ? /* @__PURE__ */ M("span", {
-									className: `k-badge ${ld(e.rarity)}`,
-									children: ud(e.rarity)
+								sort: (e, t) => Zf.indexOf(e.rarity ?? "") - Zf.indexOf(t.rarity ?? ""),
+								render: (e) => e.rarity && Zf.includes(e.rarity) ? /* @__PURE__ */ M("span", {
+									className: `k-badge ${Xd(e.rarity)}`,
+									children: Zd(e.rarity)
 								}) : null
 							}] : [{
 								key: "g",
@@ -14481,7 +14804,7 @@ function df() {
 		]
 	});
 }
-function ff({ item: e, players: t }) {
+function $f({ item: e, players: t }) {
 	let n = I(), [r, i] = w(null), a = r ?? t[0]?.entity ?? null, [o, s] = w(1), [c, l] = w(null), [u, d] = w(""), [f, p] = w(""), m = f || (t[0] ? `p:${t[0].entity}` : "coords"), [h, g] = w(Bo(null)), [_, v] = w(1), y = R("give_item", {
 		onSuccess: (t) => X(n("admin.players.gave", {
 			given: t.given,
@@ -14530,7 +14853,7 @@ function ff({ item: e, players: t }) {
 		},
 		children: [/* @__PURE__ */ N("div", {
 			className: "ka-item-head",
-			children: [/* @__PURE__ */ M(ju, {
+			children: [/* @__PURE__ */ M(Cl, {
 				name: e.icon,
 				size: 56,
 				rarity: e.rarity,
@@ -14539,14 +14862,14 @@ function ff({ item: e, players: t }) {
 				style: { minWidth: 0 },
 				children: [
 					/* @__PURE__ */ M("span", {
-						className: ld(e.rarity),
+						className: Xd(e.rarity),
 						style: {
 							fontSize: 20,
 							fontWeight: 500,
-							color: ld(e.rarity) ? void 0 : "var(--k-text-0)",
+							color: Xd(e.rarity) ? void 0 : "var(--k-text-0)",
 							overflowWrap: "anywhere"
 						},
-						children: /* @__PURE__ */ M($u, {
+						children: /* @__PURE__ */ M(Bd, {
 							label: e,
 							rawId: e.debug ? `${e.debug} · #${e.id}` : `#${e.id}`
 						})
@@ -14556,7 +14879,7 @@ function ff({ item: e, players: t }) {
 						style: { fontSize: 14.5 },
 						children: e.gear ? n("admin.items.gear") : n("admin.items.stacks")
 					}),
-					e.category ? /* @__PURE__ */ M(pu, { tags: pd({
+					e.category ? /* @__PURE__ */ M(Sd, { tags: ef({
 						...e,
 						debug: e.debug ?? void 0
 					}) }) : null
@@ -14611,7 +14934,7 @@ function ff({ item: e, players: t }) {
 			}),
 			e.gear ? /* @__PURE__ */ M(W, {
 				label: n("admin.players.rarity"),
-				children: /* @__PURE__ */ M(dd, {
+				children: /* @__PURE__ */ M(Qd, {
 					id: "give-r",
 					value: u,
 					onChange: d,
@@ -14687,13 +15010,13 @@ function ff({ item: e, players: t }) {
 		]
 	})] });
 }
-var pf = Mo(df), mf = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, hf = [
+var ep = Mo(Qf), tp = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, np = [
 	"enemy",
 	"wildlife",
 	"animal",
 	"villager"
-], gf = (e) => F(`admin.pick.creature.kind.${e && hf.includes(e) ? e : "misc"}`);
-function _f(e, t = "name") {
+], rp = (e) => F(`admin.pick.creature.kind.${e && np.includes(e) ? e : "misc"}`);
+function ip(e, t = "name") {
 	let n = /* @__PURE__ */ new Set(), r = [];
 	for (let i of e) {
 		let e = t === "guid" ? i.guid : i.name;
@@ -14710,14 +15033,14 @@ function _f(e, t = "name") {
 			label: F("admin.pick.creature.modded"),
 			tone: "info"
 		});
-		let o = Xu(i);
+		let o = Ld(i);
 		r.push({
 			id: e,
 			name: o.name,
 			guess: o.guess,
 			ref: i.name,
 			tags: a,
-			group: gf(i.kind),
+			group: rp(i.kind),
 			icon: i.name,
 			aliases: [i.name, i.guid],
 			keywords: `${i.guid} ${i.faction ?? ""} ${i.kind ?? ""}`,
@@ -14725,22 +15048,22 @@ function _f(e, t = "name") {
 		});
 	}
 	let i = (e) => {
-		let t = hf.indexOf(e.data?.kind ?? "");
-		return t < 0 ? hf.length : t;
+		let t = np.indexOf(e.data?.kind ?? "");
+		return t < 0 ? np.length : t;
 	};
 	return r.sort((e, t) => i(e) - i(t) || e.name.localeCompare(t.name) || e.id.localeCompare(t.id));
 }
-function vf(e, t, n, r) {
+function ap(e, t, n, r) {
 	let i = (e) => typeof e == "string" ? e.trim() : "", a = (e, t) => (e[t] ?? "").toLowerCase(), o = (e, t) => t ? n.find((n) => a(n, e) === t.toLowerCase()) : void 0, s = (e) => {
 		if (e) for (let t of [(t) => t.name === e, (t) => a(t, "name") === e.toLowerCase()]) {
-			let e = n.filter((e) => t(e) && mf.test(e.guid ?? ""));
+			let e = n.filter((e) => t(e) && tp.test(e.guid ?? ""));
 			if (new Set(e.map((e) => e.guid.toLowerCase())).size > 1) return null;
 			if (e.length) return e[0].guid;
 		}
 	}, c = i(e.template), l = i(e.guid), u;
 	if (t === "guid") {
 		let e = s(c);
-		u = mf.test(l) ? l : e === void 0 ? s(l) ?? null : e;
+		u = tp.test(l) ? l : e === void 0 ? s(l) ?? null : e;
 	} else u = c || o("guid", l)?.name || null;
 	let d = null;
 	if (r) {
@@ -14760,11 +15083,11 @@ function vf(e, t, n, r) {
 		strength: d
 	};
 }
-var yf = (e) => /* @__PURE__ */ M(Bu, {
+var op = (e) => /* @__PURE__ */ M(Ml, {
 	creature: e.data,
 	modded: e.data?.runtime
 });
-function bf({ browse: e, by: t, value: n, rows: r, onChange: i, onStrength: a, disabled: o }) {
+function sp({ browse: e, by: t, value: n, rows: r, onChange: i, onStrength: a, disabled: o }) {
 	let s = I(), [c, l] = w(!1), u = C({
 		by: t,
 		rows: r,
@@ -14786,7 +15109,7 @@ function bf({ browse: e, by: t, value: n, rows: r, onChange: i, onStrength: a, d
 				hasStrength: !!a
 			});
 			if (!i) return;
-			let o = u.current, c = vf(i, o.by, o.rows, !!o.onStrength);
+			let o = u.current, c = ap(i, o.by, o.rows, !!o.onStrength);
 			c.id === null ? o.by === "guid" && Z({ message: s("admin.pick.creature.noTemplateId") }) : o.onChange(c.id, c.row), c.strength && Object.keys(c.strength).length && o.onStrength?.(c.strength);
 		} catch (e) {
 			Z(e);
@@ -14804,17 +15127,17 @@ function bf({ browse: e, by: t, value: n, rows: r, onChange: i, onStrength: a, d
 		children: [/* @__PURE__ */ M(ge, { "aria-hidden": !0 }), s("admin.pick.creature.browse")]
 	});
 }
-function xf({ rows: e, has: t, loading: n, by: r = "name", value: i, onChange: a, onStrength: o, placeholder: s, ...c }) {
-	let l = I(), u = x(() => _f(e, r), [
+function cp({ rows: e, has: t, loading: n, by: r = "name", value: i, onChange: a, onStrength: o, placeholder: s, ...c }) {
+	let l = I(), u = x(() => ip(e, r), [
 		e,
 		r,
 		l
 	]), d = Zt().creatureBrowse;
-	return /* @__PURE__ */ M(vu, {
+	return /* @__PURE__ */ M(Dd, {
 		...c,
 		value: i,
 		onChange: (e, t) => a(e, t?.data),
-		actions: d ? /* @__PURE__ */ M(bf, {
+		actions: d ? /* @__PURE__ */ M(sp, {
 			browse: d,
 			by: r,
 			value: i,
@@ -14825,7 +15148,7 @@ function xf({ rows: e, has: t, loading: n, by: r = "name", value: i, onChange: a
 		}) : void 0,
 		options: u,
 		loading: n,
-		renderIcon: yf,
+		renderIcon: op,
 		emptyHint: l("admin.pick.creature.emptyHint"),
 		unavailable: !t && !u.length,
 		unavailableHint: r === "guid" ? void 0 : l("admin.pick.creature.noCatalog"),
@@ -14833,61 +15156,61 @@ function xf({ rows: e, has: t, loading: n, by: r = "name", value: i, onChange: a
 		rawPlaceholder: l(r === "guid" ? "admin.spawn.pasteGuid" : "admin.spawners.whatPlaceholder")
 	});
 }
-var Sf = [];
-function Cf() {
+var lp = [];
+function up() {
 	let e = L("creature_catalog"), t = z("creature_catalog", {}, {
 		enabled: e,
 		staleTime: 6e4
 	});
 	return {
-		rows: t.data ?? Sf,
+		rows: t.data ?? lp,
 		has: e && !t.error,
 		loading: e && t.isLoading
 	};
 }
-function wf({ extra: e, ...t }) {
-	let n = Cf(), r = x(() => e?.length ? [...n.rows, ...e] : n.rows, [n.rows, e]);
-	return /* @__PURE__ */ M(xf, {
+function dp({ extra: e, ...t }) {
+	let n = up(), r = x(() => e?.length ? [...n.rows, ...e] : n.rows, [n.rows, e]);
+	return /* @__PURE__ */ M(cp, {
 		...t,
 		rows: r,
 		has: n.has,
 		loading: n.loading
 	});
 }
-function Tf(e = "name") {
-	let { rows: t } = Cf();
+function fp(e = "name") {
+	let { rows: t } = up();
 	return x(() => {
 		let n = /* @__PURE__ */ new Map();
-		for (let r of t) n.set((e === "guid" ? r.guid : r.name).toLowerCase(), Xu(r));
-		return (e) => n.get(e.toLowerCase()) ?? Xu({ name: e });
+		for (let r of t) n.set((e === "guid" ? r.guid : r.name).toLowerCase(), Ld(r));
+		return (e) => n.get(e.toLowerCase()) ?? Ld({ name: e });
 	}, [t, e]);
 }
 // src/admin/limits.ts
-var Ef = 2 ** 31 - 1;
-function Df(e) {
-	return typeof e == "number" && Number.isFinite(e) && e < Ef;
+var pp = 2 ** 31 - 1;
+function mp(e) {
+	return typeof e == "number" && Number.isFinite(e) && e < pp;
 }
-function Of(e, t, n) {
-	return Df(e) ? t(e) : n();
+function hp(e, t, n) {
+	return mp(e) ? t(e) : n();
 }
 // src/admin/pages/AdminSpawnersPage.tsx
-function kf(e) {
-	return e ? e.min != null && Df(e.max) ? F("admin.spawners.outOfRange", {
-		field: Af(e.field),
+function gp(e) {
+	return e ? e.min != null && mp(e.max) ? F("admin.spawners.outOfRange", {
+		field: _p(e.field),
 		min: e.min,
 		max: e.max
 	}) : e.field === "name" || e.field === "place" || e.field === "group" ? F("admin.spawners.nameRule", {
-		field: Af(e.field),
+		field: _p(e.field),
 		max: e.max ?? B.nameMax
-	}) : e.above == null ? e.min == null ? F("admin.spawners.fieldMissing", { field: Af(e.field) }) : F("admin.spawners.atLeast", {
-		field: Af(e.field),
+	}) : e.above == null ? e.min == null ? F("admin.spawners.fieldMissing", { field: _p(e.field) }) : F("admin.spawners.atLeast", {
+		field: _p(e.field),
 		min: e.min
 	}) : F("admin.spawners.above", {
-		field: Af(e.field),
+		field: _p(e.field),
 		min: e.above
 	}) : null;
 }
-function Af(e) {
+function _p(e) {
 	switch (e) {
 		case "name": return F("admin.spawners.name");
 		case "what": return F("admin.spawners.what");
@@ -14909,9 +15232,9 @@ function Af(e) {
 		default: return e;
 	}
 }
-function jf({ value: e, onChange: t, onStrength: n, id: r }) {
+function vp({ value: e, onChange: t, onStrength: n, id: r }) {
 	let i = I();
-	return /* @__PURE__ */ M(wf, {
+	return /* @__PURE__ */ M(dp, {
 		id: r,
 		"aria-label": i("admin.spawners.what"),
 		value: e,
@@ -14919,7 +15242,7 @@ function jf({ value: e, onChange: t, onStrength: n, id: r }) {
 		onStrength: n
 	});
 }
-function Mf(e, t, n = {}) {
+function yp(e, t, n = {}) {
 	let r = I(), [i, a] = w(""), [o, s] = w(Bo(null)), c = n.players !== !1 && e[0] ? `p:${e[0].entity}` : t[0] ? `pl:${t[0].name}` : "coords", l = i || c, u = [
 		...n.players === !1 ? [] : e.map((e) => ({
 			value: `p:${e.entity}`,
@@ -14966,7 +15289,7 @@ function Mf(e, t, n = {}) {
 		}
 	};
 }
-function Nf({ level: e, health: t, damage: n, onChange: r }) {
+function bp({ level: e, health: t, damage: n, onChange: r }) {
 	let i = I(), a = i("admin.spawners.gameValue");
 	return /* @__PURE__ */ N("div", {
 		className: "ka-inline",
@@ -15019,15 +15342,15 @@ function Nf({ level: e, health: t, damage: n, onChange: r }) {
 		]
 	});
 }
-function Pf() {
+function xp() {
 	return z("places_list", {}, {
 		enabled: V("places_list"),
 		staleTime: 1e4
 	});
 }
-var Ff = (e, t) => e == null ? "-" : e <= t ? F("admin.spawners.soon") : F("admin.spawners.inDur", { dur: wo((e - t) / 1e3) });
-function If() {
-	let e = I(), t = Po(), n = Pf(), r = z("spawners_list", {}, { refetchInterval: 1e4 }), i = Er("spawners"), a = Dr(r.data, i), [o, s] = w(null), c = i?.alive ?? a.reduce((e, t) => e + t.status.alive, 0), l = V("spawners_set"), u = V("places_set");
+var Sp = (e, t) => e == null ? "-" : e <= t ? F("admin.spawners.soon") : F("admin.spawners.inDur", { dur: wo((e - t) / 1e3) });
+function Cp() {
+	let e = I(), t = Po(), n = xp(), r = z("spawners_list", {}, { refetchInterval: 1e4 }), i = Er("spawners"), a = Dr(r.data, i), [o, s] = w(null), c = i?.alive ?? a.reduce((e, t) => e + t.status.alive, 0), l = V("spawners_set"), u = V("places_set");
 	return /* @__PURE__ */ N(mo, { children: [
 		/* @__PURE__ */ M(Pi, {
 			title: e("admin.spawners.title"),
@@ -15036,7 +15359,7 @@ function If() {
 				alive: c
 			}) : e("admin.spawners.subNone")
 		}),
-		/* @__PURE__ */ M(Cd, {}),
+		/* @__PURE__ */ M(df, {}),
 		/* @__PURE__ */ N(No, {
 			ops: ["spawners_list", "places_list"],
 			what: e("admin.spawners.what_"),
@@ -15051,11 +15374,11 @@ function If() {
 						gap: 22,
 						minWidth: 0
 					},
-					children: [/* @__PURE__ */ M(Lf, {
+					children: [/* @__PURE__ */ M(wp, {
 						rows: a,
 						error: r.error?.message,
 						onEdit: s
-					}), /* @__PURE__ */ M(zf, {
+					}), /* @__PURE__ */ M(Ep, {
 						players: t,
 						places: n.data ?? []
 					})]
@@ -15066,13 +15389,13 @@ function If() {
 						minWidth: 0
 					},
 					children: [
-						o && l ? /* @__PURE__ */ M(Rf, {
+						o && l ? /* @__PURE__ */ M(Tp, {
 							spawner: o === "new" ? null : o,
 							players: t,
 							places: n.data ?? [],
 							onDone: () => s(null)
 						}, o === "new" ? "new" : o.id) : null,
-						/* @__PURE__ */ M(Bf, {
+						/* @__PURE__ */ M(Dp, {
 							players: t,
 							places: n.data ?? []
 						}),
@@ -15086,8 +15409,8 @@ function If() {
 		})
 	] });
 }
-function Lf({ rows: e, error: t, onEdit: n }) {
-	let r = I(), i = jo(1e3), a = Tf(), o = V("spawners_set"), s = V("spawners_reset"), c = V("spawners_remove"), l = R("spawners_set", {
+function wp({ rows: e, error: t, onEdit: n }) {
+	let r = I(), i = jo(1e3), a = fp(), o = V("spawners_set"), s = V("spawners_reset"), c = V("spawners_remove"), l = R("spawners_set", {
 		invalidates: ["spawners_list"],
 		onError: (e) => Z(e)
 	}), u = R("spawners_reset", {
@@ -15136,7 +15459,7 @@ function Lf({ rows: e, error: t, onEdit: n }) {
 						/* @__PURE__ */ M("span", {
 							className: "k-hint",
 							title: e.what,
-							children: /* @__PURE__ */ M($u, { label: a(e.what) })
+							children: /* @__PURE__ */ M(Bd, { label: a(e.what) })
 						})
 					] }),
 					sort: (e, t) => e.name.localeCompare(t.name)
@@ -15176,7 +15499,7 @@ function Lf({ rows: e, error: t, onEdit: n }) {
 					key: "r",
 					header: r("admin.spawners.nextRespawn"),
 					width: "110px",
-					render: (e) => Ff(e.status.nextRespawnAt, i)
+					render: (e) => Sp(e.status.nextRespawnAt, i)
 				},
 				...o ? [{
 					key: "on",
@@ -15226,7 +15549,7 @@ function Lf({ rows: e, error: t, onEdit: n }) {
 		})]
 	});
 }
-function Rf({ spawner: e, players: t, places: n, onDone: r }) {
+function Tp({ spawner: e, players: t, places: n, onDone: r }) {
 	let i = I(), [a, o] = w(() => e ? {
 		id: e.id,
 		name: e.name,
@@ -15251,7 +15574,7 @@ function Rf({ spawner: e, players: t, places: n, onDone: r }) {
 		radius: B.radius.default,
 		spread: B.spread.default,
 		enabled: !0
-	}), s = Mf(t, n), [c, l] = w(!1);
+	}), s = yp(t, n), [c, l] = w(!1);
 	e && !c && (l(!0), s.set(e));
 	let u = R("spawners_set", {
 		invalidates: ["spawners_list"],
@@ -15280,7 +15603,7 @@ function Rf({ spawner: e, players: t, places: n, onDone: r }) {
 				/* @__PURE__ */ M(W, {
 					label: i("admin.spawners.what"),
 					hint: i("admin.spawners.whatHint"),
-					children: /* @__PURE__ */ M(jf, {
+					children: /* @__PURE__ */ M(vp, {
 						value: a.what,
 						onChange: (e) => d({ what: e }),
 						onStrength: d
@@ -15349,7 +15672,7 @@ function Rf({ spawner: e, players: t, places: n, onDone: r }) {
 						onCommit: (e) => d({ radius: e ?? 0 })
 					})
 				}),
-				/* @__PURE__ */ M(Nf, {
+				/* @__PURE__ */ M(bp, {
 					level: a.level ?? null,
 					health: a.health ?? null,
 					damage: a.damage ?? null,
@@ -15384,7 +15707,7 @@ function Rf({ spawner: e, players: t, places: n, onDone: r }) {
 									z: void 0
 								} : e
 							}, n = Sr(t);
-							if (n) return Z({ message: kf(n) });
+							if (n) return Z({ message: gp(n) });
 							u.mutate(t);
 						},
 						children: i("common.save")
@@ -15398,8 +15721,8 @@ function Rf({ spawner: e, players: t, places: n, onDone: r }) {
 		})
 	});
 }
-function zf({ players: e, places: t, at: n }) {
-	let r = I(), [i, a] = w(""), [o, s] = w(""), [c, l] = w(null), u = Mf(e, [], {}), d = L("teleport"), f = V("places_set"), p = V("places_remove"), m = R("places_set", {
+function Ep({ players: e, places: t, at: n }) {
+	let r = I(), [i, a] = w(""), [o, s] = w(""), [c, l] = w(null), u = yp(e, [], {}), d = L("teleport"), f = V("places_set"), p = V("places_remove"), m = R("places_set", {
 		invalidates: ["places_list"],
 		onSuccess: () => {
 			X(r("admin.spawners.placeSaved", { name: i })), a(""), s("");
@@ -15450,7 +15773,7 @@ function zf({ players: e, places: t, at: n }) {
 							disabled: t.length >= B.places,
 							onClick: () => {
 								let e = yr(i);
-								if (e) return Z({ message: kf(e) });
+								if (e) return Z({ message: gp(e) });
 								if (o.length > B.noteMax) return Z({ message: r("admin.spawners.noteLong", { max: B.noteMax }) });
 								let t = n ?? u.resolve();
 								!t || "place" in t || m.mutate({
@@ -15543,12 +15866,12 @@ function zf({ players: e, places: t, at: n }) {
 		})
 	});
 }
-function Bf({ players: e, places: t }) {
+function Dp({ players: e, places: t }) {
 	let n = I(), [r, i] = w(""), [a, o] = w(1), [s, c] = w({
 		level: null,
 		health: null,
 		damage: null
-	}), l = Mf(e, t), u = V("creature_spawn"), d = R("creature_spawn", {
+	}), l = yp(e, t), u = V("creature_spawn"), d = R("creature_spawn", {
 		onSuccess: (e) => X(n("admin.creatures.spawned", {
 			n: e.entities.length,
 			list: e.entities.join(", ")
@@ -15557,8 +15880,8 @@ function Bf({ players: e, places: t }) {
 	});
 	if (!u) return null;
 	let f = () => {
-		if (!r.trim()) return Z({ message: kf({ field: "what" }) });
-		if (a < B.summonCount.min || a > B.summonCount.max) return Z({ message: kf({
+		if (!r.trim()) return Z({ message: gp({ field: "what" }) });
+		if (a < B.summonCount.min || a > B.summonCount.max) return Z({ message: gp({
 			field: "count",
 			...B.summonCount
 		}) });
@@ -15580,7 +15903,7 @@ function Bf({ players: e, places: t }) {
 			children: [
 				/* @__PURE__ */ M(W, {
 					label: n("admin.spawners.what"),
-					children: /* @__PURE__ */ M(jf, {
+					children: /* @__PURE__ */ M(vp, {
 						value: r,
 						onChange: i,
 						onStrength: (e) => c((t) => ({
@@ -15609,7 +15932,7 @@ function Bf({ players: e, places: t }) {
 						})
 					})]
 				}),
-				/* @__PURE__ */ M(Nf, {
+				/* @__PURE__ */ M(bp, {
 					...s,
 					onChange: (e) => c((t) => ({
 						...t,
@@ -15629,8 +15952,8 @@ function Bf({ players: e, places: t }) {
 		})
 	});
 }
-var Vf = Mo(If), Hf = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/;
-function Uf() {
+var Op = Mo(Cp), kp = /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/;
+function Ap() {
 	let e = I(), t = Fn(), n = Zo(), r = Jn(n), i = t.state?.players ?? [], a = ei(), [s, c] = w(""), l = s || (i[0] ? `p:${i[0].entity}` : "coords"), [u, d] = w(Bo(null)), [f, p] = w(1), [m, h] = w(3), [g, _] = w({
 		level: null,
 		health: null,
@@ -15649,7 +15972,7 @@ function Uf() {
 	}), T = R("spawn"), E = R("despawn_spawned", {
 		onSuccess: (t) => X(e("admin.spawn.removed", { n: t.removed })),
 		onError: (e) => Z(e)
-	}), D = L("despawn_spawned"), O = Cf(), k = x(() => {
+	}), D = L("despawn_spawned"), O = up(), k = x(() => {
 		let e = /* @__PURE__ */ new Map(), t = (t) => {
 			e.has(t.guid.toLowerCase()) || e.set(t.guid.toLowerCase(), t);
 		};
@@ -15678,7 +16001,7 @@ function Uf() {
 		let t = k.find((t) => t.guid.toLowerCase() === e.toLowerCase());
 		return t ? {
 			guid: t.guid,
-			label: Xu(t).name,
+			label: Ld(t).name,
 			template: t.name
 		} : {
 			guid: e,
@@ -15699,9 +16022,9 @@ function Uf() {
 			if (e.error) return Z({ message: e.error });
 			r = e.pos;
 		}
-		if (!Number.isInteger(n) || n < 1 || n > B.summonCount.max) return Z({ message: Of(B.summonCount.max, (t) => e("admin.spawn.countRange", { max: t }), () => e("admin.spawn.countMin")) });
-		if (!Hf.test(t.guid)) return Z({ message: e("admin.spawn.notGuid") });
-		let a = kf(xr(g));
+		if (!Number.isInteger(n) || n < 1 || n > B.summonCount.max) return Z({ message: hp(B.summonCount.max, (t) => e("admin.spawn.countRange", { max: t }), () => e("admin.spawn.countMin")) });
+		if (!kp.test(t.guid)) return Z({ message: e("admin.spawn.notGuid") });
+		let a = gp(xr(g));
 		if (a) return Z({ message: a });
 		let o = Object.fromEntries(Object.entries(g).filter(([, e]) => e != null)), s = g.level != null || g.health != null && g.health !== 1 || g.damage != null && g.damage !== 1;
 		T.mutate({
@@ -15725,7 +16048,7 @@ function Uf() {
 			},
 			onError: (e) => Z(e)
 		});
-	}, ne = (e) => Xu(k.find((t) => t.guid.toLowerCase() === e.guid.toLowerCase()) ?? { name: e.name }).name, re = (e) => r.enemyLabels[e.guid] ?? ne(e), ie = () => ee && Hf.test(ee.guid) ? ee : null, A = t.state?.spawned ?? 0;
+	}, ne = (e) => Ld(k.find((t) => t.guid.toLowerCase() === e.guid.toLowerCase()) ?? { name: e.name }).name, re = (e) => r.enemyLabels[e.guid] ?? ne(e), ie = () => ee && kp.test(ee.guid) ? ee : null, A = t.state?.spawned ?? 0;
 	return /* @__PURE__ */ N(mo, {
 		fill: !0,
 		children: [
@@ -15740,7 +16063,7 @@ function Uf() {
 					known: k.length
 				})
 			}),
-			/* @__PURE__ */ M(Cd, {}),
+			/* @__PURE__ */ M(df, {}),
 			/* @__PURE__ */ M(No, {
 				ops: "spawn",
 				what: e("admin.spawn.what"),
@@ -15762,7 +16085,7 @@ function Uf() {
 							/* @__PURE__ */ M(W, {
 								label: e("admin.spawn.creature"),
 								htmlFor: "spawn-what",
-								children: /* @__PURE__ */ M(xf, {
+								children: /* @__PURE__ */ M(cp, {
 									id: "spawn-what",
 									by: "guid",
 									value: v,
@@ -15827,7 +16150,7 @@ function Uf() {
 									})
 								})]
 							}),
-							/* @__PURE__ */ M(Nf, {
+							/* @__PURE__ */ M(bp, {
 								...g,
 								onChange: (e) => _((t) => ({
 									...t,
@@ -15936,7 +16259,7 @@ function Uf() {
 		]
 	});
 }
-var Wf = Mo(Uf), Gf = (e, t, n, r, i, a) => ({
+var jp = Mo(Ap), Mp = (e, t, n, r, i, a) => ({
 	key: e,
 	group: t,
 	label: n,
@@ -15944,20 +16267,20 @@ var Wf = Mo(Uf), Gf = (e, t, n, r, i, a) => ({
 	min: r,
 	max: i,
 	hint: a
-}), Kf = (e, t, n, r) => ({
+}), Np = (e, t, n, r) => ({
 	key: e,
 	group: t,
 	label: n,
 	kind: "bool",
 	hint: r
-}), qf = (e, t, n, r, i) => ({
+}), Pp = (e, t, n, r, i) => ({
 	key: e,
 	group: t,
 	label: n,
 	kind: "enum",
 	options: r,
 	hint: i
-}), Jf = (e, t, n, r, i, a) => ({
+}), Fp = (e, t, n, r, i, a) => ({
 	key: e,
 	group: t,
 	label: n,
@@ -15965,30 +16288,30 @@ var Wf = Mo(Uf), Gf = (e, t, n, r, i, a) => ({
 	min: r,
 	max: i,
 	hint: a
-}), Yf = () => F("admin.gameSettings.minutes"), Xf = [
-	Gf("playerHealthFactor", "Player", () => F("admin.gameSettings.playerHealthFactor"), .25, 4),
-	Gf("playerManaFactor", "Player", () => F("admin.gameSettings.playerManaFactor"), .25, 4),
-	Gf("playerStaminaFactor", "Player", () => F("admin.gameSettings.playerStaminaFactor"), .25, 4),
-	Gf("playerBodyHeatFactor", "Player", () => F("admin.gameSettings.playerBodyHeatFactor"), .5, 2, () => F("admin.gameSettings.playerBodyHeatFactorHint")),
-	Gf("playerDivingTimeFactor", "Player", () => F("admin.gameSettings.playerDivingTimeFactor"), .75, 2),
-	Gf("shroudTimeFactor", "Player", () => F("admin.gameSettings.shroudTimeFactor"), .5, 2),
-	Kf("enableDurability", "Survival", () => F("admin.gameSettings.enableDurability")),
-	Kf("enableStarvingDebuff", "Survival", () => F("admin.gameSettings.enableStarvingDebuff")),
-	Gf("foodBuffDurationFactor", "Survival", () => F("admin.gameSettings.foodBuffDurationFactor"), .5, 2),
-	Jf("fromHungerToStarving", "Survival", () => F("admin.gameSettings.fromHungerToStarving"), 5, 20, Yf),
-	qf("tombstoneMode", "Survival", () => F("admin.gameSettings.tombstoneMode"), [
+}), Ip = () => F("admin.gameSettings.minutes"), Lp = [
+	Mp("playerHealthFactor", "Player", () => F("admin.gameSettings.playerHealthFactor"), .25, 4),
+	Mp("playerManaFactor", "Player", () => F("admin.gameSettings.playerManaFactor"), .25, 4),
+	Mp("playerStaminaFactor", "Player", () => F("admin.gameSettings.playerStaminaFactor"), .25, 4),
+	Mp("playerBodyHeatFactor", "Player", () => F("admin.gameSettings.playerBodyHeatFactor"), .5, 2, () => F("admin.gameSettings.playerBodyHeatFactorHint")),
+	Mp("playerDivingTimeFactor", "Player", () => F("admin.gameSettings.playerDivingTimeFactor"), .75, 2),
+	Mp("shroudTimeFactor", "Player", () => F("admin.gameSettings.shroudTimeFactor"), .5, 2),
+	Np("enableDurability", "Survival", () => F("admin.gameSettings.enableDurability")),
+	Np("enableStarvingDebuff", "Survival", () => F("admin.gameSettings.enableStarvingDebuff")),
+	Mp("foodBuffDurationFactor", "Survival", () => F("admin.gameSettings.foodBuffDurationFactor"), .5, 2),
+	Fp("fromHungerToStarving", "Survival", () => F("admin.gameSettings.fromHungerToStarving"), 5, 20, Ip),
+	Pp("tombstoneMode", "Survival", () => F("admin.gameSettings.tombstoneMode"), [
 		"AddBackpackMaterials",
 		"Everything",
 		"NoTombstone"
 	], () => F("admin.gameSettings.tombstoneModeHint")),
-	Kf("enableGliderTurbulences", "Survival", () => F("admin.gameSettings.enableGliderTurbulences")),
-	qf("weatherFrequency", "World", () => F("admin.gameSettings.weatherFrequency"), [
+	Np("enableGliderTurbulences", "Survival", () => F("admin.gameSettings.enableGliderTurbulences")),
+	Pp("weatherFrequency", "World", () => F("admin.gameSettings.weatherFrequency"), [
 		"Disabled",
 		"Rare",
 		"Normal",
 		"Often"
 	]),
-	qf("randomSpawnerAmount", "World", () => F("admin.gameSettings.randomSpawnerAmount"), [
+	Pp("randomSpawnerAmount", "World", () => F("admin.gameSettings.randomSpawnerAmount"), [
 		"Few",
 		"Normal",
 		"Many",
@@ -16004,42 +16327,42 @@ var Wf = Mo(Uf), Gf = (e, t, n, r, i, a) => ({
 		max: 11,
 		hint: () => F("admin.gameSettings.flameLevelFogRemovalHint")
 	},
-	Jf("dayTimeDuration", "Time", () => F("admin.gameSettings.dayTimeDuration"), 2, 60, Yf),
-	Jf("nightTimeDuration", "Time", () => F("admin.gameSettings.nightTimeDuration"), 2, 60, Yf),
-	Gf("miningDamageFactor", "Rates", () => F("admin.gameSettings.miningDamageFactor"), .5, 2),
-	Gf("plantGrowthSpeedFactor", "Rates", () => F("admin.gameSettings.plantGrowthSpeedFactor"), .25, 2),
-	Gf("resourceDropStackAmountFactor", "Rates", () => F("admin.gameSettings.resourceDropStackAmountFactor"), .25, 2),
-	Gf("factoryProductionSpeedFactor", "Rates", () => F("admin.gameSettings.factoryProductionSpeedFactor"), .25, 2),
-	Gf("perkUpgradeRecyclingFactor", "Rates", () => F("admin.gameSettings.perkUpgradeRecyclingFactor"), 0, 1),
-	Gf("perkCostFactor", "Rates", () => F("admin.gameSettings.perkCostFactor"), .25, 2),
-	Gf("experienceCombatFactor", "Rates", () => F("admin.gameSettings.experienceCombatFactor"), .25, 2),
-	Gf("experienceMiningFactor", "Rates", () => F("admin.gameSettings.experienceMiningFactor"), 0, 2),
-	Gf("experienceExplorationQuestsFactor", "Rates", () => F("admin.gameSettings.experienceExplorationQuestsFactor"), .25, 2),
-	qf("aggroPoolAmount", "Enemies", () => F("admin.gameSettings.aggroPoolAmount"), [
+	Fp("dayTimeDuration", "Time", () => F("admin.gameSettings.dayTimeDuration"), 2, 60, Ip),
+	Fp("nightTimeDuration", "Time", () => F("admin.gameSettings.nightTimeDuration"), 2, 60, Ip),
+	Mp("miningDamageFactor", "Rates", () => F("admin.gameSettings.miningDamageFactor"), .5, 2),
+	Mp("plantGrowthSpeedFactor", "Rates", () => F("admin.gameSettings.plantGrowthSpeedFactor"), .25, 2),
+	Mp("resourceDropStackAmountFactor", "Rates", () => F("admin.gameSettings.resourceDropStackAmountFactor"), .25, 2),
+	Mp("factoryProductionSpeedFactor", "Rates", () => F("admin.gameSettings.factoryProductionSpeedFactor"), .25, 2),
+	Mp("perkUpgradeRecyclingFactor", "Rates", () => F("admin.gameSettings.perkUpgradeRecyclingFactor"), 0, 1),
+	Mp("perkCostFactor", "Rates", () => F("admin.gameSettings.perkCostFactor"), .25, 2),
+	Mp("experienceCombatFactor", "Rates", () => F("admin.gameSettings.experienceCombatFactor"), .25, 2),
+	Mp("experienceMiningFactor", "Rates", () => F("admin.gameSettings.experienceMiningFactor"), 0, 2),
+	Mp("experienceExplorationQuestsFactor", "Rates", () => F("admin.gameSettings.experienceExplorationQuestsFactor"), .25, 2),
+	Pp("aggroPoolAmount", "Enemies", () => F("admin.gameSettings.aggroPoolAmount"), [
 		"Few",
 		"Normal",
 		"Many",
 		"Extreme"
 	]),
-	Gf("enemyDamageFactor", "Enemies", () => F("admin.gameSettings.enemyDamageFactor"), .25, 2.5),
-	Gf("enemyHealthFactor", "Enemies", () => F("admin.gameSettings.enemyHealthFactor"), .25, 4),
-	Gf("enemyStaminaFactor", "Enemies", () => F("admin.gameSettings.enemyStaminaFactor"), .5, 2),
-	Gf("enemyPerceptionRangeFactor", "Enemies", () => F("admin.gameSettings.enemyPerceptionRangeFactor"), .5, 2),
-	Gf("bossDamageFactor", "Enemies", () => F("admin.gameSettings.bossDamageFactor"), .2, 5),
-	Gf("bossHealthFactor", "Enemies", () => F("admin.gameSettings.bossHealthFactor"), .2, 4),
-	Gf("threatBonus", "Enemies", () => F("admin.gameSettings.threatBonus"), .25, 4),
-	Kf("pacifyAllEnemies", "Enemies", () => F("admin.gameSettings.pacifyAllEnemies"), () => F("admin.gameSettings.pacifyAllEnemiesHint")),
-	qf("curseModifier", "Enemies", () => F("admin.gameSettings.curseModifier"), [
+	Mp("enemyDamageFactor", "Enemies", () => F("admin.gameSettings.enemyDamageFactor"), .25, 2.5),
+	Mp("enemyHealthFactor", "Enemies", () => F("admin.gameSettings.enemyHealthFactor"), .25, 4),
+	Mp("enemyStaminaFactor", "Enemies", () => F("admin.gameSettings.enemyStaminaFactor"), .5, 2),
+	Mp("enemyPerceptionRangeFactor", "Enemies", () => F("admin.gameSettings.enemyPerceptionRangeFactor"), .5, 2),
+	Mp("bossDamageFactor", "Enemies", () => F("admin.gameSettings.bossDamageFactor"), .2, 5),
+	Mp("bossHealthFactor", "Enemies", () => F("admin.gameSettings.bossHealthFactor"), .2, 4),
+	Mp("threatBonus", "Enemies", () => F("admin.gameSettings.threatBonus"), .25, 4),
+	Np("pacifyAllEnemies", "Enemies", () => F("admin.gameSettings.pacifyAllEnemies"), () => F("admin.gameSettings.pacifyAllEnemiesHint")),
+	Pp("curseModifier", "Enemies", () => F("admin.gameSettings.curseModifier"), [
 		"Easy",
 		"Normal",
 		"Hard"
 	]),
-	qf("tamingStartleRepercussion", "Other", () => F("admin.gameSettings.tamingStartleRepercussion"), [
+	Pp("tamingStartleRepercussion", "Other", () => F("admin.gameSettings.tamingStartleRepercussion"), [
 		"KeepProgress",
 		"LoseSomeProgress",
 		"LoseAllProgress"
 	]),
-	qf("fishingDifficulty", "Other", () => F("admin.gameSettings.fishingDifficulty"), [
+	Pp("fishingDifficulty", "Other", () => F("admin.gameSettings.fishingDifficulty"), [
 		"VeryEasy",
 		"Easy",
 		"Normal",
@@ -16047,7 +16370,7 @@ var Wf = Mo(Uf), Gf = (e, t, n, r, i, a) => ({
 		"VeryHard"
 	])
 ];
-function Zf(e) {
+function Rp(e) {
 	switch (e) {
 		case "Player": return F("admin.gameSettings.group.player");
 		case "Survival": return F("admin.gameSettings.group.survival");
@@ -16059,7 +16382,7 @@ function Zf(e) {
 		default: return e;
 	}
 }
-function Qf(e) {
+function zp(e) {
 	switch (e) {
 		case "AddBackpackMaterials": return F("admin.gameSettings.option.addBackpackMaterials");
 		case "Everything": return F("admin.gameSettings.option.everything");
@@ -16082,11 +16405,11 @@ function Qf(e) {
 		default: return String(e).replace(/([a-z])([A-Z])/g, "$1 $2").replace(/^./, (e) => e.toUpperCase());
 	}
 }
-var $f = 6e10;
-function ep(e, t) {
+var Bp = 6e10;
+function Vp(e, t) {
 	return !t || Object.keys(t).length === 0 ? e : e.filter((e) => e.key in t);
 }
-function tp(e, t) {
+function Hp(e, t) {
 	if (!t || !Number.isFinite(t.min) || !Number.isFinite(t.max) || t.min > t.max) return e;
 	if (e.kind === "factor") {
 		let n = (e) => Math.round(e * 1e6) / 1e6;
@@ -16097,7 +16420,7 @@ function tp(e, t) {
 		};
 	}
 	if (e.kind === "int" || e.kind === "minutes") {
-		let n = e.kind === "minutes" ? $f : 1, r = Math.ceil(t.min / n - 1e-9), i = Math.floor(t.max / n + 1e-9);
+		let n = e.kind === "minutes" ? Bp : 1, r = Math.ceil(t.min / n - 1e-9), i = Math.floor(t.max / n + 1e-9);
 		return r <= i ? {
 			...e,
 			min: r,
@@ -16106,7 +16429,7 @@ function tp(e, t) {
 	}
 	return e;
 }
-function np(e, t, n) {
+function Up(e, t, n) {
 	let { min: r = 0, max: i = 0 } = e, a = e.label();
 	switch (e.kind) {
 		case "bool": return typeof t == "boolean" ? { value: t } : { error: F("admin.gameSettings.errOnOff", { label: a }) };
@@ -16128,12 +16451,12 @@ function np(e, t, n) {
 		}) } : { value: Math.round(t * 1e3) / 1e3 };
 	}
 }
-var rp = (e, t) => e.kind === "minutes" && typeof t == "number" ? Math.round(t / $f) : t, ip = () => void 0;
-function ap() {
-	let e = Zo(), t = (Zt().useWorldReset ?? ip)(e);
-	return /* @__PURE__ */ M(op, { reset: t });
+var Wp = (e, t) => e.kind === "minutes" && typeof t == "number" ? Math.round(t / Bp) : t, Gp = () => void 0;
+function Kp() {
+	let e = Zo(), t = (Zt().useWorldReset ?? Gp)(e);
+	return /* @__PURE__ */ M(qp, { reset: t });
 }
-function op({ reset: e, open: t = !1 }) {
+function qp({ reset: e, open: t = !1 }) {
 	let n = I(), [r, i] = w(t), [a, o] = w(!0);
 	return e ? e.kind === "local" ? /* @__PURE__ */ N(U, {
 		title: n("admin.world.reset.title"),
@@ -16196,35 +16519,35 @@ function op({ reset: e, open: t = !1 }) {
 	}) : null;
 }
 // src/admin/pages/AdminWorldPage.tsx
-function sp() {
+function Jp() {
 	let e = I();
 	return /* @__PURE__ */ N(mo, { children: [
 		/* @__PURE__ */ M(Pi, {
 			title: e("admin.world.title"),
 			sub: e("admin.world.sub")
 		}),
-		/* @__PURE__ */ M(Cd, {}),
+		/* @__PURE__ */ M(df, {}),
 		/* @__PURE__ */ N("div", {
 			className: "k-grid k-grid-2",
 			children: [/* @__PURE__ */ M(No, {
 				ops: ["time_get", "time_set"],
 				what: e("admin.world.timeOfDay"),
-				children: /* @__PURE__ */ M(up, {})
+				children: /* @__PURE__ */ M(Zp, {})
 			}), /* @__PURE__ */ M(No, {
 				ops: "broadcast",
 				what: e("admin.world.broadcast"),
-				children: /* @__PURE__ */ M(dp, {})
+				children: /* @__PURE__ */ M(Qp, {})
 			})]
 		}),
 		/* @__PURE__ */ M(No, {
 			ops: ["settings_get", "settings_set"],
 			what: e("admin.world.liveSettings"),
-			children: /* @__PURE__ */ M(fp, {})
+			children: /* @__PURE__ */ M($p, {})
 		}),
-		/* @__PURE__ */ M(ap, {})
+		/* @__PURE__ */ M(Kp, {})
 	] });
 }
-var cp = [
+var Yp = [
 	6,
 	9,
 	12,
@@ -16232,7 +16555,7 @@ var cp = [
 	22,
 	0
 ];
-function lp(e, t) {
+function Xp(e, t) {
 	switch (e) {
 		case 6: return t("admin.world.dawn");
 		case 9: return t("admin.world.morning");
@@ -16242,7 +16565,7 @@ function lp(e, t) {
 		default: return t("admin.world.midnight");
 	}
 }
-function up() {
+function Zp() {
 	let e = I(), t = Zo(), n = l(), r = z("time_get", {}, { refetchInterval: 4e3 }), i = R("time_set", {
 		onSuccess: (r) => {
 			n.setQueriesData({ queryKey: [
@@ -16284,7 +16607,7 @@ function up() {
 						children: m?.clock ?? "--:--"
 					}), /* @__PURE__ */ M("div", {
 						className: "k-row",
-						children: cp.map((t) => /* @__PURE__ */ M(H, {
+						children: Yp.map((t) => /* @__PURE__ */ M(H, {
 							size: "s",
 							variant: "secondary",
 							disabled: i.isPending,
@@ -16292,7 +16615,7 @@ function up() {
 								hours: t,
 								...f
 							}),
-							children: lp(t, e)
+							children: Xp(t, e)
 						}, t))
 					})]
 				}),
@@ -16349,7 +16672,7 @@ function up() {
 		})
 	});
 }
-function dp() {
+function Qp() {
 	let e = I(), [t, n] = w(""), r = R("broadcast", {
 		onSuccess: (t) => {
 			X(e("admin.world.sentTo", { count: t.delivered })), n("");
@@ -16391,16 +16714,16 @@ function dp() {
 		})
 	});
 }
-function fp() {
+function $p() {
 	let e = I(), t = Zo(), n = l(), r = z("settings_get", {}, { staleTime: 1e4 }), [i, a] = w(/* @__PURE__ */ new Set()), [o, s] = w({}), c = R("settings_set"), u = R("settings_save", {
 		onSuccess: () => X(e("admin.world.savedConfig")),
 		onError: (e) => Z(e)
 	}), d = L("settings_save"), f = r.data?.ranges, p = r.data?.values, m = x(() => {
 		let e = /* @__PURE__ */ new Map();
-		for (let t of ep(Xf, p).map((e) => tp(e, f?.[e.key]))) e.set(t.group, [...e.get(t.group) ?? [], t]);
+		for (let t of Vp(Lp, p).map((e) => Hp(e, f?.[e.key]))) e.set(t.group, [...e.get(t.group) ?? [], t]);
 		return [...e.entries()];
 	}, [f, p]), h = r.data?.values ?? {}, g = (r, i) => {
-		let o = np(r, r.kind === "minutes" && typeof i == "number" ? Math.round(i) * $f : r.kind === "int" && typeof i == "number" ? Math.round(i) : i, h[r.key]);
+		let o = Up(r, r.kind === "minutes" && typeof i == "number" ? Math.round(i) * Bp : r.kind === "int" && typeof i == "number" ? Math.round(i) : i, h[r.key]);
 		if (o.error) return s((e) => ({
 			...e,
 			[r.key]: o.error
@@ -16422,7 +16745,7 @@ function fp() {
 					}
 				}), X(e("admin.world.settingNow", {
 					label: r.label(),
-					value: r.kind === "minutes" ? e("admin.world.minutesValue", { n: Math.round(Number(i.after) / $f) }) : Qf(String(i.after))
+					value: r.kind === "minutes" ? e("admin.world.minutesValue", { n: Math.round(Number(i.after) / Bp) }) : zp(String(i.after))
 				}));
 			},
 			onError: (e) => s((t) => ({
@@ -16482,10 +16805,10 @@ function fp() {
 							letterSpacing: ".08em",
 							fontSize: 11
 						},
-						children: Zf(e)
+						children: Rp(e)
 					}), /* @__PURE__ */ M("div", {
 						className: "ka-setting-group",
-						children: t.map((e) => /* @__PURE__ */ M(pp, {
+						children: t.map((e) => /* @__PURE__ */ M(em, {
 							spec: e,
 							value: h[e.key],
 							busy: i.has(e.key),
@@ -16498,7 +16821,7 @@ function fp() {
 		]
 	});
 }
-function pp({ spec: e, value: t, busy: n, error: r, onChange: i }) {
+function em({ spec: e, value: t, busy: n, error: r, onChange: i }) {
 	let a = I(), o = e.label(), s = /* @__PURE__ */ N("div", {
 		className: "ka-setting-lbl",
 		children: [/* @__PURE__ */ M("b", { children: o }), r ? /* @__PURE__ */ M("small", {
@@ -16529,11 +16852,11 @@ function pp({ spec: e, value: t, busy: n, error: r, onChange: i }) {
 			disabled: n,
 			options: r.map((e) => ({
 				value: e,
-				label: Qf(e)
+				label: zp(e)
 			}))
 		});
 	} else {
-		let r = Number(rp(e, t)), a = e.kind === "factor" ? .05 : 1;
+		let r = Number(Wp(e, t)), a = e.kind === "factor" ? .05 : 1;
 		c = /* @__PURE__ */ M(Bi, {
 			"aria-label": o,
 			value: r,
@@ -16550,34 +16873,34 @@ function pp({ spec: e, value: t, busy: n, error: r, onChange: i }) {
 		children: [s, c]
 	});
 }
-var mp = Mo(sp), hp = ["server_stats", "combat_tally"], gp = ["tally"];
-function _p(e) {
+var tm = Mo(Jp), nm = ["server_stats", "combat_tally"], rm = ["tally"];
+function im(e) {
 	return {
 		serverStats: () => e("server_stats"),
 		combatTally: () => e("combat_tally"),
 		combatTallyReset: () => e("combat_tally", { reset: !0 })
 	};
 }
-function vp(e) {
+function am(e) {
 	let t = In(e);
-	return x(() => _p(t), [t]);
+	return x(() => im(t), [t]);
 }
-var yp = /* @__PURE__ */ new Map();
-function bp(e, t) {
+var om = /* @__PURE__ */ new Map();
+function sm(e, t) {
 	let n = Mn(t), r = Fn(n), i = r.status === "ready" ? r.session : null, a = !!i?.topics.includes(e) && fi(e), [o, s] = w(null);
 	return v(() => {
 		if (s(null), !i || !a) return;
 		let t = Xt();
 		if (!t) return;
-		let r = `${i.session}\u0000${e}`, o = yp.get(r) ?? 0;
-		yp.set(r, o + 1), o === 0 && t.subscribe(i.session, e).catch(() => yp.delete(r));
+		let r = `${i.session}\u0000${e}`, o = om.get(r) ?? 0;
+		om.set(r, o + 1), o === 0 && t.subscribe(i.session, e).catch(() => om.delete(r));
 		let c = yn((t, r, i) => {
 			t === n && r === e && i && typeof i == "object" && s(i);
 		});
 		return () => {
 			c();
-			let n = (yp.get(r) ?? 1) - 1;
-			n > 0 ? yp.set(r, n) : (yp.delete(r), t.unsubscribe(i.session, e).catch(() => void 0));
+			let n = (om.get(r) ?? 1) - 1;
+			n > 0 ? om.set(r, n) : (om.delete(r), t.unsubscribe(i.session, e).catch(() => void 0));
 		};
 	}, [
 		n,
@@ -16586,8 +16909,8 @@ function bp(e, t) {
 		e
 	]), o;
 }
-var xp = (e) => bp("tally", e), Sp = (e) => bp("metrics", e), Cp = (e) => e.dealtCreatures + e.dealtPlayers, wp = (e) => e.deaths > 0 ? (e.kills + e.playerKills) / e.deaths : e.kills + e.playerKills;
-function Tp(e) {
+var cm = (e) => sm("tally", e), lm = (e) => sm("metrics", e), um = (e) => e.dealtCreatures + e.dealtPlayers, dm = (e) => e.deaths > 0 ? (e.kills + e.playerKills) / e.deaths : e.kills + e.playerKills;
+function fm(e) {
 	let t = (t) => e.reduce((e, n) => e + t(n), 0);
 	return {
 		players: e.length,
@@ -16599,11 +16922,11 @@ function Tp(e) {
 		deaths: t((e) => e.deaths)
 	};
 }
-function Ep(e, t) {
+function pm(e, t) {
 	return [...e?.rows ?? t ?? []];
 }
 // src/admin/pages/CombatTally.tsx
-function Dp(e = 640) {
+function mm(e = 640) {
 	let [t, n] = w(() => typeof matchMedia == "function" && matchMedia(`(max-width: ${e}px)`).matches);
 	return v(() => {
 		if (typeof matchMedia != "function") return;
@@ -16611,9 +16934,9 @@ function Dp(e = 640) {
 		return t.addEventListener("change", r), () => t.removeEventListener("change", r);
 	}, [e]), t;
 }
-var Op = (e) => Number(e).toLocaleString(Ft() ?? "en-US"), kp = (e) => wp(e).toLocaleString(Ft() ?? "en-US", { maximumFractionDigits: 1 });
-function Ap() {
-	let e = I(), t = l(), n = Dp(), r = z("combat_tally", {}, { staleTime: 1e4 }), i = xp(), [a, o] = w(null), s = i && i !== a ? i : null, c = Ep(s, r.data), u = s?.since ?? c[0]?.since, d = Tp(c), f = R("combat_tally", {
+var hm = (e) => Number(e).toLocaleString(Ft() ?? "en-US"), gm = (e) => dm(e).toLocaleString(Ft() ?? "en-US", { maximumFractionDigits: 1 });
+function _m() {
+	let e = I(), t = l(), n = mm(), r = z("combat_tally", {}, { staleTime: 1e4 }), i = cm(), [a, o] = w(null), s = i && i !== a ? i : null, c = pm(s, r.data), u = s?.since ?? c[0]?.since, d = fm(c), f = R("combat_tally", {
 		onSuccess: (n) => {
 			o(i), X(e("kwDeck.tally.resetDone")), t.setQueriesData({ predicate: (e) => e.queryKey[0] === "admin" && e.queryKey[2] === "combat_tally" }, n);
 		},
@@ -16633,7 +16956,7 @@ function Ap() {
 		sort: (e, t) => n(e) - n(t),
 		render: (e) => /* @__PURE__ */ M("span", {
 			className: "k-mono",
-			children: Op(n(e))
+			children: hm(n(e))
 		})
 	});
 	return /* @__PURE__ */ M(U, {
@@ -16653,24 +16976,24 @@ function Ap() {
 				c.length ? /* @__PURE__ */ N(xo, { children: [
 					/* @__PURE__ */ M(bo, {
 						k: e("kwDeck.tally.players"),
-						v: Op(d.players)
+						v: hm(d.players)
 					}),
 					/* @__PURE__ */ M(bo, {
 						k: e("kwDeck.tally.dealtCreatures"),
-						v: Op(d.dealtCreatures)
+						v: hm(d.dealtCreatures)
 					}),
 					/* @__PURE__ */ M(bo, {
 						k: e("kwDeck.tally.dealtPlayers"),
-						v: Op(d.dealtPlayers)
+						v: hm(d.dealtPlayers)
 					}),
 					/* @__PURE__ */ M(bo, {
 						k: e("kwDeck.tally.kills"),
-						v: Op(d.kills + d.playerKills),
-						s: d.playerKills ? e("kwDeck.tally.ofPlayers", { n: Op(d.playerKills) }) : void 0
+						v: hm(d.kills + d.playerKills),
+						s: d.playerKills ? e("kwDeck.tally.ofPlayers", { n: hm(d.playerKills) }) : void 0
 					}),
 					/* @__PURE__ */ M(bo, {
 						k: e("kwDeck.tally.deaths"),
-						v: Op(d.deaths)
+						v: hm(d.deaths)
 					})
 				] }) : null,
 				r.error && !c.length ? /* @__PURE__ */ M("div", {
@@ -16695,7 +17018,7 @@ function Ap() {
 									children: t.name || e("admin.players.unknown")
 								})
 							},
-							m("dealt", e("kwDeck.tally.colDealt"), Cp, "72px"),
+							m("dealt", e("kwDeck.tally.colDealt"), um, "72px"),
 							m("kills", e("kwDeck.tally.colKills"), (e) => e.kills + e.playerKills, "58px"),
 							m("deaths", e("kwDeck.tally.colDeaths"), (e) => e.deaths, "64px")
 						] : [
@@ -16709,7 +17032,7 @@ function Ap() {
 									id: t.steamId
 								})
 							},
-							m("dealt", e("kwDeck.tally.colDealt"), Cp, "84px"),
+							m("dealt", e("kwDeck.tally.colDealt"), um, "84px"),
 							m("dealtCreatures", e("kwDeck.tally.colDealtCreatures"), (e) => e.dealtCreatures, "104px"),
 							m("dealtPlayers", e("kwDeck.tally.colDealtPlayers"), (e) => e.dealtPlayers, "92px"),
 							m("taken", e("kwDeck.tally.colTaken"), (e) => e.taken, "78px"),
@@ -16721,10 +17044,10 @@ function Ap() {
 								header: e("kwDeck.tally.colKd"),
 								width: "62px",
 								align: "right",
-								sort: (e, t) => wp(e) - wp(t),
+								sort: (e, t) => dm(e) - dm(t),
 								render: (e) => /* @__PURE__ */ M("span", {
 									className: "k-mono",
-									children: kp(e)
+									children: gm(e)
 								})
 							}
 						],
@@ -16743,7 +17066,7 @@ function Ap() {
 	});
 }
 // src/admin/pages/AdminCombatPage.tsx
-function jp(e) {
+function vm(e) {
 	switch (e) {
 		case "Game": return F("admin.combat.originGame");
 		case "Kiln": return F("admin.combat.originKiln");
@@ -16751,14 +17074,14 @@ function jp(e) {
 		default: return e;
 	}
 }
-function Mp() {
+function ym() {
 	let e = I(), t = Fn().state?.players ?? [], n = V("combat_tally"), [r, i] = w("tools"), a = n && r === "tally";
 	return /* @__PURE__ */ N(mo, { children: [
 		/* @__PURE__ */ M(Pi, {
 			title: e("admin.combat.title"),
 			sub: e("admin.combat.sub")
 		}),
-		/* @__PURE__ */ M(Cd, {}),
+		/* @__PURE__ */ M(df, {}),
 		n ? /* @__PURE__ */ M(ja, {
 			"aria-label": e("admin.combat.title"),
 			value: r,
@@ -16771,7 +17094,7 @@ function Mp() {
 				label: e("kwDeck.tally.tabTally")
 			}]
 		}) : null,
-		a ? /* @__PURE__ */ M(Ap, {}) : null,
+		a ? /* @__PURE__ */ M(_m, {}) : null,
 		a ? null : /* @__PURE__ */ N(No, {
 			ops: [
 				"health",
@@ -16785,7 +17108,7 @@ function Mp() {
 				sub: e("admin.combat.inWorldSub"),
 				children: t.length ? /* @__PURE__ */ M("div", {
 					className: "ka-list",
-					children: t.map((e) => /* @__PURE__ */ M(Np, { p: e }, e.entity))
+					children: t.map((e) => /* @__PURE__ */ M(bm, { p: e }, e.entity))
 				}) : /* @__PURE__ */ M(J, {
 					title: e("admin.combat.nobody"),
 					hint: e("admin.combat.nobodyHint")
@@ -16793,17 +17116,17 @@ function Mp() {
 			}), /* @__PURE__ */ N("div", {
 				className: "k-grid k-grid-2",
 				style: { alignItems: "start" },
-				children: [/* @__PURE__ */ M(Pp, {}), /* @__PURE__ */ M(Fp, { players: t })]
+				children: [/* @__PURE__ */ M(xm, {}), /* @__PURE__ */ M(Sm, { players: t })]
 			})]
 		}),
-		a ? null : /* @__PURE__ */ M(Ip, {}),
+		a ? null : /* @__PURE__ */ M(Cm, {}),
 		a ? null : /* @__PURE__ */ M("div", {
 			className: "k-hint",
 			children: e("admin.combat.footHint")
 		})
 	] });
 }
-function Np({ p: e }) {
+function bm({ p: e }) {
 	let t = I(), n = Q(e), r = R("heal", {
 		onSuccess: (e) => X(t("admin.combat.healed", {
 			name: n,
@@ -16889,7 +17212,7 @@ function Np({ p: e }) {
 		]
 	});
 }
-function Pp() {
+function xm() {
 	let e = I(), [t, n] = w(null), [r, i] = w(50), a = L("damage"), o = z("health", { entity: t ?? 0 }, {
 		enabled: t != null && t >= 1,
 		refetchInterval: 3e3
@@ -17002,8 +17325,8 @@ function Pp() {
 		})
 	});
 }
-function Fp({ players: e }) {
-	let t = I(), n = Tf(), [r, i] = w(""), a = r || (e[0] ? `p:${e[0].entity}` : "coords"), [o, s] = w(Bo(null)), [c, l] = w(80), [u, d] = w(null), f = z("enemies", u ?? {}, {
+function Sm({ players: e }) {
+	let t = I(), n = fp(), [r, i] = w(""), a = r || (e[0] ? `p:${e[0].entity}` : "coords"), [o, s] = w(Bo(null)), [c, l] = w(80), [u, d] = w(null), f = z("enemies", u ?? {}, {
 		enabled: !!u,
 		refetchInterval: 5e3
 	}), p = () => {
@@ -17092,7 +17415,7 @@ function Fp({ players: e }) {
 							header: t("admin.spawn.creature"),
 							render: (e) => e.name ? /* @__PURE__ */ M("span", {
 								title: e.name,
-								children: /* @__PURE__ */ M($u, { label: n(e.name) })
+								children: /* @__PURE__ */ M(Bd, { label: n(e.name) })
 							}) : /* @__PURE__ */ M("span", {
 								className: "k-mono k-muted",
 								children: e.guid ?? "?"
@@ -17114,7 +17437,7 @@ function Fp({ players: e }) {
 		})
 	});
 }
-function Ip() {
+function Cm() {
 	let e = I(), t = [...Jn(Zo()).deaths].reverse().slice(0, 200);
 	return /* @__PURE__ */ M(U, {
 		title: e("admin.combat.deaths"),
@@ -17146,14 +17469,14 @@ function Ip() {
 					header: e("admin.combat.killedBy"),
 					render: (t) => t.killerKind === "none" || !t.killer && !t.killerName ? /* @__PURE__ */ M("span", {
 						className: "k-muted",
-						children: e("admin.combat.nobodyKiller", { origin: jp(t.origin) ?? "?" })
+						children: e("admin.combat.nobodyKiller", { origin: vm(t.origin) ?? "?" })
 					}) : /* @__PURE__ */ N("span", {
 						className: "ka-death-killer",
 						children: [
-							t.killerName ? Ku(t.killerName) ? /* @__PURE__ */ M("span", {
+							t.killerName ? Nd(t.killerName) ? /* @__PURE__ */ M("span", {
 								title: t.killerName,
-								children: /* @__PURE__ */ M($u, { label: {
-									name: qu(t.killerName),
+								children: /* @__PURE__ */ M(Bd, { label: {
+									name: Pd(t.killerName),
 									guess: !0
 								} })
 							}) : t.killerName : e("admin.combat.entityLower", { entity: String(t.killer) }),
@@ -17164,7 +17487,7 @@ function Ip() {
 							}) : null,
 							t.origin && t.origin !== "Game" ? /* @__PURE__ */ M("span", {
 								className: "k-muted",
-								children: jp(t.origin)
+								children: vm(t.origin)
 							}) : null
 						]
 					})
@@ -17186,9 +17509,9 @@ function Ip() {
 		})
 	});
 }
-var Lp = Mo(Mp);
+var wm = Mo(ym);
 // src/admin/pick/EntryPicker.tsx
-function Rp(e, t) {
+function Tm(e, t) {
 	let n = t || e.display || (e.displayNameDerived ? void 0 : e.displayName);
 	return {
 		...e,
@@ -17196,12 +17519,12 @@ function Rp(e, t) {
 		display: n
 	};
 }
-var zp = [
+var Em = [
 	"items",
 	"recipes",
 	"loot",
 	"drops"
-], Bp = [
+], Dm = [
 	"templates",
 	"arsenals",
 	"sequences",
@@ -17209,8 +17532,8 @@ var zp = [
 	"perks",
 	"skills",
 	"items"
-], Vp = (e, t) => `${e}/${t}`;
-function Hp(e, t, n = [...zp, ...Bp]) {
+], Om = (e, t) => `${e}/${t}`;
+function km(e, t, n = [...Em, ...Dm]) {
 	let r = e.trim();
 	if (!r) return null;
 	let i = r.indexOf("/");
@@ -17222,11 +17545,11 @@ function Hp(e, t, n = [...zp, ...Bp]) {
 		name: r
 	};
 }
-var Up = (e) => e.icon ?? (e.kind === "items" ? e.name : null);
-function Wp(e, t, n = {}) {
-	let r = Qu(e, n), i = [];
-	return e.category && !/^\d+$/.test(e.category) && i.push({ label: fd(e.category) }), e.rarity && !/^\d+$/.test(e.rarity) && (e.gear || e.rarity !== "Common") && i.push({
-		label: ud(e.rarity),
+var Am = (e) => e.icon ?? (e.kind === "items" ? e.name : null);
+function jm(e, t, n = {}) {
+	let r = zd(e, n), i = [];
+	return e.category && !/^\d+$/.test(e.category) && i.push({ label: $d(e.category) }), e.rarity && !/^\d+$/.test(e.rarity) && (e.gear || e.rarity !== "Common") && i.push({
+		label: Zd(e.rarity),
 		tone: e.rarity === "Common" ? "idle" : e.rarity === "Legendary" ? "gold" : "info"
 	}), e.modified && i.push({
 		label: F("admin.gameData.changed"),
@@ -17235,38 +17558,38 @@ function Wp(e, t, n = {}) {
 		label: F("admin.gameData.clone"),
 		tone: "info"
 	}), {
-		id: Vp(e.kind, e.name),
+		id: Om(e.kind, e.name),
 		name: r.name,
 		guess: r.guess,
 		ref: e.id ? `${e.name} · ${e.id}` : e.name,
 		tags: i,
 		group: t(e.kind),
-		tone: ld(e.rarity),
-		icon: Up(e),
+		tone: Xd(e.rarity),
+		icon: Am(e),
 		keywords: `${e.guid ?? ""} ${e.display ?? ""}`,
 		aliases: e.id ? [e.name, e.id] : [e.name],
 		data: e
 	};
 }
-function Gp(e, t, n = {}) {
-	return e.map((e) => Wp(e, t, n));
+function Mm(e, t, n = {}) {
+	return e.map((e) => jm(e, t, n));
 }
-function Kp({ hit: e, size: t = 38 }) {
-	let n = Up(e);
-	return n ? /* @__PURE__ */ M(ju, {
+function Nm({ hit: e, size: t = 38 }) {
+	let n = Am(e);
+	return n ? /* @__PURE__ */ M(Cl, {
 		name: n,
 		size: t,
 		rarity: e.rarity,
 		category: e.category ?? (e.kind === "recipes" ? "recipes" : null)
-	}) : /* @__PURE__ */ M(Au, {
+	}) : /* @__PURE__ */ M(Sl, {
 		size: t,
 		kind: e.kind,
-		edge: ku(e.rarity)
+		edge: xl(e.rarity)
 	});
 }
-var qp = (e) => e.data ? /* @__PURE__ */ M(Kp, { hit: e.data }) : null;
-function Jp({ kinds: e, hits: t, has: n, loading: r, minChars: i, onText: a, value: o, onChange: s, only: c, label: l, ...u }) {
-	let d = I(), f = od(), p = zo(), m = x(() => Gp(t, l, {
+var Pm = (e) => e.data ? /* @__PURE__ */ M(Nm, { hit: e.data }) : null;
+function Fm({ kinds: e, hits: t, has: n, loading: r, minChars: i, onText: a, value: o, onChange: s, only: c, label: l, ...u }) {
+	let d = I(), f = qd(), p = zo(), m = x(() => Mm(t, l, {
 		game: f,
 		mod: p
 	}), [
@@ -17275,7 +17598,7 @@ function Jp({ kinds: e, hits: t, has: n, loading: r, minChars: i, onText: a, val
 		f,
 		p,
 		d
-	]), h = x(() => o ? Wp(o.hit ?? {
+	]), h = x(() => o ? jm(o.hit ?? {
 		kind: o.kind,
 		id: "",
 		name: o.name
@@ -17289,9 +17612,9 @@ function Jp({ kinds: e, hits: t, has: n, loading: r, minChars: i, onText: a, val
 		p,
 		d
 	]), g = c ?? o?.kind ?? e[0];
-	return /* @__PURE__ */ M(vu, {
+	return /* @__PURE__ */ M(Dd, {
 		...u,
-		value: o ? Vp(o.kind, o.name) : "",
+		value: o ? Om(o.kind, o.name) : "",
 		selected: h,
 		options: m,
 		ranked: !0,
@@ -17302,49 +17625,49 @@ function Jp({ kinds: e, hits: t, has: n, loading: r, minChars: i, onText: a, val
 			kind: n.data.kind,
 			name: n.data.name,
 			hit: n.data
-		} : Hp(t, g, e), n?.data),
-		renderIcon: qp,
+		} : km(t, g, e), n?.data),
+		renderIcon: Pm,
 		unavailable: !n,
 		rawPlaceholder: d("admin.pick.entry.raw")
 	});
 }
-function Yp(e) {
+function Im(e) {
 	let [t, n] = w(""), r = Ao(t.trim(), 200), i = L("content_search"), a = (t) => i && r.length >= 2 && (!e.only || e.only === t), o = z("content_search", {
-		kind: zp[0],
+		kind: Em[0],
 		q: r,
 		limit: 12
 	}, {
-		enabled: a(zp[0]),
+		enabled: a(Em[0]),
 		staleTime: 3e4
 	}), s = z("content_search", {
-		kind: zp[1],
+		kind: Em[1],
 		q: r,
 		limit: 12
 	}, {
-		enabled: a(zp[1]),
+		enabled: a(Em[1]),
 		staleTime: 3e4
 	}), c = z("content_search", {
-		kind: zp[2],
+		kind: Em[2],
 		q: r,
 		limit: 12
 	}, {
-		enabled: a(zp[2]),
+		enabled: a(Em[2]),
 		staleTime: 3e4
 	}), l = z("content_search", {
-		kind: zp[3],
+		kind: Em[3],
 		q: r,
 		limit: 12
 	}, {
-		enabled: a(zp[3]),
+		enabled: a(Em[3]),
 		staleTime: 3e4
 	}), u = [
 		o,
 		s,
 		c,
 		l
-	], d = x(() => r.length >= 2 ? u.flatMap((e, t) => a(zp[t]) ? (e.data ?? []).map((e) => ({
+	], d = x(() => r.length >= 2 ? u.flatMap((e, t) => a(Em[t]) ? (e.data ?? []).map((e) => ({
 		...e,
-		kind: zp[t]
+		kind: Em[t]
 	})) : []) : [], [
 		o.data,
 		s.data,
@@ -17354,9 +17677,9 @@ function Yp(e) {
 		e.only,
 		i
 	]);
-	return /* @__PURE__ */ M(Jp, {
+	return /* @__PURE__ */ M(Fm, {
 		...e,
-		kinds: zp,
+		kinds: Em,
 		hits: d,
 		has: i,
 		minChars: 2,
@@ -17364,8 +17687,8 @@ function Yp(e) {
 		loading: r !== t.trim() || u.some((e) => e.isFetching)
 	});
 }
-function Xp(e) {
-	let [t, n] = w(""), r = Ao(t.trim(), 200), i = L("gamedata_search"), a = Bp, o = (t) => i && (!e.only || e.only === t), s = e.only ? 60 : 8, c = z("gamedata_search", {
+function Lm(e) {
+	let [t, n] = w(""), r = Ao(t.trim(), 200), i = L("gamedata_search"), a = Dm, o = (t) => i && (!e.only || e.only === t), s = e.only ? 60 : 8, c = z("gamedata_search", {
 		section: a[0],
 		q: r,
 		limit: s
@@ -17422,7 +17745,7 @@ function Xp(e) {
 		f,
 		p,
 		m
-	], g = Cf(), _ = x(() => new Map(g.rows.filter((e) => e.display).map((e) => [e.name.toLowerCase(), e.display])), [g.rows]), v = x(() => h.flatMap((e, t) => o(a[t]) ? (e.data ?? []).map((e) => Rp(e, e.section === "templates" ? _.get(e.name.toLowerCase()) : void 0)) : []), [
+	], g = up(), _ = x(() => new Map(g.rows.filter((e) => e.display).map((e) => [e.name.toLowerCase(), e.display])), [g.rows]), v = x(() => h.flatMap((e, t) => o(a[t]) ? (e.data ?? []).map((e) => Tm(e, e.section === "templates" ? _.get(e.name.toLowerCase()) : void 0)) : []), [
 		c.data,
 		l.data,
 		u.data,
@@ -17434,9 +17757,9 @@ function Xp(e) {
 		i,
 		_
 	]);
-	return /* @__PURE__ */ M(Jp, {
+	return /* @__PURE__ */ M(Fm, {
 		...e,
-		kinds: Bp,
+		kinds: Dm,
 		hits: v,
 		has: i,
 		minChars: 0,
@@ -17445,7 +17768,7 @@ function Xp(e) {
 	});
 }
 // src/admin/pages/AdminCreaturesPage.tsx
-var Zp = () => [{
+var Rm = () => [{
 	id: "",
 	label: F("admin.creatures.anyKind")
 }, ...[
@@ -17456,7 +17779,7 @@ var Zp = () => [{
 ].map((e) => ({
 	id: e,
 	label: F(`admin.pick.creature.kind.${e}`)
-}))], Qp = [
+}))], zm = [
 	"level",
 	"faction",
 	"scale",
@@ -17473,7 +17796,7 @@ var Zp = () => [{
 	"resist:fire",
 	"resist:physical",
 	"resist:magical"
-], $p = [
+], Bm = [
 	"stay",
 	"heal",
 	"moveto",
@@ -17481,7 +17804,7 @@ var Zp = () => [{
 	"guard",
 	"stopguard"
 ];
-function em() {
+function Vm() {
 	let e = I(), t = Po(), [n, r] = w(null), i = z("creature_status", {}, { refetchInterval: 1e4 }).data;
 	return /* @__PURE__ */ N(mo, { children: [
 		/* @__PURE__ */ M(Pi, {
@@ -17492,7 +17815,7 @@ function em() {
 				changes: e("admin.creatures.changeCount", { count: i.layers })
 			}) : e("admin.creatures.subNone")
 		}),
-		/* @__PURE__ */ M(Cd, {}),
+		/* @__PURE__ */ M(df, {}),
 		/* @__PURE__ */ M(No, {
 			ops: [
 				"creature_status",
@@ -17509,11 +17832,11 @@ function em() {
 						gap: 22,
 						minWidth: 0
 					},
-					children: [/* @__PURE__ */ M(nm, {
+					children: [/* @__PURE__ */ M(Um, {
 						players: t,
 						onPick: r,
 						picked: n
-					}), /* @__PURE__ */ M(dm, {
+					}), /* @__PURE__ */ M(Qm, {
 						players: t,
 						onSpawned: r
 					})]
@@ -17523,7 +17846,7 @@ function em() {
 						gap: 12,
 						minWidth: 0
 					},
-					children: [/* @__PURE__ */ M(rm, {
+					children: [/* @__PURE__ */ M(Wm, {
 						entity: n,
 						setEntity: r,
 						players: t
@@ -17536,7 +17859,7 @@ function em() {
 		})
 	] });
 }
-function tm(e) {
+function Hm(e) {
 	let t = I(), [n, r] = w(""), i = n || (e[0] ? `p:${e[0].entity}` : "coords"), [a, o] = w(Bo(null)), s = () => {
 		if (i.startsWith("p:")) return e.find((e) => e.entity === Number(i.slice(2)))?.pos ?? null;
 		let t = Ho(a);
@@ -17561,8 +17884,8 @@ function tm(e) {
 		pos: s
 	};
 }
-function nm({ players: e, onPick: t, picked: n }) {
-	let r = I(), i = Tf(), a = tm(e), [o, s] = w(60), [c, l] = w(null), u = z("creature_near", c ?? {}, {
+function Um({ players: e, onPick: t, picked: n }) {
+	let r = I(), i = fp(), a = Hm(e), [o, s] = w(60), [c, l] = w(null), u = z("creature_near", c ?? {}, {
 		enabled: !!c,
 		refetchInterval: 5e3
 	}), d = () => {
@@ -17638,10 +17961,10 @@ function nm({ players: e, onPick: t, picked: n }) {
 							header: r("admin.spawn.creature"),
 							render: (e) => /* @__PURE__ */ N("span", {
 								className: "ka-item-cell",
-								children: [/* @__PURE__ */ M(Bu, {
+								children: [/* @__PURE__ */ M(Ml, {
 									kind: e.kind,
 									size: 30
-								}), /* @__PURE__ */ M(Pa, { name: /* @__PURE__ */ M($u, {
+								}), /* @__PURE__ */ M(Pa, { name: /* @__PURE__ */ M(Bd, {
 									label: i(e.templateName),
 									rawId: e.templateName
 								}) })]
@@ -17678,11 +18001,11 @@ function nm({ players: e, onPick: t, picked: n }) {
 		})
 	});
 }
-function rm({ entity: e, setEntity: t, players: n }) {
-	let r = I(), i = Tf(), a = z("creature_inspect", { entity: e ?? 0 }, {
+function Wm({ entity: e, setEntity: t, players: n }) {
+	let r = I(), i = fp(), a = z("creature_inspect", { entity: e ?? 0 }, {
 		enabled: e != null && e >= 1,
 		refetchInterval: 4e3
-	}), o = L("creature_set"), s = L("creature_command"), [c, l] = w("level"), [u, d] = w(""), [f, p] = w("stay"), [m, h] = w(null), g = tm(n), _ = R("creature_set", {
+	}), o = L("creature_set"), s = L("creature_command"), [c, l] = w("level"), [u, d] = w(""), [f, p] = w("stay"), [m, h] = w(null), g = Hm(n), _ = R("creature_set", {
 		onSuccess: () => {
 			X(r("admin.creatures.fieldSet", { field: c })), a.refetch();
 		},
@@ -17729,11 +18052,11 @@ function rm({ entity: e, setEntity: t, players: n }) {
 					/* @__PURE__ */ N("div", {
 						className: "ka-inline",
 						children: [
-							/* @__PURE__ */ M(Bu, {
+							/* @__PURE__ */ M(Ml, {
 								kind: b.kind,
 								size: 38
 							}),
-							/* @__PURE__ */ M("span", { children: /* @__PURE__ */ M("b", { children: /* @__PURE__ */ M($u, {
+							/* @__PURE__ */ M("span", { children: /* @__PURE__ */ M("b", { children: /* @__PURE__ */ M(Bd, {
 								label: i(b.templateName),
 								rawId: b.templateName
 							}) }) }),
@@ -17783,9 +18106,9 @@ function rm({ entity: e, setEntity: t, players: n }) {
 								onChange: (e) => {
 									l(e), d("");
 								},
-								options: Qp
+								options: zm
 							}),
-							c === "home" ? g.ui : /* @__PURE__ */ M(lm, {
+							c === "home" ? g.ui : /* @__PURE__ */ M(Xm, {
 								field: c,
 								c: b,
 								value: u,
@@ -17829,11 +18152,11 @@ function rm({ entity: e, setEntity: t, players: n }) {
 								"aria-label": r("admin.creatures.command"),
 								value: f,
 								onChange: p,
-								options: $p,
+								options: Bm,
 								segmentedMax: 6
 							}),
 							f === "moveto" ? g.ui : null,
-							f === "attack" || f === "guard" || f === "stopguard" ? /* @__PURE__ */ M(um, {
+							f === "attack" || f === "guard" || f === "stopguard" ? /* @__PURE__ */ M(Zm, {
 								players: n,
 								value: m,
 								onChange: h
@@ -17877,9 +18200,9 @@ function rm({ entity: e, setEntity: t, players: n }) {
 		})
 	});
 }
-var im = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, am = Math.fround(.01) + 2 ** -30, om = 100 - 2 ** -17, sm = (2 - 2 ** -23) * 2 ** 127, cm = (e) => e.split(",").map((e) => e.trim()).filter((e) => e && e !== "None");
-function lm({ field: e, c: t, value: n, onChange: r }) {
-	let i = I(), a = i("admin.gameData.value"), o = Cf(), s = x(() => [...new Set(o.rows.map((e) => e.faction).filter((e) => !!e))].sort(), [o.rows]), [c, l] = w(null), u = n.trim() === "" || !Number.isFinite(Number(n)) ? null : Number(n), d = (e) => r(e === null ? "" : String(e));
+var Gm = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i, Km = Math.fround(.01) + 2 ** -30, qm = 100 - 2 ** -17, Jm = (2 - 2 ** -23) * 2 ** 127, Ym = (e) => e.split(",").map((e) => e.trim()).filter((e) => e && e !== "None");
+function Xm({ field: e, c: t, value: n, onChange: r }) {
+	let i = I(), a = i("admin.gameData.value"), o = up(), s = x(() => [...new Set(o.rows.map((e) => e.faction).filter((e) => !!e))].sort(), [o.rows]), [c, l] = w(null), u = n.trim() === "" || !Number.isFinite(Number(n)) ? null : Number(n), d = (e) => r(e === null ? "" : String(e));
 	switch (v(() => {
 		n === "" && (e === "loot-off" ? r(String(t.loot.disabled)) : e === "loot-slots" && r(`${t.loot.min}-${t.loot.max}`));
 	}, [e]), e) {
@@ -17897,8 +18220,8 @@ function lm({ field: e, c: t, value: n, onChange: r }) {
 		case "speed":
 		case "damage": {
 			let [t, n] = {
-				scale: [am, om],
-				xp: [-sm, sm],
+				scale: [Km, qm],
+				xp: [-Jm, Jm],
 				speed: [0, 20],
 				damage: [0, 1e3]
 			}[e];
@@ -17959,13 +18282,13 @@ function lm({ field: e, c: t, value: n, onChange: r }) {
 		case "feature-on":
 		case "feature-off": {
 			let e = [.../* @__PURE__ */ new Set([
-				...cm(t.features.template),
-				...cm(t.features.enabled),
-				...cm(t.features.disabled)
+				...Ym(t.features.template),
+				...Ym(t.features.enabled),
+				...Ym(t.features.disabled)
 			])];
 			return e.length ? /* @__PURE__ */ M(rc, {
 				"aria-label": a,
-				value: cm(n),
+				value: Ym(n),
 				onChange: (e) => r(e.join(", ")),
 				options: e
 			}) : /* @__PURE__ */ M(G, {
@@ -17976,7 +18299,7 @@ function lm({ field: e, c: t, value: n, onChange: r }) {
 				style: { width: 160 }
 			});
 		}
-		case "arsenal": return /* @__PURE__ */ M(Xp, {
+		case "arsenal": return /* @__PURE__ */ M(Lm, {
 			"aria-label": a,
 			only: "arsenals",
 			label: (e) => e,
@@ -17985,7 +18308,7 @@ function lm({ field: e, c: t, value: n, onChange: r }) {
 				name: c
 			} : null,
 			onChange: (e, t) => {
-				l(e?.name ?? null), r(t?.guid ?? (e && im.test(e.name) ? e.name : ""));
+				l(e?.name ?? null), r(t?.guid ?? (e && Gm.test(e.name) ? e.name : ""));
 			}
 		});
 		default: return e.startsWith("resist:") ? /* @__PURE__ */ M($, {
@@ -18007,13 +18330,13 @@ function lm({ field: e, c: t, value: n, onChange: r }) {
 		});
 	}
 }
-function um({ players: e, value: t, onChange: n }) {
+function Zm({ players: e, value: t, onChange: n }) {
 	let r = I(), i = x(() => e.map((e) => ({
 		id: String(e.entity),
 		name: Q(e),
 		ref: `#${e.entity}`
 	})), [e]);
-	return /* @__PURE__ */ M(vu, {
+	return /* @__PURE__ */ M(Dd, {
 		"aria-label": r("admin.creatures.targetEntity"),
 		placeholder: r("admin.creatures.targetPick"),
 		rawPlaceholder: r("admin.creatures.targetPlaceholder"),
@@ -18023,8 +18346,8 @@ function um({ players: e, value: t, onChange: n }) {
 		onChange: (e) => n(e && Number(e) >= 1 ? Number(e) : null)
 	});
 }
-function dm({ players: e, onSpawned: t }) {
-	let n = I(), [r, i] = w(""), [a, o] = w(""), [s, c] = w(1), l = L("creature_spawn"), u = tm(e), d = z("creature_catalog", {
+function Qm({ players: e, onSpawned: t }) {
+	let n = I(), [r, i] = w(""), [a, o] = w(""), [s, c] = w(1), l = L("creature_spawn"), u = Hm(e), d = z("creature_catalog", {
 		...r.trim() ? { filter: r.trim() } : {},
 		...a ? { kind: a } : {}
 	}, { staleTime: 6e4 }), f = R("creature_spawn", {
@@ -18063,7 +18386,7 @@ function dm({ players: e, onSpawned: t }) {
 							"aria-label": n("admin.items.colKind"),
 							value: a,
 							onChange: o,
-							options: Zp()
+							options: Rm()
 						}),
 						l ? /* @__PURE__ */ N(j, { children: [
 							/* @__PURE__ */ M("span", {
@@ -18097,17 +18420,17 @@ function dm({ players: e, onSpawned: t }) {
 							header: n("admin.spawn.colTemplate"),
 							render: (e) => /* @__PURE__ */ N("span", {
 								className: "ka-item-cell",
-								children: [/* @__PURE__ */ M(Bu, {
+								children: [/* @__PURE__ */ M(Ml, {
 									kind: e.kind,
 									boss: e.boss,
 									modded: e.runtime,
 									size: 30
-								}), /* @__PURE__ */ M(Pa, { name: /* @__PURE__ */ M($u, {
-									label: Xu(e),
+								}), /* @__PURE__ */ M(Pa, { name: /* @__PURE__ */ M(Bd, {
+									label: Ld(e),
 									rawId: e.name
 								}) })]
 							}),
-							sort: (e, t) => Xu(e).name.localeCompare(Xu(t).name)
+							sort: (e, t) => Ld(e).name.localeCompare(Ld(t).name)
 						},
 						{
 							key: "k",
@@ -18153,9 +18476,9 @@ function dm({ players: e, onSpawned: t }) {
 		})
 	});
 }
-var fm = Mo(em);
+var $m = Mo(Vm);
 // src/admin/pick/fields.tsx
-function pm(e) {
+function eh(e) {
 	let t = /^(?:keen::)?(u|s)?int(8|16|32)$/i.exec(e.trim());
 	if (!t) return null;
 	let n = Number(t[2]);
@@ -18167,7 +18490,7 @@ function pm(e) {
 		max: 2 ** (n - 1) - 1
 	};
 }
-function mm(e) {
+function th(e) {
 	return e.writable ? e.enumKind === "enum" ? {
 		kind: "enum",
 		options: e.options ?? []
@@ -18176,7 +18499,7 @@ function mm(e) {
 		options: e.options ?? []
 	} : e.valueType === "bool" ? { kind: "bool" } : e.valueType === "int" ? {
 		kind: "int",
-		...pm(e.type) ?? {},
+		...eh(e.type) ?? {},
 		step: 1
 	} : e.valueType === "float" ? { kind: "float" } : e.valueType === "time" ? {
 		kind: "time",
@@ -18185,7 +18508,7 @@ function mm(e) {
 		unit: "s"
 	} : { kind: "text" } : { kind: "readonly" };
 }
-function hm(e, t) {
+function nh(e, t) {
 	let n = String(t ?? "");
 	switch (e.kind) {
 		case "bool": return n === "true";
@@ -18196,10 +18519,10 @@ function hm(e, t) {
 		default: return n;
 	}
 }
-function gm(e, t) {
+function rh(e, t) {
 	return e.kind === "flags" ? (Array.isArray(t) ? t : []).join(",") : e.kind === "bool" ? t === !0 : e.kind === "int" || e.kind === "float" || e.kind === "time" ? Number(t) : String(t ?? "");
 }
-function _m(e, t) {
+function ih(e, t) {
 	let n = e.replace(/^keen::/, "").toLowerCase();
 	if (typeof t == "boolean" || n === "bool") return { kind: "bool" };
 	if (typeof t == "number") {
@@ -18208,7 +18531,7 @@ function _m(e, t) {
 			step: .25,
 			unit: "s"
 		};
-		let r = pm(e);
+		let r = eh(e);
 		return r ? {
 			kind: "int",
 			...r,
@@ -18231,38 +18554,38 @@ function _m(e, t) {
 	}
 	return { kind: "json" };
 }
-function vm(e) {
+function ah(e) {
 	let t = Math.abs(e ?? 0);
 	return t < 1 ? .05 : t < 10 ? .1 : t < 100 ? 1 : 5;
 }
-var ym = (e) => typeof e != "object" || !e;
-function bm(e, t = "") {
-	if (ym(e)) return [{
+var oh = (e) => typeof e != "object" || !e;
+function sh(e, t = "") {
+	if (oh(e)) return [{
 		path: t,
 		value: e
 	}];
-	if (Array.isArray(e)) return e.every(ym) ? [{
+	if (Array.isArray(e)) return e.every(oh) ? [{
 		path: t,
 		value: e
-	}] : e.flatMap((e, n) => bm(e, `${t}[${n}]`));
+	}] : e.flatMap((e, n) => sh(e, `${t}[${n}]`));
 	let n = Object.keys(e);
-	return n.length ? n.flatMap((n) => bm(e[n], t ? `${t}.${n}` : n)) : [{
+	return n.length ? n.flatMap((n) => sh(e[n], t ? `${t}.${n}` : n)) : [{
 		path: t,
 		value: e
 	}];
 }
-function xm(e) {
+function ch(e) {
 	let t = typeof e == "object" && e && !Array.isArray(e) && "path" in e && "type" in e && "value" in e ? e.value : e;
-	return t === void 0 ? [] : bm(t).filter((e) => e.path).map((e) => ({
+	return t === void 0 ? [] : sh(t).filter((e) => e.path).map((e) => ({
 		...e,
 		writable: !/(^|[.\]])\$[^.[\]]*$/.test(e.path)
 	}));
 }
-var Sm = (e, t) => JSON.stringify(e) === JSON.stringify(t);
-function Cm(e) {
-	return typeof e == "string" ? e : Array.isArray(e) && e.every(ym) ? e.map(String).join(", ") : JSON.stringify(e) ?? "";
+var lh = (e, t) => JSON.stringify(e) === JSON.stringify(t);
+function uh(e) {
+	return typeof e == "string" ? e : Array.isArray(e) && e.every(oh) ? e.map(String).join(", ") : JSON.stringify(e) ?? "";
 }
-function wm({ value: e, onCommit: t, mono: n, disabled: r, placeholder: i, width: a, "aria-label": o }) {
+function dh({ value: e, onCommit: t, mono: n, disabled: r, placeholder: i, width: a, "aria-label": o }) {
 	let [s, c] = w(e);
 	v(() => c(e), [e]);
 	let l = () => {
@@ -18283,7 +18606,7 @@ function wm({ value: e, onCommit: t, mono: n, disabled: r, placeholder: i, width
 		}
 	});
 }
-function Tm({ value: e, of: t, onChange: n, disabled: r, "aria-label": i }) {
+function fh({ value: e, of: t, onChange: n, disabled: r, "aria-label": i }) {
 	let a = I(), [o, s] = w(""), c = (t, r) => n(e.map((e, n) => n === t ? r : e)), l = () => {
 		let r = o.trim();
 		if (r) {
@@ -18303,7 +18626,7 @@ function Tm({ value: e, of: t, onChange: n, disabled: r, "aria-label": i }) {
 				disabled: r,
 				onCommit: (e) => c(s, e),
 				style: { width: 110 }
-			}) : /* @__PURE__ */ M(wm, {
+			}) : /* @__PURE__ */ M(dh, {
 				"aria-label": `${i ?? ""} ${s + 1}`.trim(),
 				value: String(o),
 				disabled: r,
@@ -18339,7 +18662,7 @@ function Tm({ value: e, of: t, onChange: n, disabled: r, "aria-label": i }) {
 		})]
 	});
 }
-function Em({ spec: e, value: t, onChange: n, disabled: r, "aria-label": i }) {
+function ph({ spec: e, value: t, onChange: n, disabled: r, "aria-label": i }) {
 	let a = I(), o = i ?? "";
 	switch (e.kind) {
 		case "bool": return /* @__PURE__ */ M(K, {
@@ -18382,7 +18705,7 @@ function Em({ spec: e, value: t, onChange: n, disabled: r, "aria-label": i }) {
 				integer: e.kind === "int",
 				min: e.min,
 				max: e.max,
-				step: e.step ?? (e.kind === "int" ? 1 : vm(i)),
+				step: e.step ?? (e.kind === "int" ? 1 : ah(i)),
 				unit: e.unit,
 				disabled: r,
 				onCommit: (e) => {
@@ -18390,14 +18713,14 @@ function Em({ spec: e, value: t, onChange: n, disabled: r, "aria-label": i }) {
 				}
 			});
 		}
-		case "list": return /* @__PURE__ */ M(Tm, {
+		case "list": return /* @__PURE__ */ M(fh, {
 			"aria-label": o,
 			value: Array.isArray(t) ? t : [],
 			of: e.of,
 			onChange: n,
 			disabled: r
 		});
-		case "json": return /* @__PURE__ */ M(wm, {
+		case "json": return /* @__PURE__ */ M(dh, {
 			"aria-label": o,
 			mono: !0,
 			value: JSON.stringify(t) ?? "",
@@ -18413,9 +18736,9 @@ function Em({ spec: e, value: t, onChange: n, disabled: r, "aria-label": i }) {
 		});
 		case "readonly": return /* @__PURE__ */ M("span", {
 			className: "k-mono k-muted",
-			children: Cm(t)
+			children: uh(t)
 		});
-		default: return /* @__PURE__ */ M(wm, {
+		default: return /* @__PURE__ */ M(dh, {
 			"aria-label": o,
 			value: String(t ?? ""),
 			disabled: r,
@@ -18424,7 +18747,7 @@ function Em({ spec: e, value: t, onChange: n, disabled: r, "aria-label": i }) {
 		});
 	}
 }
-function Dm({ value: e, send: t, ...n }) {
+function mh({ value: e, send: t, ...n }) {
 	let [r, i] = w(null), a = C(e);
 	a.current = r ? r.v : e;
 	let o = C(t);
@@ -18433,7 +18756,7 @@ function Dm({ value: e, send: t, ...n }) {
 		ms: 450,
 		send: (e) => o.current(e),
 		current: () => a.current,
-		same: Sm,
+		same: lh,
 		idle: () => i((e) => e && {
 			...e,
 			done: !0
@@ -18450,7 +18773,7 @@ function Dm({ value: e, send: t, ...n }) {
 		onBlur: (e) => {
 			e.currentTarget.contains(e.relatedTarget) || s.flush();
 		},
-		children: /* @__PURE__ */ M(Em, {
+		children: /* @__PURE__ */ M(ph, {
 			...n,
 			value: r ? r.v : e,
 			onChange: (e) => {
@@ -18459,7 +18782,7 @@ function Dm({ value: e, send: t, ...n }) {
 		})
 	});
 }
-function Om({ value: e, open: t, label: n }) {
+function hh({ value: e, open: t, label: n }) {
 	let r = I(), [i, a] = w(!1);
 	return /* @__PURE__ */ N("div", {
 		className: "ka-advanced",
@@ -18476,22 +18799,22 @@ function Om({ value: e, open: t, label: n }) {
 	});
 }
 // src/admin/pages/AdminGameDataPage.tsx
-var km = (e) => e.original != null && !Sm(e.value, e.original), Am = Bp;
-function jm() {
-	let e = Cf();
+var gh = (e) => e.original != null && !lh(e.value, e.original), _h = Dm;
+function vh() {
+	let e = up();
 	return x(() => {
 		let t = new Map(e.rows.filter((e) => e.display).map((e) => [e.name.toLowerCase(), e.display]));
-		return (e) => Rp(e, e.section === "templates" ? t.get(e.name.toLowerCase()) : void 0);
+		return (e) => Tm(e, e.section === "templates" ? t.get(e.name.toLowerCase()) : void 0);
 	}, [e.rows]);
 }
-function Mm(e) {
+function yh(e) {
 	try {
 		return JSON.parse(e);
 	} catch {
 		return e;
 	}
 }
-function Nm() {
+function bh() {
 	let e = I(), t = z("gamedata_status", {}, { refetchInterval: 15e3 }), [n, r] = w(""), [i, a] = w(null), o = z("gamedata_search", {
 		section: n,
 		q: "",
@@ -18499,11 +18822,11 @@ function Nm() {
 	}, {
 		enabled: !!n,
 		staleTime: 3e4
-	}), s = t.data?.sections, c = g((e) => e, []), l = jm(), u = od(), d = (e) => Qu(l(e), { game: u });
+	}), s = t.data?.sections, c = g((e) => e, []), l = vh(), u = qd(), d = (e) => zd(l(e), { game: u });
 	return /* @__PURE__ */ N(mo, { children: [
 		/* @__PURE__ */ M(Pi, {
 			title: e("admin.gameData.title"),
-			sub: s ? Am.filter((e) => s[e]).map((t) => s[t].changed ? e("admin.gameData.sectionChanged", {
+			sub: s ? _h.filter((e) => s[e]).map((t) => s[t].changed ? e("admin.gameData.sectionChanged", {
 				section: t,
 				count: s[t].count,
 				changed: s[t].changed
@@ -18512,7 +18835,7 @@ function Nm() {
 				count: s[t].count
 			})).join(" · ") : e("admin.gameData.sub")
 		}),
-		/* @__PURE__ */ M(Cd, {}),
+		/* @__PURE__ */ M(df, {}),
 		/* @__PURE__ */ M(No, {
 			ops: [
 				"gamedata_status",
@@ -18537,12 +18860,12 @@ function Nm() {
 								options: [{
 									value: "",
 									label: e("admin.pick.entry.all")
-								}, ...Am.map((e) => ({
+								}, ..._h.map((e) => ({
 									value: e,
 									label: e
 								}))]
 							}),
-							/* @__PURE__ */ M(Xp, {
+							/* @__PURE__ */ M(Lm, {
 								"aria-label": e("admin.gameData.search"),
 								only: n || null,
 								label: c,
@@ -18579,14 +18902,14 @@ function Nm() {
 									header: e("admin.gameData.entry"),
 									render: (t) => /* @__PURE__ */ N("span", {
 										className: "ka-item-cell",
-										children: [/* @__PURE__ */ M(Kp, {
+										children: [/* @__PURE__ */ M(Nm, {
 											hit: {
 												kind: t.section,
 												name: t.name
 											},
 											size: 30
 										}), /* @__PURE__ */ M(Pa, { name: /* @__PURE__ */ N(j, { children: [
-											/* @__PURE__ */ M($u, {
+											/* @__PURE__ */ M(Bd, {
 												label: d(t),
 												rawId: t.name
 											}),
@@ -18618,7 +18941,7 @@ function Nm() {
 							})
 						]
 					})
-				}), i ? /* @__PURE__ */ M(Pm, { hit: i }, i.section + i.name) : /* @__PURE__ */ M(U, {
+				}), i ? /* @__PURE__ */ M(xh, { hit: i }, i.section + i.name) : /* @__PURE__ */ M(U, {
 					title: e("admin.gameData.entry"),
 					children: /* @__PURE__ */ M(J, {
 						title: e("admin.gameData.noEntry"),
@@ -18633,8 +18956,8 @@ function Nm() {
 		})
 	] });
 }
-function Pm({ hit: e }) {
-	let t = I(), n = jm(), r = od(), i = e.section === "templates", a = L("template_fields"), o = i && a, [s, c] = w(!1), l = z("template_fields", { entry: e.name }, { enabled: o }), u = z("gamedata_get", {
+function xh({ hit: e }) {
+	let t = I(), n = vh(), r = qd(), i = e.section === "templates", a = L("template_fields"), o = i && a, [s, c] = w(!1), l = z("template_fields", { entry: e.name }, { enabled: o }), u = z("gamedata_get", {
 		section: e.section,
 		entry: e.name,
 		path: ""
@@ -18645,7 +18968,7 @@ function Pm({ hit: e }) {
 			X(e.reset ? t("common.reset") : t("admin.gameData.nothingToReset")), h();
 		},
 		onError: (e) => Z(e)
-	}), v = x(() => o ? l.data ?? [] : xm(u.data).map((e) => ({
+	}), v = x(() => o ? l.data ?? [] : ch(u.data).map((e) => ({
 		path: e.path,
 		type: "",
 		value: e.value,
@@ -18657,7 +18980,7 @@ function Pm({ hit: e }) {
 		u.data
 	]), y = d.toLowerCase(), b = v.filter((e) => !y || e.path.toLowerCase().includes(y)), S = L("gamedata_set"), C = L("gamedata_reset"), T = (n, r) => {
 		m((e) => new Set(e).add(n.path));
-		let i = o && !km(n), a = n.value;
+		let i = o && !gh(n), a = n.value;
 		return g.mutateAsync({
 			section: e.section,
 			entry: e.name,
@@ -18700,12 +19023,12 @@ function Pm({ hit: e }) {
 			entry: e.name,
 			path: t
 		});
-	}, O = (e) => o ? km(e) : p.has(e.path), k = (o ? l.error : u.error)?.message;
+	}, O = (e) => o ? gh(e) : p.has(e.path), k = (o ? l.error : u.error)?.message;
 	return /* @__PURE__ */ M(U, {
 		className: "ka-entry",
 		title: /* @__PURE__ */ N("span", {
 			className: "ka-entry-head",
-			children: [/* @__PURE__ */ M(Kp, {
+			children: [/* @__PURE__ */ M(Nm, {
 				hit: {
 					kind: e.section,
 					name: e.name
@@ -18715,8 +19038,8 @@ function Pm({ hit: e }) {
 				className: "ka-entry-titles",
 				children: [/* @__PURE__ */ M("span", {
 					className: "ka-entry-name",
-					children: /* @__PURE__ */ M($u, {
-						label: Qu(n(e), { game: r }),
+					children: /* @__PURE__ */ M(Bd, {
+						label: zd(n(e), { game: r }),
 						rawId: [
 							e.name,
 							e.id,
@@ -18772,16 +19095,16 @@ function Pm({ hit: e }) {
 							}),
 							/* @__PURE__ */ M("td", {
 								className: "val",
-								children: e.writable && S ? /* @__PURE__ */ M(Dm, {
-									spec: _m(e.type, e.value),
+								children: e.writable && S ? /* @__PURE__ */ M(mh, {
+									spec: ih(e.type, e.value),
 									value: e.value,
 									"aria-label": e.path,
 									send: (t) => T(e, t)
-								}) : Cm(e.value)
+								}) : uh(e.value)
 							}),
 							/* @__PURE__ */ M("td", {
 								className: "val k-muted",
-								children: o && O(e) ? Cm(e.original) : ""
+								children: o && O(e) ? uh(e.original) : ""
 							}),
 							/* @__PURE__ */ M("td", {
 								style: {
@@ -18803,7 +19126,7 @@ function Pm({ hit: e }) {
 					className: "k-hint",
 					children: t("admin.content.first200", { n: b.length })
 				}) : null,
-				S ? /* @__PURE__ */ M(Fm, {
+				S ? /* @__PURE__ */ M(Sh, {
 					hit: e,
 					onDone: h
 				}) : null,
@@ -18824,7 +19147,7 @@ function Pm({ hit: e }) {
 		})
 	});
 }
-function Fm({ hit: e, onDone: t }) {
+function Sh({ hit: e, onDone: t }) {
 	let n = I(), r = L("gamedata_reset"), [i, a] = w(!1), [o, s] = w(""), [c, l] = w(""), u = z("gamedata_get", {
 		section: e.section,
 		entry: e.name,
@@ -18878,7 +19201,7 @@ function Fm({ hit: e, onDone: t }) {
 						section: e.section,
 						entry: e.name,
 						path: o.trim(),
-						value: Mm(c.trim())
+						value: yh(c.trim())
 					}),
 					children: n("admin.gameData.set")
 				}),
@@ -18912,19 +19235,19 @@ function Fm({ hit: e, onDone: t }) {
 		}) : null] }) : null]
 	});
 }
-var Im = Mo(Nm), Lm = {
+var Ch = Mo(bh), wh = {
 	everyone: "ok",
 	admin: "warn",
 	console: "err"
 };
-function Rm(e, t) {
+function Th(e, t) {
 	let n = e.map((e) => ({
 		id: e.node,
 		name: e.node,
 		sub: e.description || e.owner || void 0,
 		tags: e.level ? [{
 			label: String(e.level).toLowerCase(),
-			tone: Lm[String(e.level).toLowerCase()] ?? "idle"
+			tone: wh[String(e.level).toLowerCase()] ?? "idle"
 		}] : [],
 		keywords: `${e.description ?? ""} ${e.owner ?? ""}`,
 		data: e
@@ -18940,34 +19263,34 @@ function Rm(e, t) {
 		sub: t.everyNode
 	}), n;
 }
-var zm = () => /* @__PURE__ */ M(Au, {
+var Eh = () => /* @__PURE__ */ M(Sl, {
 	kind: "node",
 	size: 32
 });
-function Bm({ nodes: e, value: t, onChange: n, placeholder: r, id: i, "aria-label": a }) {
-	let o = I(), s = x(() => Rm(e, {
+function Dh({ nodes: e, value: t, onChange: n, placeholder: r, id: i, "aria-label": a }) {
+	let o = I(), s = x(() => Th(e, {
 		everyNodeOf: (e) => o("admin.permissions.everyNodeOf", { mod: e }),
 		everyNode: o("admin.permissions.everyNode")
 	}), [e, o]);
-	return /* @__PURE__ */ M(vu, {
+	return /* @__PURE__ */ M(Dd, {
 		id: i,
 		"aria-label": a,
 		value: t,
 		onChange: (e) => n(e),
 		options: s,
 		normalizeRaw: (e) => e.trim().toLowerCase() || null,
-		renderIcon: zm,
+		renderIcon: Eh,
 		placeholder: r ?? o("admin.pick.node.placeholder"),
 		rawPlaceholder: o("admin.pick.node.raw")
 	});
 }
 // src/admin/pages/AdminPermissionsPage.tsx
-var Vm = {
+var Oh = {
 	everyone: "ok",
 	admin: "warn",
 	console: "err"
 };
-function Hm() {
+function kh() {
 	let e = I(), t = Zo(), n = l(), r = z("permissions_get", {}, { refetchInterval: 8e3 }), [i, a] = w("groups"), [o, s] = w(null), [c, u] = w({
 		sid: "",
 		node: ""
@@ -18981,7 +19304,7 @@ function Hm() {
 			title: e("admin.permissions.title"),
 			sub: e("admin.permissions.sub")
 		}),
-		/* @__PURE__ */ M(Cd, {}),
+		/* @__PURE__ */ M(df, {}),
 		/* @__PURE__ */ N(No, {
 			ops: [
 				"permissions_get",
@@ -19023,11 +19346,11 @@ function Hm() {
 					className: "k-muted",
 					children: e("admin.map.loading")
 				}),
-				f && i === "groups" ? /* @__PURE__ */ M(Km, {
+				f && i === "groups" ? /* @__PURE__ */ M(Nh, {
 					d: f,
 					put: d
 				}) : null,
-				f && i === "players" ? /* @__PURE__ */ M(qm, {
+				f && i === "players" ? /* @__PURE__ */ M(Ph, {
 					d: f,
 					put: d,
 					person: o,
@@ -19039,11 +19362,11 @@ function Hm() {
 						}), a("check");
 					}
 				}) : null,
-				f && i === "check" ? /* @__PURE__ */ M(Xm, {
+				f && i === "check" ? /* @__PURE__ */ M(Lh, {
 					d: f,
 					initial: c
 				}) : null,
-				f && i === "nodes" ? /* @__PURE__ */ M(Zm, {
+				f && i === "nodes" ? /* @__PURE__ */ M(Rh, {
 					d: f,
 					check: (e) => {
 						u({
@@ -19056,13 +19379,13 @@ function Hm() {
 		})
 	] });
 }
-function Um(e, t) {
+function Ah(e, t) {
 	return R(e, {
 		onSuccess: (e) => t(e),
 		onError: (e) => Z(e)
 	});
 }
-function Wm({ rules: e, onRemove: t }) {
+function jh({ rules: e, onRemove: t }) {
 	let n = I();
 	return e.length ? /* @__PURE__ */ M("span", {
 		className: "ka-chips",
@@ -19092,7 +19415,7 @@ function Wm({ rules: e, onRemove: t }) {
 		children: n("admin.permissions.noRules")
 	});
 }
-function Gm({ nodes: e, onAdd: t }) {
+function Mh({ nodes: e, onAdd: t }) {
 	let n = I(), [r, i] = w(""), [a, o] = w("1");
 	return /* @__PURE__ */ N("span", {
 		className: "ka-inline",
@@ -19101,7 +19424,7 @@ function Gm({ nodes: e, onAdd: t }) {
 			alignItems: "flex-start"
 		},
 		children: [
-			/* @__PURE__ */ M(Bm, {
+			/* @__PURE__ */ M(Dh, {
 				"aria-label": n("admin.permissions.node"),
 				nodes: e,
 				value: r,
@@ -19132,8 +19455,8 @@ function Gm({ nodes: e, onAdd: t }) {
 		]
 	});
 }
-function Km({ d: e, put: t }) {
-	let n = I(), r = Um("permissions_group", t), i = Um("permissions_group_remove", t), a = Um("permissions_map_user_group", t), o = Um("permissions_reload", t), [s, c] = w(""), l = Object.keys(e.groups), u = (e, t) => r.mutate(e, { onSuccess: () => X(t) }), d = () => {
+function Nh({ d: e, put: t }) {
+	let n = I(), r = Ah("permissions_group", t), i = Ah("permissions_group_remove", t), a = Ah("permissions_map_user_group", t), o = Ah("permissions_reload", t), [s, c] = w(""), l = Object.keys(e.groups), u = (e, t) => r.mutate(e, { onSuccess: () => X(t) }), d = () => {
 		let e = s.trim();
 		if (!Ko.test(e)) return Z({ message: n("admin.permissions.groupRule") });
 		u({ group: e }, n("admin.permissions.created", { group: e })), c("");
@@ -19262,7 +19585,7 @@ function Km({ d: e, put: t }) {
 								children: [/* @__PURE__ */ M("span", {
 									className: "ka-label",
 									children: n("admin.permissions.rules")
-								}), /* @__PURE__ */ M(Wm, {
+								}), /* @__PURE__ */ M(jh, {
 									rules: r.nodes ?? [],
 									onRemove: (e) => u({
 										group: t,
@@ -19276,7 +19599,7 @@ function Km({ d: e, put: t }) {
 							}),
 							/* @__PURE__ */ N("div", {
 								className: "ka-inline",
-								children: [/* @__PURE__ */ M("span", { className: "ka-label" }), /* @__PURE__ */ M(Gm, {
+								children: [/* @__PURE__ */ M("span", { className: "ka-label" }), /* @__PURE__ */ M(Mh, {
 									nodes: e.nodes ?? [],
 									onAdd: (e, r) => u({
 										group: t,
@@ -19396,7 +19719,7 @@ function Km({ d: e, put: t }) {
 		})]
 	});
 }
-function qm({ d: e, put: t, person: n, setPerson: r, check: i }) {
+function Ph({ d: e, put: t, person: n, setPerson: r, check: i }) {
 	let a = I(), o = Jn(Zo()), s = Fn(), c = new Map((s.state?.players ?? []).filter((e) => e.steamId).map((e) => [e.steamId, e])), l = sr(o, e.players ?? {});
 	for (let [e, t] of c) l.some((t) => t.steamId === e) || l.unshift({
 		steamId: e,
@@ -19415,7 +19738,7 @@ function qm({ d: e, put: t, person: n, setPerson: r, check: i }) {
 					padding: "10px 12px",
 					borderBottom: "1px solid var(--k-line)"
 				},
-				children: /* @__PURE__ */ M($d, {
+				children: /* @__PURE__ */ M(Vf, {
 					"aria-label": a("admin.pick.player.open"),
 					placeholder: a("admin.pick.player.open"),
 					value: "",
@@ -19452,7 +19775,7 @@ function qm({ d: e, put: t, person: n, setPerson: r, check: i }) {
 					hint: a("admin.permissions.noPlayersHint")
 				})
 			})]
-		}), u ? /* @__PURE__ */ M(Jm, {
+		}), u ? /* @__PURE__ */ M(Fh, {
 			d: e,
 			put: t,
 			sid: u,
@@ -19463,8 +19786,8 @@ function qm({ d: e, put: t, person: n, setPerson: r, check: i }) {
 		}) : /* @__PURE__ */ M(U, { children: /* @__PURE__ */ M(J, { title: a("admin.common.pickPlayer") }) })]
 	});
 }
-function Jm({ d: e, put: t, sid: n, name: r, online: i, lastSeen: a, check: o }) {
-	let s = I(), c = Um("permissions_player_node", t), l = Um("permissions_player_group", t), u = e.players?.[n] ?? {
+function Fh({ d: e, put: t, sid: n, name: r, online: i, lastSeen: a, check: o }) {
+	let s = I(), c = Ah("permissions_player_node", t), l = Ah("permissions_player_group", t), u = e.players?.[n] ?? {
 		groups: [],
 		nodes: [],
 		name: null
@@ -19561,7 +19884,7 @@ function Jm({ d: e, put: t, sid: n, name: r, online: i, lastSeen: a, check: o })
 					children: [/* @__PURE__ */ M("span", {
 						className: "ka-label",
 						children: s("admin.permissions.ownRules")
-					}), /* @__PURE__ */ M(Wm, {
+					}), /* @__PURE__ */ M(jh, {
 						rules: u.nodes,
 						onRemove: (e) => c.mutate({
 							steamId: n,
@@ -19575,7 +19898,7 @@ function Jm({ d: e, put: t, sid: n, name: r, online: i, lastSeen: a, check: o })
 				}),
 				/* @__PURE__ */ N("div", {
 					className: "ka-inline",
-					children: [/* @__PURE__ */ M("span", { className: "ka-label" }), /* @__PURE__ */ M(Gm, {
+					children: [/* @__PURE__ */ M("span", { className: "ka-label" }), /* @__PURE__ */ M(Mh, {
 						nodes: e.nodes ?? [],
 						onAdd: (e, t) => c.mutate({
 							steamId: n,
@@ -19596,12 +19919,12 @@ function Jm({ d: e, put: t, sid: n, name: r, online: i, lastSeen: a, check: o })
 		})
 	});
 }
-function Ym(e) {
+function Ih(e) {
 	if (!e) return "";
 	let [t, n] = e.split(":");
 	return t === "default" ? F("admin.permissions.fromDefault", { level: String(n) }) : t === "player" ? F("admin.permissions.fromPlayer") : t === "group" ? F("admin.permissions.fromGroup", { group: String(n) }) : e;
 }
-function Xm({ d: e, initial: t }) {
+function Lh({ d: e, initial: t }) {
 	let n = I(), r = sr(Jn(Zo()), e.players ?? {}), [i, a] = w(t.sid), [o, s] = w(t.node), [c, l] = w(null), u = R("permissions_check");
 	return /* @__PURE__ */ N(j, { children: [/* @__PURE__ */ M(U, {
 		title: n("admin.permissions.checkTitle"),
@@ -19610,14 +19933,14 @@ function Xm({ d: e, initial: t }) {
 			className: "ka-inline",
 			style: { alignItems: "flex-start" },
 			children: [
-				/* @__PURE__ */ M($d, {
+				/* @__PURE__ */ M(Vf, {
 					"aria-label": n("admin.zones.player"),
 					placeholder: n("admin.permissions.playerOption"),
 					value: i,
 					onChange: a,
 					players: r
 				}),
-				/* @__PURE__ */ M(Bm, {
+				/* @__PURE__ */ M(Dh, {
 					"aria-label": n("admin.permissions.node"),
 					nodes: e.nodes ?? [],
 					value: o,
@@ -19677,20 +20000,20 @@ function Xm({ d: e, initial: t }) {
 					className: "k-muted",
 					children: [
 						"(",
-						Ym(c.from),
+						Ih(c.from),
 						")"
 					]
 				}) : null
 			] })],
 			[n("admin.permissions.nodeLevel"), /* @__PURE__ */ M(q, {
-				tone: Vm[String(c.level).toLowerCase()] ?? "idle",
+				tone: Oh[String(c.level).toLowerCase()] ?? "idle",
 				children: String(c.level).toLowerCase()
 			})],
 			[n("admin.permissions.tabGroups"), c.groups.length ? c.groups.join(", ") : "-"]
 		] })]
 	}) }) : null] });
 }
-function Zm({ d: e, check: t }) {
+function Rh({ d: e, check: t }) {
 	let n = I();
 	return /* @__PURE__ */ M(U, {
 		title: n("admin.permissions.registered"),
@@ -19716,7 +20039,7 @@ function Zm({ d: e, check: t }) {
 					header: n("admin.permissions.default"),
 					width: "110px",
 					render: (e) => /* @__PURE__ */ M(q, {
-						tone: Vm[e.level] ?? "idle",
+						tone: Oh[e.level] ?? "idle",
 						children: e.level
 					})
 				},
@@ -19751,7 +20074,7 @@ function Zm({ d: e, check: t }) {
 		})
 	});
 }
-var Qm = Mo(Hm), $m = () => [
+var zh = Mo(kh), Bh = () => [
 	{
 		id: "items",
 		label: F("admin.content.kindItems")
@@ -19769,14 +20092,14 @@ var Qm = Mo(Hm), $m = () => [
 		label: F("admin.content.kindDrops")
 	}
 ];
-function eh() {
+function Vh() {
 	let e = I(), t = z("content_status", {}, { refetchInterval: 15e3 }), [n, r] = w("lookup"), i = t.data;
 	return /* @__PURE__ */ N(mo, { children: [
 		/* @__PURE__ */ M(Pi, {
 			title: e("admin.content.title"),
 			sub: e("admin.content.sub")
 		}),
-		/* @__PURE__ */ M(Cd, {}),
+		/* @__PURE__ */ M(df, {}),
 		/* @__PURE__ */ N(No, {
 			ops: "content_status",
 			what: e("admin.content.what"),
@@ -19844,13 +20167,13 @@ function eh() {
 						}
 					]
 				}),
-				M(n === "lookup" ? th : n === "packs" ? ah : sh, {})
+				M(n === "lookup" ? Hh : n === "packs" ? Kh : Jh, {})
 			]
 		})
 	] });
 }
-function th() {
-	let e = I(), [t, n] = w(""), [r, i] = w(null), a = L("content_entry"), o = g((e) => $m().find((t) => t.id === e)?.label ?? e, [e]);
+function Hh() {
+	let e = I(), [t, n] = w(""), [r, i] = w(null), a = L("content_entry"), o = g((e) => Bh().find((t) => t.id === e)?.label ?? e, [e]);
 	return /* @__PURE__ */ N(j, { children: [/* @__PURE__ */ N(U, {
 		title: e("admin.content.lookUp"),
 		actions: /* @__PURE__ */ M(nc, {
@@ -19860,12 +20183,12 @@ function th() {
 			options: [{
 				value: "",
 				label: e("admin.pick.entry.all")
-			}, ...$m().map((e) => ({
+			}, ...Bh().map((e) => ({
 				value: e.id,
 				label: e.label
 			}))]
 		}),
-		children: [/* @__PURE__ */ M(Yp, {
+		children: [/* @__PURE__ */ M(Im, {
 			"aria-label": e("admin.content.lookUp"),
 			value: r,
 			onChange: i,
@@ -19877,10 +20200,10 @@ function th() {
 			style: { marginTop: 6 },
 			children: e("admin.content.debugHint")
 		})]
-	}), r ? a ? /* @__PURE__ */ M(rh, {
+	}), r ? a ? /* @__PURE__ */ M(Wh, {
 		kind: r.kind,
 		name: r.name
-	}, Vp(r.kind, r.name)) : /* @__PURE__ */ M(ih, {
+	}, Om(r.kind, r.name)) : /* @__PURE__ */ M(Gh, {
 		kind: r.kind,
 		entry: r.name
 	}) : /* @__PURE__ */ M(U, { children: /* @__PURE__ */ M(J, {
@@ -19888,8 +20211,8 @@ function th() {
 		hint: e("admin.content.lookEmptyHint")
 	}) })] });
 }
-function nh({ title: e, stacks: t, prefix: n, count: r }) {
-	let i = I(), a = zo(), o = od();
+function Uh({ title: e, stacks: t, prefix: n, count: r }) {
+	let i = I(), a = zo(), o = qd();
 	return t?.length ? /* @__PURE__ */ N("div", {
 		className: "ka-ingredients",
 		role: "group",
@@ -19900,7 +20223,7 @@ function nh({ title: e, stacks: t, prefix: n, count: r }) {
 		}), t.map((e, t) => /* @__PURE__ */ N("div", {
 			className: "ka-ingredient",
 			children: [
-				/* @__PURE__ */ M(ju, {
+				/* @__PURE__ */ M(Cl, {
 					name: e.name ?? null,
 					size: 36
 				}),
@@ -19908,8 +20231,8 @@ function nh({ title: e, stacks: t, prefix: n, count: r }) {
 					className: "ka-ingredient-name",
 					children: e.name ? /* @__PURE__ */ M("span", {
 						className: "ka-ingredient-shown",
-						children: /* @__PURE__ */ M($u, {
-							label: Yu({
+						children: /* @__PURE__ */ M(Bd, {
+							label: Id({
 								id: e.id ?? e.item,
 								debug: e.name,
 								name: e.display
@@ -19935,11 +20258,11 @@ function nh({ title: e, stacks: t, prefix: n, count: r }) {
 		}, t))]
 	}) : null;
 }
-function rh({ kind: e, name: t }) {
+function Wh({ kind: e, name: t }) {
 	let n = I(), r = Zo(), i = l(), a = z("content_entry", {
 		kind: e,
 		entry: t
-	}, { staleTime: 5e3 }), [o, s] = w(""), [c, u] = w(!0), [d, f] = w(!1), [p, m] = w({}), h = R("content_set"), g = R("content_reset"), _ = L("content_set"), v = L("content_reset"), y = od(), b = zo(), x = (n, a) => i.setQueriesData({ queryKey: [
+	}, { staleTime: 5e3 }), [o, s] = w(""), [c, u] = w(!0), [d, f] = w(!1), [p, m] = w({}), h = R("content_set"), g = R("content_reset"), _ = L("content_set"), v = L("content_reset"), y = qd(), b = zo(), x = (n, a) => i.setQueriesData({ queryKey: [
 		"admin",
 		r,
 		"content_entry",
@@ -19963,7 +20286,7 @@ function rh({ kind: e, name: t }) {
 	let S = a.data;
 	if (!S) return /* @__PURE__ */ M("div", {
 		className: "k-muted",
-		children: n("admin.content.readingName", { name: Qu({
+		children: n("admin.content.readingName", { name: zd({
 			kind: e,
 			name: t
 		}, {
@@ -19971,7 +20294,7 @@ function rh({ kind: e, name: t }) {
 			mod: b
 		}).name })
 	});
-	let C = Qu({
+	let C = zd({
 		kind: e,
 		id: S.id,
 		name: S.name,
@@ -20024,12 +20347,12 @@ function rh({ kind: e, name: t }) {
 		onError: (e) => Z(e)
 	}), ee = (t, r) => {
 		if (!r.changed) return k(t);
-		let i = mm(t);
+		let i = th(t);
 		h.mutate({
 			kind: e,
 			entry: S.name,
 			field: t.path,
-			value: gm(i, hm(i, r.value))
+			value: rh(i, nh(i, r.value))
 		}, {
 			onSuccess: (e) => {
 				x(t.path, e), X(n("admin.content.backTo", {
@@ -20042,12 +20365,12 @@ function rh({ kind: e, name: t }) {
 		});
 	}, te = (e) => {
 		if (!_) return e.value === "" ? n("admin.content.none") : e.value;
-		let t = mm(e);
-		return /* @__PURE__ */ M(Dm, {
+		let t = th(e);
+		return /* @__PURE__ */ M(mh, {
 			spec: t,
-			value: hm(t, e.value),
+			value: nh(t, e.value),
 			"aria-label": e.path,
-			send: (n) => O(e, gm(t, n))
+			send: (n) => O(e, rh(t, n))
 		});
 	}, ne = (e, t) => {
 		let n = S.fields.find((t) => t.path === e);
@@ -20057,7 +20380,7 @@ function rh({ kind: e, name: t }) {
 		className: "ka-entry",
 		title: /* @__PURE__ */ N("span", {
 			className: "ka-entry-head",
-			children: [/* @__PURE__ */ M(Kp, {
+			children: [/* @__PURE__ */ M(Nm, {
 				hit: {
 					kind: e,
 					name: S.name,
@@ -20069,8 +20392,8 @@ function rh({ kind: e, name: t }) {
 			}), /* @__PURE__ */ N("span", {
 				className: "ka-entry-titles",
 				children: [/* @__PURE__ */ M("span", {
-					className: Y("ka-entry-name", ld(S.rarity)),
-					children: /* @__PURE__ */ M($u, {
+					className: Y("ka-entry-name", Xd(S.rarity)),
+					children: /* @__PURE__ */ M(Bd, {
 						label: C,
 						rawId: [
 							S.name,
@@ -20083,15 +20406,15 @@ function rh({ kind: e, name: t }) {
 					children: [
 						/* @__PURE__ */ M("span", {
 							className: "k-badge k-tone-ember",
-							children: $m().find((t) => t.id === e)?.label ?? e
+							children: Bh().find((t) => t.id === e)?.label ?? e
 						}),
 						S.category && !/^\d+$/.test(S.category) ? /* @__PURE__ */ M("span", {
 							className: "k-badge k-tone-idle",
-							children: fd(S.category)
+							children: $d(S.category)
 						}) : null,
 						S.rarity && !/^\d+$/.test(S.rarity) ? /* @__PURE__ */ M("span", {
-							className: Y("k-badge", ld(S.rarity)),
-							children: ud(S.rarity)
+							className: Y("k-badge", Xd(S.rarity)),
+							children: Zd(S.rarity)
 						}) : null
 					]
 				})]
@@ -20106,13 +20429,13 @@ function rh({ kind: e, name: t }) {
 			className: "k-stack",
 			style: { gap: 12 },
 			children: [
-				/* @__PURE__ */ M(nh, {
+				/* @__PURE__ */ M(Uh, {
 					title: n("admin.content.needs"),
 					stacks: S.inputs,
 					prefix: "inputs",
 					count: ne
 				}),
-				/* @__PURE__ */ M(nh, {
+				/* @__PURE__ */ M(Uh, {
 					title: n("admin.content.makes"),
 					stacks: S.outputs,
 					prefix: "outputs",
@@ -20139,15 +20462,15 @@ function rh({ kind: e, name: t }) {
 						/* @__PURE__ */ M("td", { children: e.index }),
 						/* @__PURE__ */ M("td", { children: /* @__PURE__ */ N("span", {
 							className: "ka-item-cell",
-							children: [/* @__PURE__ */ M(ju, {
+							children: [/* @__PURE__ */ M(Cl, {
 								name: e.name ?? null,
 								size: 34
 							}), /* @__PURE__ */ M("span", {
 								className: "ka-ingredient-name",
 								children: e.name ? /* @__PURE__ */ M("span", {
 									className: "ka-ingredient-shown",
-									children: /* @__PURE__ */ M($u, {
-										label: Yu({
+									children: /* @__PURE__ */ M(Bd, {
+										label: Id({
 											id: e.id ?? e.item,
 											debug: e.name,
 											name: e.display
@@ -20271,11 +20594,11 @@ function rh({ kind: e, name: t }) {
 		})
 	});
 }
-function ih({ kind: e, entry: t }) {
+function Gh({ kind: e, entry: t }) {
 	let n = I(), r = L("content_set"), i = L("content_reset"), [a, o] = w(""), [s, c] = w(null), [l, u] = w(""), d = R("content_get", {
 		onSuccess: c,
 		onError: (e) => Z(e)
-	}), f = Qu({
+	}), f = zd({
 		kind: e,
 		name: t
 	}), p = R("content_set", {
@@ -20292,7 +20615,7 @@ function ih({ kind: e, entry: t }) {
 		onError: (e) => Z(e)
 	}), h = () => Jo.test(a.trim()) ? !0 : (Z({ message: n("admin.content.fieldRule") }), !1), g = () => l === "true" ? !0 : l === "false" ? !1 : l.trim() !== "" && Number.isFinite(Number(l)) ? Number(l) : l;
 	return /* @__PURE__ */ M(U, {
-		title: /* @__PURE__ */ M($u, {
+		title: /* @__PURE__ */ M(Bd, {
 			label: f,
 			rawId: t
 		}),
@@ -20360,7 +20683,7 @@ function ih({ kind: e, entry: t }) {
 		})
 	});
 }
-function ah() {
+function Kh() {
 	let e = I(), t = Zo(), n = l(), r = z("content_report", {}, {
 		enabled: L("content_report"),
 		refetchInterval: 3e4
@@ -20461,7 +20784,7 @@ function ah() {
 		})]
 	});
 }
-function oh({ title: e, list: t, names: n, defs: r }) {
+function qh({ title: e, list: t, names: n, defs: r }) {
 	if (!Array.isArray(t) || !t.length) return null;
 	let i = t.filter((e) => !!e && typeof e == "object" && typeof e.item == "string");
 	if (!i.length) return null;
@@ -20479,7 +20802,7 @@ function oh({ title: e, list: t, names: n, defs: r }) {
 		}), i.map((e, t) => /* @__PURE__ */ N("div", {
 			className: "ka-ingredient",
 			children: [
-				/* @__PURE__ */ M(ju, {
+				/* @__PURE__ */ M(Cl, {
 					name: e.item,
 					size: 36
 				}),
@@ -20487,8 +20810,8 @@ function oh({ title: e, list: t, names: n, defs: r }) {
 					className: "ka-ingredient-name",
 					children: /* @__PURE__ */ M("span", {
 						className: "ka-ingredient-shown",
-						children: /* @__PURE__ */ M($u, {
-							label: Yu({
+						children: /* @__PURE__ */ M(Bd, {
+							label: Id({
 								debug: e.item,
 								name: a(e.item)
 							}),
@@ -20504,7 +20827,7 @@ function oh({ title: e, list: t, names: n, defs: r }) {
 		}, t))]
 	});
 }
-function sh() {
+function Jh() {
 	let e = I(), t = L("content_definitions"), n = z("content_definitions", {}, {
 		enabled: t,
 		staleTime: 3e4
@@ -20521,8 +20844,8 @@ function sh() {
 	}, [n.data]), s = n.data?.find((e) => e.guid === i) ?? null, c = (e) => {
 		if (!e) return "-";
 		let t = n.data?.find((t) => t.name === e);
-		return /* @__PURE__ */ M($u, {
-			label: Yu({
+		return /* @__PURE__ */ M(Bd, {
+			label: Id({
 				debug: e,
 				name: t ? o.get(t.guid) : null
 			}),
@@ -20558,8 +20881,8 @@ function sh() {
 							key: "n",
 							header: e("admin.spawn.colName"),
 							sort: (e, t) => (o.get(e.guid) ?? e.name).localeCompare(o.get(t.guid) ?? t.name),
-							render: (e) => /* @__PURE__ */ M(Pa, { name: /* @__PURE__ */ M($u, {
-								label: Yu({
+							render: (e) => /* @__PURE__ */ M(Pa, { name: /* @__PURE__ */ M(Bd, {
+								label: Id({
 									debug: e.name,
 									name: o.get(e.guid)
 								}),
@@ -20599,13 +20922,13 @@ function sh() {
 			s ? /* @__PURE__ */ M(U, {
 				title: /* @__PURE__ */ N("span", {
 					className: "ka-item-cell",
-					children: [s.kind === "item" ? /* @__PURE__ */ M(ju, {
+					children: [s.kind === "item" ? /* @__PURE__ */ M(Cl, {
 						name: s.name,
 						size: 44
 					}) : null, /* @__PURE__ */ M("span", {
 						className: "ka-entry-name",
-						children: /* @__PURE__ */ M($u, {
-							label: Yu({
+						children: /* @__PURE__ */ M(Bd, {
+							label: Id({
 								debug: s.name,
 								name: o.get(s.guid)
 							}),
@@ -20627,19 +20950,19 @@ function sh() {
 							[e("admin.players.colState"), s.state ?? "?"],
 							...s.languages?.length ? [[e("admin.content.languages"), s.languages.join(", ")]] : []
 						] }),
-						/* @__PURE__ */ M(oh, {
+						/* @__PURE__ */ M(qh, {
 							title: e("admin.content.needs"),
 							list: s.definition?.inputs,
 							names: o,
 							defs: n.data ?? []
 						}),
-						/* @__PURE__ */ M(oh, {
+						/* @__PURE__ */ M(qh, {
 							title: e("admin.content.makes"),
 							list: s.definition?.outputs,
 							names: o,
 							defs: n.data ?? []
 						}),
-						/* @__PURE__ */ M(Om, {
+						/* @__PURE__ */ M(hh, {
 							value: s.definition ?? null,
 							open: 2
 						})
@@ -20649,9 +20972,9 @@ function sh() {
 		]
 	});
 }
-var ch = Mo(eh);
+var Yh = Mo(Vh);
 // src/admin/pages/AdminSavesPage.tsx
-function lh(e) {
+function Xh(e) {
 	switch (e) {
 		case "Exact": return ["ok", F("admin.saves.matchExact")];
 		case "None": return ["idle", F("admin.saves.matchNone")];
@@ -20660,7 +20983,7 @@ function lh(e) {
 		default: return ["idle", e];
 	}
 }
-function uh() {
+function Zh() {
 	let e = I(), t = Zo(), n = l(), r = Fn(), i = z("save_status", {}, { refetchInterval: 5e3 }), a = z("backup_list", {}, { refetchInterval: 15e3 }), [o, s] = w("before-changes"), c = () => Ln(n, t, ["save_status", "backup_list"]), u = R("save_now", {
 		onSuccess: (t) => {
 			X(e("admin.saves.saved", {
@@ -20684,7 +21007,7 @@ function uh() {
 			X(t.canceled ? e("admin.saves.restoreCanceled") : e("admin.saves.nothingStaged")), c();
 		},
 		onError: (e) => Z(e)
-	}), m = i.data, h = m?.pendingRestore ?? null, g = r.state?.players?.length ?? 0, _ = lh(m?.dataMatch ?? ""), v = () => {
+	}), m = i.data, h = m?.pendingRestore ?? null, g = r.state?.players?.length ?? 0, _ = Xh(m?.dataMatch ?? ""), v = () => {
 		let t = o.trim() || "launcher";
 		if (!qo.test(t)) return Z({ message: e("admin.saves.nameRule") });
 		d.mutate({ name: t });
@@ -20746,7 +21069,7 @@ function uh() {
 				children: e("admin.saves.saveNow")
 			})
 		}),
-		/* @__PURE__ */ M(Cd, {}),
+		/* @__PURE__ */ M(df, {}),
 		/* @__PURE__ */ N(No, {
 			ops: [
 				"save_status",
@@ -20914,9 +21237,9 @@ function uh() {
 		})
 	] });
 }
-var dh = Mo(uh);
+var Qh = Mo(Zh);
 // src/admin/pages/AdminCrashesPage.tsx
-function fh() {
+function $h() {
 	let e = I(), t = Zo(), n = Fn(), r = L("crash_reports"), i = z("crash_reports", {}, { refetchInterval: 2e4 }), a = Zt().crashReportsFromDisk, o = c({
 		queryKey: ["logs_crash_reports", t],
 		queryFn: () => a(t),
@@ -20935,7 +21258,7 @@ function fh() {
 			title: e("admin.crashes.title"),
 			sub: e("admin.crashes.sub")
 		}),
-		/* @__PURE__ */ M(Cd, {}),
+		/* @__PURE__ */ M(df, {}),
 		!r && n.session ? /* @__PURE__ */ M(ia, {
 			tone: "ember",
 			title: e("admin.common.needsNewer"),
@@ -21032,9 +21355,9 @@ function fh() {
 		})
 	] });
 }
-var ph = Mo(fh);
+var eg = Mo($h);
 // src/admin/pages/AdminRaidsPage.tsx
-function mh() {
+function tg() {
 	let e = I(), t = z("groups_list", {}, { staleTime: 1e4 }), n = z("raids_list", {}, { refetchInterval: 5e3 }), r = Er("raids")?.active ?? n.data?.active ?? [], [i, a] = w(null), [o, s] = w(null), c = V("raids_set"), l = V("groups_set"), u = V("raid_launch");
 	return /* @__PURE__ */ N(mo, { children: [
 		/* @__PURE__ */ M(Pi, {
@@ -21045,7 +21368,7 @@ function mh() {
 				running: r.length
 			})
 		}),
-		/* @__PURE__ */ M(Cd, {}),
+		/* @__PURE__ */ M(df, {}),
 		/* @__PURE__ */ N(No, {
 			ops: ["groups_list", "raids_list"],
 			what: e("admin.raids.what_"),
@@ -21061,16 +21384,16 @@ function mh() {
 						minWidth: 0
 					},
 					children: [
-						/* @__PURE__ */ M(vh, {
+						/* @__PURE__ */ M(ag, {
 							active: r,
 							recent: n.data?.recent ?? []
 						}),
-						/* @__PURE__ */ M(yh, {
+						/* @__PURE__ */ M(og, {
 							raids: n.data?.raids ?? [],
 							groups: t.data ?? [],
 							onEdit: s
 						}),
-						/* @__PURE__ */ M(xh, {
+						/* @__PURE__ */ M(cg, {
 							groups: t.data ?? [],
 							onEdit: a
 						})
@@ -21082,12 +21405,12 @@ function mh() {
 						minWidth: 0
 					},
 					children: [
-						o && c ? /* @__PURE__ */ M(bh, {
+						o && c ? /* @__PURE__ */ M(sg, {
 							raid: o === "new" ? null : o,
 							groups: t.data ?? [],
 							onDone: () => s(null)
 						}, o === "new" ? "new" : o.id) : null,
-						i && l ? /* @__PURE__ */ M(Ch, {
+						i && l ? /* @__PURE__ */ M(ug, {
 							group: i === "new" ? null : i,
 							onDone: () => a(null)
 						}, i === "new" ? "new" : i.name) : null,
@@ -21101,18 +21424,18 @@ function mh() {
 		})
 	] });
 }
-function hh() {
+function ng() {
 	let e = z("zones_list", {}, {
 		enabled: L("zones_list"),
 		staleTime: 15e3
-	}), t = Pf();
+	}), t = xp();
 	return {
 		zones: (e.data ?? []).map((e) => e.name),
 		places: (t.data ?? []).map((e) => e.name)
 	};
 }
-function gh({ zone: e, place: t, onChange: n }) {
-	let r = I(), { zones: i, places: a } = hh(), o = e ? `z:${e}` : t ? `p:${t}` : "", s = [
+function rg({ zone: e, place: t, onChange: n }) {
+	let r = I(), { zones: i, places: a } = ng(), o = e ? `z:${e}` : t ? `p:${t}` : "", s = [
 		{
 			value: "",
 			label: i.length || a.length ? r("admin.raids.pickTarget") : r("admin.raids.noTargets")
@@ -21142,7 +21465,7 @@ function gh({ zone: e, place: t, onChange: n }) {
 		})
 	});
 }
-function _h(e, t) {
+function ig(e, t) {
 	switch (e.phase) {
 		case "warning": return /* @__PURE__ */ M(q, {
 			tone: "ember",
@@ -21159,7 +21482,7 @@ function _h(e, t) {
 		default: return /* @__PURE__ */ M(q, { children: e.endReason ?? t("admin.raids.phaseOver") });
 	}
 }
-function vh({ active: e, recent: t }) {
+function ag({ active: e, recent: t }) {
 	let n = I(), r = jo(1e3), i = V("raid_stop"), a = R("raid_stop", {
 		invalidates: ["raids_list"],
 		onSuccess: () => X(n("admin.raids.stopped")),
@@ -21206,7 +21529,7 @@ function vh({ active: e, recent: t }) {
 					key: "p",
 					header: n("admin.players.colState"),
 					width: "120px",
-					render: (e) => _h(e, n)
+					render: (e) => ig(e, n)
 				},
 				{
 					key: "a",
@@ -21249,7 +21572,7 @@ function vh({ active: e, recent: t }) {
 		})
 	});
 }
-function yh({ raids: e, groups: t, onEdit: n }) {
+function og({ raids: e, groups: t, onEdit: n }) {
 	let r = I(), i = jo(5e3), a = V("raids_set"), o = V("raids_remove"), s = V("raid_launch"), c = R("raid_launch", {
 		invalidates: ["raids_list"],
 		onSuccess: (e) => X(r("admin.raids.launched", {
@@ -21363,7 +21686,7 @@ function yh({ raids: e, groups: t, onEdit: n }) {
 		})
 	});
 }
-function bh({ raid: e, groups: t, onDone: n }) {
+function sg({ raid: e, groups: t, onDone: n }) {
 	let r = I(), [i, a] = w(() => e ? {
 		id: e.id,
 		name: e.name,
@@ -21424,7 +21747,7 @@ function bh({ raid: e, groups: t, onDone: n }) {
 						})
 					}), /* @__PURE__ */ M(W, {
 						label: r("admin.raids.target"),
-						children: /* @__PURE__ */ M(gh, {
+						children: /* @__PURE__ */ M(rg, {
 							zone: i.zone ?? null,
 							place: i.place ?? null,
 							onChange: o
@@ -21440,7 +21763,7 @@ function bh({ raid: e, groups: t, onDone: n }) {
 					className: "ka-inline",
 					children: [/* @__PURE__ */ M(W, {
 						label: r("admin.raids.every"),
-						hint: Of(B.everyMinutes.max, (e) => r("admin.raids.everyHint", {
+						hint: hp(B.everyMinutes.max, (e) => r("admin.raids.everyHint", {
 							min: B.everyMinutes.min,
 							max: e
 						}), () => r("admin.raids.everyHintMin", { min: B.everyMinutes.min })),
@@ -21486,7 +21809,7 @@ function bh({ raid: e, groups: t, onDone: n }) {
 						loading: s.isPending,
 						onClick: () => {
 							let e = wr(i);
-							if (e) return Z({ message: kf(e) });
+							if (e) return Z({ message: gp(e) });
 							s.mutate(Object.fromEntries(Object.entries(i).filter(([, e]) => e != null)));
 						},
 						children: r("common.save")
@@ -21500,8 +21823,8 @@ function bh({ raid: e, groups: t, onDone: n }) {
 		})
 	});
 }
-function xh({ groups: e, onEdit: t }) {
-	let n = I(), r = V("groups_set"), i = V("groups_remove"), a = V("raid_launch"), o = Tf(), s = R("groups_remove", {
+function cg({ groups: e, onEdit: t }) {
+	let n = I(), r = V("groups_set"), i = V("groups_remove"), a = V("raid_launch"), o = fp(), s = R("groups_remove", {
 		invalidates: ["groups_list"],
 		onError: (e) => Z(e)
 	}), c = R("raid_launch", {
@@ -21515,7 +21838,7 @@ function xh({ groups: e, onEdit: t }) {
 		zone: null,
 		place: null
 	}), d = (e) => {
-		if (!l.zone && !l.place) return Z({ message: kf({ field: "target" }) });
+		if (!l.zone && !l.place) return Z({ message: gp({ field: "target" }) });
 		c.mutate({
 			group: e.name,
 			...l.zone ? { zone: l.zone } : { place: l.place }
@@ -21523,7 +21846,7 @@ function xh({ groups: e, onEdit: t }) {
 	};
 	return /* @__PURE__ */ M(U, {
 		title: n("admin.raids.groupsTitle"),
-		sub: Of(B.groups, (t) => n("admin.raids.groupsSub", {
+		sub: hp(B.groups, (t) => n("admin.raids.groupsSub", {
 			n: e.length,
 			max: t
 		}), () => n("admin.raids.groupsCount", { count: e.length })),
@@ -21540,7 +21863,7 @@ function xh({ groups: e, onEdit: t }) {
 				children: [/* @__PURE__ */ M("span", {
 					className: "k-hint",
 					children: n("admin.raids.launchAt")
-				}), /* @__PURE__ */ M(gh, {
+				}), /* @__PURE__ */ M(rg, {
 					...l,
 					onChange: u
 				})]
@@ -21570,7 +21893,7 @@ function xh({ groups: e, onEdit: t }) {
 								t ? ", " : "",
 								e.count,
 								"× ",
-								/* @__PURE__ */ M($u, { label: o(e.what) }),
+								/* @__PURE__ */ M(Bd, { label: o(e.what) }),
 								e.level ? ` L${e.level}` : ""
 							] }, t))
 						})
@@ -21616,7 +21939,7 @@ function xh({ groups: e, onEdit: t }) {
 		})
 	});
 }
-var Sh = () => ({
+var lg = () => ({
 	what: "",
 	count: 3,
 	level: null,
@@ -21624,8 +21947,8 @@ var Sh = () => ({
 	damage: null,
 	loot: "game"
 });
-function Ch({ group: e, onDone: t }) {
-	let n = I(), [r, i] = w(e?.name ?? ""), [a, o] = w(e?.lines.map((e) => ({ ...e })) ?? [Sh()]), s = R("groups_set", {
+function ug({ group: e, onDone: t }) {
+	let n = I(), [r, i] = w(e?.name ?? ""), [a, o] = w(e?.lines.map((e) => ({ ...e })) ?? [lg()]), s = R("groups_set", {
 		invalidates: ["groups_list"],
 		onSuccess: () => {
 			X(n("admin.raids.groupSaved", { name: r })), t();
@@ -21639,7 +21962,7 @@ function Ch({ group: e, onDone: t }) {
 			name: r.trim(),
 			lines: a
 		}, t = Cr(e);
-		if (t) return Z({ message: kf(t) });
+		if (t) return Z({ message: gp(t) });
 		s.mutate({
 			name: e.name,
 			lines: a.map((e) => Object.fromEntries(Object.entries(e).filter(([, e]) => e != null)))
@@ -21647,7 +21970,7 @@ function Ch({ group: e, onDone: t }) {
 	}, u = (e) => e.loot === "game" || e.loot === "none" ? e.loot : "labels";
 	return /* @__PURE__ */ M(U, {
 		title: e ? n("admin.raids.editGroupTitle", { name: e.name }) : n("admin.raids.newGroupTitle"),
-		sub: Of(B.groupLines, (e) => n("admin.raids.groupFormSub", { max: e }), () => void 0),
+		sub: hp(B.groupLines, (e) => n("admin.raids.groupFormSub", { max: e }), () => void 0),
 		children: /* @__PURE__ */ N("div", {
 			className: "k-stack",
 			children: [
@@ -21679,7 +22002,7 @@ function Ch({ group: e, onDone: t }) {
 						}),
 						/* @__PURE__ */ M(W, {
 							label: n("admin.spawners.what"),
-							children: /* @__PURE__ */ M(jf, {
+							children: /* @__PURE__ */ M(vp, {
 								value: e.what,
 								onChange: (e) => c(t, { what: e }),
 								onStrength: (e) => c(t, e)
@@ -21696,7 +22019,7 @@ function Ch({ group: e, onDone: t }) {
 								onCommit: (e) => c(t, { count: e ?? B.count.min })
 							})
 						}),
-						/* @__PURE__ */ M(Nf, {
+						/* @__PURE__ */ M(bp, {
 							level: e.level ?? null,
 							health: e.health ?? null,
 							damage: e.damage ?? null,
@@ -21740,7 +22063,7 @@ function Ch({ group: e, onDone: t }) {
 					size: "s",
 					variant: "ghost",
 					disabled: a.length >= B.groupLines,
-					onClick: () => o((e) => [...e, Sh()]),
+					onClick: () => o((e) => [...e, lg()]),
 					children: n("admin.raids.addLine")
 				}) }),
 				/* @__PURE__ */ N("div", {
@@ -21759,9 +22082,9 @@ function Ch({ group: e, onDone: t }) {
 		})
 	});
 }
-var wh = Mo(mh);
+var dg = Mo(tg);
 // src/admin/pages/AdminTeamsPage.tsx
-function Th(e) {
+function fg(e) {
 	if (!e) return null;
 	switch (e.field) {
 		case "name": return F("admin.teams.nameRule", { max: e.max ?? Pr.nameMax });
@@ -21771,18 +22094,18 @@ function Th(e) {
 		default: return e.field;
 	}
 }
-var Eh = (e) => F(`admin.teams.mode.${e}`);
-function Dh() {
+var pg = (e) => F(`admin.teams.mode.${e}`);
+function mg() {
 	let e = I(), t = z("teams_list", {}, { refetchInterval: 8e3 }), n = z("pvp_get", {}, { refetchInterval: 4e3 }), [r, i] = w(null), a = V("teams_set"), o = V("pvp_set"), s = t.data ?? [];
 	return /* @__PURE__ */ N(mo, { children: [
 		/* @__PURE__ */ M(Pi, {
 			title: e("admin.teams.title"),
-			sub: Of(Pr.teams, (t) => e("admin.teams.sub", {
+			sub: hp(Pr.teams, (t) => e("admin.teams.sub", {
 				n: s.length,
 				max: t
 			}), () => e("admin.teams.subCount", { count: s.length }))
 		}),
-		/* @__PURE__ */ M(Cd, {}),
+		/* @__PURE__ */ M(df, {}),
 		/* @__PURE__ */ N(No, {
 			ops: ["teams_list", "pvp_get"],
 			what: e("admin.teams.title"),
@@ -21797,11 +22120,11 @@ function Dh() {
 						gap: 22,
 						minWidth: 0
 					},
-					children: [/* @__PURE__ */ M(Oh, {
+					children: [/* @__PURE__ */ M(hg, {
 						teams: s,
 						error: t.error?.message,
 						onEdit: i
-					}), /* @__PURE__ */ M(jh, {
+					}), /* @__PURE__ */ M(vg, {
 						state: n.data,
 						teams: s
 					})]
@@ -21812,20 +22135,20 @@ function Dh() {
 						minWidth: 0
 					},
 					children: [
-						r && a ? /* @__PURE__ */ M(kh, {
+						r && a ? /* @__PURE__ */ M(gg, {
 							team: r === "new" ? null : r,
 							teams: s,
 							onDone: () => i(null)
 						}, r === "new" ? "new" : r.id) : null,
-						/* @__PURE__ */ M(Ah, { state: n.data }),
-						/* @__PURE__ */ M(Mh, {})
+						/* @__PURE__ */ M(_g, { state: n.data }),
+						/* @__PURE__ */ M(yg, {})
 					]
 				})]
 			})]
 		})
 	] });
 }
-function Oh({ teams: e, error: t, onEdit: n }) {
+function hg({ teams: e, error: t, onEdit: n }) {
 	let r = I(), i = V("teams_set"), a = V("teams_remove"), o = R("teams_remove", {
 		invalidates: [
 			"teams_list",
@@ -21937,7 +22260,7 @@ function Oh({ teams: e, error: t, onEdit: n }) {
 		})]
 	});
 }
-function kh({ team: e, teams: t, onDone: n }) {
+function gg({ team: e, teams: t, onDone: n }) {
 	let r = I(), i = Po(), [a, o] = w(() => e ? {
 		id: e.id,
 		name: e.name,
@@ -22047,7 +22370,7 @@ function kh({ team: e, teams: t, onDone: n }) {
 						})
 					})
 				}),
-				/* @__PURE__ */ M(ef, {
+				/* @__PURE__ */ M(Hf, {
 					"aria-label": r("admin.teams.addById"),
 					placeholder: r("admin.pick.player.add"),
 					value: "",
@@ -22066,7 +22389,7 @@ function kh({ team: e, teams: t, onDone: n }) {
 								...a,
 								name: a.name.trim()
 							}, t = Jr(e);
-							if (t) return Z({ message: Th(t) });
+							if (t) return Z({ message: fg(t) });
 							c.mutate(e);
 						},
 						children: r("common.save")
@@ -22080,10 +22403,10 @@ function kh({ team: e, teams: t, onDone: n }) {
 		})
 	});
 }
-function Ah({ state: e }) {
+function _g({ state: e }) {
 	let t = I(), n = V("pvp_set"), r = R("pvp_set", {
 		invalidates: ["pvp_get"],
-		onSuccess: (e) => X(t("admin.teams.pvpSaved", { mode: Eh(e.mode) })),
+		onSuccess: (e) => X(t("admin.teams.pvpSaved", { mode: pg(e.mode) })),
 		onError: (e) => Z(e)
 	});
 	return e ? /* @__PURE__ */ M(U, {
@@ -22111,14 +22434,14 @@ function Ah({ state: e }) {
 						onChange: async (n) => {
 							let i = n;
 							i !== e.mode && (i === "off" || await go({
-								title: t("admin.teams.pvpOnTitle", { mode: Eh(i) }),
+								title: t("admin.teams.pvpOnTitle", { mode: pg(i) }),
 								body: /* @__PURE__ */ M("p", { children: t("admin.teams.pvpOnBody") }),
 								ok: t("admin.teams.turnOn")
 							})) && r.mutate({ mode: i });
 						},
 						options: Fr.map((e) => ({
 							value: e,
-							label: Eh(e)
+							label: pg(e)
 						}))
 					})
 				}),
@@ -22143,7 +22466,7 @@ function Ah({ state: e }) {
 		})
 	}) : null;
 }
-function jh({ state: e, teams: t }) {
+function vg({ state: e, teams: t }) {
 	let n = I();
 	return !e || e.mode === "off" ? null : /* @__PURE__ */ M(U, {
 		title: n("admin.teams.nowTitle"),
@@ -22194,7 +22517,7 @@ function jh({ state: e, teams: t }) {
 		})
 	});
 }
-function Mh() {
+function yg() {
 	let e = I(), t = [
 		["/team", e("admin.teams.cmd.show")],
 		["/team create <name>", e("admin.teams.cmd.create")],
@@ -22222,8 +22545,8 @@ function Mh() {
 		})
 	});
 }
-var Nh = Mo(Dh), Ph = (e) => F(`admin.bases.kind.${e === "other" ? "misc" : e}`), Fh = (e) => F(`admin.bases.deny.${e}`);
-function Ih(e) {
+var bg = Mo(mg), xg = (e) => F(`admin.bases.kind.${e === "other" ? "misc" : e}`), Sg = (e) => F(`admin.bases.deny.${e}`);
+function Cg(e) {
 	if (!e) return null;
 	switch (e.field) {
 		case "deny": return F("admin.bases.pickDeny");
@@ -22234,22 +22557,22 @@ function Ih(e) {
 		default: return e.field;
 	}
 }
-function Lh(e, t, n, r) {
+function wg(e, t, n, r) {
 	return e ? F("admin.bases.teamOwner", { name: n.find((t) => t.id === e)?.name ?? e }) : t.length ? t.map((e) => Qr(e, n, r)).join(", ") : F("admin.bases.noOwner");
 }
-var Rh = (e) => e.templateName ? {
-	name: qu(e.templateName),
+var Tg = (e) => e.templateName ? {
+	name: Pd(e.templateName),
 	guess: !0
 } : {
 	name: F("admin.bases.object"),
 	guess: !1
 };
-function zh() {
+function Eg() {
 	let e = Po(), t = /* @__PURE__ */ new Map();
 	for (let n of e) n.steamId && t.set(n.steamId, Q(n));
 	return t;
 }
-function Bh() {
+function Dg() {
 	let e = I(), t = z("bases_list", {}, { refetchInterval: 1e4 }), n = z("teams_list", {}, { staleTime: 1e4 }), r = z("objects_list", {}, {
 		refetchInterval: 1e4,
 		enabled: V("objects_list")
@@ -22262,7 +22585,7 @@ function Bh() {
 				on: u.filter((e) => e.protect.on).length
 			})
 		}),
-		/* @__PURE__ */ M(Cd, {}),
+		/* @__PURE__ */ M(df, {}),
 		/* @__PURE__ */ N(No, {
 			ops: ["bases_list"],
 			what: e("admin.bases.title"),
@@ -22277,12 +22600,12 @@ function Bh() {
 						gap: 22,
 						minWidth: 0
 					},
-					children: [/* @__PURE__ */ M(Vh, {
+					children: [/* @__PURE__ */ M(Og, {
 						bases: u,
 						teams: d,
 						error: t.error?.message,
 						onEdit: s
-					}), r.data ? /* @__PURE__ */ M(Wh, {
+					}), r.data ? /* @__PURE__ */ M(jg, {
 						objects: r.data,
 						teams: d,
 						onEdit: l
@@ -22294,17 +22617,17 @@ function Bh() {
 						minWidth: 0
 					},
 					children: [
-						o && i ? /* @__PURE__ */ M(Uh, {
+						o && i ? /* @__PURE__ */ M(Ag, {
 							base: o,
 							teams: d,
 							onDone: () => s(null)
 						}, o.key) : null,
-						c && a ? /* @__PURE__ */ M(Gh, {
+						c && a ? /* @__PURE__ */ M(Mg, {
 							lock: c === "new" ? null : c,
 							teams: d,
 							onDone: () => l(null)
 						}, c === "new" ? "new" : c.id) : null,
-						/* @__PURE__ */ M(qh, {}),
+						/* @__PURE__ */ M(Pg, {}),
 						/* @__PURE__ */ M("p", {
 							className: "k-hint",
 							children: e("admin.bases.footHint")
@@ -22315,8 +22638,8 @@ function Bh() {
 		})
 	] });
 }
-function Vh({ bases: e, teams: t, error: n, onEdit: r }) {
-	let a = I(), o = zh(), s = i(), c = Is((e) => e.set), l = V("bases_set"), u = L("altars_list"), d = z("altars_list", {}, {
+function Og({ bases: e, teams: t, error: n, onEdit: r }) {
+	let a = I(), o = Eg(), s = i(), c = Is((e) => e.set), l = V("bases_set"), u = L("altars_list"), d = z("altars_list", {}, {
 		enabled: u,
 		refetchInterval: 15e3
 	}), [f, p] = w({}), [m, h] = w(0), g = m ? [...e].sort((e, t) => (e.name ?? "").localeCompare(t.name ?? "") * m) : e, _ = (e) => {
@@ -22380,7 +22703,7 @@ function Vh({ bases: e, teams: t, error: n, onEdit: r }) {
 				})
 			}) : /* @__PURE__ */ M("div", {
 				className: "ka-bases-body",
-				children: g.map((e) => /* @__PURE__ */ M(Hh, {
+				children: g.map((e) => /* @__PURE__ */ M(kg, {
 					base: e,
 					lines: jc(e, u ? d.data : null),
 					listed: u && !d.error,
@@ -22389,7 +22712,7 @@ function Vh({ bases: e, teams: t, error: n, onEdit: r }) {
 						...t,
 						[e.key]: !t[e.key]
 					})),
-					owner: Lh(e.team, e.players, t, o),
+					owner: wg(e.team, e.players, t, o),
 					founder: e.founder ? Qr(e.founder, t, o) : null,
 					onEdit: l ? () => r(e) : void 0,
 					onShow: _
@@ -22398,7 +22721,7 @@ function Vh({ bases: e, teams: t, error: n, onEdit: r }) {
 		})]
 	});
 }
-function Hh({ base: e, lines: t, listed: n, open: r, onToggle: i, owner: a, founder: o, onEdit: s, onShow: c }) {
+function kg({ base: e, lines: t, listed: n, open: r, onToggle: i, owner: a, founder: o, onEdit: s, onShow: c }) {
 	let l = I(), u = e.name || l("admin.bases.unnamed"), d = `base-altars-${e.key}`;
 	return /* @__PURE__ */ N("div", {
 		className: Y("ka-base", r && "open"),
@@ -22539,8 +22862,8 @@ function Hh({ base: e, lines: t, listed: n, open: r, onToggle: i, owner: a, foun
 		}) : null]
 	});
 }
-function Uh({ base: e, teams: t, onDone: n }) {
-	let r = I(), i = zh(), [a, o] = w(e.team), [s, c] = w(e.players), [l, u] = w(e.founder ?? ""), [d, f] = w(() => e.protect.on ? e.protect : {
+function Ag({ base: e, teams: t, onDone: n }) {
+	let r = I(), i = Eg(), [a, o] = w(e.team), [s, c] = w(e.players), [l, u] = w(e.founder ?? ""), [d, f] = w(() => e.protect.on ? e.protect : {
 		...e.protect,
 		kinds: e.protect.kinds.length ? e.protect.kinds : [...Lr]
 	}), p = R("bases_set", {
@@ -22561,7 +22884,7 @@ function Uh({ base: e, teams: t, onDone: n }) {
 			children: [
 				/* @__PURE__ */ M(W, {
 					label: r("admin.bases.ownerTeam"),
-					children: /* @__PURE__ */ M(Kd, {
+					children: /* @__PURE__ */ M(Pf, {
 						"aria-label": r("admin.bases.ownerTeam"),
 						teams: t,
 						value: a,
@@ -22589,7 +22912,7 @@ function Uh({ base: e, teams: t, onDone: n }) {
 								onClick: () => c(s.filter((t) => t !== e)),
 								children: r("common.remove")
 							})]
-						}, e)), /* @__PURE__ */ M(ef, {
+						}, e)), /* @__PURE__ */ M(Hf, {
 							"aria-label": r("admin.bases.addPlayer"),
 							placeholder: r("admin.pick.player.add"),
 							value: "",
@@ -22606,7 +22929,7 @@ function Uh({ base: e, teams: t, onDone: n }) {
 				/* @__PURE__ */ M(W, {
 					label: r("admin.bases.founder"),
 					hint: r("admin.bases.founderHint"),
-					children: /* @__PURE__ */ M(ef, {
+					children: /* @__PURE__ */ M(Hf, {
 						"aria-label": r("admin.bases.founder"),
 						value: l,
 						onChange: u
@@ -22635,7 +22958,7 @@ function Uh({ base: e, teams: t, onDone: n }) {
 									onChange: (t) => m({ kinds: t.target.checked ? [...d.kinds, e] : d.kinds.filter((t) => t !== e) })
 								}),
 								" ",
-								Ph(e)
+								xg(e)
 							] }, e))
 						})
 					}),
@@ -22695,15 +23018,15 @@ function Uh({ base: e, teams: t, onDone: n }) {
 		})
 	});
 }
-function Wh({ objects: e, teams: t, onEdit: n }) {
-	let r = I(), i = zh(), a = V("objects_protect"), o = V("objects_remove"), s = R("objects_remove", {
+function jg({ objects: e, teams: t, onEdit: n }) {
+	let r = I(), i = Eg(), a = V("objects_protect"), o = V("objects_remove"), s = R("objects_remove", {
 		invalidates: ["objects_list"],
 		onSuccess: () => X(r("admin.bases.unlocked")),
 		onError: (e) => Z(e)
 	});
 	return /* @__PURE__ */ M(U, {
 		title: r("admin.bases.locksTitle"),
-		sub: Of(Pr.objects, (t) => r("admin.bases.locksSub", {
+		sub: hp(Pr.objects, (t) => r("admin.bases.locksSub", {
 			n: e.length,
 			max: t
 		}), () => r("admin.bases.locksCount", { count: e.length })),
@@ -22727,11 +23050,11 @@ function Wh({ objects: e, teams: t, onEdit: n }) {
 					key: "n",
 					header: r("admin.bases.object"),
 					render: (e) => /* @__PURE__ */ N("span", { children: [
-						/* @__PURE__ */ M("b", { children: e.label || /* @__PURE__ */ M($u, { label: Rh(e) }) }),
+						/* @__PURE__ */ M("b", { children: e.label || /* @__PURE__ */ M(Bd, { label: Tg(e) }) }),
 						" ",
 						e.label ? /* @__PURE__ */ M("span", {
 							className: "k-hint",
-							children: /* @__PURE__ */ M($u, { label: Rh(e) })
+							children: /* @__PURE__ */ M(Bd, { label: Tg(e) })
 						}) : null
 					] })
 				},
@@ -22747,7 +23070,7 @@ function Wh({ objects: e, teams: t, onEdit: n }) {
 				{
 					key: "o",
 					header: r("admin.bases.owner"),
-					render: (e) => Lh(e.team, e.players, t, i)
+					render: (e) => wg(e.team, e.players, t, i)
 				},
 				{
 					key: "d",
@@ -22755,7 +23078,7 @@ function Wh({ objects: e, teams: t, onEdit: n }) {
 					render: (e) => /* @__PURE__ */ N("span", {
 						className: "k-muted",
 						style: { fontSize: 15 },
-						children: [e.deny.map(Fh).join(", "), e.slots ? ` (${r("admin.bases.slotsShort", { list: Zr(e.slots) })})` : ""]
+						children: [e.deny.map(Sg).join(", "), e.slots ? ` (${r("admin.bases.slotsShort", { list: Zr(e.slots) })})` : ""]
 					})
 				},
 				{
@@ -22787,7 +23110,7 @@ function Wh({ objects: e, teams: t, onEdit: n }) {
 							variant: "ghost",
 							onClick: async () => {
 								await go({
-									title: r("admin.bases.unlockTitle", { name: e.label || Rh(e).name }),
+									title: r("admin.bases.unlockTitle", { name: e.label || Tg(e).name }),
 									body: /* @__PURE__ */ M("p", { children: r("admin.bases.unlockBody") }),
 									ok: r("admin.bases.unlock")
 								}) && s.mutate({ id: e.id });
@@ -22800,12 +23123,12 @@ function Wh({ objects: e, teams: t, onEdit: n }) {
 		})
 	});
 }
-function Gh({ lock: e, teams: t, entity: n, onDone: r }) {
+function Mg({ lock: e, teams: t, entity: n, onDone: r }) {
 	let i = I(), [a, o] = w(!e || e.entity != null), [s, c] = w(e?.entity ?? n ?? null), [l, u] = w(e?.template ?? ""), [d, f] = w(e ? {
 		x: String(e.pos.x),
 		y: String(e.pos.y),
 		z: String(e.pos.z)
-	} : Bo(null)), [p, m] = w(e?.deny ?? [...Br]), [h, g] = w(e?.team ?? null), [_, v] = w(e?.players ?? []), y = zh(), [b, x] = w(Zr(e?.slots)), [S, C] = w(e?.label ?? ""), [T, E] = w(e?.allowAdmins ?? !0), D = V("objects_protect"), O = L("world_chests"), k = R("objects_protect", {
+	} : Bo(null)), [p, m] = w(e?.deny ?? [...Br]), [h, g] = w(e?.team ?? null), [_, v] = w(e?.players ?? []), y = Eg(), [b, x] = w(Zr(e?.slots)), [S, C] = w(e?.label ?? ""), [T, E] = w(e?.allowAdmins ?? !0), D = V("objects_protect"), O = L("world_chests"), k = R("objects_protect", {
 		invalidates: ["objects_list"],
 		onSuccess: () => {
 			X(i("admin.bases.lockSaved")), r?.();
@@ -22813,7 +23136,7 @@ function Gh({ lock: e, teams: t, entity: n, onDone: r }) {
 		onError: (e) => Z(e)
 	});
 	return D ? /* @__PURE__ */ M(U, {
-		title: e ? i("admin.bases.lockEditTitle", { name: e.label || Rh(e).name }) : i("admin.bases.lockNewTitle"),
+		title: e ? i("admin.bases.lockEditTitle", { name: e.label || Tg(e).name }) : i("admin.bases.lockNewTitle"),
 		sub: i("admin.bases.lockSub"),
 		children: /* @__PURE__ */ N("div", {
 			className: "k-stack",
@@ -22835,7 +23158,7 @@ function Gh({ lock: e, teams: t, entity: n, onDone: r }) {
 						onCommit: (e) => c(Number.isFinite(e) ? e : null),
 						style: { width: 120 }
 					})
-				}), O && !e ? /* @__PURE__ */ M(Kh, {
+				}), O && !e ? /* @__PURE__ */ M(Ng, {
 					picked: s,
 					onPick: c
 				}) : null] }) : /* @__PURE__ */ N("div", {
@@ -22868,13 +23191,13 @@ function Gh({ lock: e, teams: t, entity: n, onDone: r }) {
 								onChange: (t) => m(t.target.checked ? [...p, e] : p.filter((t) => t !== e))
 							}),
 							" ",
-							Fh(e)
+							Sg(e)
 						] }, e))
 					})
 				}),
 				/* @__PURE__ */ M(W, {
 					label: i("admin.bases.ownerTeam"),
-					children: /* @__PURE__ */ M(Kd, {
+					children: /* @__PURE__ */ M(Pf, {
 						"aria-label": i("admin.bases.ownerTeam"),
 						teams: t,
 						value: h,
@@ -22902,7 +23225,7 @@ function Gh({ lock: e, teams: t, entity: n, onDone: r }) {
 								onClick: () => v(_.filter((t) => t !== e)),
 								children: i("common.remove")
 							})]
-						}, e)), /* @__PURE__ */ M(ef, {
+						}, e)), /* @__PURE__ */ M(Hf, {
 							"aria-label": i("admin.bases.addPlayer"),
 							placeholder: i("admin.pick.player.add"),
 							value: "",
@@ -22946,7 +23269,7 @@ function Gh({ lock: e, teams: t, entity: n, onDone: r }) {
 						loading: k.isPending,
 						onClick: () => {
 							let t = Xr(b);
-							if (t === void 0) return Z({ message: Ih({ field: "slots" }) });
+							if (t === void 0) return Z({ message: Cg({ field: "slots" }) });
 							let n = _, r;
 							if (a) {
 								if (s == null) return Z({ message: i("admin.bases.needEntity") });
@@ -22971,7 +23294,7 @@ function Gh({ lock: e, teams: t, entity: n, onDone: r }) {
 								label: S.trim(),
 								allowAdmins: T
 							}, c = Yr(o);
-							if (c) return Z({ message: Ih(c) });
+							if (c) return Z({ message: Cg(c) });
 							k.mutate(o);
 						},
 						children: i(e ? "common.save" : "admin.bases.lock")
@@ -22985,7 +23308,7 @@ function Gh({ lock: e, teams: t, entity: n, onDone: r }) {
 		})
 	}) : null;
 }
-function Kh({ picked: e, onPick: t }) {
+function Ng({ picked: e, onPick: t }) {
 	let n = I(), r = Po(), i = mi((e) => e.hosted > 0), [a, o] = w(null), s = z("world_chests", a ? {
 		x: a.x,
 		y: a.y,
@@ -23013,7 +23336,7 @@ function Kh({ picked: e, onPick: t }) {
 			}),
 			/* @__PURE__ */ N("div", {
 				className: "ka-inline",
-				children: [/* @__PURE__ */ M(Jd, {
+				children: [/* @__PURE__ */ M(If, {
 					players: r,
 					label: (e) => n("admin.bases.nearPlayer", { name: e }),
 					onPick: (e) => e.pos ? o(e.pos) : Z({ message: n("admin.zones.noPlayerPos") })
@@ -23042,7 +23365,7 @@ function Kh({ picked: e, onPick: t }) {
 						},
 						children: [/* @__PURE__ */ M("span", {
 							className: "ka-pick-icon",
-							children: /* @__PURE__ */ M(Au, {
+							children: /* @__PURE__ */ M(Sl, {
 								size: 34,
 								kind: "loot"
 							})
@@ -23050,8 +23373,8 @@ function Kh({ picked: e, onPick: t }) {
 							className: "ka-pick-text",
 							children: [/* @__PURE__ */ M("span", {
 								className: "ka-pick-name",
-								children: /* @__PURE__ */ M($u, { label: {
-									name: qu(r.template) || n("admin.bases.nearChest"),
+								children: /* @__PURE__ */ M(Bd, { label: {
+									name: Pd(r.template) || n("admin.bases.nearChest"),
 									guess: !!r.template
 								} })
 							}), /* @__PURE__ */ N("span", {
@@ -23086,7 +23409,7 @@ function Kh({ picked: e, onPick: t }) {
 		]
 	});
 }
-function qh({ entity: e }) {
+function Pg({ entity: e }) {
 	let t = I(), n = V("chest_label"), [r, i] = w(e ?? null), [a, o] = w(""), s = R("chest_label", {
 		invalidates: ["world_chests", "bases_list"],
 		onSuccess: (e) => X(e.label ? t("admin.bases.labelled", { label: e.label }) : t("admin.bases.labelCleared")),
@@ -23127,120 +23450,120 @@ function qh({ entity: e }) {
 		})
 	}) : null;
 }
-var Jh = Mo(Bh), Yh = [
+var Fg = Mo(Dg), Ig = [
 	[
 		"players",
 		() => F("admin.pages.players"),
-		Hd
+		Af
 	],
 	[
 		"map",
 		() => F("admin.pages.map"),
-		Wd
+		Mf
 	],
 	[
 		"zones",
 		() => F("admin.pages.zones"),
-		of
+		qf
 	],
 	[
 		"items",
 		() => F("admin.pages.items"),
-		pf
+		ep
 	],
 	[
 		"spawn",
 		() => F("admin.pages.spawn"),
-		Wf
+		jp
 	],
 	[
 		"world",
 		() => F("admin.pages.world"),
-		mp
+		tm
 	],
 	[
 		"combat",
 		() => F("admin.pages.combat"),
-		Lp
+		wm
 	],
 	[
 		"creatures",
 		() => F("admin.pages.creatures"),
-		fm
+		$m
 	],
 	[
 		"gamedata",
 		() => F("admin.pages.gamedata"),
-		Im
+		Ch
 	],
 	[
 		"permissions",
 		() => F("admin.pages.permissions"),
-		Qm
+		zh
 	],
 	[
 		"content",
 		() => F("admin.pages.content"),
-		ch
+		Yh
 	],
 	[
 		"saves",
 		() => F("admin.pages.saves"),
-		dh
+		Qh
 	],
 	[
 		"crashes",
 		() => F("admin.pages.crashes"),
-		ph
+		eg
 	],
 	[
 		"spawners",
 		() => F("admin.pages.spawners"),
-		Vf
+		Op
 	],
 	[
 		"raids",
 		() => F("admin.pages.raids"),
-		wh
+		dg
 	],
 	[
 		"teams",
 		() => F("admin.pages.teams"),
-		Nh
+		bg
 	],
 	[
 		"bases",
 		() => F("admin.pages.bases"),
-		Jh
+		Fg
 	]
 ];
 Qn();
-function Xh(e) {
+function Lg(e) {
 	return `/servers/${encodeURIComponent(e)}/admin`;
 }
-function Zh() {
-	return /* @__PURE__ */ N(j, { children: [/* @__PURE__ */ M(t, {}), /* @__PURE__ */ M(fu, {})] });
+function Rg() {
+	return /* @__PURE__ */ N(j, { children: [/* @__PURE__ */ M(t, {}), /* @__PURE__ */ M(xd, {})] });
 }
-var Qh = cr;
-function $h({ serverId: t }) {
+var zg = cr;
+function Bg({ serverId: t }) {
 	let i = a(), o = t ?? i.id;
 	return o ? /* @__PURE__ */ M(jn, {
 		serverId: o,
 		children: /* @__PURE__ */ M(r, { children: /* @__PURE__ */ N(n, {
-			element: /* @__PURE__ */ M(Zh, {}),
+			element: /* @__PURE__ */ M(Rg, {}),
 			children: [
 				/* @__PURE__ */ M(n, {
 					index: !0,
 					element: /* @__PURE__ */ M(e, {
-						to: `${Xh(o)}/players`,
+						to: `${Lg(o)}/players`,
 						replace: !0
 					})
 				}),
-				Yh.filter(([e]) => pi(e)).map(([e, , t]) => /* @__PURE__ */ M(n, {
+				Ig.filter(([e]) => pi(e)).map(([e, , t]) => /* @__PURE__ */ M(n, {
 					path: e,
 					element: /* @__PURE__ */ M(t, {})
 				}, e)),
-				Qh.map(([t, r]) => /* @__PURE__ */ M(n, {
+				zg.map(([t, r]) => /* @__PURE__ */ M(n, {
 					path: t,
 					element: /* @__PURE__ */ M(e, {
 						to: `/servers/${encodeURIComponent(o)}/${r}`,
@@ -23250,7 +23573,7 @@ function $h({ serverId: t }) {
 				/* @__PURE__ */ M(n, {
 					path: "*",
 					element: /* @__PURE__ */ M(e, {
-						to: `${Xh(o)}/players`,
+						to: `${Lg(o)}/players`,
 						replace: !0
 					})
 				})
@@ -23259,55 +23582,55 @@ function $h({ serverId: t }) {
 	}) : null;
 }
 // src/admin/configLocks.ts
-var eg = "locked-settings", tg = /* @__PURE__ */ new Set(["sync", eg]), ng = (e) => tg.has(e.trim().toLowerCase()), rg = (e) => e.trim().toLowerCase(), ig = (e) => rg(e) === "kiln";
-function ag(e) {
+var Vg = "locked-settings", Hg = /* @__PURE__ */ new Set(["sync", Vg]), Ug = (e) => Hg.has(e.trim().toLowerCase()), Wg = (e) => e.trim().toLowerCase(), Gg = (e) => Wg(e) === "kiln";
+function Kg(e) {
 	let t = e.trim();
 	if (!t) return null;
 	if (t.slice(0, 4).toLowerCase() === "mod:") return {
 		kind: "mod",
-		mod: rg(t.slice(4))
+		mod: Wg(t.slice(4))
 	};
 	let n = t.indexOf(":");
 	if (n < 0) return {
 		kind: "config",
-		config: rg(t)
+		config: Wg(t)
 	};
-	let r = rg(t.slice(n + 1));
+	let r = Wg(t.slice(n + 1));
 	return {
 		kind: "entry",
-		config: rg(t.slice(0, n)),
+		config: Wg(t.slice(0, n)),
 		path: r,
 		segments: r.split(".").length
 	};
 }
-function og(e, t, n, r) {
+function qg(e, t, n, r) {
 	if (!e) return 0;
 	switch (e.kind) {
-		case "mod": return +(!ig(t) && e.mod === rg(t));
-		case "config": return e.config === rg(n) ? 2 : 0;
+		case "mod": return +(!Gg(t) && e.mod === Wg(t));
+		case "config": return e.config === Wg(n) ? 2 : 0;
 		case "entry": {
-			if (e.config !== rg(n) || e.path === "") return 0;
+			if (e.config !== Wg(n) || e.path === "") return 0;
 			let t = r.toLowerCase();
 			return t === e.path || t.startsWith(e.path + ".") ? 3 + e.segments : 0;
 		}
 	}
 }
-function sg(e) {
-	let t = e.unlock.map(ag), n = e.lock.map(ag);
+function Jg(e) {
+	let t = e.unlock.map(Kg), n = e.lock.map(Kg);
 	return (r, i, a, o) => {
-		if (ng(i)) return {
+		if (Ug(i)) return {
 			locked: !1,
 			by: "never"
 		};
 		let s = 0, c = !1;
 		for (let [e, o] of [[t, !1], [n, !0]]) for (let t of e) {
-			let e = og(t, r, i, a);
+			let e = qg(t, r, i, a);
 			e > s && (s = e, c = o);
 		}
 		return s > 0 ? {
 			locked: c,
 			by: s >= 3 ? "entry" : s === 2 ? "config" : "mod"
-		} : e.lockAll && !ig(r) ? {
+		} : e.lockAll && !Gg(r) ? {
 			locked: !0,
 			by: "lockAll"
 		} : o ? {
@@ -23319,18 +23642,18 @@ function sg(e) {
 		};
 	};
 }
-var cg = (e, t, n) => e(t.mod, t.id, n.path, n.synced && t.kind !== "client");
-function lg(e, t) {
-	let n = sg(e);
+var Yg = (e, t, n) => e(t.mod, t.id, n.path, n.synced && t.kind !== "client");
+function Xg(e, t) {
+	let n = Jg(e);
 	return t.map((e) => ({
 		...e,
 		entries: e.entries.map((t) => ({
 			...t,
-			...cg(n, e, t)
+			...Yg(n, e, t)
 		}))
 	}));
 }
-function ug(e, t) {
+function Zg(e, t) {
 	let n = [];
 	return e.lockAll !== t.lockAll && n.push({
 		path: "lockAll",
@@ -23343,16 +23666,16 @@ function ug(e, t) {
 		value: t.lock
 	}), n;
 }
-function dg(e) {
+function Qg(e) {
 	let t = /* @__PURE__ */ new Set();
 	return e.filter((e) => {
 		let n = e.trim().toLowerCase();
 		return !n || t.has(n) ? !1 : (t.add(n), !0);
 	});
 }
-function fg(e, t) {
+function $g(e, t) {
 	let n = (e) => e.filter((e) => {
-		let n = ag(e);
+		let n = Kg(e);
 		return !n || !t(n);
 	});
 	return {
@@ -23361,79 +23684,79 @@ function fg(e, t) {
 		unlock: n(e.unlock)
 	};
 }
-function pg(e, t, n) {
+function e_(e, t, n) {
 	return n ? {
 		...e,
-		lock: dg([...e.lock, t])
+		lock: Qg([...e.lock, t])
 	} : {
 		...e,
-		unlock: dg([...e.unlock, t])
+		unlock: Qg([...e.unlock, t])
 	};
 }
-var mg = (e) => ng(e.id) ? [] : e.entries;
-function hg(e, t) {
+var t_ = (e) => Ug(e.id) ? [] : e.entries;
+function n_(e, t) {
 	return {
 		...e,
 		lockAll: t
 	};
 }
-function gg(e, t, n, r) {
-	let i = t.filter((e) => rg(e.mod) === rg(n)), a = new Set(i.map((e) => rg(e.id))), o = fg(e, (e) => e.kind === "mod" ? e.mod === rg(n) : a.has(e.config));
-	if (ig(n)) {
-		for (let e of i) o = _g(o, i, e.id, r);
+function r_(e, t, n, r) {
+	let i = t.filter((e) => Wg(e.mod) === Wg(n)), a = new Set(i.map((e) => Wg(e.id))), o = $g(e, (e) => e.kind === "mod" ? e.mod === Wg(n) : a.has(e.config));
+	if (Gg(n)) {
+		for (let e of i) o = i_(o, i, e.id, r);
 		return o;
 	}
-	let s = sg(o);
-	return i.some((e) => mg(e).some((t) => cg(s, e, t).locked !== r)) && (o = pg(o, `mod:${n}`, r)), o;
+	let s = Jg(o);
+	return i.some((e) => t_(e).some((t) => Yg(s, e, t).locked !== r)) && (o = e_(o, `mod:${n}`, r)), o;
 }
-function _g(e, t, n, r) {
-	let i = t.find((e) => rg(e.id) === rg(n));
+function i_(e, t, n, r) {
+	let i = t.find((e) => Wg(e.id) === Wg(n));
 	if (!i) return e;
-	let a = fg(e, (e) => e.kind !== "mod" && e.config === rg(i.id)), o = sg(a);
-	return mg(i).some((e) => cg(o, i, e).locked !== r) && (a = pg(a, i.id, r)), a;
+	let a = $g(e, (e) => e.kind !== "mod" && e.config === Wg(i.id)), o = Jg(a);
+	return t_(i).some((e) => Yg(o, i, e).locked !== r) && (a = e_(a, i.id, r)), a;
 }
-function vg(e, t, n, r, i) {
-	let a = t.find((e) => rg(e.id) === rg(n)), o = a?.entries.find((e) => rg(e.path) === rg(r));
-	if (!a || !o || ng(a.id)) return e;
-	let s = fg(e, (e) => e.kind === "entry" && e.config === rg(a.id) && e.path === rg(o.path));
-	return cg(sg(s), a, o).locked !== i && (s = pg(s, `${a.id}:${o.path}`, i)), s;
+function a_(e, t, n, r, i) {
+	let a = t.find((e) => Wg(e.id) === Wg(n)), o = a?.entries.find((e) => Wg(e.path) === Wg(r));
+	if (!a || !o || Ug(a.id)) return e;
+	let s = $g(e, (e) => e.kind === "entry" && e.config === Wg(a.id) && e.path === Wg(o.path));
+	return Yg(Jg(s), a, o).locked !== i && (s = e_(s, `${a.id}:${o.path}`, i)), s;
 }
-function yg(e) {
+function o_(e) {
 	return e.length ? e.every(Boolean) ? "on" : e.some(Boolean) ? "mixed" : "off" : "off";
 }
-function bg(e, t) {
-	let n = sg(e), r = 0, i = 0;
-	for (let e of t) for (let t of mg(e)) i++, cg(n, e, t).locked && r++;
+function s_(e, t) {
+	let n = Jg(e), r = 0, i = 0;
+	for (let e of t) for (let t of t_(e)) i++, Yg(n, e, t).locked && r++;
 	return {
 		locked: r,
 		total: i
 	};
 }
-function xg(e, t) {
-	let n = sg(e);
-	return yg(mg(t).map((e) => cg(n, t, e).locked));
+function c_(e, t) {
+	let n = Jg(e);
+	return o_(t_(t).map((e) => Yg(n, t, e).locked));
 }
-function Sg(e, t, n) {
-	let r = sg(e);
-	return yg(t.filter((e) => rg(e.mod) === rg(n)).flatMap((e) => mg(e).map((t) => cg(r, e, t).locked)));
+function l_(e, t, n) {
+	let r = Jg(e);
+	return o_(t.filter((e) => Wg(e.mod) === Wg(n)).flatMap((e) => t_(e).map((t) => Yg(r, e, t).locked)));
 }
-var Cg = (e) => e !== "on";
-function wg(e, t) {
+var u_ = (e) => e !== "on";
+function d_(e, t) {
 	let n = [], r = e.sections.filter((e) => t.path.startsWith(e.path + ".")).sort((e, t) => t.path.length - e.path.length), i = t.personal ?? r.find((e) => e.personal != null)?.personal ?? null;
 	return i !== null && n.push({
 		kind: "personal",
 		reason: i
 	}), e.kind === "client" && n.push({ kind: "client" }), t.synced && e.kind !== "client" && n.push({ kind: "synced" }), n;
 }
-function Tg(e) {
+function f_(e) {
 	let t = (e.split(".").pop() ?? e).replace(/([a-z0-9])([A-Z])/g, "$1 $2").replace(/[_-]+/g, " ").trim();
 	return t.charAt(0).toUpperCase() + t.slice(1);
 }
-function Eg(e, t) {
+function p_(e, t) {
 	let n = /* @__PURE__ */ new Map();
 	for (let r of e) {
-		if (ng(r.id)) continue;
-		let e = rg(r.mod), i = n.get(e);
+		if (Ug(r.id)) continue;
+		let e = Wg(r.mod), i = n.get(e);
 		i ? r.modName && i.name === i.mod && (i.name = r.modName) : n.set(e, i = {
 			mod: r.mod,
 			name: r.modName || t?.get(e) || r.mod,
@@ -23442,15 +23765,15 @@ function Eg(e, t) {
 	}
 	let r = [...n.values()];
 	for (let e of r) e.configs.sort((e, t) => e.id.localeCompare(t.id));
-	return r.sort((e, t) => Number(ig(e.mod)) - Number(ig(t.mod)) || e.name.localeCompare(t.name));
+	return r.sort((e, t) => Number(Gg(e.mod)) - Number(Gg(t.mod)) || e.name.localeCompare(t.name));
 }
-function Dg(e, t, n) {
-	let r = new Set(t.filter((e) => !ng(e.id)).map((e) => rg(e.mod)));
-	for (let e of n ?? []) ig(e) || r.add(rg(e));
+function m_(e, t, n) {
+	let r = new Set(t.filter((e) => !Ug(e.id)).map((e) => Wg(e.mod)));
+	for (let e of n ?? []) Gg(e) || r.add(Wg(e));
 	let i = [], a = [];
 	for (let n of e) {
-		if (!r.has(rg(n.mod))) continue;
-		let e = t.find((e) => rg(e.id) === rg(n.id));
+		if (!r.has(Wg(n.mod))) continue;
+		let e = t.find((e) => Wg(e.id) === Wg(n.id));
 		e ? e.source === "defaults" && e.kind === "client" && a.push(n) : i.push(n);
 	}
 	return {
@@ -23459,7 +23782,7 @@ function Dg(e, t, n) {
 	};
 }
 // src/admin/pages/ConfigLocksPanel.tsx
-function Og({ state: e, label: t, onClick: n, disabled: r, title: i }) {
+function h_({ state: e, label: t, onClick: n, disabled: r, title: i }) {
 	return /* @__PURE__ */ M("button", {
 		type: "button",
 		role: "switch",
@@ -23475,7 +23798,7 @@ function Og({ state: e, label: t, onClick: n, disabled: r, title: i }) {
 		})
 	});
 }
-function kg(e, t) {
+function g_(e, t) {
 	switch (t) {
 		case "lockAll": return e("admin.locks.by.lockAll");
 		case "mod": return e("admin.locks.by.mod");
@@ -23486,14 +23809,14 @@ function kg(e, t) {
 		default: return e("admin.locks.by.none");
 	}
 }
-var Ag = (e, t) => e(t === "client" ? "admin.locks.kindClient" : t === "server" ? "admin.locks.kindServer" : "admin.locks.kindCommon"), jg = (e, t) => e(t === "client" ? "admin.locks.kindClientTip" : t === "server" ? "admin.locks.kindServerTip" : "admin.locks.kindCommonTip");
-function Mg({ rules: e, configs: t, busy: n, stopped: r, file: i, error: a, serving: o, modNames: s, own: c, onUseMine: l, onChange: u }) {
-	let d = I(), [f, p] = w(""), [m, h] = w(/* @__PURE__ */ new Set()), g = x(() => lg(e, t), [e, t]), _ = x(() => Dg(c ?? [], g, s?.keys()), [
+var __ = (e, t) => e(t === "client" ? "admin.locks.kindClient" : t === "server" ? "admin.locks.kindServer" : "admin.locks.kindCommon"), v_ = (e, t) => e(t === "client" ? "admin.locks.kindClientTip" : t === "server" ? "admin.locks.kindServerTip" : "admin.locks.kindCommonTip");
+function y_({ rules: e, configs: t, busy: n, stopped: r, file: i, error: a, serving: o, modNames: s, own: c, onUseMine: l, onChange: u }) {
+	let d = I(), [f, p] = w(""), [m, h] = w(/* @__PURE__ */ new Set()), g = x(() => Xg(e, t), [e, t]), _ = x(() => m_(c ?? [], g, s?.keys()), [
 		c,
 		g,
 		s
 	]), v = x(() => {
-		let e = Eg(g, s);
+		let e = p_(g, s);
 		for (let t of _.missing) e.some((e) => e.mod.toLowerCase() === t.mod.toLowerCase()) || e.push({
 			mod: t.mod,
 			name: t.modName || s?.get(t.mod.toLowerCase()) || t.mod,
@@ -23504,12 +23827,12 @@ function Mg({ rules: e, configs: t, busy: n, stopped: r, file: i, error: a, serv
 		g,
 		s,
 		_
-	]), y = x(() => bg(e, g), [e, g]), b = f.trim().toLowerCase(), S = (e) => !!b && (e ?? "").toLowerCase().includes(b), C = (e) => h((t) => {
+	]), y = x(() => s_(e, g), [e, g]), b = f.trim().toLowerCase(), S = (e) => !!b && (e ?? "").toLowerCase().includes(b), C = (e) => h((t) => {
 		let n = new Set(t);
 		return n.delete(e) || n.add(e), n;
 	}), T = (e, t) => d(t ? "admin.locks.said.locked" : "admin.locks.said.unlocked", { name: e }), E = v.map((e) => {
 		let t = S(e.name) || S(e.mod), n = e.configs.map((e) => {
-			let n = t || S(e.id), r = n || !b ? e.entries : e.entries.filter((e) => S(e.path) || S(Tg(e.path)) || S(e.comment));
+			let n = t || S(e.id), r = n || !b ? e.entries : e.entries.filter((e) => S(e.path) || S(f_(e.path)) || S(e.comment));
 			return {
 				c: e,
 				entries: r,
@@ -23533,11 +23856,11 @@ function Mg({ rules: e, configs: t, busy: n, stopped: r, file: i, error: a, serv
 			}) : null,
 			/* @__PURE__ */ N("div", {
 				className: "ka-lock-all",
-				children: [/* @__PURE__ */ M(Og, {
+				children: [/* @__PURE__ */ M(h_, {
 					state: e.lockAll ? "on" : "off",
 					label: d("admin.locks.lockAll"),
 					disabled: n,
-					onClick: () => u(hg(e, !e.lockAll), e.lockAll ? d("admin.locks.said.allOff") : d("admin.locks.said.allOn"))
+					onClick: () => u(n_(e, !e.lockAll), e.lockAll ? d("admin.locks.said.allOff") : d("admin.locks.said.allOn"))
 				}), /* @__PURE__ */ N("div", {
 					className: "k-stack",
 					style: { gap: 2 },
@@ -23582,7 +23905,7 @@ function Mg({ rules: e, configs: t, busy: n, stopped: r, file: i, error: a, serv
 			/* @__PURE__ */ M("div", {
 				className: "ka-lock-list",
 				children: E.map(({ g: t, configs: i }) => {
-					let a = "m:" + t.mod.toLowerCase(), o = !!b || m.has(a), s = Sg(e, g, t.mod), c = bg(e, t.configs), f = _.missing.filter((e) => e.mod.toLowerCase() === t.mod.toLowerCase());
+					let a = "m:" + t.mod.toLowerCase(), o = !!b || m.has(a), s = l_(e, g, t.mod), c = s_(e, t.configs), f = _.missing.filter((e) => e.mod.toLowerCase() === t.mod.toLowerCase());
 					return /* @__PURE__ */ N("section", {
 						className: "ka-lock-mod",
 						"data-mod": t.mod,
@@ -23618,20 +23941,20 @@ function Mg({ rules: e, configs: t, busy: n, stopped: r, file: i, error: a, serv
 										total: c.total
 									}) : d("admin.locks.noSettings")
 								}),
-								/* @__PURE__ */ M(Og, {
+								/* @__PURE__ */ M(h_, {
 									state: s,
 									label: d("admin.locks.lockThing", { name: t.name }),
 									disabled: n || !c.total,
 									onClick: () => {
-										let n = Cg(s);
-										u(gg(e, g, t.mod, n), T(t.name, n));
+										let n = u_(s);
+										u(r_(e, g, t.mod, n), T(t.name, n));
 									}
 								})
 							]
 						}), o ? /* @__PURE__ */ N("div", {
 							className: "ka-lock-body",
 							children: [i.map(({ c: t, entries: i }) => {
-								let a = "c:" + t.id.toLowerCase(), o = !!b || m.has(a), s = xg(e, t), c = bg(e, [t]), f = _.fill.find((e) => e.id.toLowerCase() === t.id.toLowerCase());
+								let a = "c:" + t.id.toLowerCase(), o = !!b || m.has(a), s = c_(e, t), c = s_(e, [t]), f = _.fill.find((e) => e.id.toLowerCase() === t.id.toLowerCase());
 								return /* @__PURE__ */ N("div", {
 									className: "ka-lock-cfg",
 									"data-config": t.id,
@@ -23655,8 +23978,8 @@ function Mg({ rules: e, configs: t, busy: n, stopped: r, file: i, error: a, serv
 											}),
 											/* @__PURE__ */ M("span", {
 												className: "k-word-sm k-tone-idle",
-												title: jg(d, t.kind),
-												children: Ag(d, t.kind)
+												title: v_(d, t.kind),
+												children: __(d, t.kind)
 											}),
 											t.perWorld ? /* @__PURE__ */ M("span", {
 												className: "k-word-sm k-tone-idle",
@@ -23689,23 +24012,23 @@ function Mg({ rules: e, configs: t, busy: n, stopped: r, file: i, error: a, serv
 												onClick: () => l(f),
 												children: d("admin.locks.useMine")
 											}) : null,
-											/* @__PURE__ */ M(Og, {
+											/* @__PURE__ */ M(h_, {
 												state: s,
 												label: d("admin.locks.lockThing", { name: t.id }),
 												disabled: n || !c.total,
 												onClick: () => {
-													let n = Cg(s);
-													u(_g(e, g, t.id, n), T(t.id, n));
+													let n = u_(s);
+													u(i_(e, g, t.id, n), T(t.id, n));
 												}
 											})
 										]
 									}), o ? /* @__PURE__ */ N("div", {
 										className: "ka-lock-entries",
-										children: [i.map((r) => /* @__PURE__ */ M(Ng, {
+										children: [i.map((r) => /* @__PURE__ */ M(b_, {
 											config: t,
 											entry: r,
 											busy: n,
-											onClick: () => u(vg(e, g, t.id, r.path, !r.locked), T(Tg(r.path), !r.locked))
+											onClick: () => u(a_(e, g, t.id, r.path, !r.locked), T(f_(r.path), !r.locked))
 										}, r.path)), i.length ? null : /* @__PURE__ */ M("div", {
 											className: "k-hint",
 											children: d("admin.locks.noSettings")
@@ -23727,8 +24050,8 @@ function Mg({ rules: e, configs: t, busy: n, stopped: r, file: i, error: a, serv
 										}),
 										/* @__PURE__ */ M("span", {
 											className: "k-word-sm k-tone-idle",
-											title: jg(d, "client"),
-											children: Ag(d, "client")
+											title: v_(d, "client"),
+											children: __(d, "client")
 										}),
 										/* @__PURE__ */ M("span", {
 											className: "k-hint ka-lock-count",
@@ -23754,8 +24077,8 @@ function Mg({ rules: e, configs: t, busy: n, stopped: r, file: i, error: a, serv
 		]
 	});
 }
-function Ng({ config: e, entry: t, busy: n, onClick: r }) {
-	let i = I(), a = Tg(t.path), o = wg(e, t);
+function b_({ config: e, entry: t, busy: n, onClick: r }) {
+	let i = I(), a = f_(t.path), o = d_(e, t);
 	return /* @__PURE__ */ N("div", {
 		className: Y("ka-lock-entry", t.locked && "locked"),
 		"data-entry": t.path,
@@ -23793,10 +24116,10 @@ function Ng({ config: e, entry: t, busy: n, onClick: r }) {
 				"aria-hidden": !0,
 				children: t.locked ? /* @__PURE__ */ M(ye, { size: 14 }) : /* @__PURE__ */ M(be, { size: 14 })
 			}),
-			/* @__PURE__ */ M(Og, {
+			/* @__PURE__ */ M(h_, {
 				state: t.locked ? "on" : "off",
 				label: i("admin.locks.lockThing", { name: a }),
-				title: kg(i, t.by),
+				title: g_(i, t.by),
 				disabled: n,
 				onClick: r
 			})
@@ -23804,19 +24127,19 @@ function Ng({ config: e, entry: t, busy: n, onClick: r }) {
 	});
 }
 // src/admin/pages/ConfigLocksLive.tsx
-var Pg = (e) => void 0;
-function Fg({ mods: e }) {
-	let t = I(), n = Zo(), r = l(), i = In(), a = z("config_locks", {}, { refetchInterval: 1e4 }), o = (Zt().useOwnSettings ?? Pg)(n), [s, c] = w(!1), [u, d] = w(/* @__PURE__ */ new Set()), f = a.data, p = x(() => ({
+var x_ = (e) => void 0;
+function S_({ mods: e }) {
+	let t = I(), n = Zo(), r = l(), i = In(), a = z("config_locks", {}, { refetchInterval: 1e4 }), o = (Zt().useOwnSettings ?? x_)(n), [s, c] = w(!1), [u, d] = w(/* @__PURE__ */ new Set()), f = a.data, p = x(() => ({
 		lockAll: !!f?.lockAll,
 		lock: f?.lock ?? [],
 		unlock: f?.unlock ?? []
 	}), [f]), m = x(() => new Map((e ?? []).map((e) => [e.id.toLowerCase(), e.name])), [e]), h = x(() => (o?.configs ?? []).filter((e) => !u.has(e.id)), [o, u]), g = () => Ln(r, n, ["config_locks", "config_list"]), _ = async (e, t) => {
-		let n = ug(p, e);
+		let n = Zg(p, e);
 		if (n.length) {
 			c(!0);
 			try {
 				for (let e of n) await i("config_set", {
-					id: eg,
+					id: Vg,
 					path: e.path,
 					value: e.value
 				});
@@ -23842,7 +24165,7 @@ function Fg({ mods: e }) {
 	return a.error ? /* @__PURE__ */ M("div", {
 		className: "k-error-text",
 		children: a.error.message
-	}) : f ? /* @__PURE__ */ M(Mg, {
+	}) : f ? /* @__PURE__ */ M(y_, {
 		rules: p,
 		configs: f.configs,
 		busy: s,
@@ -23856,8 +24179,8 @@ function Fg({ mods: e }) {
 	}) : /* @__PURE__ */ M(Aa, { lines: 4 });
 }
 // src/admin/pages/AdminConfigsPage.tsx
-var Ig = /^[A-Za-z0-9_]{1,64}(\.[A-Za-z0-9_]{1,64}){0,8}$/;
-function Lg(e) {
+var C_ = /^[A-Za-z0-9_]{1,64}(\.[A-Za-z0-9_]{1,64}){0,8}$/;
+function w_(e) {
 	return {
 		format: 1,
 		source: "kiln",
@@ -23890,7 +24213,7 @@ function Lg(e) {
 		}))
 	};
 }
-function Rg(e) {
+function T_(e) {
 	let t = {};
 	for (let n of e.entries) {
 		let e = n.path.split("."), r = t;
@@ -23899,12 +24222,12 @@ function Rg(e) {
 	}
 	return t;
 }
-function zg(e, t) {
+function E_(e, t) {
 	let n = e.id === e.mod ? t?.find((t) => t.id === e.mod)?.name : void 0;
 	return n && n.length <= 24 ? n : e.id.charAt(0).toUpperCase() + e.id.slice(1);
 }
-var Bg = (e) => Array.isArray(e) ? e.join(", ") || F("admin.configs.empty") : typeof e == "boolean" ? F(e ? "admin.configs.on" : "admin.configs.off") : String(e);
-function Vg({ initial: e, view: t }) {
+var D_ = (e) => Array.isArray(e) ? e.join(", ") || F("admin.configs.empty") : typeof e == "boolean" ? F(e ? "admin.configs.on" : "admin.configs.off") : String(e);
+function O_({ initial: e, view: t }) {
 	let n = I(), r = Zo(), i = l(), a = z("config_list", {}, { refetchInterval: 1e4 }), o = L("config_locks"), [s, c] = w(t ?? "settings"), u = o && s === "locks", d = z("mods", {}, {
 		enabled: L("mods"),
 		staleTime: 3e4
@@ -23914,9 +24237,9 @@ function Vg({ initial: e, view: t }) {
 		"config_list"
 	] }, (t) => t?.map((t) => t.id === e.id ? e : t)), S = R("config_set"), C = R("config_reload", { onSuccess: (e) => {
 		b(e), X(n("admin.configs.reread", { id: e.id }));
-	} }), T = x(() => y ? Lg(y) : null, [y]), E = x(() => y ? Rg(y) : null, [y]), D = y?.entries.filter((e) => e.fileValue !== void 0 && JSON.stringify(e.fileValue) !== JSON.stringify(e.value)).map((e) => e.path) ?? [], O = (e, t) => {
+	} }), T = x(() => y ? w_(y) : null, [y]), E = x(() => y ? T_(y) : null, [y]), D = y?.entries.filter((e) => e.fileValue !== void 0 && JSON.stringify(e.fileValue) !== JSON.stringify(e.value)).map((e) => e.path) ?? [], O = (e, t) => {
 		if (!y || !T) return;
-		let r = T.entries.find((t) => t.path === e), i = Ig.test(e) ? r ? Wa(r, t) : null : n("admin.configs.badPath"), a = Array.isArray(t) && t.length > 500 ? n("admin.configs.listMax") : typeof t == "string" && t.length > 2e3 ? n("admin.configs.textMax") : null, o = i ?? a;
+		let r = T.entries.find((t) => t.path === e), i = C_.test(e) ? r ? Wa(r, t) : null : n("admin.configs.badPath"), a = Array.isArray(t) && t.length > 500 ? n("admin.configs.listMax") : typeof t == "string" && t.length > 2e3 ? n("admin.configs.textMax") : null, o = i ?? a;
 		_((t) => [...t.filter((t) => t.path !== e), ...o ? [{
 			path: e,
 			message: o
@@ -23928,7 +24251,7 @@ function Vg({ initial: e, view: t }) {
 			onSuccess: (r) => {
 				b(r);
 				let i = r.entries.find((t) => t.path === e);
-				X(`${r.id}: ${e} = ${Bg(i?.fileValue ?? i?.value ?? t)}`, i?.requiresRestart && i.fileValue !== void 0 ? n("admin.configs.appliesNext") : void 0);
+				X(`${r.id}: ${e} = ${D_(i?.fileValue ?? i?.value ?? t)}`, i?.requiresRestart && i.fileValue !== void 0 ? n("admin.configs.appliesNext") : void 0);
 			},
 			onError: (t) => _((n) => [...n.filter((t) => t.path !== e), {
 				path: e,
@@ -23953,11 +24276,11 @@ function Vg({ initial: e, view: t }) {
 				}]
 			}) : void 0
 		}),
-		/* @__PURE__ */ M(Cd, {}),
+		/* @__PURE__ */ M(df, {}),
 		/* @__PURE__ */ M(No, {
 			ops: u ? ["config_locks", "config_set"] : ["config_list", "config_set"],
 			what: n("admin.configs.title"),
-			children: u ? /* @__PURE__ */ M(Fg, { mods: d.data }) : /* @__PURE__ */ N("div", {
+			children: u ? /* @__PURE__ */ M(S_, { mods: d.data }) : /* @__PURE__ */ N("div", {
 				className: "k-stack",
 				style: { gap: 18 },
 				children: [
@@ -23970,7 +24293,7 @@ function Vg({ initial: e, view: t }) {
 						items: a.data.map((e) => ({
 							id: e.id,
 							count: e.entries.length,
-							label: /* @__PURE__ */ N(j, { children: [zg(e, d.data), e.error ? /* @__PURE__ */ M("span", {
+							label: /* @__PURE__ */ N(j, { children: [E_(e, d.data), e.error ? /* @__PURE__ */ M("span", {
 								className: "k-tone-err",
 								children: n("admin.configs.tabError")
 							}) : e.warnings?.length ? /* @__PURE__ */ M("span", {
@@ -23989,7 +24312,7 @@ function Vg({ initial: e, view: t }) {
 						children: a.error.message
 					}) : null,
 					y && T && E ? /* @__PURE__ */ M(U, {
-						title: zg(y, d.data),
+						title: E_(y, d.data),
 						sub: /* @__PURE__ */ M(j, { children: y.loadedAt ? Lt("admin.configs.cardSubRead", {
 							id: /* @__PURE__ */ M("span", {
 								className: "k-mono",
@@ -24076,17 +24399,17 @@ function Vg({ initial: e, view: t }) {
 		})
 	] });
 }
-var Hg = Mo(Vg), Ug = {
+var k_ = Mo(O_), A_ = {
 	maxFrame: 16 << 20,
 	maxClientFrame: 1 << 20,
 	inflight: 64,
 	pingS: 15,
 	idleS: 45
-}, Wg = /* @__PURE__ */ new Set([4401, 4403]);
-function Gg(e) {
+}, j_ = /* @__PURE__ */ new Set([4401, 4403]);
+function M_(e) {
 	return e === "mod_test" || e === "update_stage" ? 180 : e === "backup_create" ? 90 : e === "save_now" ? 60 : e.startsWith("mod_") ? 45 : 30;
 }
-function Kg(e) {
+function N_(e) {
 	switch (e) {
 		case "busy": return "busy";
 		case "timeout": return "timeout";
@@ -24100,18 +24423,18 @@ function Kg(e) {
 		default: return "op_failed";
 	}
 }
-var qg = (e, t, n) => n === void 0 ? {
+var P_ = (e, t, n) => n === void 0 ? {
 	code: e,
 	message: t
 } : {
 	code: e,
 	message: t,
 	detail: n
-}, Jg = (e) => e.replace(/[^A-Za-z0-9_-]/g, "_").slice(0, 48), Yg = (e) => typeof e == "object" && !!e && !Array.isArray(e), Xg = class e {
+}, F_ = (e) => e.replace(/[^A-Za-z0-9_-]/g, "_").slice(0, 48), I_ = (e) => typeof e == "object" && !!e && !Array.isArray(e), L_ = class e {
 	ws;
 	hello = null;
 	ready;
-	limits = Ug;
+	limits = A_;
 	closed = !1;
 	next = 1;
 	waiting = /* @__PURE__ */ new Map();
@@ -24130,7 +24453,7 @@ var qg = (e, t, n) => n === void 0 ? {
 			try {
 				o = new t(n);
 			} catch (e) {
-				a(qg("admin_unavailable", F("api.adminWs.unreachable", { reason: (e instanceof Error ? e.message : String(e)).split(n).join(n.replace(/\?.*$/, "")) })));
+				a(P_("admin_unavailable", F("api.adminWs.unreachable", { reason: (e instanceof Error ? e.message : String(e)).split(n).join(n.replace(/\?.*$/, "")) })));
 				return;
 			}
 			let s = new e(o), c = "handshake", l = (e) => {
@@ -24141,23 +24464,23 @@ var qg = (e, t, n) => n === void 0 ? {
 					} catch {}
 					a(e);
 				}
-			}, u = setTimeout(() => l(qg("admin_unavailable", F("api.adminWs.handshake", { seconds: Math.round(r / 100) / 10 }))), r);
-			o.binaryType = "arraybuffer", o.addEventListener("error", () => l(qg("admin_unavailable", F("api.adminWs.unreachable", { reason: n.replace(/\?.*$/, "") })))), o.addEventListener("close", (e) => {
+			}, u = setTimeout(() => l(P_("admin_unavailable", F("api.adminWs.handshake", { seconds: Math.round(r / 100) / 10 }))), r);
+			o.binaryType = "arraybuffer", o.addEventListener("error", () => l(P_("admin_unavailable", F("api.adminWs.unreachable", { reason: n.replace(/\?.*$/, "") })))), o.addEventListener("close", (e) => {
 				if (c === "handshake") {
 					let t = e.reason || F("api.adminWs.closedBy", { code: e.code });
-					l(qg(Wg.has(e.code) ? "auth_failed" : "admin_unavailable", F("api.adminWs.closedEarly", { reason: t })));
-				} else c === "open" && (c = "done", s.shut(e.reason || F("api.adminWs.closedBy", { code: e.code }), Wg.has(e.code)));
+					l(P_(j_.has(e.code) ? "auth_failed" : "admin_unavailable", F("api.adminWs.closedEarly", { reason: t })));
+				} else c === "open" && (c = "done", s.shut(e.reason || F("api.adminWs.closedBy", { code: e.code }), j_.has(e.code)));
 			}), o.addEventListener("message", (e) => {
-				let t = Qg(e.data);
+				let t = z_(e.data);
 				if (s.receivedAt = Date.now(), c === "handshake") {
-					if (!t) return l(qg("admin_unavailable", F("api.adminWs.closedEarly", { reason: "bad frame" })));
+					if (!t) return l(P_("admin_unavailable", F("api.adminWs.closedEarly", { reason: "bad frame" })));
 					if (t.t === "hello") {
-						if (typeof t.proto == "string" && t.proto !== "kap/1") return l(qg("unsupported", `the server speaks ${t.proto}, this page kap/1`));
+						if (typeof t.proto == "string" && t.proto !== "kap/1") return l(P_("unsupported", `the server speaks ${t.proto}, this page kap/1`));
 						s.hello = t;
 					} else if (t.t === "ready") {
-						if (!Array.isArray(t.ops) || !Array.isArray(t.topics)) return l(qg("admin_unavailable", F("api.adminWs.closedEarly", { reason: "bad ready" })));
-						c = "open", clearTimeout(u), s.ready = t, s.limits = Zg(t.limits), s.startKeepalive(), i(s);
-					} else t.t === "error" && l(qg(Kg(t.code), String(t.message ?? t.code)));
+						if (!Array.isArray(t.ops) || !Array.isArray(t.topics)) return l(P_("admin_unavailable", F("api.adminWs.closedEarly", { reason: "bad ready" })));
+						c = "open", clearTimeout(u), s.ready = t, s.limits = R_(t.limits), s.startKeepalive(), i(s);
+					} else t.t === "error" && l(P_(N_(t.code), String(t.message ?? t.code)));
 				} else if (c === "open") {
 					if (!t) {
 						c = "done", s.shut("bad frame from the server", !1);
@@ -24183,7 +24506,7 @@ var qg = (e, t, n) => n === void 0 ? {
 			}
 			case "error": {
 				let t = typeof e.id == "number" ? this.waiting.get(e.id) : void 0;
-				t ? this.settle(e.id, t).reject(qg(Kg(e.code), String(e.message ?? e.code))) : this.onError(`${String(e.code ?? "")}: ${String(e.message ?? "")}`);
+				t ? this.settle(e.id, t).reject(P_(N_(e.code), String(e.message ?? e.code))) : this.onError(`${String(e.code ?? "")}: ${String(e.message ?? "")}`);
 				break;
 			}
 			case "push":
@@ -24203,9 +24526,9 @@ var qg = (e, t, n) => n === void 0 ? {
 		this.ws.send(JSON.stringify(e)), this.sentAt = Date.now();
 	}
 	request(e, t) {
-		if (this.closed) return Promise.reject(qg("admin_unavailable", F("api.adminWs.connectionClosed")));
+		if (this.closed) return Promise.reject(P_("admin_unavailable", F("api.adminWs.connectionClosed")));
 		let n = this.next++, r = e(n), i = JSON.stringify(r), a = new TextEncoder().encode(i).length;
-		return a > this.limits.maxClientFrame ? Promise.reject(qg("invalid_argument", F("api.adminWs.tooLarge", {
+		return a > this.limits.maxClientFrame ? Promise.reject(P_("invalid_argument", F("api.adminWs.tooLarge", {
 			bytes: a,
 			max: this.limits.maxClientFrame
 		}))) : new Promise((e, r) => {
@@ -24215,12 +24538,12 @@ var qg = (e, t, n) => n === void 0 ? {
 				timer: null
 			};
 			a.timer = setTimeout(() => {
-				this.waiting.get(n) === a && this.waiting.delete(n), r(qg("timeout", F("api.adminWs.timeout", { seconds: Math.round(t / 1e3) })));
+				this.waiting.get(n) === a && this.waiting.delete(n), r(P_("timeout", F("api.adminWs.timeout", { seconds: Math.round(t / 1e3) })));
 			}, t), this.waiting.set(n, a);
 			try {
 				this.ws.send(i), this.sentAt = Date.now();
 			} catch (e) {
-				this.settle(n, a).reject(qg("admin_unavailable", e instanceof Error ? e.message : String(e)));
+				this.settle(n, a).reject(P_("admin_unavailable", e instanceof Error ? e.message : String(e)));
 			}
 		});
 	}
@@ -24248,14 +24571,14 @@ var qg = (e, t, n) => n === void 0 ? {
 	shut(e, t) {
 		if (!this.closed) {
 			this.closed = !0, this.keepalive && clearInterval(this.keepalive);
-			for (let [e, t] of [...this.waiting]) this.settle(e, t).reject(qg("admin_unavailable", F("api.adminWs.connectionClosed")));
+			for (let [e, t] of [...this.waiting]) this.settle(e, t).reject(P_("admin_unavailable", F("api.adminWs.connectionClosed")));
 			this.onClose(e, t);
 		}
 	}
 	end(e) {
 		if (!this.closed) {
 			this.closed = !0, this.keepalive && clearInterval(this.keepalive);
-			for (let [e, t] of [...this.waiting]) this.settle(e, t).reject(qg("admin_unavailable", F("api.adminWs.connectionClosed")));
+			for (let [e, t] of [...this.waiting]) this.settle(e, t).reject(P_("admin_unavailable", F("api.adminWs.connectionClosed")));
 			try {
 				this.send({
 					t: "bye",
@@ -24268,15 +24591,15 @@ var qg = (e, t, n) => n === void 0 ? {
 		}
 	}
 };
-function Zg(e) {
-	let t = { ...Ug };
-	if (Yg(e)) for (let n of Object.keys(t)) {
+function R_(e) {
+	let t = { ...A_ };
+	if (I_(e)) for (let n of Object.keys(t)) {
 		let r = e[n];
 		typeof r == "number" && Number.isFinite(r) && r >= 0 && (t[n] = r);
 	}
 	return t;
 }
-function Qg(e) {
+function z_(e) {
 	let t;
 	if (typeof e == "string") t = e;
 	else if (e instanceof ArrayBuffer) t = new TextDecoder().decode(e);
@@ -24284,13 +24607,13 @@ function Qg(e) {
 	else return null;
 	try {
 		let e = JSON.parse(t);
-		return Yg(e) && typeof e.t == "string" ? e : null;
+		return I_(e) && typeof e.t == "string" ? e : null;
 	} catch {
 		return null;
 	}
 }
-function $g(e) {
-	let t = e.WebSocket ?? globalThis.WebSocket, [n, r] = e.backoffMs ?? [1e3, 3e4], i = e.handshakeMs ?? 1e4, a = e.callTimeoutMs ?? ((e) => (Gg(e) + 10) * 1e3), o = /* @__PURE__ */ new Map(), s = /* @__PURE__ */ new Set(), c = 0, l = (e, t) => {
+function B_(e) {
+	let t = e.WebSocket ?? globalThis.WebSocket, [n, r] = e.backoffMs ?? [1e3, 3e4], i = e.handshakeMs ?? 1e4, a = e.callTimeoutMs ?? ((e) => (M_(e) + 10) * 1e3), o = /* @__PURE__ */ new Map(), s = /* @__PURE__ */ new Set(), c = 0, l = (e, t) => {
 		for (let n of [...s]) try {
 			n({
 				session: e.id,
@@ -24306,9 +24629,9 @@ function $g(e) {
 		try {
 			r = typeof e.url == "function" ? await e.url(n) : e.url;
 		} catch (e) {
-			throw Vt(e) ? e : qg("admin_unavailable", e instanceof Error ? e.message : String(e));
+			throw Vt(e) ? e : P_("admin_unavailable", e instanceof Error ? e.message : String(e));
 		}
-		return Xg.open(t, r, i);
+		return L_.open(t, r, i);
 	}
 	let d = (e, t) => {
 		let n = t.ready, r = t.hello, i = {
@@ -24318,9 +24641,9 @@ function $g(e) {
 			ops: n.ops.map(String),
 			topics: n.topics.map(String),
 			kiln: typeof r?.kiln == "string" ? r.kiln : null,
-			server: Yg(r?.server) ? r.server : {}
+			server: I_(r?.server) ? r.server : {}
 		};
-		return Yg(n.restart) && (i.restart = n.restart), i;
+		return I_(n.restart) && (i.restart = n.restart), i;
 	}, f = (e) => ({
 		kind: "ready",
 		transport: "ws",
@@ -24367,7 +24690,7 @@ function $g(e) {
 				n = await u(e.serverId);
 			} catch (n) {
 				if (e.stopped) return;
-				let i = Vt(n) ? n : qg("admin_unavailable", String(n));
+				let i = Vt(n) ? n : P_("admin_unavailable", String(n));
 				return i.code === "auth_failed" ? m(e, i.message) : h(e, Math.min(t * 2, r));
 			}
 			if (e.stopped) return n.end("disconnect");
@@ -24406,16 +24729,16 @@ function $g(e) {
 	}
 	let g = (e) => {
 		let t = o.get(e);
-		if (!t) throw qg("not_found", F("api.adminWs.noSession", { session: e }));
+		if (!t) throw P_("not_found", F("api.adminWs.noSession", { session: e }));
 		return t;
 	}, _ = (e) => {
-		if (!e.link || e.link.closed) throw qg("admin_unavailable", F("api.adminWs.reconnecting"));
+		if (!e.link || e.link.closed) throw P_("admin_unavailable", F("api.adminWs.reconnecting"));
 		return e.link;
 	};
 	async function v(e, t, n) {
 		let r = g(e);
 		if (n) {
-			if (!r.info.topics.includes(t)) throw qg("invalid_argument", F("api.adminWs.noTopic", { topic: t }));
+			if (!r.info.topics.includes(t)) throw P_("invalid_argument", F("api.adminWs.noTopic", { topic: t }));
 			r.topics.add(t);
 		} else r.topics.delete(t);
 		if (!r.link || r.link.closed) return;
@@ -24424,7 +24747,7 @@ function $g(e) {
 			id: e,
 			topic: t
 		}), a("sub"));
-		if (i.ok === !1) throw qg(Kg(i.code), String(i.error ?? F("api.adminWs.noTopic", { topic: t })));
+		if (i.ok === !1) throw P_(N_(i.code), String(i.error ?? F("api.adminWs.noTopic", { topic: t })));
 	}
 	let y = {
 		name: "websocket",
@@ -24434,7 +24757,7 @@ function $g(e) {
 			let t = await u(e);
 			for (let n of o.values()) if (n.serverId === e && !n.stopped) return t.end("disconnect"), n.info;
 			let n = {
-				id: `ws-${Jg(e)}-${++c}`,
+				id: `ws-${F_(e)}-${++c}`,
 				serverId: e,
 				info: null,
 				link: null,
@@ -24462,7 +24785,7 @@ function $g(e) {
 				args: n ?? {}
 			}), a(t));
 			if (r.ok === !0) return r.data ?? null;
-			throw qg(Kg(r.code), typeof r.error == "string" && r.error ? r.error : F("api.adminWs.opFailed"), {
+			throw P_(N_(r.code), typeof r.error == "string" && r.error ? r.error : F("api.adminWs.opFailed"), {
 				op: t,
 				transport: "ws",
 				kapCode: r.code ?? null
@@ -24481,5 +24804,5 @@ function $g(e) {
 	};
 	return y;
 }
-export { Yh as ADMIN_PAGES, an as ADMIN_STALE_MS, Jh as AdminBasesPage, Lp as AdminCombatPage, Hg as AdminConfigsPage, ch as AdminContentPage, ph as AdminCrashesPage, fm as AdminCreaturesPage, Im as AdminGameDataPage, pf as AdminItemsPage, Wd as AdminMapPage, Qm as AdminPermissionsPage, Hd as AdminPlayersPage, jn as AdminProvider, wh as AdminRaidsPage, $h as AdminRoutes, dh as AdminSavesPage, Wf as AdminSpawnPage, Vf as AdminSpawnersPage, Nh as AdminTeamsPage, mp as AdminWorldPage, of as AdminZonesPage, ur as CREATURES_ADMIN_OPS, lr as CREATURES_ADMIN_PAGES, dr as CREATURES_ADMIN_TOPICS, vo as ConfirmHost, ri as ITEM_EDITS_ADMIN_OPS, Ut as KAP_PROTOCOL, oi as KILNWARDEN_ONLY_OPS, ci as KILNWARDEN_ONLY_PAGES, si as KILNWARDEN_ONLY_TOPICS, fu as MapPickHost, Cd as OfflineNote, ni as POWERS_ADMIN_OPS, ii as PROGRESSION_RULES_ADMIN_OPS, kr as PROTECT_ADMIN_OPS, Or as PROTECT_ADMIN_PAGES, Ar as PROTECT_SENSITIVE_OPS, hp as STATS_ADMIN_OPS, gp as STATS_ADMIN_TOPICS, ka as Toaster, wn as acquireAdmin, Xh as adminBase, Zt as adminHost, Xt as adminTransport, $r as assetsRoot, kn as callAdmin, Jt as configureAdmin, $g as createWebSocketTransport, mr as creaturesAdmin, Nt as currentLanguage, Cp as dealt, di as hostAllowsOp, fi as hostAllowsTopic, ui as hostHasFeature, li as hostIsKilnwarden, Ln as invalidateAdmin, Vt as isKilnError, Rn as kapOps, wp as killsPerDeath, Et as languages, On as needsNewer, vn as onAdminState, yn as onAdminTopic, Gg as opBudgetS, pi as pageListed, Hr as protectAdmin, En as reconnectAdmin, wt as registerLocale, Tn as releaseAdmin, Mt as setLanguage, Mr as setProtectFeaturesShown, _p as statsOps, F as t, Ep as tallyRows, Tp as tallyTotals, Ht as toKilnError, Ta as toast, R as useAdminCall, In as useAdminCaller, $t as useAdminHub, z as useAdminQuery, Mn as useAdminServerId, Fn as useAdminState, Er as useAdminTopic, hr as useCreaturesAdmin, L as useHasOp, V as useHostOp, Nn as useInAdminProvider, zn as useKap, bp as useKapTopic, Sp as useMetricsTopic, Ur as useProtectAdmin, Nr as useProtectFeatures, vp as useStatsOps, I as useT, xp as useTallyTopic };
+export { Ig as ADMIN_PAGES, an as ADMIN_STALE_MS, Fg as AdminBasesPage, wm as AdminCombatPage, k_ as AdminConfigsPage, Yh as AdminContentPage, eg as AdminCrashesPage, $m as AdminCreaturesPage, Ch as AdminGameDataPage, ep as AdminItemsPage, Mf as AdminMapPage, zh as AdminPermissionsPage, Af as AdminPlayersPage, jn as AdminProvider, dg as AdminRaidsPage, Bg as AdminRoutes, Qh as AdminSavesPage, jp as AdminSpawnPage, Op as AdminSpawnersPage, bg as AdminTeamsPage, tm as AdminWorldPage, qf as AdminZonesPage, ur as CREATURES_ADMIN_OPS, lr as CREATURES_ADMIN_PAGES, dr as CREATURES_ADMIN_TOPICS, vo as ConfirmHost, ri as ITEM_EDITS_ADMIN_OPS, Ut as KAP_PROTOCOL, oi as KILNWARDEN_ONLY_OPS, ci as KILNWARDEN_ONLY_PAGES, si as KILNWARDEN_ONLY_TOPICS, xd as MapPickHost, df as OfflineNote, ni as POWERS_ADMIN_OPS, ii as PROGRESSION_RULES_ADMIN_OPS, kr as PROTECT_ADMIN_OPS, Or as PROTECT_ADMIN_PAGES, Ar as PROTECT_SENSITIVE_OPS, nm as STATS_ADMIN_OPS, rm as STATS_ADMIN_TOPICS, ka as Toaster, wn as acquireAdmin, Lg as adminBase, Zt as adminHost, Xt as adminTransport, $r as assetsRoot, kn as callAdmin, Jt as configureAdmin, B_ as createWebSocketTransport, mr as creaturesAdmin, Nt as currentLanguage, um as dealt, di as hostAllowsOp, fi as hostAllowsTopic, ui as hostHasFeature, li as hostIsKilnwarden, Ln as invalidateAdmin, Vt as isKilnError, Rn as kapOps, dm as killsPerDeath, Et as languages, On as needsNewer, vn as onAdminState, yn as onAdminTopic, M_ as opBudgetS, pi as pageListed, Hr as protectAdmin, En as reconnectAdmin, wt as registerLocale, Tn as releaseAdmin, Mt as setLanguage, Mr as setProtectFeaturesShown, im as statsOps, F as t, pm as tallyRows, fm as tallyTotals, Ht as toKilnError, Ta as toast, R as useAdminCall, In as useAdminCaller, $t as useAdminHub, z as useAdminQuery, Mn as useAdminServerId, Fn as useAdminState, Er as useAdminTopic, hr as useCreaturesAdmin, L as useHasOp, V as useHostOp, Nn as useInAdminProvider, zn as useKap, sm as useKapTopic, gu as useMapArtShown, lm as useMetricsTopic, Ur as useProtectAdmin, Nr as useProtectFeatures, am as useStatsOps, I as useT, cm as useTallyTopic };
 

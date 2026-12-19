@@ -4,6 +4,8 @@
 //   item icons        <base>items/<build>/icons/<debug>_icon.webp   (AdminHost.itemIconsRoot, @kiln/admin-ui 31.34)
 //   creature pictures <base>creatures/<build>/<template>@64.webp    (AdminHost.creatureIconsRoot), once a pack exists
 //   the game's names  <base>names/<build>/<lang>.json              (AdminHost.gameNames, only when a page asks)
+//   the map's art     <base>map-art/<build>/...                    (AdminHost.mapArtRoot, 0.3.5; only without the panel's own)
+//   Find & filter     <base>map-finder/latest/, map-finder-icons/latest/ (AdminHost.mapFinderRoot, mapFinderIconsRoot)
 // A build the API has no pack for is sent to its latest one; without a build the panel asks for "latest". With the
 // setting off (or no answer) every root is undefined: the pages draw neutral tiles and glyphs, the CSP has no API in
 // it, and nothing is fetched. The panel sends no Referer anywhere (Referrer-Policy: no-referrer), so the API never
@@ -165,3 +167,21 @@ export function gameNamesSeam(): (language: string) => Promise<GameNames | null>
 // the pickers' host seams (main.tsx HOST)
 export const hostItemIconsRoot = () => gameArtRoots(gameArt.getState().cfg).items;
 export const hostCreatureIconsRoot = () => gameArtRoots(gameArt.getState().cfg, gameArt.getState().creatures).creatures;
+
+// 0.3.5: the Map page's seams (@kiln/admin-ui 0.2.0-dev.33.18, AdminHost.mapFinderRoot, mapFinderIconsRoot and
+// mapArtRoot), behind the same setting. The page reads them at each render, so the answer of a sign-in that comes after
+// the page opened is picked up; it reads the panel's own copy (/api/core/map-assets/map/) first and these only where that
+// has none.
+/** Find & filter's data (creature spawns, plants, ore, chest loot) and its icons: the asset API's map-finder and
+ *  map-finder-icons kinds at `latest`. The finder data has its own build (the Interactive Map's, not the game's), so
+ *  never the server's build here: the page follows `latest` once and keeps the build it lands on. */
+export const hostMapFinderRoot = () => { const b = usableBase(gameArt.getState().cfg); return b ? `${b}map-finder/latest/` : undefined; };
+export const hostMapFinderIconsRoot = () => { const b = usableBase(gameArt.getState().cfg); return b ? `${b}map-finder-icons/latest/` : undefined; };
+/** The admin map's own art (relief, tiles, marker icons, markers) at the game data build this server runs: the asset
+ *  API's map-art kind (AdminHost.mapArtRoot, @kiln/admin-ui 0.2.0-dev.33.18). The Map reads it only while the server
+ *  has no map art of its own; never fonts. Undefined with the setting off. */
+export const hostMapArtRoot = () => {
+  const cfg = gameArt.getState().cfg;
+  const base = usableBase(cfg);
+  return base ? `${base}map-art/${buildOf(cfg!)}/` : undefined;
+};

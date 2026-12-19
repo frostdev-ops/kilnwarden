@@ -10,6 +10,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Check as CheckIcon, FileKey2, Globe, Lock, LockOpen, MonitorSmartphone, Network, ShieldCheck, Zap } from "lucide-react";
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { useStore } from "zustand";
 import { api, ep, session, useSession } from "../app/context";
 import { panel } from "../app/panel";
 import { isApiError } from "../api/http";
@@ -20,7 +21,7 @@ import {
 } from "../api/panel";
 import { can } from "../state/session";
 import { MapArtFix, useMapArt } from "./MapArt";
-import { clearGameArt } from "../api/gameArt";
+import { clearGameArt, gameArt, usableBase } from "../api/gameArt";
 import { setupApi } from "../setup/wizard";
 
 import { accentVars } from "../shell/useBranding";
@@ -969,6 +970,8 @@ function ModulesTab() {
 
 function MapArtCard() {
   const q = useMapArt();
+  // 0.3.5: with the asset API on, the Map page draws its hosted map art at this server's game build where it has some
+  const hosted = useStore(gameArt, (s) => usableBase(s.cfg));
   return (
     <Card title="Map art" sub="The terrain tiles behind the Map page.">
       {q.isError ? <LoadError what="The map art's status" error={q.error} retry={() => void q.refetch()} />
@@ -980,7 +983,9 @@ function MapArtCard() {
           </div>
         ) : (
           <div className="wa-form wa-form-wide">
-            <div className="wa-row"><Pill tone="idle">not on the server</Pill><span>The map shows the live overlays (players, zones) on a plain background.</span></div>
+            <div className="wa-row"><Pill tone="idle">not on the server</Pill><span>{hosted
+              ? <>The Map page loads the map art for this server's game build from <span className="k-mono">{new URL(hosted).host}</span> when it has it, else it shows the live overlays (players, zones) on a plain background.</>
+              : "The map shows the live overlays (players, zones) on a plain background."}</span></div>
             <p className="wa-p">The terrain art is the game's own, so the panel never ships it.</p>
             <MapArtFix status={q.data} />
           </div>
@@ -1028,7 +1033,7 @@ export function GameArtCard({ edit }: { edit: boolean }) {
     }
   })();
   return (
-    <Card title="Item and creature pictures" sub="The game's item icons, creature pictures and names on the admin pages.">
+    <Card title="Item and creature pictures" sub="The game's item icons, creature pictures and names on the admin pages, and the Map's art and Find & filter data where this server has none.">
       {q.isError ? <LoadError what="The panel's settings" error={q.error} retry={() => void q.refetch()} />
         : !s ? <Loading />
         : !art ? <p className="wa-p">This panel's settings have no picture setting yet: restart the server once after the update.</p>
@@ -1036,7 +1041,7 @@ export function GameArtCard({ edit }: { edit: boolean }) {
           <div className="wa-form wa-form-wide">
             <Toggle label={art.cdnBase === ASSET_API ? "Load item and creature pictures from frostdev's CDN" : "Load item and creature pictures from the configured server"} checked={art.cdn} disabled={!edit || save.isPending}
               onChange={(v) => { setOutcome(null); save.mutate(v); }}
-              hint={<>Admins' browsers fetch pictures and names from <span className="k-mono">{host}</span>. That server sees the browser's IP address. Requests for names and creature availability also send the panel's origin. Turn this off to use plain tiles without fetching game art.</>} />
+              hint={<>Admins' browsers fetch pictures and names from <span className="k-mono">{host}</span>. That server sees the browser's IP address. Requests for names, creature availability and the Map's art and Find & filter data also send the panel's origin. Turn this off to use plain tiles without fetching game art.</>} />
             <OutcomeBanner o={outcome} />
           </div>
         )}

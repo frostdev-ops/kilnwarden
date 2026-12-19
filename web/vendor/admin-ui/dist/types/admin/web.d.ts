@@ -20,6 +20,8 @@ export { default as AdminBasesPage } from "./pages/AdminBasesPage";
 export { OfflineNote } from "./ConnectionBar";
 export { assetsRoot, hostIsKilnwarden, hostHasFeature, hostAllowsOp, hostAllowsTopic, pageListed, useHostOp, KILNWARDEN_ONLY_OPS, KILNWARDEN_ONLY_PAGES, KILNWARDEN_ONLY_TOPICS } from "./catalog";
 export type { KilnwardenFeature } from "./catalog";
+export { useMapArtShown } from "./map/artSource";
+export type { MapArtSource } from "./map/artSource";
 export { STATS_ADMIN_OPS, STATS_ADMIN_TOPICS, dealt, killsPerDeath, statsOps, tallyRows, tallyTotals, useKapTopic, useMetricsTopic, useStatsOps, useTallyTopic } from "./api/stats-admin";
 export { CREATURES_ADMIN_OPS, CREATURES_ADMIN_PAGES, CREATURES_ADMIN_TOPICS, creaturesAdmin, useCreaturesAdmin, useAdminTopic } from "./api/creatures-admin";
 export type * as CreaturesAdminTypes from "./api/creatures-admin";

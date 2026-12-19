@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.3.5 (2026-12-19)
+
+Needs Kiln 0.2.0-dev.32.30 or newer, as 0.3.4.
+
+- **Find & filter works on servers without the game's map files.** The Map page's Find & filter tab gets its creature
+  spawns, plants, ore and chest loot from Kiln's asset API (`assets.kiln.nexus`) when the server has no copy of its
+  own, so it works on a rented server too. The data comes from the Enshrouded Interactive Map by Nicolas Ferreira
+  (MIT). Thanks to peter.
+- **The map draws hosted map art when the server has none.** The Map page loads the map (relief, tiles, markers, place
+  names and marker icons) for your server's game build from the same API, and the "This server has no map art yet"
+  notice stays away while it shows. Map art of your own always comes first, and the game's fonts are never downloaded.
+  If the API has no art for your build yet, the map shows its newest one and says so; if the API can't be reached,
+  the notice comes back and the map offers **Retry**.
+- **Markers never vanish.** A map marker whose picture doesn't load shows as a dot in its colour.
+- Both use the existing switch, Panel settings > Map art > **Load item and creature pictures from frostdev's CDN**:
+  with it off, nothing is fetched and the map stays a plain background. The setting's text now says the map uses it
+  too. Nothing new is needed from Kiln on the server.
+- **Updating from 0.3.4:** replace the `.kiln` file in `kiln/mods/` (or add the new `.kiln` through the Kiln launcher).
+
 ## 0.3.4 (2026-12-18)
 
 Needs Kiln 0.2.0-dev.32.30 or newer, as 0.3.3.

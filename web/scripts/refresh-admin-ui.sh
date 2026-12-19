@@ -12,6 +12,13 @@
 #       builds from `git archive <commit> launcher` in a scratch folder instead: nothing in the kiln checkout is
 #       touched (no node_modules, no dist), and any commit can be vendored without a worktree of its own.
 #
+#   web/scripts/refresh-admin-ui.sh --built <dir> <kiln repo> <commit>
+#       vendors a package a runner built (0.3.5: nothing heavy on the PC): <dir> holds its package.json and dist/, as
+#       `tools/run exec <a clean kiln worktree at <commit>> --result launcher/packages/admin-ui/dist:<dir>/dist --result
+#       launcher/packages/admin-ui/package.json:<dir>/package.json -- bash -c 'cd launcher && bun install --frozen-lockfile
+#       && bun run build:admin-ui'` brings them back. No build here; the commit is only read from <kiln repo>, for
+#       VENDOR.json, and the job's log must say it built that commit from a clean launcher/.
+#
 #   web/scripts/refresh-admin-ui.sh --export <kiln repo> <commit> --patch <file> [--patch <file> ...]
 #       the same, with Kilnwarden's own changes to the admin pages applied (git apply, in order) to the exported tree
 #       before the build. Each patch is a file in this repo (web/scripts/admin-ui-*.patch) whose text says the Kiln
@@ -54,10 +61,33 @@
 #          data-look="new", which Kilnwarden never sets; its styles are not in the package, but its display face "Kiln
 #          Fraunces" is still declared, so vite.config.ts drops it as it drops the Alegreya faces), and lazy locale
 #          loaders, which the package does not register (English only, as before). Built as 0.3.3 was)
+#   0.3.5: web/scripts/refresh-admin-ui.sh --built <dir> <kiln repo> 1a9ed68f3 (no patch: Kiln dev33/map-art-hosting at
+#          1a9ed68f351aa0780890a136b2c5084ff8edda7e, reviewed: 33.17's release commit bc4a2833b plus the map finder
+#          (dev33/map-finder-wiring, reviewed at 7cc651ee0) and hosted map art. Built on the hz1 runner by tools/run exec
+#          in a clean worktree of that commit (job 1219-023742-1754471: bun 1.4.2, `bun install --frozen-lockfile && bun
+#          run build:admin-ui`), dist and package.json brought back with --result; the same job at bc4a2833b on hz1 gives
+#          0.3.4's vendored admin-ui.js and admin-ui.css byte for byte. From bc4a2833b the package changes only the Map
+#          page and AdminHost: mapFinderRoot, mapFinderIconsRoot and mapArtRoot (Kiln's asset API), useMapArtShown, a
+#          marker whose icon fails is a dot, never invisible, Retry where the asset API does not answer, and their
+#          texts in the 11 languages (the package registers English only). No new KAP op, topic or argument: it needs
+#          nothing new from Kiln on the server. Vendor again from Kiln's main once 0.2.0-dev.33.18 is merged there, so
+#          VENDOR.json names a commit on main)
 set -euo pipefail
 here=$(cd "$(dirname "$0")/.." && pwd)
 dest="$here/vendor/admin-ui"
-if [ "${1:-}" = "--export" ]; then
+built=""
+if [ "${1:-}" = "--built" ]; then
+  built=${2:?usage: refresh-admin-ui.sh --built <dir> <kiln repo> <commit>}; repo=${3:?usage: refresh-admin-ui.sh --built <dir> <kiln repo> <commit>}
+  rev=${4:?usage: refresh-admin-ui.sh --built <dir> <kiln repo> <commit>}
+  built=$(cd "$built" && pwd)
+  commit=$(git -C "$repo" rev-parse "$rev^{commit}")
+  subject=$(git -C "$repo" log -1 --format=%s "$commit")
+  patches=()
+  [ -f "$built/package.json" ] && [ -f "$built/dist/admin-ui.js" ] && [ -f "$built/dist/admin-ui.css" ] \
+    || { echo "$built: not a built @kiln/admin-ui (package.json, dist/admin-ui.js, dist/admin-ui.css)" >&2; exit 1; }
+  [ "$(git -C "$repo" show "$commit:launcher/packages/admin-ui/package.json")" = "$(cat "$built/package.json")" ] \
+    || { echo "$built/package.json is not the package.json of kiln $commit" >&2; exit 1; }
+elif [ "${1:-}" = "--export" ]; then
   repo=${2:?usage: refresh-admin-ui.sh --export <kiln repo> <commit>}; rev=${3:?usage: refresh-admin-ui.sh --export <kiln repo> <commit>}
   commit=$(git -C "$repo" rev-parse "$rev^{commit}")
   subject=$(git -C "$repo" log -1 --format=%s "$commit")
@@ -83,12 +113,16 @@ else
   commit=$(git -C "$kiln" rev-parse HEAD)
   subject=$(git -C "$kiln" log -1 --format=%s HEAD)
 fi
-[ -f "$kiln/launcher/packages/admin-ui/package.json" ] || { echo "no launcher/packages/admin-ui in $kiln" >&2; exit 1; }
-# KWA_SLOT: an optional wrapper for heavy commands (a low-priority runner on a shared machine)
-slot=${KWA_SLOT:-}
-run() { if [ -n "$slot" ] && [ -x "$slot" ]; then "$slot" "$@"; else "$@"; fi; }
-( cd "$kiln/launcher" && run bun install --frozen-lockfile && run bun run build:admin-ui )
-src="$kiln/launcher/packages/admin-ui"
+if [ -n "$built" ]; then
+  src=$built
+else
+  [ -f "$kiln/launcher/packages/admin-ui/package.json" ] || { echo "no launcher/packages/admin-ui in $kiln" >&2; exit 1; }
+  # KWA_SLOT: an optional wrapper for heavy commands (a low-priority runner on a shared machine)
+  slot=${KWA_SLOT:-}
+  run() { if [ -n "$slot" ] && [ -x "$slot" ]; then "$slot" "$@"; else "$@"; fi; }
+  ( cd "$kiln/launcher" && run bun install --frozen-lockfile && run bun run build:admin-ui )
+  src="$kiln/launcher/packages/admin-ui"
+fi
 rm -rf "$dest.new"
 mkdir -p "$dest.new"
 cp "$src/package.json" "$dest.new/package.json"
