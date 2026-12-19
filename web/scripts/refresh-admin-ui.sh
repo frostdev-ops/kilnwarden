@@ -43,6 +43,17 @@
 #          2147483647 teams", and the World page's reset card, which only a host with useWorldReset shows, so not
 #          Kilnwarden; no new ops or args since f9da3fee. Built on the PC runner, tools/run exec --need local-fs, since the
 #          export reads the local kiln repo, with its bun)
+#   0.3.4: web/scripts/refresh-admin-ui.sh --export <kiln repo> bc4a2833b (no patch: the release commit of Kiln
+#          v0.2.0-dev.33.17 on Kiln's main; first vendored from dev33/b3317-graves 0102984a4. From there to bc4a2833b only
+#          the package's English strings changed: Clear graves now says the game's tombstones are not touched (ad6890f18),
+#          and launcher-only Doctor, Play and ShroudForge texts that no admin page reads came along; the code is the same.
+#          The admin map's Graves layer with its own switch and Clear graves, peter; graves come from state.deaths, which
+#          Kiln.Admin sends since before 0.2.0-dev.32.30, so no new ops or args since d1db5fd8. The rest of the range is the
+#          launcher's shared UI: the Toaster's "Close all" tray from 3 notices on and smoother toast exits (App.tsx
+#          mounts that Toaster, so the panel gets them), menu animations, the opt-in Hearth Dusk look (on only with
+#          data-look="new", which Kilnwarden never sets; its styles are not in the package, but its display face "Kiln
+#          Fraunces" is still declared, so vite.config.ts drops it as it drops the Alegreya faces), and lazy locale
+#          loaders, which the package does not register (English only, as before). Built as 0.3.3 was)
 set -euo pipefail
 here=$(cd "$(dirname "$0")/.." && pwd)
 dest="$here/vendor/admin-ui"

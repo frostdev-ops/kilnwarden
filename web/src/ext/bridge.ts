@@ -95,3 +95,23 @@ export function frameGuard() {
     navigated() { return loads > 1; },
   };
 }
+
+/** The host's half of the start-up handshake (kilnwarden#2). The frame's bridge holds a page's messages and sends "ready"
+ * until the host's first theme comes back, and the host answers nothing before two things: its listener is attached (the
+ * module's description is in) and the guard accepts the frame (its first document has loaded). Whichever of the two comes
+ * last greets the frame with the theme at once, so the page does not wait for its next "ready". The guard, the frame
+ * check, the allow-list and the rate limit are unchanged: the greeting goes only where `reply` would answer. */
+export function greeter(guard: { accepts(): boolean }, greet: () => void) {
+  let listening = false;
+  const maybe = () => {
+    if (listening && guard.accepts()) greet();
+  };
+  return {
+    /** The host listens now. */
+    listen() { listening = true; maybe(); },
+    /** The host stopped listening (its listener was removed). */
+    stop() { listening = false; },
+    /** The frame fired its load event (call it after the guard's own loaded()). */
+    loaded() { maybe(); },
+  };
+}

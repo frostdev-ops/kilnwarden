@@ -76,12 +76,21 @@ WebSocket are blocked by its CSP), no forms, popups or top navigation, and it ca
 panel through `window.kiln`:
 
 ```js
+await kiln.ready;                          // optional: resolves once the panel answers (0.3.4)
 const stats = await kiln.query("stats", { since: "1h" });
 await kiln.call("press", {});              // the user's permissions apply; a confirm step shows the panel's dialog
 const stop = kiln.subscribe("greeted", payload => render(payload));
 kiln.onTheme(tokens => {});                // --kwa-text, --kwa-bg, --kwa-accent... (also set as CSS variables)
 kiln.resize(document.body.scrollHeight);
 ```
+
+Your script may call the bridge as soon as it runs. Since 0.3.4 the bridge holds what the page sends until the panel
+answers its start-up handshake (the frame has loaded and the panel listens), then sends it in order, so a query made at
+start-up is answered; `kiln.ready` resolves at that moment, and the theme is set by then. Before 0.3.4 messages sent
+while the frame was still loading were dropped. At most 16 messages wait for the handshake: a `call` or `query` past
+that fails at once ("too many messages before the panel answered"), and a `subscribe` past it is not made (subscribe
+again after `await kiln.ready`). Only the last `resize` waits, and a subscription dropped again before the handshake is
+never sent. The bridge takes answers only from the panel itself: messages a page script makes up are ignored.
 
 Only actions, queries and topics your module declared and the user may use are answered; the server checks each call
 again. A page that navigates its frame away loses the bridge until the user loads it again. At most 20 messages a

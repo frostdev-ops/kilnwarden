@@ -6,6 +6,12 @@ export type LanguagePref = "system" | (string & {});
 export type TFunction = (key: string, ...args: unknown[]) => string;
 /** Adds (or replaces) a built-in language: its tag as the file is named and the file's object. */
 export declare function registerLocale(tag: string, file: unknown): void;
+/** Registers a lazy loader for a built-in locale file so only the active language is fetched and flattened. */
+export declare function registerLocaleLoader(tag: string, load: () => Promise<{
+    default: unknown;
+}>): void;
+/** Ensures the built-in translation file(s) needed by preference `p` are loaded before rendering. */
+export declare function ensureLanguage(p: LanguagePref | null | undefined): Promise<void>;
 /** Replaces the languages read from the data folder (a translator's files; English stays en.json's). */
 export declare function setUserLocales(files: readonly {
     tag: string;

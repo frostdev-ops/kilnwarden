@@ -91,23 +91,38 @@ public static class ExtensionPages
     private const string BaseStyle =
         ":root{color-scheme:dark light;font:14px/1.45 system-ui,sans-serif}body{margin:0;padding:12px;background:transparent;color:var(--kwa-text,#e6edf3)}";
 
-    /// <summary>window.kiln: call(action, args), query(name, params), subscribe(topic, fn) -> unsubscribe, onTheme(fn),
-    /// resize(height). Messages go to the panel's origin only; answers are taken only from the parent window.</summary>
+    /// <summary>window.kiln: ready (a promise), call(action, args), query(name, params), subscribe(topic, fn) -> unsubscribe,
+    /// onTheme(fn), resize(height). Messages go to the panel's origin only; the bridge takes a message only when the browser
+    /// delivered it (isTrusted) from the parent window it found at start, with the panel's origin, so a page script can
+    /// neither fake an answer nor resolve kiln.ready itself. The bridge runs in the page's own frame, so it is not the gate:
+    /// the host checks every message (bridge.ts) and the server every call.
+    /// Start-up handshake (kilnwarden#2): the host answers nothing until the frame's document has loaded and it listens,
+    /// so the bridge sends "ready" until the host's first "theme" comes back (at once, then after 0.1, 0.2, 0.4, 0.8 s and
+    /// every second), holds the page's calls, queries, subscriptions and resize until then, and sends them in order
+    /// once it is there. kiln.ready resolves at that moment. At most 16 messages are held, so the flush stays within the
+    /// host's 20 a second: a call or query past that fails at once, a subscription past it is not made, a held
+    /// subscription that is dropped again before the handshake is never sent, and only the last resize is kept.</summary>
     private const string Bridge = """
-(()=>{const C=window.__KWA__;let n=0;const wait=new Map(),subs=new Map(),themes=[];
-const post=m=>parent.postMessage(Object.assign({kwa:1},m),C.origin);
-addEventListener("message",e=>{if(e.source!==parent)return;const m=e.data;if(!m||m.kwa!==1)return;
+(()=>{const C=window.__KWA__,P=parent,HOLD=16;let n=0,up=false,gap=100,timer=0,go,O=C.origin;try{O=new URL(C.origin).origin}catch(_){}
+const wait=new Map(),subs=new Map(),themes=[],held=[];
+const send=m=>P.postMessage(Object.assign({kwa:1},m),C.origin);
+const post=m=>{if(up)send(m);else if(held.length<HOLD)held.push(m);else return false;return true};
+const unhold=f=>{const i=up?-1:held.findIndex(f);if(i>=0)held.splice(i,1);return i>=0};
+const ready=new Promise(r=>{go=r});
+const hello=()=>{if(up)return;send({type:"ready"});timer=setTimeout(hello,gap);gap=Math.min(gap*2,1000)};
+addEventListener("message",e=>{if(!e.isTrusted||e.source!==P||e.origin!==O)return;const m=e.data;if(!m||m.kwa!==1)return;
 if(m.type==="result"&&wait.has(m.id)){const w=wait.get(m.id);wait.delete(m.id);m.ok?w.res(m.result):w.rej(new Error(m.error||"failed"));}
 else if(m.type==="event"){(subs.get(m.topic)||[]).forEach(f=>{try{f(m.payload,m)}catch(_){}})}
-else if(m.type==="theme"){themes.forEach(f=>{try{f(m.tokens)}catch(_){}});for(const[k,v]of Object.entries(m.tokens||{}))if(/^--[a-z0-9-]+$/.test(k)&&typeof v==="string")document.documentElement.style.setProperty(k,v)}});
-const ask=(type,body)=>new Promise((res,rej)=>{const id=++n;wait.set(id,{res,rej});post(Object.assign({id,type},body))});
-window.kiln=Object.freeze({module:C.module,
+else if(m.type==="theme"){themes.forEach(f=>{try{f(m.tokens)}catch(_){}});for(const[k,v]of Object.entries(m.tokens||{}))if(/^--[a-z0-9-]+$/.test(k)&&typeof v==="string")document.documentElement.style.setProperty(k,v);
+if(!up){up=true;clearTimeout(timer);held.splice(0).forEach(send);go()}}});
+const ask=(type,body)=>new Promise((res,rej)=>{const id=++n;wait.set(id,{res,rej});if(!post(Object.assign({id,type},body))){wait.delete(id);rej(new Error("too many messages before the panel answered (at most 16)"))}});
+window.kiln=Object.freeze({module:C.module,ready,
 call:(action,args)=>ask("call",{action,args:args||{}}),
 query:(query,params)=>ask("query",{query,params:params||{}}),
-subscribe:(topic,fn)=>{if(!subs.has(topic)){subs.set(topic,[]);post({type:"subscribe",topic})}subs.get(topic).push(fn);
-return()=>{const l=subs.get(topic)||[];const i=l.indexOf(fn);if(i>=0)l.splice(i,1);if(!l.length){subs.delete(topic);post({type:"unsubscribe",topic})}}},
+subscribe:(topic,fn)=>{if(!subs.has(topic)){if(!post({type:"subscribe",topic}))return()=>{};subs.set(topic,[])}subs.get(topic).push(fn);
+return()=>{const l=subs.get(topic)||[];const i=l.indexOf(fn);if(i>=0)l.splice(i,1);if(!l.length&&subs.has(topic)){subs.delete(topic);if(!unhold(x=>x.type==="subscribe"&&x.topic===topic))post({type:"unsubscribe",topic})}}},
 onTheme:fn=>{themes.push(fn)},
-resize:h=>post({type:"resize",height:Math.max(0,Math.min(20000,Math.round(+h||0)))})});
-post({type:"ready"});})();
+resize:h=>{unhold(x=>x.type==="resize");post({type:"resize",height:Math.max(0,Math.min(20000,Math.round(+h||0)))})}});
+hello();})();
 """;
 }

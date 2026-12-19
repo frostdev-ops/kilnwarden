@@ -374,8 +374,10 @@ public sealed class ExtensionModule : IWebAdminModule
                 ["module"] = Id,
                 ["actions"] = new JsonArray([.. _actions.Values.Where(a => user.Has(a.Permission)).OrderBy(a => a.Name, StringComparer.Ordinal)
                     .Select(a => (JsonNode)new JsonObject { ["name"] = a.Name, ["title"] = a.Title, ["confirm"] = a.Confirm, ["schema"] = a.ArgsSchema?.DeepClone() })]),
-                ["queries"] = new JsonArray([.. _queries.Values.Where(q => user.Has(q.Permission)).Select(q => (JsonNode)q.Name).Order()]),
-                ["topics"] = new JsonArray([.. _topics.Values.Where(t => user.Has(t.Permission)).Select(t => (JsonNode)t.Name).Order()]),
+                // the names sorted as strings, then made nodes: JsonNode is not comparable, so sorting nodes threw as soon as a
+                // user could see two queries or two topics (kilnwarden#1)
+                ["queries"] = new JsonArray([.. _queries.Values.Where(q => user.Has(q.Permission)).Select(q => q.Name).Order(StringComparer.Ordinal).Select(n => (JsonNode)n)]),
+                ["topics"] = new JsonArray([.. _topics.Values.Where(t => user.Has(t.Permission)).Select(t => t.Name).Order(StringComparer.Ordinal).Select(n => (JsonNode)n)]),
                 ["settings"] = _def.SettingsSchema is not null && user.Has(SettingsPermission),
             };
     }

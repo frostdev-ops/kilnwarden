@@ -14,8 +14,10 @@ export default defineConfig({
   root: here,
   base: "/",
   // Keep the launcher's display face for the map's Original place names. The panel uses its own UI/label face.
+  // 0.3.4: "Kiln Fraunces" is the launcher's Hearth Dusk display face; @kiln/admin-ui declares it (theme/fonts.css) but
+  // the look that names it (theme/newLook.css, data-look="new") is not in the package, so nothing uses it here.
   define: { "import.meta.env.VITE_KW_EDITION": JSON.stringify(edition) },
-  plugins: [react(), inlineFonts({ drop: ["Alegreya Sans", "Alegreya Sans SC"] }), {
+  plugins: [react(), inlineFonts({ drop: ["Alegreya Sans", "Alegreya Sans SC", "Kiln Fraunces"] }), {
     name: "kilnwarden-edition",
     generateBundle() { this.emitFile({ type: "asset", fileName: "edition.txt", source: edition }); },
   }],

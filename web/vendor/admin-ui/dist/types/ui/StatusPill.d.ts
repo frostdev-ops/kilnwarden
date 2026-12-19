@@ -15,6 +15,9 @@ export declare function Badge({ tone, title, children }: {
     title?: string;
     children: ReactNode;
 }): import("react").JSX.Element;
+/** A badge's word as Badge shows it ("shroudlink" → "Shroudlink"): for badges drawn without Badge (the Deck's engine
+ *  badges), so both shells write a kind the same way. */
+export declare function badgeWord(word: string): string;
 export declare function Kbd({ children }: {
     children: ReactNode;
 }): import("react").JSX.Element;

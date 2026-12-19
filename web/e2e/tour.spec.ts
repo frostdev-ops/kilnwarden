@@ -379,7 +379,8 @@ test('flows: dialog, filter, empty and error states, the re-auth prompt, setting
   await page.getByRole('button', { name: 'Move Quick links' }).focus();
   await page.keyboard.press('Space');
   await page.keyboard.press('ArrowUp');
-  await page.keyboard.press('ArrowUp'); // above Server and the stats band: the first card
+  await page.keyboard.press('ArrowUp');
+  await page.keyboard.press('ArrowUp'); // above the owner's Kiln runtime card, Server and the stats band: the first card
   await page.keyboard.press('Space');
   await page.locator('label.k-toggle', { has: page.getByRole('switch', { name: 'Show Panel', exact: true }) }).click();
   await expect(page.getByRole('switch', { name: 'Show Panel' })).not.toBeChecked();

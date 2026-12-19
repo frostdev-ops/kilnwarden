@@ -107,6 +107,40 @@ public sealed class ExtensionApiTests
     }
 
     [Fact]
+    public async Task Describe_lists_two_or_more_queries_and_topics_sorted()
+    {
+        // kilnwarden#1 (YotaPower04): DescribeFor sorted the names as JsonNodes, which are not comparable, so a module whose
+        // custom page could see two queries or two topics answered 500 and the page never loaded
+        await using var c = await LaneC.StartAsync();
+        using var ext = c.ExtHost.Attach("many-names");
+        var m = ext.RegisterModule(new ModuleDefinition("many", "Many")
+        {
+            Permissions =
+            [
+                new PermissionDefinition("many.view", "See it") { DefaultRole = WebAdminRole.Viewer },
+                new PermissionDefinition("many.more", "See more") { DefaultRole = WebAdminRole.Admin },
+            ],
+            Topics = [new TopicDefinition("zeta", "many.view"), new TopicDefinition("alpha", "many.view"), new TopicDefinition("mid", "many.view"), new TopicDefinition("hidden", "many.more")],
+        });
+        foreach (var q in new[] { "status", "b", "a-2", "a" })
+            m.AddQuery(new QueryDefinition(q, "many.view"), _ => ValueTask.FromResult<JsonNode?>(null));
+        m.AddQuery(new QueryDefinition("secret", "many.more"), _ => ValueTask.FromResult<JsonNode?>(null));
+
+        using var viewer = await c.UserAsync("vic", BuiltinRoles.Viewer);
+        var r = await viewer.GetAsync("/api/many/describe");
+        Assert.Equal(HttpStatusCode.OK, r.StatusCode);
+        var d = await LaneC.JsonAsync(r);
+        Assert.Equal(["a", "a-2", "b", "status"], d!["queries"]!.AsArray().Select(x => x!.GetValue<string>()));
+        Assert.Equal(["alpha", "mid", "zeta"], d["topics"]!.AsArray().Select(x => x!.GetValue<string>()));
+
+        // what a role may not see stays out, and the rest is still in order
+        using var owner = await c.UserAsync("olive", BuiltinRoles.Owner);
+        var o = await LaneC.JsonAsync(await owner.GetAsync("/api/many/describe"));
+        Assert.Equal(["a", "a-2", "b", "secret", "status"], o!["queries"]!.AsArray().Select(x => x!.GetValue<string>()));
+        Assert.Equal(["alpha", "hidden", "mid", "zeta"], o["topics"]!.AsArray().Select(x => x!.GetValue<string>()));
+    }
+
+    [Fact]
     public async Task Settings_are_typed_validated_sensitive_and_hot()
     {
         await using var c = await LaneC.StartAsync();

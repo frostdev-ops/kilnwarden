@@ -36,9 +36,13 @@ describe("unused font faces", () => {
     const { resolve } = require("node:path") as typeof import("node:path");
     const css = readFileSync(resolve(import.meta.dir, "../vendor/admin-ui/dist/admin-ui.css"), "utf8");
     const families = [...css.matchAll(/@font-face\s*\{\s*font-family\s*:\s*["']?([^;"'}]+)/g)].map((m) => m[1].trim());
-    expect([...new Set(families)].sort()).toEqual(["Alegreya Sans", "Alegreya Sans SC", "Grenze Gotisch", "Inconsolata"]);
-    const { css: out, dropped } = dropFontFaces(css, ["Alegreya Sans", "Alegreya Sans SC"]);
-    expect(dropped).toBe(6);
+    expect([...new Set(families)].sort()).toEqual(["Alegreya Sans", "Alegreya Sans SC", "Grenze Gotisch", "Inconsolata", "Kiln Fraunces"]);
+    // 0.3.4 (Kiln 0.2.0-dev.33.17): Kiln Fraunces is declared, but only the launcher's Hearth Dusk look names it, and
+    // that look is not in the package: nothing in the vendored stylesheet or script uses it (vite.config.ts drops it)
+    expect(css.split("Kiln Fraunces").length - 1).toBe(1);
+    const { css: out, dropped } = dropFontFaces(css, ["Alegreya Sans", "Alegreya Sans SC", "Kiln Fraunces"]);
+    expect(dropped).toBe(7);
+    expect(out.includes("Kiln Fraunces")).toBe(false);
     expect(out.includes("font-family:Inconsolata")).toBe(true);
     expect(out.includes("font-family:Grenze Gotisch")).toBe(true);
     expect(extractInlineFonts(out).fonts).toHaveLength(2);

@@ -2,14 +2,14 @@
 // pages in a sandboxed iframe (allow-scripts only: an opaque origin, no cookies, no panel DOM) with the kwa/1 host
 // bridge, and the module's settings form. Every call goes to the server, which checks it again.
 import { useQuery } from "@tanstack/react-query";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 import { ep, useSession } from "../app/context";
 import { isApiError } from "../api/http";
 import type { Block, ModuleDescription } from "../api/laneC";
 import { Banner, Button, Card, ConfirmDialog, Empty, LoadError, Loading, Page, errorText } from "../ui/kit";
 import { Link } from "react-router-dom";
-import { allowed, frameGuard, fromOurFrame, parseFrameMessage, rateLimiter, type FrameAllow } from "./bridge";
+import { allowed, frameGuard, fromOurFrame, greeter, parseFrameMessage, rateLimiter, type FrameAllow } from "./bridge";
 import { lc } from "./client";
 import { SchemaForm } from "./SchemaForm";
 
@@ -157,6 +157,8 @@ function CustomFrameOnce({ module, entry, title, reload }: { module: string; ent
   const reply = useCallback((m: Record<string, unknown>) => {
     if (guard.current.accepts()) frame.current?.contentWindow?.postMessage({ kwa: 1, ...m }, "*");
   }, []);
+  // start-up (kilnwarden#2): the frame's bridge holds the page's messages until this first theme comes back
+  const hello = useMemo(() => greeter(guard.current, () => reply({ type: "theme", tokens: themeTokens() })), [reply]);
   useEffect(() => {
     const d: ModuleDescription | undefined = desc.data;
     if (!d) return;
@@ -194,8 +196,12 @@ function CustomFrameOnce({ module, entry, title, reload }: { module: string; ent
     };
     const l = (e: MessageEvent) => void onMessage(e);
     window.addEventListener("message", l);
-    return () => window.removeEventListener("message", l);
-  }, [desc.data, module, reply, confirmed]);
+    hello.listen();
+    return () => {
+      hello.stop();
+      window.removeEventListener("message", l);
+    };
+  }, [desc.data, module, reply, confirmed, hello]);
   // topics: poll the module's events while something is subscribed
   useEffect(() => {
     let after = 0;
@@ -233,7 +239,9 @@ function CustomFrameOnce({ module, entry, title, reload }: { module: string; ent
     if (guard.current.navigated()) {
       subs.current.clear();
       setLeft(true);
+      return;
     }
+    hello.loaded();
   };
   return (
     <>

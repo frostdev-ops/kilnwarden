@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.3.4 (2026-12-18)
+
+Needs Kiln 0.2.0-dev.32.30 or newer, as 0.3.3.
+
+- **The map's graves can be hidden or cleared.** The Map page's Live tab has a Graves section with a **Show graves on
+  the map** switch, kept for this server in this browser, and a **Clear graves** button that asks first. Clearing
+  removes the graves from this browser's map only: players' tombstones in the game, markers, waypoints and the rest of
+  the map's history stay. Cleared graves don't come back
+  from the server's list of recent deaths when the page loads again, and they leave the Players page's teleport list
+  too; deaths after the clear still show. The admin pages come from Kiln 0.2.0-dev.33.17 for this, and it needs nothing
+  new from Kiln. Thanks to peter for asking for it.
+- **A module page with two or more queries or topics loads again.** Kilnwarden sorted the names of a module's queries
+  and topics in a way that failed as soon as there were two, so the page said "This page did not load" and kiln.log
+  had "Failed to compare two elements in the array". They are now sorted by name. Thanks to YotaPower04 for the report.
+- **A custom page's first query is answered.** A page that called `kiln.query(...)` as soon as its script ran got no
+  answer the first time it was opened, and no theme: the panel only starts answering once the page has loaded and it
+  knows the module, and messages sent before that were dropped. The page's messages now wait in the frame until the
+  panel answers, then go out in order (at most 16; a call or query past that fails at once instead of never being
+  answered). Pages can also wait for `kiln.ready`, which only the panel's own answer resolves. The panel's checks on
+  every message stay the same, and the page's side now also takes answers only from the panel. Thanks to YotaPower04
+  for the report and for tracing the cause.
+- **Close all notices at once.** When three or more notices are open, a **Close all** button closes them together, as
+  in the Kiln launcher.
+- **Updating from 0.3.3:** replace the `.kiln` file in `kiln/mods/` (or add the new `.kiln` through the Kiln launcher).
+
 ## 0.3.3 (2026-12-13)
 
 Needs Kiln 0.2.0-dev.32.30 or newer, as 0.3.2.

@@ -66,10 +66,12 @@ test('a mouse drags a card by its handle; the layout is saved and the same after
   const page = await ctx.newPage();
   await customize(page);
   const before = await order(page);
-  expect(before.slice(0, 4)).toEqual(['panel/stats', 'panel/server', 'panel/links', 'panel/info']);
-  // Server goes onto Panel (the fourth card; the stats band is the first): it takes Panel's place, the cards between move up
+  // the owner also has the Kiln runtime card (owner-only, third since 0.3.0)
+  expect(before.slice(0, 5)).toEqual(['panel/stats', 'panel/server', 'panel/kiln', 'panel/links', 'panel/info']);
+  // Server goes onto Quick links (the fourth card; the stats band is the first; two cards on, as Panel was before the
+  // Kiln runtime card): it takes Quick links' place, the card between moves up
   const from = await center(page, grip('panel/server'));
-  const to = await center(page, card('panel/info'));
+  const to = await center(page, card('panel/links'));
   await page.mouse.move(from.x, from.y);
   await page.mouse.down();
   let n = 0;
@@ -85,12 +87,12 @@ test('a mouse drags a card by its handle; the layout is saved and the same after
   await frame();
   const after = await order(page);
   expect(after.indexOf('panel/server')).toBe(3);
-  expect(after.slice(0, 3)).toEqual(['panel/stats', 'panel/links', 'panel/info']);
+  expect(after.slice(0, 3)).toEqual(['panel/stats', 'panel/kiln', 'panel/links']);
   await expect(page.locator('[aria-live="assertive"]')).toContainText('Server dropped at position 4');
   await save(page);
-  expect((await page.evaluate(async () => (await fetch('/api/core/dashboard')).json())).order.slice(0, 4)).toEqual(['panel/stats', 'panel/links', 'panel/info', 'panel/server']);
+  expect((await page.evaluate(async () => (await fetch('/api/core/dashboard')).json())).order.slice(0, 5)).toEqual(['panel/stats', 'panel/kiln', 'panel/links', 'panel/server', 'panel/info']);
   await page.reload();
-  expect((await shown(page)).slice(0, 4)).toEqual(['panel/stats', 'panel/links', 'panel/info', 'panel/server']);
+  expect((await shown(page)).slice(0, 5)).toEqual(['panel/stats', 'panel/kiln', 'panel/links', 'panel/server', 'panel/info']);
   await ctx.close();
 });
 
@@ -102,8 +104,10 @@ test('the keyboard: Space picks a card up, the arrows move it, Space drops it, E
   const handle = page.getByRole('button', { name: 'Move Panel', exact: true });
   await handle.focus();
   await page.keyboard.press('Space');
-  await expect(live).toContainText('Picked up Panel. Position 4 of');
+  await expect(live).toContainText('Picked up Panel. Position 5 of'); // after the owner's Kiln runtime card
   await expect(handle).toHaveAttribute('aria-pressed', 'true');
+  await page.keyboard.press('ArrowUp');
+  await expect(live).toContainText('Panel, position 4 of');
   await page.keyboard.press('ArrowUp');
   await expect(live).toContainText('Panel, position 3 of');
   await page.keyboard.press('ArrowUp');
@@ -135,22 +139,23 @@ test('touch at phone width: a finger drags a card by its handle', async ({ brows
   const ctx = await browser.newContext({ viewport: PHONE, hasTouch: true, isMobile: true, storageState: await ownerState(browser) });
   const page = await ctx.newPage();
   await customize(page);
-  expect((await order(page)).slice(0, 3)).toEqual(['panel/stats', 'panel/server', 'panel/links']);
+  expect((await order(page)).slice(0, 4)).toEqual(['panel/stats', 'panel/server', 'panel/kiln', 'panel/links']);
   const cdp = await ctx.newCDPSession(page);
-  await page.locator(card('panel/server')).scrollIntoViewIfNeeded();
+  // Quick links onto the card above it (the owner's Kiln runtime card): it takes that place
+  await page.locator(card('panel/kiln')).scrollIntoViewIfNeeded();
   const from = await center(page, grip('panel/links'));
-  const to = await center(page, card('panel/server'));
+  const to = await center(page, card('panel/kiln'));
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: from.x, y: from.y }] });
   for (let i = 1; i <= 10; i++)
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: from.x + ((to.x - from.x) * i) / 10, y: from.y + ((to.y - from.y) * i) / 10 }] });
   await page.screenshot({ path: resolve(SHOTS, 'phone-overview-touch-drag.png') });
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-  expect((await order(page)).slice(0, 3)).toEqual(['panel/stats', 'panel/links', 'panel/server']);
+  expect((await order(page)).slice(0, 4)).toEqual(['panel/stats', 'panel/server', 'panel/links', 'panel/kiln']);
   // nothing wider than the phone while customizing
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(PHONE.width);
   await save(page);
   await page.reload();
-  expect((await shown(page)).slice(0, 3)).toEqual(['panel/stats', 'panel/links', 'panel/server']);
+  expect((await shown(page)).slice(0, 4)).toEqual(['panel/stats', 'panel/server', 'panel/links', 'panel/kiln']);
   await ctx.close();
 });
 
@@ -161,7 +166,7 @@ test('switch a card off and on where it is, then the default in one click', asyn
   await flip(page, 'Quick links');
   await expect(page.getByRole('switch', { name: 'Show Quick links', exact: true })).not.toBeChecked();
   // still in its place, folded
-  expect((await order(page))[2]).toBe('panel/links');
+  expect((await order(page))[3]).toBe('panel/links');
   await expect(page.locator(card('panel/links'))).toHaveClass(/wa-card-off/);
   await expect(page.locator(card('panel/links')).getByText('Hidden', { exact: true })).toBeVisible();
   await page.screenshot({ path: resolve(SHOTS, 'desktop-overview-customize-hidden.png') });
@@ -173,7 +178,7 @@ test('switch a card off and on where it is, then the default in one click', asyn
   await flip(page, 'Quick links');
   await expect(page.getByRole('switch', { name: 'Show Quick links', exact: true })).toBeChecked();
   await save(page);
-  expect((await shown(page))[2]).toBe('panel/links');
+  expect((await shown(page))[3]).toBe('panel/links');
   // the default: one click (then saved)
   await page.getByRole('button', { name: 'Customize' }).click();
   const handle = page.getByRole('button', { name: 'Move Server', exact: true });
@@ -184,9 +189,9 @@ test('switch a card off and on where it is, then the default in one click', asyn
   await flip(page, 'Panel');
   await expect(page.getByRole('switch', { name: 'Show Panel', exact: true })).not.toBeChecked();
   await page.getByRole('button', { name: 'Use the default' }).click();
-  expect((await order(page)).slice(0, 4)).toEqual(['panel/stats', 'panel/server', 'panel/links', 'panel/info']);
+  expect((await order(page)).slice(0, 5)).toEqual(['panel/stats', 'panel/server', 'panel/kiln', 'panel/links', 'panel/info']);
   await expect(page.getByRole('switch', { name: 'Show Panel' })).toBeChecked();
   await save(page);
-  expect((await shown(page)).slice(0, 4)).toEqual(['panel/stats', 'panel/server', 'panel/links', 'panel/info']);
+  expect((await shown(page)).slice(0, 5)).toEqual(['panel/stats', 'panel/server', 'panel/kiln', 'panel/links', 'panel/info']);
   await ctx.close();
 });

@@ -11,11 +11,12 @@ export interface MenuItem {
     /** What it does, in a sentence (the item's tooltip). */
     title?: string;
 }
-/** `buttonClass`: a class on the trigger button (the main list's More button draws its dot and pulse over it). */
+/** `buttonClass`: a class on the trigger button (the main list's More button draws its dot and pulse over it).
+ *  `items` may be a thunk `() => MenuItem[]` so rows avoid allocating menu item arrays while closed. */
 export declare function Menu({ label, icon, items, align, variant, size, buttonClass }: {
     label: string;
     icon: ReactNode;
-    items: MenuItem[];
+    items: MenuItem[] | (() => MenuItem[]);
     align?: "left" | "right";
     variant?: ButtonVariant;
     size?: ButtonSize;
