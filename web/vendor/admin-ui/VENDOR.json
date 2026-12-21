@@ -1,11 +1,11 @@
 {
   "package": "@kiln/admin-ui",
-  "kilnCommit": "1a9ed68f351aa0780890a136b2c5084ff8edda7e",
-  "kilnSubject": "docs: hosted map art: Retry when the API does not answer, no cookies on tiles, useMapArtShown, which build each host asks for and why",
+  "kilnCommit": "9bf6ebb0dc274fcda6236d992f999f611825a2f5",
+  "kilnSubject": "admin map: performance pass for zoom, panning and the chest level slider",
   "built": "bun run build:admin-ui (launcher/)",
   "files": {
-    "dist/admin-ui.css": "4a1db5d914f942cd80b6d10456caf19a8aa9a6ccaa5fda35a2d8f56978070b61",
-    "dist/admin-ui.js": "c833db2887bc9135f49d25370e3aed1dad31d6e055f76130dbc649ac74a5a9f8",
+    "dist/admin-ui.css": "438bd2a4f6d2efba991c417af0921cde93239a1a498667d51362c988fe2fc77d",
+    "dist/admin-ui.js": "bae545fe77e0fd32113ce0eb547a9bfe0f011fff5960d1741c4c09624915755c",
     "dist/types/admin/ConnectionBar.d.ts": "03a11bad2cb8b183db26d4947c95a65ac6348466808d41a89816621c64aa4b90",
     "dist/types/admin/api/creatures-admin.d.ts": "f9f7a2340bcaff9d6c254b63aed9059aba457bc946bac9d2bfe8d0e2ec2d3255",
     "dist/types/admin/api/protect-admin.d.ts": "1e9ef8b7a9de0e02504dbdf1dd809e97108245571c176933debef3d18e096d68",
@@ -50,7 +50,7 @@
     "dist/types/ui/Form.d.ts": "61235bf72c4405cf7596b2b96919120da2af7fd3211248d48cb91433800cf6c1",
     "dist/types/ui/JsonView.d.ts": "f62ca21e6661fdb08c4d4b614a404c7d8f2a6a38abe8133f56abc097c9870a61",
     "dist/types/ui/LogView.d.ts": "2efa6849f07452c77533066a36f959f5c029c0f8d32660aae0de1a24013c2b28",
-    "dist/types/ui/Menu.d.ts": "ccce8897f2a878e2d2e72cf7eddd5f4270406be1f45d531dec7c23261ecbd423",
+    "dist/types/ui/Menu.d.ts": "77324509e7d8e08633d3963dd7e36254f3c51ed7a785ab795d7ad35822d4777f",
     "dist/types/ui/Modal.d.ts": "0ce1f316648fd3040c1b7f8bb13f5a4648db327b1afbbf4357746c2c0383aa91",
     "dist/types/ui/PathText.d.ts": "f63ecc43109d84b0855fc4f363514965400c4dd50cbedaae59a81ab95327d78f",
     "dist/types/ui/SchemaForm.d.ts": "0be25b62b0858b52ef569ee4c2c603a36dca77e0eb034cb30e7ef39ffd5732ad",
@@ -60,6 +60,7 @@
     "dist/types/ui/Tabs.d.ts": "13680b02c62ecd263e360fe7a299607eb154f83f231582303e6fcbb0d17ac1c5",
     "dist/types/ui/Toast.d.ts": "c6bab607e8bf7369095106d7f4df173b5e01fab1c0217cbb793573ddd378d3a4",
     "dist/types/ui/format.d.ts": "39c1df8f269cf8b7055d9b7ccb16e96142584eb556ca67b9c0e5da45b37273e6",
+    "dist/types/ui/menuLogic.d.ts": "036e820ec39ba0d99b049bb4bb5b3a7ed806fabd0c6227f867c00e1caf508303",
     "package.json": "a6d99e69b33a4a069cd4f051451bdefcb44c3cb4ffa22aa0dc68679109438714"
   }
 }

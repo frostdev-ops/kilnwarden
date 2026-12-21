@@ -72,6 +72,13 @@
 #          texts in the 11 languages (the package registers English only). No new KAP op, topic or argument: it needs
 #          nothing new from Kiln on the server. Vendor again from Kiln's main once 0.2.0-dev.33.18 is merged there, so
 #          VENDOR.json names a commit on main)
+#   0.3.6: web/scripts/refresh-admin-ui.sh --built <dir> <kiln repo> 9bf6ebb0d (no patch: Kiln
+#          dev33/map-chest-level-filter at 9bf6ebb0dc274fcda6236d992f999f611825a2f5, on main 124132b2f6: dual-thumb
+#          sliding Chest level range slider across 5..50 with live readout and inline Reset, on-map active filter pills
+#          with one-click Reset/Show for Chest level and Hide found, accurate shown/total category and markers-on
+#          counts, Springlands lv 1-3 chests kept at the default 5..50 range, UI state flushed on pagehide/unmount, and a
+#          map performance pass (sprite-cached marker drawing, in-place filter and finder updates, no page re-render on
+#          pointer moves or view changes). No new KAP op, topic or argument)
 set -euo pipefail
 here=$(cd "$(dirname "$0")/.." && pwd)
 dest="$here/vendor/admin-ui"

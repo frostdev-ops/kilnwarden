@@ -1,5 +1,6 @@
 import { type ReactNode } from "react";
 import { type ButtonSize, type ButtonVariant } from "./Button";
+import { contextTarget, type MenuPoint } from "./menuLogic";
 export interface MenuItem {
     label: ReactNode;
     icon?: ReactNode;
@@ -8,11 +9,26 @@ export interface MenuItem {
     disabled?: boolean;
     /** A rule above this item (a group of its own: the danger at the end). */
     sep?: boolean;
-    /** What it does, in a sentence (the item's tooltip). */
+    /** What it does, or why it is disabled (the item's tooltip). */
     title?: string;
 }
-/** `buttonClass`: a class on the trigger button (the main list's More button draws its dot and pulse over it).
- *  `items` may be a thunk `() => MenuItem[]` so rows avoid allocating menu item arrays while closed. */
+export interface MenuAnchor extends MenuPoint {
+    source: Element;
+    restore?: Element | null;
+    button?: HTMLElement;
+    right?: boolean;
+}
+/** Deck's controller uses the very same navigation as the keyboard while a popup is open. */
+export declare function menuPress(key: string): boolean;
+/** Keep the field focused while choosing an edit. Blurring would commit number inputs and
+ *  collapse empty searches. aria-activedescendant tracks the keyboard highlight in this case. */
+export declare function MenuList({ anchor, label, items, close }: {
+    anchor: MenuAnchor | null;
+    label: string;
+    items: MenuItem[] | (() => MenuItem[]);
+    close: () => void;
+}): import("react").ReactPortal | null;
+/** A thunk lets long lists avoid building item arrays until a menu actually opens. */
 export declare function Menu({ label, icon, items, align, variant, size, buttonClass }: {
     label: string;
     icon: ReactNode;
@@ -22,6 +38,8 @@ export declare function Menu({ label, icon, items, align, variant, size, buttonC
     size?: ButtonSize;
     buttonClass?: string;
 }): import("react").JSX.Element;
-/** Mount once (the desktop shell): a right click on a row (a list item, a table row) that holds a Menu opens that menu
- *  at the pointer instead of the webview's own menu. Fields keep their own (copy, paste). */
-export declare function useRowContextMenu(): void;
+type Context = ReturnType<typeof contextTarget>;
+/** The standalone admin UI can still install just row menus. The launcher supplies its own
+ *  field, selection and link actions, keeping Tauri out of the shared admin package. */
+export declare function useRowContextMenu(show?: (target: Context, anchor: MenuAnchor) => void): void;
+export {};

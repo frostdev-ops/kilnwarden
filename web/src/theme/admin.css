@@ -205,4 +205,19 @@
 .kw .ka-map-side { background: color-mix(in srgb, var(--kw-stone-1) 94%, transparent); }
 .kw .ka-map-sidetoggle, .kw .ka-map-zoom button, .kw .ka-map-coords, .kw .ka-map-loading { background: color-mix(in srgb, var(--kw-stone-2) 92%, transparent); border-radius: var(--kw-r1); }
 .kw .ka-map-route, .kw .ka-map-menu, .kw .ka-map-results { background: var(--kw-stone-3); border-radius: var(--kw-r2); }
+.kw .ka-map-filter { background: color-mix(in srgb, var(--kw-stone-3) 95%, transparent); border-radius: var(--kw-r1); box-shadow: inset 0 0 0 1px var(--kw-ember-line), var(--kw-shadow); }
+.kw .ka-map-filter-dot { background: var(--kw-ember-hi); box-shadow: 0 0 6px color-mix(in srgb, var(--kw-ember-hi) 60%, transparent); }
+.kw .ka-map-filter-dot.found { background: var(--kw-text-3); box-shadow: none; }
+.kw .ka-map-filter-btn { color: var(--kw-ember-text); box-shadow: inset 0 0 0 1px var(--kw-ember-line); background: var(--kw-ember-soft); }
+.kw .ka-map-filter-btn:hover { background: color-mix(in srgb, var(--kw-ember) 24%, transparent); color: var(--kw-text); }
 .kw .ka-map-side select, .kw .ka-map-panel select { background: var(--kw-stone-0); color: var(--kw-text); border: 0; box-shadow: inset 0 0 0 1px var(--kw-line-2); border-radius: 5px; padding: 2px 6px; font: inherit; font-size: 15px; }
+.kw .ka-map-lv-val { font-family: var(--kw-mono); color: var(--kw-text-3); }
+.kw .ka-map-lv.active .ka-map-lv-val, .kw .ka-map-cat small.filtered, .kw .ka-map-hidden-note, .kw .ka-map-lv-note { color: var(--kw-ember-text); }
+.kw .ka-map-lv-rail { background: var(--kw-stone-4); box-shadow: inset 0 0 0 1px var(--kw-line-2); }
+.kw .ka-map-lv-fill, .kw .ka-map-lv.active .ka-map-lv-fill { background: linear-gradient(90deg, var(--kw-ember), var(--kw-ember-hi)); }
+.kw .ka-map-lv-thumb { background: var(--kw-text); box-shadow: 0 0 0 3px var(--kw-stone-2), 0 1px 3px rgb(0 0 0 / .5); }
+.kw .ka-map-lv-slider:hover .ka-map-lv-thumb { box-shadow: 0 0 0 2px var(--kw-stone-2), 0 0 0 3px var(--kw-line-3), 0 1px 4px rgb(0 0 0 / .6); }
+.kw .ka-map-lv-slider[data-drag="min"] .ka-map-lv-thumb.min,
+.kw .ka-map-lv-slider[data-drag="max"] .ka-map-lv-thumb.max { box-shadow: 0 0 0 2px var(--kw-stone-2), 0 0 0 4px var(--kw-ember-hi); }
+.kw .ka-map-lv-input.min:focus-visible ~ .ka-map-lv-thumb.min,
+.kw .ka-map-lv-input.max:focus-visible ~ .ka-map-lv-thumb.max { box-shadow: 0 0 0 2px var(--kw-stone-2), 0 0 0 4px var(--kw-focus); }

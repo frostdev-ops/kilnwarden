@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.3.6 (2026-12-20)
+
+Needs Kiln 0.2.0-dev.32.30 or newer, as 0.3.5.
+
+- **Chest level range slider and active map filter pills with one-click Reset.** **Markers** > **Chest level** is now a
+  dual-thumb range slider across levels 5–50 with a live range readout and an inline **Reset** button when narrowed.
+  Whenever **Chest level** is narrowed from 5–50 (or **Hide found** is hiding markers), a compact pill at the top left
+  of the map says what's filtered and how many markers are hidden — even while the side panel is closed or on the
+  **Live** or **Find & filter** tab — with **Reset** (and **Show** for hidden found markers) in one click, and **Find &
+  filter** notes when chest-loot results are narrowed by chest level. Thanks to peter for the report.
+- **Marker counts match what the map draws.** Filtered categories on **Markers** now show how many markers pass the
+  active filters out of the total (such as `185/449` on **Gold Chests** at chest level 5–15), the bottom markers-on
+  summary reflects **Chest level** and **Hide found** too, and starter Springlands chests below level 5 stay visible
+  when the lower bound is at 5. Nothing new is needed from Kiln on the server.
+- **The Map page is much faster.** Zooming, panning and sliding **Chest level** no longer stutter with many markers or a
+  **Find & filter** search on: markers are drawn from a cache instead of with a blur each frame, a filter change only
+  touches the markers it shows or hides, and moving the pointer over the map no longer redraws the side panel.
+- **Updating from 0.3.5:** replace the `.kiln` file in `kiln/mods/` (or add the new `.kiln` through the Kiln launcher).
+
 ## 0.3.5 (2026-12-19)
 
 Needs Kiln 0.2.0-dev.32.30 or newer, as 0.3.4.
